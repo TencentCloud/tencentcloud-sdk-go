@@ -33045,6 +33045,12 @@ type VoiceInfo struct {
 
 	// <p>音色所属引擎</p>
 	Engine *string `json:"Engine,omitnil,omitempty" name:"Engine"`
+
+	// <p>音色创建时间</p>
+	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
+
+	// <p>音色信息更新时间</p>
+	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
 }
 
 type VoiceProfile struct {

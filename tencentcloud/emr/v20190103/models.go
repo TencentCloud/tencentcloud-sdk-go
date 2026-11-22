@@ -2399,74 +2399,92 @@ func (r *CreateInstanceResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateSLInstanceRequestParams struct {
-	// 实例名称。
-	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
-
-	// 实例计费模式，0表示后付费，即按量计费，1表示预付费，即包年包月。
-	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
-
-	// 实例存储类型，CLOUD_HSSD表示性能云存储， CLOUD_BSSD表示标准云存储。
-	DiskType *string `json:"DiskType,omitnil,omitempty" name:"DiskType"`
-
-	// 实例单节点磁盘容量，单位GB，单节点磁盘容量需大于等于100，小于等于250*CPU核心数，容量调整步长为100。
+	// <p>实例单节点磁盘容量，单位GB，单节点磁盘容量需大于等于100，小于等于250*CPU核心数，容量调整步长为100。</p>
 	DiskSize *int64 `json:"DiskSize,omitnil,omitempty" name:"DiskSize"`
 
-	// 实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。
+	// <p>实例存储类型，CLOUD_HSSD表示性能云存储， CLOUD_BSSD表示标准云存储。</p>
+	DiskType *string `json:"DiskType,omitnil,omitempty" name:"DiskType"`
+
+	// <p>实例名称。</p>
+	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
+
+	// <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
 	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 
-	// 实例可用区详细配置，当前支持多可用区，可用区数量只能为1或3，包含区域名称，VPC信息、节点数量，其中所有区域节点总数需大于等于3，小于等于50。
+	// <p>实例计费模式，0表示后付费，即按量计费，1表示预付费，即包年包月。</p>
+	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
+
+	// <p>实例可用区详细配置，当前支持多可用区，可用区数量只能为1或3，包含区域名称，VPC信息、节点数量，其中所有区域节点总数需大于等于3，小于等于50。</p>
 	ZoneSettings []*ZoneSetting `json:"ZoneSettings,omitnil,omitempty" name:"ZoneSettings"`
 
-	// 实例要绑定的标签列表。
-	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
-
-	// 预付费参数
-	PrePaySetting *PrePaySetting `json:"PrePaySetting,omitnil,omitempty" name:"PrePaySetting"`
-
-	// 唯一随机标识，时效性为5分钟，需要调用者指定 防止客户端重复创建资源，例如 a9a90aa6-****-****-****-fae360632808	
+	// <p>唯一随机标识，时效性为5分钟，需要调用者指定 防止客户端重复创建资源，例如 a9a90aa6-<strong><strong>-</strong></strong>-****-fae360632808</p>
 	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 
-	// 部署模式
+	// <p>部署模式</p>
 	DeploymentMode *string `json:"DeploymentMode,omitnil,omitempty" name:"DeploymentMode"`
 
-	// 服务用户名，对不需要用户名的服务不用传，8-16个字符，支持大写字母、小写字母、数字
+	// <p>是否开启公网 IP 访问，默认 false。TCBase 开启后会创建并绑定 EIP；内网 CLB 绑定 EIP 后，CLB 安全组对来自 EIP 的流量不生效，对来自内网 CLB 的流量生效。</p>
+	EnablePublicIP *bool `json:"EnablePublicIP,omitnil,omitempty" name:"EnablePublicIP"`
+
+	// <p>预付费参数</p>
+	PrePaySetting *PrePaySetting `json:"PrePaySetting,omitnil,omitempty" name:"PrePaySetting"`
+
+	// <p>TCBase 实例 CLB 绑定的安全组 ID 列表，形如 sg-xxxxxxxx，可通过 DescribeSecurityGroups 获取。绑定后管控侧会尝试补充 TCP 80、5432、5433 入站放通规则。</p>
+	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
+
+	// <p>实例要绑定的标签列表。</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>是否开启实例销毁保护，默认 false；true 表示开启，开启后不允许销毁实例。</p>
+	TerminateProtection *bool `json:"TerminateProtection,omitnil,omitempty" name:"TerminateProtection"`
+
+	// <p>服务用户名，对不需要用户名的服务不用传，8-16个字符，支持大写字母、小写字母、数字</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 }
 
 type CreateSLInstanceRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例名称。
-	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
-
-	// 实例计费模式，0表示后付费，即按量计费，1表示预付费，即包年包月。
-	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
-
-	// 实例存储类型，CLOUD_HSSD表示性能云存储， CLOUD_BSSD表示标准云存储。
-	DiskType *string `json:"DiskType,omitnil,omitempty" name:"DiskType"`
-
-	// 实例单节点磁盘容量，单位GB，单节点磁盘容量需大于等于100，小于等于250*CPU核心数，容量调整步长为100。
+	// <p>实例单节点磁盘容量，单位GB，单节点磁盘容量需大于等于100，小于等于250*CPU核心数，容量调整步长为100。</p>
 	DiskSize *int64 `json:"DiskSize,omitnil,omitempty" name:"DiskSize"`
 
-	// 实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。
+	// <p>实例存储类型，CLOUD_HSSD表示性能云存储， CLOUD_BSSD表示标准云存储。</p>
+	DiskType *string `json:"DiskType,omitnil,omitempty" name:"DiskType"`
+
+	// <p>实例名称。</p>
+	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
+
+	// <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
 	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 
-	// 实例可用区详细配置，当前支持多可用区，可用区数量只能为1或3，包含区域名称，VPC信息、节点数量，其中所有区域节点总数需大于等于3，小于等于50。
+	// <p>实例计费模式，0表示后付费，即按量计费，1表示预付费，即包年包月。</p>
+	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
+
+	// <p>实例可用区详细配置，当前支持多可用区，可用区数量只能为1或3，包含区域名称，VPC信息、节点数量，其中所有区域节点总数需大于等于3，小于等于50。</p>
 	ZoneSettings []*ZoneSetting `json:"ZoneSettings,omitnil,omitempty" name:"ZoneSettings"`
 
-	// 实例要绑定的标签列表。
-	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
-
-	// 预付费参数
-	PrePaySetting *PrePaySetting `json:"PrePaySetting,omitnil,omitempty" name:"PrePaySetting"`
-
-	// 唯一随机标识，时效性为5分钟，需要调用者指定 防止客户端重复创建资源，例如 a9a90aa6-****-****-****-fae360632808	
+	// <p>唯一随机标识，时效性为5分钟，需要调用者指定 防止客户端重复创建资源，例如 a9a90aa6-<strong><strong>-</strong></strong>-****-fae360632808</p>
 	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 
-	// 部署模式
+	// <p>部署模式</p>
 	DeploymentMode *string `json:"DeploymentMode,omitnil,omitempty" name:"DeploymentMode"`
 
-	// 服务用户名，对不需要用户名的服务不用传，8-16个字符，支持大写字母、小写字母、数字
+	// <p>是否开启公网 IP 访问，默认 false。TCBase 开启后会创建并绑定 EIP；内网 CLB 绑定 EIP 后，CLB 安全组对来自 EIP 的流量不生效，对来自内网 CLB 的流量生效。</p>
+	EnablePublicIP *bool `json:"EnablePublicIP,omitnil,omitempty" name:"EnablePublicIP"`
+
+	// <p>预付费参数</p>
+	PrePaySetting *PrePaySetting `json:"PrePaySetting,omitnil,omitempty" name:"PrePaySetting"`
+
+	// <p>TCBase 实例 CLB 绑定的安全组 ID 列表，形如 sg-xxxxxxxx，可通过 DescribeSecurityGroups 获取。绑定后管控侧会尝试补充 TCP 80、5432、5433 入站放通规则。</p>
+	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
+
+	// <p>实例要绑定的标签列表。</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>是否开启实例销毁保护，默认 false；true 表示开启，开启后不允许销毁实例。</p>
+	TerminateProtection *bool `json:"TerminateProtection,omitnil,omitempty" name:"TerminateProtection"`
+
+	// <p>服务用户名，对不需要用户名的服务不用传，8-16个字符，支持大写字母、小写字母、数字</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 }
 
@@ -2482,16 +2500,19 @@ func (r *CreateSLInstanceRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "InstanceName")
-	delete(f, "PayMode")
-	delete(f, "DiskType")
 	delete(f, "DiskSize")
+	delete(f, "DiskType")
+	delete(f, "InstanceName")
 	delete(f, "NodeType")
+	delete(f, "PayMode")
 	delete(f, "ZoneSettings")
-	delete(f, "Tags")
-	delete(f, "PrePaySetting")
 	delete(f, "ClientToken")
 	delete(f, "DeploymentMode")
+	delete(f, "EnablePublicIP")
+	delete(f, "PrePaySetting")
+	delete(f, "SecurityGroupIds")
+	delete(f, "Tags")
+	delete(f, "TerminateProtection")
 	delete(f, "UserName")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateSLInstanceRequest has unknown keys!", "")
@@ -2501,7 +2522,7 @@ func (r *CreateSLInstanceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateSLInstanceResponseParams struct {
-	// 实例唯一标识符（字符串表示）
+	// <p>实例唯一标识符（字符串表示）</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -13067,12 +13088,12 @@ type PreExecuteFileSettings struct {
 }
 
 type PrePaySetting struct {
+	// 自动续费标记，0：表示通知即将过期，但不自动续费 1：表示通知即将过期，而且自动续费 2：表示不通知即将过期，也不自动续费
+	AutoRenewFlag *int64 `json:"AutoRenewFlag,omitnil,omitempty" name:"AutoRenewFlag"`
+
 	// 时间
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Period *Period `json:"Period,omitnil,omitempty" name:"Period"`
-
-	// 自动续费标记，0：表示通知即将过期，但不自动续费 1：表示通知即将过期，而且自动续费 2：表示不通知即将过期，也不自动续费
-	AutoRenewFlag *int64 `json:"AutoRenewFlag,omitnil,omitempty" name:"AutoRenewFlag"`
 }
 
 type PreferredSchedulingTerm struct {
@@ -15860,11 +15881,11 @@ type UserManagerUserBriefInfo struct {
 }
 
 type VPCSettings struct {
-	// VPC ID
-	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
-
 	// Subnet ID
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// VPC ID
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 }
 
 type VirtualPrivateCloud struct {
@@ -16113,12 +16134,12 @@ type ZoneResourceConfiguration struct {
 }
 
 type ZoneSetting struct {
-	// 可用区名称
-	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+	// 可用区节点数量
+	NodeNum *int64 `json:"NodeNum,omitnil,omitempty" name:"NodeNum"`
 
 	// 可用区VPC和子网
 	VPCSettings *VPCSettings `json:"VPCSettings,omitnil,omitempty" name:"VPCSettings"`
 
-	// 可用区节点数量
-	NodeNum *int64 `json:"NodeNum,omitnil,omitempty" name:"NodeNum"`
+	// 可用区名称
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 }

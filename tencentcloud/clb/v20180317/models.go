@@ -9979,7 +9979,7 @@ type ImageConfig struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	NumRetries *uint64 `json:"NumRetries,omitnil,omitempty" name:"NumRetries"`
 
-	// <p>同步超时时间</p><p>取值范围：[0, 60]</p><p>单位：秒</p>
+	// <p>同步超时时间</p><p>取值范围：[0, 300]</p><p>单位：秒</p><p>默认值：15</p>
 	WaitSeconds *uint64 `json:"WaitSeconds,omitnil,omitempty" name:"WaitSeconds"`
 }
 

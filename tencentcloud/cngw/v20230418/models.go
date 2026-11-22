@@ -363,6 +363,17 @@ type AIGWLLMHealthCheckSetting struct {
 	HealthCheckPath *string `json:"HealthCheckPath,omitnil,omitempty" name:"HealthCheckPath"`
 }
 
+type AIGWLLMIPRestrictionResult struct {
+	// <p>是否开启</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>限制类型</p><p>枚举值：</p><ul><li>whiteList： 白名单</li><li>blackList： 黑名单</li></ul>
+	RestrictionType *string `json:"RestrictionType,omitnil,omitempty" name:"RestrictionType"`
+
+	// <p>IP 或 CIDR 列表，每项须为合法 IP/CIDR（支持 IPv4/IPv6）</p>
+	AddressList []*string `json:"AddressList,omitnil,omitempty" name:"AddressList"`
+}
+
 type AIGWLLMModelServiceSubRoute struct {
 	// <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
 	SelectedTypes []*string `json:"SelectedTypes,omitnil,omitempty" name:"SelectedTypes"`
@@ -6051,6 +6062,70 @@ type DescribeAIGWCustomGuardrailPolicyResult struct {
 }
 
 // Predefined struct for user
+type DescribeAIGWLLMModelAPIIPRestrictionRequestParams struct {
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型API ID</p>
+	ModelAPIId *string `json:"ModelAPIId,omitnil,omitempty" name:"ModelAPIId"`
+}
+
+type DescribeAIGWLLMModelAPIIPRestrictionRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型API ID</p>
+	ModelAPIId *string `json:"ModelAPIId,omitnil,omitempty" name:"ModelAPIId"`
+}
+
+func (r *DescribeAIGWLLMModelAPIIPRestrictionRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWLLMModelAPIIPRestrictionRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ModelAPIId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAIGWLLMModelAPIIPRestrictionRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIGWLLMModelAPIIPRestrictionResponseParams struct {
+	// <p>IP 黑白名单配置</p>
+	Result *AIGWLLMIPRestrictionResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAIGWLLMModelAPIIPRestrictionResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAIGWLLMModelAPIIPRestrictionResponseParams `json:"Response"`
+}
+
+func (r *DescribeAIGWLLMModelAPIIPRestrictionResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWLLMModelAPIIPRestrictionResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeCNGWServicesWithRoutesRequestParams struct {
 	// <p>网关ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -8789,6 +8864,91 @@ type ModifyAIGWCustomGuardrailPolicyResult struct {
 
 	// <p>同步状态：pending 待同步，synced 已完成本次配置同步，partial 部分失败，failed 失败。需结合 FailedResources/SyncError；synced 不等于已完成所有数据面实例的业务端到端验证。</p>
 	SyncStatus *string `json:"SyncStatus,omitnil,omitempty" name:"SyncStatus"`
+}
+
+// Predefined struct for user
+type ModifyAIGWLLMModelAPIIPRestrictionRequestParams struct {
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型 API ID</p>
+	ModelAPIId *string `json:"ModelAPIId,omitnil,omitempty" name:"ModelAPIId"`
+
+	// <p>是否启用 IP 黑白名单</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>限制类型</p><p>枚举值：</p><ul><li>whiteList： 白名单</li><li>blackList： 黑名单</li></ul>
+	RestrictionType *string `json:"RestrictionType,omitnil,omitempty" name:"RestrictionType"`
+
+	// <p>IP 或 CIDR 列表，每项须为合法 IP/CIDR（支持 IPv4/IPv6），长度 [1,400]</p>
+	AddressList []*string `json:"AddressList,omitnil,omitempty" name:"AddressList"`
+}
+
+type ModifyAIGWLLMModelAPIIPRestrictionRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型 API ID</p>
+	ModelAPIId *string `json:"ModelAPIId,omitnil,omitempty" name:"ModelAPIId"`
+
+	// <p>是否启用 IP 黑白名单</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>限制类型</p><p>枚举值：</p><ul><li>whiteList： 白名单</li><li>blackList： 黑名单</li></ul>
+	RestrictionType *string `json:"RestrictionType,omitnil,omitempty" name:"RestrictionType"`
+
+	// <p>IP 或 CIDR 列表，每项须为合法 IP/CIDR（支持 IPv4/IPv6），长度 [1,400]</p>
+	AddressList []*string `json:"AddressList,omitnil,omitempty" name:"AddressList"`
+}
+
+func (r *ModifyAIGWLLMModelAPIIPRestrictionRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAIGWLLMModelAPIIPRestrictionRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ModelAPIId")
+	delete(f, "Enable")
+	delete(f, "RestrictionType")
+	delete(f, "AddressList")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAIGWLLMModelAPIIPRestrictionRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAIGWLLMModelAPIIPRestrictionResponseParams struct {
+	// <p>结果</p>
+	Result *bool `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyAIGWLLMModelAPIIPRestrictionResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyAIGWLLMModelAPIIPRestrictionResponseParams `json:"Response"`
+}
+
+func (r *ModifyAIGWLLMModelAPIIPRestrictionResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAIGWLLMModelAPIIPRestrictionResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user

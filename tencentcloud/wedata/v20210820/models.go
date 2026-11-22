@@ -28398,47 +28398,53 @@ type InstanceLogInfo struct {
 }
 
 type InstanceLogInfoOpsDto struct {
-	// 实例运行日志
+	// <p>实例运行日志</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	LogInfo *string `json:"LogInfo,omitnil,omitempty" name:"LogInfo"`
 
-	// 实例运行提交的yarn日志地址
+	// <p>实例运行提交的yarn日志地址</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	YarnLogInfo []*string `json:"YarnLogInfo,omitnil,omitempty" name:"YarnLogInfo"`
 
-	// 实例运行产生的datax日志
+	// <p>实例运行产生的datax日志</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DataLogInfo *string `json:"DataLogInfo,omitnil,omitempty" name:"DataLogInfo"`
 
-	// 第三方任务运行日志
+	// <p>第三方任务运行日志</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ThirdTaskRunLogInfo *string `json:"ThirdTaskRunLogInfo,omitnil,omitempty" name:"ThirdTaskRunLogInfo"`
 
-	// 第三方任务日志链接描述
+	// <p>第三方任务日志链接描述</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ThirdTaskLogUrlDesc *string `json:"ThirdTaskLogUrlDesc,omitnil,omitempty" name:"ThirdTaskLogUrlDesc"`
 
-	// 日志行数
+	// <p>日志行数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	LineCount *int64 `json:"LineCount,omitnil,omitempty" name:"LineCount"`
 
-	// 统一执行平台日志分页查询参数
+	// <p>统一执行平台日志分页查询参数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ExtInfo *string `json:"ExtInfo,omitnil,omitempty" name:"ExtInfo"`
 
-	// 日志分页查询，是否最后一页
+	// <p>日志分页查询，是否最后一页</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IsEnd *bool `json:"IsEnd,omitnil,omitempty" name:"IsEnd"`
 
-	// 文件大小
+	// <p>文件大小</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	FileSize *string `json:"FileSize,omitnil,omitempty" name:"FileSize"`
 
-	// 日志匹配节点信息
+	// <p>日志匹配节点信息</p>
 	MatchedBrokerIp *string `json:"MatchedBrokerIp,omitnil,omitempty" name:"MatchedBrokerIp"`
 
-	// 执行平台通用协议
+	// <p>执行平台通用协议</p>
 	ExecutionExtendedProps []*PairDto `json:"ExecutionExtendedProps,omitnil,omitempty" name:"ExecutionExtendedProps"`
+
+	// <p>日志诊断规则</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	//
+	// Deprecated: LogDiagnosisRules is deprecated.
+	LogDiagnosisRules *LogDiagnosisRules `json:"LogDiagnosisRules,omitnil,omitempty" name:"LogDiagnosisRules"`
 }
 
 type InstanceLogList struct {
@@ -30703,6 +30709,72 @@ type LogContentInfo struct {
 	// 日志所属的容器名
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ContainerName *string `json:"ContainerName,omitnil,omitempty" name:"ContainerName"`
+}
+
+type LogDiagnosisRules struct {
+	// <p>id</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>errorCode</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorCode *int64 `json:"ErrorCode,omitnil,omitempty" name:"ErrorCode"`
+
+	// <p>createTime</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>lastUpdate</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LastUpdate *string `json:"LastUpdate,omitnil,omitempty" name:"LastUpdate"`
+
+	// <p>owner</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Owner *string `json:"Owner,omitnil,omitempty" name:"Owner"`
+
+	// <p>异常概要</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorTitle *string `json:"ErrorTitle,omitnil,omitempty" name:"ErrorTitle"`
+
+	// <p>异常关键字</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorMessage *string `json:"ErrorMessage,omitnil,omitempty" name:"ErrorMessage"`
+
+	// <p>异常原因</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorReason *string `json:"ErrorReason,omitnil,omitempty" name:"ErrorReason"`
+
+	// <p>解决办法</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorSolution *string `json:"ErrorSolution,omitnil,omitempty" name:"ErrorSolution"`
+
+	// <p>展示顺序</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorOrder *string `json:"ErrorOrder,omitnil,omitempty" name:"ErrorOrder"`
+
+	// <p>例子</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorExample *string `json:"ErrorExample,omitnil,omitempty" name:"ErrorExample"`
+
+	// <p>扩展说明</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExtToolsUrl *string `json:"ExtToolsUrl,omitnil,omitempty" name:"ExtToolsUrl"`
+
+	// <p>异常级别</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorLevel *string `json:"ErrorLevel,omitnil,omitempty" name:"ErrorLevel"`
+
+	// <p>异常类型：用户/系统</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorTypeAggregation *string `json:"ErrorTypeAggregation,omitnil,omitempty" name:"ErrorTypeAggregation"`
+
+	// <p>异常系统类型</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorSystem *string `json:"ErrorSystem,omitnil,omitempty" name:"ErrorSystem"`
+
+	// <p>异常日志来源</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorLogSystem *string `json:"ErrorLogSystem,omitnil,omitempty" name:"ErrorLogSystem"`
 }
 
 type MQPackageVO struct {

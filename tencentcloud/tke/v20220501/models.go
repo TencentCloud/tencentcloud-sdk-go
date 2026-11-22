@@ -233,10 +233,13 @@ type CreateNativeNodePoolParam struct {
 	// <p>原生节点池密码</p>
 	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
 
+	// <p>原生节点池 containerd 镜像仓库定制（仅 containerd 生效）；非 containerd 节点池携带本字段会被消费侧忽略</p>
+	Registry *RegistryConfig `json:"Registry,omitnil,omitempty" name:"Registry"`
+
 	// <p>自定义镜像 ID</p>
 	CustomImage *string `json:"CustomImage,omitnil,omitempty" name:"CustomImage"`
 
-	// 原生节点池 containerd 运行时纯版本号，例如 1.7.28 或 1.7.28-tke.3。未指定或为空时使用原有 GPE 默认版本。仅对新建节点生效。
+	// <p>原生节点池 containerd 运行时纯版本号，例如 1.7.28 或 1.7.28-tke.3。未指定或为空时使用原有 GPE 默认版本。仅对新建节点生效。</p>
 	RuntimeVersion *string `json:"RuntimeVersion,omitnil,omitempty" name:"RuntimeVersion"`
 }
 
@@ -2604,6 +2607,25 @@ func (r *RebootMachinesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type RegistryConfig struct {
+	// <p>镜像加速站点列表，按 registry 维度渲染独立的 hosts.toml</p>
+	Mirrors []*RegistryMirror `json:"Mirrors,omitnil,omitempty" name:"Mirrors"`
+
+	// <p>不安全镜像仓库（跳过证书校验）</p>
+	InsecureRegistries []*string `json:"InsecureRegistries,omitnil,omitempty" name:"InsecureRegistries"`
+}
+
+type RegistryMirror struct {
+	// <p>源仓库，例如 docker.io / registry.k8s.io</p>
+	Registry *string `json:"Registry,omitnil,omitempty" name:"Registry"`
+
+	// <p>镜像加速地址列表，按顺序写入 hosts.toml</p>
+	Endpoints []*string `json:"Endpoints,omitnil,omitempty" name:"Endpoints"`
+
+	// <p>是否在 hosts.toml 中写入 override_path，为 true 时镜像 endpoints 路径不再追加 namespace 后缀</p>
+	OverridePath *bool `json:"OverridePath,omitnil,omitempty" name:"OverridePath"`
+}
+
 type RegularNodeInfo struct {
 	// 节点配置
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -3129,6 +3151,9 @@ type UpdateNativeNodePoolParam struct {
 
 	// <p>原生节点池密码</p>
 	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
+
+	// <p>节点的 containerd 镜像仓库定制（仅 containerd 运行时生效）</p>
+	Registry *RegistryConfig `json:"Registry,omitnil,omitempty" name:"Registry"`
 
 	// <p>自定义镜像 ID</p>
 	CustomImage *string `json:"CustomImage,omitnil,omitempty" name:"CustomImage"`

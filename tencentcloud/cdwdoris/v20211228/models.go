@@ -1024,6 +1024,9 @@ type CreateInstanceNewRequestParams struct {
 	// <p>缓存盘大小</p>
 	CacheDataDiskSize *int64 `json:"CacheDataDiskSize,omitnil,omitempty" name:"CacheDataDiskSize"`
 
+	// <p>缓存盘介质，仅存算分离（IsSSC=true）时有效：CLOUD_HSSD=增强型SSD，ELASTIC_REMOTE_SSD=单副本SSD</p>
+	CacheDiskType *string `json:"CacheDiskType,omitnil,omitempty" name:"CacheDiskType"`
+
 	// <p>磁盘加密</p><p>默认为0不加密，1表示加密</p>
 	DiskEncrypt *int64 `json:"DiskEncrypt,omitnil,omitempty" name:"DiskEncrypt"`
 }
@@ -1091,6 +1094,9 @@ type CreateInstanceNewRequest struct {
 	// <p>缓存盘大小</p>
 	CacheDataDiskSize *int64 `json:"CacheDataDiskSize,omitnil,omitempty" name:"CacheDataDiskSize"`
 
+	// <p>缓存盘介质，仅存算分离（IsSSC=true）时有效：CLOUD_HSSD=增强型SSD，ELASTIC_REMOTE_SSD=单副本SSD</p>
+	CacheDiskType *string `json:"CacheDiskType,omitnil,omitempty" name:"CacheDiskType"`
+
 	// <p>磁盘加密</p><p>默认为0不加密，1表示加密</p>
 	DiskEncrypt *int64 `json:"DiskEncrypt,omitnil,omitempty" name:"DiskEncrypt"`
 }
@@ -1127,6 +1133,7 @@ func (r *CreateInstanceNewRequest) FromJsonString(s string) error {
 	delete(f, "SSCCU")
 	delete(f, "CacheDiskSize")
 	delete(f, "CacheDataDiskSize")
+	delete(f, "CacheDiskType")
 	delete(f, "DiskEncrypt")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateInstanceNewRequest has unknown keys!", "")
@@ -1370,21 +1377,27 @@ func (r *DeleteBackUpDataResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteWorkloadGroupRequestParams struct {
-	// 集群id
+	// <p>集群id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 需要删除的资源组名称
+	// <p>需要删除的资源组名称</p>
 	WorkloadGroupName *string `json:"WorkloadGroupName,omitnil,omitempty" name:"WorkloadGroupName"`
+
+	// <p>资源组归属的计算组ID</p>
+	ComputeGroup *string `json:"ComputeGroup,omitnil,omitempty" name:"ComputeGroup"`
 }
 
 type DeleteWorkloadGroupRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群id
+	// <p>集群id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 需要删除的资源组名称
+	// <p>需要删除的资源组名称</p>
 	WorkloadGroupName *string `json:"WorkloadGroupName,omitnil,omitempty" name:"WorkloadGroupName"`
+
+	// <p>资源组归属的计算组ID</p>
+	ComputeGroup *string `json:"ComputeGroup,omitnil,omitempty" name:"ComputeGroup"`
 }
 
 func (r *DeleteWorkloadGroupRequest) ToJsonString() string {
@@ -1401,6 +1414,7 @@ func (r *DeleteWorkloadGroupRequest) FromJsonString(s string) error {
 	}
 	delete(f, "InstanceId")
 	delete(f, "WorkloadGroupName")
+	delete(f, "ComputeGroup")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteWorkloadGroupRequest has unknown keys!", "")
 	}
@@ -1409,7 +1423,7 @@ func (r *DeleteWorkloadGroupRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteWorkloadGroupResponseParams struct {
-	// 错误信息
+	// <p>错误信息</p>
 	ErrorMsg *string `json:"ErrorMsg,omitnil,omitempty" name:"ErrorMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -4241,6 +4255,9 @@ type DescribeWorkloadGroupResponseParams struct {
 	// <p>是否开启资源组：开启-open、关闭-close</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
+	// <p>是否需要重建</p>
+	NeedPodRebuild *bool `json:"NeedPodRebuild,omitnil,omitempty" name:"NeedPodRebuild"`
+
 	// <p>错误信息</p>
 	ErrorMsg *string `json:"ErrorMsg,omitnil,omitempty" name:"ErrorMsg"`
 
@@ -5418,21 +5435,27 @@ func (r *ModifyWorkloadGroupResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyWorkloadGroupStatusRequestParams struct {
-	// 集群id
+	// <p>集群id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 是否开启资源组：open-开启、close-关闭
+	// <p>是否开启资源组：open-开启、close-关闭</p>
 	OperationType *string `json:"OperationType,omitnil,omitempty" name:"OperationType"`
+
+	// <p>rolling_restart滚动\restart立即，存算分离开通时的Pod重建方式，默认滚动</p>
+	RestartType *string `json:"RestartType,omitnil,omitempty" name:"RestartType"`
 }
 
 type ModifyWorkloadGroupStatusRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群id
+	// <p>集群id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 是否开启资源组：open-开启、close-关闭
+	// <p>是否开启资源组：open-开启、close-关闭</p>
 	OperationType *string `json:"OperationType,omitnil,omitempty" name:"OperationType"`
+
+	// <p>rolling_restart滚动\restart立即，存算分离开通时的Pod重建方式，默认滚动</p>
+	RestartType *string `json:"RestartType,omitnil,omitempty" name:"RestartType"`
 }
 
 func (r *ModifyWorkloadGroupStatusRequest) ToJsonString() string {
@@ -5449,6 +5472,7 @@ func (r *ModifyWorkloadGroupStatusRequest) FromJsonString(s string) error {
 	}
 	delete(f, "InstanceId")
 	delete(f, "OperationType")
+	delete(f, "RestartType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyWorkloadGroupStatusRequest has unknown keys!", "")
 	}
@@ -5457,7 +5481,7 @@ func (r *ModifyWorkloadGroupStatusRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyWorkloadGroupStatusResponseParams struct {
-	// 错误信息	
+	// <p>错误信息</p>
 	ErrorMsg *string `json:"ErrorMsg,omitnil,omitempty" name:"ErrorMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -6873,6 +6897,9 @@ type WorkloadGroupConfig struct {
 
 	// <p>cpu硬限制</p>
 	CpuHardLimit *string `json:"CpuHardLimit,omitnil,omitempty" name:"CpuHardLimit"`
+
+	// <p>资源组归属的计算组ID</p>
+	ComputeGroup *string `json:"ComputeGroup,omitnil,omitempty" name:"ComputeGroup"`
 
 	// <p>4.1+ 新增；默认值为 0（不预留），根据业务可设为 5/10</p>
 	MinCpuPercent *int64 `json:"MinCpuPercent,omitnil,omitempty" name:"MinCpuPercent"`

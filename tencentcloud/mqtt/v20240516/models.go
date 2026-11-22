@@ -278,62 +278,55 @@ func (r *ApplyRegistrationCodeResponse) FromJsonString(s string) error {
 }
 
 type AuthorizationPolicyItem struct {
-	// 策略规则ID
+	// <p>策略规则ID</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// MQTT集群ID
+	// <p>MQTT集群ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 策略规则名
+	// <p>策略规则名</p>
 	PolicyName *string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
-	// 规则语法版本，当前仅支持1，默认为1
+	// <p>规则语法版本，当前仅支持1，默认为1</p>
 	Version *int64 `json:"Version,omitnil,omitempty" name:"Version"`
 
-	// 策略优先级，优先级ID越小表示策略越优先检查生效。可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>策略优先级，优先级ID越小表示策略越优先检查生效。可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 
-	// 决策
-	// allow：允许符合该策略的设备的访问请求。
-	// deny：拒绝覆盖该策略的设备的访问请求。
-	// 可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>决策<br>allow：允许符合该策略的设备的访问请求。<br>deny：拒绝覆盖该策略的设备的访问请求。<br>可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Effect *string `json:"Effect,omitnil,omitempty" name:"Effect"`
 
-	// 操作
-	// connect：连接
-	// pub：发布mqtt消息
-	// sub：订阅mqtt消息
-	// 可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>操作<br>connect：连接<br>pub：发布mqtt消息<br>sub：订阅mqtt消息<br>可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Actions *string `json:"Actions,omitnil,omitempty" name:"Actions"`
 
-	// 资源，可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>资源，可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Resources *string `json:"Resources,omitnil,omitempty" name:"Resources"`
 
-	// 条件-连接设备ID，可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>条件-连接设备ID，可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	ClientId *string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
 
-	// 条件-用户名，可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>授权资源，支持函数表达式</p>
+	ResourceItems []*string `json:"ResourceItems,omitnil,omitempty" name:"ResourceItems"`
+
+	// <p>条件-用户名，可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
 
-	// 条件-客户端IP地址，可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>条件-客户端IP地址，可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 条件-服务质量，可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>条件-服务质量，可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Qos *string `json:"Qos,omitnil,omitempty" name:"Qos"`
 
-	// 条件-保留消息，可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
-	// 1：表示匹配retain消息
-	// 2：表示匹配非retain消息
-	// 3：表示匹配retain和非retain消息
+	// <p>条件-保留消息，可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。<br>1：表示匹配retain消息<br>2：表示匹配非retain消息<br>3：表示匹配retain和非retain消息</p>
 	Retain *int64 `json:"Retain,omitnil,omitempty" name:"Retain"`
 
-	// 备注，长度不超过128个字符。
+	// <p>备注，长度不超过128个字符。</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 创建时间。毫秒级时间戳 。
+	// <p>创建时间。毫秒级时间戳 。</p>
 	CreatedTime *int64 `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
-	// 更新时间。毫秒级时间戳 。
+	// <p>更新时间。毫秒级时间戳 。</p>
 	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }
 
@@ -426,113 +419,93 @@ type CaCertificateItem struct {
 
 // Predefined struct for user
 type CreateAuthorizationPolicyRequestParams struct {
-	// 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+	// <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 策略名称，不能为空，3-64个字符，支持中文、字母、数字、“-”及“_”。
+	// <p>策略名称，不能为空，3-64个字符，支持中文、字母、数字、“-”及“_”。</p>
 	PolicyName *string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
-	// 策略版本,默认为1，当前仅支持1
+	// <p>策略版本,默认为1，当前仅支持1</p>
 	PolicyVersion *int64 `json:"PolicyVersion,omitnil,omitempty" name:"PolicyVersion"`
 
-	// 策略优先级，越小越优先，不能重复，优先级ID越小表示策略越优先检查生效。可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>策略优先级，越小越优先，不能重复，优先级ID越小表示策略越优先检查生效。可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 
-	// 决策：
-	// allow：允许符合该策略的设备的访问请求。
-	// deny：拒绝覆盖该策略的设备的访问请求。
-	// 可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>决策：<br>allow：允许符合该策略的设备的访问请求。<br>deny：拒绝覆盖该策略的设备的访问请求。<br>可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Effect *string `json:"Effect,omitnil,omitempty" name:"Effect"`
 
-	// 操作,支持多选，多个操作用英文逗号隔开。可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
-	// connect：连接
-	// pub：发布
-	// sub：订阅
+	// <p>操作,支持多选，多个操作用英文逗号隔开。可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。<br>connect：连接<br>pub：发布<br>sub：订阅</p>
 	Actions *string `json:"Actions,omitnil,omitempty" name:"Actions"`
 
-	// 条件-保留消息，可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
-	// 1,匹配保留消息；
-	// 2,匹配非保留消息，
-	// 3.匹配保留和非保留消息
+	// <p>条件-保留消息，可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。<br>1,匹配保留消息；<br>2,匹配非保留消息，<br>3.匹配保留和非保留消息</p>
 	Retain *int64 `json:"Retain,omitnil,omitempty" name:"Retain"`
 
-	// 条件：服务质量
-	// 0：最多一次
-	// 1：最少一次
-	// 2：精确一次
-	// 可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>条件：服务质量<br>0：最多一次<br>1：最少一次<br>2：精确一次<br>可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Qos *string `json:"Qos,omitnil,omitempty" name:"Qos"`
 
-	// 资源，需要匹配的订阅，支持配置多条匹配规则，多个用英文逗号隔开。可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>资源，需要匹配的订阅，支持配置多条匹配规则，多个用英文逗号隔开。可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Resources *string `json:"Resources,omitnil,omitempty" name:"Resources"`
 
-	// 条件-用户名
+	// <p>条件-用户名</p>
 	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
 
-	// 条件：客户端ID，支持正则
+	// <p>条件：客户端ID，支持正则</p>
 	ClientId *string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
 
-	// 条件：客户端IP地址，支持IP或者CIDR，可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>条件：客户端IP地址，支持IP或者CIDR，可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 备注信息，最长 128 字符
+	// <p>备注信息，最长 128 字符</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>授权资源，支持函数表达式</p>
+	ResourceItems []*string `json:"ResourceItems,omitnil,omitempty" name:"ResourceItems"`
 }
 
 type CreateAuthorizationPolicyRequest struct {
 	*tchttp.BaseRequest
 	
-	// 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+	// <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 策略名称，不能为空，3-64个字符，支持中文、字母、数字、“-”及“_”。
+	// <p>策略名称，不能为空，3-64个字符，支持中文、字母、数字、“-”及“_”。</p>
 	PolicyName *string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
-	// 策略版本,默认为1，当前仅支持1
+	// <p>策略版本,默认为1，当前仅支持1</p>
 	PolicyVersion *int64 `json:"PolicyVersion,omitnil,omitempty" name:"PolicyVersion"`
 
-	// 策略优先级，越小越优先，不能重复，优先级ID越小表示策略越优先检查生效。可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>策略优先级，越小越优先，不能重复，优先级ID越小表示策略越优先检查生效。可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 
-	// 决策：
-	// allow：允许符合该策略的设备的访问请求。
-	// deny：拒绝覆盖该策略的设备的访问请求。
-	// 可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>决策：<br>allow：允许符合该策略的设备的访问请求。<br>deny：拒绝覆盖该策略的设备的访问请求。<br>可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Effect *string `json:"Effect,omitnil,omitempty" name:"Effect"`
 
-	// 操作,支持多选，多个操作用英文逗号隔开。可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
-	// connect：连接
-	// pub：发布
-	// sub：订阅
+	// <p>操作,支持多选，多个操作用英文逗号隔开。可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。<br>connect：连接<br>pub：发布<br>sub：订阅</p>
 	Actions *string `json:"Actions,omitnil,omitempty" name:"Actions"`
 
-	// 条件-保留消息，可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
-	// 1,匹配保留消息；
-	// 2,匹配非保留消息，
-	// 3.匹配保留和非保留消息
+	// <p>条件-保留消息，可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。<br>1,匹配保留消息；<br>2,匹配非保留消息，<br>3.匹配保留和非保留消息</p>
 	Retain *int64 `json:"Retain,omitnil,omitempty" name:"Retain"`
 
-	// 条件：服务质量
-	// 0：最多一次
-	// 1：最少一次
-	// 2：精确一次
-	// 可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>条件：服务质量<br>0：最多一次<br>1：最少一次<br>2：精确一次<br>可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Qos *string `json:"Qos,omitnil,omitempty" name:"Qos"`
 
-	// 资源，需要匹配的订阅，支持配置多条匹配规则，多个用英文逗号隔开。可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>资源，需要匹配的订阅，支持配置多条匹配规则，多个用英文逗号隔开。可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Resources *string `json:"Resources,omitnil,omitempty" name:"Resources"`
 
-	// 条件-用户名
+	// <p>条件-用户名</p>
 	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
 
-	// 条件：客户端ID，支持正则
+	// <p>条件：客户端ID，支持正则</p>
 	ClientId *string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
 
-	// 条件：客户端IP地址，支持IP或者CIDR，可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>条件：客户端IP地址，支持IP或者CIDR，可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 备注信息，最长 128 字符
+	// <p>备注信息，最长 128 字符</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>授权资源，支持函数表达式</p>
+	ResourceItems []*string `json:"ResourceItems,omitnil,omitempty" name:"ResourceItems"`
 }
 
 func (r *CreateAuthorizationPolicyRequest) ToJsonString() string {
@@ -560,6 +533,7 @@ func (r *CreateAuthorizationPolicyRequest) FromJsonString(s string) error {
 	delete(f, "ClientId")
 	delete(f, "Ip")
 	delete(f, "Remark")
+	delete(f, "ResourceItems")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAuthorizationPolicyRequest has unknown keys!", "")
 	}
@@ -568,10 +542,10 @@ func (r *CreateAuthorizationPolicyRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAuthorizationPolicyResponseParams struct {
-	// 集群Id
+	// <p>集群Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 策略id
+	// <p>策略id</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2525,14 +2499,14 @@ func (r *DescribeAuthenticatorResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAuthorizationPoliciesRequestParams struct {
-	// 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+	// <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type DescribeAuthorizationPoliciesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+	// <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
@@ -2557,7 +2531,7 @@ func (r *DescribeAuthorizationPoliciesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAuthorizationPoliciesResponseParams struct {
-	// 规则
+	// <p>规则</p>
 	Data []*AuthorizationPolicyItem `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -5620,115 +5594,99 @@ type MessageEnrichmentRulePriority struct {
 
 // Predefined struct for user
 type ModifyAuthorizationPolicyRequestParams struct {
-	// 授权策略ID，从 [查询授权策略](https://cloud.tencent.com/document/product/1778/111074) 接口获取
+	// <p>授权策略ID，从 <a href="https://cloud.tencent.com/document/product/1778/111074">查询授权策略</a> 接口获取</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+	// <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 策略名称，不能为空，3-64个字符，支持中文、字母、数字、“-”及“_”。
+	// <p>策略名称，不能为空，3-64个字符，支持中文、字母、数字、“-”及“_”。</p>
 	PolicyName *string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
-	// 策略版本,默认为1，当前仅支持1
+	// <p>策略版本,默认为1，当前仅支持1</p>
 	PolicyVersion *int64 `json:"PolicyVersion,omitnil,omitempty" name:"PolicyVersion"`
 
-	// 策略优先级，越小越优先，不能重复
+	// <p>策略优先级，越小越优先，不能重复</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 
-	// 决策：
-	// allow 允许
-	// deny 拒绝
+	// <p>决策：<br>allow 允许<br>deny 拒绝</p>
 	Effect *string `json:"Effect,omitnil,omitempty" name:"Effect"`
 
-	// 操作,支持多选，多个操作用英文逗号隔开。可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
-	// connect：连接
-	// pub：发布
-	// sub：订阅
+	// <p>操作,支持多选，多个操作用英文逗号隔开。可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。<br>connect：连接<br>pub：发布<br>sub：订阅</p>
 	Actions *string `json:"Actions,omitnil,omitempty" name:"Actions"`
 
-	// 资源，需要匹配的订阅，支持配置多条匹配规则，多个用英文逗号隔开。可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>资源，需要匹配的订阅，支持配置多条匹配规则，多个用英文逗号隔开。可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Resources *string `json:"Resources,omitnil,omitempty" name:"Resources"`
 
-	// 条件-用户名
+	// <p>条件-用户名</p>
 	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
 
-	// 条件-保留消息
-	// 1,匹配保留消息；
-	// 2,匹配非保留消息，
-	// 3.匹配保留和非保留消息
+	// <p>条件-保留消息<br>1,匹配保留消息；<br>2,匹配非保留消息，<br>3.匹配保留和非保留消息</p>
 	Retain *int64 `json:"Retain,omitnil,omitempty" name:"Retain"`
 
-	// 条件：客户端ID，支持正则
+	// <p>条件：客户端ID，支持正则</p>
 	ClientId *string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
 
-	// 条件：客户端IP地址，支持IP或者CIDR
+	// <p>条件：客户端IP地址，支持IP或者CIDR</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 条件：服务质量
-	// 0：最多一次
-	// 1：最少一次
-	// 2：精确一次
+	// <p>条件：服务质量<br>0：最多一次<br>1：最少一次<br>2：精确一次</p>
 	Qos *string `json:"Qos,omitnil,omitempty" name:"Qos"`
 
-	// 备注信息，最长 128 字符
+	// <p>备注信息，最长 128 字符</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>授权资源列表，支持函数表达式</p>
+	ResourceItems []*string `json:"ResourceItems,omitnil,omitempty" name:"ResourceItems"`
 }
 
 type ModifyAuthorizationPolicyRequest struct {
 	*tchttp.BaseRequest
 	
-	// 授权策略ID，从 [查询授权策略](https://cloud.tencent.com/document/product/1778/111074) 接口获取
+	// <p>授权策略ID，从 <a href="https://cloud.tencent.com/document/product/1778/111074">查询授权策略</a> 接口获取</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+	// <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 策略名称，不能为空，3-64个字符，支持中文、字母、数字、“-”及“_”。
+	// <p>策略名称，不能为空，3-64个字符，支持中文、字母、数字、“-”及“_”。</p>
 	PolicyName *string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
-	// 策略版本,默认为1，当前仅支持1
+	// <p>策略版本,默认为1，当前仅支持1</p>
 	PolicyVersion *int64 `json:"PolicyVersion,omitnil,omitempty" name:"PolicyVersion"`
 
-	// 策略优先级，越小越优先，不能重复
+	// <p>策略优先级，越小越优先，不能重复</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 
-	// 决策：
-	// allow 允许
-	// deny 拒绝
+	// <p>决策：<br>allow 允许<br>deny 拒绝</p>
 	Effect *string `json:"Effect,omitnil,omitempty" name:"Effect"`
 
-	// 操作,支持多选，多个操作用英文逗号隔开。可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
-	// connect：连接
-	// pub：发布
-	// sub：订阅
+	// <p>操作,支持多选，多个操作用英文逗号隔开。可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。<br>connect：连接<br>pub：发布<br>sub：订阅</p>
 	Actions *string `json:"Actions,omitnil,omitempty" name:"Actions"`
 
-	// 资源，需要匹配的订阅，支持配置多条匹配规则，多个用英文逗号隔开。可参考 [数据面授权策略说明](https://cloud.tencent.com/document/product/1778/109715)。
+	// <p>资源，需要匹配的订阅，支持配置多条匹配规则，多个用英文逗号隔开。可参考 <a href="https://cloud.tencent.com/document/product/1778/109715">数据面授权策略说明</a>。</p>
 	Resources *string `json:"Resources,omitnil,omitempty" name:"Resources"`
 
-	// 条件-用户名
+	// <p>条件-用户名</p>
 	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
 
-	// 条件-保留消息
-	// 1,匹配保留消息；
-	// 2,匹配非保留消息，
-	// 3.匹配保留和非保留消息
+	// <p>条件-保留消息<br>1,匹配保留消息；<br>2,匹配非保留消息，<br>3.匹配保留和非保留消息</p>
 	Retain *int64 `json:"Retain,omitnil,omitempty" name:"Retain"`
 
-	// 条件：客户端ID，支持正则
+	// <p>条件：客户端ID，支持正则</p>
 	ClientId *string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
 
-	// 条件：客户端IP地址，支持IP或者CIDR
+	// <p>条件：客户端IP地址，支持IP或者CIDR</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 条件：服务质量
-	// 0：最多一次
-	// 1：最少一次
-	// 2：精确一次
+	// <p>条件：服务质量<br>0：最多一次<br>1：最少一次<br>2：精确一次</p>
 	Qos *string `json:"Qos,omitnil,omitempty" name:"Qos"`
 
-	// 备注信息，最长 128 字符
+	// <p>备注信息，最长 128 字符</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>授权资源列表，支持函数表达式</p>
+	ResourceItems []*string `json:"ResourceItems,omitnil,omitempty" name:"ResourceItems"`
 }
 
 func (r *ModifyAuthorizationPolicyRequest) ToJsonString() string {
@@ -5757,6 +5715,7 @@ func (r *ModifyAuthorizationPolicyRequest) FromJsonString(s string) error {
 	delete(f, "Ip")
 	delete(f, "Qos")
 	delete(f, "Remark")
+	delete(f, "ResourceItems")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAuthorizationPolicyRequest has unknown keys!", "")
 	}

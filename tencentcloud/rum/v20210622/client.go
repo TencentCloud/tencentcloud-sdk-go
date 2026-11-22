@@ -8303,10 +8303,13 @@ func NewDescribeRumLogDetailsV2Response() (response *DescribeRumLogDetailsV2Resp
 //  FAILEDOPERATION_CHARGEPARAMINVALID = "FailedOperation.ChargeParamInvalid"
 //  FAILEDOPERATION_CLSCALLFAIL = "FailedOperation.ClsCallFail"
 //  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DataBaseException"
+//  FAILEDOPERATION_HISTORYNOTCOVERED = "FailedOperation.HistoryNotCovered"
 //  FAILEDOPERATION_INFRASTRUCTUREERROR = "FailedOperation.InfrastructureError"
+//  FAILEDOPERATION_INVALIDCONTEXT = "FailedOperation.InvalidContext"
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_LEGACYCURSORUNSUPPORTED = "InvalidParameter.LegacyCursorUnsupported"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
@@ -8339,10 +8342,13 @@ func (c *Client) DescribeRumLogDetailsV2(request *DescribeRumLogDetailsV2Request
 //  FAILEDOPERATION_CHARGEPARAMINVALID = "FailedOperation.ChargeParamInvalid"
 //  FAILEDOPERATION_CLSCALLFAIL = "FailedOperation.ClsCallFail"
 //  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DataBaseException"
+//  FAILEDOPERATION_HISTORYNOTCOVERED = "FailedOperation.HistoryNotCovered"
 //  FAILEDOPERATION_INFRASTRUCTUREERROR = "FailedOperation.InfrastructureError"
+//  FAILEDOPERATION_INVALIDCONTEXT = "FailedOperation.InvalidContext"
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_LEGACYCURSORUNSUPPORTED = "InvalidParameter.LegacyCursorUnsupported"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
@@ -8463,108 +8469,6 @@ func (c *Client) DescribeRumLogExportWithContext(ctx context.Context, request *D
     return
 }
 
-func NewDescribeRumLogExportV2Request() (request *DescribeRumLogExportV2Request) {
-    request = &DescribeRumLogExportV2Request{
-        BaseRequest: &tchttp.BaseRequest{},
-    }
-    
-    request.Init().WithApiInfo("rum", APIVersion, "DescribeRumLogExportV2")
-    
-    
-    return
-}
-
-func NewDescribeRumLogExportV2Response() (response *DescribeRumLogExportV2Response) {
-    response = &DescribeRumLogExportV2Response{
-        BaseResponse: &tchttp.BaseResponse{},
-    } 
-    return
-
-}
-
-// DescribeRumLogExportV2
-// 创建日志导出
-//
-// 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CHARGENOBALANCE = "FailedOperation.ChargeNoBalance"
-//  FAILEDOPERATION_CHARGENOPAYRIGHT = "FailedOperation.ChargeNoPayRight"
-//  FAILEDOPERATION_CHARGEPARAMINVALID = "FailedOperation.ChargeParamInvalid"
-//  FAILEDOPERATION_CLSCALLFAIL = "FailedOperation.ClsCallFail"
-//  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DataBaseException"
-//  FAILEDOPERATION_INFRASTRUCTUREERROR = "FailedOperation.InfrastructureError"
-//  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REGIONERROR = "RegionError"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_NOINSTANCE = "ResourceNotFound.NoInstance"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
-func (c *Client) DescribeRumLogExportV2(request *DescribeRumLogExportV2Request) (response *DescribeRumLogExportV2Response, err error) {
-    return c.DescribeRumLogExportV2WithContext(context.Background(), request)
-}
-
-// DescribeRumLogExportV2
-// 创建日志导出
-//
-// 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CHARGENOBALANCE = "FailedOperation.ChargeNoBalance"
-//  FAILEDOPERATION_CHARGENOPAYRIGHT = "FailedOperation.ChargeNoPayRight"
-//  FAILEDOPERATION_CHARGEPARAMINVALID = "FailedOperation.ChargeParamInvalid"
-//  FAILEDOPERATION_CLSCALLFAIL = "FailedOperation.ClsCallFail"
-//  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DataBaseException"
-//  FAILEDOPERATION_INFRASTRUCTUREERROR = "FailedOperation.InfrastructureError"
-//  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REGIONERROR = "RegionError"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_NOINSTANCE = "ResourceNotFound.NoInstance"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
-func (c *Client) DescribeRumLogExportV2WithContext(ctx context.Context, request *DescribeRumLogExportV2Request) (response *DescribeRumLogExportV2Response, err error) {
-    if request == nil {
-        request = NewDescribeRumLogExportV2Request()
-    }
-    c.InitBaseRequest(&request.BaseRequest, "rum", APIVersion, "DescribeRumLogExportV2")
-    
-    if c.GetCredential() == nil {
-        return nil, errors.New("DescribeRumLogExportV2 require credential")
-    }
-
-    request.SetContext(ctx)
-    
-    response = NewDescribeRumLogExportV2Response()
-    err = c.Send(request, response)
-    return
-}
-
 func NewDescribeRumLogExportsRequest() (request *DescribeRumLogExportsRequest) {
     request = &DescribeRumLogExportsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -8649,108 +8553,6 @@ func (c *Client) DescribeRumLogExportsWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewDescribeRumLogExportsResponse()
-    err = c.Send(request, response)
-    return
-}
-
-func NewDescribeRumLogExportsV2Request() (request *DescribeRumLogExportsV2Request) {
-    request = &DescribeRumLogExportsV2Request{
-        BaseRequest: &tchttp.BaseRequest{},
-    }
-    
-    request.Init().WithApiInfo("rum", APIVersion, "DescribeRumLogExportsV2")
-    
-    
-    return
-}
-
-func NewDescribeRumLogExportsV2Response() (response *DescribeRumLogExportsV2Response) {
-    response = &DescribeRumLogExportsV2Response{
-        BaseResponse: &tchttp.BaseResponse{},
-    } 
-    return
-
-}
-
-// DescribeRumLogExportsV2
-// 获取日志导出列表
-//
-// 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CHARGENOBALANCE = "FailedOperation.ChargeNoBalance"
-//  FAILEDOPERATION_CHARGENOPAYRIGHT = "FailedOperation.ChargeNoPayRight"
-//  FAILEDOPERATION_CHARGEPARAMINVALID = "FailedOperation.ChargeParamInvalid"
-//  FAILEDOPERATION_CLSCALLFAIL = "FailedOperation.ClsCallFail"
-//  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DataBaseException"
-//  FAILEDOPERATION_INFRASTRUCTUREERROR = "FailedOperation.InfrastructureError"
-//  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REGIONERROR = "RegionError"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_NOINSTANCE = "ResourceNotFound.NoInstance"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
-func (c *Client) DescribeRumLogExportsV2(request *DescribeRumLogExportsV2Request) (response *DescribeRumLogExportsV2Response, err error) {
-    return c.DescribeRumLogExportsV2WithContext(context.Background(), request)
-}
-
-// DescribeRumLogExportsV2
-// 获取日志导出列表
-//
-// 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CHARGENOBALANCE = "FailedOperation.ChargeNoBalance"
-//  FAILEDOPERATION_CHARGENOPAYRIGHT = "FailedOperation.ChargeNoPayRight"
-//  FAILEDOPERATION_CHARGEPARAMINVALID = "FailedOperation.ChargeParamInvalid"
-//  FAILEDOPERATION_CLSCALLFAIL = "FailedOperation.ClsCallFail"
-//  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DataBaseException"
-//  FAILEDOPERATION_INFRASTRUCTUREERROR = "FailedOperation.InfrastructureError"
-//  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REGIONERROR = "RegionError"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_NOINSTANCE = "ResourceNotFound.NoInstance"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
-func (c *Client) DescribeRumLogExportsV2WithContext(ctx context.Context, request *DescribeRumLogExportsV2Request) (response *DescribeRumLogExportsV2Response, err error) {
-    if request == nil {
-        request = NewDescribeRumLogExportsV2Request()
-    }
-    c.InitBaseRequest(&request.BaseRequest, "rum", APIVersion, "DescribeRumLogExportsV2")
-    
-    if c.GetCredential() == nil {
-        return nil, errors.New("DescribeRumLogExportsV2 require credential")
-    }
-
-    request.SetContext(ctx)
-    
-    response = NewDescribeRumLogExportsV2Response()
     err = c.Send(request, response)
     return
 }
@@ -8875,6 +8677,7 @@ func NewDescribeRumLogTotalV2Response() (response *DescribeRumLogTotalV2Response
 //  FAILEDOPERATION_CHARGEPARAMINVALID = "FailedOperation.ChargeParamInvalid"
 //  FAILEDOPERATION_CLSCALLFAIL = "FailedOperation.ClsCallFail"
 //  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DataBaseException"
+//  FAILEDOPERATION_HISTORYNOTCOVERED = "FailedOperation.HistoryNotCovered"
 //  FAILEDOPERATION_INFRASTRUCTUREERROR = "FailedOperation.InfrastructureError"
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"
@@ -8911,6 +8714,7 @@ func (c *Client) DescribeRumLogTotalV2(request *DescribeRumLogTotalV2Request) (r
 //  FAILEDOPERATION_CHARGEPARAMINVALID = "FailedOperation.ChargeParamInvalid"
 //  FAILEDOPERATION_CLSCALLFAIL = "FailedOperation.ClsCallFail"
 //  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DataBaseException"
+//  FAILEDOPERATION_HISTORYNOTCOVERED = "FailedOperation.HistoryNotCovered"
 //  FAILEDOPERATION_INFRASTRUCTUREERROR = "FailedOperation.InfrastructureError"
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"

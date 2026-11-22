@@ -12393,32 +12393,32 @@ func (r *DescribeProjectsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribePvListRequestParams struct {
-	// ID
+	// <p>ID</p>
 	ProjectId *int64 `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 结束时间
+	// <p>查询结束时间（必填）。</p><p>参数格式：日维度继续支持 YYYYMMDD，也支持带时区的 RFC3339。</p><p>入参限制：仅 Dimension=d 支持 RFC3339，须等于北京时间 00:00:00。</p><p>等价日期的查询结果和返回字段一致。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 开始时间
+	// <p>查询开始时间（必填）。</p><p>参数格式：日维度继续支持 YYYYMMDD，也支持带时区的 RFC3339。</p><p>入参限制：仅 Dimension=d 支持 RFC3339，须等于北京时间 00:00:00。</p><p>等价日期的查询结果和返回字段一致。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 对PV指标的查询维度。获取day：d，   获取min则不填。
+	// <p>对PV指标的查询维度。获取day：d，   获取min则不填。</p>
 	Dimension *string `json:"Dimension,omitnil,omitempty" name:"Dimension"`
 }
 
 type DescribePvListRequest struct {
 	*tchttp.BaseRequest
 	
-	// ID
+	// <p>ID</p>
 	ProjectId *int64 `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 结束时间
+	// <p>查询结束时间（必填）。</p><p>参数格式：日维度继续支持 YYYYMMDD，也支持带时区的 RFC3339。</p><p>入参限制：仅 Dimension=d 支持 RFC3339，须等于北京时间 00:00:00。</p><p>等价日期的查询结果和返回字段一致。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 开始时间
+	// <p>查询开始时间（必填）。</p><p>参数格式：日维度继续支持 YYYYMMDD，也支持带时区的 RFC3339。</p><p>入参限制：仅 Dimension=d 支持 RFC3339，须等于北京时间 00:00:00。</p><p>等价日期的查询结果和返回字段一致。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 对PV指标的查询维度。获取day：d，   获取min则不填。
+	// <p>对PV指标的查询维度。获取day：d，   获取min则不填。</p>
 	Dimension *string `json:"Dimension,omitnil,omitempty" name:"Dimension"`
 }
 
@@ -12446,7 +12446,7 @@ func (r *DescribePvListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribePvListResponseParams struct {
-	// pv列表
+	// <p>pv列表</p>
 	ProjectPvSet []*RumPvInfo `json:"ProjectPvSet,omitnil,omitempty" name:"ProjectPvSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -12931,7 +12931,7 @@ type DescribeRumGroupLogRequestParams struct {
 	// <p>排序方式  desc  asc（必填）</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// <p>开始时间（必填）</p>
+	// <p>查询开始时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
 	// <p>单次查询返回的原始日志条数，最大值为100（必填）</p>
@@ -12943,7 +12943,7 @@ type DescribeRumGroupLogRequestParams struct {
 	// <p>查询语句，参考控制台请求参数，语句长度最大为4096（必填）</p>
 	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
 
-	// <p>结束时间（必填）</p>
+	// <p>查询结束时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// <p>项目ID（必填）</p>
@@ -12959,7 +12959,7 @@ type DescribeRumGroupLogRequest struct {
 	// <p>排序方式  desc  asc（必填）</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// <p>开始时间（必填）</p>
+	// <p>查询开始时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
 	// <p>单次查询返回的原始日志条数，最大值为100（必填）</p>
@@ -12971,7 +12971,7 @@ type DescribeRumGroupLogRequest struct {
 	// <p>查询语句，参考控制台请求参数，语句长度最大为4096（必填）</p>
 	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
 
-	// <p>结束时间（必填）</p>
+	// <p>查询结束时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// <p>项目ID（必填）</p>
@@ -13143,26 +13143,32 @@ type DescribeRumLogDetailsV2RequestParams struct {
 	// <p>排序方式 desc asc</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// <p>查询日志开始时间（必填）格式为时间戳 毫秒</p>
+	// <p>Unix纳秒开始时间，包含该时刻；不猜测时间单位。</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>单次查询返回的原始日志条数，最大值为100（必填）</p>
+	// <p>CLS路径单次返回1～1000条；旧路径保留原行为。短页不表示结束，以ListOver为准。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>过滤条件，其中key与运算符(Operator)对应可选字段枚举值与示例查看文档：<a href="https://cloud.tencent.com/document/product/248/87223">日志查询相关</a></p>
 	Filter *string `json:"Filter,omitnil,omitempty" name:"Filter"`
 
-	// <p>查询日志结束时间（必填）格式为时间戳 毫秒</p>
+	// <p>Unix纳秒结束时间，不包含该时刻。</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// <p>项目ID（必填）</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// <p>上次查询的最后一个日志的时间戳</p>
+	// <p>旧游标参数已废弃，请迁移至Offset或Context。LastTime和LastRowId均为0或缺省视为未传；非零旧游标在cls下拒绝，off/window且不带新分页参数时保留旧行为。</p>
 	LastTime *int64 `json:"LastTime,omitnil,omitempty" name:"LastTime"`
 
-	// <p>上次查询的最后一个日志的rowId</p>
+	// <p>旧游标参数已废弃，请迁移至Offset或Context。LastTime和LastRowId均为0或缺省视为未传；非零旧游标在cls下拒绝，off/window且不带新分页参数时保留旧行为。</p>
 	LastRowId *int64 `json:"LastRowId,omitnil,omitempty" name:"LastRowId"`
+
+	// <p>从0开始的非负偏移量；保留缺省与显式0的差别。不能与非空Context同时使用，Context续页时删除Offset。</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>原样回传上次非空Context，续页时删除Offset，其余有效查询条件保持不变；空串视为缺省。不保证快照或重放同一页。</p>
+	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
 }
 
 type DescribeRumLogDetailsV2Request struct {
@@ -13171,26 +13177,32 @@ type DescribeRumLogDetailsV2Request struct {
 	// <p>排序方式 desc asc</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// <p>查询日志开始时间（必填）格式为时间戳 毫秒</p>
+	// <p>Unix纳秒开始时间，包含该时刻；不猜测时间单位。</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>单次查询返回的原始日志条数，最大值为100（必填）</p>
+	// <p>CLS路径单次返回1～1000条；旧路径保留原行为。短页不表示结束，以ListOver为准。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>过滤条件，其中key与运算符(Operator)对应可选字段枚举值与示例查看文档：<a href="https://cloud.tencent.com/document/product/248/87223">日志查询相关</a></p>
 	Filter *string `json:"Filter,omitnil,omitempty" name:"Filter"`
 
-	// <p>查询日志结束时间（必填）格式为时间戳 毫秒</p>
+	// <p>Unix纳秒结束时间，不包含该时刻。</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// <p>项目ID（必填）</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// <p>上次查询的最后一个日志的时间戳</p>
+	// <p>旧游标参数已废弃，请迁移至Offset或Context。LastTime和LastRowId均为0或缺省视为未传；非零旧游标在cls下拒绝，off/window且不带新分页参数时保留旧行为。</p>
 	LastTime *int64 `json:"LastTime,omitnil,omitempty" name:"LastTime"`
 
-	// <p>上次查询的最后一个日志的rowId</p>
+	// <p>旧游标参数已废弃，请迁移至Offset或Context。LastTime和LastRowId均为0或缺省视为未传；非零旧游标在cls下拒绝，off/window且不带新分页参数时保留旧行为。</p>
 	LastRowId *int64 `json:"LastRowId,omitnil,omitempty" name:"LastRowId"`
+
+	// <p>从0开始的非负偏移量；保留缺省与显式0的差别。不能与非空Context同时使用，Context续页时删除Offset。</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>原样回传上次非空Context，续页时删除Offset，其余有效查询条件保持不变；空串视为缺省。不保证快照或重放同一页。</p>
+	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
 }
 
 func (r *DescribeRumLogDetailsV2Request) ToJsonString() string {
@@ -13213,6 +13225,8 @@ func (r *DescribeRumLogDetailsV2Request) FromJsonString(s string) error {
 	delete(f, "ID")
 	delete(f, "LastTime")
 	delete(f, "LastRowId")
+	delete(f, "Offset")
+	delete(f, "Context")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeRumLogDetailsV2Request has unknown keys!", "")
 	}
@@ -13221,8 +13235,14 @@ func (r *DescribeRumLogDetailsV2Request) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRumLogDetailsV2ResponseParams struct {
-	// <p>日志明细</p>
+	// <p>日志明细JSON字符串，内部Result数组结构不变。CLS路径row_id为0，ts为毫秒精度但单位仍为纳秒，字符串字段完整。</p>
 	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// <p>CLS续读令牌；ListOver为true时为空。仅CLS路径返回，可缺省。</p>
+	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
+
+	// <p>当前条件的日志是否全部返回；预算短页不表示结束。仅CLS路径返回，可缺省。</p>
+	ListOver *bool `json:"ListOver,omitnil,omitempty" name:"ListOver"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -13246,44 +13266,44 @@ func (r *DescribeRumLogDetailsV2Response) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRumLogExportRequestParams struct {
-	// 导出标识name
+	// <p>导出标识name</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 开始时间（必填）
+	// <p>查询开始时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间格式对应同一导出范围，返回字段一致。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 查询语句，参考控制台请求参数，语句长度最大为4096（必填）
+	// <p>查询语句，参考控制台请求参数，语句长度最大为4096（必填）</p>
 	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
 
-	// 结束时间（必填）
+	// <p>查询结束时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间格式对应同一导出范围，返回字段一致。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 项目ID（必填）
+	// <p>项目ID（必填）</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// field条件
+	// <p>field条件</p>
 	Fields []*string `json:"Fields,omitnil,omitempty" name:"Fields"`
 }
 
 type DescribeRumLogExportRequest struct {
 	*tchttp.BaseRequest
 	
-	// 导出标识name
+	// <p>导出标识name</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 开始时间（必填）
+	// <p>查询开始时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间格式对应同一导出范围，返回字段一致。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 查询语句，参考控制台请求参数，语句长度最大为4096（必填）
+	// <p>查询语句，参考控制台请求参数，语句长度最大为4096（必填）</p>
 	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
 
-	// 结束时间（必填）
+	// <p>查询结束时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间格式对应同一导出范围，返回字段一致。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 项目ID（必填）
+	// <p>项目ID（必填）</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// field条件
+	// <p>field条件</p>
 	Fields []*string `json:"Fields,omitnil,omitempty" name:"Fields"`
 }
 
@@ -13313,7 +13333,7 @@ func (r *DescribeRumLogExportRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRumLogExportResponseParams struct {
-	// 返回字符串
+	// <p>返回字符串</p>
 	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -13333,98 +13353,6 @@ func (r *DescribeRumLogExportResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeRumLogExportResponse) FromJsonString(s string) error {
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
-type DescribeRumLogExportV2RequestParams struct {
-	// <p>Name（string，必填）：导出任务名称标识，需要在使用API创建导出任务时填写。此字段为后续能力扩展预留，不在查询结果中返回。</p>
-	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
-
-	// <p>查询日志开始时间(必填)</p>
-	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
-
-	// <p>过滤条件，其中key与运算符(Operator)对应可选字段枚举值与示例查看文档：<a href="https://cloud.tencent.com/document/product/248/87223">日志查询相关</a></p>
-	Filter *string `json:"Filter,omitnil,omitempty" name:"Filter"`
-
-	// <p>查询日志结束时间(必填)</p>
-	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
-
-	// <p>项目ID</p>
-	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
-
-	// <p>注意：这个字段必选，不能为空！选择要导出哪些字段的参数，对应日志的列，可查看文档：<a href="https://cloud.tencent.com/document/product/248/87223">日志查询相关</a></p><p>枚举值：</p><ul><li>level： 日志类型</li><li>url： URL</li><li>ip： 用户终端IP</li><li>version： 版本</li></ul>
-	Fields []*string `json:"Fields,omitnil,omitempty" name:"Fields"`
-}
-
-type DescribeRumLogExportV2Request struct {
-	*tchttp.BaseRequest
-	
-	// <p>Name（string，必填）：导出任务名称标识，需要在使用API创建导出任务时填写。此字段为后续能力扩展预留，不在查询结果中返回。</p>
-	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
-
-	// <p>查询日志开始时间(必填)</p>
-	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
-
-	// <p>过滤条件，其中key与运算符(Operator)对应可选字段枚举值与示例查看文档：<a href="https://cloud.tencent.com/document/product/248/87223">日志查询相关</a></p>
-	Filter *string `json:"Filter,omitnil,omitempty" name:"Filter"`
-
-	// <p>查询日志结束时间(必填)</p>
-	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
-
-	// <p>项目ID</p>
-	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
-
-	// <p>注意：这个字段必选，不能为空！选择要导出哪些字段的参数，对应日志的列，可查看文档：<a href="https://cloud.tencent.com/document/product/248/87223">日志查询相关</a></p><p>枚举值：</p><ul><li>level： 日志类型</li><li>url： URL</li><li>ip： 用户终端IP</li><li>version： 版本</li></ul>
-	Fields []*string `json:"Fields,omitnil,omitempty" name:"Fields"`
-}
-
-func (r *DescribeRumLogExportV2Request) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *DescribeRumLogExportV2Request) FromJsonString(s string) error {
-	f := make(map[string]interface{})
-	if err := json.Unmarshal([]byte(s), &f); err != nil {
-		return err
-	}
-	delete(f, "Name")
-	delete(f, "StartTime")
-	delete(f, "Filter")
-	delete(f, "EndTime")
-	delete(f, "ID")
-	delete(f, "Fields")
-	if len(f) > 0 {
-		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeRumLogExportV2Request has unknown keys!", "")
-	}
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
-type DescribeRumLogExportV2ResponseParams struct {
-	// <p>日志导出任务TaskId</p>
-	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
-
-	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
-}
-
-type DescribeRumLogExportV2Response struct {
-	*tchttp.BaseResponse
-	Response *DescribeRumLogExportV2ResponseParams `json:"Response"`
-}
-
-func (r *DescribeRumLogExportV2Response) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *DescribeRumLogExportV2Response) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -13500,122 +13428,51 @@ func (r *DescribeRumLogExportsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
-type DescribeRumLogExportsV2RequestParams struct {
-	// <p>每页返回任务数</p>
-	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
-
-	// <p>当前页码</p>
-	PageNum *int64 `json:"PageNum,omitnil,omitempty" name:"PageNum"`
-
-	// <p>项目ID</p>
-	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
-}
-
-type DescribeRumLogExportsV2Request struct {
-	*tchttp.BaseRequest
-	
-	// <p>每页返回任务数</p>
-	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
-
-	// <p>当前页码</p>
-	PageNum *int64 `json:"PageNum,omitnil,omitempty" name:"PageNum"`
-
-	// <p>项目ID</p>
-	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
-}
-
-func (r *DescribeRumLogExportsV2Request) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *DescribeRumLogExportsV2Request) FromJsonString(s string) error {
-	f := make(map[string]interface{})
-	if err := json.Unmarshal([]byte(s), &f); err != nil {
-		return err
-	}
-	delete(f, "PageSize")
-	delete(f, "PageNum")
-	delete(f, "ID")
-	if len(f) > 0 {
-		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeRumLogExportsV2Request has unknown keys!", "")
-	}
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
-type DescribeRumLogExportsV2ResponseParams struct {
-	// <p>日志导出列表</p>
-	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
-
-	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
-}
-
-type DescribeRumLogExportsV2Response struct {
-	*tchttp.BaseResponse
-	Response *DescribeRumLogExportsV2ResponseParams `json:"Response"`
-}
-
-func (r *DescribeRumLogExportsV2Response) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *DescribeRumLogExportsV2Response) FromJsonString(s string) error {
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
 type DescribeRumLogListRequestParams struct {
-	// 排序方式  desc  asc（必填）
+	// <p>排序方式  desc  asc（必填）</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// 开始时间（必填）格式为时间戳 毫秒
+	// <p>查询开始时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 单次查询返回的原始日志条数，最大值为100（必填）
+	// <p>单次查询返回的原始日志条数，最大值为100（必填）</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 页数，第几页
+	// <p>页数，第几页</p>
 	Page *int64 `json:"Page,omitnil,omitempty" name:"Page"`
 
-	// 查询语句，参考控制台请求参数，语句长度最大为4096（必填）
+	// <p>查询语句，参考控制台请求参数，语句长度最大为4096（必填）</p>
 	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
 
-	// 结束时间（必填）格式为时间戳 毫秒
+	// <p>查询结束时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 项目ID（必填）
+	// <p>项目ID（必填）</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 }
 
 type DescribeRumLogListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 排序方式  desc  asc（必填）
+	// <p>排序方式  desc  asc（必填）</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// 开始时间（必填）格式为时间戳 毫秒
+	// <p>查询开始时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 单次查询返回的原始日志条数，最大值为100（必填）
+	// <p>单次查询返回的原始日志条数，最大值为100（必填）</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 页数，第几页
+	// <p>页数，第几页</p>
 	Page *int64 `json:"Page,omitnil,omitempty" name:"Page"`
 
-	// 查询语句，参考控制台请求参数，语句长度最大为4096（必填）
+	// <p>查询语句，参考控制台请求参数，语句长度最大为4096（必填）</p>
 	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
 
-	// 结束时间（必填）格式为时间戳 毫秒
+	// <p>查询结束时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 项目ID（必填）
+	// <p>项目ID（必填）</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 }
 
@@ -13646,7 +13503,7 @@ func (r *DescribeRumLogListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRumLogListResponseParams struct {
-	// 返回字符串
+	// <p>返回字符串</p>
 	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -13674,7 +13531,7 @@ type DescribeRumLogTotalV2RequestParams struct {
 	// <p>排序方式 desc asc</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// <p>查询日志开始时间（必填）格式为时间戳 毫秒</p>
+	// <p>Unix纳秒开始时间，包含该时刻；不猜测时间单位。</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
 	// <p>单次查询返回的原始日志条数，最大值为100（必填）</p>
@@ -13683,7 +13540,7 @@ type DescribeRumLogTotalV2RequestParams struct {
 	// <p>过滤条件，其中key与运算符(Operator)对应可选字段枚举值与示例查看文档：<a href="https://cloud.tencent.com/document/product/248/87223">日志查询相关</a></p>
 	Filter *string `json:"Filter,omitnil,omitempty" name:"Filter"`
 
-	// <p>查询日志结束时间（必填）格式为时间戳 毫秒</p>
+	// <p>Unix纳秒结束时间，不包含该时刻。</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// <p>项目ID（必填）</p>
@@ -13702,7 +13559,7 @@ type DescribeRumLogTotalV2Request struct {
 	// <p>排序方式 desc asc</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// <p>查询日志开始时间（必填）格式为时间戳 毫秒</p>
+	// <p>Unix纳秒开始时间，包含该时刻；不猜测时间单位。</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
 	// <p>单次查询返回的原始日志条数，最大值为100（必填）</p>
@@ -13711,7 +13568,7 @@ type DescribeRumLogTotalV2Request struct {
 	// <p>过滤条件，其中key与运算符(Operator)对应可选字段枚举值与示例查看文档：<a href="https://cloud.tencent.com/document/product/248/87223">日志查询相关</a></p>
 	Filter *string `json:"Filter,omitnil,omitempty" name:"Filter"`
 
-	// <p>查询日志结束时间（必填）格式为时间戳 毫秒</p>
+	// <p>Unix纳秒结束时间，不包含该时刻。</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// <p>项目ID（必填）</p>
@@ -13752,7 +13609,7 @@ func (r *DescribeRumLogTotalV2Request) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRumLogTotalV2ResponseParams struct {
-	// <p>日志总量</p>
+	// <p>日志总量JSON字符串，内部Total结构不变。总量与明细为独立查询，不保证同一快照；window迁移期间总量仍走旧后端，带新分页参数的明细可走CLS。旧游标继续忽略。</p>
 	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -13777,38 +13634,38 @@ func (r *DescribeRumLogTotalV2Response) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRumStatsLogListRequestParams struct {
-	// 开始时间（必填）
+	// <p>查询开始时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 单次查询返回的原始日志条数，最大值为100（必填）
+	// <p>单次查询返回的原始日志条数，最大值为100（必填）</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 查询语句，参考控制台请求参数，语句长度最大为4096（必填）
+	// <p>查询语句，参考控制台请求参数，语句长度最大为4096（必填）</p>
 	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
 
-	// 结束时间（必填）
+	// <p>查询结束时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 项目ID（必填）
+	// <p>项目ID（必填）</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 }
 
 type DescribeRumStatsLogListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 开始时间（必填）
+	// <p>查询开始时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 单次查询返回的原始日志条数，最大值为100（必填）
+	// <p>单次查询返回的原始日志条数，最大值为100（必填）</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 查询语句，参考控制台请求参数，语句长度最大为4096（必填）
+	// <p>查询语句，参考控制台请求参数，语句长度最大为4096（必填）</p>
 	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
 
-	// 结束时间（必填）
+	// <p>查询结束时间（必填）。</p><p>参数格式：支持旧 Unix 毫秒字符串或新 RFC3339（需带时区）。</p><p>入参限制：RFC3339 最多 3 位小数秒，须对应非负毫秒。</p><p>等价时间范围的查询结果和返回字段一致。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 项目ID（必填）
+	// <p>项目ID（必填）</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 }
 
@@ -13837,7 +13694,7 @@ func (r *DescribeRumStatsLogListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRumStatsLogListResponseParams struct {
-	// 返回字符串
+	// <p>返回字符串</p>
 	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -22928,27 +22785,30 @@ type UsageTimePoint struct {
 }
 
 type Whitelist struct {
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
-	// 截止时间
+	// <p>截止时间</p>
 	Ttl *string `json:"Ttl,omitnil,omitempty" name:"Ttl"`
 
-	// 白名单自增ID
+	// <p>白名单自增ID</p>
 	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 业务唯一标识
+	// <p>业务唯一标识</p>
 	WhitelistUin *string `json:"WhitelistUin,omitnil,omitempty" name:"WhitelistUin"`
 
-	// 创建者ID
+	// <p>创建者ID</p>
 	CreateUser *string `json:"CreateUser,omitnil,omitempty" name:"CreateUser"`
 
-	// aid标识
+	// <p>aid标识</p>
 	Aid *string `json:"Aid,omitnil,omitempty" name:"Aid"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>白名单创建时刻。由原始time.Time同源生成带偏移RFC3339，旧CreateTime原值及十二小时显示格式保持；缺失原始时刻时省略本成员。</p>
+	CreateDatetime *string `json:"CreateDatetime,omitnil,omitempty" name:"CreateDatetime"`
 }

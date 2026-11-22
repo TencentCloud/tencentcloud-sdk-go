@@ -10322,6 +10322,9 @@ type VoiceCloneRequestParams struct {
 
 	// <p>拓展参数</p>
 	ExtraParams *string `json:"ExtraParams,omitnil,omitempty" name:"ExtraParams"`
+
+	// <p>试听文本</p>
+	PreviewText *string `json:"PreviewText,omitnil,omitempty" name:"PreviewText"`
 }
 
 type VoiceCloneRequest struct {
@@ -10350,6 +10353,9 @@ type VoiceCloneRequest struct {
 
 	// <p>拓展参数</p>
 	ExtraParams *string `json:"ExtraParams,omitnil,omitempty" name:"ExtraParams"`
+
+	// <p>试听文本</p>
+	PreviewText *string `json:"PreviewText,omitnil,omitempty" name:"PreviewText"`
 }
 
 func (r *VoiceCloneRequest) ToJsonString() string {
@@ -10372,6 +10378,7 @@ func (r *VoiceCloneRequest) FromJsonString(s string) error {
 	delete(f, "Model")
 	delete(f, "Language")
 	delete(f, "ExtraParams")
+	delete(f, "PreviewText")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "VoiceCloneRequest has unknown keys!", "")
 	}
@@ -10382,6 +10389,9 @@ func (r *VoiceCloneRequest) FromJsonString(s string) error {
 type VoiceCloneResponseParams struct {
 	// <p>克隆出的音色ID，可以用此id进行语音合成</p>
 	VoiceId *string `json:"VoiceId,omitnil,omitempty" name:"VoiceId"`
+
+	// <p>试听音频url,请于24小时内尽快下载</p>
+	PreviewUrl *string `json:"PreviewUrl,omitnil,omitempty" name:"PreviewUrl"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
