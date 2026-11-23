@@ -546,6 +546,9 @@ type CreateAgentSessionRequestParams struct {
 
 	// <p>指定版本 ID（可选）。非空且合法时固定使用该版本，跳过 routing_config 权重挑选；指定版本需归属同一 Agent 且未被废弃</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// <p>会话创建来源，仅用于监控统计，不参与鉴权。</p><p>page 表示页面端，adk 表示 ADK/API；不传或无法识别时统计为 unknown。</p>
+	MetricEntry *string `json:"MetricEntry,omitnil,omitempty" name:"MetricEntry"`
 }
 
 type CreateAgentSessionRequest struct {
@@ -556,6 +559,9 @@ type CreateAgentSessionRequest struct {
 
 	// <p>指定版本 ID（可选）。非空且合法时固定使用该版本，跳过 routing_config 权重挑选；指定版本需归属同一 Agent 且未被废弃</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// <p>会话创建来源，仅用于监控统计，不参与鉴权。</p><p>page 表示页面端，adk 表示 ADK/API；不传或无法识别时统计为 unknown。</p>
+	MetricEntry *string `json:"MetricEntry,omitnil,omitempty" name:"MetricEntry"`
 }
 
 func (r *CreateAgentSessionRequest) ToJsonString() string {
@@ -572,6 +578,7 @@ func (r *CreateAgentSessionRequest) FromJsonString(s string) error {
 	}
 	delete(f, "AgentId")
 	delete(f, "VersionId")
+	delete(f, "MetricEntry")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAgentSessionRequest has unknown keys!", "")
 	}
@@ -1068,12 +1075,21 @@ func (r *DeleteScheduledTaskResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteSessionArtifactListRequestParams struct {
+	// <p>会话ID</p>
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
+	// <p>需要删除的物料ID集合</p>
+	ArtifactIds []*string `json:"ArtifactIds,omitnil,omitempty" name:"ArtifactIds"`
 }
 
 type DeleteSessionArtifactListRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>会话ID</p>
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// <p>需要删除的物料ID集合</p>
+	ArtifactIds []*string `json:"ArtifactIds,omitnil,omitempty" name:"ArtifactIds"`
 }
 
 func (r *DeleteSessionArtifactListRequest) ToJsonString() string {
@@ -1088,7 +1104,8 @@ func (r *DeleteSessionArtifactListRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "SessionId")
+	delete(f, "ArtifactIds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteSessionArtifactListRequest has unknown keys!", "")
 	}
@@ -1097,6 +1114,9 @@ func (r *DeleteSessionArtifactListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteSessionArtifactListResponseParams struct {
+	// <p>删除的物料数量</p>
+	DeletedCount *int64 `json:"DeletedCount,omitnil,omitempty" name:"DeletedCount"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -2589,12 +2609,21 @@ func (r *DescribeScheduledTaskResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSessionArtifactDownloadUrlRequestParams struct {
+	// <p>物料ID</p>
+	ArtifactId *string `json:"ArtifactId,omitnil,omitempty" name:"ArtifactId"`
 
+	// <p>产物过期时间</p><p>单位：s</p>
+	ExpiredSeconds *int64 `json:"ExpiredSeconds,omitnil,omitempty" name:"ExpiredSeconds"`
 }
 
 type DescribeSessionArtifactDownloadUrlRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>物料ID</p>
+	ArtifactId *string `json:"ArtifactId,omitnil,omitempty" name:"ArtifactId"`
+
+	// <p>产物过期时间</p><p>单位：s</p>
+	ExpiredSeconds *int64 `json:"ExpiredSeconds,omitnil,omitempty" name:"ExpiredSeconds"`
 }
 
 func (r *DescribeSessionArtifactDownloadUrlRequest) ToJsonString() string {
@@ -2609,7 +2638,8 @@ func (r *DescribeSessionArtifactDownloadUrlRequest) FromJsonString(s string) err
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "ArtifactId")
+	delete(f, "ExpiredSeconds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSessionArtifactDownloadUrlRequest has unknown keys!", "")
 	}
@@ -2618,6 +2648,21 @@ func (r *DescribeSessionArtifactDownloadUrlRequest) FromJsonString(s string) err
 
 // Predefined struct for user
 type DescribeSessionArtifactDownloadUrlResponseParams struct {
+	// <p>产物下载地址</p>
+	DownloadUrl *string `json:"DownloadUrl,omitnil,omitempty" name:"DownloadUrl"`
+
+	// <p>产物过期时间</p>
+	ExpiredTime *string `json:"ExpiredTime,omitnil,omitempty" name:"ExpiredTime"`
+
+	// <p>产物对应文件名</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>产物文件大小</p>
+	FileSizeBytes *int64 `json:"FileSizeBytes,omitnil,omitempty" name:"FileSizeBytes"`
+
+	// <p>文件摘要</p>
+	FileSha256 *string `json:"FileSha256,omitnil,omitempty" name:"FileSha256"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -2640,12 +2685,33 @@ func (r *DescribeSessionArtifactDownloadUrlResponse) FromJsonString(s string) er
 
 // Predefined struct for user
 type DescribeSessionArtifactListRequestParams struct {
+	// <p>会话ID</p>
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
+	// <p>偏移量，从 0 开始，默认 0（按 ID 批量查询时忽略）</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每页数量，默认 20，最大 200（按 ID 批量查询时忽略）</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>标准过滤条件：ArtifactId（精确，多值 OR，携带即按 ID 批量查询，忽略分页）/ Keyword（模糊）</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
 type DescribeSessionArtifactListRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>会话ID</p>
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// <p>偏移量，从 0 开始，默认 0（按 ID 批量查询时忽略）</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每页数量，默认 20，最大 200（按 ID 批量查询时忽略）</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>标准过滤条件：ArtifactId（精确，多值 OR，携带即按 ID 批量查询，忽略分页）/ Keyword（模糊）</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
 func (r *DescribeSessionArtifactListRequest) ToJsonString() string {
@@ -2660,7 +2726,10 @@ func (r *DescribeSessionArtifactListRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "SessionId")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "Filters")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSessionArtifactListRequest has unknown keys!", "")
 	}
@@ -2669,6 +2738,12 @@ func (r *DescribeSessionArtifactListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSessionArtifactListResponseParams struct {
+	// <p>符合条件的物料总数（按 ID 批量时为实际命中数）</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>返回的物料集合</p>
+	ArtifactSet []*SessionArtifactDetail `json:"ArtifactSet,omitnil,omitempty" name:"ArtifactSet"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -3768,6 +3843,41 @@ type ScheduledTaskSummary struct {
 	// <p>任务 Agent 配置（Prompt/Model/AgentId）</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AgentConfig *AgentConfig `json:"AgentConfig,omitnil,omitempty" name:"AgentConfig"`
+}
+
+type SessionArtifactDetail struct {
+	// <p>物料ID</p>
+	ArtifactId *string `json:"ArtifactId,omitnil,omitempty" name:"ArtifactId"`
+
+	// <p>会话ID</p>
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// <p>AgentID</p>
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// <p>文件名</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>文件沙箱内路径</p>
+	FilePath *string `json:"FilePath,omitnil,omitempty" name:"FilePath"`
+
+	// <p>文件字节数</p>
+	FileSizeBytes *int64 `json:"FileSizeBytes,omitnil,omitempty" name:"FileSizeBytes"`
+
+	// <p>文件摘要值(Sha256)</p>
+	FileSha256 *string `json:"FileSha256,omitnil,omitempty" name:"FileSha256"`
+
+	// <p>物料状态</p><p>枚举值：</p><ul><li>PENDING： 处理中</li><li>READY： 准备完毕</li><li>FAILED： 失败</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>创建时间</p><p>参数格式：RFC3339 UTC</p>
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// <p>更新时间</p><p>参数格式：RFC3339 UTC</p>
+	UploadedTime *string `json:"UploadedTime,omitnil,omitempty" name:"UploadedTime"`
+
+	// <p>过期时间</p><p>参数格式：RFC3339 UTC</p>
+	ExpiredTime *string `json:"ExpiredTime,omitnil,omitempty" name:"ExpiredTime"`
 }
 
 type SessionItem struct {

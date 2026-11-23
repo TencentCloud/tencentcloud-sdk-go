@@ -272,6 +272,7 @@ func NewCreateInvokerResponse() (response *CreateInvokerResponse) {
 //  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONFLICTONPARAMETERVALUE = "InvalidParameter.ConflictOnParameterValue"
 //  INVALIDPARAMETERVALUE_ID = "InvalidParameterValue.ID"
 //  INVALIDPARAMETERVALUE_INCONSISTENTID = "InvalidParameterValue.InconsistentID"
 //  INVALIDPARAMETERVALUE_INCONSISTENTINSTANCE = "InvalidParameterValue.InconsistentInstance"
@@ -299,6 +300,7 @@ func (c *Client) CreateInvoker(request *CreateInvokerRequest) (response *CreateI
 //  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONFLICTONPARAMETERVALUE = "InvalidParameter.ConflictOnParameterValue"
 //  INVALIDPARAMETERVALUE_ID = "InvalidParameterValue.ID"
 //  INVALIDPARAMETERVALUE_INCONSISTENTID = "InvalidParameterValue.InconsistentID"
 //  INVALIDPARAMETERVALUE_INCONSISTENTINSTANCE = "InvalidParameterValue.InconsistentInstance"
@@ -1866,6 +1868,7 @@ func NewModifyInvokerResponse() (response *ModifyInvokerResponse) {
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
 //  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_CONFLICTONPARAMETERVALUE = "InvalidParameter.ConflictOnParameterValue"
 //  INVALIDPARAMETERVALUE_ID = "InvalidParameterValue.ID"
 //  INVALIDPARAMETERVALUE_INCONSISTENTID = "InvalidParameterValue.InconsistentID"
 //  INVALIDPARAMETERVALUE_INCONSISTENTINSTANCE = "InvalidParameterValue.InconsistentInstance"
@@ -1892,6 +1895,7 @@ func (c *Client) ModifyInvoker(request *ModifyInvokerRequest) (response *ModifyI
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
 //  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_CONFLICTONPARAMETERVALUE = "InvalidParameter.ConflictOnParameterValue"
 //  INVALIDPARAMETERVALUE_ID = "InvalidParameterValue.ID"
 //  INVALIDPARAMETERVALUE_INCONSISTENTID = "InvalidParameterValue.InconsistentID"
 //  INVALIDPARAMETERVALUE_INCONSISTENTINSTANCE = "InvalidParameterValue.InconsistentInstance"

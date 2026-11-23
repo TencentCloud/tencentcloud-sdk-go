@@ -1876,61 +1876,61 @@ type CloudNativeAPIGatewayVpcConfig struct {
 }
 
 type ConfigFile struct {
-	// 配置文件id
+	// <p>配置文件id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 配置文件名称
+	// <p>配置文件名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 配置文件命名空间
+	// <p>配置文件命名空间</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 配置文件组
+	// <p>配置文件组</p>
 	Group *string `json:"Group,omitnil,omitempty" name:"Group"`
 
-	// 配置文件内容
+	// <p>配置文件内容</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 
-	// 配置文件格式
+	// <p>配置文件格式</p>
 	Format *string `json:"Format,omitnil,omitempty" name:"Format"`
 
-	// 配置文件注释
+	// <p>配置文件注释</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 配置文件状态
+	// <p>配置文件状态</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 配置文件标签数组
+	// <p>配置文件标签数组</p>
 	Tags []*ConfigFileTag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 配置文件创建时间
+	// <p>配置文件创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 配置文件创建者
+	// <p>配置文件创建者</p>
 	CreateBy *string `json:"CreateBy,omitnil,omitempty" name:"CreateBy"`
 
-	// 配置文件修改时间
+	// <p>配置文件修改时间</p>
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// 配置文件修改者
+	// <p>配置文件修改者</p>
 	ModifyBy *string `json:"ModifyBy,omitnil,omitempty" name:"ModifyBy"`
 
-	// 配置文件发布时间
+	// <p>配置文件发布时间</p>
 	ReleaseTime *string `json:"ReleaseTime,omitnil,omitempty" name:"ReleaseTime"`
 
-	// 配置文件发布者
+	// <p>配置文件发布者</p>
 	ReleaseBy *string `json:"ReleaseBy,omitnil,omitempty" name:"ReleaseBy"`
 
-	// 配置文件类型
+	// <p>配置文件类型</p>
 	ConfigFileSupportedClient *int64 `json:"ConfigFileSupportedClient,omitnil,omitempty" name:"ConfigFileSupportedClient"`
 
-	// 配置文件持久化
+	// <p>配置文件持久化</p>
 	ConfigFilePersistent *ConfigFilePersistent `json:"ConfigFilePersistent,omitnil,omitempty" name:"ConfigFilePersistent"`
 
-	// 是否开启加密算法
+	// <p>是否开启加密算法</p>
 	Encrypted *bool `json:"Encrypted,omitnil,omitempty" name:"Encrypted"`
 
-	// 加密算法
+	// <p>加密算法</p>
 	EncryptAlgo *string `json:"EncryptAlgo,omitnil,omitempty" name:"EncryptAlgo"`
 }
 
@@ -2124,64 +2124,64 @@ type ConfigFileReleaseDeletion struct {
 }
 
 type ConfigFileReleaseHistory struct {
-	// 配置文件发布历史记录id
+	// <p>配置文件发布历史记录id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 配置文件发布历史名称
+	// <p>配置文件发布历史名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 配置文件发布历史命名空间
+	// <p>配置文件发布历史命名空间</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 配置文件发布历史组
+	// <p>配置文件发布历史组</p>
 	Group *string `json:"Group,omitnil,omitempty" name:"Group"`
 
-	// 配置文件发布历史名称
+	// <p>配置文件发布历史名称</p>
 	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
 
-	// 配置文件发布历史内容
+	// <p>配置文件发布历史内容</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 
-	// 配置文件发布历史格式
+	// <p>配置文件发布历史格式</p>
 	Format *string `json:"Format,omitnil,omitempty" name:"Format"`
 
-	// 配置文件发布历史注释
+	// <p>配置文件发布历史注释</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 配置文件发布历史Md5
+	// <p>配置文件发布历史Md5</p>
 	Md5 *string `json:"Md5,omitnil,omitempty" name:"Md5"`
 
-	// 配置文件发布历史类型
+	// <p>配置文件发布历史类型</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 配置文件发布历史状态
+	// <p>配置文件发布历史状态</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 配置文件发布历史标签组
+	// <p>配置文件发布历史标签组</p>
 	Tags []*ConfigFileTag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 配置文件发布创建时间
+	// <p>配置文件发布创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 配置文件发布创建者
+	// <p>配置文件发布创建者</p>
 	CreateBy *string `json:"CreateBy,omitnil,omitempty" name:"CreateBy"`
 
-	// 配置文件发布修改时间
+	// <p>配置文件发布修改时间</p>
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// 配置文件发布修改者
+	// <p>配置文件发布修改者</p>
 	ModifyBy *string `json:"ModifyBy,omitnil,omitempty" name:"ModifyBy"`
 
-	// 发布描述
+	// <p>发布描述</p>
 	ReleaseDescription *string `json:"ReleaseDescription,omitnil,omitempty" name:"ReleaseDescription"`
 
-	// 原因，用于失败时原因展示
+	// <p>原因，用于失败时原因展示</p>
 	ReleaseReason *string `json:"ReleaseReason,omitnil,omitempty" name:"ReleaseReason"`
 
-	// 配置文件类型
+	// <p>配置文件类型</p>
 	ConfigFileSupportedClient *int64 `json:"ConfigFileSupportedClient,omitnil,omitempty" name:"ConfigFileSupportedClient"`
 
-	// 配置文件持久化
+	// <p>配置文件持久化</p>
 	ConfigFilePersistent *ConfigFilePersistent `json:"ConfigFilePersistent,omitnil,omitempty" name:"ConfigFilePersistent"`
 }
 
@@ -2194,31 +2194,31 @@ type ConfigFileTag struct {
 }
 
 type ConfigFileTemplate struct {
-	// 配置文件模板id
+	// <p>配置文件模板id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 配置文件模板名称
+	// <p>配置文件模板名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 配置文件模板内容
+	// <p>配置文件模板内容</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 
-	// 配置文件模板格式
+	// <p>配置文件模板格式</p>
 	Format *string `json:"Format,omitnil,omitempty" name:"Format"`
 
-	// 配置文件模板注释
+	// <p>配置文件模板注释</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 配置文件模板创建时间
+	// <p>配置文件模板创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 配置文件模板创建者
+	// <p>配置文件模板创建者</p>
 	CreateBy *string `json:"CreateBy,omitnil,omitempty" name:"CreateBy"`
 
-	// 配置文件模板修改时间
+	// <p>配置文件模板修改时间</p>
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// 配置文件模板修改者
+	// <p>配置文件模板修改者</p>
 	ModifyBy *string `json:"ModifyBy,omitnil,omitempty" name:"ModifyBy"`
 }
 
@@ -4816,20 +4816,20 @@ func (r *CreateGovernanceAliasResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateGovernanceInstancesRequestParams struct {
-	// tse实例id。
+	// <p>tse实例id。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 服务实例信息。
+	// <p>服务实例信息。</p>
 	GovernanceInstances []*GovernanceInstanceInput `json:"GovernanceInstances,omitnil,omitempty" name:"GovernanceInstances"`
 }
 
 type CreateGovernanceInstancesRequest struct {
 	*tchttp.BaseRequest
 	
-	// tse实例id。
+	// <p>tse实例id。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 服务实例信息。
+	// <p>服务实例信息。</p>
 	GovernanceInstances []*GovernanceInstanceInput `json:"GovernanceInstances,omitnil,omitempty" name:"GovernanceInstances"`
 }
 
@@ -4855,7 +4855,7 @@ func (r *CreateGovernanceInstancesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateGovernanceInstancesResponseParams struct {
-	// 创建是否成功。
+	// <p>创建是否成功。</p>
 	Result *bool `json:"Result,omitnil,omitempty" name:"Result"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -11525,56 +11525,56 @@ func (r *DescribeConfigFileGroupsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeConfigFileReleaseHistoriesRequestParams struct {
-	// TSE实例id
+	// <p>TSE实例id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 命名空间
+	// <p>命名空间</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 组
+	// <p>组</p>
 	Group *string `json:"Group,omitnil,omitempty" name:"Group"`
 
-	// 名称
+	// <p>名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 发布历史记录id，用于分页优化，一般指定 EndId，就不用指定 Offset，否则分页可能不连续
+	// <p>发布历史记录id，用于分页优化，一般指定 EndId，就不用指定 Offset，否则分页可能不连续</p>
 	EndId *uint64 `json:"EndId,omitnil,omitempty" name:"EndId"`
 
-	// 配置文件ID
+	// <p>配置文件ID</p>
 	ConfigFileId *string `json:"ConfigFileId,omitnil,omitempty" name:"ConfigFileId"`
 
-	// 返回数量，默认为20，最大值为100。	
+	// <p>返回数量，默认为20，最大值为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量，默认为0。	
+	// <p>偏移量，默认为0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
 type DescribeConfigFileReleaseHistoriesRequest struct {
 	*tchttp.BaseRequest
 	
-	// TSE实例id
+	// <p>TSE实例id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 命名空间
+	// <p>命名空间</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 组
+	// <p>组</p>
 	Group *string `json:"Group,omitnil,omitempty" name:"Group"`
 
-	// 名称
+	// <p>名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 发布历史记录id，用于分页优化，一般指定 EndId，就不用指定 Offset，否则分页可能不连续
+	// <p>发布历史记录id，用于分页优化，一般指定 EndId，就不用指定 Offset，否则分页可能不连续</p>
 	EndId *uint64 `json:"EndId,omitnil,omitempty" name:"EndId"`
 
-	// 配置文件ID
+	// <p>配置文件ID</p>
 	ConfigFileId *string `json:"ConfigFileId,omitnil,omitempty" name:"ConfigFileId"`
 
-	// 返回数量，默认为20，最大值为100。	
+	// <p>返回数量，默认为20，最大值为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量，默认为0。	
+	// <p>偏移量，默认为0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
@@ -11606,10 +11606,10 @@ func (r *DescribeConfigFileReleaseHistoriesRequest) FromJsonString(s string) err
 
 // Predefined struct for user
 type DescribeConfigFileReleaseHistoriesResponseParams struct {
-	// 数据总数量
+	// <p>数据总数量</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 配置文件发布历史列表
+	// <p>配置文件发布历史列表</p>
 	ConfigFileReleaseHistories []*ConfigFileReleaseHistory `json:"ConfigFileReleaseHistories,omitnil,omitempty" name:"ConfigFileReleaseHistories"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -12342,80 +12342,80 @@ func (r *DescribeGovernanceAliasesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeGovernanceInstancesRequestParams struct {
-	// 实例所在的服务名。
+	// <p>实例所在的服务名。</p>
 	Service *string `json:"Service,omitnil,omitempty" name:"Service"`
 
-	// 实例所在命名空间名。
+	// <p>实例所在命名空间名。</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// tse实例id。
+	// <p>tse实例id。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 根据实例ip过滤，多个ip使用英文逗号分隔。
+	// <p>根据实例ip过滤，多个ip使用英文逗号分隔。</p>
 	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
 
-	// 根据实例版本过滤。
+	// <p>根据实例版本过滤。</p>
 	InstanceVersion *string `json:"InstanceVersion,omitnil,omitempty" name:"InstanceVersion"`
 
-	// 根据实例协议过滤。
+	// <p>根据实例协议过滤。</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
-	// 根据实例健康状态过滤。false：表示不健康，true：表示健康。
+	// <p>根据实例健康状态过滤。false：表示不健康，true：表示健康。</p>
 	HealthStatus *bool `json:"HealthStatus,omitnil,omitempty" name:"HealthStatus"`
 
-	// 根据实例隔离状态过滤。false：表示非隔离，true：表示隔离中。
+	// <p>根据实例隔离状态过滤。false：表示非隔离，true：表示隔离中。</p>
 	Isolate *bool `json:"Isolate,omitnil,omitempty" name:"Isolate"`
 
-	// 根据元数据信息过滤。目前只支持一组元数据键值，若传了多个键值对，只会以第一个过滤。
+	// <p>根据元数据信息过滤。目前只支持一组元数据键值，若传了多个键值对，只会以第一个过滤。</p>
 	Metadatas []*Metadata `json:"Metadatas,omitnil,omitempty" name:"Metadatas"`
 
-	// 偏移量，默认为0。
+	// <p>偏移量，默认为0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 返回数量，默认为20，最大值为100。
+	// <p>返回数量，默认为20，最大值为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 地域
+	// <p>地域</p>
 	Location *Location `json:"Location,omitnil,omitempty" name:"Location"`
 }
 
 type DescribeGovernanceInstancesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例所在的服务名。
+	// <p>实例所在的服务名。</p>
 	Service *string `json:"Service,omitnil,omitempty" name:"Service"`
 
-	// 实例所在命名空间名。
+	// <p>实例所在命名空间名。</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// tse实例id。
+	// <p>tse实例id。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 根据实例ip过滤，多个ip使用英文逗号分隔。
+	// <p>根据实例ip过滤，多个ip使用英文逗号分隔。</p>
 	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
 
-	// 根据实例版本过滤。
+	// <p>根据实例版本过滤。</p>
 	InstanceVersion *string `json:"InstanceVersion,omitnil,omitempty" name:"InstanceVersion"`
 
-	// 根据实例协议过滤。
+	// <p>根据实例协议过滤。</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
-	// 根据实例健康状态过滤。false：表示不健康，true：表示健康。
+	// <p>根据实例健康状态过滤。false：表示不健康，true：表示健康。</p>
 	HealthStatus *bool `json:"HealthStatus,omitnil,omitempty" name:"HealthStatus"`
 
-	// 根据实例隔离状态过滤。false：表示非隔离，true：表示隔离中。
+	// <p>根据实例隔离状态过滤。false：表示非隔离，true：表示隔离中。</p>
 	Isolate *bool `json:"Isolate,omitnil,omitempty" name:"Isolate"`
 
-	// 根据元数据信息过滤。目前只支持一组元数据键值，若传了多个键值对，只会以第一个过滤。
+	// <p>根据元数据信息过滤。目前只支持一组元数据键值，若传了多个键值对，只会以第一个过滤。</p>
 	Metadatas []*Metadata `json:"Metadatas,omitnil,omitempty" name:"Metadatas"`
 
-	// 偏移量，默认为0。
+	// <p>偏移量，默认为0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 返回数量，默认为20，最大值为100。
+	// <p>返回数量，默认为20，最大值为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 地域
+	// <p>地域</p>
 	Location *Location `json:"Location,omitnil,omitempty" name:"Location"`
 }
 
@@ -12451,13 +12451,13 @@ func (r *DescribeGovernanceInstancesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeGovernanceInstancesResponseParams struct {
-	// 服务实例总数量。
+	// <p>服务实例总数量。</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 服务里实例列表。
+	// <p>服务里实例列表。</p>
 	Content []*GovernanceInstance `json:"Content,omitnil,omitempty" name:"Content"`
 
-	// 地域
+	// <p>地域</p>
 	Location *Location `json:"Location,omitnil,omitempty" name:"Location"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -14817,81 +14817,78 @@ type GovernanceLaneRule struct {
 }
 
 type GovernanceNamespace struct {
-	// 命名空间名称。
+	// <p>命名空间名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 命名空间描述信息。
+	// <p>命名空间描述信息。</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 创建时间。
+	// <p>创建时间。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 修改时间。
+	// <p>修改时间。</p>
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// 命名空间下总服务数据量
+	// <p>命名空间下总服务数据量</p>
 	TotalServiceCount *int64 `json:"TotalServiceCount,omitnil,omitempty" name:"TotalServiceCount"`
 
-	// 命名空间下总健康实例数量
+	// <p>命名空间下总健康实例数量</p>
 	TotalHealthInstanceCount *int64 `json:"TotalHealthInstanceCount,omitnil,omitempty" name:"TotalHealthInstanceCount"`
 
-	// 命名空间下总实例数量
+	// <p>命名空间下总实例数量</p>
 	TotalInstanceCount *int64 `json:"TotalInstanceCount,omitnil,omitempty" name:"TotalInstanceCount"`
 
-	// 命名空间ID
+	// <p>命名空间ID</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 是否可以编辑
+	// <p>是否可以编辑</p>
 	Editable *bool `json:"Editable,omitnil,omitempty" name:"Editable"`
 
-	// 可以操作此命名空间的用户ID列表
+	// <p>可以操作此命名空间的用户ID列表</p>
 	UserIds []*string `json:"UserIds,omitnil,omitempty" name:"UserIds"`
 
-	// 可以操作此命名空间的用户组ID列表
+	// <p>可以操作此命名空间的用户组ID列表</p>
 	GroupIds []*string `json:"GroupIds,omitnil,omitempty" name:"GroupIds"`
 
-	// 移除可以操作此命名空间的用户ID列表
+	// <p>移除可以操作此命名空间的用户ID列表</p>
 	RemoveUserIds []*string `json:"RemoveUserIds,omitnil,omitempty" name:"RemoveUserIds"`
 
-	// 移除可以操作此命名空间的用户组ID列表
+	// <p>移除可以操作此命名空间的用户组ID列表</p>
 	RemoveGroupIds []*string `json:"RemoveGroupIds,omitnil,omitempty" name:"RemoveGroupIds"`
 
-	// 该命名空间下的服务对哪些命名空间可见
+	// <p>该命名空间下的服务对哪些命名空间可见</p>
 	ServiceExportTo []*string `json:"ServiceExportTo,omitnil,omitempty" name:"ServiceExportTo"`
 
-	// 是否开启同步到全局注册中心	
+	// <p>是否开启同步到全局注册中心</p>
 	SyncToGlobalRegistry *bool `json:"SyncToGlobalRegistry,omitnil,omitempty" name:"SyncToGlobalRegistry"`
 
-	// 元数据
+	// <p>元数据</p>
 	Metadatas []*Metadata `json:"Metadatas,omitnil,omitempty" name:"Metadatas"`
 }
 
 type GovernanceNamespaceInput struct {
-	// 命名空间名。
+	// <p>命名空间名。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 描述信息。
+	// <p>描述信息。</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 新增的可以操作此命名空间的用户ID列表
+	// <p>新增的可以操作此命名空间的用户ID列表</p>
 	UserIds []*string `json:"UserIds,omitnil,omitempty" name:"UserIds"`
 
-	// 新增的可以操作此命名空间的用户组ID列表
+	// <p>新增的可以操作此命名空间的用户组ID列表</p>
 	GroupIds []*string `json:"GroupIds,omitnil,omitempty" name:"GroupIds"`
 
-	// 移除可以操作此命名空间的用户ID列表
+	// <p>移除可以操作此命名空间的用户ID列表</p>
 	RemoveUserIds []*string `json:"RemoveUserIds,omitnil,omitempty" name:"RemoveUserIds"`
 
-	// 移除可以操作此命名空间的用户组ID列表
+	// <p>移除可以操作此命名空间的用户组ID列表</p>
 	RemoveGroupIds []*string `json:"RemoveGroupIds,omitnil,omitempty" name:"RemoveGroupIds"`
 
-	// 该命名空间下的服务对哪些命名空间下可见，
-	// 1、为空或者不填写，表示仅当前命名空间可见
-	// 2、列表内容仅一个元素，且为字符 *，表示所有命名空间可见（包括新增）
-	// 3、列表内容为部份命名空间名称，则只对这些命名空间下可见
+	// <p>该命名空间下的服务对哪些命名空间下可见，<br>1、为空或者不填写，表示仅当前命名空间可见<br>2、列表内容仅一个元素，且为字符 *，表示所有命名空间可见（包括新增）<br>3、列表内容为部份命名空间名称，则只对这些命名空间下可见</p>
 	ServiceExportTo []*string `json:"ServiceExportTo,omitnil,omitempty" name:"ServiceExportTo"`
 
-	// 是否开启同步到全局注册中心
+	// <p>是否开启同步到全局注册中心</p>
 	SyncToGlobalRegistry *bool `json:"SyncToGlobalRegistry,omitnil,omitempty" name:"SyncToGlobalRegistry"`
 }
 
@@ -17662,20 +17659,20 @@ func (r *ModifyGovernanceAliasResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyGovernanceInstancesRequestParams struct {
-	// tse实例id。
+	// <p>tse实例id。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 服务实例信息。
+	// <p>服务实例信息。</p>
 	GovernanceInstances []*GovernanceInstanceUpdate `json:"GovernanceInstances,omitnil,omitempty" name:"GovernanceInstances"`
 }
 
 type ModifyGovernanceInstancesRequest struct {
 	*tchttp.BaseRequest
 	
-	// tse实例id。
+	// <p>tse实例id。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 服务实例信息。
+	// <p>服务实例信息。</p>
 	GovernanceInstances []*GovernanceInstanceUpdate `json:"GovernanceInstances,omitnil,omitempty" name:"GovernanceInstances"`
 }
 
@@ -17701,7 +17698,7 @@ func (r *ModifyGovernanceInstancesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyGovernanceInstancesResponseParams struct {
-	// 修改是否成功。
+	// <p>修改是否成功。</p>
 	Result *bool `json:"Result,omitnil,omitempty" name:"Result"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

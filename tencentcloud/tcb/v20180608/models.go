@@ -8096,6 +8096,16 @@ type DropIndex struct {
 	IndexName *string `json:"IndexName,omitnil,omitempty" name:"IndexName"`
 }
 
+type EipOutConfig struct {
+	// <p>是否固定 EIP</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EipFixed *string `json:"EipFixed,omitnil,omitempty" name:"EipFixed"`
+
+	// <p>EIP 列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Eips []*string `json:"Eips,omitnil,omitempty" name:"Eips"`
+}
+
 type EmailProviderConfig struct {
 	// <p>smtp配置</p>
 	SmtpConfig *EmailSmtpConfig `json:"SmtpConfig,omitnil,omitempty" name:"SmtpConfig"`
@@ -8352,6 +8362,12 @@ type EnvPkgCreditsUsage struct {
 
 	// <p>资源点按量用量</p>
 	ReportValue *float64 `json:"ReportValue,omitnil,omitempty" name:"ReportValue"`
+}
+
+type EnvironmentOut struct {
+	// <p>环境变量数组</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Variables []*Variable `json:"Variables,omitnil,omitempty" name:"Variables"`
 }
 
 // Predefined struct for user
@@ -8722,6 +8738,10 @@ type GetFunctionResponseParams struct {
 	// <p>是否使用 GPU (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
 	UseGpu *string `json:"UseGpu,omitnil,omitempty" name:"UseGpu"`
 
+	// <p>环境变量</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Environment *EnvironmentOut `json:"Environment,omitnil,omitempty" name:"Environment"`
+
 	// <p>代码校验结果 (&quot;success&quot;/&quot;failed&quot;)</p>
 	CodeResult *string `json:"CodeResult,omitnil,omitempty" name:"CodeResult"`
 
@@ -8740,12 +8760,22 @@ type GetFunctionResponseParams struct {
 	// <p>函数状态 (&quot;Active&quot;, &quot;Inactive&quot; 等)</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
+	// <p>CLS 日志集 ID</p>
+	ClsLogsetId *string `json:"ClsLogsetId,omitnil,omitempty" name:"ClsLogsetId"`
+
+	// <p>CLS Topic ID</p>
+	ClsTopicId *string `json:"ClsTopicId,omitnil,omitempty" name:"ClsTopicId"`
+
 	// <p>函数 ID</p>
 	FunctionId *string `json:"FunctionId,omitnil,omitempty" name:"FunctionId"`
 
 	// <p>标签列表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>EIP 配置</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EipConfig *EipOutConfig `json:"EipConfig,omitnil,omitempty" name:"EipConfig"`
 
 	// <p>函数类型 (&quot;HTTP&quot; 或 &quot;Event&quot;)</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
@@ -10585,6 +10615,9 @@ type ModifyPGInstanceSpecRequestParams struct {
 
 	// <p>预检</p>
 	DryRun *bool `json:"DryRun,omitnil,omitempty" name:"DryRun"`
+
+	// <p>实例Cpu 核数</p><p>取值范围：[0.1, 1024]</p><p>单位：核数</p><p>当 CpuCores 和 Cpu 共存时，优先 CpuCores 生效</p>
+	CpuCores *float64 `json:"CpuCores,omitnil,omitempty" name:"CpuCores"`
 }
 
 type ModifyPGInstanceSpecRequest struct {
@@ -10613,6 +10646,9 @@ type ModifyPGInstanceSpecRequest struct {
 
 	// <p>预检</p>
 	DryRun *bool `json:"DryRun,omitnil,omitempty" name:"DryRun"`
+
+	// <p>实例Cpu 核数</p><p>取值范围：[0.1, 1024]</p><p>单位：核数</p><p>当 CpuCores 和 Cpu 共存时，优先 CpuCores 生效</p>
+	CpuCores *float64 `json:"CpuCores,omitnil,omitempty" name:"CpuCores"`
 }
 
 func (r *ModifyPGInstanceSpecRequest) ToJsonString() string {
@@ -10635,6 +10671,7 @@ func (r *ModifyPGInstanceSpecRequest) FromJsonString(s string) error {
 	delete(f, "SwitchStartTime")
 	delete(f, "SwitchEndTime")
 	delete(f, "DryRun")
+	delete(f, "CpuCores")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyPGInstanceSpecRequest has unknown keys!", "")
 	}

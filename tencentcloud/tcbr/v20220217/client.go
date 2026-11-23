@@ -795,6 +795,60 @@ func (c *Client) DescribeServerManageTaskWithContext(ctx context.Context, reques
     return
 }
 
+func NewDescribeStableIPTaskRequest() (request *DescribeStableIPTaskRequest) {
+    request = &DescribeStableIPTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcbr", APIVersion, "DescribeStableIPTask")
+    
+    
+    return
+}
+
+func NewDescribeStableIPTaskResponse() (response *DescribeStableIPTaskResponse) {
+    response = &DescribeStableIPTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeStableIPTask
+// 本接口 DescribeStableIPTask 用于修改固定 IP 任务状态
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeStableIPTask(request *DescribeStableIPTaskRequest) (response *DescribeStableIPTaskResponse, err error) {
+    return c.DescribeStableIPTaskWithContext(context.Background(), request)
+}
+
+// DescribeStableIPTask
+// 本接口 DescribeStableIPTask 用于修改固定 IP 任务状态
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeStableIPTaskWithContext(ctx context.Context, request *DescribeStableIPTaskRequest) (response *DescribeStableIPTaskResponse, err error) {
+    if request == nil {
+        request = NewDescribeStableIPTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcbr", APIVersion, "DescribeStableIPTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeStableIPTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeStableIPTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeVersionDetailRequest() (request *DescribeVersionDetailRequest) {
     request = &DescribeVersionDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},

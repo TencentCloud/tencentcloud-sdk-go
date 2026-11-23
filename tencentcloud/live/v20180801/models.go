@@ -24091,6 +24091,81 @@ func (r *StartLiveStreamMonitorResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type StartLiveSubtitleRequestParams struct {
+	// 推流路径，与推流和播放地址中的AppName保持一致，默认为 live。
+	AppName *string `json:"AppName,omitnil,omitempty" name:"AppName"`
+
+	// 您的推流域名。
+	PushDomainName *string `json:"PushDomainName,omitnil,omitempty" name:"PushDomainName"`
+
+	// 流名称。
+	StreamName *string `json:"StreamName,omitnil,omitempty" name:"StreamName"`
+
+	// 操作人备注信息。
+	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
+}
+
+type StartLiveSubtitleRequest struct {
+	*tchttp.BaseRequest
+	
+	// 推流路径，与推流和播放地址中的AppName保持一致，默认为 live。
+	AppName *string `json:"AppName,omitnil,omitempty" name:"AppName"`
+
+	// 您的推流域名。
+	PushDomainName *string `json:"PushDomainName,omitnil,omitempty" name:"PushDomainName"`
+
+	// 流名称。
+	StreamName *string `json:"StreamName,omitnil,omitempty" name:"StreamName"`
+
+	// 操作人备注信息。
+	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
+}
+
+func (r *StartLiveSubtitleRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StartLiveSubtitleRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AppName")
+	delete(f, "PushDomainName")
+	delete(f, "StreamName")
+	delete(f, "Operator")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StartLiveSubtitleRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StartLiveSubtitleResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type StartLiveSubtitleResponse struct {
+	*tchttp.BaseResponse
+	Response *StartLiveSubtitleResponseParams `json:"Response"`
+}
+
+func (r *StartLiveSubtitleResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StartLiveSubtitleResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type StopAvatarEditingLiveRequestParams struct {
 	// <p>通道ID，通常是待编辑的直播流的源ID</p>
 	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
@@ -24506,6 +24581,81 @@ func (r *StopLiveStreamMonitorResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *StopLiveStreamMonitorResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StopLiveSubtitleRequestParams struct {
+	// 推流路径，与推流和播放地址中的AppName保持一致，默认为 live。
+	AppName *string `json:"AppName,omitnil,omitempty" name:"AppName"`
+
+	// 您的推流域名。
+	PushDomainName *string `json:"PushDomainName,omitnil,omitempty" name:"PushDomainName"`
+
+	// 流名称。
+	StreamName *string `json:"StreamName,omitnil,omitempty" name:"StreamName"`
+
+	// 操作人备注信息。
+	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
+}
+
+type StopLiveSubtitleRequest struct {
+	*tchttp.BaseRequest
+	
+	// 推流路径，与推流和播放地址中的AppName保持一致，默认为 live。
+	AppName *string `json:"AppName,omitnil,omitempty" name:"AppName"`
+
+	// 您的推流域名。
+	PushDomainName *string `json:"PushDomainName,omitnil,omitempty" name:"PushDomainName"`
+
+	// 流名称。
+	StreamName *string `json:"StreamName,omitnil,omitempty" name:"StreamName"`
+
+	// 操作人备注信息。
+	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
+}
+
+func (r *StopLiveSubtitleRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopLiveSubtitleRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AppName")
+	delete(f, "PushDomainName")
+	delete(f, "StreamName")
+	delete(f, "Operator")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StopLiveSubtitleRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StopLiveSubtitleResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type StopLiveSubtitleResponse struct {
+	*tchttp.BaseResponse
+	Response *StopLiveSubtitleResponseParams `json:"Response"`
+}
+
+func (r *StopLiveSubtitleResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopLiveSubtitleResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

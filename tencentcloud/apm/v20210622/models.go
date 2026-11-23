@@ -736,6 +736,10 @@ type ApmPrometheusRules struct {
 
 	// <p>是否追加资源属性</p>
 	AppendResourceAttributes *bool `json:"AppendResourceAttributes,omitnil,omitempty" name:"AppendResourceAttributes"`
+
+	// 实际生效的关联记录 ID（存量 0 解析为默认关联）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AssociationId *int64 `json:"AssociationId,omitnil,omitempty" name:"AssociationId"`
 }
 
 type ApmSampleConfig struct {
@@ -989,6 +993,9 @@ type CreateApmPrometheusRuleRequestParams struct {
 
 	// <p>是否追加资源属性</p>
 	AppendResourceAttributes *bool `json:"AppendResourceAttributes,omitnil,omitempty" name:"AppendResourceAttributes"`
+
+	// 归属的关联记录 ID，0 或不传表示跟随默认关联
+	AssociationId *int64 `json:"AssociationId,omitnil,omitempty" name:"AssociationId"`
 }
 
 type CreateApmPrometheusRuleRequest struct {
@@ -1011,6 +1018,9 @@ type CreateApmPrometheusRuleRequest struct {
 
 	// <p>是否追加资源属性</p>
 	AppendResourceAttributes *bool `json:"AppendResourceAttributes,omitnil,omitempty" name:"AppendResourceAttributes"`
+
+	// 归属的关联记录 ID，0 或不传表示跟随默认关联
+	AssociationId *int64 `json:"AssociationId,omitnil,omitempty" name:"AssociationId"`
 }
 
 func (r *CreateApmPrometheusRuleRequest) ToJsonString() string {
@@ -1031,6 +1041,7 @@ func (r *CreateApmPrometheusRuleRequest) FromJsonString(s string) error {
 	delete(f, "MetricNameRule")
 	delete(f, "InstanceId")
 	delete(f, "AppendResourceAttributes")
+	delete(f, "AssociationId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateApmPrometheusRuleRequest has unknown keys!", "")
 	}
@@ -1757,6 +1768,9 @@ func (r *DescribeApmInstancesResponse) FromJsonString(s string) error {
 type DescribeApmPrometheusRuleRequestParams struct {
 	// 业务系统ID
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// 按有效关联过滤，0 或不传表示不过滤
+	AssociationId *int64 `json:"AssociationId,omitnil,omitempty" name:"AssociationId"`
 }
 
 type DescribeApmPrometheusRuleRequest struct {
@@ -1764,6 +1778,9 @@ type DescribeApmPrometheusRuleRequest struct {
 	
 	// 业务系统ID
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// 按有效关联过滤，0 或不传表示不过滤
+	AssociationId *int64 `json:"AssociationId,omitnil,omitempty" name:"AssociationId"`
 }
 
 func (r *DescribeApmPrometheusRuleRequest) ToJsonString() string {
@@ -1779,6 +1796,7 @@ func (r *DescribeApmPrometheusRuleRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "InstanceId")
+	delete(f, "AssociationId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeApmPrometheusRuleRequest has unknown keys!", "")
 	}
@@ -4689,6 +4707,9 @@ type ModifyApmPrometheusRuleRequestParams struct {
 
 	// <p>是否追加资源属性</p>
 	AppendResourceAttributes *bool `json:"AppendResourceAttributes,omitnil,omitempty" name:"AppendResourceAttributes"`
+
+	// 修改归属目标 ID，0 或不传表示不改变原归属
+	AssociationId *int64 `json:"AssociationId,omitnil,omitempty" name:"AssociationId"`
 }
 
 type ModifyApmPrometheusRuleRequest struct {
@@ -4717,6 +4738,9 @@ type ModifyApmPrometheusRuleRequest struct {
 
 	// <p>是否追加资源属性</p>
 	AppendResourceAttributes *bool `json:"AppendResourceAttributes,omitnil,omitempty" name:"AppendResourceAttributes"`
+
+	// 修改归属目标 ID，0 或不传表示不改变原归属
+	AssociationId *int64 `json:"AssociationId,omitnil,omitempty" name:"AssociationId"`
 }
 
 func (r *ModifyApmPrometheusRuleRequest) ToJsonString() string {
@@ -4739,6 +4763,7 @@ func (r *ModifyApmPrometheusRuleRequest) FromJsonString(s string) error {
 	delete(f, "MetricMatchType")
 	delete(f, "MetricNameRule")
 	delete(f, "AppendResourceAttributes")
+	delete(f, "AssociationId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyApmPrometheusRuleRequest has unknown keys!", "")
 	}

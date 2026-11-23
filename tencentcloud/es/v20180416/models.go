@@ -1307,6 +1307,9 @@ type CreateInstanceRequestParams struct {
 
 	// <p>已有的云监控告警策略 ID</p>
 	AlarmPolicyIds []*string `json:"AlarmPolicyIds,omitnil,omitempty" name:"AlarmPolicyIds"`
+
+	// <p>LVM 控制台开关，0/不开，1/显式开启</p>
+	EnableLvm *int64 `json:"EnableLvm,omitnil,omitempty" name:"EnableLvm"`
 }
 
 type CreateInstanceRequest struct {
@@ -1443,6 +1446,9 @@ type CreateInstanceRequest struct {
 
 	// <p>已有的云监控告警策略 ID</p>
 	AlarmPolicyIds []*string `json:"AlarmPolicyIds,omitnil,omitempty" name:"AlarmPolicyIds"`
+
+	// <p>LVM 控制台开关，0/不开，1/显式开启</p>
+	EnableLvm *int64 `json:"EnableLvm,omitnil,omitempty" name:"EnableLvm"`
 }
 
 func (r *CreateInstanceRequest) ToJsonString() string {
@@ -1501,6 +1507,7 @@ func (r *CreateInstanceRequest) FromJsonString(s string) error {
 	delete(f, "AutoScaleDiskInfoList")
 	delete(f, "EnableKibanaPublicAccess")
 	delete(f, "AlarmPolicyIds")
+	delete(f, "EnableLvm")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateInstanceRequest has unknown keys!", "")
 	}
@@ -7021,6 +7028,12 @@ type InstanceInfo struct {
 
 	// <p>是否需要从VIP下线旧节点</p>
 	NeedOfflineOldNodesNotify *bool `json:"NeedOfflineOldNodesNotify,omitnil,omitempty" name:"NeedOfflineOldNodesNotify"`
+
+	// <p>0 未开启 / 1 已开启 / 2 切换中</p>
+	LvmStatus *int64 `json:"LvmStatus,omitnil,omitempty" name:"LvmStatus"`
+
+	// <p>仅 LvmStatus=2 时返回，值为流程id</p>
+	LvmSwitchFlowId *int64 `json:"LvmSwitchFlowId,omitnil,omitempty" name:"LvmSwitchFlowId"`
 }
 
 type InstanceLog struct {

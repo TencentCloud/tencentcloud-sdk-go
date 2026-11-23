@@ -7246,32 +7246,32 @@ func (r *CreateSecurityGroupPoliciesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateSecurityGroupRequestParams struct {
-	// 安全组名称，可任意命名，但不得超过60个字符。
+	// <p>安全组名称，可任意命名，但不得超过60个字符。</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 安全组备注，最多100个字符。
+	// <p>安全组备注，最多100个字符。</p>
 	GroupDescription *string `json:"GroupDescription,omitnil,omitempty" name:"GroupDescription"`
 
-	// 项目ID，默认0。可在<a href="https://console.cloud.tencent.com/project">控制台项目管理页面</a>查询到。
+	// <p>项目ID，默认0。可在<a href="https://console.cloud.tencent.com/project">控制台项目管理页面</a>查询到。</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 指定绑定的标签列表，例如：[{"Key": "city", "Value": "shanghai"}]。
+	// <p>指定绑定的标签列表，例如：[{&quot;Key&quot;: &quot;city&quot;, &quot;Value&quot;: &quot;shanghai&quot;}]。</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type CreateSecurityGroupRequest struct {
 	*tchttp.BaseRequest
 	
-	// 安全组名称，可任意命名，但不得超过60个字符。
+	// <p>安全组名称，可任意命名，但不得超过60个字符。</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 安全组备注，最多100个字符。
+	// <p>安全组备注，最多100个字符。</p>
 	GroupDescription *string `json:"GroupDescription,omitnil,omitempty" name:"GroupDescription"`
 
-	// 项目ID，默认0。可在<a href="https://console.cloud.tencent.com/project">控制台项目管理页面</a>查询到。
+	// <p>项目ID，默认0。可在<a href="https://console.cloud.tencent.com/project">控制台项目管理页面</a>查询到。</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 指定绑定的标签列表，例如：[{"Key": "city", "Value": "shanghai"}]。
+	// <p>指定绑定的标签列表，例如：[{&quot;Key&quot;: &quot;city&quot;, &quot;Value&quot;: &quot;shanghai&quot;}]。</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
@@ -7299,7 +7299,7 @@ func (r *CreateSecurityGroupRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateSecurityGroupResponseParams struct {
-	// 安全组对象。
+	// <p>安全组对象。</p>
 	SecurityGroup *SecurityGroup `json:"SecurityGroup,omitnil,omitempty" name:"SecurityGroup"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -7324,38 +7324,38 @@ func (r *CreateSecurityGroupResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateSecurityGroupWithPoliciesRequestParams struct {
-	// 安全组名称，可任意命名，但不得超过60个字符。
+	// <p>安全组名称，可任意命名，但不得超过60个字符。</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 安全组备注，最多100个字符。
+	// <p>安全组备注，最多100个字符。</p>
 	GroupDescription *string `json:"GroupDescription,omitnil,omitempty" name:"GroupDescription"`
 
-	// 项目ID，默认0。可在<a href="https://console.cloud.tencent.com/project">控制台项目管理页面</a>查询到。
+	// <p>项目ID，默认0。可在<a href="https://console.cloud.tencent.com/project">控制台项目管理页面</a>查询到。</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 安全组规则集合。
+	// <p>安全组规则集合。</p>
 	SecurityGroupPolicySet *SecurityGroupPolicySet `json:"SecurityGroupPolicySet,omitnil,omitempty" name:"SecurityGroupPolicySet"`
 
-	// 指定绑定的标签列表，例如：[{"Key": "city", "Value": "shanghai"}]。
+	// <p>指定绑定的标签列表，例如：[{&quot;Key&quot;: &quot;city&quot;, &quot;Value&quot;: &quot;shanghai&quot;}]。</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type CreateSecurityGroupWithPoliciesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 安全组名称，可任意命名，但不得超过60个字符。
+	// <p>安全组名称，可任意命名，但不得超过60个字符。</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 安全组备注，最多100个字符。
+	// <p>安全组备注，最多100个字符。</p>
 	GroupDescription *string `json:"GroupDescription,omitnil,omitempty" name:"GroupDescription"`
 
-	// 项目ID，默认0。可在<a href="https://console.cloud.tencent.com/project">控制台项目管理页面</a>查询到。
+	// <p>项目ID，默认0。可在<a href="https://console.cloud.tencent.com/project">控制台项目管理页面</a>查询到。</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 安全组规则集合。
+	// <p>安全组规则集合。</p>
 	SecurityGroupPolicySet *SecurityGroupPolicySet `json:"SecurityGroupPolicySet,omitnil,omitempty" name:"SecurityGroupPolicySet"`
 
-	// 指定绑定的标签列表，例如：[{"Key": "city", "Value": "shanghai"}]。
+	// <p>指定绑定的标签列表，例如：[{&quot;Key&quot;: &quot;city&quot;, &quot;Value&quot;: &quot;shanghai&quot;}]。</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
@@ -7384,7 +7384,7 @@ func (r *CreateSecurityGroupWithPoliciesRequest) FromJsonString(s string) error 
 
 // Predefined struct for user
 type CreateSecurityGroupWithPoliciesResponseParams struct {
-	// 安全组对象。
+	// <p>安全组对象。</p>
 	SecurityGroup *SecurityGroup `json:"SecurityGroup,omitnil,omitempty" name:"SecurityGroup"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -36038,29 +36038,32 @@ type RouteTableAssociation struct {
 }
 
 type SecurityGroup struct {
-	// 安全组实例ID，例如：sg-ohuuioma。
+	// <p>安全组实例ID，例如：sg-ohuuioma。</p>
 	SecurityGroupId *string `json:"SecurityGroupId,omitnil,omitempty" name:"SecurityGroupId"`
 
-	// 安全组名称，可任意命名，但不得超过60个字符。
+	// <p>安全组名称，可任意命名，但不得超过60个字符。</p>
 	SecurityGroupName *string `json:"SecurityGroupName,omitnil,omitempty" name:"SecurityGroupName"`
 
-	// 安全组备注，最多100个字符。
+	// <p>安全组备注，最多100个字符。</p>
 	SecurityGroupDesc *string `json:"SecurityGroupDesc,omitnil,omitempty" name:"SecurityGroupDesc"`
 
-	// 项目id，默认0。可在qcloud控制台项目管理页面查询到。
+	// <p>项目id，默认0。可在qcloud控制台项目管理页面查询到。</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 是否是默认安全组，默认安全组不支持删除。
+	// <p>是否是默认安全组，默认安全组不支持删除。</p>
 	IsDefault *bool `json:"IsDefault,omitnil,omitempty" name:"IsDefault"`
 
-	// 安全组创建时间。
+	// <p>安全组创建时间。</p>
 	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
-	// 标签键值对。
+	// <p>标签键值对。</p>
 	TagSet []*Tag `json:"TagSet,omitnil,omitempty" name:"TagSet"`
 
-	// 安全组更新时间。
+	// <p>安全组更新时间。</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>是否为托管安全组</p>
+	ServiceManaged *bool `json:"ServiceManaged,omitnil,omitempty" name:"ServiceManaged"`
 }
 
 type SecurityGroupAssociationStatistics struct {

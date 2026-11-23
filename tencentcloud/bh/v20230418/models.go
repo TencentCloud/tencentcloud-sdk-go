@@ -1008,69 +1008,75 @@ type ChangePwdTaskInfo struct {
 
 // Predefined struct for user
 type CheckLDAPConnectionRequestParams struct {
-	// 是否开启LDAP认证，必须为true
+	// <p>是否开启LDAP认证，必须为true</p>
 	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
 
-	// 服务器地址
+	// <p>服务器地址</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 服务端口
+	// <p>服务端口</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 是否开启SSL，false-不开启，true-开启
+	// <p>是否开启SSL，false-不开启，true-开启</p>
 	EnableSSL *bool `json:"EnableSSL,omitnil,omitempty" name:"EnableSSL"`
 
-	// Base DN
+	// <p>Base DN</p>
 	BaseDN *string `json:"BaseDN,omitnil,omitempty" name:"BaseDN"`
 
-	// 管理员账号
+	// <p>管理员账号</p>
 	AdminAccount *string `json:"AdminAccount,omitnil,omitempty" name:"AdminAccount"`
 
-	// 管理员密码
+	// <p>管理员密码</p>
 	AdminPassword *string `json:"AdminPassword,omitnil,omitempty" name:"AdminPassword"`
 
-	// 备用服务器地址
+	// <p>备用服务器地址</p>
 	IpBackup *string `json:"IpBackup,omitnil,omitempty" name:"IpBackup"`
 
-	// 网络域id
+	// <p>网络域id</p>
 	DomainId *string `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 
-	// 用户名称映射属性
+	// <p>用户名称映射属性</p>
 	AttributeUserName *string `json:"AttributeUserName,omitnil,omitempty" name:"AttributeUserName"`
+
+	// <p>堡垒机实例ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 type CheckLDAPConnectionRequest struct {
 	*tchttp.BaseRequest
 	
-	// 是否开启LDAP认证，必须为true
+	// <p>是否开启LDAP认证，必须为true</p>
 	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
 
-	// 服务器地址
+	// <p>服务器地址</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 服务端口
+	// <p>服务端口</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 是否开启SSL，false-不开启，true-开启
+	// <p>是否开启SSL，false-不开启，true-开启</p>
 	EnableSSL *bool `json:"EnableSSL,omitnil,omitempty" name:"EnableSSL"`
 
-	// Base DN
+	// <p>Base DN</p>
 	BaseDN *string `json:"BaseDN,omitnil,omitempty" name:"BaseDN"`
 
-	// 管理员账号
+	// <p>管理员账号</p>
 	AdminAccount *string `json:"AdminAccount,omitnil,omitempty" name:"AdminAccount"`
 
-	// 管理员密码
+	// <p>管理员密码</p>
 	AdminPassword *string `json:"AdminPassword,omitnil,omitempty" name:"AdminPassword"`
 
-	// 备用服务器地址
+	// <p>备用服务器地址</p>
 	IpBackup *string `json:"IpBackup,omitnil,omitempty" name:"IpBackup"`
 
-	// 网络域id
+	// <p>网络域id</p>
 	DomainId *string `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 
-	// 用户名称映射属性
+	// <p>用户名称映射属性</p>
 	AttributeUserName *string `json:"AttributeUserName,omitnil,omitempty" name:"AttributeUserName"`
+
+	// <p>堡垒机实例ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 func (r *CheckLDAPConnectionRequest) ToJsonString() string {
@@ -1095,6 +1101,7 @@ func (r *CheckLDAPConnectionRequest) FromJsonString(s string) error {
 	delete(f, "IpBackup")
 	delete(f, "DomainId")
 	delete(f, "AttributeUserName")
+	delete(f, "ResourceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CheckLDAPConnectionRequest has unknown keys!", "")
 	}
@@ -3319,16 +3326,16 @@ func (r *DeleteUsersResponse) FromJsonString(s string) error {
 }
 
 type Department struct {
-	// 部门ID
+	// <p>部门ID</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 部门名称，1 - 256个字符
+	// <p>部门名称，1 - 256个字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 部门管理员账号ID
+	// <p>部门管理员账号ID</p>
 	Managers []*string `json:"Managers,omitnil,omitempty" name:"Managers"`
 
-	// 管理员用户
+	// <p>管理员用户</p>
 	ManagerUsers []*DepartmentManagerUser `json:"ManagerUsers,omitnil,omitempty" name:"ManagerUsers"`
 }
 
@@ -4996,75 +5003,81 @@ func (r *DescribeDomainsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeLDAPUnitSetRequestParams struct {
-	// 是否开启LDAP认证，true-开启
+	// <p>是否开启LDAP认证，true-开启</p>
 	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
 
-	// 服务器地址
+	// <p>服务器地址</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 服务端口
+	// <p>服务端口</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 是否开启SSL，false-不开启，true-开启
+	// <p>是否开启SSL，false-不开启，true-开启</p>
 	EnableSSL *bool `json:"EnableSSL,omitnil,omitempty" name:"EnableSSL"`
 
-	// Base DN
+	// <p>Base DN</p>
 	BaseDN *string `json:"BaseDN,omitnil,omitempty" name:"BaseDN"`
 
-	// 管理员账号
+	// <p>管理员账号</p>
 	AdminAccount *string `json:"AdminAccount,omitnil,omitempty" name:"AdminAccount"`
 
-	// 管理员密码
+	// <p>管理员密码</p>
 	AdminPassword *string `json:"AdminPassword,omitnil,omitempty" name:"AdminPassword"`
 
-	// 用户名映射属性
+	// <p>用户名映射属性</p>
 	AttributeUserName *string `json:"AttributeUserName,omitnil,omitempty" name:"AttributeUserName"`
 
-	// 部门过滤
+	// <p>部门过滤</p>
 	AttributeUnit *string `json:"AttributeUnit,omitnil,omitempty" name:"AttributeUnit"`
 
-	// 备用服务器地址
+	// <p>备用服务器地址</p>
 	IpBackup *string `json:"IpBackup,omitnil,omitempty" name:"IpBackup"`
 
-	// 网络域Id
+	// <p>网络域Id</p>
 	DomainId *string `json:"DomainId,omitnil,omitempty" name:"DomainId"`
+
+	// <p>堡垒机实例ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 type DescribeLDAPUnitSetRequest struct {
 	*tchttp.BaseRequest
 	
-	// 是否开启LDAP认证，true-开启
+	// <p>是否开启LDAP认证，true-开启</p>
 	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
 
-	// 服务器地址
+	// <p>服务器地址</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 服务端口
+	// <p>服务端口</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 是否开启SSL，false-不开启，true-开启
+	// <p>是否开启SSL，false-不开启，true-开启</p>
 	EnableSSL *bool `json:"EnableSSL,omitnil,omitempty" name:"EnableSSL"`
 
-	// Base DN
+	// <p>Base DN</p>
 	BaseDN *string `json:"BaseDN,omitnil,omitempty" name:"BaseDN"`
 
-	// 管理员账号
+	// <p>管理员账号</p>
 	AdminAccount *string `json:"AdminAccount,omitnil,omitempty" name:"AdminAccount"`
 
-	// 管理员密码
+	// <p>管理员密码</p>
 	AdminPassword *string `json:"AdminPassword,omitnil,omitempty" name:"AdminPassword"`
 
-	// 用户名映射属性
+	// <p>用户名映射属性</p>
 	AttributeUserName *string `json:"AttributeUserName,omitnil,omitempty" name:"AttributeUserName"`
 
-	// 部门过滤
+	// <p>部门过滤</p>
 	AttributeUnit *string `json:"AttributeUnit,omitnil,omitempty" name:"AttributeUnit"`
 
-	// 备用服务器地址
+	// <p>备用服务器地址</p>
 	IpBackup *string `json:"IpBackup,omitnil,omitempty" name:"IpBackup"`
 
-	// 网络域Id
+	// <p>网络域Id</p>
 	DomainId *string `json:"DomainId,omitnil,omitempty" name:"DomainId"`
+
+	// <p>堡垒机实例ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 func (r *DescribeLDAPUnitSetRequest) ToJsonString() string {
@@ -5090,6 +5103,7 @@ func (r *DescribeLDAPUnitSetRequest) FromJsonString(s string) error {
 	delete(f, "AttributeUnit")
 	delete(f, "IpBackup")
 	delete(f, "DomainId")
+	delete(f, "ResourceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLDAPUnitSetRequest has unknown keys!", "")
 	}
@@ -5098,7 +5112,7 @@ func (r *DescribeLDAPUnitSetRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeLDAPUnitSetResponseParams struct {
-	// ou 列表
+	// <p>ou 列表</p>
 	UnitSet []*string `json:"UnitSet,omitnil,omitempty" name:"UnitSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -6840,16 +6854,16 @@ type Filter struct {
 }
 
 type Group struct {
-	// 组ID
+	// <p>组ID</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 组名称
+	// <p>组名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 所属部门信息
+	// <p>所属部门信息</p>
 	Department *Department `json:"Department,omitnil,omitempty" name:"Department"`
 
-	// 个数
+	// <p>个数</p>
 	Count *uint64 `json:"Count,omitnil,omitempty" name:"Count"`
 }
 
@@ -7036,6 +7050,9 @@ type LoginSetting struct {
 
 	// <p>运维账号单点登录开关：0-关闭，1-开启</p>
 	EnableSingleLogin *uint64 `json:"EnableSingleLogin,omitnil,omitempty" name:"EnableSingleLogin"`
+
+	// <p>主机指纹校验开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+	EnableDeviceFingerprintVerify *uint64 `json:"EnableDeviceFingerprintVerify,omitnil,omitempty" name:"EnableDeviceFingerprintVerify"`
 }
 
 // Predefined struct for user
@@ -8059,129 +8076,135 @@ func (r *ModifyDeviceResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyLDAPSettingRequestParams struct {
-	// 是否开启LDAP认证，false-不开启，true-开启
+	// <p>是否开启LDAP认证，false-不开启，true-开启</p>
 	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
 
-	// 服务器地址
+	// <p>服务器地址</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 备用服务器地址
+	// <p>备用服务器地址</p>
 	IpBackup *string `json:"IpBackup,omitnil,omitempty" name:"IpBackup"`
 
-	// 服务端口
+	// <p>服务端口</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 是否开启SSL，false-不开启，true-开启
+	// <p>是否开启SSL，false-不开启，true-开启</p>
 	EnableSSL *bool `json:"EnableSSL,omitnil,omitempty" name:"EnableSSL"`
 
-	// Base DN
+	// <p>Base DN</p>
 	BaseDN *string `json:"BaseDN,omitnil,omitempty" name:"BaseDN"`
 
-	// 管理员账号
+	// <p>管理员账号</p>
 	AdminAccount *string `json:"AdminAccount,omitnil,omitempty" name:"AdminAccount"`
 
-	// 管理员密码
+	// <p>管理员密码</p>
 	AdminPassword *string `json:"AdminPassword,omitnil,omitempty" name:"AdminPassword"`
 
-	// 用户属性
+	// <p>用户属性</p>
 	AttributeUser *string `json:"AttributeUser,omitnil,omitempty" name:"AttributeUser"`
 
-	// 用户名属性
+	// <p>用户名属性</p>
 	AttributeUserName *string `json:"AttributeUserName,omitnil,omitempty" name:"AttributeUserName"`
 
-	// 自动同步，false-不开启，true-开启
+	// <p>自动同步，false-不开启，true-开启</p>
 	AutoSync *bool `json:"AutoSync,omitnil,omitempty" name:"AutoSync"`
 
-	// 覆盖用户信息，false-不开启，true-开启
+	// <p>覆盖用户信息，false-不开启，true-开启</p>
 	Overwrite *bool `json:"Overwrite,omitnil,omitempty" name:"Overwrite"`
 
-	// 同步周期，30～60000之间的整数
+	// <p>同步周期，30～60000之间的整数</p>
 	SyncPeriod *uint64 `json:"SyncPeriod,omitnil,omitempty" name:"SyncPeriod"`
 
-	// 是否同步全部，false-不开启，true-开启
+	// <p>是否同步全部，false-不开启，true-开启</p>
 	SyncAll *bool `json:"SyncAll,omitnil,omitempty" name:"SyncAll"`
 
-	// 同步OU列表，SyncAll为false时必传
+	// <p>同步OU列表，SyncAll为false时必传</p>
 	SyncUnitSet []*string `json:"SyncUnitSet,omitnil,omitempty" name:"SyncUnitSet"`
 
-	// 组织单元属性
+	// <p>组织单元属性</p>
 	AttributeUnit *string `json:"AttributeUnit,omitnil,omitempty" name:"AttributeUnit"`
 
-	// 用户姓名属性
+	// <p>用户姓名属性</p>
 	AttributeRealName *string `json:"AttributeRealName,omitnil,omitempty" name:"AttributeRealName"`
 
-	// 手机号属性
+	// <p>手机号属性</p>
 	AttributePhone *string `json:"AttributePhone,omitnil,omitempty" name:"AttributePhone"`
 
-	// 邮箱属性
+	// <p>邮箱属性</p>
 	AttributeEmail *string `json:"AttributeEmail,omitnil,omitempty" name:"AttributeEmail"`
 
-	// 网络域Id
+	// <p>网络域Id</p>
 	DomainId *string `json:"DomainId,omitnil,omitempty" name:"DomainId"`
+
+	// <p>堡垒机实例ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 type ModifyLDAPSettingRequest struct {
 	*tchttp.BaseRequest
 	
-	// 是否开启LDAP认证，false-不开启，true-开启
+	// <p>是否开启LDAP认证，false-不开启，true-开启</p>
 	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
 
-	// 服务器地址
+	// <p>服务器地址</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 备用服务器地址
+	// <p>备用服务器地址</p>
 	IpBackup *string `json:"IpBackup,omitnil,omitempty" name:"IpBackup"`
 
-	// 服务端口
+	// <p>服务端口</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 是否开启SSL，false-不开启，true-开启
+	// <p>是否开启SSL，false-不开启，true-开启</p>
 	EnableSSL *bool `json:"EnableSSL,omitnil,omitempty" name:"EnableSSL"`
 
-	// Base DN
+	// <p>Base DN</p>
 	BaseDN *string `json:"BaseDN,omitnil,omitempty" name:"BaseDN"`
 
-	// 管理员账号
+	// <p>管理员账号</p>
 	AdminAccount *string `json:"AdminAccount,omitnil,omitempty" name:"AdminAccount"`
 
-	// 管理员密码
+	// <p>管理员密码</p>
 	AdminPassword *string `json:"AdminPassword,omitnil,omitempty" name:"AdminPassword"`
 
-	// 用户属性
+	// <p>用户属性</p>
 	AttributeUser *string `json:"AttributeUser,omitnil,omitempty" name:"AttributeUser"`
 
-	// 用户名属性
+	// <p>用户名属性</p>
 	AttributeUserName *string `json:"AttributeUserName,omitnil,omitempty" name:"AttributeUserName"`
 
-	// 自动同步，false-不开启，true-开启
+	// <p>自动同步，false-不开启，true-开启</p>
 	AutoSync *bool `json:"AutoSync,omitnil,omitempty" name:"AutoSync"`
 
-	// 覆盖用户信息，false-不开启，true-开启
+	// <p>覆盖用户信息，false-不开启，true-开启</p>
 	Overwrite *bool `json:"Overwrite,omitnil,omitempty" name:"Overwrite"`
 
-	// 同步周期，30～60000之间的整数
+	// <p>同步周期，30～60000之间的整数</p>
 	SyncPeriod *uint64 `json:"SyncPeriod,omitnil,omitempty" name:"SyncPeriod"`
 
-	// 是否同步全部，false-不开启，true-开启
+	// <p>是否同步全部，false-不开启，true-开启</p>
 	SyncAll *bool `json:"SyncAll,omitnil,omitempty" name:"SyncAll"`
 
-	// 同步OU列表，SyncAll为false时必传
+	// <p>同步OU列表，SyncAll为false时必传</p>
 	SyncUnitSet []*string `json:"SyncUnitSet,omitnil,omitempty" name:"SyncUnitSet"`
 
-	// 组织单元属性
+	// <p>组织单元属性</p>
 	AttributeUnit *string `json:"AttributeUnit,omitnil,omitempty" name:"AttributeUnit"`
 
-	// 用户姓名属性
+	// <p>用户姓名属性</p>
 	AttributeRealName *string `json:"AttributeRealName,omitnil,omitempty" name:"AttributeRealName"`
 
-	// 手机号属性
+	// <p>手机号属性</p>
 	AttributePhone *string `json:"AttributePhone,omitnil,omitempty" name:"AttributePhone"`
 
-	// 邮箱属性
+	// <p>邮箱属性</p>
 	AttributeEmail *string `json:"AttributeEmail,omitnil,omitempty" name:"AttributeEmail"`
 
-	// 网络域Id
+	// <p>网络域Id</p>
 	DomainId *string `json:"DomainId,omitnil,omitempty" name:"DomainId"`
+
+	// <p>堡垒机实例ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 func (r *ModifyLDAPSettingRequest) ToJsonString() string {
@@ -8216,6 +8239,7 @@ func (r *ModifyLDAPSettingRequest) FromJsonString(s string) error {
 	delete(f, "AttributePhone")
 	delete(f, "AttributeEmail")
 	delete(f, "DomainId")
+	delete(f, "ResourceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLDAPSettingRequest has unknown keys!", "")
 	}

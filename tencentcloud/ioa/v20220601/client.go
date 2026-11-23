@@ -964,7 +964,9 @@ func NewDescribeAccountGroupsResponse() (response *DescribeAccountGroupsResponse
 //  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
 //  INVALIDPARAMETER_REQUESTPARAM = "InvalidParameter.RequestParam"
 //  MISSINGPARAMETER_COMMONPARAM = "MissingParameter.CommonParam"
+//  REQUESTLIMITEXCEEDED_GATEWAY = "RequestLimitExceeded.Gateway"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
+//  RESOURCEUNAVAILABLE_LICENSEINVALID = "ResourceUnavailable.LicenseInvalid"
 //  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
 func (c *Client) DescribeAccountGroups(request *DescribeAccountGroupsRequest) (response *DescribeAccountGroupsResponse, err error) {
     return c.DescribeAccountGroupsWithContext(context.Background(), request)
@@ -978,7 +980,9 @@ func (c *Client) DescribeAccountGroups(request *DescribeAccountGroupsRequest) (r
 //  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
 //  INVALIDPARAMETER_REQUESTPARAM = "InvalidParameter.RequestParam"
 //  MISSINGPARAMETER_COMMONPARAM = "MissingParameter.CommonParam"
+//  REQUESTLIMITEXCEEDED_GATEWAY = "RequestLimitExceeded.Gateway"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
+//  RESOURCEUNAVAILABLE_LICENSEINVALID = "ResourceUnavailable.LicenseInvalid"
 //  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
 func (c *Client) DescribeAccountGroupsWithContext(ctx context.Context, request *DescribeAccountGroupsRequest) (response *DescribeAccountGroupsResponse, err error) {
     if request == nil {

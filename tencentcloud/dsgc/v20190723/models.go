@@ -6373,9 +6373,13 @@ type DescribeDSPACategoriesRequestParams struct {
 	DspaId *string `json:"DspaId,omitnil,omitempty" name:"DspaId"`
 
 	// 数据分类ID
+	//
+	// Deprecated: CategoryId is deprecated.
 	CategoryId *int64 `json:"CategoryId,omitnil,omitempty" name:"CategoryId"`
 
 	// 敏感数据分类名称
+	//
+	// Deprecated: Name is deprecated.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// 偏移量，默认值为0
@@ -6383,6 +6387,12 @@ type DescribeDSPACategoriesRequestParams struct {
 
 	// 返回结果集数量，默认值是10000，最大值为10000，根据该资源的个数限制条件，该资源的个数不会超过10000，所以如果不输入该字段，默认获取全量数据
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 过滤条件（Id:分类id,Name:分类名称）
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 关键字
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 }
 
 type DescribeDSPACategoriesRequest struct {
@@ -6402,6 +6412,12 @@ type DescribeDSPACategoriesRequest struct {
 
 	// 返回结果集数量，默认值是10000，最大值为10000，根据该资源的个数限制条件，该资源的个数不会超过10000，所以如果不输入该字段，默认获取全量数据
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 过滤条件（Id:分类id,Name:分类名称）
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 关键字
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 }
 
 func (r *DescribeDSPACategoriesRequest) ToJsonString() string {
@@ -6421,6 +6437,8 @@ func (r *DescribeDSPACategoriesRequest) FromJsonString(s string) error {
 	delete(f, "Name")
 	delete(f, "Offset")
 	delete(f, "Limit")
+	delete(f, "Filters")
+	delete(f, "Keyword")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDSPACategoriesRequest has unknown keys!", "")
 	}

@@ -104,12 +104,27 @@ func (r *ApplyConcurrentResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateMCPTokenRequestParams struct {
+	// <p>Token 过期时间</p><p>取值范围：[0, 2592000]</p><p>单位：秒</p><p>默认值：86400</p><p>不填的话，默认为 1 天超时；过期时间为当前时间 + 超时时间</p>
+	ExpireSeconds *int64 `json:"ExpireSeconds,omitnil,omitempty" name:"ExpireSeconds"`
 
+	// <p>Token 名称（注释）</p><p>参数格式：只支持：中英文、数字、连字符 &quot;-&quot; 的组合</p><p>长度不得超过 16 个字符</p>
+	TokenName *string `json:"TokenName,omitnil,omitempty" name:"TokenName"`
+
+	// <p>用户 Id</p><p>参数格式：只支持：字母（A-Za-z）、数字（0-9）、下划线（_）的组合</p><p>固定使用这个 UserId  来操作云渲染并发资源，长度不能超过 64 个字符</p>
+	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
 }
 
 type CreateMCPTokenRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>Token 过期时间</p><p>取值范围：[0, 2592000]</p><p>单位：秒</p><p>默认值：86400</p><p>不填的话，默认为 1 天超时；过期时间为当前时间 + 超时时间</p>
+	ExpireSeconds *int64 `json:"ExpireSeconds,omitnil,omitempty" name:"ExpireSeconds"`
+
+	// <p>Token 名称（注释）</p><p>参数格式：只支持：中英文、数字、连字符 &quot;-&quot; 的组合</p><p>长度不得超过 16 个字符</p>
+	TokenName *string `json:"TokenName,omitnil,omitempty" name:"TokenName"`
+
+	// <p>用户 Id</p><p>参数格式：只支持：字母（A-Za-z）、数字（0-9）、下划线（_）的组合</p><p>固定使用这个 UserId  来操作云渲染并发资源，长度不能超过 64 个字符</p>
+	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
 }
 
 func (r *CreateMCPTokenRequest) ToJsonString() string {
@@ -124,7 +139,9 @@ func (r *CreateMCPTokenRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "ExpireSeconds")
+	delete(f, "TokenName")
+	delete(f, "UserId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateMCPTokenRequest has unknown keys!", "")
 	}
@@ -133,6 +150,12 @@ func (r *CreateMCPTokenRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateMCPTokenResponseParams struct {
+	// <p>TokenId</p>
+	TokenId *string `json:"TokenId,omitnil,omitempty" name:"TokenId"`
+
+	// <p>MCP Token </p><p>当前值请妥善保存，后续需要使用该 Token 和 MCP Server 进行通信操作，丢失后无法再查看</p>
+	Token *string `json:"Token,omitnil,omitempty" name:"Token"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -345,12 +368,27 @@ func (r *DescribeConcurrentCountResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeMCPTokensRequestParams struct {
+	// <p>偏移量</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
+	// <p>单页数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p><p>如果传入 0 会使用默认值</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>过滤器列表</p><p>只支持 TokenId 和 TokenName 过滤，Filters 数量不能超过 10、每个 Filter 的 Values 个数不能超过 20、单个 Value 长度不能超过 64 个字符、不允许同名 Filter 出现</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
 type DescribeMCPTokensRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>偏移量</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>单页数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p><p>如果传入 0 会使用默认值</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>过滤器列表</p><p>只支持 TokenId 和 TokenName 过滤，Filters 数量不能超过 10、每个 Filter 的 Values 个数不能超过 20、单个 Value 长度不能超过 64 个字符、不允许同名 Filter 出现</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
 func (r *DescribeMCPTokensRequest) ToJsonString() string {
@@ -365,7 +403,9 @@ func (r *DescribeMCPTokensRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "Filters")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeMCPTokensRequest has unknown keys!", "")
 	}
@@ -374,6 +414,12 @@ func (r *DescribeMCPTokensRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeMCPTokensResponseParams struct {
+	// <p>Token 列表</p>
+	Tokens []*MCPTokenInfo `json:"Tokens,omitnil,omitempty" name:"Tokens"`
+
+	// <p>Token 数量</p><p>单位：个</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -448,14 +494,54 @@ func (r *DestroySessionResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type Filter struct {
+	// 过滤字段名（ApplicationId 应用Id、ApplicationName 应用名称、ApplicationRunStatus 运行状态、ApplicationUpdateStatus 更新状态）
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 过滤值集合（当过滤 Name 为 ApplicationRunStatus 时，Values 取值为 [ApplicationDeleting 应用删除中、ApplicationCreateFail 应用创建失败、ApplicationCreating 应用创建中、ApplicationRunning 正常运行、ApplicationNoConfigured 主执行程序路径未配置 ]。当过滤 Name 为 ApplicationUpdateStatus 时，Values 取值 [ApplicationUpdateCreating 版本创建中、ApplicationUpdateCreateFail 版本创建失败、ApplicationUpdateNoReleased 版本待发布、ApplicationUpdateReleased 版本发布完成、ApplicationUpdateNormal 无]）
+	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
+}
+
+type MCPTokenInfo struct {
+	// <p>TokenId</p><p>用于管理 Token 数据，可用来延长对应 Token 有效时间</p>
+	TokenId *string `json:"TokenId,omitnil,omitempty" name:"TokenId"`
+
+	// <p>Token 名称（注释）</p>
+	TokenName *string `json:"TokenName,omitnil,omitempty" name:"TokenName"`
+
+	// <p>用户 Id</p><p>固定使用这个 UserId  来操作云渲染并发资源（为空不限制）</p>
+	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
+
+	// <p>权限范围</p><p>默认值：[&quot;*&quot;]</p><p>用于指定操作权限，默认拥有全部权限</p>
+	Scopes []*string `json:"Scopes,omitnil,omitempty" name:"Scopes"`
+
+	// <p>Token 状态</p><p>枚举值：</p><ul><li>ACTIVE： 正常状态，未被吊销。不代表还在有效期内</li><li>REVOKED： 已被吊销，永久失效</li></ul><p>默认值：ACTIVE</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Token 创建时间</p>
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// <p>Token 过期时间</p>
+	ExpiresTime *string `json:"ExpiresTime,omitnil,omitempty" name:"ExpiresTime"`
+}
+
 // Predefined struct for user
 type RenewMCPTokenRequestParams struct {
+	// <p>TokenId</p>
+	TokenId *string `json:"TokenId,omitnil,omitempty" name:"TokenId"`
 
+	// <p>Token 过期时间</p><p>取值范围：[0, 2592000]</p><p>默认值：86400</p><p>单位 秒、不填的话，默认为 1 天；新的超时时间为，当前时刻 + ExpireSeconds</p>
+	ExpireSeconds *int64 `json:"ExpireSeconds,omitnil,omitempty" name:"ExpireSeconds"`
 }
 
 type RenewMCPTokenRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>TokenId</p>
+	TokenId *string `json:"TokenId,omitnil,omitempty" name:"TokenId"`
+
+	// <p>Token 过期时间</p><p>取值范围：[0, 2592000]</p><p>默认值：86400</p><p>单位 秒、不填的话，默认为 1 天；新的超时时间为，当前时刻 + ExpireSeconds</p>
+	ExpireSeconds *int64 `json:"ExpireSeconds,omitnil,omitempty" name:"ExpireSeconds"`
 }
 
 func (r *RenewMCPTokenRequest) ToJsonString() string {
@@ -470,7 +556,8 @@ func (r *RenewMCPTokenRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "TokenId")
+	delete(f, "ExpireSeconds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RenewMCPTokenRequest has unknown keys!", "")
 	}
