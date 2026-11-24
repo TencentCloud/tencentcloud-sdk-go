@@ -4838,20 +4838,20 @@ func (r *DescribeOrganizationNodesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeOrganizationRequestParams struct {
-	// 国际站：en，国内站：zh
+	// <p>国际站：en，国内站：zh</p>
 	Lang *string `json:"Lang,omitnil,omitempty" name:"Lang"`
 
-	// 可信服务产品简称。查询是否该可信服务管理员时必须指定
+	// <p>可信服务产品简称。查询是否该可信服务管理员时必须指定</p>
 	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
 }
 
 type DescribeOrganizationRequest struct {
 	*tchttp.BaseRequest
 	
-	// 国际站：en，国内站：zh
+	// <p>国际站：en，国内站：zh</p>
 	Lang *string `json:"Lang,omitnil,omitempty" name:"Lang"`
 
-	// 可信服务产品简称。查询是否该可信服务管理员时必须指定
+	// <p>可信服务产品简称。查询是否该可信服务管理员时必须指定</p>
 	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
 }
 
@@ -4877,53 +4877,59 @@ func (r *DescribeOrganizationRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeOrganizationResponseParams struct {
-	// 企业组织ID。
+	// <p>企业组织ID。</p>
 	OrgId *int64 `json:"OrgId,omitnil,omitempty" name:"OrgId"`
 
-	// 创建者UIN。
+	// <p>创建者UIN。</p>
 	HostUin *int64 `json:"HostUin,omitnil,omitempty" name:"HostUin"`
 
-	// 创建者昵称。
+	// <p>创建者昵称。</p>
 	NickName *string `json:"NickName,omitnil,omitempty" name:"NickName"`
 
-	// 企业组织类型。
+	// <p>企业组织类型。</p>
 	OrgType *int64 `json:"OrgType,omitnil,omitempty" name:"OrgType"`
 
-	// 是否组织管理员。是：true ，否：false
+	// <p>是否组织管理员。是：true ，否：false</p>
 	IsManager *bool `json:"IsManager,omitnil,omitempty" name:"IsManager"`
 
-	// 策略类型。财务管理：Financial
+	// <p>策略类型。财务管理：Financial</p>
 	OrgPolicyType *string `json:"OrgPolicyType,omitnil,omitempty" name:"OrgPolicyType"`
 
-	// 策略名。
+	// <p>策略名。</p>
 	OrgPolicyName *string `json:"OrgPolicyName,omitnil,omitempty" name:"OrgPolicyName"`
 
-	// 成员财务权限列表。
+	// <p>成员财务权限列表。</p>
 	OrgPermission []*OrgPermission `json:"OrgPermission,omitnil,omitempty" name:"OrgPermission"`
 
-	// 组织根节点ID。
+	// <p>组织根节点ID。</p>
 	RootNodeId *int64 `json:"RootNodeId,omitnil,omitempty" name:"RootNodeId"`
 
-	// 组织创建时间。
+	// <p>组织创建时间。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 成员加入时间。
+	// <p>成员加入时间。</p>
 	JoinTime *string `json:"JoinTime,omitnil,omitempty" name:"JoinTime"`
 
-	// 成员是否允许退出。允许：Allow，不允许：Denied
+	// <p>成员是否允许退出。允许：Allow，不允许：Denied</p>
 	IsAllowQuit *string `json:"IsAllowQuit,omitnil,omitempty" name:"IsAllowQuit"`
 
-	// 代付者Uin。
+	// <p>代付者Uin。</p>
 	PayUin *string `json:"PayUin,omitnil,omitempty" name:"PayUin"`
 
-	// 代付者名称。
+	// <p>代付者名称。</p>
 	PayName *string `json:"PayName,omitnil,omitempty" name:"PayName"`
 
-	// 是否可信服务管理员。是：true，否：false
+	// <p>是否可信服务管理员。是：true，否：false</p>
 	IsAssignManager *bool `json:"IsAssignManager,omitnil,omitempty" name:"IsAssignManager"`
 
-	// 是否实名主体管理员。是：true，否：false
+	// <p>是否实名主体管理员。是：true，否：false</p>
 	IsAuthManager *bool `json:"IsAuthManager,omitnil,omitempty" name:"IsAuthManager"`
+
+	// <p>创建/邀请成员时可设置的财务权限列表</p>
+	MemberPermissionOptions []*MemberPermissionOption `json:"MemberPermissionOptions,omitnil,omitempty" name:"MemberPermissionOptions"`
+
+	// <p>创建/邀请成员时的默认付费方式。</p><p>枚举值：</p><ul><li>SelfPay： 自付</li><li>BehalfPay： 代付</li></ul>
+	DefaultPayType *string `json:"DefaultPayType,omitnil,omitempty" name:"DefaultPayType"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -8941,6 +8947,23 @@ type MemberMainInfo struct {
 
 	// 成员名称
 	MemberName *string `json:"MemberName,omitnil,omitempty" name:"MemberName"`
+}
+
+type MemberPermissionOption struct {
+	// <p>权限 ID</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>权限名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>展示状态</p><p>枚举值：</p><ul><li>FIXED： 已勾选且置灰，不可修改</li><li>OPTIONAL： 正常可选</li><li>DISABLE： 置灰不可选，悬浮展示原因</li></ul><p>默认值：OPTIONAL</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>是否默认勾选</p>
+	DefaultChecked *bool `json:"DefaultChecked,omitnil,omitempty" name:"DefaultChecked"`
+
+	// <p>置灰原因码</p><p>枚举值：</p><ul><li>TransferNotAllowAdd： 资金划拨权限未命中白名单</li><li>CreditAmountsNotAllowAdd： 信用额度设置权限未命中白名单</li><li>AddDiscountInheritNotAllow： 校验不通过或异常</li></ul>
+	DisabledCode *string `json:"DisabledCode,omitnil,omitempty" name:"DisabledCode"`
 }
 
 // Predefined struct for user

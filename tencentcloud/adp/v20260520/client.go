@@ -677,6 +677,110 @@ func (c *Client) CreatePluginWithContext(ctx context.Context, request *CreatePlu
     return
 }
 
+func NewCreatePromptTemplateRequest() (request *CreatePromptTemplateRequest) {
+    request = &CreatePromptTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "CreatePromptTemplate")
+    
+    
+    return
+}
+
+func NewCreatePromptTemplateResponse() (response *CreatePromptTemplateResponse) {
+    response = &CreatePromptTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreatePromptTemplate
+// 创建提示词模板
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) CreatePromptTemplate(request *CreatePromptTemplateRequest) (response *CreatePromptTemplateResponse, err error) {
+    return c.CreatePromptTemplateWithContext(context.Background(), request)
+}
+
+// CreatePromptTemplate
+// 创建提示词模板
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) CreatePromptTemplateWithContext(ctx context.Context, request *CreatePromptTemplateRequest) (response *CreatePromptTemplateResponse, err error) {
+    if request == nil {
+        request = NewCreatePromptTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "CreatePromptTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreatePromptTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreatePromptTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreatePromptTemplateLabelRequest() (request *CreatePromptTemplateLabelRequest) {
+    request = &CreatePromptTemplateLabelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "CreatePromptTemplateLabel")
+    
+    
+    return
+}
+
+func NewCreatePromptTemplateLabelResponse() (response *CreatePromptTemplateLabelResponse) {
+    response = &CreatePromptTemplateLabelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreatePromptTemplateLabel
+// 创建提示词模板标签
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) CreatePromptTemplateLabel(request *CreatePromptTemplateLabelRequest) (response *CreatePromptTemplateLabelResponse, err error) {
+    return c.CreatePromptTemplateLabelWithContext(context.Background(), request)
+}
+
+// CreatePromptTemplateLabel
+// 创建提示词模板标签
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) CreatePromptTemplateLabelWithContext(ctx context.Context, request *CreatePromptTemplateLabelRequest) (response *CreatePromptTemplateLabelResponse, err error) {
+    if request == nil {
+        request = NewCreatePromptTemplateLabelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "CreatePromptTemplateLabel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreatePromptTemplateLabel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreatePromptTemplateLabelResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateQAGenerationTaskRequest() (request *CreateQAGenerationTaskRequest) {
     request = &CreateQAGenerationTaskRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1871,6 +1975,114 @@ func (c *Client) DeletePluginWithContext(ctx context.Context, request *DeletePlu
     request.SetContext(ctx)
     
     response = NewDeletePluginResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeletePromptTemplateRequest() (request *DeletePromptTemplateRequest) {
+    request = &DeletePromptTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "DeletePromptTemplate")
+    
+    
+    return
+}
+
+func NewDeletePromptTemplateResponse() (response *DeletePromptTemplateResponse) {
+    response = &DeletePromptTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeletePromptTemplate
+// 删除提示词模板
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeletePromptTemplate(request *DeletePromptTemplateRequest) (response *DeletePromptTemplateResponse, err error) {
+    return c.DeletePromptTemplateWithContext(context.Background(), request)
+}
+
+// DeletePromptTemplate
+// 删除提示词模板
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeletePromptTemplateWithContext(ctx context.Context, request *DeletePromptTemplateRequest) (response *DeletePromptTemplateResponse, err error) {
+    if request == nil {
+        request = NewDeletePromptTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "DeletePromptTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeletePromptTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeletePromptTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeletePromptTemplateLabelRequest() (request *DeletePromptTemplateLabelRequest) {
+    request = &DeletePromptTemplateLabelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "DeletePromptTemplateLabel")
+    
+    
+    return
+}
+
+func NewDeletePromptTemplateLabelResponse() (response *DeletePromptTemplateLabelResponse) {
+    response = &DeletePromptTemplateLabelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeletePromptTemplateLabel
+// 删除提示词模板标签
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeletePromptTemplateLabel(request *DeletePromptTemplateLabelRequest) (response *DeletePromptTemplateLabelResponse, err error) {
+    return c.DeletePromptTemplateLabelWithContext(context.Background(), request)
+}
+
+// DeletePromptTemplateLabel
+// 删除提示词模板标签
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeletePromptTemplateLabelWithContext(ctx context.Context, request *DeletePromptTemplateLabelRequest) (response *DeletePromptTemplateLabelResponse, err error) {
+    if request == nil {
+        request = NewDeletePromptTemplateLabelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "DeletePromptTemplateLabel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeletePromptTemplateLabel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeletePromptTemplateLabelResponse()
     err = c.Send(request, response)
     return
 }
@@ -4105,6 +4317,214 @@ func (c *Client) DescribePluginSummaryListWithContext(ctx context.Context, reque
     return
 }
 
+func NewDescribePromptTemplateRequest() (request *DescribePromptTemplateRequest) {
+    request = &DescribePromptTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "DescribePromptTemplate")
+    
+    
+    return
+}
+
+func NewDescribePromptTemplateResponse() (response *DescribePromptTemplateResponse) {
+    response = &DescribePromptTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePromptTemplate
+// 查询提示词模板详情
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribePromptTemplate(request *DescribePromptTemplateRequest) (response *DescribePromptTemplateResponse, err error) {
+    return c.DescribePromptTemplateWithContext(context.Background(), request)
+}
+
+// DescribePromptTemplate
+// 查询提示词模板详情
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribePromptTemplateWithContext(ctx context.Context, request *DescribePromptTemplateRequest) (response *DescribePromptTemplateResponse, err error) {
+    if request == nil {
+        request = NewDescribePromptTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "DescribePromptTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePromptTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePromptTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePromptTemplateCategoryListRequest() (request *DescribePromptTemplateCategoryListRequest) {
+    request = &DescribePromptTemplateCategoryListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "DescribePromptTemplateCategoryList")
+    
+    
+    return
+}
+
+func NewDescribePromptTemplateCategoryListResponse() (response *DescribePromptTemplateCategoryListResponse) {
+    response = &DescribePromptTemplateCategoryListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePromptTemplateCategoryList
+// 查询提示词模板分类列表
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribePromptTemplateCategoryList(request *DescribePromptTemplateCategoryListRequest) (response *DescribePromptTemplateCategoryListResponse, err error) {
+    return c.DescribePromptTemplateCategoryListWithContext(context.Background(), request)
+}
+
+// DescribePromptTemplateCategoryList
+// 查询提示词模板分类列表
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribePromptTemplateCategoryListWithContext(ctx context.Context, request *DescribePromptTemplateCategoryListRequest) (response *DescribePromptTemplateCategoryListResponse, err error) {
+    if request == nil {
+        request = NewDescribePromptTemplateCategoryListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "DescribePromptTemplateCategoryList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePromptTemplateCategoryList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePromptTemplateCategoryListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePromptTemplateLabelListRequest() (request *DescribePromptTemplateLabelListRequest) {
+    request = &DescribePromptTemplateLabelListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "DescribePromptTemplateLabelList")
+    
+    
+    return
+}
+
+func NewDescribePromptTemplateLabelListResponse() (response *DescribePromptTemplateLabelListResponse) {
+    response = &DescribePromptTemplateLabelListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePromptTemplateLabelList
+// 查询提示词模板标签列表
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribePromptTemplateLabelList(request *DescribePromptTemplateLabelListRequest) (response *DescribePromptTemplateLabelListResponse, err error) {
+    return c.DescribePromptTemplateLabelListWithContext(context.Background(), request)
+}
+
+// DescribePromptTemplateLabelList
+// 查询提示词模板标签列表
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribePromptTemplateLabelListWithContext(ctx context.Context, request *DescribePromptTemplateLabelListRequest) (response *DescribePromptTemplateLabelListResponse, err error) {
+    if request == nil {
+        request = NewDescribePromptTemplateLabelListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "DescribePromptTemplateLabelList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePromptTemplateLabelList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePromptTemplateLabelListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePromptTemplateSummaryListRequest() (request *DescribePromptTemplateSummaryListRequest) {
+    request = &DescribePromptTemplateSummaryListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "DescribePromptTemplateSummaryList")
+    
+    
+    return
+}
+
+func NewDescribePromptTemplateSummaryListResponse() (response *DescribePromptTemplateSummaryListResponse) {
+    response = &DescribePromptTemplateSummaryListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePromptTemplateSummaryList
+// 查询提示词模板摘要列表
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribePromptTemplateSummaryList(request *DescribePromptTemplateSummaryListRequest) (response *DescribePromptTemplateSummaryListResponse, err error) {
+    return c.DescribePromptTemplateSummaryListWithContext(context.Background(), request)
+}
+
+// DescribePromptTemplateSummaryList
+// 查询提示词模板摘要列表
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribePromptTemplateSummaryListWithContext(ctx context.Context, request *DescribePromptTemplateSummaryListRequest) (response *DescribePromptTemplateSummaryListResponse, err error) {
+    if request == nil {
+        request = NewDescribePromptTemplateSummaryListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "DescribePromptTemplateSummaryList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePromptTemplateSummaryList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePromptTemplateSummaryListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeQARequest() (request *DescribeQARequest) {
     request = &DescribeQARequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -5089,6 +5509,58 @@ func (c *Client) FavoritePluginWithContext(ctx context.Context, request *Favorit
     return
 }
 
+func NewFavoritePromptTemplateRequest() (request *FavoritePromptTemplateRequest) {
+    request = &FavoritePromptTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "FavoritePromptTemplate")
+    
+    
+    return
+}
+
+func NewFavoritePromptTemplateResponse() (response *FavoritePromptTemplateResponse) {
+    response = &FavoritePromptTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// FavoritePromptTemplate
+// 收藏提示词模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) FavoritePromptTemplate(request *FavoritePromptTemplateRequest) (response *FavoritePromptTemplateResponse, err error) {
+    return c.FavoritePromptTemplateWithContext(context.Background(), request)
+}
+
+// FavoritePromptTemplate
+// 收藏提示词模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) FavoritePromptTemplateWithContext(ctx context.Context, request *FavoritePromptTemplateRequest) (response *FavoritePromptTemplateResponse, err error) {
+    if request == nil {
+        request = NewFavoritePromptTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "FavoritePromptTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("FavoritePromptTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewFavoritePromptTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewFavoriteSkillRequest() (request *FavoriteSkillRequest) {
     request = &FavoriteSkillRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -5921,6 +6393,60 @@ func (c *Client) ModifyPluginWithContext(ctx context.Context, request *ModifyPlu
     request.SetContext(ctx)
     
     response = NewModifyPluginResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyPromptTemplateRequest() (request *ModifyPromptTemplateRequest) {
+    request = &ModifyPromptTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "ModifyPromptTemplate")
+    
+    
+    return
+}
+
+func NewModifyPromptTemplateResponse() (response *ModifyPromptTemplateResponse) {
+    response = &ModifyPromptTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyPromptTemplate
+// 修改提示词模板
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyPromptTemplate(request *ModifyPromptTemplateRequest) (response *ModifyPromptTemplateResponse, err error) {
+    return c.ModifyPromptTemplateWithContext(context.Background(), request)
+}
+
+// ModifyPromptTemplate
+// 修改提示词模板
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyPromptTemplateWithContext(ctx context.Context, request *ModifyPromptTemplateRequest) (response *ModifyPromptTemplateResponse, err error) {
+    if request == nil {
+        request = NewModifyPromptTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "ModifyPromptTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyPromptTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyPromptTemplateResponse()
     err = c.Send(request, response)
     return
 }
@@ -6901,6 +7427,58 @@ func (c *Client) UnfavoritePluginWithContext(ctx context.Context, request *Unfav
     request.SetContext(ctx)
     
     response = NewUnfavoritePluginResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewUnfavoritePromptTemplateRequest() (request *UnfavoritePromptTemplateRequest) {
+    request = &UnfavoritePromptTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "UnfavoritePromptTemplate")
+    
+    
+    return
+}
+
+func NewUnfavoritePromptTemplateResponse() (response *UnfavoritePromptTemplateResponse) {
+    response = &UnfavoritePromptTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UnfavoritePromptTemplate
+// 取消收藏提示词模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) UnfavoritePromptTemplate(request *UnfavoritePromptTemplateRequest) (response *UnfavoritePromptTemplateResponse, err error) {
+    return c.UnfavoritePromptTemplateWithContext(context.Background(), request)
+}
+
+// UnfavoritePromptTemplate
+// 取消收藏提示词模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) UnfavoritePromptTemplateWithContext(ctx context.Context, request *UnfavoritePromptTemplateRequest) (response *UnfavoritePromptTemplateResponse, err error) {
+    if request == nil {
+        request = NewUnfavoritePromptTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "UnfavoritePromptTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UnfavoritePromptTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUnfavoritePromptTemplateResponse()
     err = c.Send(request, response)
     return
 }

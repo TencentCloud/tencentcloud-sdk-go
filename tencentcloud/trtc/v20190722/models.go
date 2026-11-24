@@ -3055,6 +3055,9 @@ func (r *DescribeFinanceCloudRoomUsageRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeFinanceCloudRoomUsageResponseParams struct {
+	// <p>房间维度用量数据，csv 格式，单位秒。表头固定为 RoomId,Duration。</p>
+	Data *string `json:"Data,omitnil,omitempty" name:"Data"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -6262,9 +6265,7 @@ type ModerationParams struct {
 	// <p>是否保存文件:  0不保存文件 1保存所有文件 2仅保存命中文件</p>
 	SaveModerationFile *uint64 `json:"SaveModerationFile,omitnil,omitempty" name:"SaveModerationFile"`
 
-	// <p>是否回调所有内容理解结果:
-	// 0 默认回调所有结果 
-	// 1 仅回调命中结果</p>
+	// <p>是否回调所有内容理解结果: 0 默认回调所有结果 1 仅回调命中结果</p>
 	CallbackAllResults *uint64 `json:"CallbackAllResults,omitnil,omitempty" name:"CallbackAllResults"`
 
 	// <p>指定订阅流白名单或者黑名单。</p>

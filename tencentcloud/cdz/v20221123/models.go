@@ -20,6 +20,23 @@ import (
     "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/json"
 )
 
+type CloudDedicatedZone struct {
+	// 专属可用区所属的可用区
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// 地域系统中的可用区ID
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// 专属可用区名称
+	ZoneName *string `json:"ZoneName,omitnil,omitempty" name:"ZoneName"`
+
+	// 是否为轻量专属可用区
+	IsLiteMode *bool `json:"IsLiteMode,omitnil,omitempty" name:"IsLiteMode"`
+
+	// 可用区所在地域
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+}
+
 type CloudDedicatedZoneHostsInfo struct {
 	// Host的唯一标识uuid
 	HostUuid *string `json:"HostUuid,omitnil,omitempty" name:"HostUuid"`
@@ -216,6 +233,63 @@ func (r *DescribeCloudDedicatedZoneResourceSummaryResponse) ToJsonString() strin
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCloudDedicatedZoneResourceSummaryResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUserAvailableCloudDedicatedZonesRequestParams struct {
+
+}
+
+type DescribeUserAvailableCloudDedicatedZonesRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DescribeUserAvailableCloudDedicatedZonesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUserAvailableCloudDedicatedZonesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeUserAvailableCloudDedicatedZonesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUserAvailableCloudDedicatedZonesResponseParams struct {
+	// 返回当前用户可使用的专属可用区 ID 
+	ZoneIdSet []*string `json:"ZoneIdSet,omitnil,omitempty" name:"ZoneIdSet"`
+
+	// 专属可用区列表信息。
+	ZoneSet []*CloudDedicatedZone `json:"ZoneSet,omitnil,omitempty" name:"ZoneSet"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeUserAvailableCloudDedicatedZonesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeUserAvailableCloudDedicatedZonesResponseParams `json:"Response"`
+}
+
+func (r *DescribeUserAvailableCloudDedicatedZonesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUserAvailableCloudDedicatedZonesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

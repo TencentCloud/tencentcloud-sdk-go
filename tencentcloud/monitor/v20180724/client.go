@@ -45,6 +45,58 @@ func NewClient(credential common.CredentialIface, region string, clientProfile *
 }
 
 
+func NewAddSubnetToManagedClusterRequest() (request *AddSubnetToManagedClusterRequest) {
+    request = &AddSubnetToManagedClusterRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("monitor", APIVersion, "AddSubnetToManagedCluster")
+    
+    
+    return
+}
+
+func NewAddSubnetToManagedClusterResponse() (response *AddSubnetToManagedClusterResponse) {
+    response = &AddSubnetToManagedClusterResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// AddSubnetToManagedCluster
+// 添加子网到 Prometheus 的托管集群
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
+func (c *Client) AddSubnetToManagedCluster(request *AddSubnetToManagedClusterRequest) (response *AddSubnetToManagedClusterResponse, err error) {
+    return c.AddSubnetToManagedClusterWithContext(context.Background(), request)
+}
+
+// AddSubnetToManagedCluster
+// 添加子网到 Prometheus 的托管集群
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
+func (c *Client) AddSubnetToManagedClusterWithContext(ctx context.Context, request *AddSubnetToManagedClusterRequest) (response *AddSubnetToManagedClusterResponse, err error) {
+    if request == nil {
+        request = NewAddSubnetToManagedClusterRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "monitor", APIVersion, "AddSubnetToManagedCluster")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("AddSubnetToManagedCluster require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewAddSubnetToManagedClusterResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewBindPrometheusManagedGrafanaRequest() (request *BindPrometheusManagedGrafanaRequest) {
     request = &BindPrometheusManagedGrafanaRequest{
         BaseRequest: &tchttp.BaseRequest{},

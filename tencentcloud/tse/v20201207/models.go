@@ -480,11 +480,11 @@ type AIGWTokenLengthRouteRule struct {
 }
 
 type AccurateQpsThreshold struct {
-	// qps阈值控制维度,包含:second、minute、hour、day、month、year
-	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
-
 	// 全局配置ID
 	GlobalConfigId *string `json:"GlobalConfigId,omitnil,omitempty" name:"GlobalConfigId"`
+
+	// qps阈值控制维度,包含:second、minute、hour、day、month、year
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
 }
 
 // Predefined struct for user
@@ -10681,6 +10681,9 @@ type DescribeCloudNativeAPIGatewayRoutesRequestParams struct {
 	// <p>翻页单页偏移量，默认值0</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
+	// <p>按服务 ID 查询路由。</p>
+	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
+
 	// <p>服务的名字，精确匹配</p>
 	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
 
@@ -10720,6 +10723,9 @@ type DescribeCloudNativeAPIGatewayRoutesRequest struct {
 
 	// <p>翻页单页偏移量，默认值0</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>按服务 ID 查询路由。</p>
+	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
 	// <p>服务的名字，精确匹配</p>
 	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
@@ -10764,6 +10770,7 @@ func (r *DescribeCloudNativeAPIGatewayRoutesRequest) FromJsonString(s string) er
 	delete(f, "GatewayId")
 	delete(f, "Limit")
 	delete(f, "Offset")
+	delete(f, "ServiceId")
 	delete(f, "ServiceName")
 	delete(f, "RouteName")
 	delete(f, "Filters")
@@ -15423,10 +15430,10 @@ type KongServiceRouteList struct {
 }
 
 type KongServiceWithRoutes struct {
-
+	// <p>服务及路由列表</p>
 	ServiceList []*KongServiceRoute `json:"ServiceList,omitnil,omitempty" name:"ServiceList"`
 
-	// 总数
+	// <p>总数</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 }
 
@@ -15598,6 +15605,9 @@ type LaneTrafficEntry struct {
 }
 
 type LimitRule struct {
+	// 精确限流阈值
+	AccurateQpsThresholds []*AccurateQpsThreshold `json:"AccurateQpsThresholds,omitnil,omitempty" name:"AccurateQpsThresholds"`
+
 	// 请求匹配条件
 	Filters []*RuleFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
@@ -15607,8 +15617,8 @@ type LimitRule struct {
 	// 限流阈值
 	QpsThresholds []*QpsThreshold `json:"QpsThresholds,omitnil,omitempty" name:"QpsThresholds"`
 
-	// 精确限流阈值
-	AccurateQpsThresholds []*AccurateQpsThreshold `json:"AccurateQpsThresholds,omitnil,omitempty" name:"AccurateQpsThresholds"`
+	// 是否启用该条参数限流规则。不传或 true 表示启用；false 表示禁用，配置保留但不对流量生效。与 LimitDetail.Enabled（整个限流插件开关）相互独立。
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 }
 
 type ListCloudNativeAPIGatewayLLMModelAPI struct {
@@ -18675,11 +18685,11 @@ func (r *PublishConfigFilesResponse) FromJsonString(s string) error {
 }
 
 type QpsThreshold struct {
-	// qps阈值控制维度,包含:second、minute、hour、day、month、year
-	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
-
 	// 阈值
 	Max *int64 `json:"Max,omitnil,omitempty" name:"Max"`
+
+	// qps阈值控制维度,包含:second、minute、hour、day、month、year
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
 }
 
 type RateLimitResponse struct {
@@ -19039,14 +19049,14 @@ type RuleFilter struct {
 	// 限流条件的Key
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
-	// 限流条件的Values
-	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
+	// header或query对应的name
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// 操作符
 	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
 
-	// header或query对应的name
-	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+	// 限流条件的Values
+	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
 type SREInstance struct {

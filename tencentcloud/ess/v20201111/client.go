@@ -9501,7 +9501,7 @@ func NewCreateRequestWithEncryptionResponse() (response *CreateRequestWithEncryp
 //
 //   "RequestAction": "DescribeFlowComponents",
 //
-//   "IV": "MTIzNDU2Nzg5MGFiY2RlZg==",
+//   "IV": "MT**************************************",
 //
 //   "EncryptedData": "Iqp2W1jislwMNmE7bH9dKZZiMQsfkAPyvAAqDFRnWLw=",
 //
@@ -9539,7 +9539,7 @@ func NewCreateRequestWithEncryptionResponse() (response *CreateRequestWithEncryp
 //
 //   "RequestAction": "DescribeFlowComponents",
 //
-//   "IV": "ZmVkY2JhMDk4NzY1NDMyMQ==",
+//   "IV": "Zm*********************************",
 //
 //   "EncryptedData": "GwUovQhNUPaUnVM/UDXMtPOYTpTSi2B1oyZDFbyyvns=",
 //
@@ -9809,7 +9809,7 @@ func (c *Client) CreateRequestWithEncryption(request *CreateRequestWithEncryptio
 //
 //   "RequestAction": "DescribeFlowComponents",
 //
-//   "IV": "MTIzNDU2Nzg5MGFiY2RlZg==",
+//   "IV": "MT**************************************",
 //
 //   "EncryptedData": "Iqp2W1jislwMNmE7bH9dKZZiMQsfkAPyvAAqDFRnWLw=",
 //
@@ -9847,7 +9847,7 @@ func (c *Client) CreateRequestWithEncryption(request *CreateRequestWithEncryptio
 //
 //   "RequestAction": "DescribeFlowComponents",
 //
-//   "IV": "ZmVkY2JhMDk4NzY1NDMyMQ==",
+//   "IV": "Zm*********************************",
 //
 //   "EncryptedData": "GwUovQhNUPaUnVM/UDXMtPOYTpTSi2B1oyZDFbyyvns=",
 //

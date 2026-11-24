@@ -1915,6 +1915,9 @@ type Project struct {
 	// <p>更新时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ModifiedOn *string `json:"ModifiedOn,omitnil,omitempty" name:"ModifiedOn"`
+
+	// <p>构建规格客户契约</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul><p>默认值：standard</p>
+	BuildMachine *string `json:"BuildMachine,omitnil,omitempty" name:"BuildMachine"`
 }
 
 type ProjectDeployment struct {

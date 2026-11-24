@@ -795,6 +795,58 @@ func (c *Client) DescribeServerManageTaskWithContext(ctx context.Context, reques
     return
 }
 
+func NewDescribeStableIPRequest() (request *DescribeStableIPRequest) {
+    request = &DescribeStableIPRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcbr", APIVersion, "DescribeStableIP")
+    
+    
+    return
+}
+
+func NewDescribeStableIPResponse() (response *DescribeStableIPResponse) {
+    response = &DescribeStableIPResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeStableIP
+// 获取固定IP地址
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeStableIP(request *DescribeStableIPRequest) (response *DescribeStableIPResponse, err error) {
+    return c.DescribeStableIPWithContext(context.Background(), request)
+}
+
+// DescribeStableIP
+// 获取固定IP地址
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeStableIPWithContext(ctx context.Context, request *DescribeStableIPRequest) (response *DescribeStableIPResponse, err error) {
+    if request == nil {
+        request = NewDescribeStableIPRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcbr", APIVersion, "DescribeStableIP")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeStableIP require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeStableIPResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeStableIPTaskRequest() (request *DescribeStableIPTaskRequest) {
     request = &DescribeStableIPTaskRequest{
         BaseRequest: &tchttp.BaseRequest{},

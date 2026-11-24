@@ -24,6 +24,9 @@ type AcceleratorAreas struct {
 	// <p>加速地域。</p>
 	AccelerateRegion *string `json:"AccelerateRegion,omitnil,omitempty" name:"AccelerateRegion"`
 
+	// <p>加速地域名称。</p>
+	AccelerateRegionName *string `json:"AccelerateRegionName,omitnil,omitempty" name:"AccelerateRegionName"`
+
 	// <p>带宽。</p>
 	Bandwidth *uint64 `json:"Bandwidth,omitnil,omitempty" name:"Bandwidth"`
 

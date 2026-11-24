@@ -148,3 +148,53 @@ func (c *Client) DescribeCloudDedicatedZoneResourceSummaryWithContext(ctx contex
     err = c.Send(request, response)
     return
 }
+
+func NewDescribeUserAvailableCloudDedicatedZonesRequest() (request *DescribeUserAvailableCloudDedicatedZonesRequest) {
+    request = &DescribeUserAvailableCloudDedicatedZonesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cdz", APIVersion, "DescribeUserAvailableCloudDedicatedZones")
+    
+    
+    return
+}
+
+func NewDescribeUserAvailableCloudDedicatedZonesResponse() (response *DescribeUserAvailableCloudDedicatedZonesResponse) {
+    response = &DescribeUserAvailableCloudDedicatedZonesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeUserAvailableCloudDedicatedZones
+// 查询用户可使用的专属可用区列表
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeUserAvailableCloudDedicatedZones(request *DescribeUserAvailableCloudDedicatedZonesRequest) (response *DescribeUserAvailableCloudDedicatedZonesResponse, err error) {
+    return c.DescribeUserAvailableCloudDedicatedZonesWithContext(context.Background(), request)
+}
+
+// DescribeUserAvailableCloudDedicatedZones
+// 查询用户可使用的专属可用区列表
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeUserAvailableCloudDedicatedZonesWithContext(ctx context.Context, request *DescribeUserAvailableCloudDedicatedZonesRequest) (response *DescribeUserAvailableCloudDedicatedZonesResponse, err error) {
+    if request == nil {
+        request = NewDescribeUserAvailableCloudDedicatedZonesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cdz", APIVersion, "DescribeUserAvailableCloudDedicatedZones")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeUserAvailableCloudDedicatedZones require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeUserAvailableCloudDedicatedZonesResponse()
+    err = c.Send(request, response)
+    return
+}

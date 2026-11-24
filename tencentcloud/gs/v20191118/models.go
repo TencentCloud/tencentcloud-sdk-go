@@ -96,62 +96,64 @@ type AndroidAppVersionInfo struct {
 }
 
 type AndroidInstance struct {
-	// 实例 ID
+	// <p>实例 ID</p>
 	AndroidInstanceId *string `json:"AndroidInstanceId,omitnil,omitempty" name:"AndroidInstanceId"`
 
-	// 实例所在区域
+	// <p>实例所在区域</p>
 	AndroidInstanceRegion *string `json:"AndroidInstanceRegion,omitnil,omitempty" name:"AndroidInstanceRegion"`
 
-	// 实例可用区
+	// <p>实例可用区</p>
 	AndroidInstanceZone *string `json:"AndroidInstanceZone,omitnil,omitempty" name:"AndroidInstanceZone"`
 
-	// 实例状态：INITIALIZING，NORMAL，PROCESSING
+	// <p>实例状态：INITIALIZING，NORMAL，PROCESSING</p>
 	State *string `json:"State,omitnil,omitempty" name:"State"`
 
-	// 实例规格
+	// <p>实例规格</p>
 	AndroidInstanceType *string `json:"AndroidInstanceType,omitnil,omitempty" name:"AndroidInstanceType"`
 
-	// 实例镜像 ID
+	// <p>实例镜像 ID</p>
 	AndroidInstanceImageId *string `json:"AndroidInstanceImageId,omitnil,omitempty" name:"AndroidInstanceImageId"`
 
-	// 分辨率宽度
+	// <p>分辨率宽度</p>
 	Width *uint64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// 分辨率高度
+	// <p>分辨率高度</p>
 	Height *uint64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// 宿主机 ID
+	// <p>每英寸像素点。</p>
+	DPI *uint64 `json:"DPI,omitnil,omitempty" name:"DPI"`
+
+	// <p>帧率</p>
+	FPS *uint64 `json:"FPS,omitnil,omitempty" name:"FPS"`
+
+	// <p>宿主机 ID</p>
 	HostSerialNumber *string `json:"HostSerialNumber,omitnil,omitempty" name:"HostSerialNumber"`
 
-	// 分组 ID
+	// <p>分组 ID</p>
 	AndroidInstanceGroupId *string `json:"AndroidInstanceGroupId,omitnil,omitempty" name:"AndroidInstanceGroupId"`
 
-	// 标签列表
+	// <p>标签列表</p>
 	AndroidInstanceLabels []*AndroidInstanceLabel `json:"AndroidInstanceLabels,omitnil,omitempty" name:"AndroidInstanceLabels"`
 
-	// 名称
+	// <p>名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 用户ID
+	// <p>用户ID</p>
 	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
 
-	// 内网 IP
+	// <p>内网 IP</p>
 	PrivateIP *string `json:"PrivateIP,omitnil,omitempty" name:"PrivateIP"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 机箱 ID
+	// <p>机箱 ID</p>
 	HostServerSerialNumber *string `json:"HostServerSerialNumber,omitnil,omitempty" name:"HostServerSerialNumber"`
 
-	// 服务状态。
-	// IDLE：未连接
-	// ESTABLISHED：连接中
+	// <p>服务状态。<br>IDLE：未连接<br>ESTABLISHED：连接中</p>
 	ServiceStatus *string `json:"ServiceStatus,omitnil,omitempty" name:"ServiceStatus"`
 
-	// 安卓实例型号。
-	// YS1：默认值，基础型云手机
-	// GC0、GC1、GC2：三种性能型云手机
+	// <p>安卓实例型号。<br>YS1：默认值，基础型云手机<br>GC0、GC1、GC2：三种性能型云手机</p>
 	AndroidInstanceModel *string `json:"AndroidInstanceModel,omitnil,omitempty" name:"AndroidInstanceModel"`
 }
 

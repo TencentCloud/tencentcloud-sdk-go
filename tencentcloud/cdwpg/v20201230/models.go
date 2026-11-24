@@ -918,11 +918,14 @@ type DescribeInstanceStateResponseParams struct {
 	// <p>集群状态描述，例如：运行中</p>
 	InstanceStateDesc *string `json:"InstanceStateDesc,omitnil,omitempty" name:"InstanceStateDesc"`
 
+	// <p>批量实例状态列表（InstanceIds 入参时返回，每项含 InstanceId 与状态字段）</p>
+	InstanceStates []*InstanceStateItem `json:"InstanceStates,omitnil,omitempty" name:"InstanceStates"`
+
 	// <p>当前步骤的名称，例如：”购买资源中“</p>
 	ProcessName *string `json:"ProcessName,omitnil,omitempty" name:"ProcessName"`
 
-	// <p>批量实例状态列表（InstanceIds 入参时返回，每项含 InstanceId 与状态字段）</p>
-	InstanceStates []*InstanceStateItem `json:"InstanceStates,omitnil,omitempty" name:"InstanceStates"`
+	// <p>恢复状态，仅用于前端交互判断（不用于展示）。TableRecovering=表级恢复进行中；ClusterRecovering=集群恢复进行中（CBS 快照恢复/旧回档，不区分）；空字符串=无恢复进行中。批量请求时以 InstanceStates 内各项为准</p>
+	RecoveryState *string `json:"RecoveryState,omitnil,omitempty" name:"RecoveryState"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -1775,6 +1778,24 @@ type InstanceStateInfo struct {
 }
 
 type InstanceStateItem struct {
+	// <p>集群备份任务开启状态2</p>
+	BackupOpenStatus *int64 `json:"BackupOpenStatus,omitnil,omitempty" name:"BackupOpenStatus"`
+
+	// <p>集群备份任务开启状态</p>
+	BackupStatus *int64 `json:"BackupStatus,omitnil,omitempty" name:"BackupStatus"`
+
+	// <p>集群操作创建时间</p>
+	FlowCreateTime *string `json:"FlowCreateTime,omitnil,omitempty" name:"FlowCreateTime"`
+
+	// <p>集群流程错误信息</p>
+	FlowMsg *string `json:"FlowMsg,omitnil,omitempty" name:"FlowMsg"`
+
+	// <p>集群操作名称</p>
+	FlowName *string `json:"FlowName,omitnil,omitempty" name:"FlowName"`
+
+	// <p>集群操作进度</p>
+	FlowProgress *float64 `json:"FlowProgress,omitnil,omitempty" name:"FlowProgress"`
+
 	// <p>集群实例名称</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
@@ -1784,26 +1805,11 @@ type InstanceStateItem struct {
 	// <p>集群状态描述，例如：运行中</p>
 	InstanceStateDesc *string `json:"InstanceStateDesc,omitnil,omitempty" name:"InstanceStateDesc"`
 
-	// <p>集群备份任务开启状态</p>
-	BackupStatus *int64 `json:"BackupStatus,omitnil,omitempty" name:"BackupStatus"`
-
-	// <p>集群备份任务开启状态2</p>
-	BackupOpenStatus *int64 `json:"BackupOpenStatus,omitnil,omitempty" name:"BackupOpenStatus"`
-
-	// <p>集群操作创建时间</p>
-	FlowCreateTime *string `json:"FlowCreateTime,omitnil,omitempty" name:"FlowCreateTime"`
-
-	// <p>集群操作名称</p>
-	FlowName *string `json:"FlowName,omitnil,omitempty" name:"FlowName"`
-
-	// <p>集群操作进度</p>
-	FlowProgress *float64 `json:"FlowProgress,omitnil,omitempty" name:"FlowProgress"`
-
-	// <p>集群流程错误信息</p>
-	FlowMsg *string `json:"FlowMsg,omitnil,omitempty" name:"FlowMsg"`
-
 	// <p>当前步骤的名称</p>
 	ProcessName *string `json:"ProcessName,omitnil,omitempty" name:"ProcessName"`
+
+	// <p>恢复状态，仅用于前端交互判断（不用于展示）。TableRecovering=表级恢复进行中；ClusterRecovering=集群恢复进行中（CBS 快照恢复/旧回档，不区分）；空字符串=无恢复进行中</p>
+	RecoveryState *string `json:"RecoveryState,omitnil,omitempty" name:"RecoveryState"`
 }
 
 // Predefined struct for user

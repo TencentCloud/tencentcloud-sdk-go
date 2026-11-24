@@ -8645,7 +8645,7 @@ func NewCreateRequestWithEncryptionResponse() (response *CreateRequestWithEncryp
 //
 //   "ApplicationId: "yD******************************,
 //
-//   "IV": "MTIzNDU2Nzg5MGFiY2RlZg==",
+//   "IV": "MTIzND*********************",
 //
 //   "EncryptedData": "Iqp2W1jislwMNmE7bH9dKZZiMQsfkAPyvAAqDFRnWLw=",
 //
@@ -8685,7 +8685,7 @@ func NewCreateRequestWithEncryptionResponse() (response *CreateRequestWithEncryp
 //
 //   "ApplicationId: "yD******************************,
 //
-//   "IV": "ZmVkY2JhMDk4NzY1NDMyMQ==",
+//   "IV": "ZmVkY***********************",
 //
 //   "EncryptedData": "GwUovQhNUPaUnVM/UDXMtPOYTpTSi2B1oyZDFbyyvns=",
 //
@@ -8894,7 +8894,7 @@ func (c *Client) CreateRequestWithEncryption(request *CreateRequestWithEncryptio
 //
 //   "ApplicationId: "yD******************************,
 //
-//   "IV": "MTIzNDU2Nzg5MGFiY2RlZg==",
+//   "IV": "MTIzND*********************",
 //
 //   "EncryptedData": "Iqp2W1jislwMNmE7bH9dKZZiMQsfkAPyvAAqDFRnWLw=",
 //
@@ -8934,7 +8934,7 @@ func (c *Client) CreateRequestWithEncryption(request *CreateRequestWithEncryptio
 //
 //   "ApplicationId: "yD******************************,
 //
-//   "IV": "ZmVkY2JhMDk4NzY1NDMyMQ==",
+//   "IV": "ZmVkY***********************",
 //
 //   "EncryptedData": "GwUovQhNUPaUnVM/UDXMtPOYTpTSi2B1oyZDFbyyvns=",
 //
@@ -11555,6 +11555,16 @@ func NewOperateChannelTemplateResponse() (response *OperateChannelTemplateRespon
 //
 // - 如果要同步删除子客自有模板库中的模板，请使用OperateType=UPDATE+Available参数处理。
 //
+// 
+//
+// ## 4. 删除平台模板库中的模板 (OperateType=DELETETEMPLATE)
+//
+// - 从第三方应用平台模板库中删除指定的模板。
+//
+// - 模板删除后，将不再出现在平台模板库中。
+//
+// - 所发布的子客企业在模板库中都将无法再看到或领取删除后的模板。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_STAFFALREADYVERIFY = "FailedOperation.StaffAlreadyVerify"
@@ -11624,6 +11634,16 @@ func (c *Client) OperateChannelTemplate(request *OperateChannelTemplateRequest) 
 // - 对于自动领取的模板，由于已经下发，更改授权不会影响。
 //
 // - 如果要同步删除子客自有模板库中的模板，请使用OperateType=UPDATE+Available参数处理。
+//
+// 
+//
+// ## 4. 删除平台模板库中的模板 (OperateType=DELETETEMPLATE)
+//
+// - 从第三方应用平台模板库中删除指定的模板。
+//
+// - 模板删除后，将不再出现在平台模板库中。
+//
+// - 所发布的子客企业在模板库中都将无法再看到或领取删除后的模板。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"

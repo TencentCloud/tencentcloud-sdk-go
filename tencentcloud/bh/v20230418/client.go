@@ -217,6 +217,78 @@ func (c *Client) AddUserGroupMembersWithContext(ctx context.Context, request *Ad
     return
 }
 
+func NewApproveTicketRequest() (request *ApproveTicketRequest) {
+    request = &ApproveTicketRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("bh", APIVersion, "ApproveTicket")
+    
+    
+    return
+}
+
+func NewApproveTicketResponse() (response *ApproveTicketResponse) {
+    response = &ApproveTicketResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ApproveTicket
+// 审批工单
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DATANOTFOUND = "FailedOperation.DataNotFound"
+//  FAILEDOPERATION_DUPLICATEDATA = "FailedOperation.DuplicateData"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ApproveTicket(request *ApproveTicketRequest) (response *ApproveTicketResponse, err error) {
+    return c.ApproveTicketWithContext(context.Background(), request)
+}
+
+// ApproveTicket
+// 审批工单
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DATANOTFOUND = "FailedOperation.DataNotFound"
+//  FAILEDOPERATION_DUPLICATEDATA = "FailedOperation.DuplicateData"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ApproveTicketWithContext(ctx context.Context, request *ApproveTicketRequest) (response *ApproveTicketResponse, err error) {
+    if request == nil {
+        request = NewApproveTicketRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "bh", APIVersion, "ApproveTicket")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ApproveTicket require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewApproveTicketResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewBindDeviceAccountKubeconfigRequest() (request *BindDeviceAccountKubeconfigRequest) {
     request = &BindDeviceAccountKubeconfigRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -245,7 +317,13 @@ func NewBindDeviceAccountKubeconfigResponse() (response *BindDeviceAccountKubeco
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) BindDeviceAccountKubeconfig(request *BindDeviceAccountKubeconfigRequest) (response *BindDeviceAccountKubeconfigResponse, err error) {
     return c.BindDeviceAccountKubeconfigWithContext(context.Background(), request)
 }
@@ -259,7 +337,13 @@ func (c *Client) BindDeviceAccountKubeconfig(request *BindDeviceAccountKubeconfi
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) BindDeviceAccountKubeconfigWithContext(ctx context.Context, request *BindDeviceAccountKubeconfigRequest) (response *BindDeviceAccountKubeconfigResponse, err error) {
     if request == nil {
         request = NewBindDeviceAccountKubeconfigRequest()
@@ -3701,6 +3785,62 @@ func (c *Client) DescribeSourceTypesWithContext(ctx context.Context, request *De
     request.SetContext(ctx)
     
     response = NewDescribeSourceTypesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeTicketsRequest() (request *DescribeTicketsRequest) {
+    request = &DescribeTicketsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("bh", APIVersion, "DescribeTickets")
+    
+    
+    return
+}
+
+func NewDescribeTicketsResponse() (response *DescribeTicketsResponse) {
+    response = &DescribeTicketsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeTickets
+// 查询运维工单列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeTickets(request *DescribeTicketsRequest) (response *DescribeTicketsResponse, err error) {
+    return c.DescribeTicketsWithContext(context.Background(), request)
+}
+
+// DescribeTickets
+// 查询运维工单列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeTicketsWithContext(ctx context.Context, request *DescribeTicketsRequest) (response *DescribeTicketsResponse, err error) {
+    if request == nil {
+        request = NewDescribeTicketsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "bh", APIVersion, "DescribeTickets")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeTickets require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeTicketsResponse()
     err = c.Send(request, response)
     return
 }

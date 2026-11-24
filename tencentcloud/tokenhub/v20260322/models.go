@@ -464,59 +464,63 @@ func (r *CreateGlossaryResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateTokenPlanApiKeysRequestParams struct {
-	// 套餐 ID。可通过DescribeTokenPlanList接口获取。
+	// <p>套餐 ID。可通过DescribeTokenPlanList接口获取。</p>
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
 
-	// API Key 名称，最大 128 字符。如果创建 API Key 的数量超过1个，实际名称格式为 {ApiKeyName}-{序号}（如 mykey-1, mykey-2）。
+	// <p>API Key 名称，最大 128 字符。如果创建 API Key 的数量超过1个，实际名称格式为 {ApiKeyName}-{序号}（如 mykey-1, mykey-2）。</p>
 	ApiKeyName *string `json:"ApiKeyName,omitnil,omitempty" name:"ApiKeyName"`
 
-	// 创建数量。取值范围：1 ~ 10。
+	// <p>创建数量。取值范围：1 ~ 10。</p>
 	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
 
-	// 可用模型列表。如果套餐类型为企业版专业套餐，可以指定模型，也可以传入“all”，传入 “all“表示可以使用套餐支持的所有模型，如果要指定具体模型，传入 Model ID，“all“和具体的 Model ID 不能同时传入，如果不传则表示该API Key不支持任何模型，从而影响API Key的正常使用。如果套餐类型为企业版轻享套餐，则无论是否传入该字段，以及该字段传入什么值，都会被强制覆盖为["auto"]。
+	// <p>可用模型列表。如果套餐类型为企业版专业套餐，该字段必传！可以指定模型，也可以传入“all”，传入 “all“表示可以使用套餐支持的所有模型，如果要指定具体模型，传入 Model ID，“all“和具体的 Model ID 不能同时传入。如果套餐类型为企业版轻享套餐，则无论是否传入该字段，以及该字段传入什么值，都会被强制覆盖为[&quot;auto&quot;]。</p>
 	AllowedModels []*string `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
 
-	// 独占额度。不传则为0，代表该 API Key 不被分配任何独占配额。单位说明如下：
-	// - 套餐类型为专业，单位取值为积分；
-	// - 套餐类型为轻享套餐，单位取值为 token。
+	// <p>独占额度。不传则为0，代表该 API Key 不被分配任何独占配额。单位说明如下：</p><ul><li>套餐类型为专业，单位取值为积分；</li><li>套餐类型为轻享套餐，单位取值为 token。</li></ul>
 	ExclusiveQuota *int64 `json:"ExclusiveQuota,omitnil,omitempty" name:"ExclusiveQuota"`
 
-	// 总额度上限。-1 表示不限，必须为 -1 或 >= API Key 当前的 ExclusiveQuota（独占额度）。不传表示不设置上限。单位说明如下：
-	// - 套餐类型为专业，单位取值为积分；
-	// - 套餐类型为轻享套餐，单位取值为 token。
+	// <p>总额度上限。-1 表示不限，必须为 -1 或 &gt;= API Key 当前的 ExclusiveQuota（独占额度）。不传表示不设置上限。单位说明如下：</p><ul><li>套餐类型为专业，单位取值为积分；</li><li>套餐类型为轻享套餐，单位取值为 token。</li></ul>
 	TotalQuota *int64 `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
 
-	// TPM（Tokens Per Minute）限制。不传使用套餐级别 TPM。必须 >= 0 且 <= 套餐 TPM。
+	// <p>TPM（Tokens Per Minute）限制。不传使用套餐级别 TPM。必须 &gt;= 0 且 &lt;= 套餐 TPM。</p>
 	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// <p>IP 白名单列表。支持 IPv4 单地址（如 1.2.3.4）和 IPv4 CIDR（如 10.0.0.0/24）格式。最多 50 个条目，不允许重复；不支持 IPv6 与 IP 范围。不传或传空数组表示不限制。批量创建时所有 APIKey 共用同一份白名单。</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
+
+	// <p>是否开启超额按量计费。默认值为 false。开启后，若 APIKey 用量达到总额度上限，并且使用的模型已开启按量计费，将自动切换至按量计费模式，该部分将按所用模型的按量计费定价额外计费；未开启时用量达上限后调用报错。</p>
+	OverageEnabled *bool `json:"OverageEnabled,omitnil,omitempty" name:"OverageEnabled"`
 }
 
 type CreateTokenPlanApiKeysRequest struct {
 	*tchttp.BaseRequest
 	
-	// 套餐 ID。可通过DescribeTokenPlanList接口获取。
+	// <p>套餐 ID。可通过DescribeTokenPlanList接口获取。</p>
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
 
-	// API Key 名称，最大 128 字符。如果创建 API Key 的数量超过1个，实际名称格式为 {ApiKeyName}-{序号}（如 mykey-1, mykey-2）。
+	// <p>API Key 名称，最大 128 字符。如果创建 API Key 的数量超过1个，实际名称格式为 {ApiKeyName}-{序号}（如 mykey-1, mykey-2）。</p>
 	ApiKeyName *string `json:"ApiKeyName,omitnil,omitempty" name:"ApiKeyName"`
 
-	// 创建数量。取值范围：1 ~ 10。
+	// <p>创建数量。取值范围：1 ~ 10。</p>
 	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
 
-	// 可用模型列表。如果套餐类型为企业版专业套餐，可以指定模型，也可以传入“all”，传入 “all“表示可以使用套餐支持的所有模型，如果要指定具体模型，传入 Model ID，“all“和具体的 Model ID 不能同时传入，如果不传则表示该API Key不支持任何模型，从而影响API Key的正常使用。如果套餐类型为企业版轻享套餐，则无论是否传入该字段，以及该字段传入什么值，都会被强制覆盖为["auto"]。
+	// <p>可用模型列表。如果套餐类型为企业版专业套餐，该字段必传！可以指定模型，也可以传入“all”，传入 “all“表示可以使用套餐支持的所有模型，如果要指定具体模型，传入 Model ID，“all“和具体的 Model ID 不能同时传入。如果套餐类型为企业版轻享套餐，则无论是否传入该字段，以及该字段传入什么值，都会被强制覆盖为[&quot;auto&quot;]。</p>
 	AllowedModels []*string `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
 
-	// 独占额度。不传则为0，代表该 API Key 不被分配任何独占配额。单位说明如下：
-	// - 套餐类型为专业，单位取值为积分；
-	// - 套餐类型为轻享套餐，单位取值为 token。
+	// <p>独占额度。不传则为0，代表该 API Key 不被分配任何独占配额。单位说明如下：</p><ul><li>套餐类型为专业，单位取值为积分；</li><li>套餐类型为轻享套餐，单位取值为 token。</li></ul>
 	ExclusiveQuota *int64 `json:"ExclusiveQuota,omitnil,omitempty" name:"ExclusiveQuota"`
 
-	// 总额度上限。-1 表示不限，必须为 -1 或 >= API Key 当前的 ExclusiveQuota（独占额度）。不传表示不设置上限。单位说明如下：
-	// - 套餐类型为专业，单位取值为积分；
-	// - 套餐类型为轻享套餐，单位取值为 token。
+	// <p>总额度上限。-1 表示不限，必须为 -1 或 &gt;= API Key 当前的 ExclusiveQuota（独占额度）。不传表示不设置上限。单位说明如下：</p><ul><li>套餐类型为专业，单位取值为积分；</li><li>套餐类型为轻享套餐，单位取值为 token。</li></ul>
 	TotalQuota *int64 `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
 
-	// TPM（Tokens Per Minute）限制。不传使用套餐级别 TPM。必须 >= 0 且 <= 套餐 TPM。
+	// <p>TPM（Tokens Per Minute）限制。不传使用套餐级别 TPM。必须 &gt;= 0 且 &lt;= 套餐 TPM。</p>
 	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// <p>IP 白名单列表。支持 IPv4 单地址（如 1.2.3.4）和 IPv4 CIDR（如 10.0.0.0/24）格式。最多 50 个条目，不允许重复；不支持 IPv6 与 IP 范围。不传或传空数组表示不限制。批量创建时所有 APIKey 共用同一份白名单。</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
+
+	// <p>是否开启超额按量计费。默认值为 false。开启后，若 APIKey 用量达到总额度上限，并且使用的模型已开启按量计费，将自动切换至按量计费模式，该部分将按所用模型的按量计费定价额外计费；未开启时用量达上限后调用报错。</p>
+	OverageEnabled *bool `json:"OverageEnabled,omitnil,omitempty" name:"OverageEnabled"`
 }
 
 func (r *CreateTokenPlanApiKeysRequest) ToJsonString() string {
@@ -538,6 +542,8 @@ func (r *CreateTokenPlanApiKeysRequest) FromJsonString(s string) error {
 	delete(f, "ExclusiveQuota")
 	delete(f, "TotalQuota")
 	delete(f, "TPM")
+	delete(f, "IpWhitelist")
+	delete(f, "OverageEnabled")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateTokenPlanApiKeysRequest has unknown keys!", "")
 	}
@@ -546,10 +552,10 @@ func (r *CreateTokenPlanApiKeysRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateTokenPlanApiKeysResponseParams struct {
-	// 成功创建的项列表。
+	// <p>成功创建的项列表。</p>
 	Items []*CreateApiKeysResultItem `json:"Items,omitnil,omitempty" name:"Items"`
 
-	// 创建失败的项列表。
+	// <p>创建失败的项列表。</p>
 	FailedItems []*BatchCreateFailedItem `json:"FailedItems,omitnil,omitempty" name:"FailedItems"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2419,13 +2425,19 @@ func (r *DescribeUsageRankListResponse) FromJsonString(s string) error {
 }
 
 type EndpointCreateDetail struct {
-	// 预付费包 id
+	// <p>预付费包 id</p>
 	PreResourceId *string `json:"PreResourceId,omitnil,omitempty" name:"PreResourceId"`
 }
 
 type EndpointDetail struct {
 	// <p>推理服务 ID。</p>
 	EndpointId *string `json:"EndpointId,omitnil,omitempty" name:"EndpointId"`
+
+	// <p>所属企业空间 ID。</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>跨空间展开时的原始推理服务 ID；未展开时与 EndpointId 相同。</p>
+	OriginEndpointId *string `json:"OriginEndpointId,omitnil,omitempty" name:"OriginEndpointId"`
 
 	// <p>服务名称。</p>
 	EndpointName *string `json:"EndpointName,omitnil,omitempty" name:"EndpointName"`
@@ -2465,6 +2477,9 @@ type EndpointDetail struct {
 
 	// <p>模型状态</p><p>枚举值：</p><ul><li>online： 在线</li><li>pre-offline： 预下线</li><li>discontinued： 停止新购</li><li>maintenance： 维护</li><li>offline： 下线</li></ul>
 	ModelStatus *string `json:"ModelStatus,omitnil,omitempty" name:"ModelStatus"`
+
+	// <p>是否参与夜间折扣。true 表示该接入点参与夜间时段折扣计费，false 表示不参与。</p>
+	NightDiscountEnabled *bool `json:"NightDiscountEnabled,omitnil,omitempty" name:"NightDiscountEnabled"`
 }
 
 type GlossaryEntryInput struct {
@@ -2650,6 +2665,9 @@ type ModelEndpointView struct {
 	// <p>模型状态</p><p>枚举值：</p><ul><li>online： 在线</li><li>pre-offline： 预下线</li><li>discontinued： 停止新购</li><li>maintenance： 维护中</li><li>offline： 下线</li></ul>
 	ModelStatus *string `json:"ModelStatus,omitnil,omitempty" name:"ModelStatus"`
 
+	// <p>模型计费单位（模型维度属性，区别于计费方式 ChargeType）。取值：TOKEN（词元）、COUNT（次）、CREDIT（积分）、PICTURE（张）。未激活时为空。</p>
+	ModelChargeUnit *string `json:"ModelChargeUnit,omitnil,omitempty" name:"ModelChargeUnit"`
+
 	// <p>服务类型。固定为 TEXT_GENERATION（文本生成）。</p>
 	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
 
@@ -2670,6 +2688,18 @@ type ModelEndpointView struct {
 
 	// <p>推理服务的tpm 限制，没设置就按模型维度 tpm 限制展示</p>
 	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// <p>模型图标。</p>
+	ModelImage *ModelImage `json:"ModelImage,omitnil,omitempty" name:"ModelImage"`
+
+	// <p>模型下线时间，Status=pre-offline 时，会配置模型下线时间</p>
+	OfflineAt *string `json:"OfflineAt,omitnil,omitempty" name:"OfflineAt"`
+
+	// <p>停止新购时间</p>
+	DiscontinuedAt *string `json:"DiscontinuedAt,omitnil,omitempty" name:"DiscontinuedAt"`
+
+	// <p>是否参与夜间折扣。true 表示该接入点参与夜间时段折扣计费，false 表示不参与。</p>
+	NightDiscountEnabled *bool `json:"NightDiscountEnabled,omitnil,omitempty" name:"NightDiscountEnabled"`
 }
 
 type ModelFreeTrialInfo struct {
@@ -3085,67 +3115,51 @@ type ModifyGlossaryEntryInput struct {
 
 // Predefined struct for user
 type ModifyTokenPlanApiKeyRequestParams struct {
-	// API Key ID。
+	// <p>API Key ID。</p>
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// 可用模型列表。不传则不修改。
-	// 
-	// - 如果套餐类型为企业版专业套餐：
-	// 1）传入“all“ ：使用套餐支持的所有模型
-	// 2）传入 Model ID：指定具体模型。“all“和具体的 Model ID 不能同时传入。
-	// 
-	// - 如果套餐类型为企业版轻享套餐，不允许传该参数。
+	// <p>可用模型列表。不传则不修改。</p><ul><li><p>如果套餐类型为企业版专业套餐：<br>1）传入“all“ ：使用套餐支持的所有模型<br>2）传入 Model ID：指定具体模型。“all“和具体的 Model ID 不能同时传入。</p></li><li><p>如果套餐类型为企业版轻享套餐，不允许传该参数。</p></li></ul>
 	AllowedModels []*string `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
 
-	// 独占额度，不传则不修改。单位说明：
-	// 
-	// - 套餐类型为专业套餐，单位取值为积分；
-	// - 套餐类型为轻享套餐，单位取值为 token。
+	// <p>独占额度，不传则不修改。单位说明：</p><ul><li>套餐类型为专业套餐，单位取值为积分；</li><li>套餐类型为轻享套餐，单位取值为 token。</li></ul>
 	ExclusiveQuota *int64 `json:"ExclusiveQuota,omitnil,omitempty" name:"ExclusiveQuota"`
 
-	// 总额度上限。-1 表示不限，必须为 -1 或 >= API Key 当前的 ExclusiveQuota（独占额度），不传则不修改。单位说明如下：
-	// - 套餐类型为专业套餐，单位取值为积分；
-	// - 套餐类型为轻享套餐，单位取值为 token。
+	// <p>总额度上限。-1 表示不限，必须为 -1 或 &gt;= API Key 当前的 ExclusiveQuota（独占额度），不传则不修改。单位说明如下：</p><ul><li>套餐类型为专业套餐，单位取值为积分；</li><li>套餐类型为轻享套餐，单位取值为 token。</li></ul>
 	TotalQuota *int64 `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
 
-	// 是否启用该 API Key。取值：enable（启用）、disable（停用），不传则不修改。
+	// <p>是否启用该 API Key。取值：enable（启用）、disable（停用），不传则不修改。</p>
 	UseStatus *string `json:"UseStatus,omitnil,omitempty" name:"UseStatus"`
 
-	// TPM（Tokens Per Minute）限制。不传则不修改。必须 >= 0 且 <= 套餐 TPM。
+	// <p>TPM（Tokens Per Minute）限制。不传则不修改。必须 &gt;= 0 且 &lt;= 套餐 TPM。</p>
 	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// <p>IP 白名单列表。不传则不修改；传空数组表示清空（不限制 IP）；传非空数组表示覆盖。支持 IPv4 单地址（如 1.2.3.4）和 IPv4 CIDR（如 10.0.0.0/24）格式，最多 50 个条目，不允许重复；不支持 IPv6 与 IP 范围。</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
 }
 
 type ModifyTokenPlanApiKeyRequest struct {
 	*tchttp.BaseRequest
 	
-	// API Key ID。
+	// <p>API Key ID。</p>
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// 可用模型列表。不传则不修改。
-	// 
-	// - 如果套餐类型为企业版专业套餐：
-	// 1）传入“all“ ：使用套餐支持的所有模型
-	// 2）传入 Model ID：指定具体模型。“all“和具体的 Model ID 不能同时传入。
-	// 
-	// - 如果套餐类型为企业版轻享套餐，不允许传该参数。
+	// <p>可用模型列表。不传则不修改。</p><ul><li><p>如果套餐类型为企业版专业套餐：<br>1）传入“all“ ：使用套餐支持的所有模型<br>2）传入 Model ID：指定具体模型。“all“和具体的 Model ID 不能同时传入。</p></li><li><p>如果套餐类型为企业版轻享套餐，不允许传该参数。</p></li></ul>
 	AllowedModels []*string `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
 
-	// 独占额度，不传则不修改。单位说明：
-	// 
-	// - 套餐类型为专业套餐，单位取值为积分；
-	// - 套餐类型为轻享套餐，单位取值为 token。
+	// <p>独占额度，不传则不修改。单位说明：</p><ul><li>套餐类型为专业套餐，单位取值为积分；</li><li>套餐类型为轻享套餐，单位取值为 token。</li></ul>
 	ExclusiveQuota *int64 `json:"ExclusiveQuota,omitnil,omitempty" name:"ExclusiveQuota"`
 
-	// 总额度上限。-1 表示不限，必须为 -1 或 >= API Key 当前的 ExclusiveQuota（独占额度），不传则不修改。单位说明如下：
-	// - 套餐类型为专业套餐，单位取值为积分；
-	// - 套餐类型为轻享套餐，单位取值为 token。
+	// <p>总额度上限。-1 表示不限，必须为 -1 或 &gt;= API Key 当前的 ExclusiveQuota（独占额度），不传则不修改。单位说明如下：</p><ul><li>套餐类型为专业套餐，单位取值为积分；</li><li>套餐类型为轻享套餐，单位取值为 token。</li></ul>
 	TotalQuota *int64 `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
 
-	// 是否启用该 API Key。取值：enable（启用）、disable（停用），不传则不修改。
+	// <p>是否启用该 API Key。取值：enable（启用）、disable（停用），不传则不修改。</p>
 	UseStatus *string `json:"UseStatus,omitnil,omitempty" name:"UseStatus"`
 
-	// TPM（Tokens Per Minute）限制。不传则不修改。必须 >= 0 且 <= 套餐 TPM。
+	// <p>TPM（Tokens Per Minute）限制。不传则不修改。必须 &gt;= 0 且 &lt;= 套餐 TPM。</p>
 	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// <p>IP 白名单列表。不传则不修改；传空数组表示清空（不限制 IP）；传非空数组表示覆盖。支持 IPv4 单地址（如 1.2.3.4）和 IPv4 CIDR（如 10.0.0.0/24）格式，最多 50 个条目，不允许重复；不支持 IPv6 与 IP 范围。</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
 }
 
 func (r *ModifyTokenPlanApiKeyRequest) ToJsonString() string {
@@ -3166,6 +3180,7 @@ func (r *ModifyTokenPlanApiKeyRequest) FromJsonString(s string) error {
 	delete(f, "TotalQuota")
 	delete(f, "UseStatus")
 	delete(f, "TPM")
+	delete(f, "IpWhitelist")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyTokenPlanApiKeyRequest has unknown keys!", "")
 	}
@@ -3462,56 +3477,62 @@ type TokenPlanApiKeyInfo struct {
 }
 
 type TokenPlanApiKeyListItem struct {
-	// API Key ID。
+	// <p>API Key ID。</p>
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// API Key 密钥值（脱敏）。
+	// <p>API Key 密钥值（脱敏）。</p>
 	ApiKey *string `json:"ApiKey,omitnil,omitempty" name:"ApiKey"`
 
-	// API Key 名称。
+	// <p>API Key 名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 所属套餐 ID。
+	// <p>所属套餐 ID。</p>
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
 
-	// 账号APP ID。
+	// <p>账号APP ID。</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// 主账号 UIN。最大 128 字符。
+	// <p>主账号 UIN。最大 128 字符。</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// API Key 可用模型列表（JSON 数组字符串）。
+	// <p>API Key 可用模型列表（JSON 数组字符串）。</p>
 	AllowedModels *string `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
 
-	// API Key 是否可用。取值：enable（启用）、disable（停用）。
+	// <p>API Key 是否可用。取值：enable（启用）、disable（停用）。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）
+	// <p>API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）</p>
 	StopReason *string `json:"StopReason,omitnil,omitempty" name:"StopReason"`
 
-	// 用户侧开关。取值：enable（启用）、disable（停用）。
+	// <p>用户侧开关。取值：enable（启用）、disable（停用）。</p>
 	UseStatus *string `json:"UseStatus,omitnil,omitempty" name:"UseStatus"`
 
-	// 密钥版本号。
+	// <p>密钥版本号。</p>
 	KeyVersion *int64 `json:"KeyVersion,omitnil,omitempty" name:"KeyVersion"`
 
-	// 最近一次重置时间。（ISO 8601）
+	// <p>最近一次重置时间。（ISO 8601）</p>
 	LastRotatedAt *string `json:"LastRotatedAt,omitnil,omitempty" name:"LastRotatedAt"`
 
-	// 创建人，如果是子账号创建，则该值为子账号UIN。
+	// <p>创建人，如果是子账号创建，则该值为子账号UIN。</p>
 	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
 
-	// 创建时间。
+	// <p>创建时间。</p>
 	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
 
-	// 更新时间。
+	// <p>更新时间。</p>
 	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
 
-	// API Key 额度用量信息
+	// <p>API Key 额度用量信息</p>
 	Balance *SubPackageBalance `json:"Balance,omitnil,omitempty" name:"Balance"`
 
-	// 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）。
+	// <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）。</p>
 	ProductType *string `json:"ProductType,omitnil,omitempty" name:"ProductType"`
+
+	// <p>IP 白名单列表。支持 IPv4 单地址与 IPv4 CIDR 格式，空数组表示不限制。</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
+
+	// <p>是否开启超额按量计费。开启后，若 APIKey 用量达到总额度上限，并且使用的模型已开启按量计费，将自动切换至按量计费模式；未开启时用量达上限后调用报错。</p>
+	OverageEnabled *bool `json:"OverageEnabled,omitnil,omitempty" name:"OverageEnabled"`
 }
 
 type TokenPlanListItem struct {

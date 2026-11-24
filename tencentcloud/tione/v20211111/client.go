@@ -7099,6 +7099,70 @@ func (c *Client) ModifyServiceGroupWeightsWithContext(ctx context.Context, reque
     return
 }
 
+func NewModifyTrainingTaskSchedulingPolicyRequest() (request *ModifyTrainingTaskSchedulingPolicyRequest) {
+    request = &ModifyTrainingTaskSchedulingPolicyRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyTrainingTaskSchedulingPolicy")
+    
+    
+    return
+}
+
+func NewModifyTrainingTaskSchedulingPolicyResponse() (response *ModifyTrainingTaskSchedulingPolicyResponse) {
+    response = &ModifyTrainingTaskSchedulingPolicyResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyTrainingTaskSchedulingPolicy
+// 更新训练任务的调度策略
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyTrainingTaskSchedulingPolicy(request *ModifyTrainingTaskSchedulingPolicyRequest) (response *ModifyTrainingTaskSchedulingPolicyResponse, err error) {
+    return c.ModifyTrainingTaskSchedulingPolicyWithContext(context.Background(), request)
+}
+
+// ModifyTrainingTaskSchedulingPolicy
+// 更新训练任务的调度策略
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyTrainingTaskSchedulingPolicyWithContext(ctx context.Context, request *ModifyTrainingTaskSchedulingPolicyRequest) (response *ModifyTrainingTaskSchedulingPolicyResponse, err error) {
+    if request == nil {
+        request = NewModifyTrainingTaskSchedulingPolicyRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyTrainingTaskSchedulingPolicy")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyTrainingTaskSchedulingPolicy require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyTrainingTaskSchedulingPolicyResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyUserGrantRequest() (request *ModifyUserGrantRequest) {
     request = &ModifyUserGrantRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -7122,31 +7186,13 @@ func NewModifyUserGrantResponse() (response *ModifyUserGrantResponse) {
 // 更新用户授权
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_APIGATEWAYQUERYFAILED = "FailedOperation.ApiGatewayQueryFailed"
-//  FAILEDOPERATION_BILLINGQUERYFAILED = "FailedOperation.BillingQueryFailed"
-//  FAILEDOPERATION_CLSSERVICENOTACTIVED = "FailedOperation.ClsServiceNotActived"
-//  FAILEDOPERATION_CLUSTERQUERYFAILED = "FailedOperation.ClusterQueryFailed"
-//  FAILEDOPERATION_DUPLICATENAME = "FailedOperation.DuplicateName"
 //  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
-//  FAILEDOPERATION_INVALIDUSERTYPE = "FailedOperation.InvalidUserType"
-//  FAILEDOPERATION_KMSKEYNOTOPEN = "FailedOperation.KmsKeyNotOpen"
-//  FAILEDOPERATION_NOFREEBUCKET = "FailedOperation.NoFreeBucket"
-//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
-//  FAILEDOPERATION_NOTALLOW = "FailedOperation.NotAllow"
-//  FAILEDOPERATION_PROCESSING = "FailedOperation.Processing"
 //  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
-//  FAILEDOPERATION_REPOBINDBYINSTANCE = "FailedOperation.RepoBindByInstance"
-//  FAILEDOPERATION_STSQUERYFAILED = "FailedOperation.StsQueryFailed"
-//  FAILEDOPERATION_TIMEDOUT = "FailedOperation.Timedout"
-//  FAILEDOPERATION_UNKNOWNINSTANCETYPE = "FailedOperation.UnknownInstanceType"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
-//  OPERATIONDENIED_BALANCEINSUFFICIENT = "OperationDenied.BalanceInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) ModifyUserGrant(request *ModifyUserGrantRequest) (response *ModifyUserGrantResponse, err error) {
     return c.ModifyUserGrantWithContext(context.Background(), request)
@@ -7156,31 +7202,13 @@ func (c *Client) ModifyUserGrant(request *ModifyUserGrantRequest) (response *Mod
 // 更新用户授权
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_APIGATEWAYQUERYFAILED = "FailedOperation.ApiGatewayQueryFailed"
-//  FAILEDOPERATION_BILLINGQUERYFAILED = "FailedOperation.BillingQueryFailed"
-//  FAILEDOPERATION_CLSSERVICENOTACTIVED = "FailedOperation.ClsServiceNotActived"
-//  FAILEDOPERATION_CLUSTERQUERYFAILED = "FailedOperation.ClusterQueryFailed"
-//  FAILEDOPERATION_DUPLICATENAME = "FailedOperation.DuplicateName"
 //  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
-//  FAILEDOPERATION_INVALIDUSERTYPE = "FailedOperation.InvalidUserType"
-//  FAILEDOPERATION_KMSKEYNOTOPEN = "FailedOperation.KmsKeyNotOpen"
-//  FAILEDOPERATION_NOFREEBUCKET = "FailedOperation.NoFreeBucket"
-//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
-//  FAILEDOPERATION_NOTALLOW = "FailedOperation.NotAllow"
-//  FAILEDOPERATION_PROCESSING = "FailedOperation.Processing"
 //  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
-//  FAILEDOPERATION_REPOBINDBYINSTANCE = "FailedOperation.RepoBindByInstance"
-//  FAILEDOPERATION_STSQUERYFAILED = "FailedOperation.StsQueryFailed"
-//  FAILEDOPERATION_TIMEDOUT = "FailedOperation.Timedout"
-//  FAILEDOPERATION_UNKNOWNINSTANCETYPE = "FailedOperation.UnknownInstanceType"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
-//  OPERATIONDENIED_BALANCEINSUFFICIENT = "OperationDenied.BalanceInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) ModifyUserGrantWithContext(ctx context.Context, request *ModifyUserGrantRequest) (response *ModifyUserGrantResponse, err error) {
     if request == nil {
@@ -7222,31 +7250,13 @@ func NewModifyWorkspaceMembersResponse() (response *ModifyWorkspaceMembersRespon
 // 更新空间用户列表
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_APIGATEWAYQUERYFAILED = "FailedOperation.ApiGatewayQueryFailed"
-//  FAILEDOPERATION_BILLINGQUERYFAILED = "FailedOperation.BillingQueryFailed"
-//  FAILEDOPERATION_CLSSERVICENOTACTIVED = "FailedOperation.ClsServiceNotActived"
-//  FAILEDOPERATION_CLUSTERQUERYFAILED = "FailedOperation.ClusterQueryFailed"
-//  FAILEDOPERATION_DUPLICATENAME = "FailedOperation.DuplicateName"
 //  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
-//  FAILEDOPERATION_INVALIDUSERTYPE = "FailedOperation.InvalidUserType"
-//  FAILEDOPERATION_KMSKEYNOTOPEN = "FailedOperation.KmsKeyNotOpen"
-//  FAILEDOPERATION_NOFREEBUCKET = "FailedOperation.NoFreeBucket"
-//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
-//  FAILEDOPERATION_NOTALLOW = "FailedOperation.NotAllow"
-//  FAILEDOPERATION_PROCESSING = "FailedOperation.Processing"
 //  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
-//  FAILEDOPERATION_REPOBINDBYINSTANCE = "FailedOperation.RepoBindByInstance"
-//  FAILEDOPERATION_STSQUERYFAILED = "FailedOperation.StsQueryFailed"
-//  FAILEDOPERATION_TIMEDOUT = "FailedOperation.Timedout"
-//  FAILEDOPERATION_UNKNOWNINSTANCETYPE = "FailedOperation.UnknownInstanceType"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
-//  OPERATIONDENIED_BALANCEINSUFFICIENT = "OperationDenied.BalanceInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) ModifyWorkspaceMembers(request *ModifyWorkspaceMembersRequest) (response *ModifyWorkspaceMembersResponse, err error) {
     return c.ModifyWorkspaceMembersWithContext(context.Background(), request)
@@ -7256,31 +7266,13 @@ func (c *Client) ModifyWorkspaceMembers(request *ModifyWorkspaceMembersRequest) 
 // 更新空间用户列表
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_APIGATEWAYQUERYFAILED = "FailedOperation.ApiGatewayQueryFailed"
-//  FAILEDOPERATION_BILLINGQUERYFAILED = "FailedOperation.BillingQueryFailed"
-//  FAILEDOPERATION_CLSSERVICENOTACTIVED = "FailedOperation.ClsServiceNotActived"
-//  FAILEDOPERATION_CLUSTERQUERYFAILED = "FailedOperation.ClusterQueryFailed"
-//  FAILEDOPERATION_DUPLICATENAME = "FailedOperation.DuplicateName"
 //  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
-//  FAILEDOPERATION_INVALIDUSERTYPE = "FailedOperation.InvalidUserType"
-//  FAILEDOPERATION_KMSKEYNOTOPEN = "FailedOperation.KmsKeyNotOpen"
-//  FAILEDOPERATION_NOFREEBUCKET = "FailedOperation.NoFreeBucket"
-//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
-//  FAILEDOPERATION_NOTALLOW = "FailedOperation.NotAllow"
-//  FAILEDOPERATION_PROCESSING = "FailedOperation.Processing"
 //  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
-//  FAILEDOPERATION_REPOBINDBYINSTANCE = "FailedOperation.RepoBindByInstance"
-//  FAILEDOPERATION_STSQUERYFAILED = "FailedOperation.StsQueryFailed"
-//  FAILEDOPERATION_TIMEDOUT = "FailedOperation.Timedout"
-//  FAILEDOPERATION_UNKNOWNINSTANCETYPE = "FailedOperation.UnknownInstanceType"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
-//  OPERATIONDENIED_BALANCEINSUFFICIENT = "OperationDenied.BalanceInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) ModifyWorkspaceMembersWithContext(ctx context.Context, request *ModifyWorkspaceMembersRequest) (response *ModifyWorkspaceMembersResponse, err error) {
     if request == nil {

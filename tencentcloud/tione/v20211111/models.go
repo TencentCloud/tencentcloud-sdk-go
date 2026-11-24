@@ -9553,6 +9553,81 @@ func (r *ModifyServiceGroupWeightsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifyTrainingTaskSchedulingPolicyRequestParams struct {
+	// <p>训练任务 id</p>
+	TrainingTaskId *string `json:"TrainingTaskId,omitnil,omitempty" name:"TrainingTaskId"`
+
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>是否开启跨资源组调度。缺省为 false，仅改优先级时若任务已开启需显式传 true，否则会被关闭。</p>
+	CrossResourceGroupScheduling *bool `json:"CrossResourceGroupScheduling,omitnil,omitempty" name:"CrossResourceGroupScheduling"`
+
+	// <p>调度策略</p>
+	SchedulePolicy *SchedulePolicy `json:"SchedulePolicy,omitnil,omitempty" name:"SchedulePolicy"`
+}
+
+type ModifyTrainingTaskSchedulingPolicyRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>训练任务 id</p>
+	TrainingTaskId *string `json:"TrainingTaskId,omitnil,omitempty" name:"TrainingTaskId"`
+
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>是否开启跨资源组调度。缺省为 false，仅改优先级时若任务已开启需显式传 true，否则会被关闭。</p>
+	CrossResourceGroupScheduling *bool `json:"CrossResourceGroupScheduling,omitnil,omitempty" name:"CrossResourceGroupScheduling"`
+
+	// <p>调度策略</p>
+	SchedulePolicy *SchedulePolicy `json:"SchedulePolicy,omitnil,omitempty" name:"SchedulePolicy"`
+}
+
+func (r *ModifyTrainingTaskSchedulingPolicyRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyTrainingTaskSchedulingPolicyRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TrainingTaskId")
+	delete(f, "TiProjectId")
+	delete(f, "CrossResourceGroupScheduling")
+	delete(f, "SchedulePolicy")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyTrainingTaskSchedulingPolicyRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyTrainingTaskSchedulingPolicyResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyTrainingTaskSchedulingPolicyResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyTrainingTaskSchedulingPolicyResponseParams `json:"Response"`
+}
+
+func (r *ModifyTrainingTaskSchedulingPolicyResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyTrainingTaskSchedulingPolicyResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyUserGrantRequestParams struct {
 	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
 	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
@@ -10867,6 +10942,12 @@ type SSHConfig struct {
 	// <p>POD访问信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PodSSHInfo *PodSSHInfo `json:"PodSSHInfo,omitnil,omitempty" name:"PodSSHInfo"`
+}
+
+type SchedulePolicy struct {
+	// <p>任务优先级，取值 p0~p9，p0 最高、p9 最低</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PriorityClass *string `json:"PriorityClass,omitnil,omitempty" name:"PriorityClass"`
 }
 
 type ScheduledAction struct {

@@ -865,33 +865,41 @@ type AppModeConfig struct {
 }
 
 type AppModelConfig struct {
-	// AI一键优化模型
+	// <p>AI一键优化模型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AiOptimizeModel *AIOptimizeModel `json:"AiOptimizeModel,omitnil,omitempty" name:"AiOptimizeModel"`
 
-	// 实时文件解析模型
+	// <p>实时文件解析模型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	FileParseModel *FileParseModel `json:"FileParseModel,omitnil,omitempty" name:"FileParseModel"`
 
-	// 生成模型配置
+	// <p>生成模型配置</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	GenerateModel *GenerateModel `json:"GenerateModel,omitnil,omitempty" name:"GenerateModel"`
 
-	// 多模态问答模型
+	// <p>多模态问答模型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MultiModalQaModel *MultiModalQAModel `json:"MultiModalQaModel,omitnil,omitempty" name:"MultiModalQaModel"`
 
-	// 多模态理解模型
+	// <p>多模态理解模型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MultiModalUnderstandingModel *MultiModalUnderstandingModel `json:"MultiModalUnderstandingModel,omitnil,omitempty" name:"MultiModalUnderstandingModel"`
 
-	// Prompt改写模型
+	// <p>Prompt改写模型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PromptRewriteModel *PromptRewriteModel `json:"PromptRewriteModel,omitnil,omitempty" name:"PromptRewriteModel"`
 
-	// 思考模型配置
+	// <p>思考模型配置</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ThinkModel *ThinkModel `json:"ThinkModel,omitnil,omitempty" name:"ThinkModel"`
+
+	// <p>实时文档切分模型</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FileSplitModel *FileSplitModel `json:"FileSplitModel,omitnil,omitempty" name:"FileSplitModel"`
+
+	// <p>表头拆分模型</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HeaderExtractModel *HeaderExtractModel `json:"HeaderExtractModel,omitnil,omitempty" name:"HeaderExtractModel"`
 }
 
 type AppOperation struct {
@@ -1020,6 +1028,9 @@ type AppToolConfig struct {
 }
 
 type AppTrigger struct {
+	// <p>Agent ID，scope=USER 时可选。</p>
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
 	// <p>应用ID</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
@@ -1061,6 +1072,20 @@ type AppTrigger struct {
 
 	// <p>访客ID</p>
 	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
+}
+
+type AppTriggerGongfengWebhookConfig struct {
+	// 监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。
+	EventList []*string `json:"EventList,omitnil,omitempty" name:"EventList"`
+
+	// 工蜂项目 ID 或项目路径，不能为空。
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// 分支规则列表，最多 20 个；空表示全部分支。
+	BranchRuleList []*string `json:"BranchRuleList,omitnil,omitempty" name:"BranchRuleList"`
+
+	// 合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。
+	MRActionList []*string `json:"MRActionList,omitnil,omitempty" name:"MRActionList"`
 }
 
 type AppTriggerInstance struct {
@@ -1270,20 +1295,63 @@ type AppTriggerSummary struct {
 
 	// <p>访客ID</p>
 	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
+
+	// Webhook 来源。0：未指定，兼容通用 Webhook；1：工蜂；2：TAPD。
+	WebhookProvider *int64 `json:"WebhookProvider,omitnil,omitempty" name:"WebhookProvider"`
+}
+
+type AppTriggerTAPDWebhookConfig struct {
+	// 监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。
+	EventList []*string `json:"EventList,omitnil,omitempty" name:"EventList"`
+
+	// TAPD 项目 ID，不能为空。
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 }
 
 type AppTriggerWebhookConfig struct {
 	// <p>触发器webhook参数配置</p>
 	ParamSchemaConfig *AppTriggerWebhookParamSchemaConfig `json:"ParamSchemaConfig,omitnil,omitempty" name:"ParamSchemaConfig"`
 
+	// Webhook 来源扩展配置。通用 Webhook 不传；工蜂/TAPD 传对应配置及 OAuth 凭证，GongfengConfig 与 TAPDConfig 互斥且须与 WebhookProvider 一致。
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	WebhookConfigExt *AppTriggerWebhookConfigExt `json:"WebhookConfigExt,omitnil,omitempty" name:"WebhookConfigExt"`
+
 	// <p>webhook的key</p>
 	WebhookKey *string `json:"WebhookKey,omitnil,omitempty" name:"WebhookKey"`
+
+	// Webhook 来源。0：未指定，兼容通用 Webhook；1：工蜂；2：TAPD。
+	WebhookProvider *int64 `json:"WebhookProvider,omitnil,omitempty" name:"WebhookProvider"`
 
 	// <p>webhook的密钥</p>
 	WebhookToken *string `json:"WebhookToken,omitnil,omitempty" name:"WebhookToken"`
 
 	// <p>webhook的地址</p>
 	WebhookUrl *string `json:"WebhookUrl,omitnil,omitempty" name:"WebhookUrl"`
+}
+
+type AppTriggerWebhookConfigExt struct {
+	// 访问外部平台的 OAuth 凭证 ID，不能为空。
+	CredentialId *string `json:"CredentialId,omitnil,omitempty" name:"CredentialId"`
+
+	// <p>绑定凭证的只读摘要；创建和修改时忽略</p>
+	Credential *AppTriggerWebhookCredential `json:"Credential,omitnil,omitempty" name:"Credential"`
+
+	// 工蜂配置，仅 WebhookProvider=1 时使用，与 TAPDConfig 互斥。
+	GongfengConfig *AppTriggerGongfengWebhookConfig `json:"GongfengConfig,omitnil,omitempty" name:"GongfengConfig"`
+
+	// TAPD 配置，仅 WebhookProvider=2 时使用，与 GongfengConfig 互斥。
+	TAPDConfig *AppTriggerTAPDWebhookConfig `json:"TAPDConfig,omitnil,omitempty" name:"TAPDConfig"`
+}
+
+type AppTriggerWebhookCredential struct {
+	// <p>凭证ID</p>
+	CredentialId *string `json:"CredentialId,omitnil,omitempty" name:"CredentialId"`
+
+	// <p>凭证名称；凭证不存在时为空</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>授权状态；0：未指定，凭证不存在或状态未知；1：未授权；2：已授权；3：已失效</p>
+	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 type AppTriggerWebhookParamSchemaConfig struct {
@@ -1352,6 +1420,26 @@ type AppealingStatus struct {
 
 	// 角色描述是否在申诉中
 	RoleInAppeal *bool `json:"RoleInAppeal,omitnil,omitempty" name:"RoleInAppeal"`
+}
+
+type Audit struct {
+	// <p>创建时间</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>创建人</p>
+	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
+
+	// <p>创建人姓名</p>
+	CreatorName *string `json:"CreatorName,omitnil,omitempty" name:"CreatorName"`
+
+	// <p>最近修改人</p>
+	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// <p>最近修改人姓名</p>
+	OperatorName *string `json:"OperatorName,omitnil,omitempty" name:"OperatorName"`
+
+	// <p>更新时间</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }
 
 type AuditLog struct {
@@ -2792,6 +2880,9 @@ func (r *CreateAppResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAppTriggerRequestParams struct {
+	// <p>Agent ID，scope=USER 时可选。</p>
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
 	// <p>应用ID</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
@@ -2823,6 +2914,9 @@ type CreateAppTriggerRequestParams struct {
 type CreateAppTriggerRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>Agent ID，scope=USER 时可选。</p>
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
 	// <p>应用ID</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
@@ -2863,6 +2957,7 @@ func (r *CreateAppTriggerRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
+	delete(f, "AgentId")
 	delete(f, "AppId")
 	delete(f, "ExecuteConfig")
 	delete(f, "ExecuteType")
@@ -3466,6 +3561,129 @@ func (r *CreatePluginResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreatePluginResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreatePromptTemplateLabelRequestParams struct {
+	// <p>标签内容</p>
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+}
+
+type CreatePromptTemplateLabelRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>标签内容</p>
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+}
+
+func (r *CreatePromptTemplateLabelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreatePromptTemplateLabelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Content")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreatePromptTemplateLabelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreatePromptTemplateLabelResponseParams struct {
+	// <p>提示词模板标签ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PromptTemplateLabelId *string `json:"PromptTemplateLabelId,omitnil,omitempty" name:"PromptTemplateLabelId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreatePromptTemplateLabelResponse struct {
+	*tchttp.BaseResponse
+	Response *CreatePromptTemplateLabelResponseParams `json:"Response"`
+}
+
+func (r *CreatePromptTemplateLabelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreatePromptTemplateLabelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreatePromptTemplateRequestParams struct {
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>提示词内容</p>
+	Spec *PromptTemplateSpec `json:"Spec,omitnil,omitempty" name:"Spec"`
+}
+
+type CreatePromptTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>提示词内容</p>
+	Spec *PromptTemplateSpec `json:"Spec,omitnil,omitempty" name:"Spec"`
+}
+
+func (r *CreatePromptTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreatePromptTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SpaceId")
+	delete(f, "Spec")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreatePromptTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreatePromptTemplateResponseParams struct {
+	// <p>提示词模板ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreatePromptTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *CreatePromptTemplateResponseParams `json:"Response"`
+}
+
+func (r *CreatePromptTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreatePromptTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -5262,6 +5480,121 @@ func (r *DeletePluginResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeletePluginResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeletePromptTemplateLabelRequestParams struct {
+	// 标签ID
+	PromptTemplateLabelId *string `json:"PromptTemplateLabelId,omitnil,omitempty" name:"PromptTemplateLabelId"`
+}
+
+type DeletePromptTemplateLabelRequest struct {
+	*tchttp.BaseRequest
+	
+	// 标签ID
+	PromptTemplateLabelId *string `json:"PromptTemplateLabelId,omitnil,omitempty" name:"PromptTemplateLabelId"`
+}
+
+func (r *DeletePromptTemplateLabelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeletePromptTemplateLabelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "PromptTemplateLabelId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeletePromptTemplateLabelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeletePromptTemplateLabelResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeletePromptTemplateLabelResponse struct {
+	*tchttp.BaseResponse
+	Response *DeletePromptTemplateLabelResponseParams `json:"Response"`
+}
+
+func (r *DeletePromptTemplateLabelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeletePromptTemplateLabelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeletePromptTemplateRequestParams struct {
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>提示词模板ID</p>
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+}
+
+type DeletePromptTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>提示词模板ID</p>
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+}
+
+func (r *DeletePromptTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeletePromptTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SpaceId")
+	delete(f, "PromptTemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeletePromptTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeletePromptTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeletePromptTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DeletePromptTemplateResponseParams `json:"Response"`
+}
+
+func (r *DeletePromptTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeletePromptTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -8952,6 +9285,294 @@ func (r *DescribePluginSummaryListResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribePromptTemplateCategoryListRequestParams struct {
+
+}
+
+type DescribePromptTemplateCategoryListRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DescribePromptTemplateCategoryListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePromptTemplateCategoryListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePromptTemplateCategoryListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePromptTemplateCategoryListResponseParams struct {
+	// <p>分类分组列表</p>
+	CategoryGroupList []*PromptTemplateCategoryGroup `json:"CategoryGroupList,omitnil,omitempty" name:"CategoryGroupList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePromptTemplateCategoryListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePromptTemplateCategoryListResponseParams `json:"Response"`
+}
+
+func (r *DescribePromptTemplateCategoryListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePromptTemplateCategoryListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePromptTemplateLabelListRequestParams struct {
+	// <p>页码，从0开始</p>
+	PageNumber *uint64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页数目，最大100</p>
+	PageSize *uint64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>关键词模糊搜索</p>
+	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
+}
+
+type DescribePromptTemplateLabelListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>页码，从0开始</p>
+	PageNumber *uint64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页数目，最大100</p>
+	PageSize *uint64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>关键词模糊搜索</p>
+	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
+}
+
+func (r *DescribePromptTemplateLabelListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePromptTemplateLabelListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "PageNumber")
+	delete(f, "PageSize")
+	delete(f, "Query")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePromptTemplateLabelListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePromptTemplateLabelListResponseParams struct {
+	// <p>标签列表</p>
+	PromptTemplateLabelList []*PromptTemplateLabel `json:"PromptTemplateLabelList,omitnil,omitempty" name:"PromptTemplateLabelList"`
+
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePromptTemplateLabelListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePromptTemplateLabelListResponseParams `json:"Response"`
+}
+
+func (r *DescribePromptTemplateLabelListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePromptTemplateLabelListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePromptTemplateRequestParams struct {
+	// <p>提示词模板ID</p>
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+}
+
+type DescribePromptTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>提示词模板ID</p>
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+}
+
+func (r *DescribePromptTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePromptTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "PromptTemplateId")
+	delete(f, "SpaceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePromptTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePromptTemplateResponseParams struct {
+	// <p>提示词模板完整信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PromptTemplate *PromptTemplate `json:"PromptTemplate,omitnil,omitempty" name:"PromptTemplate"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePromptTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePromptTemplateResponseParams `json:"Response"`
+}
+
+func (r *DescribePromptTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePromptTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePromptTemplateSummaryListRequestParams struct {
+	// <p>页码，从0开始</p>
+	PageNumber *uint64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页数目，最大100</p>
+	PageSize *uint64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>过滤条件列表</p>
+	FilterList []*Filter `json:"FilterList,omitnil,omitempty" name:"FilterList"`
+
+	// <p>是否只查询收藏的模板</p>
+	IsFavorite *bool `json:"IsFavorite,omitnil,omitempty" name:"IsFavorite"`
+
+	// <p>关键词模糊搜索</p>
+	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+}
+
+type DescribePromptTemplateSummaryListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>页码，从0开始</p>
+	PageNumber *uint64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页数目，最大100</p>
+	PageSize *uint64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>过滤条件列表</p>
+	FilterList []*Filter `json:"FilterList,omitnil,omitempty" name:"FilterList"`
+
+	// <p>是否只查询收藏的模板</p>
+	IsFavorite *bool `json:"IsFavorite,omitnil,omitempty" name:"IsFavorite"`
+
+	// <p>关键词模糊搜索</p>
+	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+}
+
+func (r *DescribePromptTemplateSummaryListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePromptTemplateSummaryListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "PageNumber")
+	delete(f, "PageSize")
+	delete(f, "FilterList")
+	delete(f, "IsFavorite")
+	delete(f, "Query")
+	delete(f, "SpaceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePromptTemplateSummaryListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePromptTemplateSummaryListResponseParams struct {
+	// <p>提示词模板摘要列表</p>
+	PromptTemplateSummaryList []*PromptTemplateSummary `json:"PromptTemplateSummaryList,omitnil,omitempty" name:"PromptTemplateSummaryList"`
+
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePromptTemplateSummaryListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePromptTemplateSummaryListResponseParams `json:"Response"`
+}
+
+func (r *DescribePromptTemplateSummaryListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePromptTemplateSummaryListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeQARequestParams struct {
 	// <p>所属知识库 ID</p>
 	KbId *string `json:"KbId,omitnil,omitempty" name:"KbId"`
@@ -10811,6 +11432,67 @@ func (r *FavoritePluginResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type FavoritePromptTemplateRequestParams struct {
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>提示词模板ID</p>
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+}
+
+type FavoritePromptTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>提示词模板ID</p>
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+}
+
+func (r *FavoritePromptTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *FavoritePromptTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SpaceId")
+	delete(f, "PromptTemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "FavoritePromptTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type FavoritePromptTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type FavoritePromptTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *FavoritePromptTemplateResponseParams `json:"Response"`
+}
+
+func (r *FavoritePromptTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *FavoritePromptTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type FavoriteSkillRequestParams struct {
 	// <p>SkillId</p>
 	SkillId *string `json:"SkillId,omitnil,omitempty" name:"SkillId"`
@@ -10908,6 +11590,12 @@ type FileParseModel struct {
 	SupportedFileList []*SupportedFileType `json:"SupportedFileList,omitnil,omitempty" name:"SupportedFileList"`
 }
 
+type FileSplitModel struct {
+	// <p>实时文档解析模型</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Model *ModelDetailInfo `json:"Model,omitnil,omitempty" name:"Model"`
+}
+
 type FileVolumeMount struct {
 	// <p>访问模式：RO=只读，RW=读写；必填。挂载到 /workdir 时只能使用 RW。</p>
 	AccessMode *string `json:"AccessMode,omitnil,omitempty" name:"AccessMode"`
@@ -10953,6 +11641,12 @@ type GenerateModel struct {
 type GraphRAG struct {
 	// <p>是否启用</p>
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+}
+
+type HeaderExtractModel struct {
+	// <p>实时文档解析模型</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Model *ModelDetailInfo `json:"Model,omitnil,omitempty" name:"Model"`
 }
 
 type Identity struct {
@@ -11936,7 +12630,7 @@ type ModifyAppRequestParams struct {
 	// <p>应用挂载云盘</p>
 	FileVolumeMountList []*AppFileVolumeMount `json:"FileVolumeMountList,omitnil,omitempty" name:"FileVolumeMountList"`
 
-	// <p>字段掩码，指定需要更新的字段(Paths为空则不更新任何字段)。Paths枚举值：<br>【顶层】Name, Avatar, Description, AppMode, SharedKbIdList, FileVolumeMountList<br>【Greeting】Config.Greeting, Config.Greeting.Greeting, Config.Greeting.OpeningQuestionList<br>【Model】Config.Model, Config.Model.ThinkModel, Config.Model.GenerateModel, Config.Model.AiOptimizeModel, Config.Model.FileParseModel, Config.Model.PromptRewriteModel, Config.Model.MultiModalQaModel, Config.Model.MultiModalUnderstandingModel<br>【WebSearch】Config.WebSearch<br>【Memory】Config.Memory, Config.Memory.Enabled, Config.Memory.LongMemoryDay, Config.Memory.Model, Config.Memory.PromptMode, Config.Memory.PromptContent<br>【Mode】Config.Mode, Config.Mode.MultiAgentConfig, Config.Mode.SingleWorkflowConfig,Config.Mode.ClawAgentConfig<br> 【Mode.ClawAgentConfig】 Config.Mode.ClawAgentConfig.LongMemoryConfig, Config.Mode.ClawAgentConfig.AgentTeamConfig, Config.Mode.ClawAgentConfig.ChannelContextTimeoutConfig<br>【Experience】Config.Experience, Config.Experience.Conversation, Config.Experience.Role, Config.Experience.Advanced<br>【Experience.Conversation】Config.Experience.Conversation.AiCall, Config.Experience.Conversation.BackgroundImage, Config.Experience.Conversation.Method, Config.Experience.Conversation.FallbackReply, Config.Experience.Conversation.Recommended, Config.Experience.Conversation.InputBoxConfig, Config.Experience.Conversation.WebSearch,Config.Experience.Conversation.NewMessageInterrupt<br>【Experience.Conversation.AiCall】Config.Experience.Conversation.AiCall.VoiceInteract, Config.Experience.Conversation.AiCall.VoiceCall, Config.Experience.Conversation.AiCall.DigitalHuman<br>【Experience.Advanced】Config.Experience.Advanced.ContextRewrite, Config.Experience.Advanced.ImageTextRetrieval, Config.Experience.Advanced.IntentAchievement, Config.Experience.Advanced.ReplyFlexibility</p>
+	// <p>字段掩码，指定需要更新的字段(Paths为空则不更新任何字段)。Paths枚举值：<br>【顶层】Name, Avatar, Description, AppMode, SharedKbIdList, FileVolumeMountList<br>【Greeting】Config.Greeting, Config.Greeting.Greeting, Config.Greeting.OpeningQuestionList<br>【Model】Config.Model, Config.Model.ThinkModel, Config.Model.GenerateModel, Config.Model.AiOptimizeModel, Config.Model.FileParseModel, Config.Model.PromptRewriteModel, Config.Model.MultiModalQaModel, Config.Model.MultiModalUnderstandingModel,Config.Model.FileSplitModel,Config.Model.HeaderExtractModel<br>【WebSearch】Config.WebSearch<br>【Memory】Config.Memory, Config.Memory.Enabled, Config.Memory.LongMemoryDay, Config.Memory.Model, Config.Memory.PromptMode, Config.Memory.PromptContent<br>【Mode】Config.Mode, Config.Mode.MultiAgentConfig, Config.Mode.SingleWorkflowConfig,Config.Mode.ClawAgentConfig<br> 【Mode.ClawAgentConfig】 Config.Mode.ClawAgentConfig.LongMemoryConfig, Config.Mode.ClawAgentConfig.AgentTeamConfig, Config.Mode.ClawAgentConfig.ChannelContextTimeoutConfig<br>【Experience】Config.Experience, Config.Experience.Conversation, Config.Experience.Role, Config.Experience.Advanced<br>【Experience.Conversation】Config.Experience.Conversation.AiCall, Config.Experience.Conversation.BackgroundImage, Config.Experience.Conversation.Method, Config.Experience.Conversation.FallbackReply, Config.Experience.Conversation.Recommended, Config.Experience.Conversation.InputBoxConfig, Config.Experience.Conversation.WebSearch,Config.Experience.Conversation.NewMessageInterrupt<br>【Experience.Conversation.AiCall】Config.Experience.Conversation.AiCall.VoiceInteract, Config.Experience.Conversation.AiCall.VoiceCall, Config.Experience.Conversation.AiCall.DigitalHuman<br>【Experience.Advanced】Config.Experience.Advanced.ContextRewrite, Config.Experience.Advanced.ImageTextRetrieval, Config.Experience.Advanced.IntentAchievement, Config.Experience.Advanced.ReplyFlexibility</p>
 	UpdateMask *FieldMask `json:"UpdateMask,omitnil,omitempty" name:"UpdateMask"`
 }
 
@@ -11967,7 +12661,7 @@ type ModifyAppRequest struct {
 	// <p>应用挂载云盘</p>
 	FileVolumeMountList []*AppFileVolumeMount `json:"FileVolumeMountList,omitnil,omitempty" name:"FileVolumeMountList"`
 
-	// <p>字段掩码，指定需要更新的字段(Paths为空则不更新任何字段)。Paths枚举值：<br>【顶层】Name, Avatar, Description, AppMode, SharedKbIdList, FileVolumeMountList<br>【Greeting】Config.Greeting, Config.Greeting.Greeting, Config.Greeting.OpeningQuestionList<br>【Model】Config.Model, Config.Model.ThinkModel, Config.Model.GenerateModel, Config.Model.AiOptimizeModel, Config.Model.FileParseModel, Config.Model.PromptRewriteModel, Config.Model.MultiModalQaModel, Config.Model.MultiModalUnderstandingModel<br>【WebSearch】Config.WebSearch<br>【Memory】Config.Memory, Config.Memory.Enabled, Config.Memory.LongMemoryDay, Config.Memory.Model, Config.Memory.PromptMode, Config.Memory.PromptContent<br>【Mode】Config.Mode, Config.Mode.MultiAgentConfig, Config.Mode.SingleWorkflowConfig,Config.Mode.ClawAgentConfig<br> 【Mode.ClawAgentConfig】 Config.Mode.ClawAgentConfig.LongMemoryConfig, Config.Mode.ClawAgentConfig.AgentTeamConfig, Config.Mode.ClawAgentConfig.ChannelContextTimeoutConfig<br>【Experience】Config.Experience, Config.Experience.Conversation, Config.Experience.Role, Config.Experience.Advanced<br>【Experience.Conversation】Config.Experience.Conversation.AiCall, Config.Experience.Conversation.BackgroundImage, Config.Experience.Conversation.Method, Config.Experience.Conversation.FallbackReply, Config.Experience.Conversation.Recommended, Config.Experience.Conversation.InputBoxConfig, Config.Experience.Conversation.WebSearch,Config.Experience.Conversation.NewMessageInterrupt<br>【Experience.Conversation.AiCall】Config.Experience.Conversation.AiCall.VoiceInteract, Config.Experience.Conversation.AiCall.VoiceCall, Config.Experience.Conversation.AiCall.DigitalHuman<br>【Experience.Advanced】Config.Experience.Advanced.ContextRewrite, Config.Experience.Advanced.ImageTextRetrieval, Config.Experience.Advanced.IntentAchievement, Config.Experience.Advanced.ReplyFlexibility</p>
+	// <p>字段掩码，指定需要更新的字段(Paths为空则不更新任何字段)。Paths枚举值：<br>【顶层】Name, Avatar, Description, AppMode, SharedKbIdList, FileVolumeMountList<br>【Greeting】Config.Greeting, Config.Greeting.Greeting, Config.Greeting.OpeningQuestionList<br>【Model】Config.Model, Config.Model.ThinkModel, Config.Model.GenerateModel, Config.Model.AiOptimizeModel, Config.Model.FileParseModel, Config.Model.PromptRewriteModel, Config.Model.MultiModalQaModel, Config.Model.MultiModalUnderstandingModel,Config.Model.FileSplitModel,Config.Model.HeaderExtractModel<br>【WebSearch】Config.WebSearch<br>【Memory】Config.Memory, Config.Memory.Enabled, Config.Memory.LongMemoryDay, Config.Memory.Model, Config.Memory.PromptMode, Config.Memory.PromptContent<br>【Mode】Config.Mode, Config.Mode.MultiAgentConfig, Config.Mode.SingleWorkflowConfig,Config.Mode.ClawAgentConfig<br> 【Mode.ClawAgentConfig】 Config.Mode.ClawAgentConfig.LongMemoryConfig, Config.Mode.ClawAgentConfig.AgentTeamConfig, Config.Mode.ClawAgentConfig.ChannelContextTimeoutConfig<br>【Experience】Config.Experience, Config.Experience.Conversation, Config.Experience.Role, Config.Experience.Advanced<br>【Experience.Conversation】Config.Experience.Conversation.AiCall, Config.Experience.Conversation.BackgroundImage, Config.Experience.Conversation.Method, Config.Experience.Conversation.FallbackReply, Config.Experience.Conversation.Recommended, Config.Experience.Conversation.InputBoxConfig, Config.Experience.Conversation.WebSearch,Config.Experience.Conversation.NewMessageInterrupt<br>【Experience.Conversation.AiCall】Config.Experience.Conversation.AiCall.VoiceInteract, Config.Experience.Conversation.AiCall.VoiceCall, Config.Experience.Conversation.AiCall.DigitalHuman<br>【Experience.Advanced】Config.Experience.Advanced.ContextRewrite, Config.Experience.Advanced.ImageTextRetrieval, Config.Experience.Advanced.IntentAchievement, Config.Experience.Advanced.ReplyFlexibility</p>
 	UpdateMask *FieldMask `json:"UpdateMask,omitnil,omitempty" name:"UpdateMask"`
 }
 
@@ -12095,6 +12789,9 @@ func (r *ModifyAppTriggerRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAppTriggerResponseParams struct {
+	// <p>工蜂/TAPD 触发器绑定的凭证；其他触发器不返回</p>
+	Credential *AppTriggerWebhookCredential `json:"Credential,omitnil,omitempty" name:"Credential"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -13062,6 +13759,81 @@ func (r *ModifyPluginResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyPluginResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPromptTemplateRequestParams struct {
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>提示词模板ID</p>
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+
+	// <p>要更新的字段掩码</p>
+	UpdateMask *FieldMask `json:"UpdateMask,omitnil,omitempty" name:"UpdateMask"`
+
+	// <p>提示词规格</p>
+	Spec *PromptTemplateSpec `json:"Spec,omitnil,omitempty" name:"Spec"`
+}
+
+type ModifyPromptTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>提示词模板ID</p>
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+
+	// <p>要更新的字段掩码</p>
+	UpdateMask *FieldMask `json:"UpdateMask,omitnil,omitempty" name:"UpdateMask"`
+
+	// <p>提示词规格</p>
+	Spec *PromptTemplateSpec `json:"Spec,omitnil,omitempty" name:"Spec"`
+}
+
+func (r *ModifyPromptTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPromptTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SpaceId")
+	delete(f, "PromptTemplateId")
+	delete(f, "UpdateMask")
+	delete(f, "Spec")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyPromptTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPromptTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyPromptTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyPromptTemplateResponseParams `json:"Response"`
+}
+
+func (r *ModifyPromptTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPromptTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -14041,6 +14813,107 @@ type PromptRewriteModel struct {
 	// 模型配置
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Model *ModelDetailInfo `json:"Model,omitnil,omitempty" name:"Model"`
+}
+
+type PromptTemplate struct {
+	// <p>提示词模板Profile</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Profile *PromptTemplateProfile `json:"Profile,omitnil,omitempty" name:"Profile"`
+
+	// <p>自定义变量列表</p>
+	CustomVariableList []*string `json:"CustomVariableList,omitnil,omitempty" name:"CustomVariableList"`
+
+	// <p>标签列表</p>
+	LabelList []*PromptTemplateLabel `json:"LabelList,omitnil,omitempty" name:"LabelList"`
+
+	// <p>提示词内容</p>
+	PromptContent *string `json:"PromptContent,omitnil,omitempty" name:"PromptContent"`
+}
+
+type PromptTemplateCategory struct {
+	// 分类标识
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 分类名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type PromptTemplateCategoryGroup struct {
+	// 分类列表
+	CategoryList []*PromptTemplateCategory `json:"CategoryList,omitnil,omitempty" name:"CategoryList"`
+
+	// 模块标识
+	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
+}
+
+type PromptTemplateLabel struct {
+	// 标签内容
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// 标签ID
+	PromptTemplateLabelId *string `json:"PromptTemplateLabelId,omitnil,omitempty" name:"PromptTemplateLabelId"`
+
+	// 标签类型。1-系统标签, 2-自定义标签
+	PromptTemplateLabelType *int64 `json:"PromptTemplateLabelType,omitnil,omitempty" name:"PromptTemplateLabelType"`
+}
+
+type PromptTemplateProfile struct {
+	// <p>分类</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Category *PromptTemplateCategory `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// <p>描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>模板名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>提示词模板ID</p>
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+
+	// <p>模板类型。1-预置模板, 2-自定义模板</p>
+	PromptTemplateType *int64 `json:"PromptTemplateType,omitnil,omitempty" name:"PromptTemplateType"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>审计信息</p>
+	Audit *Audit `json:"Audit,omitnil,omitempty" name:"Audit"`
+}
+
+type PromptTemplateSpec struct {
+	// 分类标识
+	CategoryKey *string `json:"CategoryKey,omitnil,omitempty" name:"CategoryKey"`
+
+	// 自定义变量列表
+	CustomVariableList []*string `json:"CustomVariableList,omitnil,omitempty" name:"CustomVariableList"`
+
+	// 描述
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 标签ID列表
+	LabelIdList []*string `json:"LabelIdList,omitnil,omitempty" name:"LabelIdList"`
+
+	// 模板名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 提示词内容
+	PromptContent *string `json:"PromptContent,omitnil,omitempty" name:"PromptContent"`
+}
+
+type PromptTemplateSummary struct {
+	// <p>提示词模板Profile</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Profile *PromptTemplateProfile `json:"Profile,omitnil,omitempty" name:"Profile"`
+
+	// <p>标签列表</p>
+	LabelList []*PromptTemplateLabel `json:"LabelList,omitnil,omitempty" name:"LabelList"`
+
+	// <p>是否已收藏</p>
+	IsFavorite *bool `json:"IsFavorite,omitnil,omitempty" name:"IsFavorite"`
+
+	// <p>权限列表</p>
+	PermissionIdList []*string `json:"PermissionIdList,omitnil,omitempty" name:"PermissionIdList"`
 }
 
 type QACreateSpec struct {
@@ -16121,6 +16994,67 @@ func (r *UnfavoritePluginResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type UnfavoritePromptTemplateRequestParams struct {
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>提示词模板ID</p>
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+}
+
+type UnfavoritePromptTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>提示词模板ID</p>
+	PromptTemplateId *string `json:"PromptTemplateId,omitnil,omitempty" name:"PromptTemplateId"`
+}
+
+func (r *UnfavoritePromptTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UnfavoritePromptTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SpaceId")
+	delete(f, "PromptTemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UnfavoritePromptTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UnfavoritePromptTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type UnfavoritePromptTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *UnfavoritePromptTemplateResponseParams `json:"Response"`
+}
+
+func (r *UnfavoritePromptTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UnfavoritePromptTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type UnfavoriteSkillRequestParams struct {
 	// <p>SkillId</p>
 	SkillId *string `json:"SkillId,omitnil,omitempty" name:"SkillId"`
@@ -16276,6 +17210,9 @@ type Variable struct {
 
 	// <p>是否可注入到沙箱环境</p>
 	EnableSandbox *bool `json:"EnableSandbox,omitnil,omitempty" name:"EnableSandbox"`
+
+	// <p>值作用域</p><p>枚举值：</p><ul><li>0： 同一用户跨会话(默认): 同一用户的所有会话共用一份变量值</li><li>1： 仅当前会话: 变量值按会话隔离, 各会话互不影响</li></ul>
+	ValueScope *int64 `json:"ValueScope,omitnil,omitempty" name:"ValueScope"`
 }
 
 type ViewScope struct {

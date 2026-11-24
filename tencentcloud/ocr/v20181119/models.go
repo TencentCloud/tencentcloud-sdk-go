@@ -9186,7 +9186,7 @@ func (r *RecognizeValidIDCardOCRResponse) FromJsonString(s string) error {
 }
 
 type ReconstructDocumentFailedPage struct {
-	// <p>解析失败页数。</p>
+	// <p>解析失败页码。</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 }
 
