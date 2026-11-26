@@ -487,7 +487,7 @@ func NewCreateRecTaskResponse() (response *CreateRecTaskResponse) {
 }
 
 // CreateRecTask
-// 本接口可对较长的录音文件进行识别。如希望直接使用带界面的语音识别产品，请访问[产品体验中心](https://console.cloud.tencent.com/asr/demonstrate)。产品计费标准请查阅 [计费概述（在线版）](https://cloud.tencent.com/document/product/1093/35686)
+// 本接口可对较长的录音文件进行识别。如希望直接使用带界面的语音识别产品，请访问[产品体验中心](https://aivoice.cloud.tencent.com/asr-experience/demonstrate)。产品计费标准请查阅 [计费概述（在线版）](https://cloud.tencent.com/document/product/1093/35686)
 //
 // • 接口默认限频：20次/秒。此处仅限制任务提交频次，与识别结果返回时效无关
 //
@@ -529,7 +529,7 @@ func (c *Client) CreateRecTask(request *CreateRecTaskRequest) (response *CreateR
 }
 
 // CreateRecTask
-// 本接口可对较长的录音文件进行识别。如希望直接使用带界面的语音识别产品，请访问[产品体验中心](https://console.cloud.tencent.com/asr/demonstrate)。产品计费标准请查阅 [计费概述（在线版）](https://cloud.tencent.com/document/product/1093/35686)
+// 本接口可对较长的录音文件进行识别。如希望直接使用带界面的语音识别产品，请访问[产品体验中心](https://aivoice.cloud.tencent.com/asr-experience/demonstrate)。产品计费标准请查阅 [计费概述（在线版）](https://cloud.tencent.com/document/product/1093/35686)
 //
 // • 接口默认限频：20次/秒。此处仅限制任务提交频次，与识别结果返回时效无关
 //

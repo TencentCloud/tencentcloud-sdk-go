@@ -45,6 +45,62 @@ func NewClient(credential common.CredentialIface, region string, clientProfile *
 }
 
 
+func NewBlockProjectRequest() (request *BlockProjectRequest) {
+    request = &BlockProjectRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "BlockProject")
+    
+    
+    return
+}
+
+func NewBlockProjectResponse() (response *BlockProjectResponse) {
+    response = &BlockProjectResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BlockProject
+// 封禁或解封当前账号指定站点下的项目及域名。Status 支持 Ban或Normal。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) BlockProject(request *BlockProjectRequest) (response *BlockProjectResponse, err error) {
+    return c.BlockProjectWithContext(context.Background(), request)
+}
+
+// BlockProject
+// 封禁或解封当前账号指定站点下的项目及域名。Status 支持 Ban或Normal。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) BlockProjectWithContext(ctx context.Context, request *BlockProjectRequest) (response *BlockProjectResponse, err error) {
+    if request == nil {
+        request = NewBlockProjectRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "BlockProject")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BlockProject require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBlockProjectResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateDeploymentRequest() (request *CreateDeploymentRequest) {
     request = &CreateDeploymentRequest{
         BaseRequest: &tchttp.BaseRequest{},

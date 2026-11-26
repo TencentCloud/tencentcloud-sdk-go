@@ -907,6 +907,80 @@ func (c *Client) GetActionSequenceWithContext(ctx context.Context, request *GetA
     return
 }
 
+func NewGetAttackDetailRequest() (request *GetAttackDetailRequest) {
+    request = &GetAttackDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("faceid", APIVersion, "GetAttackDetail")
+    
+    
+    return
+}
+
+func NewGetAttackDetailResponse() (response *GetAttackDetailResponse) {
+    response = &GetAttackDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// GetAttackDetail
+// 根据 AI 人脸防护盾接口返回的 SeqId，查询本次检测命中的攻击区域坐标与攻击描述信息。常用于在 AttackRiskLevel 为 High 或 Mid 时，对原始图片/视频帧进行可视化标注与人工复核。
+//
+// 
+//
+// 检测结果默认保留 3 天，超过保留期后无法再查询。
+//
+// 
+//
+// 默认接口请求频率限制：10次/秒。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_TRYAGAINLATER = "FailedOperation.TryAgainLater"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+func (c *Client) GetAttackDetail(request *GetAttackDetailRequest) (response *GetAttackDetailResponse, err error) {
+    return c.GetAttackDetailWithContext(context.Background(), request)
+}
+
+// GetAttackDetail
+// 根据 AI 人脸防护盾接口返回的 SeqId，查询本次检测命中的攻击区域坐标与攻击描述信息。常用于在 AttackRiskLevel 为 High 或 Mid 时，对原始图片/视频帧进行可视化标注与人工复核。
+//
+// 
+//
+// 检测结果默认保留 3 天，超过保留期后无法再查询。
+//
+// 
+//
+// 默认接口请求频率限制：10次/秒。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_TRYAGAINLATER = "FailedOperation.TryAgainLater"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+func (c *Client) GetAttackDetailWithContext(ctx context.Context, request *GetAttackDetailRequest) (response *GetAttackDetailResponse, err error) {
+    if request == nil {
+        request = NewGetAttackDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "faceid", APIVersion, "GetAttackDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("GetAttackDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewGetAttackDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewGetDetectInfoRequest() (request *GetDetectInfoRequest) {
     request = &GetDetectInfoRequest{
         BaseRequest: &tchttp.BaseRequest{},

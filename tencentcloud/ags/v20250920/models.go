@@ -1094,6 +1094,9 @@ type CreatePreCacheImageTaskRequestParams struct {
 
 	// <p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>
 	PreCacheType *string `json:"PreCacheType,omitnil,omitempty" name:"PreCacheType"`
+
+	// <p>闲置清理时间</p><p>枚举值：</p><ul><li>inherit： 继承账号配置的自动清理策略</li><li>0： 永不自动清理</li><li>正整数加 m/h/d： 空闲相应时间后自动清理</li></ul><p>默认值：inherit</p>
+	IdleTTL *string `json:"IdleTTL,omitnil,omitempty" name:"IdleTTL"`
 }
 
 type CreatePreCacheImageTaskRequest struct {
@@ -1107,6 +1110,9 @@ type CreatePreCacheImageTaskRequest struct {
 
 	// <p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>
 	PreCacheType *string `json:"PreCacheType,omitnil,omitempty" name:"PreCacheType"`
+
+	// <p>闲置清理时间</p><p>枚举值：</p><ul><li>inherit： 继承账号配置的自动清理策略</li><li>0： 永不自动清理</li><li>正整数加 m/h/d： 空闲相应时间后自动清理</li></ul><p>默认值：inherit</p>
+	IdleTTL *string `json:"IdleTTL,omitnil,omitempty" name:"IdleTTL"`
 }
 
 func (r *CreatePreCacheImageTaskRequest) ToJsonString() string {
@@ -1124,6 +1130,7 @@ func (r *CreatePreCacheImageTaskRequest) FromJsonString(s string) error {
 	delete(f, "Image")
 	delete(f, "ImageRegistryType")
 	delete(f, "PreCacheType")
+	delete(f, "IdleTTL")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreatePreCacheImageTaskRequest has unknown keys!", "")
 	}
@@ -3501,6 +3508,12 @@ type DescribePreCacheImageTaskResponseParams struct {
 
 	// <p>该预热镜像最近一次被沙箱实例使用时间</p>
 	LastUsedTime *string `json:"LastUsedTime,omitnil,omitempty" name:"LastUsedTime"`
+
+	// <p>镜像预热闲置清理时间</p><p>枚举值：</p><ul><li>inherit： 继承账号配置的自动清理策略</li><li>0： 永不自动清理</li><li>正整数加 m/h/d： 空闲相应时间后自动清理</li></ul>
+	IdleTTL *string `json:"IdleTTL,omitnil,omitempty" name:"IdleTTL"`
+
+	// <p>预计过期清理时间</p>
+	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`

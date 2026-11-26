@@ -302,6 +302,9 @@ type AgentPluginConfig struct {
 
 	// <p>凭证配置</p>
 	CredentialConfig *AgentPluginCredentialConfig `json:"CredentialConfig,omitnil,omitempty" name:"CredentialConfig"`
+
+	// <p>连接器知识范围，目前仅支持腾讯乐享配置</p>
+	KnowledgeScope *ConnectorKnowledgeScope `json:"KnowledgeScope,omitnil,omitempty" name:"KnowledgeScope"`
 }
 
 type AgentPluginCredentialConfig struct {
@@ -2014,6 +2017,39 @@ type ConflictQASummary struct {
 	ConflictGroupId *string `json:"ConflictGroupId,omitnil,omitempty" name:"ConflictGroupId"`
 }
 
+type ConnectorKnowledgeScope struct {
+	// <p>是否启用知识范围</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>已选资源列表，Enabled 为 true 时至少 1 项</p>
+	ResourceList []*ConnectorResource `json:"ResourceList,omitnil,omitempty" name:"ResourceList"`
+}
+
+type ConnectorResource struct {
+	// <p>资源类型</p><p>枚举值：</p><ul><li>1： 空间（乐享知识库）</li><li>2： 文件夹</li><li>3： 文档或文件</li><li>4： 团队</li></ul>
+	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>连接器侧资源 ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>资源名称快照</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>祖先链快照，自顶向下且不含自身，最多 100 项；顶层资源为空。</p>
+	AncestorList []*ConnectorResourceRef `json:"AncestorList,omitnil,omitempty" name:"AncestorList"`
+}
+
+type ConnectorResourceRef struct {
+	// <p>连接器侧资源 ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>资源类型：1-空间（乐享知识库），2-文件夹，3-文档或文件，4-团队；0 无效。</p><table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>CONNECTOR_RESOURCE_TYPE_UNSPECIFIED</td><td>0</td><td>未指定，不允许用于资源引用</td></tr><tr><td>CONNECTOR_RESOURCE_TYPE_WORKSPACE</td><td>1</td><td>空间；乐享个人知识库和团队知识库均为此类型</td></tr><tr><td>CONNECTOR_RESOURCE_TYPE_FOLDER</td><td>2</td><td>文件夹</td></tr><tr><td>CONNECTOR_RESOURCE_TYPE_DOC</td><td>3</td><td>文档或文件</td></tr><tr><td>CONNECTOR_RESOURCE_TYPE_GROUP</td><td>4</td><td>团队或群组</td></tr></tbody></table>
+	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>资源名称；请求中选填，不参与资源定位。</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
 type ConsumptionClassification struct {
 	// <p>消耗场景（如推理/训练/评测等）</p>
 	ConsumptionScene *string `json:"ConsumptionScene,omitnil,omitempty" name:"ConsumptionScene"`
@@ -2063,13 +2099,13 @@ type ConsumptionUsage struct {
 }
 
 type ContentFilter struct {
-	// <p>图片最小高度（像素），小于则过滤；&lt;=0 表示不启用</p>
+	// 图片最小高度（像素），小于则过滤；<=0 表示不启用
 	ImageMinHeight *int64 `json:"ImageMinHeight,omitnil,omitempty" name:"ImageMinHeight"`
 
-	// <p>图片最小宽度（像素），小于则过滤；&lt;=0 表示不启用</p>
+	// 图片最小宽度（像素），小于则过滤；<=0 表示不启用
 	ImageMinWidth *int64 `json:"ImageMinWidth,omitnil,omitempty" name:"ImageMinWidth"`
 
-	// <p>图片名称过滤规则（用分号 &#39;;&#39; 分隔的多条正则，如 &#39;icon;notice;warning;info.*&#39;）</p>
+	// 图片名称过滤规则（用分号 ';' 分隔的多条正则，如 'icon;notice;warning;info.*'）
 	ImageNamePatterns *string `json:"ImageNamePatterns,omitnil,omitempty" name:"ImageNamePatterns"`
 }
 
@@ -11124,6 +11160,9 @@ type DocParseConfig struct {
 	// <p>内容过滤配置</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ContentFilter *ContentFilter `json:"ContentFilter,omitnil,omitempty" name:"ContentFilter"`
+
+	// <p>文档解析策略：1=OCR解析 2=智能解析 3=MLLM解析；不传默认智能解析<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>DOC_PARSE_STRATEGY_UNKNOWN</td><td>0</td><td>未指定，走服务端默认（智能解析）</td></tr><tr><td>DOC_PARSE_STRATEGY_OCR</td><td>1</td><td>OCR 解析</td></tr><tr><td>DOC_PARSE_STRATEGY_SMART</td><td>2</td><td>智能解析（按图片类型自动选择：数据图/思维导图/架构图/流程图用 MLLM，其他图片用 OCR）</td></tr><tr><td>DOC_PARSE_STRATEGY_MLLM</td><td>3</td><td>MLLM 解析</td></tr></tbody></table></p>
+	ParseStrategy *int64 `json:"ParseStrategy,omitnil,omitempty" name:"ParseStrategy"`
 
 	// <p>分割规则</p>
 	SplitRule *string `json:"SplitRule,omitnil,omitempty" name:"SplitRule"`

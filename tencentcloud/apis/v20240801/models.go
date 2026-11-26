@@ -580,12 +580,33 @@ func (r *CreateAgentAppServicesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAgentCredentialRequestParams struct {
+	// <p>实例ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>具体内容</p>
+	Content *AgentCredentialContentDTO `json:"Content,omitnil,omitempty" name:"Content"`
 }
 
 type CreateAgentCredentialRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>实例ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>具体内容</p>
+	Content *AgentCredentialContentDTO `json:"Content,omitnil,omitempty" name:"Content"`
 }
 
 func (r *CreateAgentCredentialRequest) ToJsonString() string {
@@ -600,7 +621,10 @@ func (r *CreateAgentCredentialRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "InstanceID")
+	delete(f, "Name")
+	delete(f, "Type")
+	delete(f, "Content")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAgentCredentialRequest has unknown keys!", "")
 	}
@@ -609,6 +633,9 @@ func (r *CreateAgentCredentialRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAgentCredentialResponseParams struct {
+	// <p>credential id</p>
+	Data *ResultIDVO `json:"Data,omitnil,omitempty" name:"Data"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -1642,12 +1669,21 @@ func (r *DeleteAgentAppServicesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteAgentCredentialRequestParams struct {
+	// <p>实例ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
+	// <p>credential id</p>
+	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
 }
 
 type DeleteAgentCredentialRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>实例ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
+
+	// <p>credential id</p>
+	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
 }
 
 func (r *DeleteAgentCredentialRequest) ToJsonString() string {
@@ -1662,7 +1698,8 @@ func (r *DeleteAgentCredentialRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "InstanceID")
+	delete(f, "ID")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteAgentCredentialRequest has unknown keys!", "")
 	}
@@ -1671,6 +1708,9 @@ func (r *DeleteAgentCredentialRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteAgentCredentialResponseParams struct {
+	// <p>credential id</p>
+	Data *ResultIDVO `json:"Data,omitnil,omitempty" name:"Data"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -2486,12 +2526,21 @@ type DescribeAgentAppsSortDTO struct {
 
 // Predefined struct for user
 type DescribeAgentCredentialRequestParams struct {
+	// <p>实例ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
+	// <p>app id</p>
+	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
 }
 
 type DescribeAgentCredentialRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>实例ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
+
+	// <p>app id</p>
+	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
 }
 
 func (r *DescribeAgentCredentialRequest) ToJsonString() string {
@@ -2506,7 +2555,8 @@ func (r *DescribeAgentCredentialRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "InstanceID")
+	delete(f, "ID")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAgentCredentialRequest has unknown keys!", "")
 	}
@@ -2563,6 +2613,9 @@ type DescribeAgentCredentialResp struct {
 
 // Predefined struct for user
 type DescribeAgentCredentialResponseParams struct {
+	// <p>Credential详情</p>
+	Data *DescribeAgentCredentialResp `json:"Data,omitnil,omitempty" name:"Data"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -2585,12 +2638,63 @@ func (r *DescribeAgentCredentialResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAgentCredentialsRequestParams struct {
+	// <p>分页大小</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
+	// <p>实例ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
+
+	// <p>notID列表</p>
+	NotIDs []*string `json:"NotIDs,omitnil,omitempty" name:"NotIDs"`
+
+	// <p>状态：normal正常状态，disabled下线状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>分页偏移量</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>关键词</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>服务ID数组</p>
+	IDs []*string `json:"IDs,omitnil,omitempty" name:"IDs"`
+
+	// <p>认证类型：sts，reqKey</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>排序</p>
+	Sort *DescribeAgentCredentialsSortDTO `json:"Sort,omitnil,omitempty" name:"Sort"`
 }
 
 type DescribeAgentCredentialsRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>分页大小</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>实例ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
+
+	// <p>notID列表</p>
+	NotIDs []*string `json:"NotIDs,omitnil,omitempty" name:"NotIDs"`
+
+	// <p>状态：normal正常状态，disabled下线状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>分页偏移量</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>关键词</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>服务ID数组</p>
+	IDs []*string `json:"IDs,omitnil,omitempty" name:"IDs"`
+
+	// <p>认证类型：sts，reqKey</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>排序</p>
+	Sort *DescribeAgentCredentialsSortDTO `json:"Sort,omitnil,omitempty" name:"Sort"`
 }
 
 func (r *DescribeAgentCredentialsRequest) ToJsonString() string {
@@ -2605,15 +2709,34 @@ func (r *DescribeAgentCredentialsRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "Limit")
+	delete(f, "InstanceID")
+	delete(f, "NotIDs")
+	delete(f, "Status")
+	delete(f, "Offset")
+	delete(f, "Keyword")
+	delete(f, "IDs")
+	delete(f, "Type")
+	delete(f, "Sort")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAgentCredentialsRequest has unknown keys!", "")
 	}
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type DescribeAgentCredentialsResp struct {
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// <p>条目</p>
+	Items []*DescribeAgentCredentialResp `json:"Items,omitnil,omitempty" name:"Items"`
+}
+
 // Predefined struct for user
 type DescribeAgentCredentialsResponseParams struct {
+	// <p>Credential列表</p>
+	Data *DescribeAgentCredentialsResp `json:"Data,omitnil,omitempty" name:"Data"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -2632,6 +2755,23 @@ func (r *DescribeAgentCredentialsResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *DescribeAgentCredentialsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type DescribeAgentCredentialsSortDTO struct {
+	// <p>创建时间</p>
+	CreateTime *int64 `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>修改时间</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>名称</p>
+	Name *int64 `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>状态</p>
+	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>类型</p>
+	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
 }
 
 // Predefined struct for user
@@ -4140,12 +4280,39 @@ func (r *ModifyAgentAppResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAgentCredentialRequestParams struct {
+	// <p>实例ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
+	// <p>certify id</p>
+	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>具体内容</p>
+	Content *AgentCredentialContentDTO `json:"Content,omitnil,omitempty" name:"Content"`
 }
 
 type ModifyAgentCredentialRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>实例ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
+
+	// <p>certify id</p>
+	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>具体内容</p>
+	Content *AgentCredentialContentDTO `json:"Content,omitnil,omitempty" name:"Content"`
 }
 
 func (r *ModifyAgentCredentialRequest) ToJsonString() string {
@@ -4160,7 +4327,11 @@ func (r *ModifyAgentCredentialRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "InstanceID")
+	delete(f, "ID")
+	delete(f, "Name")
+	delete(f, "Type")
+	delete(f, "Content")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAgentCredentialRequest has unknown keys!", "")
 	}
@@ -4169,6 +4340,9 @@ func (r *ModifyAgentCredentialRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAgentCredentialResponseParams struct {
+	// <p>credential id</p>
+	Data *ResultIDVO `json:"Data,omitnil,omitempty" name:"Data"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -5207,6 +5381,9 @@ type PromptModerateConfigDTO struct {
 	// <p>检测上下文</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ContextScope *string `json:"ContextScope,omitnil,omitempty" name:"ContextScope"`
+
+	// <p>检测内容类型</p>
+	CheckTargets []*string `json:"CheckTargets,omitnil,omitempty" name:"CheckTargets"`
 }
 
 type ResultIDVO struct {
@@ -5581,6 +5758,12 @@ type ServiceVO struct {
 	// <p>访问协议</p><p>枚举值：</p><ul><li>http： http</li><li>https： https</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	RequestProtocolType *string `json:"RequestProtocolType,omitnil,omitempty" name:"RequestProtocolType"`
+
+	// <p>安全规则</p>
+	ServiceSecurityRules []*BindMcpSecurityRuleDTO `json:"ServiceSecurityRules,omitnil,omitempty" name:"ServiceSecurityRules"`
+
+	// <p>安全规则</p>
+	ServiceSecurityRulesVO []*McpSecurityRulesVO `json:"ServiceSecurityRulesVO,omitnil,omitempty" name:"ServiceSecurityRulesVO"`
 }
 
 type SimpleCondition struct {
@@ -5744,6 +5927,9 @@ type TmsConfigDTO struct {
 	// <p>检测上下文</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ContextScope *string `json:"ContextScope,omitnil,omitempty" name:"ContextScope"`
+
+	// <p>检测内容类型</p>
+	CheckTargets []*string `json:"CheckTargets,omitnil,omitempty" name:"CheckTargets"`
 }
 
 type TokenLengthRouteDTO struct {

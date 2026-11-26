@@ -2616,11 +2616,17 @@ func (r *EncryptResponse) FromJsonString(s string) error {
 }
 
 type ExclusiveHSM struct {
-	// 独享集群Id
+	// <p>独享集群Id</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 
-	// 独享集群名称
+	// <p>独享集群名称</p>
 	HsmClusterName *string `json:"HsmClusterName,omitnil,omitempty" name:"HsmClusterName"`
+
+	// <p>根密钥的使用量</p><p>单位：个</p>
+	CmkUserCount *uint64 `json:"CmkUserCount,omitnil,omitempty" name:"CmkUserCount"`
+
+	// <p>根密钥的额度</p><p>单位：个</p>
+	CmkLimit *uint64 `json:"CmkLimit,omitnil,omitempty" name:"CmkLimit"`
 }
 
 // Predefined struct for user

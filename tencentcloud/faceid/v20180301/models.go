@@ -20,6 +20,14 @@ import (
     "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/json"
 )
 
+type AttackRegion struct {
+	// <p>攻击区域的四点坐标，固定为轴对齐矩形，按 左上 → 右上 → 右下 → 左下 顺时针顺序排列。单位为像素，坐标原点为图像左上角。数组长度固定为 4。</p>
+	Polygon []*Point `json:"Polygon,omitnil,omitempty" name:"Polygon"`
+
+	// <p>攻击描述，对该区域命中的可疑特征进行详细说明。</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+}
+
 type AttackRiskDetail struct {
 	// <p>疑似的攻击痕迹类型，具体类型如下：<br>SuspectedSpoofingAttack：翻拍攻击<br>SuspectedSynthesisImage：疑似合成图片<br>SuspectedSynthesisVideo：疑似合成视频<br>SuspectedAnomalyAttack：人脸特征疑似非真人<br>SuspectedAdversarialAttack：疑似对抗样本攻击<br>SuspectedBlackIndustry：疑似黑产批量模板攻击<br>SuspectedWatermark：疑似存在水印</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -1599,6 +1607,63 @@ func (r *GetActionSequenceResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *GetActionSequenceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type GetAttackDetailRequestParams struct {
+	// <p>待查询的检测请求 ID，来自上游检测接口（如 <code>DetectAIFakeFaces</code>）返回的 <code>RequestId</code>。长度 32 ~ 64，仅支持数字、字母及短横线 <code>-</code>。检测结果保留期为 3 天，超期后将返回 <code>ResourceUnavailable.ResultExpired</code>。</p>
+	SeqId *string `json:"SeqId,omitnil,omitempty" name:"SeqId"`
+}
+
+type GetAttackDetailRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>待查询的检测请求 ID，来自上游检测接口（如 <code>DetectAIFakeFaces</code>）返回的 <code>RequestId</code>。长度 32 ~ 64，仅支持数字、字母及短横线 <code>-</code>。检测结果保留期为 3 天，超期后将返回 <code>ResourceUnavailable.ResultExpired</code>。</p>
+	SeqId *string `json:"SeqId,omitnil,omitempty" name:"SeqId"`
+}
+
+func (r *GetAttackDetailRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *GetAttackDetailRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SeqId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "GetAttackDetailRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type GetAttackDetailResponseParams struct {
+	// <p>检测命中的攻击区域列表。本次检测未命中任何攻击区域时返回空数组 []</p>
+	AttackRegionList []*AttackRegion `json:"AttackRegionList,omitnil,omitempty" name:"AttackRegionList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type GetAttackDetailResponse struct {
+	*tchttp.BaseResponse
+	Response *GetAttackDetailResponseParams `json:"Response"`
+}
+
+func (r *GetAttackDetailResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *GetAttackDetailResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -4502,6 +4567,14 @@ func (r *PhoneVerificationResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *PhoneVerificationResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type Point struct {
+	// <p>横坐标，单位像素，取值范围 [0, 图像宽度]</p>
+	X *int64 `json:"X,omitnil,omitempty" name:"X"`
+
+	// <p>纵坐标，单位像素，取值范围 [0, 图像高度]</p>
+	Y *int64 `json:"Y,omitnil,omitempty" name:"Y"`
 }
 
 type RetrievalLivenessExtraInfo struct {

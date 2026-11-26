@@ -250,7 +250,7 @@ type AIGWLLMQuotaLimit struct {
 	// <p>该模型服务每分钟 Token 数上限，0 表示该维度不限</p>
 	TPMLimit *int64 `json:"TPMLimit,omitnil,omitempty" name:"TPMLimit"`
 
-	// <p>并发限流数</p>
+	// <p>并发数限流</p>
 	ConcurrentCountLimit *int64 `json:"ConcurrentCountLimit,omitnil,omitempty" name:"ConcurrentCountLimit"`
 }
 
@@ -277,15 +277,15 @@ type AIGWLatencyPriorityRouteRule struct {
 }
 
 type AIGWLengthLimitConfig struct {
-	// <p>是否开启输入限制</p>
+	// <p>是否开启输入长度限制</p>
 	EnableInputLimit *bool `json:"EnableInputLimit,omitnil,omitempty" name:"EnableInputLimit"`
 
-	// <p>最大输入字符数</p>
+	// <p>最大输入长度字符数</p>
 	MaxInputChars *uint64 `json:"MaxInputChars,omitnil,omitempty" name:"MaxInputChars"`
 }
 
 type AIGWLoadBalanceConfig struct {
-	// <p>负载均衡算法</p>
+	// <p>负载均衡类型</p><p>枚举值：</p><ul><li>RoundRobin： 轮询</li><li>WeightedRoundRobin： 加权轮询</li><li>LeastConnections： 最少连接</li><li>Random： 随机</li></ul><p>默认值：RoundRobin</p>
 	Algorithm *string `json:"Algorithm,omitnil,omitempty" name:"Algorithm"`
 }
 
@@ -11374,6 +11374,9 @@ type DescribeCloudNativeAPIGatewaysRequestParams struct {
 
 	// <p>请求过滤参数，支持按照实例名称、ID和标签键值（Name、GatewayId、Tag）筛选</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>是否按照地域进行过滤</p>
+	EnableRegionFilter *bool `json:"EnableRegionFilter,omitnil,omitempty" name:"EnableRegionFilter"`
 }
 
 type DescribeCloudNativeAPIGatewaysRequest struct {
@@ -11387,6 +11390,9 @@ type DescribeCloudNativeAPIGatewaysRequest struct {
 
 	// <p>请求过滤参数，支持按照实例名称、ID和标签键值（Name、GatewayId、Tag）筛选</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>是否按照地域进行过滤</p>
+	EnableRegionFilter *bool `json:"EnableRegionFilter,omitnil,omitempty" name:"EnableRegionFilter"`
 }
 
 func (r *DescribeCloudNativeAPIGatewaysRequest) ToJsonString() string {
@@ -11404,6 +11410,7 @@ func (r *DescribeCloudNativeAPIGatewaysRequest) FromJsonString(s string) error {
 	delete(f, "Limit")
 	delete(f, "Offset")
 	delete(f, "Filters")
+	delete(f, "EnableRegionFilter")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewaysRequest has unknown keys!", "")
 	}

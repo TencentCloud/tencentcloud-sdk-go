@@ -194,6 +194,22 @@ type AsrParam struct {
 	FilterPunc *uint64 `json:"FilterPunc,omitnil,omitempty" name:"FilterPunc"`
 }
 
+type AsyncTTSSegmentResult struct {
+	// <p>分段文本</p>
+	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
+
+	// <p>音频下载url</p>
+	AudioDownloadUrl *string `json:"AudioDownloadUrl,omitnil,omitempty" name:"AudioDownloadUrl"`
+
+	// <p>音频时长</p><p>单位：ms</p>
+	DurationMs *uint64 `json:"DurationMs,omitnil,omitempty" name:"DurationMs"`
+}
+
+type AsyncTTSTextSegment struct {
+	// <p>分段文本</p>
+	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
+}
+
 // Predefined struct for user
 type AsyncTextToSpeechRequestParams struct {
 	// <p>需要转语音的文字内容，最大允许50000字符，注意 1汉字=2字符</p>
@@ -204,6 +220,9 @@ type AsyncTextToSpeechRequestParams struct {
 
 	// <p>TRTC的SdkAppId</p>
 	SdkAppId *uint64 `json:"SdkAppId,omitnil,omitempty" name:"SdkAppId"`
+
+	// <p>分段文本，优先级高于text，适用于定制长文本分句场景</p><p>入参限制：文本总长度不能超过50000字符，段数不能超过500</p>
+	TextSegments []*AsyncTTSTextSegment `json:"TextSegments,omitnil,omitempty" name:"TextSegments"`
 
 	// <p>文本转语音的输出音频的格式</p>
 	AudioFormat *AudioFormat `json:"AudioFormat,omitnil,omitempty" name:"AudioFormat"`
@@ -232,6 +251,9 @@ type AsyncTextToSpeechRequest struct {
 
 	// <p>TRTC的SdkAppId</p>
 	SdkAppId *uint64 `json:"SdkAppId,omitnil,omitempty" name:"SdkAppId"`
+
+	// <p>分段文本，优先级高于text，适用于定制长文本分句场景</p><p>入参限制：文本总长度不能超过50000字符，段数不能超过500</p>
+	TextSegments []*AsyncTTSTextSegment `json:"TextSegments,omitnil,omitempty" name:"TextSegments"`
 
 	// <p>文本转语音的输出音频的格式</p>
 	AudioFormat *AudioFormat `json:"AudioFormat,omitnil,omitempty" name:"AudioFormat"`
@@ -264,6 +286,7 @@ func (r *AsyncTextToSpeechRequest) FromJsonString(s string) error {
 	delete(f, "Text")
 	delete(f, "Voice")
 	delete(f, "SdkAppId")
+	delete(f, "TextSegments")
 	delete(f, "AudioFormat")
 	delete(f, "Model")
 	delete(f, "PronunciationDict")
@@ -279,6 +302,12 @@ func (r *AsyncTextToSpeechRequest) FromJsonString(s string) error {
 type AsyncTextToSpeechResponseParams struct {
 	// <p>任务ID</p>
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>当前正在处理的任务数</p>
+	CurrentTaskCount *uint64 `json:"CurrentTaskCount,omitnil,omitempty" name:"CurrentTaskCount"`
+
+	// <p>最大允许提交的任务数，默认1000，有提额需求请提交工单</p>
+	MaxTaskCount *uint64 `json:"MaxTaskCount,omitnil,omitempty" name:"MaxTaskCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -2491,14 +2520,14 @@ func (r *DescribeAITranscriptionResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAsyncTextToSpeechRequestParams struct {
-	// 任务ID
+	// <p>任务ID</p>
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 
 type DescribeAsyncTextToSpeechRequest struct {
 	*tchttp.BaseRequest
 	
-	// 任务ID
+	// <p>任务ID</p>
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 
@@ -2523,21 +2552,20 @@ func (r *DescribeAsyncTextToSpeechRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAsyncTextToSpeechResponseParams struct {
-	// 任务状态
-	// - Processing，处理中
-	// - Success，任务成功
-	// - Failed，任务失败
-	// - Expired，任务过期
+	// <p>任务状态</p><ul><li>Processing，处理中</li><li>Success，任务成功</li><li>Failed，任务失败</li><li>Expired，任务过期</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 音频下载url
+	// <p>音频下载url</p>
 	AudioDownloadUrl *string `json:"AudioDownloadUrl,omitnil,omitempty" name:"AudioDownloadUrl"`
 
-	// 字幕下载url
+	// <p>字幕下载url</p>
 	SubtitleDownloadUrl *string `json:"SubtitleDownloadUrl,omitnil,omitempty" name:"SubtitleDownloadUrl"`
 
-	// 音频时长
+	// <p>音频时长</p>
 	TotalDurationMs *uint64 `json:"TotalDurationMs,omitnil,omitempty" name:"TotalDurationMs"`
+
+	// <p>分段文本对应的结果</p>
+	SegmentResults []*AsyncTTSSegmentResult `json:"SegmentResults,omitnil,omitempty" name:"SegmentResults"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`

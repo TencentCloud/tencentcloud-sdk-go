@@ -932,32 +932,32 @@ func (r *CreateTDEMFunnelResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateWhitelistRequestParams struct {
-	// 实例ID：taw-123
+	// <p>实例ID：taw-123</p>
 	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
-	// 备注（暂未作字节数限制）
+	// <p>备注（暂未作字节数限制）</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// uin：业务方标识
+	// <p>uin：业务方标识</p>
 	WhitelistUin *string `json:"WhitelistUin,omitnil,omitempty" name:"WhitelistUin"`
 
-	// 业务方标识
+	// <p>业务方标识</p>
 	Aid *string `json:"Aid,omitnil,omitempty" name:"Aid"`
 }
 
 type CreateWhitelistRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例ID：taw-123
+	// <p>实例ID：taw-123</p>
 	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
-	// 备注（暂未作字节数限制）
+	// <p>备注（暂未作字节数限制）</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// uin：业务方标识
+	// <p>uin：业务方标识</p>
 	WhitelistUin *string `json:"WhitelistUin,omitnil,omitempty" name:"WhitelistUin"`
 
-	// 业务方标识
+	// <p>业务方标识</p>
 	Aid *string `json:"Aid,omitnil,omitempty" name:"Aid"`
 }
 
@@ -985,10 +985,10 @@ func (r *CreateWhitelistRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateWhitelistResponseParams struct {
-	// 消息
+	// <p>消息</p>
 	Msg *string `json:"Msg,omitnil,omitempty" name:"Msg"`
 
-	// 白名单ID
+	// <p>白名单ID</p>
 	ID *uint64 `json:"ID,omitnil,omitempty" name:"ID"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -7161,146 +7161,146 @@ func (r *DescribeDataSetUrlStatisticsV2Response) FromJsonString(s string) error 
 
 // Predefined struct for user
 type DescribeDataStaticProjectRequestParams struct {
-	// 开始时间
+	// <p>开始时间</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// allcount：性能视图，day：14天数据，condition：条件列表，area：请求速度分布，nettype/version/platform/isp/region/device/browser/ext1/ext2/ext3/ret/status/from/url/env/：网络平台视图/Version视图/设备视图/ISP视图/地区视图/浏览器视图/ext1视图等等
+	// <p>allcount：性能视图，day：14天数据，condition：条件列表，area：请求速度分布，nettype/version/platform/isp/region/device/browser/ext1/ext2/ext3/ret/status/from/url/env/：网络平台视图/Version视图/设备视图/ISP视图/地区视图/浏览器视图/ext1视图等等</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 结束时间
+	// <p>结束时间</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 项目ID
+	// <p>项目ID</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 自定义2
+	// <p>自定义2</p>
 	ExtSecond *string `json:"ExtSecond,omitnil,omitempty" name:"ExtSecond"`
 
-	// 浏览器引擎
+	// <p>浏览器引擎</p>
 	Engine *string `json:"Engine,omitnil,omitempty" name:"Engine"`
 
-	// 运营商
+	// <p>运营商</p>
 	Isp *string `json:"Isp,omitnil,omitempty" name:"Isp"`
 
-	// 来源页面
+	// <p>来源页面</p>
 	From *string `json:"From,omitnil,omitempty" name:"From"`
 
-	// 日志等级（1表示白名单日志，2表示一般日志，4表示错误日志，8表示Promise 错误，16表示Ajax 请求异常，32表示JS 加载异常，64表示图片加载异常，128表示css 加载异常，256表示console.error，512表示音视频资源异常，1024表示retcode 异常，2048表示aegis report，4096表示PV日志，8192表示自定义事件，16384表示小程序 页面不存在，32768表示websocket错误，65536表示js bridge错误）
+	// <p>日志等级（1表示白名单日志，2表示一般日志，4表示错误日志，8表示Promise 错误，16表示Ajax 请求异常，32表示JS 加载异常，64表示图片加载异常，128表示css 加载异常，256表示console.error，512表示音视频资源异常，1024表示retcode 异常，2048表示aegis report，4096表示PV日志，8192表示自定义事件，16384表示小程序 页面不存在，32768表示websocket错误，65536表示js bridge错误）</p>
 	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
 
-	// 品牌
+	// <p>品牌</p>
 	Brand *string `json:"Brand,omitnil,omitempty" name:"Brand"`
 
-	// 地区
+	// <p>地区</p>
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
-	// 版本
+	// <p>版本</p>
 	VersionNum *string `json:"VersionNum,omitnil,omitempty" name:"VersionNum"`
 
-	// 平台
+	// <p>平台</p>
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// 自定义3
+	// <p>自定义3</p>
 	ExtThird *string `json:"ExtThird,omitnil,omitempty" name:"ExtThird"`
 
-	// 自定义1
+	// <p>自定义1</p>
 	ExtFirst *string `json:"ExtFirst,omitnil,omitempty" name:"ExtFirst"`
 
-	// 网络类型（1,2,3,4,5,100），1表示WIFI, 2表示2G, 3表示3G, 4表示4G, 5表示5G, 6表示6G, 100表示未知。
+	// <p>网络类型（1,2,3,4,5,100），1表示WIFI, 2表示2G, 3表示3G, 4表示4G, 5表示5G, 6表示6G, 100表示未知。</p>
 	NetType *string `json:"NetType,omitnil,omitempty" name:"NetType"`
 
-	// 机型
+	// <p>机型</p>
 	Device *string `json:"Device,omitnil,omitempty" name:"Device"`
 
-	// 显示是否海外,1表示海外，0表示非海外；默认值为空，查询所有。
+	// <p>显示是否海外,1表示海外，0表示非海外；默认值为空，查询所有。</p>
 	IsAbroad *string `json:"IsAbroad,omitnil,omitempty" name:"IsAbroad"`
 
-	// 操作系统
+	// <p>操作系统</p>
 	Os *string `json:"Os,omitnil,omitempty" name:"Os"`
 
-	// 浏览器
+	// <p>浏览器</p>
 	Browser *string `json:"Browser,omitnil,omitempty" name:"Browser"`
 
-	// 耗时口径："50"/"75"/"90"/"95"/"99"/"99.5" 分别表示 TP50/TP75/TP90/TP95/TP99/TP99.5（percentile2）；"avg" 表示均值（avg）。
+	// <p>耗时口径：&quot;50&quot;/&quot;75&quot;/&quot;90&quot;/&quot;95&quot;/&quot;99&quot;/&quot;99.5&quot; 分别表示 TP50/TP75/TP90/TP95/TP99/TP99.5（percentile2）；&quot;avg&quot; 表示均值（avg）。</p>
 	CostType *string `json:"CostType,omitnil,omitempty" name:"CostType"`
 
-	// 来源
+	// <p>来源</p>
 	Url []*string `json:"Url,omitnil,omitempty" name:"Url"`
 
-	// 环境
+	// <p>环境</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
 type DescribeDataStaticProjectRequest struct {
 	*tchttp.BaseRequest
 	
-	// 开始时间
+	// <p>开始时间</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// allcount：性能视图，day：14天数据，condition：条件列表，area：请求速度分布，nettype/version/platform/isp/region/device/browser/ext1/ext2/ext3/ret/status/from/url/env/：网络平台视图/Version视图/设备视图/ISP视图/地区视图/浏览器视图/ext1视图等等
+	// <p>allcount：性能视图，day：14天数据，condition：条件列表，area：请求速度分布，nettype/version/platform/isp/region/device/browser/ext1/ext2/ext3/ret/status/from/url/env/：网络平台视图/Version视图/设备视图/ISP视图/地区视图/浏览器视图/ext1视图等等</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 结束时间
+	// <p>结束时间</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 项目ID
+	// <p>项目ID</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 自定义2
+	// <p>自定义2</p>
 	ExtSecond *string `json:"ExtSecond,omitnil,omitempty" name:"ExtSecond"`
 
-	// 浏览器引擎
+	// <p>浏览器引擎</p>
 	Engine *string `json:"Engine,omitnil,omitempty" name:"Engine"`
 
-	// 运营商
+	// <p>运营商</p>
 	Isp *string `json:"Isp,omitnil,omitempty" name:"Isp"`
 
-	// 来源页面
+	// <p>来源页面</p>
 	From *string `json:"From,omitnil,omitempty" name:"From"`
 
-	// 日志等级（1表示白名单日志，2表示一般日志，4表示错误日志，8表示Promise 错误，16表示Ajax 请求异常，32表示JS 加载异常，64表示图片加载异常，128表示css 加载异常，256表示console.error，512表示音视频资源异常，1024表示retcode 异常，2048表示aegis report，4096表示PV日志，8192表示自定义事件，16384表示小程序 页面不存在，32768表示websocket错误，65536表示js bridge错误）
+	// <p>日志等级（1表示白名单日志，2表示一般日志，4表示错误日志，8表示Promise 错误，16表示Ajax 请求异常，32表示JS 加载异常，64表示图片加载异常，128表示css 加载异常，256表示console.error，512表示音视频资源异常，1024表示retcode 异常，2048表示aegis report，4096表示PV日志，8192表示自定义事件，16384表示小程序 页面不存在，32768表示websocket错误，65536表示js bridge错误）</p>
 	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
 
-	// 品牌
+	// <p>品牌</p>
 	Brand *string `json:"Brand,omitnil,omitempty" name:"Brand"`
 
-	// 地区
+	// <p>地区</p>
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
-	// 版本
+	// <p>版本</p>
 	VersionNum *string `json:"VersionNum,omitnil,omitempty" name:"VersionNum"`
 
-	// 平台
+	// <p>平台</p>
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// 自定义3
+	// <p>自定义3</p>
 	ExtThird *string `json:"ExtThird,omitnil,omitempty" name:"ExtThird"`
 
-	// 自定义1
+	// <p>自定义1</p>
 	ExtFirst *string `json:"ExtFirst,omitnil,omitempty" name:"ExtFirst"`
 
-	// 网络类型（1,2,3,4,5,100），1表示WIFI, 2表示2G, 3表示3G, 4表示4G, 5表示5G, 6表示6G, 100表示未知。
+	// <p>网络类型（1,2,3,4,5,100），1表示WIFI, 2表示2G, 3表示3G, 4表示4G, 5表示5G, 6表示6G, 100表示未知。</p>
 	NetType *string `json:"NetType,omitnil,omitempty" name:"NetType"`
 
-	// 机型
+	// <p>机型</p>
 	Device *string `json:"Device,omitnil,omitempty" name:"Device"`
 
-	// 显示是否海外,1表示海外，0表示非海外；默认值为空，查询所有。
+	// <p>显示是否海外,1表示海外，0表示非海外；默认值为空，查询所有。</p>
 	IsAbroad *string `json:"IsAbroad,omitnil,omitempty" name:"IsAbroad"`
 
-	// 操作系统
+	// <p>操作系统</p>
 	Os *string `json:"Os,omitnil,omitempty" name:"Os"`
 
-	// 浏览器
+	// <p>浏览器</p>
 	Browser *string `json:"Browser,omitnil,omitempty" name:"Browser"`
 
-	// 耗时口径："50"/"75"/"90"/"95"/"99"/"99.5" 分别表示 TP50/TP75/TP90/TP95/TP99/TP99.5（percentile2）；"avg" 表示均值（avg）。
+	// <p>耗时口径：&quot;50&quot;/&quot;75&quot;/&quot;90&quot;/&quot;95&quot;/&quot;99&quot;/&quot;99.5&quot; 分别表示 TP50/TP75/TP90/TP95/TP99/TP99.5（percentile2）；&quot;avg&quot; 表示均值（avg）。</p>
 	CostType *string `json:"CostType,omitnil,omitempty" name:"CostType"`
 
-	// 来源
+	// <p>来源</p>
 	Url []*string `json:"Url,omitnil,omitempty" name:"Url"`
 
-	// 环境
+	// <p>环境</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
@@ -7347,7 +7347,7 @@ func (r *DescribeDataStaticProjectRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDataStaticProjectResponseParams struct {
-	// 返回值
+	// <p>返回值</p>
 	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -18548,38 +18548,38 @@ func (r *DescribeTDEMUsageSummaryResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeTawAreasRequestParams struct {
-	// 片区Id
+	// <p>片区Id</p>
 	AreaIds []*int64 `json:"AreaIds,omitnil,omitempty" name:"AreaIds"`
 
-	// 片区Key
+	// <p>片区Key</p>
 	AreaKeys []*string `json:"AreaKeys,omitnil,omitempty" name:"AreaKeys"`
 
-	// 分页Limit，默认根据AreaKeys和AreaStatuses参数查询所有。
+	// <p>分页Limit，默认根据AreaKeys和AreaStatuses参数查询所有。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 片区状态(1=有效，2=无效)
+	// <p>片区状态(1=有效，2=无效)</p>
 	AreaStatuses []*int64 `json:"AreaStatuses,omitnil,omitempty" name:"AreaStatuses"`
 
-	// 分页Offset，默认根据AreaKeys和AreaStatuses参数查询所有。
+	// <p>分页Offset，默认根据AreaKeys和AreaStatuses参数查询所有。</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
 type DescribeTawAreasRequest struct {
 	*tchttp.BaseRequest
 	
-	// 片区Id
+	// <p>片区Id</p>
 	AreaIds []*int64 `json:"AreaIds,omitnil,omitempty" name:"AreaIds"`
 
-	// 片区Key
+	// <p>片区Key</p>
 	AreaKeys []*string `json:"AreaKeys,omitnil,omitempty" name:"AreaKeys"`
 
-	// 分页Limit，默认根据AreaKeys和AreaStatuses参数查询所有。
+	// <p>分页Limit，默认根据AreaKeys和AreaStatuses参数查询所有。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 片区状态(1=有效，2=无效)
+	// <p>片区状态(1=有效，2=无效)</p>
 	AreaStatuses []*int64 `json:"AreaStatuses,omitnil,omitempty" name:"AreaStatuses"`
 
-	// 分页Offset，默认根据AreaKeys和AreaStatuses参数查询所有。
+	// <p>分页Offset，默认根据AreaKeys和AreaStatuses参数查询所有。</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
@@ -18608,10 +18608,10 @@ func (r *DescribeTawAreasRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeTawAreasResponseParams struct {
-	// 片区总数
+	// <p>片区总数</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 片区列表
+	// <p>片区列表</p>
 	AreaSet []*RumAreaInfo `json:"AreaSet,omitnil,omitempty" name:"AreaSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -19907,10 +19907,10 @@ type FieldTransformRuleItem struct {
 }
 
 type Filter struct {
-	// 一个或者多个过滤值。
+	// <p>一个或者多个过滤值。</p>
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 
-	// 过滤键的名称。
+	// <p>过滤键的名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
@@ -22021,13 +22021,13 @@ type RumPvInfo struct {
 }
 
 type RumUvInfo struct {
-	// 项目ID
+	// <p>项目ID</p>
 	ProjectId *int64 `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// uv访问量
+	// <p>uv访问量</p>
 	Uv *string `json:"Uv,omitnil,omitempty" name:"Uv"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 }
 

@@ -1302,18 +1302,21 @@ type ClusterCredential struct {
 }
 
 type ClusterExternalConfig struct {
-	// 容器网络类型，支持：HostNetwork、CiliumBGP
+	// <p>容器网络类型，支持：HostNetwork、CiliumBGP</p>
 	NetworkType *string `json:"NetworkType,omitnil,omitempty" name:"NetworkType"`
 
-	// 子网ID
+	// <p>子网ID</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 集群CIDR，网络模式HostNetwork 时无需填写
+	// <p>集群CIDR，网络模式HostNetwork 时无需填写</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ClusterCIDR *string `json:"ClusterCIDR,omitnil,omitempty" name:"ClusterCIDR"`
 
-	// 【已废弃】是否开启专线连接能力
+	// <p>【已废弃】是否开启专线连接能力</p>
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>ProxyCLBMode</p><p>枚举值：</p><ul><li>Dedicated： 默认，独立专属 CLB 元素</li><li>Shared： 复用支撑面 CLB</li></ul><p>默认值：Dedicated</p>
+	ProxyCLBMode *string `json:"ProxyCLBMode,omitnil,omitempty" name:"ProxyCLBMode"`
 }
 
 type ClusterExtraArgs struct {

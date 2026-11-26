@@ -2758,6 +2758,9 @@ type AigcAudioOutputVideoInfo struct {
 type AigcAudioReferenceAudioInfo struct {
 	// <p>参考音频URL信息。需外网可访问。</p>
 	AudioUrl *string `json:"AudioUrl,omitnil,omitempty" name:"AudioUrl"`
+
+	// <p>参考类型。</p>
+	ReferenceType *string `json:"ReferenceType,omitnil,omitempty" name:"ReferenceType"`
 }
 
 type AigcAudioReferenceVideoInfo struct {

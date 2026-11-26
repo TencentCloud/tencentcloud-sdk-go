@@ -1595,7 +1595,7 @@ type BizTaskInfo struct {
 	// <p>任务输出信息</p>
 	Output *string `json:"Output,omitnil,omitempty" name:"Output"`
 
-	// <p>任务状态</p>
+	// <p>任务状态</p><p>枚举值：</p><ul><li>waiting： 等待执行</li><li>processing： 执行中</li><li>success： 执行成功</li><li>fail： 任务失败</li><li>paused： 任务暂停（存量任务状态）</li><li>undoing： 回滚中</li><li>undoed： 任务已回滚</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>任务类型</p>
@@ -5023,80 +5023,86 @@ func (r *CreateProxyEndPointsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateProxyRequestParams struct {
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// cpu核数
+	// <p>cpu核数</p>
 	Cpu *int64 `json:"Cpu,omitnil,omitempty" name:"Cpu"`
 
-	// 内存
+	// <p>内存</p>
 	Mem *int64 `json:"Mem,omitnil,omitempty" name:"Mem"`
 
-	// 私有网络ID，默认与集群私有网络ID保持一致
+	// <p>代理内核版本。不传时默认使用最新稳定版本（白名单用户以appoint策略为准）；显式指定时将实时校验该版本是否在当前集群支持的代理版本集合内，不在则返回错误。集群存在已开启列存索引的只读实例时，所选版本需不低于列存转发要求的最低版本（如1.4.7）</p>
+	ProxyVersion *string `json:"ProxyVersion,omitnil,omitempty" name:"ProxyVersion"`
+
+	// <p>私有网络ID，默认与集群私有网络ID保持一致</p>
 	UniqueVpcId *string `json:"UniqueVpcId,omitnil,omitempty" name:"UniqueVpcId"`
 
-	// 私有网络子网ID，默认与集群子网ID保持一致
+	// <p>私有网络子网ID，默认与集群子网ID保持一致</p>
 	UniqueSubnetId *string `json:"UniqueSubnetId,omitnil,omitempty" name:"UniqueSubnetId"`
 
-	// 数据库代理组节点个数（该参数不再建议使用，建议使用ProxyZones)
+	// <p>数据库代理组节点个数（该参数不再建议使用，建议使用ProxyZones)</p>
 	ProxyCount *int64 `json:"ProxyCount,omitnil,omitempty" name:"ProxyCount"`
 
-	// 连接池类型：SessionConnectionPool(会话级别连接池 )
+	// <p>连接池类型：SessionConnectionPool(会话级别连接池 )</p>
 	ConnectionPoolType *string `json:"ConnectionPoolType,omitnil,omitempty" name:"ConnectionPoolType"`
 
-	// 是否开启连接池,yes-开启，no-不开启
+	// <p>是否开启连接池,yes-开启，no-不开启</p>
 	OpenConnectionPool *string `json:"OpenConnectionPool,omitnil,omitempty" name:"OpenConnectionPool"`
 
-	// 连接池阈值：单位（秒）
+	// <p>连接池阈值：单位（秒）</p>
 	ConnectionPoolTimeOut *int64 `json:"ConnectionPoolTimeOut,omitnil,omitempty" name:"ConnectionPoolTimeOut"`
 
-	// 安全组ID数组
+	// <p>安全组ID数组</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// 描述说明
+	// <p>描述说明</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 数据库节点信息（该参数与ProxyCount需要任选一个输入）
+	// <p>数据库节点信息（该参数与ProxyCount需要任选一个输入）</p>
 	ProxyZones []*ProxyZone `json:"ProxyZones,omitnil,omitempty" name:"ProxyZones"`
 }
 
 type CreateProxyRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// cpu核数
+	// <p>cpu核数</p>
 	Cpu *int64 `json:"Cpu,omitnil,omitempty" name:"Cpu"`
 
-	// 内存
+	// <p>内存</p>
 	Mem *int64 `json:"Mem,omitnil,omitempty" name:"Mem"`
 
-	// 私有网络ID，默认与集群私有网络ID保持一致
+	// <p>代理内核版本。不传时默认使用最新稳定版本（白名单用户以appoint策略为准）；显式指定时将实时校验该版本是否在当前集群支持的代理版本集合内，不在则返回错误。集群存在已开启列存索引的只读实例时，所选版本需不低于列存转发要求的最低版本（如1.4.7）</p>
+	ProxyVersion *string `json:"ProxyVersion,omitnil,omitempty" name:"ProxyVersion"`
+
+	// <p>私有网络ID，默认与集群私有网络ID保持一致</p>
 	UniqueVpcId *string `json:"UniqueVpcId,omitnil,omitempty" name:"UniqueVpcId"`
 
-	// 私有网络子网ID，默认与集群子网ID保持一致
+	// <p>私有网络子网ID，默认与集群子网ID保持一致</p>
 	UniqueSubnetId *string `json:"UniqueSubnetId,omitnil,omitempty" name:"UniqueSubnetId"`
 
-	// 数据库代理组节点个数（该参数不再建议使用，建议使用ProxyZones)
+	// <p>数据库代理组节点个数（该参数不再建议使用，建议使用ProxyZones)</p>
 	ProxyCount *int64 `json:"ProxyCount,omitnil,omitempty" name:"ProxyCount"`
 
-	// 连接池类型：SessionConnectionPool(会话级别连接池 )
+	// <p>连接池类型：SessionConnectionPool(会话级别连接池 )</p>
 	ConnectionPoolType *string `json:"ConnectionPoolType,omitnil,omitempty" name:"ConnectionPoolType"`
 
-	// 是否开启连接池,yes-开启，no-不开启
+	// <p>是否开启连接池,yes-开启，no-不开启</p>
 	OpenConnectionPool *string `json:"OpenConnectionPool,omitnil,omitempty" name:"OpenConnectionPool"`
 
-	// 连接池阈值：单位（秒）
+	// <p>连接池阈值：单位（秒）</p>
 	ConnectionPoolTimeOut *int64 `json:"ConnectionPoolTimeOut,omitnil,omitempty" name:"ConnectionPoolTimeOut"`
 
-	// 安全组ID数组
+	// <p>安全组ID数组</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// 描述说明
+	// <p>描述说明</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 数据库节点信息（该参数与ProxyCount需要任选一个输入）
+	// <p>数据库节点信息（该参数与ProxyCount需要任选一个输入）</p>
 	ProxyZones []*ProxyZone `json:"ProxyZones,omitnil,omitempty" name:"ProxyZones"`
 }
 
@@ -5115,6 +5121,7 @@ func (r *CreateProxyRequest) FromJsonString(s string) error {
 	delete(f, "ClusterId")
 	delete(f, "Cpu")
 	delete(f, "Mem")
+	delete(f, "ProxyVersion")
 	delete(f, "UniqueVpcId")
 	delete(f, "UniqueSubnetId")
 	delete(f, "ProxyCount")
@@ -5132,13 +5139,13 @@ func (r *CreateProxyRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateProxyResponseParams struct {
-	// 异步流程ID
+	// <p>异步流程ID</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
-	// 异步任务ID
+	// <p>异步任务ID</p>
 	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// 数据库代理组ID
+	// <p>数据库代理组ID</p>
 	ProxyGroupId *string `json:"ProxyGroupId,omitnil,omitempty" name:"ProxyGroupId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -14318,21 +14325,45 @@ func (r *DescribeSlaveZonesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSupportProxyVersionRequestParams struct {
-	// 集群ID
+	// <p>集群ID。与Zone/DbVersion/CynosVersion二选一：查询存量集群支持的代理版本时必填；不传时表示创建集群前查询场景，需同时传入Zone、DbVersion、CynosVersion</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 数据库代理组ID
+	// <p>数据库代理组ID。仅在传入ClusterId时有效，传入时返回当前代理版本号</p>
 	ProxyGroupId *string `json:"ProxyGroupId,omitnil,omitempty" name:"ProxyGroupId"`
+
+	// <p>可用区，如ap-guangzhou-3。创建集群前查询场景（不传ClusterId时）必填</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>数据库引擎版本，如5.7、8.0。创建集群前查询场景（不传ClusterId时）必填</p>
+	DbVersion *string `json:"DbVersion,omitnil,omitempty" name:"DbVersion"`
+
+	// <p>目标内核版本，如3.1.20.001。创建集群前查询场景（不传ClusterId时）必填</p>
+	CynosVersion *string `json:"CynosVersion,omitnil,omitempty" name:"CynosVersion"`
+
+	// <p>存储版本，枚举值：1.0、2.0。可选，仅创建集群前查询场景有效</p>
+	StorageVersion *string `json:"StorageVersion,omitnil,omitempty" name:"StorageVersion"`
 }
 
 type DescribeSupportProxyVersionRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群ID
+	// <p>集群ID。与Zone/DbVersion/CynosVersion二选一：查询存量集群支持的代理版本时必填；不传时表示创建集群前查询场景，需同时传入Zone、DbVersion、CynosVersion</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 数据库代理组ID
+	// <p>数据库代理组ID。仅在传入ClusterId时有效，传入时返回当前代理版本号</p>
 	ProxyGroupId *string `json:"ProxyGroupId,omitnil,omitempty" name:"ProxyGroupId"`
+
+	// <p>可用区，如ap-guangzhou-3。创建集群前查询场景（不传ClusterId时）必填</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>数据库引擎版本，如5.7、8.0。创建集群前查询场景（不传ClusterId时）必填</p>
+	DbVersion *string `json:"DbVersion,omitnil,omitempty" name:"DbVersion"`
+
+	// <p>目标内核版本，如3.1.20.001。创建集群前查询场景（不传ClusterId时）必填</p>
+	CynosVersion *string `json:"CynosVersion,omitnil,omitempty" name:"CynosVersion"`
+
+	// <p>存储版本，枚举值：1.0、2.0。可选，仅创建集群前查询场景有效</p>
+	StorageVersion *string `json:"StorageVersion,omitnil,omitempty" name:"StorageVersion"`
 }
 
 func (r *DescribeSupportProxyVersionRequest) ToJsonString() string {
@@ -14349,6 +14380,10 @@ func (r *DescribeSupportProxyVersionRequest) FromJsonString(s string) error {
 	}
 	delete(f, "ClusterId")
 	delete(f, "ProxyGroupId")
+	delete(f, "Zone")
+	delete(f, "DbVersion")
+	delete(f, "CynosVersion")
+	delete(f, "StorageVersion")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSupportProxyVersionRequest has unknown keys!", "")
 	}
@@ -14357,13 +14392,13 @@ func (r *DescribeSupportProxyVersionRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSupportProxyVersionResponseParams struct {
-	// 支持的数据库代理版本集合
+	// <p>支持的数据库代理版本集合</p>
 	SupportProxyVersions []*string `json:"SupportProxyVersions,omitnil,omitempty" name:"SupportProxyVersions"`
 
-	// 当前proxy版本号
+	// <p>当前proxy版本号</p>
 	CurrentProxyVersion *string `json:"CurrentProxyVersion,omitnil,omitempty" name:"CurrentProxyVersion"`
 
-	// 代理版本详情
+	// <p>代理版本详情</p>
 	SupportProxyVersionDetail []*ProxyVersionInfo `json:"SupportProxyVersionDetail,omitnil,omitempty" name:"SupportProxyVersionDetail"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -16330,39 +16365,45 @@ type IntegrateInstanceInfo struct {
 
 // Predefined struct for user
 type IsolateClusterRequestParams struct {
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 该参数已废用
+	// <p>该参数已废用</p>
 	DbType *string `json:"DbType,omitnil,omitempty" name:"DbType"`
 
-	// 实例退还原因类型
+	// <p>实例退还原因类型</p>
 	IsolateReasonTypes []*int64 `json:"IsolateReasonTypes,omitnil,omitempty" name:"IsolateReasonTypes"`
 
-	// 实例退还原因补充
+	// <p>实例退还原因补充</p>
 	IsolateReason *string `json:"IsolateReason,omitnil,omitempty" name:"IsolateReason"`
 
-	// 保留备份,true-保留（会产生费用）
+	// <p>保留备份,true-保留（会产生费用）</p>
 	SaveBackup *bool `json:"SaveBackup,omitnil,omitempty" name:"SaveBackup"`
+
+	// <p>立即彻底删除RO实例</p>
+	ImmediateRecycleRo *bool `json:"ImmediateRecycleRo,omitnil,omitempty" name:"ImmediateRecycleRo"`
 }
 
 type IsolateClusterRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 该参数已废用
+	// <p>该参数已废用</p>
 	DbType *string `json:"DbType,omitnil,omitempty" name:"DbType"`
 
-	// 实例退还原因类型
+	// <p>实例退还原因类型</p>
 	IsolateReasonTypes []*int64 `json:"IsolateReasonTypes,omitnil,omitempty" name:"IsolateReasonTypes"`
 
-	// 实例退还原因补充
+	// <p>实例退还原因补充</p>
 	IsolateReason *string `json:"IsolateReason,omitnil,omitempty" name:"IsolateReason"`
 
-	// 保留备份,true-保留（会产生费用）
+	// <p>保留备份,true-保留（会产生费用）</p>
 	SaveBackup *bool `json:"SaveBackup,omitnil,omitempty" name:"SaveBackup"`
+
+	// <p>立即彻底删除RO实例</p>
+	ImmediateRecycleRo *bool `json:"ImmediateRecycleRo,omitnil,omitempty" name:"ImmediateRecycleRo"`
 }
 
 func (r *IsolateClusterRequest) ToJsonString() string {
@@ -16382,6 +16423,7 @@ func (r *IsolateClusterRequest) FromJsonString(s string) error {
 	delete(f, "IsolateReasonTypes")
 	delete(f, "IsolateReason")
 	delete(f, "SaveBackup")
+	delete(f, "ImmediateRecycleRo")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "IsolateClusterRequest has unknown keys!", "")
 	}
@@ -16390,10 +16432,10 @@ func (r *IsolateClusterRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type IsolateClusterResponseParams struct {
-	// 任务流ID(后付费或者serverless资源返回，如果需要同步任务状态，请使用DescribeFlow接口)
+	// <p>任务流ID(后付费或者serverless资源返回，如果需要同步任务状态，请使用DescribeFlow接口)</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
-	// 退款订单号(预付费资源返回，如果需要同步订单状态，请使用计费产品的DescribeDealsByCond同步订单状态)
+	// <p>退款订单号(预付费资源返回，如果需要同步订单状态，请使用计费产品的DescribeDealsByCond同步订单状态)</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DealNames []*string `json:"DealNames,omitnil,omitempty" name:"DealNames"`
 
@@ -16419,45 +16461,51 @@ func (r *IsolateClusterResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type IsolateInstanceRequestParams struct {
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 实例ID数组，例如["cynosdbbmysql-ins-asd","cynosdbmysql-ins-zxc"]
+	// <p>实例ID数组，例如[&quot;cynosdbbmysql-ins-asd&quot;,&quot;cynosdbmysql-ins-zxc&quot;]</p>
 	InstanceIdList []*string `json:"InstanceIdList,omitnil,omitempty" name:"InstanceIdList"`
 
-	// 该参数已废弃
+	// <p>该参数已废弃</p>
 	DbType *string `json:"DbType,omitnil,omitempty" name:"DbType"`
 
-	// 实例退还原因类型
+	// <p>实例退还原因类型</p>
 	IsolateReasonTypes []*int64 `json:"IsolateReasonTypes,omitnil,omitempty" name:"IsolateReasonTypes"`
 
-	// 实例退还原因补充
+	// <p>实例退还原因补充</p>
 	IsolateReason *string `json:"IsolateReason,omitnil,omitempty" name:"IsolateReason"`
 
-	// 保留备份
+	// <p>保留备份</p>
 	SaveBackup *bool `json:"SaveBackup,omitnil,omitempty" name:"SaveBackup"`
+
+	// <p>立即彻底删除RO实例</p>
+	ImmediateRecycleRo *bool `json:"ImmediateRecycleRo,omitnil,omitempty" name:"ImmediateRecycleRo"`
 }
 
 type IsolateInstanceRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 实例ID数组，例如["cynosdbbmysql-ins-asd","cynosdbmysql-ins-zxc"]
+	// <p>实例ID数组，例如[&quot;cynosdbbmysql-ins-asd&quot;,&quot;cynosdbmysql-ins-zxc&quot;]</p>
 	InstanceIdList []*string `json:"InstanceIdList,omitnil,omitempty" name:"InstanceIdList"`
 
-	// 该参数已废弃
+	// <p>该参数已废弃</p>
 	DbType *string `json:"DbType,omitnil,omitempty" name:"DbType"`
 
-	// 实例退还原因类型
+	// <p>实例退还原因类型</p>
 	IsolateReasonTypes []*int64 `json:"IsolateReasonTypes,omitnil,omitempty" name:"IsolateReasonTypes"`
 
-	// 实例退还原因补充
+	// <p>实例退还原因补充</p>
 	IsolateReason *string `json:"IsolateReason,omitnil,omitempty" name:"IsolateReason"`
 
-	// 保留备份
+	// <p>保留备份</p>
 	SaveBackup *bool `json:"SaveBackup,omitnil,omitempty" name:"SaveBackup"`
+
+	// <p>立即彻底删除RO实例</p>
+	ImmediateRecycleRo *bool `json:"ImmediateRecycleRo,omitnil,omitempty" name:"ImmediateRecycleRo"`
 }
 
 func (r *IsolateInstanceRequest) ToJsonString() string {
@@ -16478,6 +16526,7 @@ func (r *IsolateInstanceRequest) FromJsonString(s string) error {
 	delete(f, "IsolateReasonTypes")
 	delete(f, "IsolateReason")
 	delete(f, "SaveBackup")
+	delete(f, "ImmediateRecycleRo")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "IsolateInstanceRequest has unknown keys!", "")
 	}
@@ -16486,10 +16535,10 @@ func (r *IsolateInstanceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type IsolateInstanceResponseParams struct {
-	// 任务流id
+	// <p>任务流id</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
-	// 隔离实例的订单id（预付费实例）
+	// <p>隔离实例的订单id（预付费实例）</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DealNames []*string `json:"DealNames,omitnil,omitempty" name:"DealNames"`
 
@@ -22435,6 +22484,9 @@ type ProxyConfig struct {
 
 	// <p>数据库节点信息（该参数与ProxyCount需要任选一个输入）</p>
 	ProxyZones []*ProxyZone `json:"ProxyZones,omitnil,omitempty" name:"ProxyZones"`
+
+	// <p>proxy版本号</p>
+	ProxyVersion *string `json:"ProxyVersion,omitnil,omitempty" name:"ProxyVersion"`
 }
 
 type ProxyConfigInfo struct {
@@ -26341,14 +26393,17 @@ func (r *UpgradeProxyVersionResponse) FromJsonString(s string) error {
 }
 
 type UserHostPrivilege struct {
-	// 授权用户
+	// <p>授权用户</p>
 	DbUserName *string `json:"DbUserName,omitnil,omitempty" name:"DbUserName"`
 
-	// 客户端ip
+	// <p>客户端ip</p>
 	DbHost *string `json:"DbHost,omitnil,omitempty" name:"DbHost"`
 
-	// 用户权限
+	// <p>用户权限</p>
 	DbPrivilege *string `json:"DbPrivilege,omitnil,omitempty" name:"DbPrivilege"`
+
+	// <p>权限明细列表</p>
+	PrivilegeList []*string `json:"PrivilegeList,omitnil,omitempty" name:"PrivilegeList"`
 }
 
 type VaultInfo struct {
