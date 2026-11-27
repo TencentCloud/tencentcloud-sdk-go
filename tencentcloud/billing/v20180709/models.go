@@ -6030,40 +6030,26 @@ func (r *DescribeBillDetailResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBillDownloadUrlRequestParams struct {
-	// 账单类型，枚举值
-	// billOverview=L0-PDF账单
-	// billSummary=L1-汇总账单	
-	// billResource=L2-资源账单	
-	// billDetail=L3-明细账单	
-	// billPack=账单包
+	// <p>账单类型，枚举值<br>billOverview=L0-PDF账单<br>billSummary=L1-汇总账单<br>billResource=L2-资源账单<br>billDetail=L3-明细账单<br>billPack=账单包</p>
 	FileType *string `json:"FileType,omitnil,omitempty" name:"FileType"`
 
-	// 账单月份
-	// 支持的最早开始月份为2021-01
-	// L0-PDF&账单包不支持当月下载，当月账单请在次月1号19:00出账后下载
+	// <p>月份，格式为yyyy-mm，不能早于2021-01  示例值：2026-11</p>
 	Month *string `json:"Month,omitnil,omitempty" name:"Month"`
 
-	// 下载的账号 ID列表，默认查询本账号账单，如集团管理账号需下载成员账号自付的账单，该字段需入参成员账号UIN
+	// <p>下载的账号 ID列表，默认查询本账号账单，如集团管理账号需下载成员账号自付的账单，该字段需入参成员账号UIN</p>
 	ChildUin []*string `json:"ChildUin,omitnil,omitempty" name:"ChildUin"`
 }
 
 type DescribeBillDownloadUrlRequest struct {
 	*tchttp.BaseRequest
 	
-	// 账单类型，枚举值
-	// billOverview=L0-PDF账单
-	// billSummary=L1-汇总账单	
-	// billResource=L2-资源账单	
-	// billDetail=L3-明细账单	
-	// billPack=账单包
+	// <p>账单类型，枚举值<br>billOverview=L0-PDF账单<br>billSummary=L1-汇总账单<br>billResource=L2-资源账单<br>billDetail=L3-明细账单<br>billPack=账单包</p>
 	FileType *string `json:"FileType,omitnil,omitempty" name:"FileType"`
 
-	// 账单月份
-	// 支持的最早开始月份为2021-01
-	// L0-PDF&账单包不支持当月下载，当月账单请在次月1号19:00出账后下载
+	// <p>月份，格式为yyyy-mm，不能早于2021-01  示例值：2026-11</p>
 	Month *string `json:"Month,omitnil,omitempty" name:"Month"`
 
-	// 下载的账号 ID列表，默认查询本账号账单，如集团管理账号需下载成员账号自付的账单，该字段需入参成员账号UIN
+	// <p>下载的账号 ID列表，默认查询本账号账单，如集团管理账号需下载成员账号自付的账单，该字段需入参成员账号UIN</p>
 	ChildUin []*string `json:"ChildUin,omitnil,omitempty" name:"ChildUin"`
 }
 
@@ -6090,10 +6076,10 @@ func (r *DescribeBillDownloadUrlRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBillDownloadUrlResponseParams struct {
-	// 账单文件是否准备就绪，0文件生成中，1文件已生成
+	// <p>账单文件是否准备就绪，0文件生成中，1文件已生成</p>
 	Ready *int64 `json:"Ready,omitnil,omitempty" name:"Ready"`
 
-	// 账单文件下载链接，有效时长为一天
+	// <p>账单文件下载链接，有效时长为一天</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DownloadUrl *string `json:"DownloadUrl,omitnil,omitempty" name:"DownloadUrl"`
 
@@ -6436,7 +6422,7 @@ type DescribeBillResourceSummaryRequestParams struct {
 	// <p>数量，最大值为1000</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>月份，格式为yyyy-mm。不能早于开通账单2.0的月份</p>
+	// <p>月份，格式为yyyy-mm，不能早于2021-01  示例值：2026-11</p>
 	Month *string `json:"Month,omitnil,omitempty" name:"Month"`
 
 	// <p>周期类型，byUsedTime按计费周期/byPayTime按扣费周期。需要与费用中心该月份账单的周期保持一致。您可前往<a href="https://console.cloud.tencent.com/expense/bill/overview">账单概览</a>页面顶部查看确认您的账单统计周期类型。</p>
@@ -6478,7 +6464,7 @@ type DescribeBillResourceSummaryRequest struct {
 	// <p>数量，最大值为1000</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>月份，格式为yyyy-mm。不能早于开通账单2.0的月份</p>
+	// <p>月份，格式为yyyy-mm，不能早于2021-01  示例值：2026-11</p>
 	Month *string `json:"Month,omitnil,omitempty" name:"Month"`
 
 	// <p>周期类型，byUsedTime按计费周期/byPayTime按扣费周期。需要与费用中心该月份账单的周期保持一致。您可前往<a href="https://console.cloud.tencent.com/expense/bill/overview">账单概览</a>页面顶部查看确认您的账单统计周期类型。</p>
@@ -6570,26 +6556,26 @@ func (r *DescribeBillResourceSummaryResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBillSummaryByPayModeRequestParams struct {
-	// 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 查询账单数据的用户UIN
+	// <p>查询账单数据的用户UIN</p>
 	PayerUin *string `json:"PayerUin,omitnil,omitempty" name:"PayerUin"`
 }
 
 type DescribeBillSummaryByPayModeRequest struct {
 	*tchttp.BaseRequest
 	
-	// 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 查询账单数据的用户UIN
+	// <p>查询账单数据的用户UIN</p>
 	PayerUin *string `json:"PayerUin,omitnil,omitempty" name:"PayerUin"`
 }
 
@@ -6616,10 +6602,10 @@ func (r *DescribeBillSummaryByPayModeRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBillSummaryByPayModeResponseParams struct {
-	// 数据是否准备好，0准备中，1已就绪。（Ready=0，为当前UIN首次进行初始化出账，预计需要5~10分钟出账，请于10分钟后重试即可）
+	// <p>数据是否准备好，0准备中，1已就绪。（Ready=0，为当前UIN首次进行初始化出账，预计需要5~10分钟出账，请于10分钟后重试即可）</p>
 	Ready *uint64 `json:"Ready,omitnil,omitempty" name:"Ready"`
 
-	// 各付费模式花费分布详情
+	// <p>各付费模式花费分布详情</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SummaryOverview []*PayModeSummaryOverviewItem `json:"SummaryOverview,omitnil,omitempty" name:"SummaryOverview"`
 
@@ -6645,42 +6631,32 @@ func (r *DescribeBillSummaryByPayModeResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBillSummaryByProductRequestParams struct {
-	// 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 查询账单数据的用户UIN
+	// <p>查询账单数据的用户UIN</p>
 	PayerUin *string `json:"PayerUin,omitnil,omitempty" name:"PayerUin"`
 
-	// 款项类别，与L0账单上的汇总类别对应。
-	// 此参数自账单3.0（即2021-05）之后开始生效。
-	// 枚举值：
-	// consume-消费
-	// refund-退款
-	// adjustment-调账
+	// <p>款项类别，与L0账单上的汇总类别对应。 此参数自账单3.0（即2021-01）之后开始生效。</p><p>枚举值：</p><ul><li>consume： 消费</li><li>refund： 退款</li><li>adjustment： 调账</li></ul>
 	PayType *string `json:"PayType,omitnil,omitempty" name:"PayType"`
 }
 
 type DescribeBillSummaryByProductRequest struct {
 	*tchttp.BaseRequest
 	
-	// 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 查询账单数据的用户UIN
+	// <p>查询账单数据的用户UIN</p>
 	PayerUin *string `json:"PayerUin,omitnil,omitempty" name:"PayerUin"`
 
-	// 款项类别，与L0账单上的汇总类别对应。
-	// 此参数自账单3.0（即2021-05）之后开始生效。
-	// 枚举值：
-	// consume-消费
-	// refund-退款
-	// adjustment-调账
+	// <p>款项类别，与L0账单上的汇总类别对应。 此参数自账单3.0（即2021-01）之后开始生效。</p><p>枚举值：</p><ul><li>consume： 消费</li><li>refund： 退款</li><li>adjustment： 调账</li></ul>
 	PayType *string `json:"PayType,omitnil,omitempty" name:"PayType"`
 }
 
@@ -6708,14 +6684,14 @@ func (r *DescribeBillSummaryByProductRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBillSummaryByProductResponseParams struct {
-	// 数据是否准备好，0准备中，1已就绪。（Ready=0，为当前UIN首次进行初始化出账，预计需要5~10分钟出账，请于10分钟后重试即可）
+	// <p>数据是否准备好，0准备中，1已就绪。（Ready=0，为当前UIN首次进行初始化出账，预计需要5~10分钟出账，请于10分钟后重试即可）</p>
 	Ready *uint64 `json:"Ready,omitnil,omitempty" name:"Ready"`
 
-	// 总花费详情
+	// <p>总花费详情</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SummaryTotal *BusinessSummaryTotal `json:"SummaryTotal,omitnil,omitempty" name:"SummaryTotal"`
 
-	// 各产品花费分布
+	// <p>各产品花费分布</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SummaryOverview []*BusinessSummaryOverviewItem `json:"SummaryOverview,omitnil,omitempty" name:"SummaryOverview"`
 
@@ -6816,26 +6792,26 @@ func (r *DescribeBillSummaryByProjectResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBillSummaryByRegionRequestParams struct {
-	// 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 查询账单数据的用户UIN
+	// <p>查询账单数据的用户UIN</p>
 	PayerUin *string `json:"PayerUin,omitnil,omitempty" name:"PayerUin"`
 }
 
 type DescribeBillSummaryByRegionRequest struct {
 	*tchttp.BaseRequest
 	
-	// 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 查询账单数据的用户UIN
+	// <p>查询账单数据的用户UIN</p>
 	PayerUin *string `json:"PayerUin,omitnil,omitempty" name:"PayerUin"`
 }
 
@@ -6862,10 +6838,10 @@ func (r *DescribeBillSummaryByRegionRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBillSummaryByRegionResponseParams struct {
-	// 数据是否准备好，0准备中，1已就绪。（Ready=0，为当前UIN首次进行初始化出账，预计需要5~10分钟出账，请于10分钟后重试即可）
+	// <p>数据是否准备好，0准备中，1已就绪。（Ready=0，为当前UIN首次进行初始化出账，预计需要5~10分钟出账，请于10分钟后重试即可）</p>
 	Ready *uint64 `json:"Ready,omitnil,omitempty" name:"Ready"`
 
-	// 各地域花费分布详情
+	// <p>各地域花费分布详情</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SummaryOverview []*RegionSummaryOverviewItem `json:"SummaryOverview,omitnil,omitempty" name:"SummaryOverview"`
 
@@ -6891,38 +6867,38 @@ func (r *DescribeBillSummaryByRegionResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBillSummaryByTagRequestParams struct {
-	// 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 分账标签键，用户自定义
+	// <p>分账标签键，用户自定义</p>
 	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 
-	// 查询账单数据的用户UIN
+	// <p>查询账单数据的用户UIN</p>
 	PayerUin *string `json:"PayerUin,omitnil,omitempty" name:"PayerUin"`
 
-	// 分账标签值
+	// <p>分账标签值</p>
 	TagValue *string `json:"TagValue,omitnil,omitempty" name:"TagValue"`
 }
 
 type DescribeBillSummaryByTagRequest struct {
 	*tchttp.BaseRequest
 	
-	// 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2018-09，EndTime 为 2018-09，查询结果是 2018 年 9 月数据。
+	// <p>目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2026-11，EndTime 为 2026-11，查询结果是 2026 年 11 月数据。格式为yyyy-mm，不能早于2021-01</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 分账标签键，用户自定义
+	// <p>分账标签键，用户自定义</p>
 	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 
-	// 查询账单数据的用户UIN
+	// <p>查询账单数据的用户UIN</p>
 	PayerUin *string `json:"PayerUin,omitnil,omitempty" name:"PayerUin"`
 
-	// 分账标签值
+	// <p>分账标签值</p>
 	TagValue *string `json:"TagValue,omitnil,omitempty" name:"TagValue"`
 }
 
@@ -6951,14 +6927,14 @@ func (r *DescribeBillSummaryByTagRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBillSummaryByTagResponseParams struct {
-	// 数据是否准备好，0准备中，1已就绪。（Ready=0，为当前UIN首次进行初始化出账，预计需要5~10分钟出账，请于10分钟后重试即可）
+	// <p>数据是否准备好，0准备中，1已就绪。（Ready=0，为当前UIN首次进行初始化出账，预计需要5~10分钟出账，请于10分钟后重试即可）</p>
 	Ready *uint64 `json:"Ready,omitnil,omitempty" name:"Ready"`
 
-	// 各标签值花费分布详情
+	// <p>各标签值花费分布详情</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SummaryOverview []*TagSummaryOverviewItem `json:"SummaryOverview,omitnil,omitempty" name:"SummaryOverview"`
 
-	// 总数
+	// <p>总数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SummaryTotal *SummaryTotal `json:"SummaryTotal,omitnil,omitempty" name:"SummaryTotal"`
 
@@ -7058,7 +7034,7 @@ func (r *DescribeBillSummaryForOrganizationResponse) FromJsonString(s string) er
 
 // Predefined struct for user
 type DescribeBillSummaryRequestParams struct {
-	// <p>账单月份，格式为2023-04</p>
+	// <p>月份，格式为yyyy-mm，不能早于2021-01  示例值：2026-11</p>
 	Month *string `json:"Month,omitnil,omitempty" name:"Month"`
 
 	// <p>账单维度类型，枚举值如下：business、project、region、payMode、tag</p>
@@ -7077,7 +7053,7 @@ type DescribeBillSummaryRequestParams struct {
 type DescribeBillSummaryRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>账单月份，格式为2023-04</p>
+	// <p>月份，格式为yyyy-mm，不能早于2021-01  示例值：2026-11</p>
 	Month *string `json:"Month,omitnil,omitempty" name:"Month"`
 
 	// <p>账单维度类型，枚举值如下：business、project、region、payMode、tag</p>

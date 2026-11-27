@@ -5147,6 +5147,56 @@ func (c *Client) SaveAndDeployLogstashPipelineWithContext(ctx context.Context, r
     return
 }
 
+func NewSearchServerlessSpaceDataRequest() (request *SearchServerlessSpaceDataRequest) {
+    request = &SearchServerlessSpaceDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("es", APIVersion, "SearchServerlessSpaceData")
+    
+    
+    return
+}
+
+func NewSearchServerlessSpaceDataResponse() (response *SearchServerlessSpaceDataResponse) {
+    response = &SearchServerlessSpaceDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// SearchServerlessSpaceData
+// 用于查询serverless space中的数据
+//
+// 可能返回的错误码:
+//  RESOURCEINUSE = "ResourceInUse"
+func (c *Client) SearchServerlessSpaceData(request *SearchServerlessSpaceDataRequest) (response *SearchServerlessSpaceDataResponse, err error) {
+    return c.SearchServerlessSpaceDataWithContext(context.Background(), request)
+}
+
+// SearchServerlessSpaceData
+// 用于查询serverless space中的数据
+//
+// 可能返回的错误码:
+//  RESOURCEINUSE = "ResourceInUse"
+func (c *Client) SearchServerlessSpaceDataWithContext(ctx context.Context, request *SearchServerlessSpaceDataRequest) (response *SearchServerlessSpaceDataResponse, err error) {
+    if request == nil {
+        request = NewSearchServerlessSpaceDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "es", APIVersion, "SearchServerlessSpaceData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("SearchServerlessSpaceData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewSearchServerlessSpaceDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewStartLogstashPipelinesRequest() (request *StartLogstashPipelinesRequest) {
     request = &StartLogstashPipelinesRequest{
         BaseRequest: &tchttp.BaseRequest{},

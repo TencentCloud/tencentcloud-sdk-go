@@ -13719,7 +13719,7 @@ func NewDescribeLogDownloadListResponse() (response *DescribeLogDownloadListResp
 // DescribeLogDownloadList
 // 批量获取日志URL。
 //
-// 日志数据打包存在一定延迟，24小时候数据包趋于完整。
+// 日志数据打包存在一定延迟，24小时后数据包趋于完整。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -13742,7 +13742,7 @@ func (c *Client) DescribeLogDownloadList(request *DescribeLogDownloadListRequest
 // DescribeLogDownloadList
 // 批量获取日志URL。
 //
-// 日志数据打包存在一定延迟，24小时候数据包趋于完整。
+// 日志数据打包存在一定延迟，24小时后数据包趋于完整。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -17018,6 +17018,7 @@ func NewModifyLiveDomainCertBindingsResponse() (response *ModifyLiveDomainCertBi
 //  INVALIDPARAMETER_CRTDOMAINNOTFOUND = "InvalidParameter.CrtDomainNotFound"
 //  INVALIDPARAMETER_CRTKEYNOTMATCH = "InvalidParameter.CrtKeyNotMatch"
 //  INVALIDPARAMETER_CRTORKEYNOTEXIST = "InvalidParameter.CrtOrKeyNotExist"
+//  INVALIDPARAMETER_INPUTNUMLIMITEXCEEDED = "InvalidParameter.InputNumLimitExceeded"
 //  LIMITEXCEEDED_RATELIMITEXCEEDED = "LimitExceeded.RateLimitExceeded"
 //  RESOURCENOTFOUND_CRTDATENOTFOUND = "ResourceNotFound.CrtDateNotFound"
 //  RESOURCENOTFOUND_CRTDOMAINNOTFOUND = "ResourceNotFound.CrtDomainNotFound"
@@ -17070,6 +17071,7 @@ func (c *Client) ModifyLiveDomainCertBindings(request *ModifyLiveDomainCertBindi
 //  INVALIDPARAMETER_CRTDOMAINNOTFOUND = "InvalidParameter.CrtDomainNotFound"
 //  INVALIDPARAMETER_CRTKEYNOTMATCH = "InvalidParameter.CrtKeyNotMatch"
 //  INVALIDPARAMETER_CRTORKEYNOTEXIST = "InvalidParameter.CrtOrKeyNotExist"
+//  INVALIDPARAMETER_INPUTNUMLIMITEXCEEDED = "InvalidParameter.InputNumLimitExceeded"
 //  LIMITEXCEEDED_RATELIMITEXCEEDED = "LimitExceeded.RateLimitExceeded"
 //  RESOURCENOTFOUND_CRTDATENOTFOUND = "ResourceNotFound.CrtDateNotFound"
 //  RESOURCENOTFOUND_CRTDOMAINNOTFOUND = "ResourceNotFound.CrtDomainNotFound"

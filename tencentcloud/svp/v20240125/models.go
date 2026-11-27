@@ -531,55 +531,55 @@ func (r *DescribeSavingPlanUsageResponse) FromJsonString(s string) error {
 }
 
 type SavingPlanCoverageDetail struct {
-	// 资源 ID：账单中出账对象 ID，不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID
+	// <p>资源 ID：账单中出账对象 ID，不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// 地域ID
+	// <p>地域ID</p>
 	RegionId *uint64 `json:"RegionId,omitnil,omitempty" name:"RegionId"`
 
-	// 产品编码
+	// <p>产品编码</p>
 	ProductCode *string `json:"ProductCode,omitnil,omitempty" name:"ProductCode"`
 
-	// 子产品编码
+	// <p>子产品编码</p>
 	SubProductCode *string `json:"SubProductCode,omitnil,omitempty" name:"SubProductCode"`
 
-	// 费用起始日期，格式yyyy-MM-dd
+	// <p>费用起始日期，格式yyyy-MM-dd</p>
 	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
 
-	// 费用结束日期，格式yyyy-MM-dd，目前与StartDate相等
+	// <p>费用结束日期，格式yyyy-MM-dd，目前与StartDate相等</p>
 	EndDate *string `json:"EndDate,omitnil,omitempty" name:"EndDate"`
 
-	// 节省计划覆盖金额（即节省计划支付金额）
+	// <p>节省计划覆盖金额（即节省计划支付金额）</p>
 	SpCoveredAmount *float64 `json:"SpCoveredAmount,omitnil,omitempty" name:"SpCoveredAmount"`
 
-	// 节省计划未覆盖金额（即优惠后总价）
+	// <p>节省计划未覆盖金额（即优惠后总价）</p>
 	SpUncoveredAmount *float64 `json:"SpUncoveredAmount,omitnil,omitempty" name:"SpUncoveredAmount"`
 
-	// 总支出（即节省计划未覆盖金额 + 节省计划覆盖金额）
+	// <p>总支出（即节省计划未覆盖金额 + 节省计划覆盖金额）</p>
 	TotalRealAmount *float64 `json:"TotalRealAmount,omitnil,omitempty" name:"TotalRealAmount"`
 
-	// 按量计费预期金额（即折前价 * 折扣）
+	// <p>按量计费预期金额（即折前价 * 折扣）</p>
 	ExpectedAmount *float64 `json:"ExpectedAmount,omitnil,omitempty" name:"ExpectedAmount"`
 
-	// 覆盖率结果，取值[0, 100]
+	// <p>覆盖率结果，取值为百分比值，取值范围[0,100]</p>
 	SpCoverage *float64 `json:"SpCoverage,omitnil,omitempty" name:"SpCoverage"`
 
-	// 支付者昵称
+	// <p>支付者昵称</p>
 	PayerUinName *string `json:"PayerUinName,omitnil,omitempty" name:"PayerUinName"`
 
-	// 使用者昵称
+	// <p>使用者昵称</p>
 	OwnerUinName *string `json:"OwnerUinName,omitnil,omitempty" name:"OwnerUinName"`
 
-	// 支付者uin
+	// <p>支付者uin</p>
 	PayerUin *string `json:"PayerUin,omitnil,omitempty" name:"PayerUin"`
 
-	// 计费项名称
+	// <p>计费项名称</p>
 	SubBillingItemName *string `json:"SubBillingItemName,omitnil,omitempty" name:"SubBillingItemName"`
 
-	// 计费细项名称
+	// <p>计费细项名称</p>
 	BillingItemName *string `json:"BillingItemName,omitnil,omitempty" name:"BillingItemName"`
 
-	// 子产品名称
+	// <p>子产品名称</p>
 	SubProductName *string `json:"SubProductName,omitnil,omitempty" name:"SubProductName"`
 }
 

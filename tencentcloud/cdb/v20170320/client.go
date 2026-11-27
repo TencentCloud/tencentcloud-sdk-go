@@ -4351,6 +4351,64 @@ func (c *Client) DescribeCPUExpandStrategyInfoWithContext(ctx context.Context, r
     return
 }
 
+func NewDescribeCageListRequest() (request *DescribeCageListRequest) {
+    request = &DescribeCageListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cdb", APIVersion, "DescribeCageList")
+    
+    
+    return
+}
+
+func NewDescribeCageListResponse() (response *DescribeCageListResponse) {
+    response = &DescribeCageListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCageList
+// 本接口（DescribeCageList）用于查询金融围拢、独享集群列表。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_REMOTECALLUNMARSHALERROR = "FailedOperation.RemoteCallUnmarshalError"
+//  INTERNALERROR_DBRECORDNOTEXISTERROR = "InternalError.DBRecordNotExistError"
+//  INTERNALERROR_EXECHTTPREQUESTERROR = "InternalError.ExecHttpRequestError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
+//  INVALIDPARAMETER_JSONUNMARSHALERROR = "InvalidParameter.JsonUnmarshalError"
+func (c *Client) DescribeCageList(request *DescribeCageListRequest) (response *DescribeCageListResponse, err error) {
+    return c.DescribeCageListWithContext(context.Background(), request)
+}
+
+// DescribeCageList
+// 本接口（DescribeCageList）用于查询金融围拢、独享集群列表。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_REMOTECALLUNMARSHALERROR = "FailedOperation.RemoteCallUnmarshalError"
+//  INTERNALERROR_DBRECORDNOTEXISTERROR = "InternalError.DBRecordNotExistError"
+//  INTERNALERROR_EXECHTTPREQUESTERROR = "InternalError.ExecHttpRequestError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
+//  INVALIDPARAMETER_JSONUNMARSHALERROR = "InvalidParameter.JsonUnmarshalError"
+func (c *Client) DescribeCageListWithContext(ctx context.Context, request *DescribeCageListRequest) (response *DescribeCageListResponse, err error) {
+    if request == nil {
+        request = NewDescribeCageListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cdb", APIVersion, "DescribeCageList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCageList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCageListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCdbProxyInfoRequest() (request *DescribeCdbProxyInfoRequest) {
     request = &DescribeCdbProxyInfoRequest{
         BaseRequest: &tchttp.BaseRequest{},

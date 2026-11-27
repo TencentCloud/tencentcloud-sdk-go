@@ -9062,7 +9062,7 @@ type TTSConfig struct {
 }
 
 type TTSParam struct {
-	// <p>tts模型参数，仅支持填写&quot;flow_02_turbo&quot;。</p>
+	// <p>tts模型参数，当前支持填写&quot;flow_02_turbo&quot;。</p>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
 	// <p>tts语言，必须在TranslationParam 的TargetLang列表中。</p>
@@ -9076,6 +9076,9 @@ type TTSParam struct {
 
 	// <p>TTS的声音配置参数。</p>
 	Voice *TTSVoice `json:"Voice,omitnil,omitempty" name:"Voice"`
+
+	// <p>TTS高级扩展参数，使用需要联系我们支持</p><p>参数格式：{"Type":"xxx", "Data":{}}</p>
+	ExtraParams *string `json:"ExtraParams,omitnil,omitempty" name:"ExtraParams"`
 }
 
 type TTSVoice struct {

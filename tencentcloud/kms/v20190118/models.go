@@ -3331,6 +3331,9 @@ type GetServiceStatusResponseParams struct {
 	// <p>多账号启用个数</p><p>单位：个数</p>
 	MultiAccountUsedCount *uint64 `json:"MultiAccountUsedCount,omitnil,omitempty" name:"MultiAccountUsedCount"`
 
+	// <p>根密钥的扩展包数量</p><p>单位：个</p>
+	CmkExtPackCount *uint64 `json:"CmkExtPackCount,omitnil,omitempty" name:"CmkExtPackCount"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }

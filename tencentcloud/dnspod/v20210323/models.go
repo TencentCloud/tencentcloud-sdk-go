@@ -3483,32 +3483,32 @@ func (r *DescribeDomainLogFilterFileResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDomainLogListRequestParams struct {
-	// 域名
+	// <p>域名</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+	// <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
 	DomainId *uint64 `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 
-	// 记录开始的偏移，第一条记录为 0，依次类推，默认为0
+	// <p>记录开始的偏移，第一条记录为 0，依次类推，默认为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 共要获取的日志条数，比如获取20条，则为20，默认为500条，单次最多获取500条。
+	// <p>共要获取的日志条数，比如获取20条，则为20，默认为500条，单次最多获取500条。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type DescribeDomainLogListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 域名
+	// <p>域名</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+	// <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
 	DomainId *uint64 `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 
-	// 记录开始的偏移，第一条记录为 0，依次类推，默认为0
+	// <p>记录开始的偏移，第一条记录为 0，依次类推，默认为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 共要获取的日志条数，比如获取20条，则为20，默认为500条，单次最多获取500条。
+	// <p>共要获取的日志条数，比如获取20条，则为20，默认为500条，单次最多获取500条。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -3536,13 +3536,13 @@ func (r *DescribeDomainLogListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDomainLogListResponseParams struct {
-	// 域名日志信息
+	// <p>域名日志信息</p>
 	LogList []*string `json:"LogList,omitnil,omitempty" name:"LogList"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	PageSize *uint64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// 日志总条数
+	// <p>日志总条数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

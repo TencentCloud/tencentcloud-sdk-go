@@ -9344,6 +9344,87 @@ func (r *SaveAndDeployLogstashPipelineResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type SearchServerlessSpaceDataRequestParams struct {
+	// <p>space空间id</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>请求url</p>
+	Uri *string `json:"Uri,omitnil,omitempty" name:"Uri"`
+
+	// <p>method</p><p>枚举值：</p><ul><li>GET： get请求</li><li>POST： post请求</li><li>PUT： put请求</li></ul>
+	Method *string `json:"Method,omitnil,omitempty" name:"Method"`
+
+	// <p>请求体</p>
+	Body *string `json:"Body,omitnil,omitempty" name:"Body"`
+}
+
+type SearchServerlessSpaceDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>space空间id</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>请求url</p>
+	Uri *string `json:"Uri,omitnil,omitempty" name:"Uri"`
+
+	// <p>method</p><p>枚举值：</p><ul><li>GET： get请求</li><li>POST： post请求</li><li>PUT： put请求</li></ul>
+	Method *string `json:"Method,omitnil,omitempty" name:"Method"`
+
+	// <p>请求体</p>
+	Body *string `json:"Body,omitnil,omitempty" name:"Body"`
+}
+
+func (r *SearchServerlessSpaceDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SearchServerlessSpaceDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SpaceId")
+	delete(f, "Uri")
+	delete(f, "Method")
+	delete(f, "Body")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SearchServerlessSpaceDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type SearchServerlessSpaceDataResponseParams struct {
+	// <p>请求状态</p>
+	HttpStatus *int64 `json:"HttpStatus,omitnil,omitempty" name:"HttpStatus"`
+
+	// <p>返回结果</p>
+	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type SearchServerlessSpaceDataResponse struct {
+	*tchttp.BaseResponse
+	Response *SearchServerlessSpaceDataResponseParams `json:"Response"`
+}
+
+func (r *SearchServerlessSpaceDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SearchServerlessSpaceDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type ServerlessDi struct {
 	// 数据链路采集源类型，如cvm_collector、tke_collector
 	DiSourceType *string `json:"DiSourceType,omitnil,omitempty" name:"DiSourceType"`
