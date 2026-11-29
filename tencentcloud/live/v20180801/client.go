@@ -1863,6 +1863,56 @@ func (c *Client) CreateCommonMixStreamWithContext(ctx context.Context, request *
     return
 }
 
+func NewCreateCustomDictTemplateRequest() (request *CreateCustomDictTemplateRequest) {
+    request = &CreateCustomDictTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "CreateCustomDictTemplate")
+    
+    
+    return
+}
+
+func NewCreateCustomDictTemplateResponse() (response *CreateCustomDictTemplateResponse) {
+    response = &CreateCustomDictTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateCustomDictTemplate
+// 创建单个字幕模板。
+//
+// 可能返回的错误码:
+//  RESOURCEINUSE = "ResourceInUse"
+func (c *Client) CreateCustomDictTemplate(request *CreateCustomDictTemplateRequest) (response *CreateCustomDictTemplateResponse, err error) {
+    return c.CreateCustomDictTemplateWithContext(context.Background(), request)
+}
+
+// CreateCustomDictTemplate
+// 创建单个字幕模板。
+//
+// 可能返回的错误码:
+//  RESOURCEINUSE = "ResourceInUse"
+func (c *Client) CreateCustomDictTemplateWithContext(ctx context.Context, request *CreateCustomDictTemplateRequest) (response *CreateCustomDictTemplateResponse, err error) {
+    if request == nil {
+        request = NewCreateCustomDictTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "CreateCustomDictTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateCustomDictTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateCustomDictTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateLiveAvatarCloneFigureRequest() (request *CreateLiveAvatarCloneFigureRequest) {
     request = &CreateLiveAvatarCloneFigureRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1886,34 +1936,7 @@ func NewCreateLiveAvatarCloneFigureResponse() (response *CreateLiveAvatarCloneFi
 // 调用该接口，用于创建数字人直播间/AIGC直播间话术。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CALLOTHERSVRERROR = "FailedOperation.CallOtherSvrError"
-//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
-//  FAILEDOPERATION_CANCELSESSIONNOTEXIST = "FailedOperation.CancelSessionNotExist"
-//  FAILEDOPERATION_GETPICTUREURLERROR = "FailedOperation.GetPictureUrlError"
-//  FAILEDOPERATION_GETSTREAMRESOLUTIONERROR = "FailedOperation.GetStreamResolutionError"
-//  FAILEDOPERATION_PROCESSMIXERROR = "FailedOperation.ProcessMixError"
-//  FAILEDOPERATION_STREAMNOTEXIST = "FailedOperation.StreamNotExist"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_JIFEIOTHERERROR = "InternalError.JiFeiOtherError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_CANCELSESSIONNOTEXIST = "InvalidParameter.CancelSessionNotExist"
-//  INVALIDPARAMETER_INPUTNUMLIMITEXCEEDED = "InvalidParameter.InputNumLimitExceeded"
-//  INVALIDPARAMETER_INVALIDBACKGROUDRESOLUTION = "InvalidParameter.InvalidBackgroudResolution"
-//  INVALIDPARAMETER_INVALIDBITRATE = "InvalidParameter.InvalidBitrate"
-//  INVALIDPARAMETER_INVALIDCROPPARAM = "InvalidParameter.InvalidCropParam"
-//  INVALIDPARAMETER_INVALIDLAYERPARAM = "InvalidParameter.InvalidLayerParam"
-//  INVALIDPARAMETER_INVALIDOUTPUTSTREAMID = "InvalidParameter.InvalidOutputStreamID"
-//  INVALIDPARAMETER_INVALIDOUTPUTTYPE = "InvalidParameter.InvalidOutputType"
-//  INVALIDPARAMETER_INVALIDPICTUREID = "InvalidParameter.InvalidPictureID"
-//  INVALIDPARAMETER_INVALIDROUNDRECTRADIUS = "InvalidParameter.InvalidRoundRectRadius"
-//  INVALIDPARAMETER_OTHERERROR = "InvalidParameter.OtherError"
-//  INVALIDPARAMETER_SESSIONOUTPUTSTREAMCHANGED = "InvalidParameter.SessionOutputStreamChanged"
-//  INVALIDPARAMETER_TEMPLATENOTMATCHINPUTNUM = "InvalidParameter.TemplateNotMatchInputNum"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  RESOURCEINUSE = "ResourceInUse"
 func (c *Client) CreateLiveAvatarCloneFigure(request *CreateLiveAvatarCloneFigureRequest) (response *CreateLiveAvatarCloneFigureResponse, err error) {
     return c.CreateLiveAvatarCloneFigureWithContext(context.Background(), request)
 }
@@ -1922,34 +1945,7 @@ func (c *Client) CreateLiveAvatarCloneFigure(request *CreateLiveAvatarCloneFigur
 // 调用该接口，用于创建数字人直播间/AIGC直播间话术。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CALLOTHERSVRERROR = "FailedOperation.CallOtherSvrError"
-//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
-//  FAILEDOPERATION_CANCELSESSIONNOTEXIST = "FailedOperation.CancelSessionNotExist"
-//  FAILEDOPERATION_GETPICTUREURLERROR = "FailedOperation.GetPictureUrlError"
-//  FAILEDOPERATION_GETSTREAMRESOLUTIONERROR = "FailedOperation.GetStreamResolutionError"
-//  FAILEDOPERATION_PROCESSMIXERROR = "FailedOperation.ProcessMixError"
-//  FAILEDOPERATION_STREAMNOTEXIST = "FailedOperation.StreamNotExist"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_JIFEIOTHERERROR = "InternalError.JiFeiOtherError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_CANCELSESSIONNOTEXIST = "InvalidParameter.CancelSessionNotExist"
-//  INVALIDPARAMETER_INPUTNUMLIMITEXCEEDED = "InvalidParameter.InputNumLimitExceeded"
-//  INVALIDPARAMETER_INVALIDBACKGROUDRESOLUTION = "InvalidParameter.InvalidBackgroudResolution"
-//  INVALIDPARAMETER_INVALIDBITRATE = "InvalidParameter.InvalidBitrate"
-//  INVALIDPARAMETER_INVALIDCROPPARAM = "InvalidParameter.InvalidCropParam"
-//  INVALIDPARAMETER_INVALIDLAYERPARAM = "InvalidParameter.InvalidLayerParam"
-//  INVALIDPARAMETER_INVALIDOUTPUTSTREAMID = "InvalidParameter.InvalidOutputStreamID"
-//  INVALIDPARAMETER_INVALIDOUTPUTTYPE = "InvalidParameter.InvalidOutputType"
-//  INVALIDPARAMETER_INVALIDPICTUREID = "InvalidParameter.InvalidPictureID"
-//  INVALIDPARAMETER_INVALIDROUNDRECTRADIUS = "InvalidParameter.InvalidRoundRectRadius"
-//  INVALIDPARAMETER_OTHERERROR = "InvalidParameter.OtherError"
-//  INVALIDPARAMETER_SESSIONOUTPUTSTREAMCHANGED = "InvalidParameter.SessionOutputStreamChanged"
-//  INVALIDPARAMETER_TEMPLATENOTMATCHINPUTNUM = "InvalidParameter.TemplateNotMatchInputNum"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  RESOURCEINUSE = "ResourceInUse"
 func (c *Client) CreateLiveAvatarCloneFigureWithContext(ctx context.Context, request *CreateLiveAvatarCloneFigureRequest) (response *CreateLiveAvatarCloneFigureResponse, err error) {
     if request == nil {
         request = NewCreateLiveAvatarCloneFigureRequest()
@@ -1990,34 +1986,7 @@ func NewCreateLiveAvatarRoomResponse() (response *CreateLiveAvatarRoomResponse) 
 // 调用该接口，用于创建数字人直播间。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CALLOTHERSVRERROR = "FailedOperation.CallOtherSvrError"
-//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
-//  FAILEDOPERATION_CANCELSESSIONNOTEXIST = "FailedOperation.CancelSessionNotExist"
-//  FAILEDOPERATION_GETPICTUREURLERROR = "FailedOperation.GetPictureUrlError"
-//  FAILEDOPERATION_GETSTREAMRESOLUTIONERROR = "FailedOperation.GetStreamResolutionError"
-//  FAILEDOPERATION_PROCESSMIXERROR = "FailedOperation.ProcessMixError"
-//  FAILEDOPERATION_STREAMNOTEXIST = "FailedOperation.StreamNotExist"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_JIFEIOTHERERROR = "InternalError.JiFeiOtherError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_CANCELSESSIONNOTEXIST = "InvalidParameter.CancelSessionNotExist"
-//  INVALIDPARAMETER_INPUTNUMLIMITEXCEEDED = "InvalidParameter.InputNumLimitExceeded"
-//  INVALIDPARAMETER_INVALIDBACKGROUDRESOLUTION = "InvalidParameter.InvalidBackgroudResolution"
-//  INVALIDPARAMETER_INVALIDBITRATE = "InvalidParameter.InvalidBitrate"
-//  INVALIDPARAMETER_INVALIDCROPPARAM = "InvalidParameter.InvalidCropParam"
-//  INVALIDPARAMETER_INVALIDLAYERPARAM = "InvalidParameter.InvalidLayerParam"
-//  INVALIDPARAMETER_INVALIDOUTPUTSTREAMID = "InvalidParameter.InvalidOutputStreamID"
-//  INVALIDPARAMETER_INVALIDOUTPUTTYPE = "InvalidParameter.InvalidOutputType"
-//  INVALIDPARAMETER_INVALIDPICTUREID = "InvalidParameter.InvalidPictureID"
-//  INVALIDPARAMETER_INVALIDROUNDRECTRADIUS = "InvalidParameter.InvalidRoundRectRadius"
-//  INVALIDPARAMETER_OTHERERROR = "InvalidParameter.OtherError"
-//  INVALIDPARAMETER_SESSIONOUTPUTSTREAMCHANGED = "InvalidParameter.SessionOutputStreamChanged"
-//  INVALIDPARAMETER_TEMPLATENOTMATCHINPUTNUM = "InvalidParameter.TemplateNotMatchInputNum"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  RESOURCEINUSE = "ResourceInUse"
 func (c *Client) CreateLiveAvatarRoom(request *CreateLiveAvatarRoomRequest) (response *CreateLiveAvatarRoomResponse, err error) {
     return c.CreateLiveAvatarRoomWithContext(context.Background(), request)
 }
@@ -2026,34 +1995,7 @@ func (c *Client) CreateLiveAvatarRoom(request *CreateLiveAvatarRoomRequest) (res
 // 调用该接口，用于创建数字人直播间。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CALLOTHERSVRERROR = "FailedOperation.CallOtherSvrError"
-//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
-//  FAILEDOPERATION_CANCELSESSIONNOTEXIST = "FailedOperation.CancelSessionNotExist"
-//  FAILEDOPERATION_GETPICTUREURLERROR = "FailedOperation.GetPictureUrlError"
-//  FAILEDOPERATION_GETSTREAMRESOLUTIONERROR = "FailedOperation.GetStreamResolutionError"
-//  FAILEDOPERATION_PROCESSMIXERROR = "FailedOperation.ProcessMixError"
-//  FAILEDOPERATION_STREAMNOTEXIST = "FailedOperation.StreamNotExist"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_JIFEIOTHERERROR = "InternalError.JiFeiOtherError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_CANCELSESSIONNOTEXIST = "InvalidParameter.CancelSessionNotExist"
-//  INVALIDPARAMETER_INPUTNUMLIMITEXCEEDED = "InvalidParameter.InputNumLimitExceeded"
-//  INVALIDPARAMETER_INVALIDBACKGROUDRESOLUTION = "InvalidParameter.InvalidBackgroudResolution"
-//  INVALIDPARAMETER_INVALIDBITRATE = "InvalidParameter.InvalidBitrate"
-//  INVALIDPARAMETER_INVALIDCROPPARAM = "InvalidParameter.InvalidCropParam"
-//  INVALIDPARAMETER_INVALIDLAYERPARAM = "InvalidParameter.InvalidLayerParam"
-//  INVALIDPARAMETER_INVALIDOUTPUTSTREAMID = "InvalidParameter.InvalidOutputStreamID"
-//  INVALIDPARAMETER_INVALIDOUTPUTTYPE = "InvalidParameter.InvalidOutputType"
-//  INVALIDPARAMETER_INVALIDPICTUREID = "InvalidParameter.InvalidPictureID"
-//  INVALIDPARAMETER_INVALIDROUNDRECTRADIUS = "InvalidParameter.InvalidRoundRectRadius"
-//  INVALIDPARAMETER_OTHERERROR = "InvalidParameter.OtherError"
-//  INVALIDPARAMETER_SESSIONOUTPUTSTREAMCHANGED = "InvalidParameter.SessionOutputStreamChanged"
-//  INVALIDPARAMETER_TEMPLATENOTMATCHINPUTNUM = "InvalidParameter.TemplateNotMatchInputNum"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  RESOURCEINUSE = "ResourceInUse"
 func (c *Client) CreateLiveAvatarRoomWithContext(ctx context.Context, request *CreateLiveAvatarRoomRequest) (response *CreateLiveAvatarRoomResponse, err error) {
     if request == nil {
         request = NewCreateLiveAvatarRoomRequest()
@@ -2094,34 +2036,7 @@ func NewCreateLiveAvatarScriptResponse() (response *CreateLiveAvatarScriptRespon
 // 调用该接口，用于创建数字人直播间/AIGC直播间话术。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CALLOTHERSVRERROR = "FailedOperation.CallOtherSvrError"
-//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
-//  FAILEDOPERATION_CANCELSESSIONNOTEXIST = "FailedOperation.CancelSessionNotExist"
-//  FAILEDOPERATION_GETPICTUREURLERROR = "FailedOperation.GetPictureUrlError"
-//  FAILEDOPERATION_GETSTREAMRESOLUTIONERROR = "FailedOperation.GetStreamResolutionError"
-//  FAILEDOPERATION_PROCESSMIXERROR = "FailedOperation.ProcessMixError"
-//  FAILEDOPERATION_STREAMNOTEXIST = "FailedOperation.StreamNotExist"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_JIFEIOTHERERROR = "InternalError.JiFeiOtherError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_CANCELSESSIONNOTEXIST = "InvalidParameter.CancelSessionNotExist"
-//  INVALIDPARAMETER_INPUTNUMLIMITEXCEEDED = "InvalidParameter.InputNumLimitExceeded"
-//  INVALIDPARAMETER_INVALIDBACKGROUDRESOLUTION = "InvalidParameter.InvalidBackgroudResolution"
-//  INVALIDPARAMETER_INVALIDBITRATE = "InvalidParameter.InvalidBitrate"
-//  INVALIDPARAMETER_INVALIDCROPPARAM = "InvalidParameter.InvalidCropParam"
-//  INVALIDPARAMETER_INVALIDLAYERPARAM = "InvalidParameter.InvalidLayerParam"
-//  INVALIDPARAMETER_INVALIDOUTPUTSTREAMID = "InvalidParameter.InvalidOutputStreamID"
-//  INVALIDPARAMETER_INVALIDOUTPUTTYPE = "InvalidParameter.InvalidOutputType"
-//  INVALIDPARAMETER_INVALIDPICTUREID = "InvalidParameter.InvalidPictureID"
-//  INVALIDPARAMETER_INVALIDROUNDRECTRADIUS = "InvalidParameter.InvalidRoundRectRadius"
-//  INVALIDPARAMETER_OTHERERROR = "InvalidParameter.OtherError"
-//  INVALIDPARAMETER_SESSIONOUTPUTSTREAMCHANGED = "InvalidParameter.SessionOutputStreamChanged"
-//  INVALIDPARAMETER_TEMPLATENOTMATCHINPUTNUM = "InvalidParameter.TemplateNotMatchInputNum"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  RESOURCEINUSE = "ResourceInUse"
 func (c *Client) CreateLiveAvatarScript(request *CreateLiveAvatarScriptRequest) (response *CreateLiveAvatarScriptResponse, err error) {
     return c.CreateLiveAvatarScriptWithContext(context.Background(), request)
 }
@@ -2130,34 +2045,7 @@ func (c *Client) CreateLiveAvatarScript(request *CreateLiveAvatarScriptRequest) 
 // 调用该接口，用于创建数字人直播间/AIGC直播间话术。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CALLOTHERSVRERROR = "FailedOperation.CallOtherSvrError"
-//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
-//  FAILEDOPERATION_CANCELSESSIONNOTEXIST = "FailedOperation.CancelSessionNotExist"
-//  FAILEDOPERATION_GETPICTUREURLERROR = "FailedOperation.GetPictureUrlError"
-//  FAILEDOPERATION_GETSTREAMRESOLUTIONERROR = "FailedOperation.GetStreamResolutionError"
-//  FAILEDOPERATION_PROCESSMIXERROR = "FailedOperation.ProcessMixError"
-//  FAILEDOPERATION_STREAMNOTEXIST = "FailedOperation.StreamNotExist"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_JIFEIOTHERERROR = "InternalError.JiFeiOtherError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_CANCELSESSIONNOTEXIST = "InvalidParameter.CancelSessionNotExist"
-//  INVALIDPARAMETER_INPUTNUMLIMITEXCEEDED = "InvalidParameter.InputNumLimitExceeded"
-//  INVALIDPARAMETER_INVALIDBACKGROUDRESOLUTION = "InvalidParameter.InvalidBackgroudResolution"
-//  INVALIDPARAMETER_INVALIDBITRATE = "InvalidParameter.InvalidBitrate"
-//  INVALIDPARAMETER_INVALIDCROPPARAM = "InvalidParameter.InvalidCropParam"
-//  INVALIDPARAMETER_INVALIDLAYERPARAM = "InvalidParameter.InvalidLayerParam"
-//  INVALIDPARAMETER_INVALIDOUTPUTSTREAMID = "InvalidParameter.InvalidOutputStreamID"
-//  INVALIDPARAMETER_INVALIDOUTPUTTYPE = "InvalidParameter.InvalidOutputType"
-//  INVALIDPARAMETER_INVALIDPICTUREID = "InvalidParameter.InvalidPictureID"
-//  INVALIDPARAMETER_INVALIDROUNDRECTRADIUS = "InvalidParameter.InvalidRoundRectRadius"
-//  INVALIDPARAMETER_OTHERERROR = "InvalidParameter.OtherError"
-//  INVALIDPARAMETER_SESSIONOUTPUTSTREAMCHANGED = "InvalidParameter.SessionOutputStreamChanged"
-//  INVALIDPARAMETER_TEMPLATENOTMATCHINPUTNUM = "InvalidParameter.TemplateNotMatchInputNum"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  RESOURCEINUSE = "ResourceInUse"
 func (c *Client) CreateLiveAvatarScriptWithContext(ctx context.Context, request *CreateLiveAvatarScriptRequest) (response *CreateLiveAvatarScriptResponse, err error) {
     if request == nil {
         request = NewCreateLiveAvatarScriptRequest()
@@ -4289,6 +4177,56 @@ func (c *Client) CreateScreenshotTaskWithContext(ctx context.Context, request *C
     request.SetContext(ctx)
     
     response = NewCreateScreenshotTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateSubtitleTemplateRequest() (request *CreateSubtitleTemplateRequest) {
+    request = &CreateSubtitleTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "CreateSubtitleTemplate")
+    
+    
+    return
+}
+
+func NewCreateSubtitleTemplateResponse() (response *CreateSubtitleTemplateResponse) {
+    response = &CreateSubtitleTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateSubtitleTemplate
+// 创建单个字幕模板。
+//
+// 可能返回的错误码:
+//  RESOURCEINUSE = "ResourceInUse"
+func (c *Client) CreateSubtitleTemplate(request *CreateSubtitleTemplateRequest) (response *CreateSubtitleTemplateResponse, err error) {
+    return c.CreateSubtitleTemplateWithContext(context.Background(), request)
+}
+
+// CreateSubtitleTemplate
+// 创建单个字幕模板。
+//
+// 可能返回的错误码:
+//  RESOURCEINUSE = "ResourceInUse"
+func (c *Client) CreateSubtitleTemplateWithContext(ctx context.Context, request *CreateSubtitleTemplateRequest) (response *CreateSubtitleTemplateResponse, err error) {
+    if request == nil {
+        request = NewCreateSubtitleTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "CreateSubtitleTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateSubtitleTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateSubtitleTemplateResponse()
     err = c.Send(request, response)
     return
 }
@@ -8897,6 +8835,112 @@ func (c *Client) DescribeConcurrentRecordStreamNumWithContext(ctx context.Contex
     request.SetContext(ctx)
     
     response = NewDescribeConcurrentRecordStreamNumResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCustomDictTemplateRequest() (request *DescribeCustomDictTemplateRequest) {
+    request = &DescribeCustomDictTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DescribeCustomDictTemplate")
+    
+    
+    return
+}
+
+func NewDescribeCustomDictTemplateResponse() (response *DescribeCustomDictTemplateResponse) {
+    response = &DescribeCustomDictTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCustomDictTemplate
+// 获取单个字幕热词模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) DescribeCustomDictTemplate(request *DescribeCustomDictTemplateRequest) (response *DescribeCustomDictTemplateResponse, err error) {
+    return c.DescribeCustomDictTemplateWithContext(context.Background(), request)
+}
+
+// DescribeCustomDictTemplate
+// 获取单个字幕热词模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) DescribeCustomDictTemplateWithContext(ctx context.Context, request *DescribeCustomDictTemplateRequest) (response *DescribeCustomDictTemplateResponse, err error) {
+    if request == nil {
+        request = NewDescribeCustomDictTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DescribeCustomDictTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCustomDictTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCustomDictTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCustomDictTemplatesRequest() (request *DescribeCustomDictTemplatesRequest) {
+    request = &DescribeCustomDictTemplatesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DescribeCustomDictTemplates")
+    
+    
+    return
+}
+
+func NewDescribeCustomDictTemplatesResponse() (response *DescribeCustomDictTemplatesResponse) {
+    response = &DescribeCustomDictTemplatesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCustomDictTemplates
+// 返回当前用户的字幕热词模板列表。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeCustomDictTemplates(request *DescribeCustomDictTemplatesRequest) (response *DescribeCustomDictTemplatesResponse, err error) {
+    return c.DescribeCustomDictTemplatesWithContext(context.Background(), request)
+}
+
+// DescribeCustomDictTemplates
+// 返回当前用户的字幕热词模板列表。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeCustomDictTemplatesWithContext(ctx context.Context, request *DescribeCustomDictTemplatesRequest) (response *DescribeCustomDictTemplatesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCustomDictTemplatesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DescribeCustomDictTemplates")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCustomDictTemplates require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCustomDictTemplatesResponse()
     err = c.Send(request, response)
     return
 }
@@ -15185,6 +15229,112 @@ func (c *Client) DescribeStreamPushInfoListWithContext(ctx context.Context, requ
     return
 }
 
+func NewDescribeSubtitleTemplateRequest() (request *DescribeSubtitleTemplateRequest) {
+    request = &DescribeSubtitleTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DescribeSubtitleTemplate")
+    
+    
+    return
+}
+
+func NewDescribeSubtitleTemplateResponse() (response *DescribeSubtitleTemplateResponse) {
+    response = &DescribeSubtitleTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeSubtitleTemplate
+// 获取单个字幕模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) DescribeSubtitleTemplate(request *DescribeSubtitleTemplateRequest) (response *DescribeSubtitleTemplateResponse, err error) {
+    return c.DescribeSubtitleTemplateWithContext(context.Background(), request)
+}
+
+// DescribeSubtitleTemplate
+// 获取单个字幕模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) DescribeSubtitleTemplateWithContext(ctx context.Context, request *DescribeSubtitleTemplateRequest) (response *DescribeSubtitleTemplateResponse, err error) {
+    if request == nil {
+        request = NewDescribeSubtitleTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DescribeSubtitleTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeSubtitleTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeSubtitleTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeSubtitleTemplatesRequest() (request *DescribeSubtitleTemplatesRequest) {
+    request = &DescribeSubtitleTemplatesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DescribeSubtitleTemplates")
+    
+    
+    return
+}
+
+func NewDescribeSubtitleTemplatesResponse() (response *DescribeSubtitleTemplatesResponse) {
+    response = &DescribeSubtitleTemplatesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeSubtitleTemplates
+// 返回当前用户的字幕模板列表。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeSubtitleTemplates(request *DescribeSubtitleTemplatesRequest) (response *DescribeSubtitleTemplatesResponse, err error) {
+    return c.DescribeSubtitleTemplatesWithContext(context.Background(), request)
+}
+
+// DescribeSubtitleTemplates
+// 返回当前用户的字幕模板列表。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeSubtitleTemplatesWithContext(ctx context.Context, request *DescribeSubtitleTemplatesRequest) (response *DescribeSubtitleTemplatesResponse, err error) {
+    if request == nil {
+        request = NewDescribeSubtitleTemplatesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DescribeSubtitleTemplates")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeSubtitleTemplates require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeSubtitleTemplatesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeTimeShiftRecordDetailRequest() (request *DescribeTimeShiftRecordDetailRequest) {
     request = &DescribeTimeShiftRecordDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -16717,6 +16867,60 @@ func (c *Client) ModifyCasterOutputInfoWithContext(ctx context.Context, request 
     return
 }
 
+func NewModifyCustomDictTemplateRequest() (request *ModifyCustomDictTemplateRequest) {
+    request = &ModifyCustomDictTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "ModifyCustomDictTemplate")
+    
+    
+    return
+}
+
+func NewModifyCustomDictTemplateResponse() (response *ModifyCustomDictTemplateResponse) {
+    response = &ModifyCustomDictTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyCustomDictTemplate
+// 新增自定义词库模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) ModifyCustomDictTemplate(request *ModifyCustomDictTemplateRequest) (response *ModifyCustomDictTemplateResponse, err error) {
+    return c.ModifyCustomDictTemplateWithContext(context.Background(), request)
+}
+
+// ModifyCustomDictTemplate
+// 新增自定义词库模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) ModifyCustomDictTemplateWithContext(ctx context.Context, request *ModifyCustomDictTemplateRequest) (response *ModifyCustomDictTemplateResponse, err error) {
+    if request == nil {
+        request = NewModifyCustomDictTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "ModifyCustomDictTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyCustomDictTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyCustomDictTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyLiveAvatarRoomRequest() (request *ModifyLiveAvatarRoomRequest) {
     request = &ModifyLiveAvatarRoomRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -16741,18 +16945,8 @@ func NewModifyLiveAvatarRoomResponse() (response *ModifyLiveAvatarRoomResponse) 
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CASTERNOTFOUND = "FailedOperation.CasterNotFound"
-//  FAILEDOPERATION_OUTPUTISNOTEXIST = "FailedOperation.OutputIsNotExist"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_INVALIDURL = "InvalidParameter.InvalidUrl"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
-//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
 func (c *Client) ModifyLiveAvatarRoom(request *ModifyLiveAvatarRoomRequest) (response *ModifyLiveAvatarRoomResponse, err error) {
     return c.ModifyLiveAvatarRoomWithContext(context.Background(), request)
 }
@@ -16762,18 +16956,8 @@ func (c *Client) ModifyLiveAvatarRoom(request *ModifyLiveAvatarRoomRequest) (res
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CASTERNOTFOUND = "FailedOperation.CasterNotFound"
-//  FAILEDOPERATION_OUTPUTISNOTEXIST = "FailedOperation.OutputIsNotExist"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_INVALIDURL = "InvalidParameter.InvalidUrl"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
-//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
 func (c *Client) ModifyLiveAvatarRoomWithContext(ctx context.Context, request *ModifyLiveAvatarRoomRequest) (response *ModifyLiveAvatarRoomResponse, err error) {
     if request == nil {
         request = NewModifyLiveAvatarRoomRequest()
@@ -16815,18 +16999,8 @@ func NewModifyLiveAvatarScriptResponse() (response *ModifyLiveAvatarScriptRespon
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CASTERNOTFOUND = "FailedOperation.CasterNotFound"
-//  FAILEDOPERATION_OUTPUTISNOTEXIST = "FailedOperation.OutputIsNotExist"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_INVALIDURL = "InvalidParameter.InvalidUrl"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
-//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
 func (c *Client) ModifyLiveAvatarScript(request *ModifyLiveAvatarScriptRequest) (response *ModifyLiveAvatarScriptResponse, err error) {
     return c.ModifyLiveAvatarScriptWithContext(context.Background(), request)
 }
@@ -16836,18 +17010,8 @@ func (c *Client) ModifyLiveAvatarScript(request *ModifyLiveAvatarScriptRequest) 
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CASTERNOTFOUND = "FailedOperation.CasterNotFound"
-//  FAILEDOPERATION_OUTPUTISNOTEXIST = "FailedOperation.OutputIsNotExist"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_INVALIDURL = "InvalidParameter.InvalidUrl"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
-//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
 func (c *Client) ModifyLiveAvatarScriptWithContext(ctx context.Context, request *ModifyLiveAvatarScriptRequest) (response *ModifyLiveAvatarScriptResponse, err error) {
     if request == nil {
         request = NewModifyLiveAvatarScriptRequest()
@@ -18297,6 +18461,60 @@ func (c *Client) ModifyPullStreamStatusWithContext(ctx context.Context, request 
     request.SetContext(ctx)
     
     response = NewModifyPullStreamStatusResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifySubtitleTemplateRequest() (request *ModifySubtitleTemplateRequest) {
+    request = &ModifySubtitleTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "ModifySubtitleTemplate")
+    
+    
+    return
+}
+
+func NewModifySubtitleTemplateResponse() (response *ModifySubtitleTemplateResponse) {
+    response = &ModifySubtitleTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifySubtitleTemplate
+// 修改字幕模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) ModifySubtitleTemplate(request *ModifySubtitleTemplateRequest) (response *ModifySubtitleTemplateResponse, err error) {
+    return c.ModifySubtitleTemplateWithContext(context.Background(), request)
+}
+
+// ModifySubtitleTemplate
+// 修改字幕模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) ModifySubtitleTemplateWithContext(ctx context.Context, request *ModifySubtitleTemplateRequest) (response *ModifySubtitleTemplateResponse, err error) {
+    if request == nil {
+        request = NewModifySubtitleTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "ModifySubtitleTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifySubtitleTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifySubtitleTemplateResponse()
     err = c.Send(request, response)
     return
 }

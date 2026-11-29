@@ -7560,3 +7560,55 @@ func (c *Client) VoiceCloneWithContext(ctx context.Context, request *VoiceCloneR
     err = c.Send(request, response)
     return
 }
+
+func NewVoiceDesignRequest() (request *VoiceDesignRequest) {
+    request = &VoiceDesignRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("trtc", APIVersion, "VoiceDesign")
+    
+    
+    return
+}
+
+func NewVoiceDesignResponse() (response *VoiceDesignResponse) {
+    response = &VoiceDesignResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// VoiceDesign
+// 声音设计
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_MODEL = "InvalidParameter.Model"
+//  INVALIDPARAMETER_VOICENAME = "InvalidParameter.VoiceName"
+func (c *Client) VoiceDesign(request *VoiceDesignRequest) (response *VoiceDesignResponse, err error) {
+    return c.VoiceDesignWithContext(context.Background(), request)
+}
+
+// VoiceDesign
+// 声音设计
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_MODEL = "InvalidParameter.Model"
+//  INVALIDPARAMETER_VOICENAME = "InvalidParameter.VoiceName"
+func (c *Client) VoiceDesignWithContext(ctx context.Context, request *VoiceDesignRequest) (response *VoiceDesignResponse, err error) {
+    if request == nil {
+        request = NewVoiceDesignRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "trtc", APIVersion, "VoiceDesign")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("VoiceDesign require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewVoiceDesignResponse()
+    err = c.Send(request, response)
+    return
+}

@@ -152,6 +152,10 @@ type AgentItem struct {
 	// 绑定的 OneID 企业账号 ID（数字字符串形态，如 1438693592234206274）；空=未绑定（缺省）。与 DescribeAgent.AgentInfo.AccountId 同源同语义；创建时可选传入，之后不可变
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AccountId *string `json:"AccountId,omitnil,omitempty" name:"AccountId"`
+
+	// 记忆开关。仅本企业自建的 Agent 下发，推送给本企业的 Agent 不下发；字段缺失 = 状态未知，不得当作关闭
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MemoryEnabled *bool `json:"MemoryEnabled,omitnil,omitempty" name:"MemoryEnabled"`
 }
 
 type AgentVersionItem struct {
@@ -435,6 +439,9 @@ type CreateAgentRequestParams struct {
 
 	// 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
 	AccountId *string `json:"AccountId,omitnil,omitempty" name:"AccountId"`
+
+
+	MemoryEnabled *bool `json:"MemoryEnabled,omitnil,omitempty" name:"MemoryEnabled"`
 }
 
 type CreateAgentRequest struct {
@@ -460,6 +467,8 @@ type CreateAgentRequest struct {
 
 	// 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
 	AccountId *string `json:"AccountId,omitnil,omitempty" name:"AccountId"`
+
+	MemoryEnabled *bool `json:"MemoryEnabled,omitnil,omitempty" name:"MemoryEnabled"`
 }
 
 func (r *CreateAgentRequest) ToJsonString() string {
@@ -481,6 +490,7 @@ func (r *CreateAgentRequest) FromJsonString(s string) error {
 	delete(f, "Manifest")
 	delete(f, "ConnectorSet")
 	delete(f, "AccountId")
+	delete(f, "MemoryEnabled")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAgentRequest has unknown keys!", "")
 	}
@@ -1159,7 +1169,7 @@ type DescribeAgentListRequestParams struct {
 	// 返回数量，缺省为 20，最大 100
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 过滤条件数组，多个 Filter 之间为 AND 关系，同一 Filter 内多个 Values 为 OR 关系
+	// 过滤条件数组，多个 Filter 之间为 AND 关系，同一 Filter 内多个 Values 为 OR 关系。新增可取的 Name=MemoryEnabled：取值 true / false（不区分大小写，也接受 1 / 0），缺省不过滤；无法识别的值返回 InvalidParameterValue.InvalidMemoryEnabled，不会静默当作不过滤；false 包含功能上线前创建的存量 Agent
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 排序字段
@@ -1178,7 +1188,7 @@ type DescribeAgentListRequest struct {
 	// 返回数量，缺省为 20，最大 100
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 过滤条件数组，多个 Filter 之间为 AND 关系，同一 Filter 内多个 Values 为 OR 关系
+	// 过滤条件数组，多个 Filter 之间为 AND 关系，同一 Filter 内多个 Values 为 OR 关系。新增可取的 Name=MemoryEnabled：取值 true / false（不区分大小写，也接受 1 / 0），缺省不过滤；无法识别的值返回 InvalidParameterValue.InvalidMemoryEnabled，不会静默当作不过滤；false 包含功能上线前创建的存量 Agent
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 排序字段

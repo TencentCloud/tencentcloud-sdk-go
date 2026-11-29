@@ -6031,6 +6031,7 @@ func NewGetFunctionResponse() (response *GetFunctionResponse) {
 //
 // 可能返回的错误码:
 //  INTERNALERROR_SYSTEMFAIL = "InternalError.SystemFail"
+//  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETER_INVALID_PARAM = "InvalidParameter.INVALID_PARAM"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCENOTFOUND_FUNCTION = "ResourceNotFound.Function"
@@ -6045,6 +6046,7 @@ func (c *Client) GetFunction(request *GetFunctionRequest) (response *GetFunction
 //
 // 可能返回的错误码:
 //  INTERNALERROR_SYSTEMFAIL = "InternalError.SystemFail"
+//  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETER_INVALID_PARAM = "InvalidParameter.INVALID_PARAM"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCENOTFOUND_FUNCTION = "ResourceNotFound.Function"
@@ -8411,6 +8413,8 @@ func NewUpdateFunctionConfigurationResponse() (response *UpdateFunctionConfigura
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_NETWORKERROR = "FailedOperation.NetworkError"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE_ENVIRONMENTEXCEEDEDLIMIT = "InvalidParameterValue.EnvironmentExceededLimit"
+//  INVALIDPARAMETERVALUE_ENVIRONMENTSYSTEMPROTECT = "InvalidParameterValue.EnvironmentSystemProtect"
 func (c *Client) UpdateFunctionConfiguration(request *UpdateFunctionConfigurationRequest) (response *UpdateFunctionConfigurationResponse, err error) {
     return c.UpdateFunctionConfigurationWithContext(context.Background(), request)
 }
@@ -8422,6 +8426,8 @@ func (c *Client) UpdateFunctionConfiguration(request *UpdateFunctionConfiguratio
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_NETWORKERROR = "FailedOperation.NetworkError"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE_ENVIRONMENTEXCEEDEDLIMIT = "InvalidParameterValue.EnvironmentExceededLimit"
+//  INVALIDPARAMETERVALUE_ENVIRONMENTSYSTEMPROTECT = "InvalidParameterValue.EnvironmentSystemProtect"
 func (c *Client) UpdateFunctionConfigurationWithContext(ctx context.Context, request *UpdateFunctionConfigurationRequest) (response *UpdateFunctionConfigurationResponse, err error) {
     if request == nil {
         request = NewUpdateFunctionConfigurationRequest()

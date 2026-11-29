@@ -177,6 +177,7 @@ func NewCreateAgentResponse() (response *CreateAgentResponse) {
 //  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETERVALUE_SWITCHABLEMODELLIST = "InvalidParameterValue.SwitchableModelList"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
 //  RESOURCEINUSE_AGENTIDCONFLICT = "ResourceInUse.AgentIDConflict"
 //  UNAUTHORIZEDOPERATION_ACCOUNTNOTAUTHORIZED = "UnauthorizedOperation.AccountNotAuthorized"
@@ -208,6 +209,7 @@ func (c *Client) CreateAgent(request *CreateAgentRequest) (response *CreateAgent
 //  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETERVALUE_SWITCHABLEMODELLIST = "InvalidParameterValue.SwitchableModelList"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
 //  RESOURCEINUSE_AGENTIDCONFLICT = "ResourceInUse.AgentIDConflict"
 //  UNAUTHORIZEDOPERATION_ACCOUNTNOTAUTHORIZED = "UnauthorizedOperation.AccountNotAuthorized"
@@ -1040,6 +1042,7 @@ func NewDescribeAgentListResponse() (response *DescribeAgentListResponse) {
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
 //  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = "InvalidParameterValue.InvalidMemoryEnabled"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
 func (c *Client) DescribeAgentList(request *DescribeAgentListRequest) (response *DescribeAgentListResponse, err error) {
@@ -1068,6 +1071,7 @@ func (c *Client) DescribeAgentList(request *DescribeAgentListRequest) (response 
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
 //  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = "InvalidParameterValue.InvalidMemoryEnabled"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
 func (c *Client) DescribeAgentListWithContext(ctx context.Context, request *DescribeAgentListRequest) (response *DescribeAgentListResponse, err error) {
@@ -1128,6 +1132,7 @@ func NewDescribeAgentSessionResponse() (response *DescribeAgentSessionResponse) 
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
 //  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = "InvalidParameterValue.InvalidMemoryEnabled"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
 func (c *Client) DescribeAgentSession(request *DescribeAgentSessionRequest) (response *DescribeAgentSessionResponse, err error) {
@@ -1156,6 +1161,7 @@ func (c *Client) DescribeAgentSession(request *DescribeAgentSessionRequest) (res
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
 //  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = "InvalidParameterValue.InvalidMemoryEnabled"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
 func (c *Client) DescribeAgentSessionWithContext(ctx context.Context, request *DescribeAgentSessionRequest) (response *DescribeAgentSessionResponse, err error) {
@@ -1216,6 +1222,7 @@ func NewDescribeAgentSessionListResponse() (response *DescribeAgentSessionListRe
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
 //  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = "InvalidParameterValue.InvalidMemoryEnabled"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
 func (c *Client) DescribeAgentSessionList(request *DescribeAgentSessionListRequest) (response *DescribeAgentSessionListResponse, err error) {
@@ -1244,6 +1251,7 @@ func (c *Client) DescribeAgentSessionList(request *DescribeAgentSessionListReque
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
 //  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = "InvalidParameterValue.InvalidMemoryEnabled"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
 func (c *Client) DescribeAgentSessionListWithContext(ctx context.Context, request *DescribeAgentSessionListRequest) (response *DescribeAgentSessionListResponse, err error) {

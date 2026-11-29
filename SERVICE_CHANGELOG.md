@@ -1,4 +1,4 @@
-# Release v1.3.222
+# Release v1.3.223
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -423,6 +423,30 @@
 
 
 
+## 云联络中心(ccc) 版本：2020-02-10
+
+### 第 137 次发布
+
+发布时间：2026-11-30 01:27:31
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateAutoCalloutTask](https://cloud.tencent.com/document/api/679/69194)
+
+	* 新增入参：HolidaySetting
+
+
+新增数据结构：
+
+* [DateRange](https://cloud.tencent.com/document/api/679/47715#DateRange)
+* [HolidaySetting](https://cloud.tencent.com/document/api/679/47715#HolidaySetting)
+
+
+
 ## 云数据库 MySQL(cdb) 版本：2017-03-20
 
 ### 第 238 次发布
@@ -555,6 +579,21 @@
 
 ## 负载均衡(clb) 版本：2018-03-17
 
+### 第 176 次发布
+
+发布时间：2026-11-30 01:46:43
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ChatCompletions](https://cloud.tencent.com/document/api/214/133663)
+
+	* 新增出参：ChatResponseAudio
+
+
 ### 第 175 次发布
 
 发布时间：2026-11-27 01:26:01
@@ -649,6 +688,138 @@
 
 
 
+## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
+
+### 第 20 次发布
+
+发布时间：2026-11-30 02:18:50
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [BatchAttachAssetTag](https://cloud.tencent.com/document/api/1835/141502)
+* [CreateAnalysisSpace](https://cloud.tencent.com/document/api/1835/141511)
+* [CreateQuery](https://cloud.tencent.com/document/api/1835/141488)
+* [CreateScheduledTask](https://cloud.tencent.com/document/api/1835/141510)
+* [CreateTags](https://cloud.tencent.com/document/api/1835/141501)
+* [DeleteAnalysisSpace](https://cloud.tencent.com/document/api/1835/141509)
+* [DeleteCompute](https://cloud.tencent.com/document/api/1835/141478)
+* [DeleteQuery](https://cloud.tencent.com/document/api/1835/141487)
+* [DeleteScheduledTask](https://cloud.tencent.com/document/api/1835/141508)
+* [DeleteTags](https://cloud.tencent.com/document/api/1835/141500)
+* [GetAnalysisSpace](https://cloud.tencent.com/document/api/1835/141507)
+* [GetAssetTags](https://cloud.tencent.com/document/api/1835/141499)
+* [GetQuery](https://cloud.tencent.com/document/api/1835/141486)
+* [GetQueryRun](https://cloud.tencent.com/document/api/1835/141485)
+* [GetTags](https://cloud.tencent.com/document/api/1835/141498)
+* [GrantEntityPermission](https://cloud.tencent.com/document/api/1835/141495)
+* [ListAnalysisSpaces](https://cloud.tencent.com/document/api/1835/141506)
+* [ListEntityPermissionScopes](https://cloud.tencent.com/document/api/1835/141494)
+* [ListEntityPermissions](https://cloud.tencent.com/document/api/1835/141493)
+* [ListEntityTypeMetas](https://cloud.tencent.com/document/api/1835/141492)
+* [ListQueries](https://cloud.tencent.com/document/api/1835/141484)
+* [ListQueryRuns](https://cloud.tencent.com/document/api/1835/141483)
+* [ListReleasedQueries](https://cloud.tencent.com/document/api/1835/141482)
+* [ListScheduledTaskLogs](https://cloud.tencent.com/document/api/1835/141505)
+* [ListTags](https://cloud.tencent.com/document/api/1835/141497)
+* [PublishQuery](https://cloud.tencent.com/document/api/1835/141481)
+* [RevokeEntityPermission](https://cloud.tencent.com/document/api/1835/141491)
+* [UpdateAnalysisSpace](https://cloud.tencent.com/document/api/1835/141504)
+* [UpdateEntityPermission](https://cloud.tencent.com/document/api/1835/141490)
+* [UpdateQuery](https://cloud.tencent.com/document/api/1835/141480)
+* [UpdateScheduledTask](https://cloud.tencent.com/document/api/1835/141503)
+* [UpdateTags](https://cloud.tencent.com/document/api/1835/141496)
+
+修改接口：
+
+* [CreateCatalog](https://cloud.tencent.com/document/api/1835/139028)
+
+	* 新增入参：AutoCollectConfig
+
+
+新增数据结构：
+
+* [AnalysisSpaceListItem](https://cloud.tencent.com/document/api/1835/138006#AnalysisSpaceListItem)
+* [AnalysisSpacePermissionInfo](https://cloud.tencent.com/document/api/1835/138006#AnalysisSpacePermissionInfo)
+* [AnalysisSpaceResourceItem](https://cloud.tencent.com/document/api/1835/138006#AnalysisSpaceResourceItem)
+* [AssetFieldTagInfo](https://cloud.tencent.com/document/api/1835/138006#AssetFieldTagInfo)
+* [AssetItem](https://cloud.tencent.com/document/api/1835/138006#AssetItem)
+* [AssetTagInfo](https://cloud.tencent.com/document/api/1835/138006#AssetTagInfo)
+* [AssetTagsResult](https://cloud.tencent.com/document/api/1835/138006#AssetTagsResult)
+* [AttachAssetTagItem](https://cloud.tencent.com/document/api/1835/138006#AttachAssetTagItem)
+* [AttachAssetTagResult](https://cloud.tencent.com/document/api/1835/138006#AttachAssetTagResult)
+* [AttachTagInfo](https://cloud.tencent.com/document/api/1835/138006#AttachTagInfo)
+* [BatchAttachAssetTagRsp](https://cloud.tencent.com/document/api/1835/138006#BatchAttachAssetTagRsp)
+* [CatalogAutoCollectConfig](https://cloud.tencent.com/document/api/1835/138006#CatalogAutoCollectConfig)
+* [CreateAnalysisSpaceRsp](https://cloud.tencent.com/document/api/1835/138006#CreateAnalysisSpaceRsp)
+* [CreateScheduledTaskRsp](https://cloud.tencent.com/document/api/1835/138006#CreateScheduledTaskRsp)
+* [CreateTagInfo](https://cloud.tencent.com/document/api/1835/138006#CreateTagInfo)
+* [CreateTagResultItem](https://cloud.tencent.com/document/api/1835/138006#CreateTagResultItem)
+* [CreateTagValueInfo](https://cloud.tencent.com/document/api/1835/138006#CreateTagValueInfo)
+* [CreateTagValueResultItem](https://cloud.tencent.com/document/api/1835/138006#CreateTagValueResultItem)
+* [CreateTagsRsp](https://cloud.tencent.com/document/api/1835/138006#CreateTagsRsp)
+* [DeleteAnalysisSpaceRsp](https://cloud.tencent.com/document/api/1835/138006#DeleteAnalysisSpaceRsp)
+* [DeleteComputeRsp](https://cloud.tencent.com/document/api/1835/138006#DeleteComputeRsp)
+* [DeleteQueryRsp](https://cloud.tencent.com/document/api/1835/138006#DeleteQueryRsp)
+* [DeleteScheduledTaskRsp](https://cloud.tencent.com/document/api/1835/138006#DeleteScheduledTaskRsp)
+* [DeleteTagsRsp](https://cloud.tencent.com/document/api/1835/138006#DeleteTagsRsp)
+* [EntityTypeMeta](https://cloud.tencent.com/document/api/1835/138006#EntityTypeMeta)
+* [GetAnalysisSpaceRsp](https://cloud.tencent.com/document/api/1835/138006#GetAnalysisSpaceRsp)
+* [GetAssetTagsRsp](https://cloud.tencent.com/document/api/1835/138006#GetAssetTagsRsp)
+* [GetQueryRunRsp](https://cloud.tencent.com/document/api/1835/138006#GetQueryRunRsp)
+* [GetTagsRsp](https://cloud.tencent.com/document/api/1835/138006#GetTagsRsp)
+* [GrantEntityPermissionRsp](https://cloud.tencent.com/document/api/1835/138006#GrantEntityPermissionRsp)
+* [ListAnalysisSpacesRsp](https://cloud.tencent.com/document/api/1835/138006#ListAnalysisSpacesRsp)
+* [ListEntityPermissionScopesRsp](https://cloud.tencent.com/document/api/1835/138006#ListEntityPermissionScopesRsp)
+* [ListEntityPermissionsRsp](https://cloud.tencent.com/document/api/1835/138006#ListEntityPermissionsRsp)
+* [ListEntityTypeMetasRsp](https://cloud.tencent.com/document/api/1835/138006#ListEntityTypeMetasRsp)
+* [ListQueriesRsp](https://cloud.tencent.com/document/api/1835/138006#ListQueriesRsp)
+* [ListQueryRunsRsp](https://cloud.tencent.com/document/api/1835/138006#ListQueryRunsRsp)
+* [ListReleasedQueriesRsp](https://cloud.tencent.com/document/api/1835/138006#ListReleasedQueriesRsp)
+* [ListTagsRsp](https://cloud.tencent.com/document/api/1835/138006#ListTagsRsp)
+* [MetaCollectTriggerConfig](https://cloud.tencent.com/document/api/1835/138006#MetaCollectTriggerConfig)
+* [PermissionFailItem](https://cloud.tencent.com/document/api/1835/138006#PermissionFailItem)
+* [PermissionGrant](https://cloud.tencent.com/document/api/1835/138006#PermissionGrant)
+* [PermissionGrantItem](https://cloud.tencent.com/document/api/1835/138006#PermissionGrantItem)
+* [PublishQueryRsp](https://cloud.tencent.com/document/api/1835/138006#PublishQueryRsp)
+* [QueryBrief](https://cloud.tencent.com/document/api/1835/138006#QueryBrief)
+* [QueryConfig](https://cloud.tencent.com/document/api/1835/138006#QueryConfig)
+* [QueryResultColumn](https://cloud.tencent.com/document/api/1835/138006#QueryResultColumn)
+* [QueryRsp](https://cloud.tencent.com/document/api/1835/138006#QueryRsp)
+* [QueryRun](https://cloud.tencent.com/document/api/1835/138006#QueryRun)
+* [QueryRunExecution](https://cloud.tencent.com/document/api/1835/138006#QueryRunExecution)
+* [QueryStorage](https://cloud.tencent.com/document/api/1835/138006#QueryStorage)
+* [ReleasedQuery](https://cloud.tencent.com/document/api/1835/138006#ReleasedQuery)
+* [RevokeEntityPermissionRsp](https://cloud.tencent.com/document/api/1835/138006#RevokeEntityPermissionRsp)
+* [ScheduledTaskFile](https://cloud.tencent.com/document/api/1835/138006#ScheduledTaskFile)
+* [TagIdRelation](https://cloud.tencent.com/document/api/1835/138006#TagIdRelation)
+* [TagInfoResult](https://cloud.tencent.com/document/api/1835/138006#TagInfoResult)
+* [TagItem](https://cloud.tencent.com/document/api/1835/138006#TagItem)
+* [TagMaskPolicyBrief](https://cloud.tencent.com/document/api/1835/138006#TagMaskPolicyBrief)
+* [TagValueItem](https://cloud.tencent.com/document/api/1835/138006#TagValueItem)
+* [TagValueQueryItem](https://cloud.tencent.com/document/api/1835/138006#TagValueQueryItem)
+* [TagValueResultItem](https://cloud.tencent.com/document/api/1835/138006#TagValueResultItem)
+* [UpdateAnalysisSpaceRsp](https://cloud.tencent.com/document/api/1835/138006#UpdateAnalysisSpaceRsp)
+* [UpdateEntityPermissionRsp](https://cloud.tencent.com/document/api/1835/138006#UpdateEntityPermissionRsp)
+* [UpdatePolicyAttaching](https://cloud.tencent.com/document/api/1835/138006#UpdatePolicyAttaching)
+* [UpdateScheduledTaskRsp](https://cloud.tencent.com/document/api/1835/138006#UpdateScheduledTaskRsp)
+* [UpdateSecurityTypes](https://cloud.tencent.com/document/api/1835/138006#UpdateSecurityTypes)
+* [UpdateTagInfo](https://cloud.tencent.com/document/api/1835/138006#UpdateTagInfo)
+* [UpdateTagValueInfo](https://cloud.tencent.com/document/api/1835/138006#UpdateTagValueInfo)
+* [UpdateTagsRsp](https://cloud.tencent.com/document/api/1835/138006#UpdateTagsRsp)
+
+修改数据结构：
+
+* [CreateCatalogRsp](https://cloud.tencent.com/document/api/1835/138006#CreateCatalogRsp)
+
+	* 新增成员：MetaCollectTaskConfigured
+
+
+
+
 ## 数据安全治理中心(dsgc) 版本：2019-07-23
 
 ### 第 36 次发布
@@ -669,6 +840,56 @@
 
 
 ## 弹性 MapReduce(emr) 版本：2019-01-03
+
+### 第 163 次发布
+
+发布时间：2026-11-30 02:47:12
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [AddShellScriptTask](https://cloud.tencent.com/document/api/589/141512)
+
+修改接口：
+
+* [DescribeNodeDataDisks](https://cloud.tencent.com/document/api/589/115191)
+
+	* 新增出参：ExtraPerformanceRange
+
+* [DescribeNodeResourceConfigFast](https://cloud.tencent.com/document/api/589/115195)
+
+	* 新增入参：NodeType
+
+* [DescribeNodeSpec](https://cloud.tencent.com/document/api/589/120504)
+
+	* 新增入参：NativeNodeType
+
+* [ScaleOutInstance](https://cloud.tencent.com/document/api/589/34264)
+
+	* 新增入参：NodeType
+
+* [TerminateClusterNodes](https://cloud.tencent.com/document/api/589/90010)
+
+	* 新增入参：PreScaleInScriptConfig
+
+
+新增数据结构：
+
+* [PreScaleInScriptConfig](https://cloud.tencent.com/document/api/589/33981#PreScaleInScriptConfig)
+
+修改数据结构：
+
+* [ComputeResourceAdvanceParams](https://cloud.tencent.com/document/api/589/33981#ComputeResourceAdvanceParams)
+
+	* 新增成员：PublicKeyId
+
+* [NodeHardwareInfo](https://cloud.tencent.com/document/api/589/33981#NodeHardwareInfo)
+
+	* 新增成员：NodeType, ImageId, ImageName, GpuDriverVersion, CUDAVersion, CUDNNVersion, InstanceType, AgentInstalled
+
 
 ### 第 162 次发布
 
@@ -843,6 +1064,31 @@
 
 ## 云直播CSS(live) 版本：2018-08-01
 
+### 第 197 次发布
+
+发布时间：2026-11-30 03:34:53
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateCustomDictTemplate](https://cloud.tencent.com/document/api/267/141520)
+* [CreateSubtitleTemplate](https://cloud.tencent.com/document/api/267/141519)
+* [DescribeCustomDictTemplate](https://cloud.tencent.com/document/api/267/141518)
+* [DescribeCustomDictTemplates](https://cloud.tencent.com/document/api/267/141517)
+* [DescribeSubtitleTemplate](https://cloud.tencent.com/document/api/267/141516)
+* [DescribeSubtitleTemplates](https://cloud.tencent.com/document/api/267/141515)
+* [ModifyCustomDictTemplate](https://cloud.tencent.com/document/api/267/141514)
+* [ModifySubtitleTemplate](https://cloud.tencent.com/document/api/267/141513)
+
+新增数据结构：
+
+* [HotWordsTemplate](https://cloud.tencent.com/document/api/267/20474#HotWordsTemplate)
+* [SubtitleTemplate](https://cloud.tencent.com/document/api/267/20474#SubtitleTemplate)
+* [TermPhrase](https://cloud.tencent.com/document/api/267/20474#TermPhrase)
+
 ### 第 196 次发布
 
 发布时间：2026-11-27 02:10:11
@@ -900,6 +1146,33 @@
 * [Project](https://cloud.tencent.com/document/api/1847/141002#Project)
 
 	* 新增成员：BuildMachine
+
+
+
+
+## 多网聚合加速(mna) 版本：2021-01-19
+
+### 第 41 次发布
+
+发布时间：2026-11-30 03:43:21
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [DeviceBaseInfo](https://cloud.tencent.com/document/api/1385/55846#DeviceBaseInfo)
+
+	* 新增成员：AllowedClusterIds, AccessClustersSource
+
+* [GatewayClusterInfo](https://cloud.tencent.com/document/api/1385/55846#GatewayClusterInfo)
+
+	* 新增成员：ManualIsolated, Available
+
+* [GroupInfo](https://cloud.tencent.com/document/api/1385/55846#GroupInfo)
+
+	* 新增成员：AccessClustersConfigured, AllowedClusterIds
 
 
 
@@ -1119,6 +1392,26 @@
 
 ## 云开发 CloudBase(tcb) 版本：2018-06-08
 
+### 第 183 次发布
+
+发布时间：2026-11-30 04:30:15
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [VariableFieldRef](https://cloud.tencent.com/document/api/876/34822#VariableFieldRef)
+* [VariableValueFrom](https://cloud.tencent.com/document/api/876/34822#VariableValueFrom)
+
+修改数据结构：
+
+* [Variable](https://cloud.tencent.com/document/api/876/34822#Variable)
+
+	* 新增成员：ValueFrom
+
+
 ### 第 182 次发布
 
 发布时间：2026-11-25 02:31:33
@@ -1193,6 +1486,37 @@
 
 
 ## 边缘安全加速平台(teo) 版本：2022-09-01
+
+### 第 177 次发布
+
+发布时间：2026-11-30 04:46:31
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [InferenceHealthCheckConfig](https://cloud.tencent.com/document/api/1552/80721#InferenceHealthCheckConfig)
+* [InferenceProbe](https://cloud.tencent.com/document/api/1552/80721#InferenceProbe)
+* [InferenceProbeGRPCConfig](https://cloud.tencent.com/document/api/1552/80721#InferenceProbeGRPCConfig)
+* [InferenceProbeHTTPGetConfig](https://cloud.tencent.com/document/api/1552/80721#InferenceProbeHTTPGetConfig)
+* [InferenceProbeTCPSocketConfig](https://cloud.tencent.com/document/api/1552/80721#InferenceProbeTCPSocketConfig)
+
+修改数据结构：
+
+* [InferenceContainerConfig](https://cloud.tencent.com/document/api/1552/80721#InferenceContainerConfig)
+
+	* 新增成员：HealthCheckConfig
+
+* [InferenceContainerConfigForModify](https://cloud.tencent.com/document/api/1552/80721#InferenceContainerConfigForModify)
+
+	* 新增成员：HealthCheckConfig
+
+* [InferenceService](https://cloud.tencent.com/document/api/1552/80721#InferenceService)
+
+	* 新增成员：AffinityConfig
+
 
 ### 第 176 次发布
 
@@ -1374,6 +1698,22 @@
 
 
 ## 实时音视频(trtc) 版本：2019-07-22
+
+### 第 163 次发布
+
+发布时间：2026-11-30 05:06:52
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [VoiceDesign](https://cloud.tencent.com/document/api/647/141521)
+
+新增数据结构：
+
+* [PreviewVoiceItem](https://cloud.tencent.com/document/api/647/44055#PreviewVoiceItem)
 
 ### 第 162 次发布
 
@@ -1631,6 +1971,28 @@
 
 
 ## WorkBuddy Enterprise(workbuddyenterprise) 版本：2026-07-09
+
+### 第 11 次发布
+
+发布时间：2026-11-30 05:48:43
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateAgent](https://cloud.tencent.com/document/api/1831/138579)
+
+	* 新增入参：MemoryEnabled
+
+
+修改数据结构：
+
+* [AgentItem](https://cloud.tencent.com/document/api/1831/138580#AgentItem)
+
+	* 新增成员：MemoryEnabled
+
 
 ### 第 10 次发布
 

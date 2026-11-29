@@ -2443,7 +2443,7 @@ type CreatePlatformEnvRequestParams struct {
 	// <p>幂等键</p>
 	ReqKey *string `json:"ReqKey,omitnil,omitempty" name:"ReqKey"`
 
-	// <p>postgresql可选参数配置，不传默认发货1c2g独享pg</p>
+	// <p>postgresql可选参数配置，不传默认发货1c2g标准pg</p>
 	PGConfig *PGConfig `json:"PGConfig,omitnil,omitempty" name:"PGConfig"`
 }
 
@@ -2459,7 +2459,7 @@ type CreatePlatformEnvRequest struct {
 	// <p>幂等键</p>
 	ReqKey *string `json:"ReqKey,omitnil,omitempty" name:"ReqKey"`
 
-	// <p>postgresql可选参数配置，不传默认发货1c2g独享pg</p>
+	// <p>postgresql可选参数配置，不传默认发货1c2g标准pg</p>
 	PGConfig *PGConfig `json:"PGConfig,omitnil,omitempty" name:"PGConfig"`
 }
 
@@ -11526,13 +11526,13 @@ type OwnershipVerificationInfo struct {
 }
 
 type PGConfig struct {
-	// <p>规格</p>
+	// <p>规格</p><ul><li>pg.it.micro1：0.5核 1 GiB，磁盘 20～16000 GB </li><li>pg.it.small2：1 核 2 GiB，磁盘 20～32000 GB </li><li>pg.it.medium4：2 核 4 GiB，磁盘 20～32000 GB </li><li>pg.it.medium6：2 核 6 GiB，磁盘 20～32000 GB </li><li>pg.it.large8：4 核 8 GiB，磁盘 20～32000 GB </li><li>pg.it.2xlarge16：8 核 16 GiB，磁盘 20～32000 GB </li><li>pg.it.4xlarge32：16 核 32 GiB，磁盘 20～32000 GB </li><li>pg.it.8xlarge64：32 核 64 GiB，磁盘 20～32000 GB</li></ul>
 	PGSpec *string `json:"PGSpec,omitnil,omitempty" name:"PGSpec"`
 
 	// <p>磁盘大小</p><p>单位：GB</p>
 	PGStorage *int64 `json:"PGStorage,omitnil,omitempty" name:"PGStorage"`
 
-	// <p>实例类型（独享/共享）</p><p>参数格式：SHARED：共享，DEDICATED：独享； 仅满足要求的套餐支持独享；仅有独享pg支持指定pg参数（如规格、磁盘）</p>
+	// <p>实例类型（微型/标准）</p><p>参数格式：SHARED：微型，DEDICATED：标准； 仅满足要求的套餐支持标准；仅有标准pg支持指定pg参数（如规格、磁盘）</p>
 	TenantType *string `json:"TenantType,omitnil,omitempty" name:"TenantType"`
 }
 
@@ -13718,6 +13718,22 @@ type Variable struct {
 
 	// <p>变量的值</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// <p>环境变量引用来源，用于通过 FieldRef 引用环境级 Secret。仅 CBF 云函数环境支持。</p><p>入参限制：与 Value 字段互斥，指定非空 ValueFrom.FieldRef.FieldPath 时 Value 必须为空；单函数最多支持 100 条 Secret 引用，且全部环境变量（字面量与引用声明）规范化 JSON 总大小不超过 32 KiB。</p><p>查询函数（GetFunction）返回结果中，可通过 ValueFrom.FieldRef.FieldPath 是否非空判断该变量是否为引用变量。</p>
+	ValueFrom *VariableValueFrom `json:"ValueFrom,omitnil,omitempty" name:"ValueFrom"`
+}
+
+type VariableFieldRef struct {
+	// <p>引用的环境级 Secret 字段路径。</p><p>参数格式：cloudbase.env.secrets.&lt;NAME&gt;，例如 cloudbase.env.secrets.DB_PASSWORD。</p><p>入参限制：Secret 名称 &lt;NAME&gt; 长度为 2~64 字节，须以大写字母开头，仅支持大写字母、数字与下划线（正则 ^[A-Z][A-Z0-9_]{1,63}$），不支持多级子路径或通配符。</p>
+	FieldPath *string `json:"FieldPath,omitnil,omitempty" name:"FieldPath"`
+
+	// <p>是否为可选引用。false 表示必需引用，创建或更新函数时校验目标 Secret 必须存在；true 表示可选引用，写入时不校验存在性，运行期目标 Secret 不存在时跳过注入。</p><p>默认值：false</p><p>未指定 FieldPath 时不允许将 Optional 设为 true。</p>
+	Optional *bool `json:"Optional,omitnil,omitempty" name:"Optional"`
+}
+
+type VariableValueFrom struct {
+	// <p>引用的字段路径配置对象，用于指定引用的环境级 Secret 路径与是否可选。</p>
+	FieldRef *VariableFieldRef `json:"FieldRef,omitnil,omitempty" name:"FieldRef"`
 }
 
 type VerificationConfig struct {

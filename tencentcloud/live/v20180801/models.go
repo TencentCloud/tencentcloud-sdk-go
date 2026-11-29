@@ -3166,6 +3166,63 @@ func (r *CreateCommonMixStreamResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateCustomDictTemplateRequestParams struct {
+	// <p>字幕热词模板。</p>
+	CustomDictTemplate *HotWordsTemplate `json:"CustomDictTemplate,omitnil,omitempty" name:"CustomDictTemplate"`
+}
+
+type CreateCustomDictTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>字幕热词模板。</p>
+	CustomDictTemplate *HotWordsTemplate `json:"CustomDictTemplate,omitnil,omitempty" name:"CustomDictTemplate"`
+}
+
+func (r *CreateCustomDictTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCustomDictTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "CustomDictTemplate")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCustomDictTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCustomDictTemplateResponseParams struct {
+	// <p>模板 ID 。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateCustomDictTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateCustomDictTemplateResponseParams `json:"Response"`
+}
+
+func (r *CreateCustomDictTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCustomDictTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateLiveAvatarCloneFigureRequestParams struct {
 	// <p>形象克隆场景类型</p><p>枚举值：</p><ul><li>PHOTO： 图生数字人</li><li>GREEN_SCREEN： 绿幕数字人</li><li>REAL_SHOT： 实景数字人</li></ul>
 	SceneType *string `json:"SceneType,omitnil,omitempty" name:"SceneType"`
@@ -6317,6 +6374,63 @@ func (r *CreateScreenshotTaskResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateScreenshotTaskResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateSubtitleTemplateRequestParams struct {
+	// <p>字幕模板。</p>
+	SubtitleTemplate *SubtitleTemplate `json:"SubtitleTemplate,omitnil,omitempty" name:"SubtitleTemplate"`
+}
+
+type CreateSubtitleTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>字幕模板。</p>
+	SubtitleTemplate *SubtitleTemplate `json:"SubtitleTemplate,omitnil,omitempty" name:"SubtitleTemplate"`
+}
+
+func (r *CreateSubtitleTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateSubtitleTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SubtitleTemplate")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateSubtitleTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateSubtitleTemplateResponseParams struct {
+	// <p>模板 ID 。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateSubtitleTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateSubtitleTemplateResponseParams `json:"Response"`
+}
+
+func (r *CreateSubtitleTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateSubtitleTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -10680,6 +10794,127 @@ func (r *DescribeConcurrentRecordStreamNumResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeConcurrentRecordStreamNumResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomDictTemplateRequestParams struct {
+	// <p>模板 ID 。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+type DescribeCustomDictTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>模板 ID 。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+func (r *DescribeCustomDictTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomDictTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCustomDictTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomDictTemplateResponseParams struct {
+	// <p>字幕模板。</p>
+	CustomDictTemplate *HotWordsTemplate `json:"CustomDictTemplate,omitnil,omitempty" name:"CustomDictTemplate"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCustomDictTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCustomDictTemplateResponseParams `json:"Response"`
+}
+
+func (r *DescribeCustomDictTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomDictTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomDictTemplatesRequestParams struct {
+	// <p>页码。</p>
+	PageNum *int64 `json:"PageNum,omitnil,omitempty" name:"PageNum"`
+
+	// <p>某页大小。</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+}
+
+type DescribeCustomDictTemplatesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>页码。</p>
+	PageNum *int64 `json:"PageNum,omitnil,omitempty" name:"PageNum"`
+
+	// <p>某页大小。</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+}
+
+func (r *DescribeCustomDictTemplatesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomDictTemplatesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "PageNum")
+	delete(f, "PageSize")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCustomDictTemplatesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomDictTemplatesResponseParams struct {
+	// <p>字幕模板列表。</p>
+	CustomDictTemplates []*HotWordsTemplate `json:"CustomDictTemplates,omitnil,omitempty" name:"CustomDictTemplates"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCustomDictTemplatesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCustomDictTemplatesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCustomDictTemplatesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomDictTemplatesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -17567,6 +17802,117 @@ func (r *DescribeStreamPushInfoListResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeSubtitleTemplateRequestParams struct {
+	// <p>模板 ID 。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+type DescribeSubtitleTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>模板 ID 。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+func (r *DescribeSubtitleTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubtitleTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSubtitleTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubtitleTemplateResponseParams struct {
+	// <p>字幕模板。</p>
+	SubtitleTemplate *SubtitleTemplate `json:"SubtitleTemplate,omitnil,omitempty" name:"SubtitleTemplate"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeSubtitleTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeSubtitleTemplateResponseParams `json:"Response"`
+}
+
+func (r *DescribeSubtitleTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubtitleTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubtitleTemplatesRequestParams struct {
+
+}
+
+type DescribeSubtitleTemplatesRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DescribeSubtitleTemplatesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubtitleTemplatesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSubtitleTemplatesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubtitleTemplatesResponseParams struct {
+	// <p>字幕模板列表。</p>
+	SubtitleTemplates []*SubtitleTemplate `json:"SubtitleTemplates,omitnil,omitempty" name:"SubtitleTemplates"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeSubtitleTemplatesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeSubtitleTemplatesResponseParams `json:"Response"`
+}
+
+func (r *DescribeSubtitleTemplatesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubtitleTemplatesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeTimeShiftRecordDetailRequestParams struct {
 	// 推流域名。
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
@@ -18756,6 +19102,44 @@ type HlsSpecialParam struct {
 	FlowContinueDuration *uint64 `json:"FlowContinueDuration,omitnil,omitempty" name:"FlowContinueDuration"`
 }
 
+type HotWordsTemplate struct {
+	// <p>模板 ID 。 CreateHotWordsTemplate 时，此参数不传。<br>ModifyHotWordsTemplate 时，此参数必传。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// <p>模板名称。 CreateHotWordsTemplate 必填。</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>热词|权重， 逗号分隔。</p>
+	WordList *string `json:"WordList,omitnil,omitempty" name:"WordList"`
+
+	// <p>创建时间。</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>更新时间。</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>词库类型. hotword:热词; term:术语词库。</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>术语库id,仅当type为term时有效。</p>
+	TermBase *string `json:"TermBase,omitnil,omitempty" name:"TermBase"`
+
+	// <p>术语时有效，源语言。</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// <p>术语时有效，目标语言。</p>
+	Target *string `json:"Target,omitnil,omitempty" name:"Target"`
+
+	// <p>术语时有效，是否双向。</p>
+	Reversible *bool `json:"Reversible,omitnil,omitempty" name:"Reversible"`
+
+	// <p>术语时有效，术语对。</p>
+	TermPhrase []*TermPhrase `json:"TermPhrase,omitnil,omitempty" name:"TermPhrase"`
+}
+
 type HttpCodeInfo struct {
 	// HTTP协议返回码。
 	// 例："2xx", "3xx", "4xx", "5xx"。
@@ -19860,6 +20244,63 @@ func (r *ModifyCasterResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyCasterResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCustomDictTemplateRequestParams struct {
+	// <p>直播字幕模板。</p>
+	CustomDictTemplate *HotWordsTemplate `json:"CustomDictTemplate,omitnil,omitempty" name:"CustomDictTemplate"`
+}
+
+type ModifyCustomDictTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>直播字幕模板。</p>
+	CustomDictTemplate *HotWordsTemplate `json:"CustomDictTemplate,omitnil,omitempty" name:"CustomDictTemplate"`
+}
+
+func (r *ModifyCustomDictTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCustomDictTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "CustomDictTemplate")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCustomDictTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCustomDictTemplateResponseParams struct {
+	// <p>模板 ID 。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyCustomDictTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyCustomDictTemplateResponseParams `json:"Response"`
+}
+
+func (r *ModifyCustomDictTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCustomDictTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -22355,6 +22796,63 @@ func (r *ModifyPullStreamStatusResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type ModifySubtitleTemplateRequestParams struct {
+	// <p>直播字幕模板。</p>
+	SubtitleTemplate *SubtitleTemplate `json:"SubtitleTemplate,omitnil,omitempty" name:"SubtitleTemplate"`
+}
+
+type ModifySubtitleTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>直播字幕模板。</p>
+	SubtitleTemplate *SubtitleTemplate `json:"SubtitleTemplate,omitnil,omitempty" name:"SubtitleTemplate"`
+}
+
+func (r *ModifySubtitleTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySubtitleTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SubtitleTemplate")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifySubtitleTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySubtitleTemplateResponseParams struct {
+	// <p>模板 ID 。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifySubtitleTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifySubtitleTemplateResponseParams `json:"Response"`
+}
+
+func (r *ModifySubtitleTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySubtitleTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type MonitorStreamPlayInfo struct {
 	// 播放域名。
 	PlayDomain *string `json:"PlayDomain,omitnil,omitempty" name:"PlayDomain"`
@@ -24768,6 +25266,134 @@ type StreamOnlineInfo struct {
 	PushToDelay *int64 `json:"PushToDelay,omitnil,omitempty" name:"PushToDelay"`
 }
 
+type SubtitleTemplate struct {
+	// <p>模板 ID 。 CreateSubtitleTemplate 时，此参数不传。<br>ModifySubtitleTemplate 时，此参数必传。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// <p>模板名称。 CreateSubtitleTemplate 必填。前缀必须为subtitle ，名称总长度为9-38字节。</p>
+	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
+
+	// <p>字幕描述信息。</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>字体。</p>
+	Font *string `json:"Font,omitnil,omitempty" name:"Font"`
+
+	// <p>字体颜色。</p>
+	FontColor *string `json:"FontColor,omitnil,omitempty" name:"FontColor"`
+
+	// <p>是否展示背景框。0：不展示；3：展示。</p>
+	DisplayBackgroundBox *int64 `json:"DisplayBackgroundBox,omitnil,omitempty" name:"DisplayBackgroundBox"`
+
+	// <p>水平距离。</p>
+	XPositionPercent *int64 `json:"XPositionPercent,omitnil,omitempty" name:"XPositionPercent"`
+
+	// <p>垂直距离。</p>
+	YPositionPercent *int64 `json:"YPositionPercent,omitnil,omitempty" name:"YPositionPercent"`
+
+	// <p>最大显示行数。</p>
+	MaxLines *int64 `json:"MaxLines,omitnil,omitempty" name:"MaxLines"`
+
+	// <p>每行最大字数。</p>
+	MaxWordsPerLine *int64 `json:"MaxWordsPerLine,omitnil,omitempty" name:"MaxWordsPerLine"`
+
+	// <p>预览内容。</p>
+	PreviewContent *string `json:"PreviewContent,omitnil,omitempty" name:"PreviewContent"`
+
+	// <p>预览窗口宽。</p>
+	PreviewWindowWidth *int64 `json:"PreviewWindowWidth,omitnil,omitempty" name:"PreviewWindowWidth"`
+
+	// <p>预览窗口高。</p>
+	PreviewWindowHeight *int64 `json:"PreviewWindowHeight,omitnil,omitempty" name:"PreviewWindowHeight"`
+
+	// <p>背景框颜色。</p>
+	BackgroundBoxColor *int64 `json:"BackgroundBoxColor,omitnil,omitempty" name:"BackgroundBoxColor"`
+
+	// <p>背景框不透明度：0表示完全透明，100表示完全不透明。</p>
+	BackgroundBoxAlpha *int64 `json:"BackgroundBoxAlpha,omitnil,omitempty" name:"BackgroundBoxAlpha"`
+
+	// <p>音视频源的语言类型。<br>zh（中文）、en（英语）、ja（日语）、ko（韩语）。</p>
+	SourceLanguage *string `json:"SourceLanguage,omitnil,omitempty" name:"SourceLanguage"`
+
+	// <p>目标语言。</p>
+	TargetLanguage []*string `json:"TargetLanguage,omitnil,omitempty" name:"TargetLanguage"`
+
+	// <p>int</p><p>默认值：0</p><p>模式：0.字幕、1.字幕+同声传译。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>翻译字幕字体。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TranslateSubtitleFont *string `json:"TranslateSubtitleFont,omitnil,omitempty" name:"TranslateSubtitleFont"`
+
+	// <p>翻译字体的颜色。</p>
+	TranslateSubtitleFontColor *int64 `json:"TranslateSubtitleFontColor,omitnil,omitempty" name:"TranslateSubtitleFontColor"`
+
+	// <p>字幕展示效果。1:延时稳态展示; 2.实时动态展示。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DisplayMode *int64 `json:"DisplayMode,omitnil,omitempty" name:"DisplayMode"`
+
+	// <p>字幕延迟展示时间,单位毫秒,只当display_mode为1时生效。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DelayTimeMS *int64 `json:"DelayTimeMS,omitnil,omitempty" name:"DelayTimeMS"`
+
+	// <p>热词 ID 。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HotWordsConfID *int64 `json:"HotWordsConfID,omitnil,omitempty" name:"HotWordsConfID"`
+
+	// <p>术语库id。</p>
+	TermBaseConfID *int64 `json:"TermBaseConfID,omitnil,omitempty" name:"TermBaseConfID"`
+
+	// <p>字幕背景类型, 1:预置样式, 2:自定义上传。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BackgroundType *int64 `json:"BackgroundType,omitnil,omitempty" name:"BackgroundType"`
+
+	// <p>文本框的宽度占视频总宽度的百分比，范围是0-100。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TextBoxWidthPercent *int64 `json:"TextBoxWidthPercent,omitnil,omitempty" name:"TextBoxWidthPercent"`
+
+	// <p>背景图片的url，图片上传到cos后的地址。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BackgroudPicURL *string `json:"BackgroudPicURL,omitnil,omitempty" name:"BackgroudPicURL"`
+
+	// <p>背景图片距 字幕内容最左侧的距离 占视频总宽度的百分比 范围是-10000-10000。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BackgroundPicXPositionPercent *int64 `json:"BackgroundPicXPositionPercent,omitnil,omitempty" name:"BackgroundPicXPositionPercent"`
+
+	// <p>背景图片距 字幕内容最左上角的距离 占视频总高度的百分比 范围是-10000-10000。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BackgroundPicYPositionPercent *int64 `json:"BackgroundPicYPositionPercent,omitnil,omitempty" name:"BackgroundPicYPositionPercent"`
+
+	// <p>背景图片的宽度占字幕总宽度的百分比，范围是0-10000。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BackgroundPicWidthPercent *int64 `json:"BackgroundPicWidthPercent,omitnil,omitempty" name:"BackgroundPicWidthPercent"`
+
+	// <p>背景图片的高度占字幕总高度的百分比，范围是0-10000。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BackgroundPicHeightPercent *int64 `json:"BackgroundPicHeightPercent,omitnil,omitempty" name:"BackgroundPicHeightPercent"`
+
+	// <p>文本框与左侧的距离占视频总宽度的百分比，范围是0-10000</p>
+	TextBoxXPositionPercent *int64 `json:"TextBoxXPositionPercent,omitnil,omitempty" name:"TextBoxXPositionPercent"`
+
+	// <p>文本框与底部的距离占视频总高度的百分比，范围是0-10000</p>
+	TextBoxYPositionPercent *int64 `json:"TextBoxYPositionPercent,omitnil,omitempty" name:"TextBoxYPositionPercent"`
+
+	// <p>实时声译音色id,具体值需要参考腾讯云语音合成(TTS)服务支持的音色id列表。1代表同声的音色。</p>
+	AudioTranslationVoiceType *int64 `json:"AudioTranslationVoiceType,omitnil,omitempty" name:"AudioTranslationVoiceType"`
+
+	// <p>绑定的审核模板id</p><p>默认值：0</p><p>默认为0，代表没有绑定审核模板</p>
+	AuditConfId *int64 `json:"AuditConfId,omitnil,omitempty" name:"AuditConfId"`
+
+	// <p>绑定的审核模板的biztype</p>
+	AudioTextBizType *string `json:"AudioTextBizType,omitnil,omitempty" name:"AudioTextBizType"`
+
+	// <p>字幕模式</p><p>枚举值：</p><ul><li>hardsub： 压制字幕（硬字幕，默认）</li><li>softsub： 外挂字幕（HLS + WebVTT)</li></ul><p>默认值：hardsub</p>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>单语或双语选项</p><p>枚举值：</p><ul><li>mono： 单语字幕</li><li>dual： 双语字幕</li></ul><p>默认值：mono</p>
+	SubtitleLangType *string `json:"SubtitleLangType,omitnil,omitempty" name:"SubtitleLangType"`
+}
+
 // Predefined struct for user
 type SwitchAvatarEditingSceneRequestParams struct {
 	// <p>通道ID，通常是待编辑的直播流的源ID</p>
@@ -25105,6 +25731,14 @@ type TemplateInfo struct {
 
 	// <p>按需转码人数阈值。</p>
 	AudienceThreshold *int64 `json:"AudienceThreshold,omitnil,omitempty" name:"AudienceThreshold"`
+}
+
+type TermPhrase struct {
+	// <p>源语言。</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// <p>目标语言。</p>
+	Target *string `json:"Target,omitnil,omitempty" name:"Target"`
 }
 
 type TimeShiftBillData struct {

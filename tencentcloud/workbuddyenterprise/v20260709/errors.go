@@ -236,6 +236,12 @@ const (
 	// InvalidParameterValue.InvalidConnectorStatus
 	INVALIDPARAMETERVALUE_INVALIDCONNECTORSTATUS = "InvalidParameterValue.InvalidConnectorStatus"
 
+	// InvalidParameterValue.InvalidMemoryEnabled
+	INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = "InvalidParameterValue.InvalidMemoryEnabled"
+
+	// InvalidParameterValue.SwitchableModelList
+	INVALIDPARAMETERVALUE_SWITCHABLEMODELLIST = "InvalidParameterValue.SwitchableModelList"
+
 	// MissingParameter.SubAccountUinRequired
 	MISSINGPARAMETER_SUBACCOUNTUINREQUIRED = "MissingParameter.SubAccountUinRequired"
 

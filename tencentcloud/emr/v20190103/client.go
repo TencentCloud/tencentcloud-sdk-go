@@ -217,6 +217,66 @@ func (c *Client) AddNodeResourceConfigWithContext(ctx context.Context, request *
     return
 }
 
+func NewAddShellScriptTaskRequest() (request *AddShellScriptTaskRequest) {
+    request = &AddShellScriptTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("emr", APIVersion, "AddShellScriptTask")
+    
+    
+    return
+}
+
+func NewAddShellScriptTaskResponse() (response *AddShellScriptTaskResponse) {
+    response = &AddShellScriptTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// AddShellScriptTask
+// 生成集群脚本任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION_FLOWREJECTED = "FailedOperation.FlowRejected"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CAMCGWERROR = "InternalError.CamCgwError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  UNAUTHORIZEDOPERATION_CHECKCAMAUTH = "UnauthorizedOperation.CheckCamAuth"
+func (c *Client) AddShellScriptTask(request *AddShellScriptTaskRequest) (response *AddShellScriptTaskResponse, err error) {
+    return c.AddShellScriptTaskWithContext(context.Background(), request)
+}
+
+// AddShellScriptTask
+// 生成集群脚本任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION_FLOWREJECTED = "FailedOperation.FlowRejected"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CAMCGWERROR = "InternalError.CamCgwError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  UNAUTHORIZEDOPERATION_CHECKCAMAUTH = "UnauthorizedOperation.CheckCamAuth"
+func (c *Client) AddShellScriptTaskWithContext(ctx context.Context, request *AddShellScriptTaskRequest) (response *AddShellScriptTaskResponse, err error) {
+    if request == nil {
+        request = NewAddShellScriptTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "emr", APIVersion, "AddShellScriptTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("AddShellScriptTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewAddShellScriptTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewAddUsersForUserManagerRequest() (request *AddUsersForUserManagerRequest) {
     request = &AddUsersForUserManagerRequest{
         BaseRequest: &tchttp.BaseRequest{},

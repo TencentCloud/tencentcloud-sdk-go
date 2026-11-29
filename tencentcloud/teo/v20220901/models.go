@@ -3819,7 +3819,7 @@ type CreateInferenceServiceRequestParams struct {
 	// <p>推理服务的名称。长度限制不超过 30 个字符，仅支持小写字母、数字、连字符，以字母开头，数字或字母结尾，不支持重复。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
+	// <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
 	ListenPort *int64 `json:"ListenPort,omitnil,omitempty" name:"ListenPort"`
 
 	// <p>推理服务的容器配置。当前仅支持设置 1 个容器。</p>
@@ -3847,7 +3847,7 @@ type CreateInferenceServiceRequest struct {
 	// <p>推理服务的名称。长度限制不超过 30 个字符，仅支持小写字母、数字、连字符，以字母开头，数字或字母结尾，不支持重复。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
+	// <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
 	ListenPort *int64 `json:"ListenPort,omitnil,omitempty" name:"ListenPort"`
 
 	// <p>推理服务的容器配置。当前仅支持设置 1 个容器。</p>
@@ -18900,6 +18900,9 @@ type InferenceContainerConfig struct {
 
 	// <p>容器运行时的环境变量。最多支持 50 个变量。</p>
 	EnvironmentVariables []*InferenceEnvironmentVariable `json:"EnvironmentVariables,omitnil,omitempty" name:"EnvironmentVariables"`
+
+	// <p>容器健康检查配置。</p>
+	HealthCheckConfig *InferenceHealthCheckConfig `json:"HealthCheckConfig,omitnil,omitempty" name:"HealthCheckConfig"`
 }
 
 type InferenceContainerConfigForModify struct {
@@ -18914,6 +18917,9 @@ type InferenceContainerConfigForModify struct {
 
 	// <p>容器运行时的环境变量。最多支持 50 个变量。</p>
 	EnvironmentVariables []*InferenceEnvironmentVariable `json:"EnvironmentVariables,omitnil,omitempty" name:"EnvironmentVariables"`
+
+	// <p>容器健康检查配置。</p>
+	HealthCheckConfig *InferenceHealthCheckConfig `json:"HealthCheckConfig,omitnil,omitempty" name:"HealthCheckConfig"`
 }
 
 type InferenceDomain struct {
@@ -19006,9 +19012,70 @@ type InferenceHardwareSpecification struct {
 	AllowedGPUNums []*float64 `json:"AllowedGPUNums,omitnil,omitempty" name:"AllowedGPUNums"`
 }
 
+type InferenceHealthCheckConfig struct {
+	// <p>启动探针。</p><p>若不填充，则不配置启动探针检查。</p>
+	StartupProbe *InferenceProbe `json:"StartupProbe,omitnil,omitempty" name:"StartupProbe"`
+
+	// <p>存活探针。</p><p>若不填充，则不配置存活探针检查。</p>
+	LivenessProbe *InferenceProbe `json:"LivenessProbe,omitnil,omitempty" name:"LivenessProbe"`
+
+	// <p>就绪探针。</p><p>若不填充，则不配置就绪探针检查。</p>
+	ReadinessProbe *InferenceProbe `json:"ReadinessProbe,omitnil,omitempty" name:"ReadinessProbe"`
+}
+
 type InferenceManualInstanceConfig struct {
 	// 固定实例数量。
 	FixedInstanceCount *int64 `json:"FixedInstanceCount,omitnil,omitempty" name:"FixedInstanceCount"`
+}
+
+type InferenceProbe struct {
+	// <p>探针检查类型。</p><p>枚举值：</p><ul><li>HTTPGet： HTTP GET 方式检查；</li><li>TCPSocket： TCP 套接字方式检查；</li><li>GRPC： GRPC 方式检查。</li></ul><p>默认值：HTTPGet</p>
+	ProbeType *string `json:"ProbeType,omitnil,omitempty" name:"ProbeType"`
+
+	// <p>HTTP GET 请求检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>HTTPGet</code> 时必填。</p><p> 探测    HTTP 响应状态码大于等于 200 且小于 400 时判定为健康。</p>
+	HTTPGet *InferenceProbeHTTPGetConfig `json:"HTTPGet,omitnil,omitempty" name:"HTTPGet"`
+
+	// <p>TCP 套接字检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>TCPSocket</code> 时必填。</p><p>探测成功建立 TCP 连接即视为健康。</p>
+	TCPSocket *InferenceProbeTCPSocketConfig `json:"TCPSocket,omitnil,omitempty" name:"TCPSocket"`
+
+	// <p>GRPC 检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>GRPC</code> 时必填。</p><p>调用 gRPC 健康检查接口，响应的 <code>status</code> 为 <code>SERVING</code> 视为健康。</p>
+	GRPC *InferenceProbeGRPCConfig `json:"GRPC,omitnil,omitempty" name:"GRPC"`
+
+	// <p>初始延迟时间。</p><p>取值范围：[0, 600]</p><p>单位：秒</p><p>默认值：0</p>
+	InitialDelaySeconds *int64 `json:"InitialDelaySeconds,omitnil,omitempty" name:"InitialDelaySeconds"`
+
+	// <p>探测时间间隔。</p><p>取值范围：[1, 120]</p><p>单位：秒</p><p>默认值：10</p>
+	PeriodSeconds *int64 `json:"PeriodSeconds,omitnil,omitempty" name:"PeriodSeconds"`
+
+	// <p>探测超时时间</p><p>取值范围：[1, 120]</p><p>单位：秒</p><p>默认值：1</p>
+	TimeoutSeconds *int64 `json:"TimeoutSeconds,omitnil,omitempty" name:"TimeoutSeconds"`
+
+	// <p>探测成功阈值。</p><p>取值范围：[1, 120]</p><p>单位：次</p><p>默认值：1</p><p>启动探针和存活探针取值固定为 1 。</p>
+	SuccessThreshold *int64 `json:"SuccessThreshold,omitnil,omitempty" name:"SuccessThreshold"`
+
+	// <p>探测失败阈值。</p><p>取值范围：[1, 120]</p><p>单位：次</p><p>默认值：3</p>
+	FailureThreshold *int64 `json:"FailureThreshold,omitnil,omitempty" name:"FailureThreshold"`
+}
+
+type InferenceProbeGRPCConfig struct {
+	// <p>探测端口</p><p>默认值：0</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>
+	Port *int64 `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// <p>探测服务名称。</p><p>入参限制：最大长度为 256 个字符。</p><p>如果未填充，则使用 gRPC 定义的默认行为。</p>
+	Service *string `json:"Service,omitnil,omitempty" name:"Service"`
+}
+
+type InferenceProbeHTTPGetConfig struct {
+	// <p>HTTP 探测路径。</p><p>参数格式：必须以 <code>/</code> 开头，最大长度 256 个字符。</p><p>默认值：<code>/health</code></p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>HTTP 探测端口。</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>
+	Port *int64 `json:"Port,omitnil,omitempty" name:"Port"`
+}
+
+type InferenceProbeTCPSocketConfig struct {
+	// <p>TCP 套接字探测端口。</p><p>默认值：0</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>
+	Port *int64 `json:"Port,omitnil,omitempty" name:"Port"`
 }
 
 type InferenceResourceConfig struct {
@@ -19101,43 +19168,46 @@ type InferenceScheduledScalingPolicy struct {
 }
 
 type InferenceService struct {
-	// 推理服务 ID。
+	// <p>推理服务 ID。</p>
 	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
-	// 推理服务的名称。
+	// <p>推理服务的名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 描述信息。
+	// <p>描述信息。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 模型服务需要监听的端口。仅支持 1-65535 之间的整数。
+	// <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
 	ListenPort *int64 `json:"ListenPort,omitnil,omitempty" name:"ListenPort"`
 
-	// 推理服务的请求路径列表。最多支持 20 个路径。
+	// <p>推理服务的请求路径列表。最多支持 20 个路径。</p>
 	RequestPaths []*string `json:"RequestPaths,omitnil,omitempty" name:"RequestPaths"`
 
-	// 推理服务的容器配置。
+	// <p>推理服务的容器配置。</p>
 	Containers []*InferenceContainerConfig `json:"Containers,omitnil,omitempty" name:"Containers"`
 
-	// 推理服务的资源配置。
+	// <p>推理服务的资源配置。</p>
 	ResourceConfig *InferenceResourceConfig `json:"ResourceConfig,omitnil,omitempty" name:"ResourceConfig"`
 
-	// 推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li>
+	// <p>推理服务亲和性配置。</p>
+	AffinityConfig *InferenceAffinityConfig `json:"AffinityConfig,omitnil,omitempty" name:"AffinityConfig"`
+
+	// <p>推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li></p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li>
+	// <p>伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li></p>
 	ScalingStatus *string `json:"ScalingStatus,omitnil,omitempty" name:"ScalingStatus"`
 
-	// 当前运行中的实例数量。
+	// <p>当前运行中的实例数量。</p>
 	CurrentInstanceCount *int64 `json:"CurrentInstanceCount,omitnil,omitempty" name:"CurrentInstanceCount"`
 
-	// 推理访问地址，可通过链接访问底层模型进行推理。
+	// <p>推理访问地址，可通过链接访问底层模型进行推理。</p>
 	InferenceURL *string `json:"InferenceURL,omitnil,omitempty" name:"InferenceURL"`
 
-	// 创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+	// <p>创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+	// <p>最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }
 
@@ -21674,7 +21744,7 @@ type ModifyInferenceServiceRequestParams struct {
 	// <p>推理服务 ID。</p>
 	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
-	// <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
+	// <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
 	ListenPort *int64 `json:"ListenPort,omitnil,omitempty" name:"ListenPort"`
 
 	// <p>推理服务的请求路径列表。最多支持 20 个路径。</p>
@@ -21702,7 +21772,7 @@ type ModifyInferenceServiceRequest struct {
 	// <p>推理服务 ID。</p>
 	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
-	// <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
+	// <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
 	ListenPort *int64 `json:"ListenPort,omitnil,omitempty" name:"ListenPort"`
 
 	// <p>推理服务的请求路径列表。最多支持 20 个路径。</p>
@@ -27738,95 +27808,95 @@ type Zone struct {
 }
 
 type ZoneConfig struct {
-	// 智能加速配置。
+	// <p>智能加速配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SmartRouting *SmartRoutingParameters `json:"SmartRouting,omitnil,omitempty" name:"SmartRouting"`
 
-	// 缓存过期时间配置。
+	// <p>缓存过期时间配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Cache *CacheConfigParameters `json:"Cache,omitnil,omitempty" name:"Cache"`
 
-	// 浏览器缓存配置。
+	// <p>浏览器缓存配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MaxAge *MaxAgeParameters `json:"MaxAge,omitnil,omitempty" name:"MaxAge"`
 
-	// 节点缓存键配置。
+	// <p>节点缓存键配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CacheKey *CacheKeyConfigParameters `json:"CacheKey,omitnil,omitempty" name:"CacheKey"`
 
-	// 缓存预刷新配置。
+	// <p>缓存预刷新配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CachePrefresh *CachePrefreshParameters `json:"CachePrefresh,omitnil,omitempty" name:"CachePrefresh"`
 
-	// 离线缓存配置。
+	// <p>离线缓存配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	OfflineCache *OfflineCacheParameters `json:"OfflineCache,omitnil,omitempty" name:"OfflineCache"`
 
-	// 智能压缩配置。
+	// <p>智能压缩配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Compression *CompressionParameters `json:"Compression,omitnil,omitempty" name:"Compression"`
 
-	// 访问协议强制 HTTPS 跳转配置。
+	// <p>访问协议强制 HTTPS 跳转配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ForceRedirectHTTPS *ForceRedirectHTTPSParameters `json:"ForceRedirectHTTPS,omitnil,omitempty" name:"ForceRedirectHTTPS"`
 
-	// HSTS 相关配置。
+	// <p>HSTS 相关配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	HSTS *HSTSParameters `json:"HSTS,omitnil,omitempty" name:"HSTS"`
 
-	// TLS 相关配置。
+	// <p>TLS 相关配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TLSConfig *TLSConfigParameters `json:"TLSConfig,omitnil,omitempty" name:"TLSConfig"`
 
-	// OCSP 装订配置。
+	// <p>OCSP 装订配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	OCSPStapling *OCSPStaplingParameters `json:"OCSPStapling,omitnil,omitempty" name:"OCSPStapling"`
 
-	// HTTP2 相关配置。
+	// <p>HTTP2 相关配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	HTTP2 *HTTP2Parameters `json:"HTTP2,omitnil,omitempty" name:"HTTP2"`
 
-	// QUIC 访问配置。
+	// <p>QUIC 访问配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	QUIC *QUICParameters `json:"QUIC,omitnil,omitempty" name:"QUIC"`
 
-	// HTTP2 回源配置。
+	// <p>HTTP2 回源配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	UpstreamHTTP2 *UpstreamHTTP2Parameters `json:"UpstreamHTTP2,omitnil,omitempty" name:"UpstreamHTTP2"`
 
-	// IPv6 访问配置。
+	// <p>IPv6 访问配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IPv6 *IPv6Parameters `json:"IPv6,omitnil,omitempty" name:"IPv6"`
 
-	// WebSocket 配置。
+	// <p>WebSocket 配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	WebSocket *WebSocketParameters `json:"WebSocket,omitnil,omitempty" name:"WebSocket"`
 
-	// POST 请求传输配置。
+	// <p>POST 请求传输配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PostMaxSize *PostMaxSizeParameters `json:"PostMaxSize,omitnil,omitempty" name:"PostMaxSize"`
 
-	// 客户端 IP 回源请求头配置。
+	// <p>客户端 IP 回源请求头配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ClientIPHeader *ClientIPHeaderParameters `json:"ClientIPHeader,omitnil,omitempty" name:"ClientIPHeader"`
 
-	// 回源时是否携带客户端 IP 所属地域信息的配置。
+	// <p>回源时是否携带客户端 IP 所属地域信息的配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ClientIPCountry *ClientIPCountryParameters `json:"ClientIPCountry,omitnil,omitempty" name:"ClientIPCountry"`
 
-	// gRPC 协议支持配置。
+	// <p>gRPC 协议支持配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Grpc *GrpcParameters `json:"Grpc,omitnil,omitempty" name:"Grpc"`
 
-	// 网络错误日志记录配置。
+	// <p>网络错误日志记录配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	NetworkErrorLogging *NetworkErrorLoggingParameters `json:"NetworkErrorLogging,omitnil,omitempty" name:"NetworkErrorLogging"`
 
-	// 中国大陆加速优化配置。
+	// <p>中国大陆加速优化配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AccelerateMainland *AccelerateMainlandParameters `json:"AccelerateMainland,omitnil,omitempty" name:"AccelerateMainland"`
 
-	// 标准 Debug 配置。
+	// <p>标准 Debug 配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	StandardDebug *StandardDebugParameters `json:"StandardDebug,omitnil,omitempty" name:"StandardDebug"`
 }

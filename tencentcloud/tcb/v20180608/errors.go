@@ -230,7 +230,7 @@ const (
 	// 参数取值错误。
 	INVALIDPARAMETERVALUE = "InvalidParameterValue"
 
-	// 环境变量大小超限，请保持在
+	// 环境变量总大小超出限制（CBF 默认 32 KiB），或环境变量引用的 Secret 条数超出上限（最多 100 条）。
 	INVALIDPARAMETERVALUE_ENVIRONMENTEXCEEDEDLIMIT = "InvalidParameterValue.EnvironmentExceededLimit"
 
 	// 不支持修改函数系统环境变量和运行环境变量。

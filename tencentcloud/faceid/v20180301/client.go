@@ -933,10 +933,6 @@ func NewGetAttackDetailResponse() (response *GetAttackDetailResponse) {
 //
 // 检测结果默认保留 3 天，超过保留期后无法再查询。
 //
-// 
-//
-// 默认接口请求频率限制：10次/秒。
-//
 // 可能返回的错误码:
 //  FAILEDOPERATION_TRYAGAINLATER = "FailedOperation.TryAgainLater"
 //  INTERNALERROR = "InternalError"
@@ -953,10 +949,6 @@ func (c *Client) GetAttackDetail(request *GetAttackDetailRequest) (response *Get
 // 
 //
 // 检测结果默认保留 3 天，超过保留期后无法再查询。
-//
-// 
-//
-// 默认接口请求频率限制：10次/秒。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_TRYAGAINLATER = "FailedOperation.TryAgainLater"

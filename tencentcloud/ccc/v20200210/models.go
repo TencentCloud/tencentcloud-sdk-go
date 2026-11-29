@@ -1786,6 +1786,9 @@ type CreateAutoCalloutTaskRequestParams struct {
 
 	// <p>智能体并发限制</p>
 	ConcurrencyLimit *int64 `json:"ConcurrencyLimit,omitnil,omitempty" name:"ConcurrencyLimit"`
+
+	// <p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p>
+	HolidaySetting *HolidaySetting `json:"HolidaySetting,omitnil,omitempty" name:"HolidaySetting"`
 }
 
 type CreateAutoCalloutTaskRequest struct {
@@ -1856,6 +1859,9 @@ type CreateAutoCalloutTaskRequest struct {
 
 	// <p>智能体并发限制</p>
 	ConcurrencyLimit *int64 `json:"ConcurrencyLimit,omitnil,omitempty" name:"ConcurrencyLimit"`
+
+	// <p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p>
+	HolidaySetting *HolidaySetting `json:"HolidaySetting,omitnil,omitempty" name:"HolidaySetting"`
 }
 
 func (r *CreateAutoCalloutTaskRequest) ToJsonString() string {
@@ -1892,6 +1898,7 @@ func (r *CreateAutoCalloutTaskRequest) FromJsonString(s string) error {
 	delete(f, "AvailableWorkTimeConfig")
 	delete(f, "TriggerStrategy")
 	delete(f, "ConcurrencyLimit")
+	delete(f, "HolidaySetting")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAutoCalloutTaskRequest has unknown keys!", "")
 	}
@@ -2940,6 +2947,14 @@ func (r *CreateUserSigResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *CreateUserSigResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type DateRange struct {
+	// <p>开始日期（包含）</p>
+	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
+
+	// <p>结束日期（包含）</p>
+	EndDate *string `json:"EndDate,omitnil,omitempty" name:"EndDate"`
 }
 
 // Predefined struct for user
@@ -6645,6 +6660,23 @@ type HeaderParams struct {
 
 
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type HolidaySetting struct {
+	// <p>节假日国家，支持下面18个国家和地区。此参数不支持中国大陆，中国大陆节假日直接使用（AvailableWorkTimeConfig参数）。</p><p>枚举值：</p><ul><li>VN： 越南</li><li>SG： 新加坡</li><li>NG： 尼日利亚</li><li>HK： 中国香港</li><li>KR： 韩国</li><li>PT： 葡萄牙</li><li>TH： 泰国</li><li>ID： 印尼</li><li>SA： 沙特阿拉伯</li><li>MO： 中国澳门</li><li>MX： 墨西哥</li><li>ES： 西班牙</li><li>MY： 马来西亚</li><li>PH： 菲律宾</li><li>EG： 埃及</li><li>JP： 日本</li><li>BR： 巴西</li></ul>
+	Country *string `json:"Country,omitnil,omitempty" name:"Country"`
+
+	// <p>节假日策略</p><p>枚举值：</p><ul><li>asIs： 不区分节假日，节假日按普通工作时段判断（默认）</li><li>skip： 节假日整天不工作 / 不外呼</li><li>custom： 自定义节假日外呼时段，改用HolidayTimeRanges这套独立时段</li></ul>
+	Policy *string `json:"Policy,omitnil,omitempty" name:"Policy"`
+
+	// <p>节假日专用时段，仅 policy=custom 生效，最多 10 段</p>
+	HolidayTimeRanges []*TimeRange `json:"HolidayTimeRanges,omitnil,omitempty" name:"HolidayTimeRanges"`
+
+	// <p>是否启用自定义节假日</p>
+	CustomHolidayEnabled *bool `json:"CustomHolidayEnabled,omitnil,omitempty" name:"CustomHolidayEnabled"`
+
+	// <p>自定义节假日日期区间（含首尾），格式 2006-01-02，最多 50 段</p>
+	CustomHolidays []*DateRange `json:"CustomHolidays,omitnil,omitempty" name:"CustomHolidays"`
 }
 
 type HttpCallbackConfig struct {

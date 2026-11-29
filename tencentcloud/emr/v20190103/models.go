@@ -213,6 +213,91 @@ func (r *AddNodeResourceConfigResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type AddShellScriptTaskRequestParams struct {
+	// <p>集群实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>执行脚本的节点UUID列表</p>
+	HostUUIDList []*string `json:"HostUUIDList,omitnil,omitempty" name:"HostUUIDList"`
+
+	// <p>任务名</p>
+	CustomTaskName *string `json:"CustomTaskName,omitnil,omitempty" name:"CustomTaskName"`
+
+	// <p>脚本描述信息</p>
+	ShellFileList []*PreExecuteFileSettings `json:"ShellFileList,omitnil,omitempty" name:"ShellFileList"`
+
+	// <p>单节点的任务超时时间</p>
+	TimeOut *int64 `json:"TimeOut,omitnil,omitempty" name:"TimeOut"`
+}
+
+type AddShellScriptTaskRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集群实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>执行脚本的节点UUID列表</p>
+	HostUUIDList []*string `json:"HostUUIDList,omitnil,omitempty" name:"HostUUIDList"`
+
+	// <p>任务名</p>
+	CustomTaskName *string `json:"CustomTaskName,omitnil,omitempty" name:"CustomTaskName"`
+
+	// <p>脚本描述信息</p>
+	ShellFileList []*PreExecuteFileSettings `json:"ShellFileList,omitnil,omitempty" name:"ShellFileList"`
+
+	// <p>单节点的任务超时时间</p>
+	TimeOut *int64 `json:"TimeOut,omitnil,omitempty" name:"TimeOut"`
+}
+
+func (r *AddShellScriptTaskRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddShellScriptTaskRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "InstanceId")
+	delete(f, "HostUUIDList")
+	delete(f, "CustomTaskName")
+	delete(f, "ShellFileList")
+	delete(f, "TimeOut")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddShellScriptTaskRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type AddShellScriptTaskResponseParams struct {
+	// <p>流程ID</p>
+	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type AddShellScriptTaskResponse struct {
+	*tchttp.BaseResponse
+	Response *AddShellScriptTaskResponseParams `json:"Response"`
+}
+
+func (r *AddShellScriptTaskResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddShellScriptTaskResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type AddUsersForUserManagerRequestParams struct {
 	// 集群字符串ID
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
@@ -1203,6 +1288,9 @@ type ComputeResourceAdvanceParams struct {
 
 	// <p>加入节点池的模式</p><p>枚举值：</p><ul><li>Inherit： 从节点池继承配置</li><li>OnlyJoin： 仅加入节点池，不继承配置</li></ul><p>默认值：Inherit</p>
 	NodePoolJoinMode *string `json:"NodePoolJoinMode,omitnil,omitempty" name:"NodePoolJoinMode"`
+
+	// <p>SSH密钥ID</p>
+	PublicKeyId *string `json:"PublicKeyId,omitnil,omitempty" name:"PublicKeyId"`
 }
 
 type ConfSubContext struct {
@@ -5933,52 +6021,50 @@ func (r *DescribeMetaDBInfoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeNodeDataDisksRequestParams struct {
-	// EMR集群实例ID
+	// <p>EMR集群实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 节点CVM实例Id列表
+	// <p>节点CVM实例Id列表</p>
 	CvmInstanceIds []*string `json:"CvmInstanceIds,omitnil,omitempty" name:"CvmInstanceIds"`
 
-	// 查询云盘的过滤条件
+	// <p>查询云盘的过滤条件</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 模糊搜索
+	// <p>模糊搜索</p>
 	InnerSearch *string `json:"InnerSearch,omitnil,omitempty" name:"InnerSearch"`
 
-	// 每页返回数量，默认值为100，最大值为100。
+	// <p>每页返回数量，默认值为100，最大值为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 数据偏移值
+	// <p>数据偏移值</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 场景值：
-	// ModifyDiskExtraPerformance ：调整数据盘额外性能
+	// <p>场景值：<br>ModifyDiskExtraPerformance ：调整数据盘额外性能</p>
 	Scene *string `json:"Scene,omitnil,omitempty" name:"Scene"`
 }
 
 type DescribeNodeDataDisksRequest struct {
 	*tchttp.BaseRequest
 	
-	// EMR集群实例ID
+	// <p>EMR集群实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 节点CVM实例Id列表
+	// <p>节点CVM实例Id列表</p>
 	CvmInstanceIds []*string `json:"CvmInstanceIds,omitnil,omitempty" name:"CvmInstanceIds"`
 
-	// 查询云盘的过滤条件
+	// <p>查询云盘的过滤条件</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 模糊搜索
+	// <p>模糊搜索</p>
 	InnerSearch *string `json:"InnerSearch,omitnil,omitempty" name:"InnerSearch"`
 
-	// 每页返回数量，默认值为100，最大值为100。
+	// <p>每页返回数量，默认值为100，最大值为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 数据偏移值
+	// <p>数据偏移值</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 场景值：
-	// ModifyDiskExtraPerformance ：调整数据盘额外性能
+	// <p>场景值：<br>ModifyDiskExtraPerformance ：调整数据盘额外性能</p>
 	Scene *string `json:"Scene,omitnil,omitempty" name:"Scene"`
 }
 
@@ -6009,18 +6095,21 @@ func (r *DescribeNodeDataDisksRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeNodeDataDisksResponseParams struct {
-	// 总数量
+	// <p>总数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 云盘列表
+	// <p>云盘列表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CBSList []*CBSInstance `json:"CBSList,omitnil,omitempty" name:"CBSList"`
 
-	// 云盘最大容量
+	// <p>云盘最大容量</p>
 	MaxSize *uint64 `json:"MaxSize,omitnil,omitempty" name:"MaxSize"`
 
-	// 云硬盘最大额外性能值
+	// <p>云硬盘最大额外性能值</p>
 	MaxThroughputPerformance *int64 `json:"MaxThroughputPerformance,omitnil,omitempty" name:"MaxThroughputPerformance"`
+
+	// <p>云硬盘可调整额外性能的范围</p>
+	ExtraPerformanceRange []*int64 `json:"ExtraPerformanceRange,omitnil,omitempty" name:"ExtraPerformanceRange"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -6044,51 +6133,57 @@ func (r *DescribeNodeDataDisksResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeNodeResourceConfigFastRequestParams struct {
-	// 集群实例Id
+	// <p>集群实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 节点类型 CORE TASK ROUTER ALL
+	// <p>节点类型 CORE TASK ROUTER ALL</p>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// 计费类型
+	// <p>计费类型</p>
 	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// 可用区ID
+	// <p>可用区ID</p>
 	ZoneId *int64 `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// 类型为ComputeResource和EMR以及默认，默认为EMR
+	// <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
 	ResourceBaseType *string `json:"ResourceBaseType,omitnil,omitempty" name:"ResourceBaseType"`
 
-	// 计算资源id
+	// <p>计算资源id</p>
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
 
-	// 硬件类型
+	// <p>硬件类型</p>
 	HardwareResourceType *string `json:"HardwareResourceType,omitnil,omitempty" name:"HardwareResourceType"`
+
+	// <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 }
 
 type DescribeNodeResourceConfigFastRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群实例Id
+	// <p>集群实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 节点类型 CORE TASK ROUTER ALL
+	// <p>节点类型 CORE TASK ROUTER ALL</p>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// 计费类型
+	// <p>计费类型</p>
 	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// 可用区ID
+	// <p>可用区ID</p>
 	ZoneId *int64 `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// 类型为ComputeResource和EMR以及默认，默认为EMR
+	// <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
 	ResourceBaseType *string `json:"ResourceBaseType,omitnil,omitempty" name:"ResourceBaseType"`
 
-	// 计算资源id
+	// <p>计算资源id</p>
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
 
-	// 硬件类型
+	// <p>硬件类型</p>
 	HardwareResourceType *string `json:"HardwareResourceType,omitnil,omitempty" name:"HardwareResourceType"`
+
+	// <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 }
 
 func (r *DescribeNodeResourceConfigFastRequest) ToJsonString() string {
@@ -6110,6 +6205,7 @@ func (r *DescribeNodeResourceConfigFastRequest) FromJsonString(s string) error {
 	delete(f, "ResourceBaseType")
 	delete(f, "ComputeResourceId")
 	delete(f, "HardwareResourceType")
+	delete(f, "NodeType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeNodeResourceConfigFastRequest has unknown keys!", "")
 	}
@@ -6118,7 +6214,7 @@ func (r *DescribeNodeResourceConfigFastRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeNodeResourceConfigFastResponseParams struct {
-	// DescribeResourceConfig接口返回值
+	// <p>DescribeResourceConfig接口返回值</p>
 	Data []*DescribeResourceConfig `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -6182,6 +6278,9 @@ type DescribeNodeSpecRequestParams struct {
 
 	// <p>计算资源id</p>
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
+
+	// <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+	NativeNodeType *string `json:"NativeNodeType,omitnil,omitempty" name:"NativeNodeType"`
 }
 
 type DescribeNodeSpecRequest struct {
@@ -6210,6 +6309,9 @@ type DescribeNodeSpecRequest struct {
 
 	// <p>计算资源id</p>
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
+
+	// <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+	NativeNodeType *string `json:"NativeNodeType,omitnil,omitempty" name:"NativeNodeType"`
 }
 
 func (r *DescribeNodeSpecRequest) ToJsonString() string {
@@ -6232,6 +6334,7 @@ func (r *DescribeNodeSpecRequest) FromJsonString(s string) error {
 	delete(f, "SceneName")
 	delete(f, "ResourceBaseType")
 	delete(f, "ComputeResourceId")
+	delete(f, "NativeNodeType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeNodeSpecRequest has unknown keys!", "")
 	}
@@ -12115,6 +12218,30 @@ type NodeHardwareInfo struct {
 
 	// <p>所在节点组名称</p>
 	NodeGroupName *string `json:"NodeGroupName,omitnil,omitempty" name:"NodeGroupName"`
+
+	// <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
+
+	// <p>镜像ID</p>
+	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>镜像名称</p>
+	ImageName *string `json:"ImageName,omitnil,omitempty" name:"ImageName"`
+
+	// <p>驱动版本</p>
+	GpuDriverVersion *string `json:"GpuDriverVersion,omitnil,omitempty" name:"GpuDriverVersion"`
+
+	// <p>CUDA版本</p>
+	CUDAVersion *string `json:"CUDAVersion,omitnil,omitempty" name:"CUDAVersion"`
+
+	// <p>CUDNN版本</p>
+	CUDNNVersion *string `json:"CUDNNVersion,omitnil,omitempty" name:"CUDNNVersion"`
+
+	// <p>实例规格</p>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>是否已安装EMR Agent</p>
+	AgentInstalled *bool `json:"AgentInstalled,omitnil,omitempty" name:"AgentInstalled"`
 }
 
 type NodeMark struct {
@@ -13047,43 +13174,43 @@ type PreExecuteFileSetting struct {
 }
 
 type PreExecuteFileSettings struct {
-	// 脚本在COS上路径，已废弃
+	// <p>脚本在COS上路径，已废弃</p>
 	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
 
-	// 执行脚本参数
+	// <p>执行脚本参数</p>
 	Args []*string `json:"Args,omitnil,omitempty" name:"Args"`
 
-	// COS的Bucket名称，已废弃
+	// <p>COS的Bucket名称，已废弃</p>
 	Bucket *string `json:"Bucket,omitnil,omitempty" name:"Bucket"`
 
-	// COS的Region名称，已废弃
+	// <p>COS的Region名称，已废弃</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// COS的Domain数据，已废弃
+	// <p>COS的Domain数据，已废弃</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 执行顺序
+	// <p>执行顺序</p>
 	RunOrder *int64 `json:"RunOrder,omitnil,omitempty" name:"RunOrder"`
 
-	// resourceAfter 或 clusterAfter
+	// <p>resourceAfter 或 clusterAfter</p>
 	WhenRun *string `json:"WhenRun,omitnil,omitempty" name:"WhenRun"`
 
-	// 脚本文件名，已废弃
+	// <p>脚本文件名，已废弃</p>
 	CosFileName *string `json:"CosFileName,omitnil,omitempty" name:"CosFileName"`
 
-	// 脚本的cos地址
+	// <p>脚本的cos地址</p>
 	CosFileURI *string `json:"CosFileURI,omitnil,omitempty" name:"CosFileURI"`
 
-	// cos的SecretId
+	// <p>cos的SecretId</p>
 	CosSecretId *string `json:"CosSecretId,omitnil,omitempty" name:"CosSecretId"`
 
-	// Cos的SecretKey
+	// <p>Cos的SecretKey</p>
 	CosSecretKey *string `json:"CosSecretKey,omitnil,omitempty" name:"CosSecretKey"`
 
-	// cos的appid，已废弃
+	// <p>cos的appid，已废弃</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 }
 
@@ -13094,6 +13221,14 @@ type PrePaySetting struct {
 	// 时间
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Period *Period `json:"Period,omitnil,omitempty" name:"Period"`
+}
+
+type PreScaleInScriptConfig struct {
+	// <p>缩容前脚本来源。取值：Custom 使用调用方传入的自定义脚本；Inherit 继承节点组配置的缩容前脚本（默认，空字符串按 Inherit 处理）。</p>
+	ScriptType *string `json:"ScriptType,omitnil,omitempty" name:"ScriptType"`
+
+	// <p>Base64 编码的缩容前脚本内容。ScriptType 为 Custom 时必填，解码后大小不超过 16KB；Inherit 模式下忽略。</p>
+	Script *string `json:"Script,omitnil,omitempty" name:"Script"`
 }
 
 type PreferredSchedulingTerm struct {
@@ -14190,6 +14325,9 @@ type ScaleOutInstanceRequestParams struct {
 
 	// <p>分区置放群组分区</p>
 	PartitionNumber *int64 `json:"PartitionNumber,omitnil,omitempty" name:"PartitionNumber"`
+
+	// <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 }
 
 type ScaleOutInstanceRequest struct {
@@ -14290,6 +14428,9 @@ type ScaleOutInstanceRequest struct {
 
 	// <p>分区置放群组分区</p>
 	PartitionNumber *int64 `json:"PartitionNumber,omitnil,omitempty" name:"PartitionNumber"`
+
+	// <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 }
 
 func (r *ScaleOutInstanceRequest) ToJsonString() string {
@@ -14336,6 +14477,7 @@ func (r *ScaleOutInstanceRequest) FromJsonString(s string) error {
 	delete(f, "NodeMarks")
 	delete(f, "WarehouseName")
 	delete(f, "PartitionNumber")
+	delete(f, "NodeType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ScaleOutInstanceRequest has unknown keys!", "")
 	}
@@ -15210,51 +15352,45 @@ type TaskSettings struct {
 
 // Predefined struct for user
 type TerminateClusterNodesRequestParams struct {
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 销毁资源列表
+	// <p>销毁资源列表</p>
 	CvmInstanceIds []*string `json:"CvmInstanceIds,omitnil,omitempty" name:"CvmInstanceIds"`
 
-	// 销毁节点类型取值范围：
-	//   <li>MASTER</li>
-	//   <li>TASK</li>
-	//   <li>CORE</li>
-	//   <li>ROUTER</li>
+	// <p>销毁节点类型取值范围：<br>  <li>MASTER</li><br>  <li>TASK</li><br>  <li>CORE</li><br>  <li>ROUTER</li></p>
 	NodeFlag *string `json:"NodeFlag,omitnil,omitempty" name:"NodeFlag"`
 
-	// 优雅缩容开关
-	//   <li>true:开启</li>
-	//   <li>false:不开启</li>
+	// <p>优雅缩容开关<br>  <li>true:开启</li><br>  <li>false:不开启</li></p>
 	GraceDownFlag *bool `json:"GraceDownFlag,omitnil,omitempty" name:"GraceDownFlag"`
 
-	// 优雅缩容等待时间,时间范围60到1800  单位秒
+	// <p>优雅缩容等待时间,时间范围60到1800  单位秒</p>
 	GraceDownTime *int64 `json:"GraceDownTime,omitnil,omitempty" name:"GraceDownTime"`
+
+	// <p>节点缩容前脚本</p>
+	PreScaleInScriptConfig *PreScaleInScriptConfig `json:"PreScaleInScriptConfig,omitnil,omitempty" name:"PreScaleInScriptConfig"`
 }
 
 type TerminateClusterNodesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 销毁资源列表
+	// <p>销毁资源列表</p>
 	CvmInstanceIds []*string `json:"CvmInstanceIds,omitnil,omitempty" name:"CvmInstanceIds"`
 
-	// 销毁节点类型取值范围：
-	//   <li>MASTER</li>
-	//   <li>TASK</li>
-	//   <li>CORE</li>
-	//   <li>ROUTER</li>
+	// <p>销毁节点类型取值范围：<br>  <li>MASTER</li><br>  <li>TASK</li><br>  <li>CORE</li><br>  <li>ROUTER</li></p>
 	NodeFlag *string `json:"NodeFlag,omitnil,omitempty" name:"NodeFlag"`
 
-	// 优雅缩容开关
-	//   <li>true:开启</li>
-	//   <li>false:不开启</li>
+	// <p>优雅缩容开关<br>  <li>true:开启</li><br>  <li>false:不开启</li></p>
 	GraceDownFlag *bool `json:"GraceDownFlag,omitnil,omitempty" name:"GraceDownFlag"`
 
-	// 优雅缩容等待时间,时间范围60到1800  单位秒
+	// <p>优雅缩容等待时间,时间范围60到1800  单位秒</p>
 	GraceDownTime *int64 `json:"GraceDownTime,omitnil,omitempty" name:"GraceDownTime"`
+
+	// <p>节点缩容前脚本</p>
+	PreScaleInScriptConfig *PreScaleInScriptConfig `json:"PreScaleInScriptConfig,omitnil,omitempty" name:"PreScaleInScriptConfig"`
 }
 
 func (r *TerminateClusterNodesRequest) ToJsonString() string {
@@ -15274,6 +15410,7 @@ func (r *TerminateClusterNodesRequest) FromJsonString(s string) error {
 	delete(f, "NodeFlag")
 	delete(f, "GraceDownFlag")
 	delete(f, "GraceDownTime")
+	delete(f, "PreScaleInScriptConfig")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "TerminateClusterNodesRequest has unknown keys!", "")
 	}
@@ -15282,7 +15419,7 @@ func (r *TerminateClusterNodesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type TerminateClusterNodesResponseParams struct {
-	// 缩容流程ID。
+	// <p>缩容流程ID。</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

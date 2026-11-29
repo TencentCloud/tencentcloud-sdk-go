@@ -1307,6 +1307,12 @@ type DeviceBaseInfo struct {
 
 	// <p>可接入地域列表。</p>
 	AllowedRegions []*string `json:"AllowedRegions,omitnil,omitempty" name:"AllowedRegions"`
+
+	// <p>设备生效的可接入自有网关集群 ID 列表（已按「分组优先」计算）</p>
+	AllowedClusterIds []*string `json:"AllowedClusterIds,omitnil,omitempty" name:"AllowedClusterIds"`
+
+	// <p>生效配置来源：Device=设备自身配置；Group=所属分组配置；非客户自有网关设备为空串</p>
+	AccessClustersSource *string `json:"AccessClustersSource,omitnil,omitempty" name:"AccessClustersSource"`
 }
 
 type DeviceDetails struct {
@@ -1579,6 +1585,12 @@ type GatewayClusterInfo struct {
 
 	// <p>网关列表。</p>
 	GatewayList []*GatewayInfo `json:"GatewayList,omitnil,omitempty" name:"GatewayList"`
+
+	// <p>集群是否被禁用0：正常，1:禁用</p>
+	ManualIsolated *uint64 `json:"ManualIsolated,omitnil,omitempty" name:"ManualIsolated"`
+
+	// <p>集群是否可用</p><p>枚举值：</p><ul><li>0： 可用</li><li>1： 不可用</li></ul>
+	Available *uint64 `json:"Available,omitnil,omitempty" name:"Available"`
 }
 
 type GatewayInfo struct {
@@ -4085,23 +4097,29 @@ func (r *GroupDeleteDeviceResponse) FromJsonString(s string) error {
 }
 
 type GroupInfo struct {
-	// 分组ID
+	// <p>分组ID</p>
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 
-	// 分组名
+	// <p>分组名</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 分组创建的时间，单位：ms	
+	// <p>分组创建的时间，单位：ms</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 分组更新的时间，单位：ms	
+	// <p>分组更新的时间，单位：ms</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 分组描述
+	// <p>分组描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 分组中的设备数量
+	// <p>分组中的设备数量</p>
 	DeviceNum *int64 `json:"DeviceNum,omitnil,omitempty" name:"DeviceNum"`
+
+	// <p>分组是否已配置可接入集群。</p><p>枚举值：</p><ul><li>0： 未配置</li><li>1： 已配置</li></ul><p>「未配置」与「已配置为空」两种状态下 AllowedClusterIds 均为空列表，需以本字段区分</p>
+	AccessClustersConfigured *uint64 `json:"AccessClustersConfigured,omitnil,omitempty" name:"AccessClustersConfigured"`
+
+	// <p>分组配置的可接入自有网关集群 ID 列表；未配置或已配置为空均返回空列表</p>
+	AllowedClusterIds []*string `json:"AllowedClusterIds,omitnil,omitempty" name:"AllowedClusterIds"`
 }
 
 type Hardware struct {

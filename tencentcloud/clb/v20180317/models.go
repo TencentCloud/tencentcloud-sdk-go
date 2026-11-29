@@ -1175,7 +1175,7 @@ type ChatCompletionsRequestParams struct {
 	// <p>模型路由实例ID</p>
 	ModelRouterId *string `json:"ModelRouterId,omitnil,omitempty" name:"ModelRouterId"`
 
-	// <p>请求路径</p><p>默认值：/v1/chat/completions</p>
+	// <p>请求路径</p><p>默认值：/v1/chat/completions</p><p>新增 /v1/realtime：通过实例 HTTPS 端点建立 WSS 连接完成单轮调试。此时需要提供 ModelRouterId、Model 和与实例关联的 ApiKey；ChatContent 与音频附件不能同时为空。最多一个 Type=audio 附件，Data 为 PCM WAV 纯 Base64（非 data URL），原始文件不超过 5 MiB，时长大于 0 且不超过 10 秒。返回文本/转写及可选 ChatResponseAudio。</p>
 	RequestPath *string `json:"RequestPath,omitnil,omitempty" name:"RequestPath"`
 }
 
@@ -1197,7 +1197,7 @@ type ChatCompletionsRequest struct {
 	// <p>模型路由实例ID</p>
 	ModelRouterId *string `json:"ModelRouterId,omitnil,omitempty" name:"ModelRouterId"`
 
-	// <p>请求路径</p><p>默认值：/v1/chat/completions</p>
+	// <p>请求路径</p><p>默认值：/v1/chat/completions</p><p>新增 /v1/realtime：通过实例 HTTPS 端点建立 WSS 连接完成单轮调试。此时需要提供 ModelRouterId、Model 和与实例关联的 ApiKey；ChatContent 与音频附件不能同时为空。最多一个 Type=audio 附件，Data 为 PCM WAV 纯 Base64（非 data URL），原始文件不超过 5 MiB，时长大于 0 且不超过 10 秒。返回文本/转写及可选 ChatResponseAudio。</p>
 	RequestPath *string `json:"RequestPath,omitnil,omitempty" name:"RequestPath"`
 }
 
@@ -1232,6 +1232,9 @@ type ChatCompletionsResponseParams struct {
 
 	// <p>聊天请求发送过程中的失败信息</p>
 	ErrorInChat *string `json:"ErrorInChat,omitnil,omitempty" name:"ErrorInChat"`
+
+	// <p>Realtime 单轮调试返回的音频，内容为 PCM WAV 文件的纯 Base64 字符串，不带 data URL 前缀。</p><p>仅 RequestPath=/v1/realtime 且产生音频时返回；无音频或普通聊天请求时省略此字段。文本或转写内容通过 ChatResponseMessage 返回。</p>
+	ChatResponseAudio *string `json:"ChatResponseAudio,omitnil,omitempty" name:"ChatResponseAudio"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -14496,10 +14499,10 @@ type MultiCertInfo struct {
 }
 
 type MultiModalityAttachments struct {
-	// <p>base64 url编码的文件内容</p>
+	// <p>附件文件内容。image、pdf、video 使用完整 Base64 data URL；audio 使用 PCM WAV 文件的纯 Base64 字符串，不带 data URL 前缀。</p><p>audio 仅用于 /v1/realtime；原始 WAV 文件不超过 5 MiB，音频时长大于 0 且不超过 10 秒。</p>
 	Data *string `json:"Data,omitnil,omitempty" name:"Data"`
 
-	// <p>附件类型</p><p>枚举值：</p><ul><li>image： 图像</li><li>pdf： pdf（文件）</li><li>video： 视频</li></ul>
+	// <p>附件类型</p><p>枚举值：</p><ul><li>image： 图像</li><li>pdf： pdf（文件）</li><li>video： 视频</li><li>audio： 音频，仅用于 RequestPath=/v1/realtime，Data 为 PCM WAV 纯 Base64</li></ul>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
 

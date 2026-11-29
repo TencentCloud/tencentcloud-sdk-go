@@ -6907,6 +6907,14 @@ type PresetLayoutConfig struct {
 	PlaceImageId *uint64 `json:"PlaceImageId,omitnil,omitempty" name:"PlaceImageId"`
 }
 
+type PreviewVoiceItem struct {
+	// <p>音色id</p>
+	VoiceId *string `json:"VoiceId,omitnil,omitempty" name:"VoiceId"`
+
+	// <p>试听音频url</p>
+	PreviewAudio *string `json:"PreviewAudio,omitnil,omitempty" name:"PreviewAudio"`
+}
+
 type PronunciationDict struct {
 	// <p>需要纠正发音的词语，同一请求中若有重复词语，以最后一条为准。</p>
 	Word *string `json:"Word,omitnil,omitempty" name:"Word"`
@@ -10629,6 +10637,98 @@ type VoiceConversationVisionConfig struct {
 
 	// <p>第三方云存储归档配置。配置后，后台将从 SDK 收到的 I 帧自动上传至指定云存储桶进行持久化保存。</p>
 	CloudStorage *CloudStorage `json:"CloudStorage,omitnil,omitempty" name:"CloudStorage"`
+}
+
+// Predefined struct for user
+type VoiceDesignRequestParams struct {
+	// <p>TRTC的SdkAppId</p>
+	SdkAppId *uint64 `json:"SdkAppId,omitnil,omitempty" name:"SdkAppId"`
+
+	// <p>音色名字</p>
+	VoiceName *string `json:"VoiceName,omitnil,omitempty" name:"VoiceName"`
+
+	// <p>音色描述</p>
+	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
+
+	// <p>试听文本</p>
+	PreviewText *string `json:"PreviewText,omitnil,omitempty" name:"PreviewText"`
+
+	// <p>音色设计模型，目前仅支持flow_01_ex，请传入flow_01_ex</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>拓展参数</p>
+	ExtraParams *string `json:"ExtraParams,omitnil,omitempty" name:"ExtraParams"`
+}
+
+type VoiceDesignRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TRTC的SdkAppId</p>
+	SdkAppId *uint64 `json:"SdkAppId,omitnil,omitempty" name:"SdkAppId"`
+
+	// <p>音色名字</p>
+	VoiceName *string `json:"VoiceName,omitnil,omitempty" name:"VoiceName"`
+
+	// <p>音色描述</p>
+	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
+
+	// <p>试听文本</p>
+	PreviewText *string `json:"PreviewText,omitnil,omitempty" name:"PreviewText"`
+
+	// <p>音色设计模型，目前仅支持flow_01_ex，请传入flow_01_ex</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>拓展参数</p>
+	ExtraParams *string `json:"ExtraParams,omitnil,omitempty" name:"ExtraParams"`
+}
+
+func (r *VoiceDesignRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *VoiceDesignRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SdkAppId")
+	delete(f, "VoiceName")
+	delete(f, "Prompt")
+	delete(f, "PreviewText")
+	delete(f, "Model")
+	delete(f, "ExtraParams")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "VoiceDesignRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type VoiceDesignResponseParams struct {
+	// <p>音色预览</p>
+	PreviewVoices []*PreviewVoiceItem `json:"PreviewVoices,omitnil,omitempty" name:"PreviewVoices"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type VoiceDesignResponse struct {
+	*tchttp.BaseResponse
+	Response *VoiceDesignResponseParams `json:"Response"`
+}
+
+func (r *VoiceDesignResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *VoiceDesignResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 type VoicePrint struct {
