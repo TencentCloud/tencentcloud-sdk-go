@@ -88,6 +88,78 @@ func (r *BlockProjectResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type CancelDeploymentRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>部署 ID。只能取消 Pending 或 Process 状态的部署</p>
+	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
+}
+
+type CancelDeploymentRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>部署 ID。只能取消 Pending 或 Process 状态的部署</p>
+	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
+}
+
+func (r *CancelDeploymentRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CancelDeploymentRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "ProjectId")
+	delete(f, "DeploymentId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CancelDeploymentRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CancelDeploymentResponseParams struct {
+	// <p>已取消的部署 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CancelDeploymentResponse struct {
+	*tchttp.BaseResponse
+	Response *CancelDeploymentResponseParams `json:"Response"`
+}
+
+func (r *CancelDeploymentResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CancelDeploymentResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type CosCredentials struct {
 	// <p>临时 SecretId</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -305,6 +377,9 @@ type CreateProjectRequestParams struct {
 
 	// <p>Coding 项目 ID。Provider 为 Coding 时使用</p>
 	CodingProjectId *int64 `json:"CodingProjectId,omitnil,omitempty" name:"CodingProjectId"`
+
+	// <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+	BuildMachine *string `json:"BuildMachine,omitnil,omitempty" name:"BuildMachine"`
 }
 
 type CreateProjectRequest struct {
@@ -369,6 +444,9 @@ type CreateProjectRequest struct {
 
 	// <p>Coding 项目 ID。Provider 为 Coding 时使用</p>
 	CodingProjectId *int64 `json:"CodingProjectId,omitnil,omitempty" name:"CodingProjectId"`
+
+	// <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+	BuildMachine *string `json:"BuildMachine,omitnil,omitempty" name:"BuildMachine"`
 }
 
 func (r *CreateProjectRequest) ToJsonString() string {
@@ -403,6 +481,7 @@ func (r *CreateProjectRequest) FromJsonString(s string) error {
 	delete(f, "EnvVars")
 	delete(f, "Namespace")
 	delete(f, "CodingProjectId")
+	delete(f, "BuildMachine")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateProjectRequest has unknown keys!", "")
 	}
@@ -432,6 +511,97 @@ func (r *CreateProjectResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateProjectResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateTenantTokenRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Token 名称，1 到 128 个字符</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>租户 ID，最长 64 个字符。子 Token 只能访问用同一 TenantId 创建的项目</p>
+	TenantId *string `json:"TenantId,omitnil,omitempty" name:"TenantId"`
+
+	// <p>有效期，从签发时起算</p><p>取值范围：[10, 315360000]</p><p>单位：秒</p>
+	Expired *int64 `json:"Expired,omitnil,omitempty" name:"Expired"`
+}
+
+type CreateTenantTokenRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Token 名称，1 到 128 个字符</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>租户 ID，最长 64 个字符。子 Token 只能访问用同一 TenantId 创建的项目</p>
+	TenantId *string `json:"TenantId,omitnil,omitempty" name:"TenantId"`
+
+	// <p>有效期，从签发时起算</p><p>取值范围：[10, 315360000]</p><p>单位：秒</p>
+	Expired *int64 `json:"Expired,omitnil,omitempty" name:"Expired"`
+}
+
+func (r *CreateTenantTokenRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateTenantTokenRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "Name")
+	delete(f, "TenantId")
+	delete(f, "Expired")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateTenantTokenRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateTenantTokenResponseParams struct {
+	// <p>签发的子 Token</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TokenData *TenantTokenData `json:"TokenData,omitnil,omitempty" name:"TokenData"`
+
+	// <p>账号 AppId</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AppId *int64 `json:"AppId,omitnil,omitempty" name:"AppId"`
+
+	// <p>主账号 Uin</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// <p>调用方子账号 Uin</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SubAccountUin *string `json:"SubAccountUin,omitnil,omitempty" name:"SubAccountUin"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateTenantTokenResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateTenantTokenResponseParams `json:"Response"`
+}
+
+func (r *CreateTenantTokenResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateTenantTokenResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -732,6 +902,78 @@ func (r *DeleteProjectResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteProjectResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteTokensRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>要删除的 Token ID 列表</p>
+	TokenIds []*string `json:"TokenIds,omitnil,omitempty" name:"TokenIds"`
+
+	// <p>租户 ID。传了就作废该租户下的全部子 Token</p>
+	TenantId *string `json:"TenantId,omitnil,omitempty" name:"TenantId"`
+}
+
+type DeleteTokensRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>要删除的 Token ID 列表</p>
+	TokenIds []*string `json:"TokenIds,omitnil,omitempty" name:"TokenIds"`
+
+	// <p>租户 ID。传了就作废该租户下的全部子 Token</p>
+	TenantId *string `json:"TenantId,omitnil,omitempty" name:"TenantId"`
+}
+
+func (r *DeleteTokensRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteTokensRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "TokenIds")
+	delete(f, "TenantId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteTokensRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteTokensResponseParams struct {
+	// <p>删除的 Token 数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DeleteCount *int64 `json:"DeleteCount,omitnil,omitempty" name:"DeleteCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteTokensResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteTokensResponseParams `json:"Response"`
+}
+
+func (r *DeleteTokensResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteTokensResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -1678,6 +1920,9 @@ type ModifyProjectRequestParams struct {
 
 	// <p>Node.js 版本</p>
 	NodeJsVersion *string `json:"NodeJsVersion,omitnil,omitempty" name:"NodeJsVersion"`
+
+	// <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+	BuildMachine *string `json:"BuildMachine,omitnil,omitempty" name:"BuildMachine"`
 }
 
 type ModifyProjectRequest struct {
@@ -1712,6 +1957,9 @@ type ModifyProjectRequest struct {
 
 	// <p>Node.js 版本</p>
 	NodeJsVersion *string `json:"NodeJsVersion,omitnil,omitempty" name:"NodeJsVersion"`
+
+	// <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+	BuildMachine *string `json:"BuildMachine,omitnil,omitempty" name:"BuildMachine"`
 }
 
 func (r *ModifyProjectRequest) ToJsonString() string {
@@ -1736,6 +1984,7 @@ func (r *ModifyProjectRequest) FromJsonString(s string) error {
 	delete(f, "Framework")
 	delete(f, "CoverUrl")
 	delete(f, "NodeJsVersion")
+	delete(f, "BuildMachine")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyProjectRequest has unknown keys!", "")
 	}
@@ -2074,10 +2323,112 @@ type Regions struct {
 	Overseas []*string `json:"Overseas,omitnil,omitempty" name:"Overseas"`
 }
 
+// Predefined struct for user
+type RevertDeploymentRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>目标部署 ID。必须是 Env 为 Production、Status 为 Success 的部署</p>
+	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
+}
+
+type RevertDeploymentRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>目标部署 ID。必须是 Env 为 Production、Status 为 Success 的部署</p>
+	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
+}
+
+func (r *RevertDeploymentRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RevertDeploymentRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "ProjectId")
+	delete(f, "DeploymentId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RevertDeploymentRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RevertDeploymentResponseParams struct {
+	// <p>切换后的生产部署 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type RevertDeploymentResponse struct {
+	*tchttp.BaseResponse
+	Response *RevertDeploymentResponseParams `json:"Response"`
+}
+
+func (r *RevertDeploymentResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RevertDeploymentResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type SwitchConfig struct {
 	// <p>on 或 off</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
+}
+
+type TenantTokenData struct {
+	// <p>Token ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TokenId *string `json:"TokenId,omitnil,omitempty" name:"TokenId"`
+
+	// <p>Token 明文。沙箱里的 CLI 用它调 Token 网关</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Token *string `json:"Token,omitnil,omitempty" name:"Token"`
+
+	// <p>Token 名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Token 类型，恒为 tenant</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>最近活跃时间，Unix 秒。从未使用时为空</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Active *int64 `json:"Active,omitnil,omitempty" name:"Active"`
+
+	// <p>过期时间，Unix 秒</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Expired *int64 `json:"Expired,omitnil,omitempty" name:"Expired"`
+
+	// <p>创建时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
 }
 
 type ZoneDomain struct {

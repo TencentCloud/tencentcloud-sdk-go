@@ -2877,6 +2877,7 @@ func NewModifyAgentResponse() (response *ModifyAgentResponse) {
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
 //  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
 func (c *Client) ModifyAgent(request *ModifyAgentRequest) (response *ModifyAgentResponse, err error) {
     return c.ModifyAgentWithContext(context.Background(), request)
 }
@@ -2906,6 +2907,7 @@ func (c *Client) ModifyAgent(request *ModifyAgentRequest) (response *ModifyAgent
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
 //  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
 func (c *Client) ModifyAgentWithContext(ctx context.Context, request *ModifyAgentRequest) (response *ModifyAgentResponse, err error) {
     if request == nil {
         request = NewModifyAgentRequest()

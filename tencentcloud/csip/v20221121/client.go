@@ -17287,6 +17287,174 @@ func (c *Client) DescribeCWPLicenseBindScheduleWithContext(ctx context.Context, 
     return
 }
 
+func NewDescribeCWPMachineAppsRequest() (request *DescribeCWPMachineAppsRequest) {
+    request = &DescribeCWPMachineAppsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineApps")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineAppsResponse() (response *DescribeCWPMachineAppsResponse) {
+    response = &DescribeCWPMachineAppsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineApps
+// 主机资产指纹-软件应用列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineApps(request *DescribeCWPMachineAppsRequest) (response *DescribeCWPMachineAppsResponse, err error) {
+    return c.DescribeCWPMachineAppsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineApps
+// 主机资产指纹-软件应用列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineAppsWithContext(ctx context.Context, request *DescribeCWPMachineAppsRequest) (response *DescribeCWPMachineAppsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineAppsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineApps")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineApps require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineAppsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineCoreModulesRequest() (request *DescribeCWPMachineCoreModulesRequest) {
+    request = &DescribeCWPMachineCoreModulesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineCoreModules")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineCoreModulesResponse() (response *DescribeCWPMachineCoreModulesResponse) {
+    response = &DescribeCWPMachineCoreModulesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineCoreModules
+// 主机资产指纹-内核模块列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineCoreModules(request *DescribeCWPMachineCoreModulesRequest) (response *DescribeCWPMachineCoreModulesResponse, err error) {
+    return c.DescribeCWPMachineCoreModulesWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineCoreModules
+// 主机资产指纹-内核模块列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineCoreModulesWithContext(ctx context.Context, request *DescribeCWPMachineCoreModulesRequest) (response *DescribeCWPMachineCoreModulesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineCoreModulesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineCoreModules")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineCoreModules require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineCoreModulesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineDatabasesRequest() (request *DescribeCWPMachineDatabasesRequest) {
+    request = &DescribeCWPMachineDatabasesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineDatabases")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineDatabasesResponse() (response *DescribeCWPMachineDatabasesResponse) {
+    response = &DescribeCWPMachineDatabasesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineDatabases
+// 主机资产指纹-数据库列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineDatabases(request *DescribeCWPMachineDatabasesRequest) (response *DescribeCWPMachineDatabasesResponse, err error) {
+    return c.DescribeCWPMachineDatabasesWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineDatabases
+// 主机资产指纹-数据库列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineDatabasesWithContext(ctx context.Context, request *DescribeCWPMachineDatabasesRequest) (response *DescribeCWPMachineDatabasesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineDatabasesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineDatabases")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineDatabases require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineDatabasesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCWPMachineDetailRequest() (request *DescribeCWPMachineDetailRequest) {
     request = &DescribeCWPMachineDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -17343,6 +17511,174 @@ func (c *Client) DescribeCWPMachineDetailWithContext(ctx context.Context, reques
     return
 }
 
+func NewDescribeCWPMachineEnvsRequest() (request *DescribeCWPMachineEnvsRequest) {
+    request = &DescribeCWPMachineEnvsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineEnvs")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineEnvsResponse() (response *DescribeCWPMachineEnvsResponse) {
+    response = &DescribeCWPMachineEnvsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineEnvs
+// 主机资产指纹-环境变量列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineEnvs(request *DescribeCWPMachineEnvsRequest) (response *DescribeCWPMachineEnvsResponse, err error) {
+    return c.DescribeCWPMachineEnvsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineEnvs
+// 主机资产指纹-环境变量列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineEnvsWithContext(ctx context.Context, request *DescribeCWPMachineEnvsRequest) (response *DescribeCWPMachineEnvsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineEnvsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineEnvs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineEnvs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineEnvsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineInitServicesRequest() (request *DescribeCWPMachineInitServicesRequest) {
+    request = &DescribeCWPMachineInitServicesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineInitServices")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineInitServicesResponse() (response *DescribeCWPMachineInitServicesResponse) {
+    response = &DescribeCWPMachineInitServicesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineInitServices
+// 主机资产指纹-启动服务列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineInitServices(request *DescribeCWPMachineInitServicesRequest) (response *DescribeCWPMachineInitServicesResponse, err error) {
+    return c.DescribeCWPMachineInitServicesWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineInitServices
+// 主机资产指纹-启动服务列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineInitServicesWithContext(ctx context.Context, request *DescribeCWPMachineInitServicesRequest) (response *DescribeCWPMachineInitServicesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineInitServicesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineInitServices")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineInitServices require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineInitServicesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineJarsRequest() (request *DescribeCWPMachineJarsRequest) {
+    request = &DescribeCWPMachineJarsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineJars")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineJarsResponse() (response *DescribeCWPMachineJarsResponse) {
+    response = &DescribeCWPMachineJarsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineJars
+// 主机资产指纹-Jar包列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineJars(request *DescribeCWPMachineJarsRequest) (response *DescribeCWPMachineJarsResponse, err error) {
+    return c.DescribeCWPMachineJarsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineJars
+// 主机资产指纹-Jar包列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineJarsWithContext(ctx context.Context, request *DescribeCWPMachineJarsRequest) (response *DescribeCWPMachineJarsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineJarsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineJars")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineJars require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineJarsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCWPMachineOsListRequest() (request *DescribeCWPMachineOsListRequest) {
     request = &DescribeCWPMachineOsListRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -17389,6 +17725,556 @@ func (c *Client) DescribeCWPMachineOsListWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewDescribeCWPMachineOsListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachinePlanTasksRequest() (request *DescribeCWPMachinePlanTasksRequest) {
+    request = &DescribeCWPMachinePlanTasksRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachinePlanTasks")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachinePlanTasksResponse() (response *DescribeCWPMachinePlanTasksResponse) {
+    response = &DescribeCWPMachinePlanTasksResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachinePlanTasks
+// 主机资产指纹-计划任务列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachinePlanTasks(request *DescribeCWPMachinePlanTasksRequest) (response *DescribeCWPMachinePlanTasksResponse, err error) {
+    return c.DescribeCWPMachinePlanTasksWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachinePlanTasks
+// 主机资产指纹-计划任务列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachinePlanTasksWithContext(ctx context.Context, request *DescribeCWPMachinePlanTasksRequest) (response *DescribeCWPMachinePlanTasksResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachinePlanTasksRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachinePlanTasks")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachinePlanTasks require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachinePlanTasksResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachinePortsRequest() (request *DescribeCWPMachinePortsRequest) {
+    request = &DescribeCWPMachinePortsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachinePorts")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachinePortsResponse() (response *DescribeCWPMachinePortsResponse) {
+    response = &DescribeCWPMachinePortsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachinePorts
+// 主机资产指纹-端口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachinePorts(request *DescribeCWPMachinePortsRequest) (response *DescribeCWPMachinePortsResponse, err error) {
+    return c.DescribeCWPMachinePortsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachinePorts
+// 主机资产指纹-端口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachinePortsWithContext(ctx context.Context, request *DescribeCWPMachinePortsRequest) (response *DescribeCWPMachinePortsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachinePortsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachinePorts")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachinePorts require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachinePortsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineProcessRequest() (request *DescribeCWPMachineProcessRequest) {
+    request = &DescribeCWPMachineProcessRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineProcess")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineProcessResponse() (response *DescribeCWPMachineProcessResponse) {
+    response = &DescribeCWPMachineProcessResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineProcess
+// 主机资产指纹-进程列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineProcess(request *DescribeCWPMachineProcessRequest) (response *DescribeCWPMachineProcessResponse, err error) {
+    return c.DescribeCWPMachineProcessWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineProcess
+// 主机资产指纹-进程列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineProcessWithContext(ctx context.Context, request *DescribeCWPMachineProcessRequest) (response *DescribeCWPMachineProcessResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineProcessRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineProcess")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineProcess require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineProcessResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineSystemPkgsRequest() (request *DescribeCWPMachineSystemPkgsRequest) {
+    request = &DescribeCWPMachineSystemPkgsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineSystemPkgs")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineSystemPkgsResponse() (response *DescribeCWPMachineSystemPkgsResponse) {
+    response = &DescribeCWPMachineSystemPkgsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineSystemPkgs
+// 主机资产指纹-系统安装包列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineSystemPkgs(request *DescribeCWPMachineSystemPkgsRequest) (response *DescribeCWPMachineSystemPkgsResponse, err error) {
+    return c.DescribeCWPMachineSystemPkgsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineSystemPkgs
+// 主机资产指纹-系统安装包列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineSystemPkgsWithContext(ctx context.Context, request *DescribeCWPMachineSystemPkgsRequest) (response *DescribeCWPMachineSystemPkgsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineSystemPkgsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineSystemPkgs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineSystemPkgs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineSystemPkgsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineSystemsRequest() (request *DescribeCWPMachineSystemsRequest) {
+    request = &DescribeCWPMachineSystemsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineSystems")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineSystemsResponse() (response *DescribeCWPMachineSystemsResponse) {
+    response = &DescribeCWPMachineSystemsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineSystems
+// 主机资产指纹-资源监控列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineSystems(request *DescribeCWPMachineSystemsRequest) (response *DescribeCWPMachineSystemsResponse, err error) {
+    return c.DescribeCWPMachineSystemsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineSystems
+// 主机资产指纹-资源监控列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineSystemsWithContext(ctx context.Context, request *DescribeCWPMachineSystemsRequest) (response *DescribeCWPMachineSystemsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineSystemsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineSystems")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineSystems require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineSystemsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineUsersRequest() (request *DescribeCWPMachineUsersRequest) {
+    request = &DescribeCWPMachineUsersRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineUsers")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineUsersResponse() (response *DescribeCWPMachineUsersResponse) {
+    response = &DescribeCWPMachineUsersResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineUsers
+// 主机列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineUsers(request *DescribeCWPMachineUsersRequest) (response *DescribeCWPMachineUsersResponse, err error) {
+    return c.DescribeCWPMachineUsersWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineUsers
+// 主机列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineUsersWithContext(ctx context.Context, request *DescribeCWPMachineUsersRequest) (response *DescribeCWPMachineUsersResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineUsersRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineUsers")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineUsers require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineUsersResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineVersionStatisticsRequest() (request *DescribeCWPMachineVersionStatisticsRequest) {
+    request = &DescribeCWPMachineVersionStatisticsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineVersionStatistics")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineVersionStatisticsResponse() (response *DescribeCWPMachineVersionStatisticsResponse) {
+    response = &DescribeCWPMachineVersionStatisticsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineVersionStatistics
+// 统计主机防护版本数量
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineVersionStatistics(request *DescribeCWPMachineVersionStatisticsRequest) (response *DescribeCWPMachineVersionStatisticsResponse, err error) {
+    return c.DescribeCWPMachineVersionStatisticsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineVersionStatistics
+// 统计主机防护版本数量
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineVersionStatisticsWithContext(ctx context.Context, request *DescribeCWPMachineVersionStatisticsRequest) (response *DescribeCWPMachineVersionStatisticsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineVersionStatisticsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineVersionStatistics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineVersionStatistics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineVersionStatisticsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineWebAppsRequest() (request *DescribeCWPMachineWebAppsRequest) {
+    request = &DescribeCWPMachineWebAppsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineWebApps")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineWebAppsResponse() (response *DescribeCWPMachineWebAppsResponse) {
+    response = &DescribeCWPMachineWebAppsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineWebApps
+// 主机资产指纹-Web应用列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebApps(request *DescribeCWPMachineWebAppsRequest) (response *DescribeCWPMachineWebAppsResponse, err error) {
+    return c.DescribeCWPMachineWebAppsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineWebApps
+// 主机资产指纹-Web应用列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebAppsWithContext(ctx context.Context, request *DescribeCWPMachineWebAppsRequest) (response *DescribeCWPMachineWebAppsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineWebAppsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineWebApps")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineWebApps require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineWebAppsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineWebFramesRequest() (request *DescribeCWPMachineWebFramesRequest) {
+    request = &DescribeCWPMachineWebFramesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineWebFrames")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineWebFramesResponse() (response *DescribeCWPMachineWebFramesResponse) {
+    response = &DescribeCWPMachineWebFramesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineWebFrames
+// 主机资产指纹-Web框架列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebFrames(request *DescribeCWPMachineWebFramesRequest) (response *DescribeCWPMachineWebFramesResponse, err error) {
+    return c.DescribeCWPMachineWebFramesWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineWebFrames
+// 主机资产指纹-Web框架列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebFramesWithContext(ctx context.Context, request *DescribeCWPMachineWebFramesRequest) (response *DescribeCWPMachineWebFramesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineWebFramesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineWebFrames")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineWebFrames require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineWebFramesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineWebLocationsRequest() (request *DescribeCWPMachineWebLocationsRequest) {
+    request = &DescribeCWPMachineWebLocationsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineWebLocations")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineWebLocationsResponse() (response *DescribeCWPMachineWebLocationsResponse) {
+    response = &DescribeCWPMachineWebLocationsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineWebLocations
+// 主机资产指纹-Web站点列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebLocations(request *DescribeCWPMachineWebLocationsRequest) (response *DescribeCWPMachineWebLocationsResponse, err error) {
+    return c.DescribeCWPMachineWebLocationsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineWebLocations
+// 主机资产指纹-Web站点列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebLocationsWithContext(ctx context.Context, request *DescribeCWPMachineWebLocationsRequest) (response *DescribeCWPMachineWebLocationsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineWebLocationsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineWebLocations")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineWebLocations require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineWebLocationsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineWebServicesRequest() (request *DescribeCWPMachineWebServicesRequest) {
+    request = &DescribeCWPMachineWebServicesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineWebServices")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineWebServicesResponse() (response *DescribeCWPMachineWebServicesResponse) {
+    response = &DescribeCWPMachineWebServicesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineWebServices
+// 主机资产指纹-Web应用列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebServices(request *DescribeCWPMachineWebServicesRequest) (response *DescribeCWPMachineWebServicesResponse, err error) {
+    return c.DescribeCWPMachineWebServicesWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineWebServices
+// 主机资产指纹-Web应用列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebServicesWithContext(ctx context.Context, request *DescribeCWPMachineWebServicesRequest) (response *DescribeCWPMachineWebServicesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineWebServicesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineWebServices")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineWebServices require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineWebServicesResponse()
     err = c.Send(request, response)
     return
 }
@@ -38899,6 +39785,56 @@ func (c *Client) DescribeVulComponentRelateHostWithContext(ctx context.Context, 
     request.SetContext(ctx)
     
     response = NewDescribeVulComponentRelateHostResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeVulFixRecommendListRequest() (request *DescribeVulFixRecommendListRequest) {
+    request = &DescribeVulFixRecommendListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeVulFixRecommendList")
+    
+    
+    return
+}
+
+func NewDescribeVulFixRecommendListResponse() (response *DescribeVulFixRecommendListResponse) {
+    response = &DescribeVulFixRecommendListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeVulFixRecommendList
+// 查询与当前待修复漏洞处于「相同资产 + 相同组件」范围内、且支持一键修复的其他漏洞，用于在用户提交修复任务前引导其合并下发，减少同一资产重复创建快照与修复任务排队。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVulFixRecommendList(request *DescribeVulFixRecommendListRequest) (response *DescribeVulFixRecommendListResponse, err error) {
+    return c.DescribeVulFixRecommendListWithContext(context.Background(), request)
+}
+
+// DescribeVulFixRecommendList
+// 查询与当前待修复漏洞处于「相同资产 + 相同组件」范围内、且支持一键修复的其他漏洞，用于在用户提交修复任务前引导其合并下发，减少同一资产重复创建快照与修复任务排队。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVulFixRecommendListWithContext(ctx context.Context, request *DescribeVulFixRecommendListRequest) (response *DescribeVulFixRecommendListResponse, err error) {
+    if request == nil {
+        request = NewDescribeVulFixRecommendListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeVulFixRecommendList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeVulFixRecommendList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeVulFixRecommendListResponse()
     err = c.Send(request, response)
     return
 }

@@ -5117,21 +5117,27 @@ func (r *CreateTopicPolicyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateTopicRuleRequestParams struct {
-	// 规则名称
+	// <p>规则名称</p>
 	RuleName *string `json:"RuleName,omitnil,omitempty" name:"RuleName"`
 
-	// 规则内容
+	// <p>规则内容</p>
 	TopicRulePayload *TopicRulePayload `json:"TopicRulePayload,omitnil,omitempty" name:"TopicRulePayload"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type CreateTopicRuleRequest struct {
 	*tchttp.BaseRequest
 	
-	// 规则名称
+	// <p>规则名称</p>
 	RuleName *string `json:"RuleName,omitnil,omitempty" name:"RuleName"`
 
-	// 规则内容
+	// <p>规则内容</p>
 	TopicRulePayload *TopicRulePayload `json:"TopicRulePayload,omitnil,omitempty" name:"TopicRulePayload"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *CreateTopicRuleRequest) ToJsonString() string {
@@ -5148,6 +5154,7 @@ func (r *CreateTopicRuleRequest) FromJsonString(s string) error {
 	}
 	delete(f, "RuleName")
 	delete(f, "TopicRulePayload")
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateTopicRuleRequest has unknown keys!", "")
 	}
@@ -15092,21 +15099,27 @@ func (r *GetTWeTalkActiveStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetTopicRuleListRequestParams struct {
-	// 请求的页数
+	// <p>请求的页数</p>
 	PageNum *int64 `json:"PageNum,omitnil,omitempty" name:"PageNum"`
 
-	// 分页的大小
+	// <p>分页的大小</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type GetTopicRuleListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 请求的页数
+	// <p>请求的页数</p>
 	PageNum *int64 `json:"PageNum,omitnil,omitempty" name:"PageNum"`
 
-	// 分页的大小
+	// <p>分页的大小</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *GetTopicRuleListRequest) ToJsonString() string {
@@ -15123,6 +15136,7 @@ func (r *GetTopicRuleListRequest) FromJsonString(s string) error {
 	}
 	delete(f, "PageNum")
 	delete(f, "PageSize")
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "GetTopicRuleListRequest has unknown keys!", "")
 	}
@@ -15131,10 +15145,10 @@ func (r *GetTopicRuleListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetTopicRuleListResponseParams struct {
-	// 规则总数量
+	// <p>规则总数量</p>
 	TotalCnt *int64 `json:"TotalCnt,omitnil,omitempty" name:"TotalCnt"`
 
-	// 规则列表
+	// <p>规则列表</p>
 	Rules []*TopicRuleInfo `json:"Rules,omitnil,omitempty" name:"Rules"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -21885,15 +21899,21 @@ func (r *SearchStudioProductResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type SearchTopicRuleRequestParams struct {
-	// 规则名
+	// <p>规则名</p>
 	RuleName *string `json:"RuleName,omitnil,omitempty" name:"RuleName"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type SearchTopicRuleRequest struct {
 	*tchttp.BaseRequest
 	
-	// 规则名
+	// <p>规则名</p>
 	RuleName *string `json:"RuleName,omitnil,omitempty" name:"RuleName"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *SearchTopicRuleRequest) ToJsonString() string {
@@ -21909,6 +21929,7 @@ func (r *SearchTopicRuleRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "RuleName")
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SearchTopicRuleRequest has unknown keys!", "")
 	}
@@ -21917,10 +21938,10 @@ func (r *SearchTopicRuleRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type SearchTopicRuleResponseParams struct {
-	// 搜索到的规则总数
+	// <p>搜索到的规则总数</p>
 	TotalCnt *int64 `json:"TotalCnt,omitnil,omitempty" name:"TotalCnt"`
 
-	// 规则信息列表
+	// <p>规则信息列表</p>
 	Rules []*TopicRuleInfo `json:"Rules,omitnil,omitempty" name:"Rules"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -23242,34 +23263,40 @@ type TopicItem struct {
 }
 
 type TopicRule struct {
-	// 规则名称。
+	// <p>规则名称。</p>
 	RuleName *string `json:"RuleName,omitnil,omitempty" name:"RuleName"`
 
-	// 规则的SQL语句，如： SELECT * FROM 'pid/dname/event'，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==
+	// <p>规则的SQL语句，如： SELECT * FROM &#39;pid/dname/event&#39;，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==</p>
 	Sql *string `json:"Sql,omitnil,omitempty" name:"Sql"`
 
-	// 规则描述。
+	// <p>规则描述。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 行为的JSON字符串。
+	// <p>行为的JSON字符串。</p>
 	Actions *string `json:"Actions,omitnil,omitempty" name:"Actions"`
 
-	// 是否禁用规则
+	// <p>是否禁用规则</p>
 	RuleDisabled *bool `json:"RuleDisabled,omitnil,omitempty" name:"RuleDisabled"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type TopicRuleInfo struct {
-	// 规则名称
+	// <p>规则名称</p>
 	RuleName *string `json:"RuleName,omitnil,omitempty" name:"RuleName"`
 
-	// 规则描述
+	// <p>规则描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreatedAt *int64 `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
 
-	// 规则是否禁用
+	// <p>规则是否禁用</p>
 	RuleDisabled *bool `json:"RuleDisabled,omitnil,omitempty" name:"RuleDisabled"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type TopicRulePayload struct {

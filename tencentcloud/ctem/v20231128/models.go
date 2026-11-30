@@ -7098,6 +7098,9 @@ type DisplayApiSec struct {
 
 	// <p>聚合视角下该组真实子项总数；非聚合视角为 0</p>
 	AggregationCount *int64 `json:"AggregationCount,omitnil,omitempty" name:"AggregationCount"`
+
+	// <p>最近复测时间</p>
+	LastCheckTime *string `json:"LastCheckTime,omitnil,omitempty" name:"LastCheckTime"`
 }
 
 type DisplayApp struct {

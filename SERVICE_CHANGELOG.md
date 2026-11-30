@@ -1,6 +1,25 @@
-# Release v1.3.223
+# Release v1.3.224
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
+
+### 第 44 次发布
+
+发布时间：2026-12-01 01:03:38
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [AppTriggerGongfengWebhookConfig](https://cloud.tencent.com/document/api/1759/132545#AppTriggerGongfengWebhookConfig)
+
+	* 新增成员：ProjectName
+
+* [AppTriggerTAPDWebhookConfig](https://cloud.tencent.com/document/api/1759/132545#AppTriggerTAPDWebhookConfig)
+
+	* 新增成员：ProjectName
+
 
 ### 第 43 次发布
 
@@ -558,6 +577,39 @@
 
 
 
+## 文件存储(cfs) 版本：2019-07-19
+
+### 第 62 次发布
+
+发布时间：2026-12-01 01:21:57
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [BindAccessCert](https://cloud.tencent.com/document/api/582/141591)
+* [DeleteAccessCert](https://cloud.tencent.com/document/api/582/141590)
+* [DescribeAccessCerts](https://cloud.tencent.com/document/api/582/141589)
+* [DownloadAccessCert](https://cloud.tencent.com/document/api/582/141588)
+* [UnbindAccessCert](https://cloud.tencent.com/document/api/582/141587)
+* [UpdateAccessCert](https://cloud.tencent.com/document/api/582/141586)
+
+修改接口：
+
+* [CreateCfsFileSystem](https://cloud.tencent.com/document/api/582/38174)
+
+	* 新增入参：KmsKeyId
+
+
+新增数据结构：
+
+* [CFSCertBindFileSystems](https://cloud.tencent.com/document/api/582/38175#CFSCertBindFileSystems)
+* [CFSCerts](https://cloud.tencent.com/document/api/582/38175#CFSCerts)
+
+
+
 ## 云防火墙(cfw) 版本：2019-09-04
 
 ### 第 122 次发布
@@ -578,6 +630,36 @@
 
 
 ## 负载均衡(clb) 版本：2018-03-17
+
+### 第 177 次发布
+
+发布时间：2026-12-01 01:26:13
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeUpperModels](https://cloud.tencent.com/document/api/214/133672)
+
+	* 新增入参：ConnectionType, IntranetSite
+
+* [TestModelInputModalities](https://cloud.tencent.com/document/api/214/133666)
+
+	* 新增入参：ConnectionType, IntranetSite
+
+* [TestServiceProviderConnection](https://cloud.tencent.com/document/api/214/133665)
+
+	* 新增入参：ConnectionType, IntranetSite
+
+
+修改数据结构：
+
+* [ModelKeyInfoItem](https://cloud.tencent.com/document/api/214/30694#ModelKeyInfoItem)
+
+	* 新增成员：ConnectionType, IntranetSite
+
 
 ### 第 176 次发布
 
@@ -644,6 +726,105 @@
 
 
 
+## 云安全中心(csip) 版本：2022-11-21
+
+### 第 120 次发布
+
+发布时间：2026-11-30 20:58:58
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeCWPMachineApps](https://cloud.tencent.com/document/api/664/141581)
+* [DescribeCWPMachineCoreModules](https://cloud.tencent.com/document/api/664/141580)
+* [DescribeCWPMachineDatabases](https://cloud.tencent.com/document/api/664/141579)
+* [DescribeCWPMachineEnvs](https://cloud.tencent.com/document/api/664/141578)
+* [DescribeCWPMachineInitServices](https://cloud.tencent.com/document/api/664/141577)
+* [DescribeCWPMachineJars](https://cloud.tencent.com/document/api/664/141576)
+* [DescribeCWPMachinePlanTasks](https://cloud.tencent.com/document/api/664/141575)
+* [DescribeCWPMachinePorts](https://cloud.tencent.com/document/api/664/141574)
+* [DescribeCWPMachineProcess](https://cloud.tencent.com/document/api/664/141573)
+* [DescribeCWPMachineSystemPkgs](https://cloud.tencent.com/document/api/664/141572)
+* [DescribeCWPMachineSystems](https://cloud.tencent.com/document/api/664/141571)
+* [DescribeCWPMachineUsers](https://cloud.tencent.com/document/api/664/141570)
+* [DescribeCWPMachineVersionStatistics](https://cloud.tencent.com/document/api/664/141569)
+* [DescribeCWPMachineWebApps](https://cloud.tencent.com/document/api/664/141568)
+* [DescribeCWPMachineWebFrames](https://cloud.tencent.com/document/api/664/141567)
+* [DescribeCWPMachineWebLocations](https://cloud.tencent.com/document/api/664/141566)
+* [DescribeCWPMachineWebServices](https://cloud.tencent.com/document/api/664/141565)
+* [DescribeVulFixRecommendList](https://cloud.tencent.com/document/api/664/141556)
+
+修改接口：
+
+* [ModifyEDRRule](https://cloud.tencent.com/document/api/664/133466)
+
+	* 新增入参：ContainerEscapeRules, MemShellScanRule, RaspAllowRule, ContainerNodeInstanceIDsWithAppId, SuperNodeUniqueIDsWithAppId
+
+
+新增数据结构：
+
+* [MachineApp](https://cloud.tencent.com/document/api/664/90825#MachineApp)
+* [MachineBaseInfo](https://cloud.tencent.com/document/api/664/90825#MachineBaseInfo)
+* [MachineCoreModule](https://cloud.tencent.com/document/api/664/90825#MachineCoreModule)
+* [MachineDatabase](https://cloud.tencent.com/document/api/664/90825#MachineDatabase)
+* [MachineEnv](https://cloud.tencent.com/document/api/664/90825#MachineEnv)
+* [MachineInitService](https://cloud.tencent.com/document/api/664/90825#MachineInitService)
+* [MachineJar](https://cloud.tencent.com/document/api/664/90825#MachineJar)
+* [MachinePlanTask](https://cloud.tencent.com/document/api/664/90825#MachinePlanTask)
+* [MachinePort](https://cloud.tencent.com/document/api/664/90825#MachinePort)
+* [MachineProcess](https://cloud.tencent.com/document/api/664/90825#MachineProcess)
+* [MachineSystem](https://cloud.tencent.com/document/api/664/90825#MachineSystem)
+* [MachineSystemPkg](https://cloud.tencent.com/document/api/664/90825#MachineSystemPkg)
+* [MachineUser](https://cloud.tencent.com/document/api/664/90825#MachineUser)
+* [MachineWebApp](https://cloud.tencent.com/document/api/664/90825#MachineWebApp)
+* [MachineWebFrame](https://cloud.tencent.com/document/api/664/90825#MachineWebFrame)
+* [MachineWebLocation](https://cloud.tencent.com/document/api/664/90825#MachineWebLocation)
+* [MachineWebService](https://cloud.tencent.com/document/api/664/90825#MachineWebService)
+* [RuleContentContainerEscape](https://cloud.tencent.com/document/api/664/90825#RuleContentContainerEscape)
+* [RuleContentMemShellScan](https://cloud.tencent.com/document/api/664/90825#RuleContentMemShellScan)
+* [RuleContentRaspAllow](https://cloud.tencent.com/document/api/664/90825#RuleContentRaspAllow)
+* [SuperNodeWithAppIdItem](https://cloud.tencent.com/document/api/664/90825#SuperNodeWithAppIdItem)
+* [VulFixRecommendItem](https://cloud.tencent.com/document/api/664/90825#VulFixRecommendItem)
+
+修改数据结构：
+
+* [ConditionMatch](https://cloud.tencent.com/document/api/664/90825#ConditionMatch)
+
+	* 新增成员：NodeIDMatchString, NodeNameMatchString
+
+* [EDRRule](https://cloud.tencent.com/document/api/664/90825#EDRRule)
+
+	* 新增成员：ContainerEscapeRules, MemShellScanRule, RaspAllowRule, ContainerNodeInstanceIDs, SuperNodeUniqueIDs
+
+* [EdrAlertDetail](https://cloud.tencent.com/document/api/664/90825#EdrAlertDetail)
+
+	* 新增成员：RaspAttackType, MemshellTypeName
+
+
+
+
+## 暴露面管理服务(ctem) 版本：2023-11-28
+
+### 第 25 次发布
+
+发布时间：2026-12-01 01:39:24
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [DisplayApiSec](https://cloud.tencent.com/document/api/1755/120320#DisplayApiSec)
+
+	* 新增成员：LastCheckTime
+
+
+
+
 ## TDSQL-C MySQL 版(cynosdb) 版本：2019-01-07
 
 ### 第 205 次发布
@@ -689,6 +870,40 @@
 
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
+
+### 第 21 次发布
+
+发布时间：2026-12-01 01:48:29
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateAnalysisSpace](https://cloud.tencent.com/document/api/1835/141511)
+
+	* 新增入参：AsyncPrepare, ReportStyle
+
+* [UpdateAnalysisSpace](https://cloud.tencent.com/document/api/1835/141504)
+
+	* 新增入参：ReportStyle
+
+
+新增数据结构：
+
+* [AnalysisAgentHealth](https://cloud.tencent.com/document/api/1835/138006#AnalysisAgentHealth)
+
+修改数据结构：
+
+* [AnalysisSpaceListItem](https://cloud.tencent.com/document/api/1835/138006#AnalysisSpaceListItem)
+
+	* 新增成员：Health, PrepareStatus, PrepareError
+
+* [CreateAnalysisSpaceRsp](https://cloud.tencent.com/document/api/1835/138006#CreateAnalysisSpaceRsp)
+
+	* 新增成员：PrepareStatus
+
 
 ### 第 20 次发布
 
@@ -840,6 +1055,25 @@
 
 
 ## 弹性 MapReduce(emr) 版本：2019-01-03
+
+### 第 164 次发布
+
+发布时间：2026-12-01 02:02:07
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [AddNodeResourceConfig](https://cloud.tencent.com/document/api/589/115194)
+
+	* 新增入参：NodeType
+
+* [InquiryPriceScaleOutInstance](https://cloud.tencent.com/document/api/589/34265)
+
+	* 新增入参：NodeType
+
 
 ### 第 163 次发布
 
@@ -1028,6 +1262,44 @@
 
 
 
+## 物联网开发平台(iotexplorer) 版本：2019-04-23
+
+### 第 169 次发布
+
+发布时间：2026-12-01 02:14:19
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateTopicRule](https://cloud.tencent.com/document/api/1081/50233)
+
+	* 新增入参：InstanceId
+
+* [GetTopicRuleList](https://cloud.tencent.com/document/api/1081/50228)
+
+	* 新增入参：InstanceId
+
+* [SearchTopicRule](https://cloud.tencent.com/document/api/1081/50226)
+
+	* 新增入参：InstanceId
+
+
+修改数据结构：
+
+* [TopicRule](https://cloud.tencent.com/document/api/1081/34988#TopicRule)
+
+	* 新增成员：InstanceId
+
+* [TopicRuleInfo](https://cloud.tencent.com/document/api/1081/34988#TopicRuleInfo)
+
+	* 新增成员：InstanceId
+
+
+
+
 ## 密钥管理系统(kms) 版本：2019-01-18
 
 ### 第 34 次发布
@@ -1063,6 +1335,27 @@
 
 
 ## 云直播CSS(live) 版本：2018-08-01
+
+### 第 198 次发布
+
+发布时间：2026-12-01 02:24:02
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateAvatarRealtimeSession](https://cloud.tencent.com/document/api/267/141597)
+* [DescribeAvatarRealtimeSession](https://cloud.tencent.com/document/api/267/141596)
+* [InterruptAvatarRealtime](https://cloud.tencent.com/document/api/267/141595)
+* [SendAvatarRealtimeText](https://cloud.tencent.com/document/api/267/141594)
+* [StopAvatarRealtimeSession](https://cloud.tencent.com/document/api/267/141593)
+* [SwitchAvatarRealtimePrompt](https://cloud.tencent.com/document/api/267/141592)
+
+新增数据结构：
+
+* [LiveAvatarMaterials](https://cloud.tencent.com/document/api/267/20474#LiveAvatarMaterials)
 
 ### 第 197 次发布
 
@@ -1120,6 +1413,36 @@
 
 
 ## Web 与 Agent 开发部署平台 Makers(makers) 版本：2026-11-13
+
+### 第 4 次发布
+
+发布时间：2026-12-01 02:26:50
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CancelDeployment](https://cloud.tencent.com/document/api/1847/141601)
+* [CreateTenantToken](https://cloud.tencent.com/document/api/1847/141600)
+* [DeleteTokens](https://cloud.tencent.com/document/api/1847/141599)
+* [RevertDeployment](https://cloud.tencent.com/document/api/1847/141598)
+
+修改接口：
+
+* [CreateProject](https://cloud.tencent.com/document/api/1847/141000)
+
+	* 新增入参：BuildMachine
+
+* [ModifyProject](https://cloud.tencent.com/document/api/1847/140988)
+
+	* 新增入参：BuildMachine
+
+
+新增数据结构：
+
+* [TenantTokenData](https://cloud.tencent.com/document/api/1847/141002#TenantTokenData)
 
 ### 第 3 次发布
 
@@ -1198,6 +1521,25 @@
 
 
 ## 媒体处理(mps) 版本：2019-06-12
+
+### 第 262 次发布
+
+发布时间：2026-12-01 02:31:54
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ProcessImage](https://cloud.tencent.com/document/api/862/112896)
+
+	* 新增入参：TaskNotifyConfig
+
+* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/862/137208)
+
+	* 新增入参：ModelVersion
+
 
 ### 第 261 次发布
 
@@ -1391,6 +1733,21 @@
 
 
 ## 云开发 CloudBase(tcb) 版本：2018-06-08
+
+### 第 184 次发布
+
+发布时间：2026-12-01 02:50:24
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [UpdateFunctionConfiguration](https://cloud.tencent.com/document/api/876/137946)
+
+	* <font color="#dd0000">**删除入参**：</font>EipConfig
+
 
 ### 第 183 次发布
 
@@ -1661,6 +2018,29 @@
 
 ## TokenHub(tokenhub) 版本：2026-03-22
 
+### 第 30 次发布
+
+发布时间：2026-12-01 03:06:00
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeModelCapabilityList](https://cloud.tencent.com/document/api/1823/141602)
+
+修改接口：
+
+* [CreateEndpoint](https://cloud.tencent.com/document/api/1823/134036)
+
+	* 新增入参：ServiceType
+
+
+新增数据结构：
+
+* [ModelCapability](https://cloud.tencent.com/document/api/1823/132279#ModelCapability)
+
 ### 第 29 次发布
 
 发布时间：2026-11-25 02:45:06
@@ -1837,6 +2217,25 @@
 
 ## 云点播(vod) 版本：2018-07-17
 
+### 第 299 次发布
+
+发布时间：2026-12-01 03:14:03
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [ImageMaskInfo](https://cloud.tencent.com/document/api/266/31773#ImageMaskInfo)
+
+修改数据结构：
+
+* [ProcessImageAsyncInputExtendedParameter](https://cloud.tencent.com/document/api/266/31773#ProcessImageAsyncInputExtendedParameter)
+
+	* 新增成员：MaskInfo
+
+
 ### 第 298 次发布
 
 发布时间：2026-11-23 02:56:24
@@ -1971,6 +2370,25 @@
 
 
 ## WorkBuddy Enterprise(workbuddyenterprise) 版本：2026-07-09
+
+### 第 12 次发布
+
+发布时间：2026-12-01 03:29:01
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeAgent](https://cloud.tencent.com/document/api/1831/138577)
+
+	* 新增出参：CreatorUin, MemoryEnabled, MemoryEvolutionEnabled
+
+* [ModifyAgent](https://cloud.tencent.com/document/api/1831/138575)
+
+	* 新增入参：MemoryEnabled, MemoryEvolutionEnabled
+
 
 ### 第 11 次发布
 

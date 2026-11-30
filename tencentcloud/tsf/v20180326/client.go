@@ -12046,12 +12046,12 @@ func NewReleaseConfigResponse() (response *ReleaseConfigResponse) {
 // 发布配置
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CANNOTCONNCONSULSERVER = "FailedOperation.CanNotConnConsulServer"
 //  FAILEDOPERATION_CONFIGGROUPQUERYFAILED = "FailedOperation.ConfigGroupQueryFailed"
 //  FAILEDOPERATION_CONFIGRELEASELOGCREATEFAILED = "FailedOperation.ConfigReleaseLogCreateFailed"
+//  FAILEDOPERATION_CONSULSERVERERROR = "FailedOperation.ConsulServerError"
 //  FAILEDOPERATION_RELEASEOPERATIONTOOFREQUENTLY = "FailedOperation.ReleaseOperationTooFrequently"
 //  FAILEDOPERATION_UNHANDLEDEXCEPTION = "FailedOperation.UnhandledException"
-//  INTERNALERROR_CANNOTCONNCONSULSERVER = "InternalError.CanNotConnConsulServer"
-//  INTERNALERROR_CONSULSERVERERROR = "InternalError.ConsulServerError"
 //  INTERNALERROR_UNHANDLEDEXCEPTION = "InternalError.UnhandledException"
 //  INVALIDPARAMETER_PARAMERROR = "InvalidParameter.ParamError"
 //  INVALIDPARAMETERVALUE_CONFIGALREADYRELEASED = "InvalidParameterValue.ConfigAlreadyReleased"
@@ -12070,12 +12070,12 @@ func (c *Client) ReleaseConfig(request *ReleaseConfigRequest) (response *Release
 // 发布配置
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CANNOTCONNCONSULSERVER = "FailedOperation.CanNotConnConsulServer"
 //  FAILEDOPERATION_CONFIGGROUPQUERYFAILED = "FailedOperation.ConfigGroupQueryFailed"
 //  FAILEDOPERATION_CONFIGRELEASELOGCREATEFAILED = "FailedOperation.ConfigReleaseLogCreateFailed"
+//  FAILEDOPERATION_CONSULSERVERERROR = "FailedOperation.ConsulServerError"
 //  FAILEDOPERATION_RELEASEOPERATIONTOOFREQUENTLY = "FailedOperation.ReleaseOperationTooFrequently"
 //  FAILEDOPERATION_UNHANDLEDEXCEPTION = "FailedOperation.UnhandledException"
-//  INTERNALERROR_CANNOTCONNCONSULSERVER = "InternalError.CanNotConnConsulServer"
-//  INTERNALERROR_CONSULSERVERERROR = "InternalError.ConsulServerError"
 //  INTERNALERROR_UNHANDLEDEXCEPTION = "InternalError.UnhandledException"
 //  INVALIDPARAMETER_PARAMERROR = "InvalidParameter.ParamError"
 //  INVALIDPARAMETERVALUE_CONFIGALREADYRELEASED = "InvalidParameterValue.ConfigAlreadyReleased"
@@ -12206,9 +12206,10 @@ func NewReleaseFileConfigResponse() (response *ReleaseFileConfigResponse) {
 // 发布文件配置
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CANNOTCONNCONSULSERVER = "FailedOperation.CanNotConnConsulServer"
 //  FAILEDOPERATION_CONFIGGROUPQUERYFAILED = "FailedOperation.ConfigGroupQueryFailed"
+//  FAILEDOPERATION_CONSULSERVERERROR = "FailedOperation.ConsulServerError"
 //  FAILEDOPERATION_RELEASEOPERATIONTOOFREQUENTLY = "FailedOperation.ReleaseOperationTooFrequently"
-//  INTERNALERROR_CONSULSERVERERROR = "InternalError.ConsulServerError"
 //  INVALIDPARAMETERVALUE_FILECONFIGALREADYRELEASED = "InvalidParameterValue.FileConfigAlreadyReleased"
 //  INVALIDPARAMETERVALUE_FILECONFIGGROUPAPPLICATIONIDNOTMATCH = "InvalidParameterValue.FileConfigGroupApplicationIdNotMatch"
 //  INVALIDPARAMETERVALUE_FILECONFIGNOTEXISTSORPERMISSIONDENIED = "InvalidParameterValue.FileConfigNotExistsOrPermissionDenied"
@@ -12223,9 +12224,10 @@ func (c *Client) ReleaseFileConfig(request *ReleaseFileConfigRequest) (response 
 // 发布文件配置
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CANNOTCONNCONSULSERVER = "FailedOperation.CanNotConnConsulServer"
 //  FAILEDOPERATION_CONFIGGROUPQUERYFAILED = "FailedOperation.ConfigGroupQueryFailed"
+//  FAILEDOPERATION_CONSULSERVERERROR = "FailedOperation.ConsulServerError"
 //  FAILEDOPERATION_RELEASEOPERATIONTOOFREQUENTLY = "FailedOperation.ReleaseOperationTooFrequently"
-//  INTERNALERROR_CONSULSERVERERROR = "InternalError.ConsulServerError"
 //  INVALIDPARAMETERVALUE_FILECONFIGALREADYRELEASED = "InvalidParameterValue.FileConfigAlreadyReleased"
 //  INVALIDPARAMETERVALUE_FILECONFIGGROUPAPPLICATIONIDNOTMATCH = "InvalidParameterValue.FileConfigGroupApplicationIdNotMatch"
 //  INVALIDPARAMETERVALUE_FILECONFIGNOTEXISTSORPERMISSIONDENIED = "InvalidParameterValue.FileConfigNotExistsOrPermissionDenied"

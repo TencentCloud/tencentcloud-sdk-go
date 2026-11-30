@@ -1385,6 +1385,60 @@ func (c *Client) CreateAvatarEditingLiveWithContext(ctx context.Context, request
     return
 }
 
+func NewCreateAvatarRealtimeSessionRequest() (request *CreateAvatarRealtimeSessionRequest) {
+    request = &CreateAvatarRealtimeSessionRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "CreateAvatarRealtimeSession")
+    
+    
+    return
+}
+
+func NewCreateAvatarRealtimeSessionResponse() (response *CreateAvatarRealtimeSessionResponse) {
+    response = &CreateAvatarRealtimeSessionResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateAvatarRealtimeSession
+// 调用该接口，用于创建数字人直播间。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR_DBERROR = "InternalError.DBError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) CreateAvatarRealtimeSession(request *CreateAvatarRealtimeSessionRequest) (response *CreateAvatarRealtimeSessionResponse, err error) {
+    return c.CreateAvatarRealtimeSessionWithContext(context.Background(), request)
+}
+
+// CreateAvatarRealtimeSession
+// 调用该接口，用于创建数字人直播间。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR_DBERROR = "InternalError.DBError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) CreateAvatarRealtimeSessionWithContext(ctx context.Context, request *CreateAvatarRealtimeSessionRequest) (response *CreateAvatarRealtimeSessionResponse, err error) {
+    if request == nil {
+        request = NewCreateAvatarRealtimeSessionRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "CreateAvatarRealtimeSession")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateAvatarRealtimeSession require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateAvatarRealtimeSessionResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateCasterRequest() (request *CreateCasterRequest) {
     request = &CreateCasterRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -7699,6 +7753,58 @@ func (c *Client) DescribeAvatarEditingLiveWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewDescribeAvatarEditingLiveResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAvatarRealtimeSessionRequest() (request *DescribeAvatarRealtimeSessionRequest) {
+    request = &DescribeAvatarRealtimeSessionRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DescribeAvatarRealtimeSession")
+    
+    
+    return
+}
+
+func NewDescribeAvatarRealtimeSessionResponse() (response *DescribeAvatarRealtimeSessionResponse) {
+    response = &DescribeAvatarRealtimeSessionResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAvatarRealtimeSession
+// 调用该接口，查询数字人直播间信息列表。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeAvatarRealtimeSession(request *DescribeAvatarRealtimeSessionRequest) (response *DescribeAvatarRealtimeSessionResponse, err error) {
+    return c.DescribeAvatarRealtimeSessionWithContext(context.Background(), request)
+}
+
+// DescribeAvatarRealtimeSession
+// 调用该接口，查询数字人直播间信息列表。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeAvatarRealtimeSessionWithContext(ctx context.Context, request *DescribeAvatarRealtimeSessionRequest) (response *DescribeAvatarRealtimeSessionResponse, err error) {
+    if request == nil {
+        request = NewDescribeAvatarRealtimeSessionRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DescribeAvatarRealtimeSession")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAvatarRealtimeSession require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAvatarRealtimeSessionResponse()
     err = c.Send(request, response)
     return
 }
@@ -16287,6 +16393,64 @@ func (c *Client) InsertTaskTemporaryFilesWithContext(ctx context.Context, reques
     return
 }
 
+func NewInterruptAvatarRealtimeRequest() (request *InterruptAvatarRealtimeRequest) {
+    request = &InterruptAvatarRealtimeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "InterruptAvatarRealtime")
+    
+    
+    return
+}
+
+func NewInterruptAvatarRealtimeResponse() (response *InterruptAvatarRealtimeResponse) {
+    response = &InterruptAvatarRealtimeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// InterruptAvatarRealtime
+// 调用该接口，用于停止数字人直播间。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_TASKNOTEXIST = "InvalidParameter.TaskNotExist"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+func (c *Client) InterruptAvatarRealtime(request *InterruptAvatarRealtimeRequest) (response *InterruptAvatarRealtimeResponse, err error) {
+    return c.InterruptAvatarRealtimeWithContext(context.Background(), request)
+}
+
+// InterruptAvatarRealtime
+// 调用该接口，用于停止数字人直播间。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_TASKNOTEXIST = "InvalidParameter.TaskNotExist"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+func (c *Client) InterruptAvatarRealtimeWithContext(ctx context.Context, request *InterruptAvatarRealtimeRequest) (response *InterruptAvatarRealtimeResponse, err error) {
+    if request == nil {
+        request = NewInterruptAvatarRealtimeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "InterruptAvatarRealtime")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("InterruptAvatarRealtime require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewInterruptAvatarRealtimeResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyAuditKeywordLibRequest() (request *ModifyAuditKeywordLibRequest) {
     request = &ModifyAuditKeywordLibRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -18865,6 +19029,92 @@ func (c *Client) ResumeLiveStreamWithContext(ctx context.Context, request *Resum
     return
 }
 
+func NewSendAvatarRealtimeTextRequest() (request *SendAvatarRealtimeTextRequest) {
+    request = &SendAvatarRealtimeTextRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "SendAvatarRealtimeText")
+    
+    
+    return
+}
+
+func NewSendAvatarRealtimeTextResponse() (response *SendAvatarRealtimeTextResponse) {
+    response = &SendAvatarRealtimeTextResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// SendAvatarRealtimeText
+// 调用该接口，用于临时驱动数字人播报。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CALLOTHERSVRERROR = "InternalError.CallOtherSvrError"
+//  INTERNALERROR_CONFIGNOTEXIST = "InternalError.ConfigNotExist"
+//  INTERNALERROR_GETBIZIDERROR = "InternalError.GetBizidError"
+//  INTERNALERROR_GETSTREAMINFOERROR = "InternalError.GetStreamInfoError"
+//  INTERNALERROR_GETUPSTREAMINFOERROR = "InternalError.GetUpstreamInfoError"
+//  INTERNALERROR_NOTPERMMITOPERAT = "InternalError.NotPermmitOperat"
+//  INTERNALERROR_STREAMSTATUSERROR = "InternalError.StreamStatusError"
+//  INTERNALERROR_UPDATEDATAERROR = "InternalError.UpdateDataError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
+func (c *Client) SendAvatarRealtimeText(request *SendAvatarRealtimeTextRequest) (response *SendAvatarRealtimeTextResponse, err error) {
+    return c.SendAvatarRealtimeTextWithContext(context.Background(), request)
+}
+
+// SendAvatarRealtimeText
+// 调用该接口，用于临时驱动数字人播报。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CALLOTHERSVRERROR = "InternalError.CallOtherSvrError"
+//  INTERNALERROR_CONFIGNOTEXIST = "InternalError.ConfigNotExist"
+//  INTERNALERROR_GETBIZIDERROR = "InternalError.GetBizidError"
+//  INTERNALERROR_GETSTREAMINFOERROR = "InternalError.GetStreamInfoError"
+//  INTERNALERROR_GETUPSTREAMINFOERROR = "InternalError.GetUpstreamInfoError"
+//  INTERNALERROR_NOTPERMMITOPERAT = "InternalError.NotPermmitOperat"
+//  INTERNALERROR_STREAMSTATUSERROR = "InternalError.StreamStatusError"
+//  INTERNALERROR_UPDATEDATAERROR = "InternalError.UpdateDataError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
+func (c *Client) SendAvatarRealtimeTextWithContext(ctx context.Context, request *SendAvatarRealtimeTextRequest) (response *SendAvatarRealtimeTextResponse, err error) {
+    if request == nil {
+        request = NewSendAvatarRealtimeTextRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "SendAvatarRealtimeText")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("SendAvatarRealtimeText require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewSendAvatarRealtimeTextResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewSendLiveCloudEffectRequest() (request *SendLiveCloudEffectRequest) {
     request = &SendLiveCloudEffectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -19457,6 +19707,92 @@ func (c *Client) StopAvatarEditingLiveWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewStopAvatarEditingLiveResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewStopAvatarRealtimeSessionRequest() (request *StopAvatarRealtimeSessionRequest) {
+    request = &StopAvatarRealtimeSessionRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "StopAvatarRealtimeSession")
+    
+    
+    return
+}
+
+func NewStopAvatarRealtimeSessionResponse() (response *StopAvatarRealtimeSessionResponse) {
+    response = &StopAvatarRealtimeSessionResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// StopAvatarRealtimeSession
+// 调用该接口，用于停止数字人直播间。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CALLOTHERSVRERROR = "InternalError.CallOtherSvrError"
+//  INTERNALERROR_CONFIGNOTEXIST = "InternalError.ConfigNotExist"
+//  INTERNALERROR_GETBIZIDERROR = "InternalError.GetBizidError"
+//  INTERNALERROR_GETSTREAMINFOERROR = "InternalError.GetStreamInfoError"
+//  INTERNALERROR_GETUPSTREAMINFOERROR = "InternalError.GetUpstreamInfoError"
+//  INTERNALERROR_NOTPERMMITOPERAT = "InternalError.NotPermmitOperat"
+//  INTERNALERROR_STREAMSTATUSERROR = "InternalError.StreamStatusError"
+//  INTERNALERROR_UPDATEDATAERROR = "InternalError.UpdateDataError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
+func (c *Client) StopAvatarRealtimeSession(request *StopAvatarRealtimeSessionRequest) (response *StopAvatarRealtimeSessionResponse, err error) {
+    return c.StopAvatarRealtimeSessionWithContext(context.Background(), request)
+}
+
+// StopAvatarRealtimeSession
+// 调用该接口，用于停止数字人直播间。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CALLOTHERSVRERROR = "InternalError.CallOtherSvrError"
+//  INTERNALERROR_CONFIGNOTEXIST = "InternalError.ConfigNotExist"
+//  INTERNALERROR_GETBIZIDERROR = "InternalError.GetBizidError"
+//  INTERNALERROR_GETSTREAMINFOERROR = "InternalError.GetStreamInfoError"
+//  INTERNALERROR_GETUPSTREAMINFOERROR = "InternalError.GetUpstreamInfoError"
+//  INTERNALERROR_NOTPERMMITOPERAT = "InternalError.NotPermmitOperat"
+//  INTERNALERROR_STREAMSTATUSERROR = "InternalError.StreamStatusError"
+//  INTERNALERROR_UPDATEDATAERROR = "InternalError.UpdateDataError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
+func (c *Client) StopAvatarRealtimeSessionWithContext(ctx context.Context, request *StopAvatarRealtimeSessionRequest) (response *StopAvatarRealtimeSessionResponse, err error) {
+    if request == nil {
+        request = NewStopAvatarRealtimeSessionRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "StopAvatarRealtimeSession")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("StopAvatarRealtimeSession require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewStopAvatarRealtimeSessionResponse()
     err = c.Send(request, response)
     return
 }
@@ -20199,6 +20535,74 @@ func (c *Client) SwitchAvatarEditingSceneWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewSwitchAvatarEditingSceneResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewSwitchAvatarRealtimePromptRequest() (request *SwitchAvatarRealtimePromptRequest) {
+    request = &SwitchAvatarRealtimePromptRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "SwitchAvatarRealtimePrompt")
+    
+    
+    return
+}
+
+func NewSwitchAvatarRealtimePromptResponse() (response *SwitchAvatarRealtimePromptResponse) {
+    response = &SwitchAvatarRealtimePromptResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// SwitchAvatarRealtimePrompt
+// 调用该接口，用于临时驱动数字人播报。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_GETCONFIGERROR = "InternalError.GetConfigError"
+//  INTERNALERROR_NETWORKERROR = "InternalError.NetworkError"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) SwitchAvatarRealtimePrompt(request *SwitchAvatarRealtimePromptRequest) (response *SwitchAvatarRealtimePromptResponse, err error) {
+    return c.SwitchAvatarRealtimePromptWithContext(context.Background(), request)
+}
+
+// SwitchAvatarRealtimePrompt
+// 调用该接口，用于临时驱动数字人播报。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_GETCONFIGERROR = "InternalError.GetConfigError"
+//  INTERNALERROR_NETWORKERROR = "InternalError.NetworkError"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) SwitchAvatarRealtimePromptWithContext(ctx context.Context, request *SwitchAvatarRealtimePromptRequest) (response *SwitchAvatarRealtimePromptResponse, err error) {
+    if request == nil {
+        request = NewSwitchAvatarRealtimePromptRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "SwitchAvatarRealtimePrompt")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("SwitchAvatarRealtimePrompt require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewSwitchAvatarRealtimePromptResponse()
     err = c.Send(request, response)
     return
 }

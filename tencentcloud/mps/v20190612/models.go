@@ -549,58 +549,41 @@ type AdaptiveDynamicStreamingTaskInput struct {
 }
 
 type AdaptiveDynamicStreamingTemplate struct {
-	// 转自适应码流模板唯一标识。
+	// <p>转自适应码流模板唯一标识。</p>
 	Definition *uint64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// 模板类型，取值范围：
-	// <li>Preset：系统预置模板；</li>
-	// <li>Custom：用户自定义模板。</li>
+	// <p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 转自适应码流模板名称。
+	// <p>转自适应码流模板名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 转自适应码流模板描述信息。
+	// <p>转自适应码流模板描述信息。</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 转自适应码流格式，取值范围：
-	// <li>HLS，</li>
-	// <li>MPEG-DASH。</li>
+	// <p>转自适应码流格式，取值范围：</p><li>HLS，</li><li>MPEG-DASH。</li>
 	Format *string `json:"Format,omitnil,omitempty" name:"Format"`
 
-	// 转自适应码流输入流参数信息，最多输入10路流。
+	// <p>转自适应码流输入流参数信息，最多输入10路流。</p>
 	StreamInfos []*AdaptiveStreamTemplate `json:"StreamInfos,omitnil,omitempty" name:"StreamInfos"`
 
-	// 是否禁止视频低码率转高码率，取值范围：
-	// <li>0：否，</li>
-	// <li>1：是。</li>
+	// <p>是否禁止视频低码率转高码率，取值范围：</p><li>0：否，</li><li>1：是。</li>
 	DisableHigherVideoBitrate *uint64 `json:"DisableHigherVideoBitrate,omitnil,omitempty" name:"DisableHigherVideoBitrate"`
 
-	// 是否禁止视频分辨率转高分辨率，取值范围：
-	// <li>0：否，</li>
-	// <li>1：是。</li>
+	// <p>是否禁止视频分辨率转高分辨率，取值范围：</p><li>0：否，</li><li>1：是。</li>
 	DisableHigherVideoResolution *uint64 `json:"DisableHigherVideoResolution,omitnil,omitempty" name:"DisableHigherVideoResolution"`
 
-	// 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+	// <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+	// <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 是否为纯音频，0表示视频，1表示纯音频
+	// <p>是否为纯音频，0表示视频，1表示纯音频</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PureAudio *uint64 `json:"PureAudio,omitnil,omitempty" name:"PureAudio"`
 
-	// hls 分片类型，可选值：
-	// <li>ts-segment：HLS+TS 切片</li>
-	// <li>ts-byterange：HLS+TS byte range</li>
-	// <li>mp4-segment：HLS+MP4 切片</li>
-	// <li>mp4-byterange：HLS+MP4 byte range</li>
-	// <li>ts-packed-audio：TS+Packed Audio</li>
-	// <li>mp4-packed-audio：MP4+Packed Audio</li>
-	// 默认值：ts-segment
-	// 
-	// 注：自适应码流的hls分片格式已此字段为准
+	// <p>分片类型，可选值：</p><li>ts-segment：HLS+TS 切片</li><li>ts-byterange：HLS+TS byte range</li><li>mp4-segment：HLS+MP4 切片</li><li>mp4-byterange：HLS/DASH+MP4 byte range</li><li>ts-packed-audio：TS+Packed Audio</li><li>mp4-packed-audio：MP4+Packed Audio</li>DASH格式下SegmentType只能为mp4-byterange<p>默认值：ts-segment<br>注：自适应码流的hls分片格式以此字段为准</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SegmentType *string `json:"SegmentType,omitnil,omitempty" name:"SegmentType"`
 }
@@ -698,49 +681,34 @@ type AddOnSubtitle struct {
 }
 
 type AdvancedSuperResolutionConfig struct {
-	// 能力配置开关，可选值：
-	// <li>ON：开启；</li>
-	// <li>OFF：关闭。</li>
-	// 默认值：ON。
+	// <p>能力配置开关，可选值：</p><li>ON：开启；</li><li>OFF：关闭。</li>默认值：ON。
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// 类型，可选值：
-	// <li>standard：通用超分</li>
-	// <li>super：高级超分super版。</li>
-	// <li>ultra：高级超分ultra版。</li>
-	// 默认值：standard。
+	// <p>高级超分类型。</p><p>枚举值：</p><ul><li>standard： 通用超分</li><li>super： 高级超分super版</li><li>ultra： 高级超分ultra版</li><li>fidelity： 高级超分fidelity版</li><li>fidelity_v2： 高级超分fidelity_v2版</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 输出图片模式，默认percent。
-	// <li> aspect: 超分至指定宽高的较大矩形。</li>
-	// <li> fixed: 超分至固定宽高，强制缩放。</li>
-	// <li> percent: 超分倍率，可以为小数。</li>
+	// <p>输出图片模式，默认percent。</p><li> aspect: 超分至指定宽高的较大矩形。</li><li> fixed: 超分至固定宽高，强制缩放。</li><li> percent: 超分倍率，可以为小数。</li>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// 超分倍率，可以为小数。
-	// 注意：当Mode等于percent时使用。
+	// <p>超分倍率，可以为小数。<br>注意：当Mode等于percent时使用。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Percent *float64 `json:"Percent,omitnil,omitempty" name:"Percent"`
 
-	// 目标图片宽度，不能超过4096。
-	// 注意：当Mode等于aspect或fixed时，优先使用此配置。
+	// <p>目标图片宽度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// 目标图片高度，不能超过4096。
-	// 注意：当Mode等于aspect或fixed时，优先使用此配置。
+	// <p>目标图片高度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Height *int64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// 目标图片长边长度，不能超过4096。
-	// 注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+	// <p>目标图片长边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	LongSide *int64 `json:"LongSide,omitnil,omitempty" name:"LongSide"`
 
-	// 目标图片短边长度，不能超过4096。
-	// 注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+	// <p>目标图片短边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ShortSide *int64 `json:"ShortSide,omitnil,omitempty" name:"ShortSide"`
 }
@@ -1271,15 +1239,10 @@ type AiAnalysisTaskHorizontalToVerticalResult struct {
 }
 
 type AiAnalysisTaskInput struct {
-	// 视频内容分析模板 ID。
+	// <p>视频内容分析模板 ID。</p>
 	Definition *uint64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// 扩展参数，其值为序列化的 json字符串。
-	// 注意：此参数为定制需求参数，参考如下：
-	// [智能檫除](https://cloud.tencent.com/document/product/862/101530)
-	// [智能拆条](https://cloud.tencent.com/document/product/862/112098)
-	// [高光集锦](https://cloud.tencent.com/document/product/862/107280)
-	// [智能横转竖](https://cloud.tencent.com/document/product/862/112112)
+	// <p>扩展参数，其值为序列化的 json字符串。<br>注意：此参数为定制需求参数，参考如下：<br><a href="https://cloud.tencent.com/document/product/862/101530">智能擦除</a><br><a href="https://cloud.tencent.com/document/product/862/112098">智能拆条</a><br><a href="https://cloud.tencent.com/document/product/862/107280">高光集锦</a><br><a href="https://cloud.tencent.com/document/product/862/112112">智能横转竖</a></p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ExtendedParameter *string `json:"ExtendedParameter,omitnil,omitempty" name:"ExtendedParameter"`
 }
@@ -1627,13 +1590,13 @@ type AiExpansionConfig struct {
 	// <p>能力配置开关，可选值：  ON：开启； OFF：关闭。 默认值：ON。</p>
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// <p>目标比例，如 &quot;16:9&quot;</p>
+	// <p>扩图目标比例，需与 Width 或 Height 之一搭配使用，用于推算另一边（Width、Height 都指定时忽略）</p><p>入参限制：当前支持&quot;1:1&quot; &quot;3:2&quot; &quot;2:3&quot; &quot;3:4&quot; &quot;4:3&quot; &quot;4:5&quot; &quot;5:4&quot; &quot;9:16&quot; &quot;16:9&quot; &quot;21:9&quot;</p>
 	AspectRatio *string `json:"AspectRatio,omitnil,omitempty" name:"AspectRatio"`
 
-	// <p>目标宽度（像素）</p><p>取值范围：[0, 2048]</p>
+	// <p>目标宽度，需与 Height 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
 	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// <p>目标高度（像素）</p><p>取值范围：[0, 2048]</p>
+	// <p>目标高度。需与 Width 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
 	Height *int64 `json:"Height,omitnil,omitempty" name:"Height"`
 }
 
@@ -1687,7 +1650,7 @@ type AiPosterSuiteConfig struct {
 	// <p>用户自定义变量。</p>
 	CustomVariables []*CustomVariable `json:"CustomVariables,omitnil,omitempty" name:"CustomVariables"`
 
-	// <p>模型名称。</p><p>枚举值：</p><ul><li>suite-1.0-flash： suite-1.0-flash</li></ul>
+	// <p>模型名称。</p><p>枚举值：</p><ul><li>suite-1.0-flash： suite-1.0-flash</li><li>suite-1.0-lite： suite-1.0-lite</li></ul>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 }
 
@@ -4418,31 +4381,25 @@ type ComposeMediaConfig struct {
 }
 
 type ComposeMediaItem struct {
-	// 元素类型。取值有：
-	// <li>Video：视频元素。</li>
-	// <li>Audio：音频元素。</li>
-	// <li>Image：图片元素。</li>
-	// <li>Transition：转场元素。</li>
-	// <li>Subtitle：字幕元素。</li>
-	// <li>Empty：空白元素。</li>
+	// <p>元素类型。取值有：</p><li>Video：视频元素。</li><li>Audio：音频元素。</li><li>Image：图片元素。</li><li>Transition：转场元素。</li><li>Subtitle：字幕元素。</li><li>Empty：空白元素。</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 视频元素，当 Type = Video 时有效。
+	// <p>视频元素，当 Type = Video 时有效。</p>
 	Video *ComposeVideoItem `json:"Video,omitnil,omitempty" name:"Video"`
 
-	// 音频元素，当 Type = Audio 时有效。
+	// <p>音频元素，当 Type = Audio 时有效。</p>
 	Audio *ComposeAudioItem `json:"Audio,omitnil,omitempty" name:"Audio"`
 
-	// 图片元素，当 Type = Image 时有效。
+	// <p>图片元素，当 Type = Image 时有效。</p>
 	Image *ComposeImageItem `json:"Image,omitnil,omitempty" name:"Image"`
 
-	// 转场元素，当 Type = Transition 时有效。
+	// <p>转场元素，当 Type = Transition 时有效。</p>
 	Transition *ComposeTransitionItem `json:"Transition,omitnil,omitempty" name:"Transition"`
 
-	// 字幕元素，当 Type = Subtitle 是有效。
+	// <p>字幕元素，当&nbsp;Type = Subtitle 时有效。</p>
 	Subtitle *ComposeSubtitleItem `json:"Subtitle,omitnil,omitempty" name:"Subtitle"`
 
-	// 空白元素，当 Type = Empty 时有效。用于时间轴的占位。
+	// <p>空白元素，当 Type = Empty 时有效。用于时间轴的占位。</p>
 	Empty *ComposeEmptyItem `json:"Empty,omitnil,omitempty" name:"Empty"`
 }
 
@@ -4853,34 +4810,16 @@ type ContentReviewTemplateItem struct {
 }
 
 type CosFileUploadTrigger struct {
-	// 工作流绑定的 COS Bucket 名，如 TopRankVideo-125xxx88。
+	// <p>工作流绑定的 COS Bucket 名，如 TopRankVideo-125xxx88。</p>
 	Bucket *string `json:"Bucket,omitnil,omitempty" name:"Bucket"`
 
-	// 工作流绑定的 COS Bucket 所属园区，如 ap-chongiqng。
+	// <p>工作流绑定的 COS Bucket 所属园区，如 aap-chongqing。</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// 工作流绑定的输入路径目录，必须为绝对路径，即以 `/` 开头和结尾。如`/movie/201907/`，不填代表根目录`/`。
+	// <p>工作流绑定的输入路径目录，必须为绝对路径，即以 <code>/</code> 开头和结尾。如<code>/movie/201907/</code>，不填代表根目录<code>/</code>。</p>
 	Dir *string `json:"Dir,omitnil,omitempty" name:"Dir"`
 
-	// 支持的所有格式如下：
-	// 
-	// - 视频文件扩展名，支持以下选择，共15种：
-	// `.mp4`、`.avi`、`.mov`、`.wmv`、`.flv`、`.mkv`、`.mpg`、`.mpeg`、`.rm`、`.rmvb`、`.asf`、`.3gp`、`.webm`、`.ts`、`.m4v`
-	// 
-	// - 音频文件扩展名，支持以下选择，共7种：
-	// `.mp3`、`.wav`、`.aac`、`.flac`、`.ogg`、`.m4a`、`.amr`
-	// 
-	// - 字幕文件扩展名，支持以下选择，共2种：
-	// `.vtt`、`.srt`
-	// 
-	// - `*`：支持任意文件格式
-	// 
-	// - 不传或者传空列表：支持系统预设文件格式（视频：`.mp4`、`.ts`、`.flv`、`.wmv`、`.asf`、`.rm`、`.rmvb`、`.mpg`、`.mpeg`、`.3gp`、`.mov`、`.webm`、`.mkv`、`.avi`、`.m4v`，音频：`.mp3`、`.m4a`、`.flac`、`.ogg`、`.wav`、`.amr`、`.aac`，字幕：`.vtt`、`.srt`）
-	// 
-	// **注意**：
-	// 1. 如果传入的格式列表中有`*`则表示为支持任意文件格式。
-	// 2. 扩展名传入时带不带`.`都可以，比如 `.mp4` 或 `mp4` 均支持。
-	// 3. 自定义文件扩展名需满足数字、字母字符，长度在[1,64]范围内。
+	// <p>支持的所有格式如下：</p><ul><li><p>视频文件扩展名，支持以下选择，共15种：<br><code>.mp4</code>、<code>.avi</code>、<code>.mov</code>、<code>.wmv</code>、<code>.flv</code>、<code>.mkv</code>、<code>.mpg</code>、<code>.mpeg</code>、<code>.rm</code>、<code>.rmvb</code>、<code>.asf</code>、<code>.3gp</code>、<code>.webm</code>、<code>.ts</code>、<code>.m4v</code></p></li><li><p>音频文件扩展名，支持以下选择，共7种：<br><code>.mp3</code>、<code>.wav</code>、<code>.aac</code>、<code>.flac</code>、<code>.ogg</code>、<code>.m4a</code>、<code>.amr</code></p></li><li><p>字幕文件扩展名，支持以下选择，共2种：<br><code>.vtt</code>、<code>.srt</code></p></li><li><p><code>*</code>：支持任意文件格式</p></li><li><p>不传或者传空列表：支持系统预设文件格式（视频：<code>.mp4</code>、<code>.ts</code>、<code>.flv</code>、<code>.wmv</code>、<code>.asf</code>、<code>.rm</code>、<code>.rmvb</code>、<code>.mpg</code>、<code>.mpeg</code>、<code>.3gp</code>、<code>.mov</code>、<code>.webm</code>、<code>.mkv</code>、<code>.avi</code>、<code>.m4v</code>，音频：<code>.mp3</code>、<code>.m4a</code>、<code>.flac</code>、<code>.ogg</code>、<code>.wav</code>、<code>.amr</code>、<code>.aac</code>，字幕：<code>.vtt</code>、<code>.srt</code>）</p></li></ul><p><strong>注意</strong>：</p><ol><li>如果传入的格式列表中有<code>*</code>则表示为支持任意文件格式。</li><li>扩展名传入时带不带<code>.</code>都可以，比如 <code>.mp4</code> 或 <code>mp4</code> 均支持。</li><li>自定义文件扩展名需满足数字、字母字符，长度在[1,64]范围内。</li></ol>
 	Formats []*string `json:"Formats,omitnil,omitempty" name:"Formats"`
 }
 
@@ -6034,40 +5973,38 @@ func (r *CreateAnimatedGraphicsTemplateResponse) FromJsonString(s string) error 
 
 // Predefined struct for user
 type CreateAsrHotwordsRequestParams struct {
-	// 0 临时热词 1 文件热词
+	// <p>0 临时热词 1 文件热词</p>
 	Type *uint64 `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 热词库名称
+	// <p>热词库名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 热词库文本，Type为 0 必选
+	// <p>热词库文本，Type为 0 必选</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 
-	// 热词库文件的 base64 的内容，Type 为 1 必选
-	// 
+	// <p>热词库文件的 base64 的内容（可携带 data URI），Type 为 1 必选</p>
 	FileContent *string `json:"FileContent,omitnil,omitempty" name:"FileContent"`
 
-	// 上传的文件名
+	// <p>上传的文件名</p>
 	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
 }
 
 type CreateAsrHotwordsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 0 临时热词 1 文件热词
+	// <p>0 临时热词 1 文件热词</p>
 	Type *uint64 `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 热词库名称
+	// <p>热词库名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 热词库文本，Type为 0 必选
+	// <p>热词库文本，Type为 0 必选</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 
-	// 热词库文件的 base64 的内容，Type 为 1 必选
-	// 
+	// <p>热词库文件的 base64 的内容（可携带 data URI），Type 为 1 必选</p>
 	FileContent *string `json:"FileContent,omitnil,omitempty" name:"FileContent"`
 
-	// 上传的文件名
+	// <p>上传的文件名</p>
 	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
 }
 
@@ -6096,7 +6033,7 @@ func (r *CreateAsrHotwordsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAsrHotwordsResponseParams struct {
-	// 热词库 id
+	// <p>热词库 id</p>
 	HotwordsId *string `json:"HotwordsId,omitnil,omitempty" name:"HotwordsId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -6405,114 +6342,74 @@ type CreateImageConfig struct {
 
 // Predefined struct for user
 type CreateImageSpriteTemplateRequestParams struct {
-	// 采样类型，取值：
-	// <li>Percent：按百分比。</li>
-	// <li>Time：按时间间隔。</li>
+	// <p>采样类型，取值：</p><li>Percent：按百分比。</li><li>Time：按时间间隔。</li>
 	SampleType *string `json:"SampleType,omitnil,omitempty" name:"SampleType"`
 
-	// 采样间隔。
-	// <li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li>
-	// <li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
+	// <p>采样间隔。</p><li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li><li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
 	SampleInterval *uint64 `json:"SampleInterval,omitnil,omitempty" name:"SampleInterval"`
 
-	// 雪碧图中小图的行数。
+	// <p>雪碧图中小图的行数。</p>
 	RowCount *uint64 `json:"RowCount,omitnil,omitempty" name:"RowCount"`
 
-	// 雪碧图中小图的列数。
+	// <p>雪碧图中小图的列数。</p>
 	ColumnCount *uint64 `json:"ColumnCount,omitnil,omitempty" name:"ColumnCount"`
 
-	// 雪碧图模板名称，长度限制：64 个字符。
+	// <p>雪碧图模板名称，长度限制：64 个字符。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-	// <li>当 Width、Height 均为 0，则分辨率同源；</li>
-	// <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-	// <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-	// <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-	// 默认值：0。
+	// <p>雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
 	Width *uint64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// 雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-	// <li>当 Width、Height 均为 0，则分辨率同源；</li>
-	// <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-	// <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-	// <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-	// 默认值：0。
+	// <p>雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
 	Height *uint64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// 分辨率自适应，可选值：
-	// <li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>
-	// <li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>
-	// 默认值：open。
+	// <p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。
 	ResolutionAdaptive *string `json:"ResolutionAdaptive,omitnil,omitempty" name:"ResolutionAdaptive"`
 
-	// 填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：
-	// <li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>
-	// <li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>
-	// 默认值：black 。
+	// <p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>默认值：black 。
 	FillType *string `json:"FillType,omitnil,omitempty" name:"FillType"`
 
-	// 模板描述信息，长度限制：256 个字符。
+	// <p>模板描述信息，长度限制：256 个字符。</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 图片格式，取值为 jpg、png、webp。默认为 jpg。
+	// <p>图片格式，取值为 jpg、png、webp。默认为 jpg。</p>
 	Format *string `json:"Format,omitnil,omitempty" name:"Format"`
 }
 
 type CreateImageSpriteTemplateRequest struct {
 	*tchttp.BaseRequest
 	
-	// 采样类型，取值：
-	// <li>Percent：按百分比。</li>
-	// <li>Time：按时间间隔。</li>
+	// <p>采样类型，取值：</p><li>Percent：按百分比。</li><li>Time：按时间间隔。</li>
 	SampleType *string `json:"SampleType,omitnil,omitempty" name:"SampleType"`
 
-	// 采样间隔。
-	// <li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li>
-	// <li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
+	// <p>采样间隔。</p><li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li><li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
 	SampleInterval *uint64 `json:"SampleInterval,omitnil,omitempty" name:"SampleInterval"`
 
-	// 雪碧图中小图的行数。
+	// <p>雪碧图中小图的行数。</p>
 	RowCount *uint64 `json:"RowCount,omitnil,omitempty" name:"RowCount"`
 
-	// 雪碧图中小图的列数。
+	// <p>雪碧图中小图的列数。</p>
 	ColumnCount *uint64 `json:"ColumnCount,omitnil,omitempty" name:"ColumnCount"`
 
-	// 雪碧图模板名称，长度限制：64 个字符。
+	// <p>雪碧图模板名称，长度限制：64 个字符。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-	// <li>当 Width、Height 均为 0，则分辨率同源；</li>
-	// <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-	// <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-	// <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-	// 默认值：0。
+	// <p>雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
 	Width *uint64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// 雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-	// <li>当 Width、Height 均为 0，则分辨率同源；</li>
-	// <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-	// <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-	// <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-	// 默认值：0。
+	// <p>雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
 	Height *uint64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// 分辨率自适应，可选值：
-	// <li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>
-	// <li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>
-	// 默认值：open。
+	// <p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。
 	ResolutionAdaptive *string `json:"ResolutionAdaptive,omitnil,omitempty" name:"ResolutionAdaptive"`
 
-	// 填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：
-	// <li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>
-	// <li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>
-	// 默认值：black 。
+	// <p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>默认值：black 。
 	FillType *string `json:"FillType,omitnil,omitempty" name:"FillType"`
 
-	// 模板描述信息，长度限制：256 个字符。
+	// <p>模板描述信息，长度限制：256 个字符。</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 图片格式，取值为 jpg、png、webp。默认为 jpg。
+	// <p>图片格式，取值为 jpg、png、webp。默认为 jpg。</p>
 	Format *string `json:"Format,omitnil,omitempty" name:"Format"`
 }
 
@@ -6547,7 +6444,7 @@ func (r *CreateImageSpriteTemplateRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateImageSpriteTemplateResponseParams struct {
-	// 雪碧图模板唯一标识。
+	// <p>雪碧图模板唯一标识。</p>
 	Definition *uint64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -7108,9 +7005,7 @@ type CreatePersonSampleRequestParams struct {
 	// 注意：图片必须是单人像五官较清晰的照片，像素不低于 200*200。
 	FaceContents []*string `json:"FaceContents,omitnil,omitempty" name:"FaceContents"`
 
-	// 素材标签
-	// <li>数组长度限制：20 个标签；</li>
-	// <li>单个标签长度限制：128 个字符。</li>
+	// 素材标签<li>数组长度限制：20 个标签；</li><li>单个标签长度限制：128 个字符。</li>
 	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
@@ -7133,9 +7028,7 @@ type CreatePersonSampleRequest struct {
 	// 注意：图片必须是单人像五官较清晰的照片，像素不低于 200*200。
 	FaceContents []*string `json:"FaceContents,omitnil,omitempty" name:"FaceContents"`
 
-	// 素材标签
-	// <li>数组长度限制：20 个标签；</li>
-	// <li>单个标签长度限制：128 个字符。</li>
+	// 素材标签<li>数组长度限制：20 个标签；</li><li>单个标签长度限制：128 个字符。</li>
 	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
@@ -7592,52 +7485,50 @@ func (r *CreateSampleSnapshotTemplateResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateScheduleRequestParams struct {
-	// 编排名称，最多128字符。同一个用户该名称唯一。
+	// <p>编排名称，最多128字符。同一个用户该名称唯一。</p>
 	ScheduleName *string `json:"ScheduleName,omitnil,omitempty" name:"ScheduleName"`
 
-	// 编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。
+	// <p>编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。</p>
 	Trigger *WorkflowTrigger `json:"Trigger,omitnil,omitempty" name:"Trigger"`
 
-	// 编排任务列表。
+	// <p>编排任务列表。</p>
 	Activities []*Activity `json:"Activities,omitnil,omitempty" name:"Activities"`
 
-	// 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+	// <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
 	OutputStorage *TaskOutputStorage `json:"OutputStorage,omitnil,omitempty" name:"OutputStorage"`
 
-	// 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-	// 如果不填，表示与触发文件所在的目录一致。
+	// <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// 任务的事件通知配置，不填代表不获取事件通知。
+	// <p>任务的事件通知配置，不填代表不获取事件通知。</p>
 	TaskNotifyConfig *TaskNotifyConfig `json:"TaskNotifyConfig,omitnil,omitempty" name:"TaskNotifyConfig"`
 
-	// 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+	// <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 type CreateScheduleRequest struct {
 	*tchttp.BaseRequest
 	
-	// 编排名称，最多128字符。同一个用户该名称唯一。
+	// <p>编排名称，最多128字符。同一个用户该名称唯一。</p>
 	ScheduleName *string `json:"ScheduleName,omitnil,omitempty" name:"ScheduleName"`
 
-	// 编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。
+	// <p>编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。</p>
 	Trigger *WorkflowTrigger `json:"Trigger,omitnil,omitempty" name:"Trigger"`
 
-	// 编排任务列表。
+	// <p>编排任务列表。</p>
 	Activities []*Activity `json:"Activities,omitnil,omitempty" name:"Activities"`
 
-	// 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+	// <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
 	OutputStorage *TaskOutputStorage `json:"OutputStorage,omitnil,omitempty" name:"OutputStorage"`
 
-	// 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-	// 如果不填，表示与触发文件所在的目录一致。
+	// <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// 任务的事件通知配置，不填代表不获取事件通知。
+	// <p>任务的事件通知配置，不填代表不获取事件通知。</p>
 	TaskNotifyConfig *TaskNotifyConfig `json:"TaskNotifyConfig,omitnil,omitempty" name:"TaskNotifyConfig"`
 
-	// 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+	// <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
@@ -7668,7 +7559,7 @@ func (r *CreateScheduleRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateScheduleResponseParams struct {
-	// 编排 ID。
+	// <p>编排 ID。</p>
 	ScheduleId *int64 `json:"ScheduleId,omitnil,omitempty" name:"ScheduleId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -9468,70 +9359,68 @@ func (r *CreateWordSamplesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateWorkflowRequestParams struct {
-	// 工作流名称，最多128字符。同一个用户该名称唯一。
+	// <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
 	WorkflowName *string `json:"WorkflowName,omitnil,omitempty" name:"WorkflowName"`
 
-	// 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
+	// <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
 	Trigger *WorkflowTrigger `json:"Trigger,omitnil,omitempty" name:"Trigger"`
 
-	// 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+	// <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
 	OutputStorage *TaskOutputStorage `json:"OutputStorage,omitnil,omitempty" name:"OutputStorage"`
 
-	// 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-	// 如果不填，表示与触发文件所在的目录一致。
+	// <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// 媒体处理类型任务参数。
+	// <p>媒体处理类型任务参数。</p>
 	MediaProcessTask *MediaProcessTaskInput `json:"MediaProcessTask,omitnil,omitempty" name:"MediaProcessTask"`
 
-	// 视频内容审核类型任务参数。
+	// <p>视频内容审核类型任务参数。</p>
 	AiContentReviewTask *AiContentReviewTaskInput `json:"AiContentReviewTask,omitnil,omitempty" name:"AiContentReviewTask"`
 
-	// 视频内容分析类型任务参数。
+	// <p>视频内容分析类型任务参数。</p>
 	AiAnalysisTask *AiAnalysisTaskInput `json:"AiAnalysisTask,omitnil,omitempty" name:"AiAnalysisTask"`
 
-	// 视频内容识别类型任务参数。
+	// <p>视频内容识别类型任务参数。</p>
 	AiRecognitionTask *AiRecognitionTaskInput `json:"AiRecognitionTask,omitnil,omitempty" name:"AiRecognitionTask"`
 
-	// 任务的事件通知配置，不填代表不获取事件通知。
+	// <p>任务的事件通知配置，不填代表不获取事件通知。</p>
 	TaskNotifyConfig *TaskNotifyConfig `json:"TaskNotifyConfig,omitnil,omitempty" name:"TaskNotifyConfig"`
 
-	// 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+	// <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
 	TaskPriority *int64 `json:"TaskPriority,omitnil,omitempty" name:"TaskPriority"`
 }
 
 type CreateWorkflowRequest struct {
 	*tchttp.BaseRequest
 	
-	// 工作流名称，最多128字符。同一个用户该名称唯一。
+	// <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
 	WorkflowName *string `json:"WorkflowName,omitnil,omitempty" name:"WorkflowName"`
 
-	// 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
+	// <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
 	Trigger *WorkflowTrigger `json:"Trigger,omitnil,omitempty" name:"Trigger"`
 
-	// 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+	// <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
 	OutputStorage *TaskOutputStorage `json:"OutputStorage,omitnil,omitempty" name:"OutputStorage"`
 
-	// 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-	// 如果不填，表示与触发文件所在的目录一致。
+	// <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// 媒体处理类型任务参数。
+	// <p>媒体处理类型任务参数。</p>
 	MediaProcessTask *MediaProcessTaskInput `json:"MediaProcessTask,omitnil,omitempty" name:"MediaProcessTask"`
 
-	// 视频内容审核类型任务参数。
+	// <p>视频内容审核类型任务参数。</p>
 	AiContentReviewTask *AiContentReviewTaskInput `json:"AiContentReviewTask,omitnil,omitempty" name:"AiContentReviewTask"`
 
-	// 视频内容分析类型任务参数。
+	// <p>视频内容分析类型任务参数。</p>
 	AiAnalysisTask *AiAnalysisTaskInput `json:"AiAnalysisTask,omitnil,omitempty" name:"AiAnalysisTask"`
 
-	// 视频内容识别类型任务参数。
+	// <p>视频内容识别类型任务参数。</p>
 	AiRecognitionTask *AiRecognitionTaskInput `json:"AiRecognitionTask,omitnil,omitempty" name:"AiRecognitionTask"`
 
-	// 任务的事件通知配置，不填代表不获取事件通知。
+	// <p>任务的事件通知配置，不填代表不获取事件通知。</p>
 	TaskNotifyConfig *TaskNotifyConfig `json:"TaskNotifyConfig,omitnil,omitempty" name:"TaskNotifyConfig"`
 
-	// 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+	// <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
 	TaskPriority *int64 `json:"TaskPriority,omitnil,omitempty" name:"TaskPriority"`
 }
 
@@ -9565,7 +9454,7 @@ func (r *CreateWorkflowRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateWorkflowResponseParams struct {
-	// 工作流 ID。
+	// <p>工作流 ID。</p>
 	WorkflowId *int64 `json:"WorkflowId,omitnil,omitempty" name:"WorkflowId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -14715,54 +14604,44 @@ func (r *DescribeSchedulesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSmartEraseTemplatesRequestParams struct {
-	// 智能擦除模板唯一标识过滤条件，数组长度限制：100。
+	// <p>智能擦除模板唯一标识过滤条件，数组长度限制：100。</p>
 	Definitions []*int64 `json:"Definitions,omitnil,omitempty" name:"Definitions"`
 
-	// 分页偏移量，默认值：0。
+	// <p>分页偏移量，默认值：0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 返回记录条数，默认值：10，最大值：100。
+	// <p>返回记录条数，默认值：10，最大值：100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 模板类型过滤条件，不填则返回所有，可选值：
-	// * Preset：系统预置模板；
-	// * Custom：用户自定义模板。
+	// <p>模板类型过滤条件，不填则返回所有，可选值：</p><ul><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li></ul>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 智能擦除模板擦除类型过滤条件。
-	// - subtitle 去字幕
-	// - watermark 去水印
-	// - privacy 隐私保护
+	// <p>智能擦除模板擦除类型过滤条件。</p><ul><li>subtitle 去字幕</li><li>watermark 去水印</li><li>privacy 隐私保护</li></ul>
 	EraseType *string `json:"EraseType,omitnil,omitempty" name:"EraseType"`
 
-	// 智能擦除模板名过滤条件，长度限制：64 个字符。
+	// <p>智能擦除模板名过滤条件，长度限制：64 个字符。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
 type DescribeSmartEraseTemplatesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 智能擦除模板唯一标识过滤条件，数组长度限制：100。
+	// <p>智能擦除模板唯一标识过滤条件，数组长度限制：100。</p>
 	Definitions []*int64 `json:"Definitions,omitnil,omitempty" name:"Definitions"`
 
-	// 分页偏移量，默认值：0。
+	// <p>分页偏移量，默认值：0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 返回记录条数，默认值：10，最大值：100。
+	// <p>返回记录条数，默认值：10，最大值：100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 模板类型过滤条件，不填则返回所有，可选值：
-	// * Preset：系统预置模板；
-	// * Custom：用户自定义模板。
+	// <p>模板类型过滤条件，不填则返回所有，可选值：</p><ul><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li></ul>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 智能擦除模板擦除类型过滤条件。
-	// - subtitle 去字幕
-	// - watermark 去水印
-	// - privacy 隐私保护
+	// <p>智能擦除模板擦除类型过滤条件。</p><ul><li>subtitle 去字幕</li><li>watermark 去水印</li><li>privacy 隐私保护</li></ul>
 	EraseType *string `json:"EraseType,omitnil,omitempty" name:"EraseType"`
 
-	// 智能擦除模板名过滤条件，长度限制：64 个字符。
+	// <p>智能擦除模板名过滤条件，长度限制：64 个字符。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
@@ -14792,10 +14671,10 @@ func (r *DescribeSmartEraseTemplatesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSmartEraseTemplatesResponseParams struct {
-	// 符合过滤条件的记录总数。
+	// <p>符合过滤条件的记录总数。</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 智能擦除模板详情列表。
+	// <p>智能擦除模板详情列表。</p>
 	SmartEraseTemplateSet []*SmartEraseTemplateItem `json:"SmartEraseTemplateSet,omitnil,omitempty" name:"SmartEraseTemplateSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -14923,42 +14802,38 @@ func (r *DescribeSmartSubtitleTemplatesResponse) FromJsonString(s string) error 
 
 // Predefined struct for user
 type DescribeSnapshotByTimeOffsetTemplatesRequestParams struct {
-	// 指定时间点截图模板唯一标识过滤条件，数组长度限制：100。
+	// <p>指定时间点截图模板唯一标识过滤条件，数组长度限制：100。</p>
 	Definitions []*uint64 `json:"Definitions,omitnil,omitempty" name:"Definitions"`
 
-	// 分页偏移量，默认值：0。
+	// <p>分页偏移量，默认值：0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 返回记录条数，默认值：10，最大值：100。
+	// <p>返回记录条数，默认值：10，最大值：100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 模板类型过滤条件，可选值：
-	// <li>Preset：系统预置模板；</li>
-	// <li>Custom：用户自定义模板。</li>
+	// <p>模板类型过滤条件，可选值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 指定时间点截图模板标识过滤条件，长度限制：64 个字符。
+	// <p>指定时间点截图模板标识过滤条件，长度限制：64 个字符。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
 type DescribeSnapshotByTimeOffsetTemplatesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 指定时间点截图模板唯一标识过滤条件，数组长度限制：100。
+	// <p>指定时间点截图模板唯一标识过滤条件，数组长度限制：100。</p>
 	Definitions []*uint64 `json:"Definitions,omitnil,omitempty" name:"Definitions"`
 
-	// 分页偏移量，默认值：0。
+	// <p>分页偏移量，默认值：0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 返回记录条数，默认值：10，最大值：100。
+	// <p>返回记录条数，默认值：10，最大值：100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 模板类型过滤条件，可选值：
-	// <li>Preset：系统预置模板；</li>
-	// <li>Custom：用户自定义模板。</li>
+	// <p>模板类型过滤条件，可选值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 指定时间点截图模板标识过滤条件，长度限制：64 个字符。
+	// <p>指定时间点截图模板标识过滤条件，长度限制：64 个字符。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
@@ -14987,10 +14862,10 @@ func (r *DescribeSnapshotByTimeOffsetTemplatesRequest) FromJsonString(s string) 
 
 // Predefined struct for user
 type DescribeSnapshotByTimeOffsetTemplatesResponseParams struct {
-	// 符合过滤条件的记录总数。
+	// <p>符合过滤条件的记录总数。</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 指定时间点截图模板详情列表。
+	// <p>指定时间点截图模板详情列表。</p>
 	SnapshotByTimeOffsetTemplateSet []*SnapshotByTimeOffsetTemplate `json:"SnapshotByTimeOffsetTemplateSet,omitnil,omitempty" name:"SnapshotByTimeOffsetTemplateSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -18773,14 +18648,14 @@ type DiffusionEnhanceV2Config struct {
 
 // Predefined struct for user
 type DisableScheduleRequestParams struct {
-	// 编排唯一表示。
+	// <p>编排唯一标识。</p>
 	ScheduleId *int64 `json:"ScheduleId,omitnil,omitempty" name:"ScheduleId"`
 }
 
 type DisableScheduleRequest struct {
 	*tchttp.BaseRequest
 	
-	// 编排唯一表示。
+	// <p>编排唯一标识。</p>
 	ScheduleId *int64 `json:"ScheduleId,omitnil,omitempty" name:"ScheduleId"`
 }
 
@@ -19631,20 +19506,20 @@ type ExecRulesTask struct {
 
 // Predefined struct for user
 type ExecuteFunctionRequestParams struct {
-	// 调用后端接口名称。
+	// <p>调用后端接口名称。</p>
 	FunctionName *string `json:"FunctionName,omitnil,omitempty" name:"FunctionName"`
 
-	// 接口参数，具体参数格式调用时与后端协调。
+	// <p>接口参数，具体参数格式调用时与后端协调。</p>
 	FunctionArg *string `json:"FunctionArg,omitnil,omitempty" name:"FunctionArg"`
 }
 
 type ExecuteFunctionRequest struct {
 	*tchttp.BaseRequest
 	
-	// 调用后端接口名称。
+	// <p>调用后端接口名称。</p>
 	FunctionName *string `json:"FunctionName,omitnil,omitempty" name:"FunctionName"`
 
-	// 接口参数，具体参数格式调用时与后端协调。
+	// <p>接口参数，具体参数格式调用时与后端协调。</p>
 	FunctionArg *string `json:"FunctionArg,omitnil,omitempty" name:"FunctionArg"`
 }
 
@@ -19670,7 +19545,7 @@ func (r *ExecuteFunctionRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ExecuteFunctionResponseParams struct {
-	// 处理结果打包后的字符串，具体与后台一同协调。
+	// <p>处理结果打包后的字符串，具体与后台一同协调。</p>
 	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -21097,33 +20972,31 @@ type LiveRecordTaskInput struct {
 }
 
 type LiveRecordTemplate struct {
-	// 录制模板唯一标识。
+	// <p>录制模板唯一标识。</p>
 	Definition *int64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// HLS 配置参数
+	// <p>HLS 配置参数</p>
 	HLSConfigure *HLSConfigureInfo `json:"HLSConfigure,omitnil,omitempty" name:"HLSConfigure"`
 
-	// MP4配置参数
+	// <p>MP4配置参数</p>
 	MP4Configure *MP4ConfigureInfo `json:"MP4Configure,omitnil,omitempty" name:"MP4Configure"`
 
-	// 录制模板名称。
+	// <p>录制模板名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 模板描述信息。
+	// <p>模板描述信息。</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 模板类型，取值：
-	// <li>Preset：系统预置模板；</li>
-	// <li>Custom：用户自定义模板。</li>
+	// <p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+	// <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+	// <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。
+	// <p>录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。</p>
 	RecordType *string `json:"RecordType,omitnil,omitempty" name:"RecordType"`
 }
 
@@ -23519,120 +23392,80 @@ func (r *ModifyDocToVideoTaskStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyImageSpriteTemplateRequestParams struct {
-	// 雪碧图模板唯一标识。
+	// <p>雪碧图模板唯一标识。</p>
 	Definition *uint64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// 雪碧图模板名称，长度限制：64 个字符。
+	// <p>雪碧图模板名称，长度限制：64 个字符。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-	// <li>当 Width、Height 均为 0，则分辨率同源；</li>
-	// <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-	// <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-	// <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-	// 默认值：0。
+	// <p>雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
 	Width *uint64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// 雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-	// <li>当 Width、Height 均为 0，则分辨率同源；</li>
-	// <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-	// <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-	// <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-	// 默认值：0。
+	// <p>雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
 	Height *uint64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// 分辨率自适应，可选值：
-	// <li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>
-	// <li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>
-	// 默认值：open。
+	// <p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。
 	ResolutionAdaptive *string `json:"ResolutionAdaptive,omitnil,omitempty" name:"ResolutionAdaptive"`
 
-	// 采样类型，取值：
-	// <li>Percent：按百分比。</li>
-	// <li>Time：按时间间隔。</li>
+	// <p>采样类型，取值：</p><li>Percent：按百分比。</li><li>Time：按时间间隔。</li>
 	SampleType *string `json:"SampleType,omitnil,omitempty" name:"SampleType"`
 
-	// 采样间隔。
-	// <li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li>
-	// <li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
+	// <p>采样间隔。</p><li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li><li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
 	SampleInterval *uint64 `json:"SampleInterval,omitnil,omitempty" name:"SampleInterval"`
 
-	// 雪碧图中小图的行数。
+	// <p>雪碧图中小图的行数。</p>
 	RowCount *uint64 `json:"RowCount,omitnil,omitempty" name:"RowCount"`
 
-	// 雪碧图中小图的列数。
+	// <p>雪碧图中小图的列数。</p>
 	ColumnCount *uint64 `json:"ColumnCount,omitnil,omitempty" name:"ColumnCount"`
 
-	// 填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：
-	// <li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>
-	// <li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>
-	// 默认值：black 。
+	// <p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>默认值：black 。
 	FillType *string `json:"FillType,omitnil,omitempty" name:"FillType"`
 
-	// 模板描述信息，长度限制：256 个字符。
+	// <p>模板描述信息，长度限制：256 个字符。</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 图片格式，取值可以为 jpg、png、webp。
+	// <p>图片格式，取值可以为 jpg、png、webp。</p>
 	Format *string `json:"Format,omitnil,omitempty" name:"Format"`
 }
 
 type ModifyImageSpriteTemplateRequest struct {
 	*tchttp.BaseRequest
 	
-	// 雪碧图模板唯一标识。
+	// <p>雪碧图模板唯一标识。</p>
 	Definition *uint64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// 雪碧图模板名称，长度限制：64 个字符。
+	// <p>雪碧图模板名称，长度限制：64 个字符。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-	// <li>当 Width、Height 均为 0，则分辨率同源；</li>
-	// <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-	// <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-	// <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-	// 默认值：0。
+	// <p>雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
 	Width *uint64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// 雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-	// <li>当 Width、Height 均为 0，则分辨率同源；</li>
-	// <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-	// <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-	// <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-	// 默认值：0。
+	// <p>雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
 	Height *uint64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// 分辨率自适应，可选值：
-	// <li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>
-	// <li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>
-	// 默认值：open。
+	// <p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。
 	ResolutionAdaptive *string `json:"ResolutionAdaptive,omitnil,omitempty" name:"ResolutionAdaptive"`
 
-	// 采样类型，取值：
-	// <li>Percent：按百分比。</li>
-	// <li>Time：按时间间隔。</li>
+	// <p>采样类型，取值：</p><li>Percent：按百分比。</li><li>Time：按时间间隔。</li>
 	SampleType *string `json:"SampleType,omitnil,omitempty" name:"SampleType"`
 
-	// 采样间隔。
-	// <li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li>
-	// <li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
+	// <p>采样间隔。</p><li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li><li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
 	SampleInterval *uint64 `json:"SampleInterval,omitnil,omitempty" name:"SampleInterval"`
 
-	// 雪碧图中小图的行数。
+	// <p>雪碧图中小图的行数。</p>
 	RowCount *uint64 `json:"RowCount,omitnil,omitempty" name:"RowCount"`
 
-	// 雪碧图中小图的列数。
+	// <p>雪碧图中小图的列数。</p>
 	ColumnCount *uint64 `json:"ColumnCount,omitnil,omitempty" name:"ColumnCount"`
 
-	// 填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：
-	// <li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>
-	// <li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>
-	// 默认值：black 。
+	// <p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>默认值：black 。
 	FillType *string `json:"FillType,omitnil,omitempty" name:"FillType"`
 
-	// 模板描述信息，长度限制：256 个字符。
+	// <p>模板描述信息，长度限制：256 个字符。</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 图片格式，取值可以为 jpg、png、webp。
+	// <p>图片格式，取值可以为 jpg、png、webp。</p>
 	Format *string `json:"Format,omitnil,omitempty" name:"Format"`
 }
 
@@ -24313,60 +24146,56 @@ func (r *ModifySampleSnapshotTemplateResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyScheduleRequestParams struct {
-	// 编排唯一标识。
+	// <p>编排唯一标识。</p>
 	ScheduleId *int64 `json:"ScheduleId,omitnil,omitempty" name:"ScheduleId"`
 
-	// 编排名称。
+	// <p>编排名称。</p>
 	ScheduleName *string `json:"ScheduleName,omitnil,omitempty" name:"ScheduleName"`
 
-	// 编排绑定的触发规则。
+	// <p>编排绑定的触发规则。</p>
 	Trigger *WorkflowTrigger `json:"Trigger,omitnil,omitempty" name:"Trigger"`
 
-	// 编排任务列表。
-	// 注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。
+	// <p>编排任务列表。<br>注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。</p>
 	Activities []*Activity `json:"Activities,omitnil,omitempty" name:"Activities"`
 
-	// 媒体处理的文件输出存储位置。
+	// <p>媒体处理的文件输出存储位置。</p>
 	OutputStorage *TaskOutputStorage `json:"OutputStorage,omitnil,omitempty" name:"OutputStorage"`
 
-	// 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾。
-	// 注意：如果设置为空，则表示取消老配置的OutputDir值。
+	// <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。<br>注意：如果设置为空，则表示取消老配置的OutputDir值。</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// 任务的事件通知配置。
+	// <p>任务的事件通知配置。</p>
 	TaskNotifyConfig *TaskNotifyConfig `json:"TaskNotifyConfig,omitnil,omitempty" name:"TaskNotifyConfig"`
 
-	// 资源ID，需要保证对应资源是开启状态。
+	// <p>资源ID，需要保证对应资源是开启状态。</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 type ModifyScheduleRequest struct {
 	*tchttp.BaseRequest
 	
-	// 编排唯一标识。
+	// <p>编排唯一标识。</p>
 	ScheduleId *int64 `json:"ScheduleId,omitnil,omitempty" name:"ScheduleId"`
 
-	// 编排名称。
+	// <p>编排名称。</p>
 	ScheduleName *string `json:"ScheduleName,omitnil,omitempty" name:"ScheduleName"`
 
-	// 编排绑定的触发规则。
+	// <p>编排绑定的触发规则。</p>
 	Trigger *WorkflowTrigger `json:"Trigger,omitnil,omitempty" name:"Trigger"`
 
-	// 编排任务列表。
-	// 注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。
+	// <p>编排任务列表。<br>注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。</p>
 	Activities []*Activity `json:"Activities,omitnil,omitempty" name:"Activities"`
 
-	// 媒体处理的文件输出存储位置。
+	// <p>媒体处理的文件输出存储位置。</p>
 	OutputStorage *TaskOutputStorage `json:"OutputStorage,omitnil,omitempty" name:"OutputStorage"`
 
-	// 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾。
-	// 注意：如果设置为空，则表示取消老配置的OutputDir值。
+	// <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。<br>注意：如果设置为空，则表示取消老配置的OutputDir值。</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// 任务的事件通知配置。
+	// <p>任务的事件通知配置。</p>
 	TaskNotifyConfig *TaskNotifyConfig `json:"TaskNotifyConfig,omitnil,omitempty" name:"TaskNotifyConfig"`
 
-	// 资源ID，需要保证对应资源是开启状态。
+	// <p>资源ID，需要保证对应资源是开启状态。</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
@@ -26679,92 +26508,74 @@ type PornOcrReviewTemplateInfoForUpdate struct {
 
 // Predefined struct for user
 type ProcessImageRequestParams struct {
-	// 图片处理的文件输入信息。
+	// <p>图片处理的文件输入信息。</p>
 	InputInfo *MediaInputInfo `json:"InputInfo,omitnil,omitempty" name:"InputInfo"`
 
-	// 图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。
+	// <p>图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。</p>
 	OutputStorage *TaskOutputStorage `json:"OutputStorage,omitnil,omitempty" name:"OutputStorage"`
 
-	// 图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如`/image/201907/`，表示继承原文件名输出到该目录。
+	// <p>图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如<code>/image/201907/</code>，表示继承原文件名输出到该目录。</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// 输出路径，可以为相对路径或者绝对路径。
-	// 若需定义输出路径，路径需以`.{format}`结尾。变量名请参考 [文件名变量说明](https://cloud.tencent.com/document/product/862/37039)。
-	// 相对路径示例：
-	// <li>文件名_{变量名}.{format}</li>
-	// <li>文件名.{format}</li>
-	// 绝对路径示例：
-	// <li>/自定义路径/文件名_{变量名}.{format}</li>
-	// 如果不填，则默认为相对路径：{inputName}.{format}。
+	// <p>输出路径，可以为相对路径或者绝对路径。<br>若需定义输出路径，路径需以<code>.{format}</code>结尾。变量名请参考 <a href="https://cloud.tencent.com/document/product/862/37039">文件名变量说明</a>。<br>相对路径示例：</p><li>文件名_{变量名}.{format}</li><li>文件名.{format}</li>绝对路径示例：<li>/自定义路径/文件名_{变量名}.{format}</li>如果不填，则默认为相对路径：{inputName}.{format}。
 	OutputPath *string `json:"OutputPath,omitnil,omitempty" name:"OutputPath"`
 
-	// 图片处理模板唯一标识。
-	// 图片模板功能内测中，如需使用请提交工单申请。
+	// <p>图片处理模板唯一标识。<br>图片模板功能内测中，如需使用请提交工单申请。</p>
 	Definition *uint64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+	// <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// 图片处理参数。
+	// <p>图片处理参数。</p>
 	ImageTask *ImageTaskInput `json:"ImageTask,omitnil,omitempty" name:"ImageTask"`
 
-	// 图片处理编排场景 ID。
-	// 
-	// - 30000：文字水印擦除
-	// - 30010：图片扩展
-	// - 30100：换装场景
+	// <p>图片处理编排场景 ID。</p><ul><li>30000：文字水印擦除</li><li>30010：图片扩展</li><li>30100：换装场景</li><li>30030：印花提取</li><li>30040：图片修复</li></ul>
 	ScheduleId *uint64 `json:"ScheduleId,omitnil,omitempty" name:"ScheduleId"`
 
-	// 图片处理附加参数。
+	// <p>图片处理附加参数。</p>
 	AddOnParameter *AddOnParameter `json:"AddOnParameter,omitnil,omitempty" name:"AddOnParameter"`
 
-	// 图片处理拓展参数。
+	// <p>任务的事件通知信息，不填代表不获取事件通知。</p><ul><li>当前仅支持 URL 形式回调。</li></ul>
+	TaskNotifyConfig *TaskNotifyConfig `json:"TaskNotifyConfig,omitnil,omitempty" name:"TaskNotifyConfig"`
+
+	// <p>图片处理拓展参数。</p>
 	StdExtInfo *string `json:"StdExtInfo,omitnil,omitempty" name:"StdExtInfo"`
 }
 
 type ProcessImageRequest struct {
 	*tchttp.BaseRequest
 	
-	// 图片处理的文件输入信息。
+	// <p>图片处理的文件输入信息。</p>
 	InputInfo *MediaInputInfo `json:"InputInfo,omitnil,omitempty" name:"InputInfo"`
 
-	// 图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。
+	// <p>图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。</p>
 	OutputStorage *TaskOutputStorage `json:"OutputStorage,omitnil,omitempty" name:"OutputStorage"`
 
-	// 图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如`/image/201907/`，表示继承原文件名输出到该目录。
+	// <p>图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如<code>/image/201907/</code>，表示继承原文件名输出到该目录。</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// 输出路径，可以为相对路径或者绝对路径。
-	// 若需定义输出路径，路径需以`.{format}`结尾。变量名请参考 [文件名变量说明](https://cloud.tencent.com/document/product/862/37039)。
-	// 相对路径示例：
-	// <li>文件名_{变量名}.{format}</li>
-	// <li>文件名.{format}</li>
-	// 绝对路径示例：
-	// <li>/自定义路径/文件名_{变量名}.{format}</li>
-	// 如果不填，则默认为相对路径：{inputName}.{format}。
+	// <p>输出路径，可以为相对路径或者绝对路径。<br>若需定义输出路径，路径需以<code>.{format}</code>结尾。变量名请参考 <a href="https://cloud.tencent.com/document/product/862/37039">文件名变量说明</a>。<br>相对路径示例：</p><li>文件名_{变量名}.{format}</li><li>文件名.{format}</li>绝对路径示例：<li>/自定义路径/文件名_{变量名}.{format}</li>如果不填，则默认为相对路径：{inputName}.{format}。
 	OutputPath *string `json:"OutputPath,omitnil,omitempty" name:"OutputPath"`
 
-	// 图片处理模板唯一标识。
-	// 图片模板功能内测中，如需使用请提交工单申请。
+	// <p>图片处理模板唯一标识。<br>图片模板功能内测中，如需使用请提交工单申请。</p>
 	Definition *uint64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+	// <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// 图片处理参数。
+	// <p>图片处理参数。</p>
 	ImageTask *ImageTaskInput `json:"ImageTask,omitnil,omitempty" name:"ImageTask"`
 
-	// 图片处理编排场景 ID。
-	// 
-	// - 30000：文字水印擦除
-	// - 30010：图片扩展
-	// - 30100：换装场景
+	// <p>图片处理编排场景 ID。</p><ul><li>30000：文字水印擦除</li><li>30010：图片扩展</li><li>30100：换装场景</li><li>30030：印花提取</li><li>30040：图片修复</li></ul>
 	ScheduleId *uint64 `json:"ScheduleId,omitnil,omitempty" name:"ScheduleId"`
 
-	// 图片处理附加参数。
+	// <p>图片处理附加参数。</p>
 	AddOnParameter *AddOnParameter `json:"AddOnParameter,omitnil,omitempty" name:"AddOnParameter"`
 
-	// 图片处理拓展参数。
+	// <p>任务的事件通知信息，不填代表不获取事件通知。</p><ul><li>当前仅支持 URL 形式回调。</li></ul>
+	TaskNotifyConfig *TaskNotifyConfig `json:"TaskNotifyConfig,omitnil,omitempty" name:"TaskNotifyConfig"`
+
+	// <p>图片处理拓展参数。</p>
 	StdExtInfo *string `json:"StdExtInfo,omitnil,omitempty" name:"StdExtInfo"`
 }
 
@@ -26789,6 +26600,7 @@ func (r *ProcessImageRequest) FromJsonString(s string) error {
 	delete(f, "ImageTask")
 	delete(f, "ScheduleId")
 	delete(f, "AddOnParameter")
+	delete(f, "TaskNotifyConfig")
 	delete(f, "StdExtInfo")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ProcessImageRequest has unknown keys!", "")
@@ -26798,7 +26610,7 @@ func (r *ProcessImageRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ProcessImageResponseParams struct {
-	// 任务 ID。
+	// <p>任务 ID。</p>
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -28357,76 +28169,74 @@ type RemoveBlindWatermarkConfig struct {
 
 // Predefined struct for user
 type ResetWorkflowRequestParams struct {
-	// 工作流 ID。
+	// <p>工作流 ID。</p>
 	WorkflowId *int64 `json:"WorkflowId,omitnil,omitempty" name:"WorkflowId"`
 
-	// 工作流名称，最多128字符。同一个用户该名称唯一。
+	// <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
 	WorkflowName *string `json:"WorkflowName,omitnil,omitempty" name:"WorkflowName"`
 
-	// 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
+	// <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
 	Trigger *WorkflowTrigger `json:"Trigger,omitnil,omitempty" name:"Trigger"`
 
-	// 视频处理的文件输出配置。不填则继承 Trigger 中的存储位置。
+	// <p>视频处理的文件输出配置。不填则继承 Trigger 中的存储位置。</p>
 	OutputStorage *TaskOutputStorage `json:"OutputStorage,omitnil,omitempty" name:"OutputStorage"`
 
-	// 视频处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-	// 如果不填，表示与触发文件所在的目录一致，即`{inputDir}`。
+	// <p>视频处理生成的文件输出的目标目录，必须以 / 开头和结尾，如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致，即<code>{inputDir}</code>。</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// 视频处理类型任务参数。
+	// <p>视频处理类型任务参数。</p>
 	MediaProcessTask *MediaProcessTaskInput `json:"MediaProcessTask,omitnil,omitempty" name:"MediaProcessTask"`
 
-	// 视频内容审核类型任务参数。
+	// <p>视频内容审核类型任务参数。</p>
 	AiContentReviewTask *AiContentReviewTaskInput `json:"AiContentReviewTask,omitnil,omitempty" name:"AiContentReviewTask"`
 
-	// 视频内容分析类型任务参数。
+	// <p>视频内容分析类型任务参数。</p>
 	AiAnalysisTask *AiAnalysisTaskInput `json:"AiAnalysisTask,omitnil,omitempty" name:"AiAnalysisTask"`
 
-	// 视频内容识别类型任务参数。
+	// <p>视频内容识别类型任务参数。</p>
 	AiRecognitionTask *AiRecognitionTaskInput `json:"AiRecognitionTask,omitnil,omitempty" name:"AiRecognitionTask"`
 
-	// 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+	// <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
 	TaskPriority *int64 `json:"TaskPriority,omitnil,omitempty" name:"TaskPriority"`
 
-	// 任务的事件通知信息，不填代表不获取事件通知。
+	// <p>任务的事件通知信息，不填代表不获取事件通知。</p>
 	TaskNotifyConfig *TaskNotifyConfig `json:"TaskNotifyConfig,omitnil,omitempty" name:"TaskNotifyConfig"`
 }
 
 type ResetWorkflowRequest struct {
 	*tchttp.BaseRequest
 	
-	// 工作流 ID。
+	// <p>工作流 ID。</p>
 	WorkflowId *int64 `json:"WorkflowId,omitnil,omitempty" name:"WorkflowId"`
 
-	// 工作流名称，最多128字符。同一个用户该名称唯一。
+	// <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
 	WorkflowName *string `json:"WorkflowName,omitnil,omitempty" name:"WorkflowName"`
 
-	// 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
+	// <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
 	Trigger *WorkflowTrigger `json:"Trigger,omitnil,omitempty" name:"Trigger"`
 
-	// 视频处理的文件输出配置。不填则继承 Trigger 中的存储位置。
+	// <p>视频处理的文件输出配置。不填则继承 Trigger 中的存储位置。</p>
 	OutputStorage *TaskOutputStorage `json:"OutputStorage,omitnil,omitempty" name:"OutputStorage"`
 
-	// 视频处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-	// 如果不填，表示与触发文件所在的目录一致，即`{inputDir}`。
+	// <p>视频处理生成的文件输出的目标目录，必须以 / 开头和结尾，如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致，即<code>{inputDir}</code>。</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// 视频处理类型任务参数。
+	// <p>视频处理类型任务参数。</p>
 	MediaProcessTask *MediaProcessTaskInput `json:"MediaProcessTask,omitnil,omitempty" name:"MediaProcessTask"`
 
-	// 视频内容审核类型任务参数。
+	// <p>视频内容审核类型任务参数。</p>
 	AiContentReviewTask *AiContentReviewTaskInput `json:"AiContentReviewTask,omitnil,omitempty" name:"AiContentReviewTask"`
 
-	// 视频内容分析类型任务参数。
+	// <p>视频内容分析类型任务参数。</p>
 	AiAnalysisTask *AiAnalysisTaskInput `json:"AiAnalysisTask,omitnil,omitempty" name:"AiAnalysisTask"`
 
-	// 视频内容识别类型任务参数。
+	// <p>视频内容识别类型任务参数。</p>
 	AiRecognitionTask *AiRecognitionTaskInput `json:"AiRecognitionTask,omitnil,omitempty" name:"AiRecognitionTask"`
 
-	// 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+	// <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
 	TaskPriority *int64 `json:"TaskPriority,omitnil,omitempty" name:"TaskPriority"`
 
-	// 任务的事件通知信息，不填代表不获取事件通知。
+	// <p>任务的事件通知信息，不填代表不获取事件通知。</p>
 	TaskNotifyConfig *TaskNotifyConfig `json:"TaskNotifyConfig,omitnil,omitempty" name:"TaskNotifyConfig"`
 }
 
@@ -28520,44 +28330,41 @@ type Rules struct {
 }
 
 type S3InputInfo struct {
-	// S3 bucket。
+	// <p>S3 bucket。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	S3Bucket *string `json:"S3Bucket,omitnil,omitempty" name:"S3Bucket"`
 
-	// S3 bucket 对应的区域，目前支持：  
-	// us-east-1  
-	// eu-west-3
-	// 
+	// <p>S3 bucket 对应的区域，目前支持：<br>us-east-1<br>eu-west-3</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	S3Region *string `json:"S3Region,omitnil,omitempty" name:"S3Region"`
 
-	// S3 bucket 中的媒体资源路径。
+	// <p>S3 bucket 中的媒体资源路径。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	S3Object *string `json:"S3Object,omitnil,omitempty" name:"S3Object"`
 
-	// AWS 内网访问 媒体资源的秘钥id。
+	// <p>AWS 内网访问 媒体资源的密钥id。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	S3SecretId *string `json:"S3SecretId,omitnil,omitempty" name:"S3SecretId"`
 
-	// AWS 内网访问 媒体资源的秘钥key。
+	// <p>AWS 内网访问 媒体资源的密钥key。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	S3SecretKey *string `json:"S3SecretKey,omitnil,omitempty" name:"S3SecretKey"`
 }
 
 type S3OutputStorage struct {
-	// S3 bucket。
+	// <p>S3 bucket。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	S3Bucket *string `json:"S3Bucket,omitnil,omitempty" name:"S3Bucket"`
 
-	// S3 bucket 对应的区域。
+	// <p>S3 bucket 对应的区域。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	S3Region *string `json:"S3Region,omitnil,omitempty" name:"S3Region"`
 
-	// AWS 内网上传 媒体资源的秘钥id。
+	// <p>AWS 内网上传 媒体资源的密钥id。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	S3SecretId *string `json:"S3SecretId,omitnil,omitempty" name:"S3SecretId"`
 
-	// AWS 内网上传 媒体资源的秘钥key。
+	// <p>AWS 内网上传 媒体资源的密钥key。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	S3SecretKey *string `json:"S3SecretKey,omitnil,omitempty" name:"S3SecretKey"`
 }
@@ -28971,29 +28778,27 @@ type ScheduleSmartSubtitleTaskResult struct {
 }
 
 type ScheduleTask struct {
-	// 编排任务 ID。
+	// <p>编排任务 ID。</p>
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// 任务流状态，取值：
-	// <li>PROCESSING：处理中；</li>
-	// <li>FINISH：已完成。</li>
+	// <p>任务流状态，取值：</p><li>PROCESSING：处理中；</li><li>FINISH：已完成。</li>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。
+	// <p>源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。</p>
 	ErrCode *int64 `json:"ErrCode,omitnil,omitempty" name:"ErrCode"`
 
-	// 源异常时返回对应异常Message，否则请使用各个具体任务的 Message。
+	// <p>源异常时返回对应异常Message，否则请使用各个具体任务的 Message。</p>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
-	// 媒体处理的目标文件信息。
+	// <p>媒体处理的目标文件信息。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	InputInfo *MediaInputInfo `json:"InputInfo,omitnil,omitempty" name:"InputInfo"`
 
-	// 原始视频的元信息。
+	// <p>原始视频的元信息。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MetaData *MediaMetaData `json:"MetaData,omitnil,omitempty" name:"MetaData"`
 
-	// 编排任务输出。
+	// <p>编排任务输出。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ActivityResultSet []*ActivityResult `json:"ActivityResultSet,omitnil,omitempty" name:"ActivityResultSet"`
 }
@@ -29204,15 +29009,15 @@ type SharpEnhanceConfig struct {
 }
 
 type SimpleAesDrm struct {
-	// 请求解密秘钥uri地址。
+	// <p>请求解密秘钥uri地址。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Uri *string `json:"Uri,omitnil,omitempty" name:"Uri"`
 
-	// 加密key(十六进制32字节字符串)。
+	// <p>加密key(十六进制32字节字符串)。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
-	// 加密初始化向量(十六进制32字节字符串)。
+	// <p>加密初始化向量(十六进制32字节字符串)。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Vector *string `json:"Vector,omitnil,omitempty" name:"Vector"`
 }
@@ -29790,57 +29595,37 @@ type SnapshotByTimeOffsetTaskInput struct {
 }
 
 type SnapshotByTimeOffsetTemplate struct {
-	// 时间点截图模板唯一标识。
+	// <p>时间点截图模板唯一标识。</p>
 	Definition *uint64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// 模板类型，取值范围：
-	// <li>Preset：系统预置模板；</li>
-	// <li>Custom：用户自定义模板。</li>
+	// <p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 时间点截图模板名称。
+	// <p>时间点截图模板名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 模板描述信息。
+	// <p>模板描述信息。</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 截图宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-	// <li>当 Width、Height 均为 0，则分辨率同源；</li>
-	// <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-	// <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-	// <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-	// 默认值：0。
+	// <p>截图宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
 	Width *uint64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// 截图高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-	// <li>当 Width、Height 均为 0，则分辨率同源；</li>
-	// <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-	// <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-	// <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-	// 默认值：0。
+	// <p>截图高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
 	Height *uint64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// 分辨率自适应，可选值：
-	// <li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>
-	// <li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>
-	// 默认值：open。
+	// <p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。
 	ResolutionAdaptive *string `json:"ResolutionAdaptive,omitnil,omitempty" name:"ResolutionAdaptive"`
 
-	// 图片格式。
+	// <p>图片格式。</p>
 	Format *string `json:"Format,omitnil,omitempty" name:"Format"`
 
-	// 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+	// <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+	// <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：
-	// <li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>
-	// <li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>
-	// <li>black：留白，保持视频宽高比不变，边缘剩余部分使用白色填充。</li>
-	// <li>black：高斯模糊，保持视频宽高比不变，边缘剩余部分使用高斯模糊。</li>
-	// 默认值：black 。
+	// <p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充；</li><li>white：留白，保持视频宽高比不变，边缘剩余部分使用白色填充；</li><li>gauss：高斯模糊，保持视频宽高比不变，边缘剩余部分使用高斯模糊。</li>默认值：black 。
 	FillType *string `json:"FillType,omitnil,omitempty" name:"FillType"`
 }
 
@@ -29982,34 +29767,19 @@ type SpecificationDataItem struct {
 }
 
 type SpekeDrm struct {
-	// 资源标记，该字段内容为用户自定义；
-	// 支持1-128个字符的数字、字母、下划线(`_`)、中划线(-)。
-	// 该字段对应Speke请求中的cid字段。
-	// 注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带`_`），具体规则请与DRM厂商进行确认。
+	// <p>资源标记，该字段内容为用户自定义；<br>支持1-128个字符的数字、字母、下划线(<code>_</code>)、中划线(-)。<br>该字段对应Speke请求中的cid字段。<br>注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带<code>_</code>），具体规则请与DRM厂商进行确认。</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// DRM厂商访问地址，该字段内容从DRM厂商获取。
-	// 
-	// 注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密
+	// <p>DRM厂商访问地址，该字段内容从DRM厂商获取。</p><p>注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密</p>
 	KeyServerUrl *string `json:"KeyServerUrl,omitnil,omitempty" name:"KeyServerUrl"`
 
-	// 加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。
+	// <p>加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。</p>
 	Vector *string `json:"Vector,omitnil,omitempty" name:"Vector"`
 
-	// 加密方式，可选值：
-	// cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；
-	// cenc：PlayReady，Widevine，Widevine+Playready支持；
-	// 
-	// 若不填
-	// FairPlay 默认cbcs;
-	// PlayReady，Widevine 默认cenc;
-	// WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;
-	// Widevine+Playready默认cenc;
+	// <p>加密方式，可选值：<br>cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；<br>cenc：PlayReady，Widevine，Widevine+Playready支持；</p><p>若不填<br>FairPlay 默认cbcs;<br>PlayReady，Widevine 默认cenc;<br>WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;<br>Widevine+Playready默认cenc;</p>
 	EncryptionMethod *string `json:"EncryptionMethod,omitnil,omitempty" name:"EncryptionMethod"`
 
-	// 子流加密规则，默认 preset0
-	// preset0：全部子流使用同一个key加密；
-	// preset1：每个子流使用不同的key加密；
+	// <p>子流加密规则，默认 preset0<br>preset0：全部子流使用同一个key加密；<br>preset1：每个子流使用不同的key加密；</p>
 	EncryptionPreset *string `json:"EncryptionPreset,omitnil,omitempty" name:"EncryptionPreset"`
 }
 
@@ -30272,6 +30042,9 @@ type StreamUrlDetail struct {
 
 // Predefined struct for user
 type SubmitHunyuan3DTaskRequestParams struct {
+	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
+	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
+
 	// <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
 	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
 
@@ -30312,6 +30085,9 @@ type SubmitHunyuan3DTaskRequestParams struct {
 type SubmitHunyuan3DTaskRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
+	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
+
 	// <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
 	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
 
@@ -30361,6 +30137,7 @@ func (r *SubmitHunyuan3DTaskRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
+	delete(f, "ModelVersion")
 	delete(f, "Prompt")
 	delete(f, "ImageUrl")
 	delete(f, "MultiViewImages")
@@ -30413,61 +30190,37 @@ type SubtitleArea struct {
 }
 
 type SubtitleBoardConfig struct {
-	// 字幕压制模块背景配置开关，0关闭，1开启，默认0
+	// <p>字幕压制模块背景配置开关，0关闭，1开启，默认0</p>
 	SubtitleBoardConfigSwitch *int64 `json:"SubtitleBoardConfigSwitch,omitnil,omitempty" name:"SubtitleBoardConfigSwitch"`
 
-	// 字幕背景底板的x轴坐标位置；支持像素和百分比格式：
-	// 
-	// - 像素：Npx，N范围：[-4096,4096]。
-	// - 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。
-	// 
-	// 默认值：0px。
-	// 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：
-	// ![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
+	// <p>字幕背景底板的x轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 	BoardX *int64 `json:"BoardX,omitnil,omitempty" name:"BoardX"`
 
-	// BoardX单位, 0 像素，1百分比，默认为0，像素
+	// <p>BoardX单位, 0 像素，1百分比，默认为0，像素</p>
 	BoardXUnit *int64 `json:"BoardXUnit,omitnil,omitempty" name:"BoardXUnit"`
 
-	// 字幕背景底板的y轴坐标位置；支持像素和百分比格式：
-	// 
-	// - 像素：Npx，N范围：[0,4096]。
-	// - 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。
-	// 
-	// 不传表示不开启字幕背景底板。
-	// 注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：
-	// ![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
+	// <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 	BoardY *int64 `json:"BoardY,omitnil,omitempty" name:"BoardY"`
 
-	// BoardY单位, 0 像素，1百分比，默认为0，像素
+	// <p>BoardY单位, 0 像素，1百分比，默认为0，像素</p>
 	BoardYUnit *int64 `json:"BoardYUnit,omitnil,omitempty" name:"BoardYUnit"`
 
-	// 底板的宽度，正整数。
-	// - 代表像素时，取值范围：[0,4096]。
-	// - 代表百分数时，[0, 100]。
-	// 开启底板且不填此值时，默认源视频宽像素的90%。
+	// <p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>
 	BoardWidth *int64 `json:"BoardWidth,omitnil,omitempty" name:"BoardWidth"`
 
-	// 底板的宽度单位，0 像素，1百分比，默认为0，像素
+	// <p>底板的宽度单位，0 像素，1百分比，默认为0，像素</p>
 	BoardWidthUnit *int64 `json:"BoardWidthUnit,omitnil,omitempty" name:"BoardWidthUnit"`
 
-	// 底板的高度，正整数。
-	// - 代表像素时，取值范围：[0,4096]。
-	// - 代表百分数时，[0, 100]。
-	// 开启底板且不填此值时，默认为源视频高像素的15%。
+	// <p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>
 	BoardHeight *int64 `json:"BoardHeight,omitnil,omitempty" name:"BoardHeight"`
 
-	// 底板的高度单位，0 像素，1百分比，默认为0，像素
+	// <p>底板的高度单位，0 像素，1百分比，默认为0，像素</p>
 	BoardHeightUnit *int64 `json:"BoardHeightUnit,omitnil,omitempty" name:"BoardHeightUnit"`
 
-	// 底板颜色。格式：0xRRGGBB，
-	// 默认值：0x000000（黑色）。
+	// <p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>
 	BoardColor *string `json:"BoardColor,omitnil,omitempty" name:"BoardColor"`
 
-	// 字幕背景板透明度，取值范围：[0, 1]
-	// <li>0：完全透明</li>
-	// <li>1：完全不透明</li>
-	// 默认值：0.8。
+	// <p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。
 	BoardAlpha *float64 `json:"BoardAlpha,omitnil,omitempty" name:"BoardAlpha"`
 }
 
@@ -30481,7 +30234,7 @@ type SubtitleEmbedConfig struct {
 	// <p>自定义字体文件cos地址</p>
 	CosInputInfo *CosInputInfo `json:"CosInputInfo,omitnil,omitempty" name:"CosInputInfo"`
 
-	// <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>
+	// <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：- 像素：Npx，N范围：(0,4096]。- 百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。不填且字幕文件无设置时，默认源视频高度的5%。</p>
 	FontSize *int64 `json:"FontSize,omitnil,omitempty" name:"FontSize"`
 
 	// <p>FontSize单位, 0 像素，1百分比，默认为0，像素</p>
@@ -30493,13 +30246,13 @@ type SubtitleEmbedConfig struct {
 	// <p>文字透明度，取值范围：(0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：1。
 	FontAlpha *float64 `json:"FontAlpha,omitnil,omitempty" name:"FontAlpha"`
 
-	// <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分百：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+	// <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 	PosX *int64 `json:"PosX,omitnil,omitempty" name:"PosX"`
 
 	// <p>PosX单位, 0 像素，1百分比，默认为0，像素</p>
 	PosXUnit *int64 `json:"PosXUnit,omitnil,omitempty" name:"PosXUnit"`
 
-	// <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+	// <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%<em>源视频高度。默认值：源视频高度</em>4%。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 	PosY *int64 `json:"PosY,omitnil,omitempty" name:"PosY"`
 
 	// <p>PosY单位, 0 像素，1百分比，默认为0，像素</p>
@@ -30615,201 +30368,115 @@ type SubtitleResult struct {
 }
 
 type SubtitleShadowConfig struct {
-	// 文字阴影配置开关，0关闭，1开启，默认0
+	// <p>文字阴影配置开关，0关闭，1开启，默认0</p>
 	SubtitleShadowConfigSwitch *int64 `json:"SubtitleShadowConfigSwitch,omitnil,omitempty" name:"SubtitleShadowConfigSwitch"`
 
-	// 阴影宽度，默认单位像素，底层默认值为0，无阴影
+	// <p>阴影宽度，默认单位像素，底层默认值为0，无阴影</p>
 	ShadowWidth *float64 `json:"ShadowWidth,omitnil,omitempty" name:"ShadowWidth"`
 
-	// 阴影宽度单位， 0 像素，1百分比，默认为0，像素
+	// <p>阴影宽度单位， 0 像素，1百分比，默认为0，像素</p>
 	ShadowWidthUnit *int64 `json:"ShadowWidthUnit,omitnil,omitempty" name:"ShadowWidthUnit"`
 
-	// 阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）
+	// <p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>
 	ShadowColor *string `json:"ShadowColor,omitnil,omitempty" name:"ShadowColor"`
 
-	// 阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）
+	// <p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>
 	ShadowAlpha *float64 `json:"ShadowAlpha,omitnil,omitempty" name:"ShadowAlpha"`
 }
 
 type SubtitleTemplate struct {
-	// 要压制到视频中的字幕文件地址。
+	// <p>要压制到视频中的字幕文件地址。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
 
-	// 指定要压制到视频中的字幕轨道，Streamindex的取值从0开始，0表示使用源视频中的第一条字幕轨。如果指定了Path，则优先使用Path。Path 和 StreamIndex 至少指定一个。
-	// 
-	// - 注意：StreamIndex必须与源文件中的字幕轨索引一致。例如，源文件中的字幕轨为stream#0:3，则StreamIndex应为3，否则可能导致任务处理失败。
-	// 
-	// 
+	// <p>指定要压制到视频中的字幕轨道，Streamindex的取值从0开始，0表示使用源视频中的第一条字幕轨。如果指定了Path，则优先使用Path。Path 和 StreamIndex 至少指定一个。</p><ul><li>注意：StreamIndex必须与源文件中的字幕轨索引一致。例如，源文件中的字幕轨为stream#0:3，则StreamIndex应为3，否则可能导致任务处理失败。</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	StreamIndex *int64 `json:"StreamIndex,omitnil,omitempty" name:"StreamIndex"`
 
-	// 要压制到视频中的字幕文件的输入信息，目前仅支持存储在COS的字幕文件
+	// <p>要压制到视频中的字幕文件的输入信息，目前仅支持存储在COS的字幕文件</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SubtitleFileInput *MediaInputInfo `json:"SubtitleFileInput,omitnil,omitempty" name:"SubtitleFileInput"`
 
-	// 压制字幕字体文件的输入信息，目前仅支持url和cos。都填时url优先于cos。填了FontFileInput时FontFileInput优先于FontType
+	// <p>压制字幕字体文件的输入信息，目前仅支持url和cos。都填时url优先于cos。填了FontFileInput时FontFileInput优先于FontType</p>
 	FontFileInput *MediaInputInfo `json:"FontFileInput,omitnil,omitempty" name:"FontFileInput"`
 
-	// 字体类型，支持：
-	// <li>hei.ttf：黑体</li>
-	// <li>song.ttf：宋体</li>
-	// <li>kai.ttf（推荐）或 simkai.ttf：楷体</li>
-	// <li>msyh.ttf：微软雅黑</li>
-	// <li>msyhbd.ttf：微软雅黑加粗</li>
-	// <li>hkjgt.ttf：华康金刚体</li>
-	// <li>dhttx.ttf：典黑体特细</li>
-	// <li>xqgdzt.ttf：喜鹊古字典体</li>
-	// <li>qpcyt.ttf：巧拼超圆体</li>
-	// <li>arial.ttf：仅支持英文</li>
-	// <li>dinalternate.ttf：DIN Alternate Bold</li>
-	// <li>helveticalt.ttf：Helvetica</li>
-	// <li>helveticains.ttf：Helvetica Inserat</li>
-	// <li>trajanpro.ttf：TrajanPro-Bold</li>
-	// <li>korean.ttf：韩语</li>
-	// <li>japanese.ttf：日语</li>
-	// <li>thai.ttf：泰语</li>
-	// <li>roboto.ttf：Roboto</li>
-	// <li>notosans.ttf：NotoSans</li>
-	// <li>notosansthai.ttf：泰语NotoSansThai</li>
-	// <li>sarabun.ttf：泰语Sarabun</li>
-	// <li>kanit.ttf：泰语Kanit</li>
-	// <li>charmonman.ttf：泰语Charmonman</li>
-	// <li>notonaskharabic.ttf：阿拉伯语NotoNaskhArabic</li>
-	// <li>notosansdevanagari.ttf：印度语NotoSansDevanagari</li>
-	// <li>notosanstc.ttf：粤语思源黑体NotoSansTC</li>
-	// <li>notosanskr.ttf：韩语NotoSansKR</li>
-	// <li>gothica1.ttf：韩语GothicA1</li>
-	// <li>nanummyeongjo.ttf：韩语NanumMyeongjo</li>
-	// <li>notosansjp.ttf：日语NotoSansJP</li>
-	// <li>notoserifjp.ttf：日语NotoSerifJP</li>
-	// <li>shipporimincho.ttf：日语ShipporiMincho</li>
-	// 默认：hei.ttf 黑体。
-	// <br>注意：
-	// <li>楷体推荐使用kai.ttf</li>
-	// <li>填了FontFileInput时FontFileInput优先</li>
-	// 
+	// <p>字体类型，支持：</p><li>hei.ttf：黑体</li><li>song.ttf：宋体</li><li>kai.ttf（推荐）或 simkai.ttf：楷体</li><li>msyh.ttf：微软雅黑</li><li>msyhbd.ttf：微软雅黑加粗</li><li>hkjgt.ttf：华康金刚体</li><li>dhttx.ttf：典黑体特细</li><li>xqgdzt.ttf：喜鹊古字典体</li><li>qpcyt.ttf：巧拼超圆体</li><li>arial.ttf：仅支持英文</li><li>dinalternate.ttf：DIN Alternate Bold</li><li>helveticalt.ttf：Helvetica</li><li>helveticains.ttf：Helvetica Inserat</li><li>trajanpro.ttf：TrajanPro-Bold</li><li>korean.ttf：韩语</li><li>japanese.ttf：日语</li><li>thai.ttf：泰语</li><li>roboto.ttf：Roboto</li><li>notosans.ttf：NotoSans</li><li>notosansthai.ttf：泰语NotoSansThai</li><li>sarabun.ttf：泰语Sarabun</li><li>kanit.ttf：泰语Kanit</li><li>charmonman.ttf：泰语Charmonman</li><li>notonaskharabic.ttf：阿拉伯语NotoNaskhArabic</li><li>notosansdevanagari.ttf：印度语NotoSansDevanagari</li><li>notosanstc.ttf：粤语思源黑体NotoSansTC</li><li>notosanskr.ttf：韩语NotoSansKR</li><li>gothica1.ttf：韩语GothicA1</li><li>nanummyeongjo.ttf：韩语NanumMyeongjo</li><li>notosansjp.ttf：日语NotoSansJP</li><li>notoserifjp.ttf：日语NotoSerifJP</li><li>shipporimincho.ttf：日语ShipporiMincho</li>默认：hei.ttf 黑体。<br>注意：<li>楷体推荐使用kai.ttf</li><li>填了FontFileInput时FontFileInput优先</li>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	FontType *string `json:"FontType,omitnil,omitempty" name:"FontType"`
 
-	// 字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：
-	// 
-	// - 像素：Npx，N范围：(0,4096]。
-	// - 百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。
-	// 
-	// 不填且字幕文件无设置时，默认源视频高度的5%。
-	// 
+	// <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：- 像素：Npx，N范围：(0,4096]。- 百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。不填且字幕文件无设置时，默认源视频高度的5%。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	FontSize *string `json:"FontSize,omitnil,omitempty" name:"FontSize"`
 
-	// 字体颜色，格式：0xRRGGBB，默认值：0xFFFFFF（白色）。
+	// <p>字体颜色，格式：0xRRGGBB，默认值：0xFFFFFF（白色）。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	FontColor *string `json:"FontColor,omitnil,omitempty" name:"FontColor"`
 
-	// 文字透明度，取值范围：(0, 1]
-	// <li>0：完全透明</li>
-	// <li>1：完全不透明</li>
-	// 默认值：1。
+	// <p>文字透明度，取值范围：(0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：1。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	FontAlpha *float64 `json:"FontAlpha,omitnil,omitempty" name:"FontAlpha"`
 
-	// 字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：
-	// 
-	// - 像素：Npx，N范围：[0,4096]。
-	// - 百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。
-	// 
-	// 默认值：源视频高度*4%。
-	// 注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：
-	// ![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-	// 
+	// <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%<em>源视频高度。默认值：源视频高度</em>4%。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	YPos *string `json:"YPos,omitnil,omitempty" name:"YPos"`
 
-	// 字幕背景底板的y轴坐标位置；支持像素和百分比格式：
-	// 
-	// - 像素：Npx，N范围：[0,4096]。
-	// - 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。
-	// 
-	// 不传表示不开启字幕背景底板。
-	// 注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：
-	// ![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-	// 
+	// <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	BoardY *string `json:"BoardY,omitnil,omitempty" name:"BoardY"`
 
-	// 底板的宽度，正整数。
-	// - 代表像素时，取值范围：[0,4096]。
-	// - 代表百分数时，[0, 100]。
-	// 开启底板且不填此值时，默认源视频宽像素的90%。
-	// 
+	// <p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	BoardWidth *int64 `json:"BoardWidth,omitnil,omitempty" name:"BoardWidth"`
 
-	// 底板的高度，正整数。
-	// - 代表像素时，取值范围：[0,4096]。
-	// - 代表百分数时，[0, 100]。
-	// 开启底板且不填此值时，默认为源视频高像素的15%。
-	// 
+	// <p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	BoardHeight *int64 `json:"BoardHeight,omitnil,omitempty" name:"BoardHeight"`
 
-	// 底板颜色。格式：0xRRGGBB，
-	// 默认值：0x000000（黑色）。
+	// <p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	BoardColor *string `json:"BoardColor,omitnil,omitempty" name:"BoardColor"`
 
-	// 字幕背景板透明度，取值范围：[0, 1]
-	// <li>0：完全透明</li>
-	// <li>1：完全不透明</li>
-	// 默认值：0.8。
+	// <p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	BoardAlpha *float64 `json:"BoardAlpha,omitnil,omitempty" name:"BoardAlpha"`
 
-	// 描边宽度。浮点数。
-	// - 代表像素值时， [0, 1000]。
-	// - 代表百分数时，[0, 100]。
-	// 不填默认源视频高度的0.3%。
+	// <p>描边宽度。浮点数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。<br>不填默认源视频高度的0.3%。</li></ul>
 	OutlineWidth *float64 `json:"OutlineWidth,omitnil,omitempty" name:"OutlineWidth"`
 
-	// 描边颜色。6位16进制RGB。不填默认黑色。
+	// <p>描边颜色。6位16进制RGB。不填默认黑色。</p>
 	OutlineColor *string `json:"OutlineColor,omitnil,omitempty" name:"OutlineColor"`
 
-	// 描边透明度。(0，1] 正浮点数。不填默认1，完全不透明
+	// <p>描边透明度。(0，1] 正浮点数。不填默认1，完全不透明</p>
 	OutlineAlpha *float64 `json:"OutlineAlpha,omitnil,omitempty" name:"OutlineAlpha"`
 
-	// 阴影宽度。浮点数。
-	// - 代表像素值时， [0, 1000]。
-	// - 代表百分数时，[0, 100]。
-	// 不填默认无阴影。
+	// <p>阴影宽度。浮点数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。<br>不填默认无阴影。</li></ul>
 	ShadowWidth *float64 `json:"ShadowWidth,omitnil,omitempty" name:"ShadowWidth"`
 
-	// 阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）
+	// <p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>
 	ShadowColor *string `json:"ShadowColor,omitnil,omitempty" name:"ShadowColor"`
 
-	// 阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）
+	// <p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>
 	ShadowAlpha *float64 `json:"ShadowAlpha,omitnil,omitempty" name:"ShadowAlpha"`
 
-	// 行间距。正整数。
-	// - 代表像素值时， [0, 1000]。
-	// - 代表百分数时，[0, 100]。不填默认0。
+	// <p>行间距。正整数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。不填默认0。</li></ul>
 	LineSpacing *int64 `json:"LineSpacing,omitnil,omitempty" name:"LineSpacing"`
 
-	// 对齐方式，取值：top: 顶部对齐，字幕顶部按位置固定，底部随行数变化。bottom: 底部对齐，字幕底部按位置固定，顶部随行数变化。不填默认底部对齐。
+	// <p>对齐方式，取值：top: 顶部对齐，字幕顶部按位置固定，底部随行数变化。bottom: 底部对齐，字幕底部按位置固定，顶部随行数变化。不填默认底部对齐。</p>
 	Alignment *string `json:"Alignment,omitnil,omitempty" name:"Alignment"`
 
-	// 默认0。为1时BoardWidth代表百分之几，以视频宽为基准
+	// <p>默认0。为1时BoardWidth代表百分之几，以视频宽为基准</p>
 	BoardWidthUnit *int64 `json:"BoardWidthUnit,omitnil,omitempty" name:"BoardWidthUnit"`
 
-	// 默认0。为1时BoardHeight代表百分之几，以视频高为基准
+	// <p>默认0。为1时BoardHeight代表百分之几，以视频高为基准</p>
 	BoardHeightUnit *int64 `json:"BoardHeightUnit,omitnil,omitempty" name:"BoardHeightUnit"`
 
-	// 默认0。为1时OutlineWidth代表百分之几，以视频高为基准
+	// <p>默认0。为1时OutlineWidth代表百分之几，以视频高为基准</p>
 	OutlineWidthUnit *int64 `json:"OutlineWidthUnit,omitnil,omitempty" name:"OutlineWidthUnit"`
 
-	// 默认0。为1时ShadowWidth代表百分之几，以视频高为基准
+	// <p>默认0。为1时ShadowWidth代表百分之几，以视频高为基准</p>
 	ShadowWidthUnit *int64 `json:"ShadowWidthUnit,omitnil,omitempty" name:"ShadowWidthUnit"`
 
-	// 默认0。为1时LineSpacing代表百分之几，以视频高为基准
+	// <p>默认0。为1时LineSpacing代表百分之几，以视频高为基准</p>
 	LineSpacingUnit *int64 `json:"LineSpacingUnit,omitnil,omitempty" name:"LineSpacingUnit"`
 }
 
@@ -31114,21 +30781,18 @@ type TaskNotifyConfig struct {
 }
 
 type TaskOutputStorage struct {
-	// 媒体处理输出对象存储位置的类型，支持：
-	// <li>COS：COS存储</li>
-	// <li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li>
-	// <li> VOD：点播专业版 </li>
+	// <p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播专业版 </li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 当 Type 为 COS 时有效，则该项为必填，表示媒体处理 COS 输出位置。
+	// <p>当 Type 为 COS 时有效，则该项为必填，表示媒体处理 COS 输出位置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CosOutputStorage *CosOutputStorage `json:"CosOutputStorage,omitnil,omitempty" name:"CosOutputStorage"`
 
-	// 当 Type 为 AWS-S3 时有效，则该项为必填，表示媒体处理 AWS S3 输出位置。
+	// <p>当 Type 为 AWS-S3 时有效，则该项为必填，表示媒体处理 AWS S3 输出位置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	S3OutputStorage *S3OutputStorage `json:"S3OutputStorage,omitnil,omitempty" name:"S3OutputStorage"`
 
-	// 当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。
+	// <p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	VODOutputStorage *VODOutputStorage `json:"VODOutputStorage,omitnil,omitempty" name:"VODOutputStorage"`
 }
@@ -31816,59 +31480,51 @@ type TranscodeTaskInput struct {
 }
 
 type TranscodeTemplate struct {
-	// 转码模板唯一标识。
+	// <p>转码模板唯一标识。</p>
 	Definition *string `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// 封装格式，取值：mp4、flv、hls、mp3、flac、ogg。
+	// <p>封装格式，取值：mp4、flv、hls、mp3、flac、ogg。</p>
 	Container *string `json:"Container,omitnil,omitempty" name:"Container"`
 
-	// 转码模板名称。
+	// <p>转码模板名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 模板描述信息。
+	// <p>模板描述信息。</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 模板类型，取值：
-	// <li>Preset：系统预置模板；</li>
-	// <li>Custom：用户自定义模板。</li>
+	// <p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 是否去除视频数据，取值：
-	// <li>0：保留；</li>
-	// <li>1：去除。</li>
+	// <p>是否去除视频数据，取值：</p><li>0：保留；</li><li>1：去除。</li>
 	RemoveVideo *int64 `json:"RemoveVideo,omitnil,omitempty" name:"RemoveVideo"`
 
-	// 是否去除音频数据，取值：
-	// <li>0：保留；</li>
-	// <li>1：去除。</li>
+	// <p>是否去除音频数据，取值：</p><li>0：保留；</li><li>1：去除。</li>
 	RemoveAudio *int64 `json:"RemoveAudio,omitnil,omitempty" name:"RemoveAudio"`
 
-	// 视频流配置参数，仅当 RemoveVideo 为 0，该字段有效。
+	// <p>视频流配置参数，仅当 RemoveVideo 为 0，该字段有效。</p>
 	VideoTemplate *VideoTemplateInfo `json:"VideoTemplate,omitnil,omitempty" name:"VideoTemplate"`
 
-	// 音频流配置参数，仅当 RemoveAudio 为 0，该字段有效 。
+	// <p>音频流配置参数，仅当 RemoveAudio 为 0，该字段有效 。</p>
 	AudioTemplate *AudioTemplateInfo `json:"AudioTemplate,omitnil,omitempty" name:"AudioTemplate"`
 
-	// 极速高清转码参数。
+	// <p>极速高清转码参数。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TEHDConfig *TEHDConfig `json:"TEHDConfig,omitnil,omitempty" name:"TEHDConfig"`
 
-	// 封装格式过滤条件，可选值：
-	// <li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li>
-	// <li>PureAudio：纯音频格式，只能包含音频流的封装格式板。</li>
+	// <p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式。</li>
 	ContainerType *string `json:"ContainerType,omitnil,omitempty" name:"ContainerType"`
 
-	// 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+	// <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+	// <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 音视频增强配置。
+	// <p>音视频增强配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EnhanceConfig *EnhanceConfig `json:"EnhanceConfig,omitnil,omitempty" name:"EnhanceConfig"`
 
-	// 转码模板别名称。
+	// <p>转码模板别名。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AliasName *string `json:"AliasName,omitnil,omitempty" name:"AliasName"`
 }
@@ -32393,36 +32049,30 @@ type UserDefineFaceReviewTemplateInfoForUpdate struct {
 }
 
 type UserDefineOcrTextReviewTemplateInfo struct {
-	// 用户自定文本审核任务开关，可选值：
-	// <li>ON：开启自定义文本审核任务；</li>
-	// <li>OFF：关闭自定义文本审核任务。</li>
+	// <p>用户自定义文本审核任务开关，可选值：</p><li>ON：开启自定义文本审核任务；</li><li>OFF：关闭自定义文本审核任务。</li>
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// 用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。
-	// 标签个数最多 10 个，每个标签长度最多 16 个字符。
+	// <p>用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。<br>标签个数最多 10 个，每个标签长度最多 16 个字符。</p>
 	LabelSet []*string `json:"LabelSet,omitnil,omitempty" name:"LabelSet"`
 
-	// 判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规，不填默认为 100 分。取值范围：0~100。
+	// <p>判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规，不填默认为 100 分。取值范围：0~100。</p>
 	BlockConfidence *int64 `json:"BlockConfidence,omitnil,omitempty" name:"BlockConfidence"`
 
-	// 判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核，不填默认为 75 分。取值范围：0~100。
+	// <p>判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核，不填默认为 75 分。取值范围：0~100。</p>
 	ReviewConfidence *int64 `json:"ReviewConfidence,omitnil,omitempty" name:"ReviewConfidence"`
 }
 
 type UserDefineOcrTextReviewTemplateInfoForUpdate struct {
-	// 用户自定文本审核任务开关，可选值：
-	// <li>ON：开启自定义文本审核任务；</li>
-	// <li>OFF：关闭自定义文本审核任务。</li>
+	// <p>用户自定义文本审核任务开关，可选值：</p><li>ON：开启自定义文本审核任务；</li><li>OFF：关闭自定义文本审核任务。</li>
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// 用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。
-	// 标签个数最多 10 个，每个标签长度最多 16 个字符。
+	// <p>用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。<br>标签个数最多 10 个，每个标签长度最多 16 个字符。</p>
 	LabelSet []*string `json:"LabelSet,omitnil,omitempty" name:"LabelSet"`
 
-	// 判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规。取值范围：0~100。
+	// <p>判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规。取值范围：0~100。</p>
 	BlockConfidence *int64 `json:"BlockConfidence,omitnil,omitempty" name:"BlockConfidence"`
 
-	// 判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核。取值范围：0~100。
+	// <p>判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核。取值范围：0~100。</p>
 	ReviewConfidence *int64 `json:"ReviewConfidence,omitnil,omitempty" name:"ReviewConfidence"`
 }
 
@@ -33028,7 +32678,7 @@ type VoiceInfo struct {
 	// <p>音色类别</p><p>枚举值：</p><ul><li>system： 系统音色</li></ul>
 	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
 
-	// <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>famale： 女</li></ul>
+	// <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>female： 女</li></ul>
 	Gender *string `json:"Gender,omitnil,omitempty" name:"Gender"`
 
 	// <p>年龄</p><p>枚举值：</p><ul><li>child： 儿童</li><li>teenager： 少年</li><li>youth： 青年</li><li>middle_aged： 中年</li><li>senior： 老年</li><li>unknown： 未知</li></ul>
@@ -33277,51 +32927,49 @@ type WordResult struct {
 }
 
 type WorkflowInfo struct {
-	// 工作流 ID。
+	// <p>工作流 ID。</p>
 	WorkflowId *int64 `json:"WorkflowId,omitnil,omitempty" name:"WorkflowId"`
 
-	// 工作流名称。
+	// <p>工作流名称。</p>
 	WorkflowName *string `json:"WorkflowName,omitnil,omitempty" name:"WorkflowName"`
 
-	// 工作流状态，取值范围：
-	// <li>Enabled：已启用，</li>
-	// <li>Disabled：已禁用。</li>
+	// <p>工作流状态，取值范围：</p><li>Enabled：已启用，</li><li>Disabled：已禁用。</li>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。
+	// <p>工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。</p>
 	Trigger *WorkflowTrigger `json:"Trigger,omitnil,omitempty" name:"Trigger"`
 
-	// 媒体处理的文件输出存储位置。
+	// <p>媒体处理的文件输出存储位置。</p>
 	OutputStorage *TaskOutputStorage `json:"OutputStorage,omitnil,omitempty" name:"OutputStorage"`
 
-	// 媒体处理类型任务参数。
+	// <p>媒体处理类型任务参数。</p>
 	MediaProcessTask *MediaProcessTaskInput `json:"MediaProcessTask,omitnil,omitempty" name:"MediaProcessTask"`
 
-	// 视频内容审核类型任务参数。
+	// <p>视频内容审核类型任务参数。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AiContentReviewTask *AiContentReviewTaskInput `json:"AiContentReviewTask,omitnil,omitempty" name:"AiContentReviewTask"`
 
-	// 视频内容分析类型任务参数。
+	// <p>视频内容分析类型任务参数。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AiAnalysisTask *AiAnalysisTaskInput `json:"AiAnalysisTask,omitnil,omitempty" name:"AiAnalysisTask"`
 
-	// 视频内容识别类型任务参数。
+	// <p>视频内容识别类型任务参数。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AiRecognitionTask *AiRecognitionTaskInput `json:"AiRecognitionTask,omitnil,omitempty" name:"AiRecognitionTask"`
 
-	// 任务的事件通知信息，不填代表不获取事件通知。
+	// <p>任务的事件通知信息，不填代表不获取事件通知。</p>
 	TaskNotifyConfig *TaskNotifyConfig `json:"TaskNotifyConfig,omitnil,omitempty" name:"TaskNotifyConfig"`
 
-	// 任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+	// <p>任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
 	TaskPriority *int64 `json:"TaskPriority,omitnil,omitempty" name:"TaskPriority"`
 
-	// 媒体处理生成的文件输出的目标目录，如`/movie/201907/`。
+	// <p>媒体处理生成的文件输出的目标目录，如<code>/movie/201907/</code>。</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// 工作流创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+	// <p>工作流创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 工作流最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+	// <p>工作流最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }
 

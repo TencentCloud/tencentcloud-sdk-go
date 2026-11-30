@@ -101,6 +101,64 @@ func (c *Client) BlockProjectWithContext(ctx context.Context, request *BlockProj
     return
 }
 
+func NewCancelDeploymentRequest() (request *CancelDeploymentRequest) {
+    request = &CancelDeploymentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CancelDeployment")
+    
+    
+    return
+}
+
+func NewCancelDeploymentResponse() (response *CancelDeploymentResponse) {
+    response = &CancelDeploymentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CancelDeployment
+// 取消 Pending 或 Process 状态的部署。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CancelDeployment(request *CancelDeploymentRequest) (response *CancelDeploymentResponse, err error) {
+    return c.CancelDeploymentWithContext(context.Background(), request)
+}
+
+// CancelDeployment
+// 取消 Pending 或 Process 状态的部署。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CancelDeploymentWithContext(ctx context.Context, request *CancelDeploymentRequest) (response *CancelDeploymentResponse, err error) {
+    if request == nil {
+        request = NewCancelDeploymentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CancelDeployment")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CancelDeployment require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCancelDeploymentResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateDeploymentRequest() (request *CreateDeploymentRequest) {
     request = &CreateDeploymentRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -223,6 +281,66 @@ func (c *Client) CreateProjectWithContext(ctx context.Context, request *CreatePr
     request.SetContext(ctx)
     
     response = NewCreateProjectResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateTenantTokenRequest() (request *CreateTenantTokenRequest) {
+    request = &CreateTenantTokenRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CreateTenantToken")
+    
+    
+    return
+}
+
+func NewCreateTenantTokenResponse() (response *CreateTenantTokenResponse) {
+    response = &CreateTenantTokenResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateTenantToken
+// 为租户签发子 API Token（Type 为 tenant）。子 Token 只能访问 TenantId 相同的项目。同一租户只有一个子 Token，再次签发会按新的 Expired 续期并返回同一个 Token。可用 DeleteTokens 接口按 TenantId 删除。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CreateTenantToken(request *CreateTenantTokenRequest) (response *CreateTenantTokenResponse, err error) {
+    return c.CreateTenantTokenWithContext(context.Background(), request)
+}
+
+// CreateTenantToken
+// 为租户签发子 API Token（Type 为 tenant）。子 Token 只能访问 TenantId 相同的项目。同一租户只有一个子 Token，再次签发会按新的 Expired 续期并返回同一个 Token。可用 DeleteTokens 接口按 TenantId 删除。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CreateTenantTokenWithContext(ctx context.Context, request *CreateTenantTokenRequest) (response *CreateTenantTokenResponse, err error) {
+    if request == nil {
+        request = NewCreateTenantTokenRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CreateTenantToken")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateTenantToken require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateTenantTokenResponse()
     err = c.Send(request, response)
     return
 }
@@ -459,6 +577,64 @@ func (c *Client) DeleteProjectEnvsWithContext(ctx context.Context, request *Dele
     request.SetContext(ctx)
     
     response = NewDeleteProjectEnvsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteTokensRequest() (request *DeleteTokensRequest) {
+    request = &DeleteTokensRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteTokens")
+    
+    
+    return
+}
+
+func NewDeleteTokensResponse() (response *DeleteTokensResponse) {
+    response = &DeleteTokensResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteTokens
+// 按 TokenId 删除 API Token，或按 TenantId 作废该租户下的全部子 Token。TokenIds、TenantId 至少传一个。没有匹配的 Token 时返回 FailedOperation。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteTokens(request *DeleteTokensRequest) (response *DeleteTokensResponse, err error) {
+    return c.DeleteTokensWithContext(context.Background(), request)
+}
+
+// DeleteTokens
+// 按 TokenId 删除 API Token，或按 TenantId 作废该租户下的全部子 Token。TokenIds、TenantId 至少传一个。没有匹配的 Token 时返回 FailedOperation。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteTokensWithContext(ctx context.Context, request *DeleteTokensRequest) (response *DeleteTokensResponse, err error) {
+    if request == nil {
+        request = NewDeleteTokensRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteTokens")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteTokens require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteTokensResponse()
     err = c.Send(request, response)
     return
 }
@@ -1047,6 +1223,64 @@ func (c *Client) ModifyZoneCustomDomainEnvWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewModifyZoneCustomDomainEnvResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewRevertDeploymentRequest() (request *RevertDeploymentRequest) {
+    request = &RevertDeploymentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "RevertDeployment")
+    
+    
+    return
+}
+
+func NewRevertDeploymentResponse() (response *RevertDeploymentResponse) {
+    response = &RevertDeploymentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// RevertDeployment
+// 把生产环境切到指定的历史部署：预设域名和 Production 自定义域名指向它，并设为当前生产版本。只能切到 Env 为 Production 且 Status 为 Success 的部署，否则返回 ResourceNotFound。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RevertDeployment(request *RevertDeploymentRequest) (response *RevertDeploymentResponse, err error) {
+    return c.RevertDeploymentWithContext(context.Background(), request)
+}
+
+// RevertDeployment
+// 把生产环境切到指定的历史部署：预设域名和 Production 自定义域名指向它，并设为当前生产版本。只能切到 Env 为 Production 且 Status 为 Success 的部署，否则返回 ResourceNotFound。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RevertDeploymentWithContext(ctx context.Context, request *RevertDeploymentRequest) (response *RevertDeploymentResponse, err error) {
+    if request == nil {
+        request = NewRevertDeploymentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "RevertDeployment")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("RevertDeployment require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewRevertDeploymentResponse()
     err = c.Send(request, response)
     return
 }

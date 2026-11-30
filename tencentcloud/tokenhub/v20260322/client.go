@@ -1121,6 +1121,70 @@ func (c *Client) DescribeGlossaryEntriesWithContext(ctx context.Context, request
     return
 }
 
+func NewDescribeModelCapabilityListRequest() (request *DescribeModelCapabilityListRequest) {
+    request = &DescribeModelCapabilityListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tokenhub", APIVersion, "DescribeModelCapabilityList")
+    
+    
+    return
+}
+
+func NewDescribeModelCapabilityListResponse() (response *DescribeModelCapabilityListResponse) {
+    response = &DescribeModelCapabilityListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeModelCapabilityList
+// 查询模型能力列表。
+//
+// 
+//
+// 支持查询所有能力或指定模型的能力列表，支持分页。
+//
+// 可能返回的错误码:
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
+func (c *Client) DescribeModelCapabilityList(request *DescribeModelCapabilityListRequest) (response *DescribeModelCapabilityListResponse, err error) {
+    return c.DescribeModelCapabilityListWithContext(context.Background(), request)
+}
+
+// DescribeModelCapabilityList
+// 查询模型能力列表。
+//
+// 
+//
+// 支持查询所有能力或指定模型的能力列表，支持分页。
+//
+// 可能返回的错误码:
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
+func (c *Client) DescribeModelCapabilityListWithContext(ctx context.Context, request *DescribeModelCapabilityListRequest) (response *DescribeModelCapabilityListResponse, err error) {
+    if request == nil {
+        request = NewDescribeModelCapabilityListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tokenhub", APIVersion, "DescribeModelCapabilityList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeModelCapabilityList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeModelCapabilityListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeModelEndpointListRequest() (request *DescribeModelEndpointListRequest) {
     request = &DescribeModelEndpointListRequest{
         BaseRequest: &tchttp.BaseRequest{},

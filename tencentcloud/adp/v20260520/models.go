@@ -1078,17 +1078,20 @@ type AppTrigger struct {
 }
 
 type AppTriggerGongfengWebhookConfig struct {
-	// 监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。
+	// <p>监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。</p>
 	EventList []*string `json:"EventList,omitnil,omitempty" name:"EventList"`
 
-	// 工蜂项目 ID 或项目路径，不能为空。
+	// <p>工蜂项目 ID 或项目路径，不能为空。</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 分支规则列表，最多 20 个；空表示全部分支。
+	// <p>分支规则列表，最多 20 个；空表示全部分支。</p>
 	BranchRuleList []*string `json:"BranchRuleList,omitnil,omitempty" name:"BranchRuleList"`
 
-	// 合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。
+	// <p>合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。</p>
 	MRActionList []*string `json:"MRActionList,omitnil,omitempty" name:"MRActionList"`
+
+	// <p>项目名称</p>
+	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
 }
 
 type AppTriggerInstance struct {
@@ -1304,11 +1307,14 @@ type AppTriggerSummary struct {
 }
 
 type AppTriggerTAPDWebhookConfig struct {
-	// 监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。
+	// <p>监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。</p>
 	EventList []*string `json:"EventList,omitnil,omitempty" name:"EventList"`
 
-	// TAPD 项目 ID，不能为空。
+	// <p>TAPD 项目 ID，不能为空。</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>项目名称</p>
+	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
 }
 
 type AppTriggerWebhookConfig struct {

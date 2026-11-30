@@ -97,69 +97,75 @@ func (r *AddMetricScaleStrategyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type AddNodeResourceConfigRequestParams struct {
-	// 集群实例Id
+	// <p>集群实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 节点类型 CORE TASK ROUTER
+	// <p>节点类型 CORE TASK ROUTER</p>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// 资源详情
+	// <p>资源详情</p>
 	ResourceConfig *Resource `json:"ResourceConfig,omitnil,omitempty" name:"ResourceConfig"`
 
-	// 付费模式
+	// <p>付费模式</p>
 	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// 是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置
+	// <p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p>
 	IsDefault *string `json:"IsDefault,omitnil,omitempty" name:"IsDefault"`
 
-	// 地域ID
+	// <p>地域ID</p>
 	ZoneId *int64 `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// 添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数
+	// <p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p>
 	MultipleResourceConfig []*Resource `json:"MultipleResourceConfig,omitnil,omitempty" name:"MultipleResourceConfig"`
 
-	// 类型为ComputeResource和EMR以及默认，默认为EMR
+	// <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
 	ResourceBaseType *string `json:"ResourceBaseType,omitnil,omitempty" name:"ResourceBaseType"`
 
-	// 计算资源id
+	// <p>计算资源id</p>
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
 
-	// 硬件类型
+	// <p>硬件类型</p>
 	HardwareResourceType *string `json:"HardwareResourceType,omitnil,omitempty" name:"HardwareResourceType"`
+
+	// <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 }
 
 type AddNodeResourceConfigRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群实例Id
+	// <p>集群实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 节点类型 CORE TASK ROUTER
+	// <p>节点类型 CORE TASK ROUTER</p>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// 资源详情
+	// <p>资源详情</p>
 	ResourceConfig *Resource `json:"ResourceConfig,omitnil,omitempty" name:"ResourceConfig"`
 
-	// 付费模式
+	// <p>付费模式</p>
 	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// 是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置
+	// <p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p>
 	IsDefault *string `json:"IsDefault,omitnil,omitempty" name:"IsDefault"`
 
-	// 地域ID
+	// <p>地域ID</p>
 	ZoneId *int64 `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// 添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数
+	// <p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p>
 	MultipleResourceConfig []*Resource `json:"MultipleResourceConfig,omitnil,omitempty" name:"MultipleResourceConfig"`
 
-	// 类型为ComputeResource和EMR以及默认，默认为EMR
+	// <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
 	ResourceBaseType *string `json:"ResourceBaseType,omitnil,omitempty" name:"ResourceBaseType"`
 
-	// 计算资源id
+	// <p>计算资源id</p>
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
 
-	// 硬件类型
+	// <p>硬件类型</p>
 	HardwareResourceType *string `json:"HardwareResourceType,omitnil,omitempty" name:"HardwareResourceType"`
+
+	// <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 }
 
 func (r *AddNodeResourceConfigRequest) ToJsonString() string {
@@ -184,6 +190,7 @@ func (r *AddNodeResourceConfigRequest) FromJsonString(s string) error {
 	delete(f, "ResourceBaseType")
 	delete(f, "ComputeResourceId")
 	delete(f, "HardwareResourceType")
+	delete(f, "NodeType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddNodeResourceConfigRequest has unknown keys!", "")
 	}
@@ -9340,6 +9347,9 @@ type InquiryPriceScaleOutInstanceRequestParams struct {
 
 	// <p>节点组ID</p>
 	NodeGroupId *string `json:"NodeGroupId,omitnil,omitempty" name:"NodeGroupId"`
+
+	// <p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 }
 
 type InquiryPriceScaleOutInstanceRequest struct {
@@ -9386,6 +9396,9 @@ type InquiryPriceScaleOutInstanceRequest struct {
 
 	// <p>节点组ID</p>
 	NodeGroupId *string `json:"NodeGroupId,omitnil,omitempty" name:"NodeGroupId"`
+
+	// <p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 }
 
 func (r *InquiryPriceScaleOutInstanceRequest) ToJsonString() string {
@@ -9414,6 +9427,7 @@ func (r *InquiryPriceScaleOutInstanceRequest) FromJsonString(s string) error {
 	delete(f, "ComputeResourceId")
 	delete(f, "HardwareResourceType")
 	delete(f, "NodeGroupId")
+	delete(f, "NodeType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "InquiryPriceScaleOutInstanceRequest has unknown keys!", "")
 	}

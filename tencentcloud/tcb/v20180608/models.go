@@ -13337,9 +13337,6 @@ type UpdateFunctionConfigurationRequestParams struct {
 
 	// <p>忽略系统日志上报</p>
 	IgnoreSysLog *string `json:"IgnoreSysLog,omitnil,omitempty" name:"IgnoreSysLog"`
-
-	// <p>固定IP配置</p>
-	EipConfig []*FunctionEipConfigFixed `json:"EipConfig,omitnil,omitempty" name:"EipConfig"`
 }
 
 type UpdateFunctionConfigurationRequest struct {
@@ -13401,9 +13398,6 @@ type UpdateFunctionConfigurationRequest struct {
 
 	// <p>忽略系统日志上报</p>
 	IgnoreSysLog *string `json:"IgnoreSysLog,omitnil,omitempty" name:"IgnoreSysLog"`
-
-	// <p>固定IP配置</p>
-	EipConfig []*FunctionEipConfigFixed `json:"EipConfig,omitnil,omitempty" name:"EipConfig"`
 }
 
 func (r *UpdateFunctionConfigurationRequest) ToJsonString() string {
@@ -13437,7 +13431,6 @@ func (r *UpdateFunctionConfigurationRequest) FromJsonString(s string) error {
 	delete(f, "InitTimeout")
 	delete(f, "DnsCache")
 	delete(f, "IgnoreSysLog")
-	delete(f, "EipConfig")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateFunctionConfigurationRequest has unknown keys!", "")
 	}

@@ -1316,6 +1316,15 @@ type DescribeAgentResponseParams struct {
 	// 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
 	AccountId *string `json:"AccountId,omitnil,omitempty" name:"AccountId"`
 
+	// 创建人 UIN（建号时落库的 SubAccountUin；主账号自建时为主账号 Uin）。未记录时缺省
+	CreatorUin *string `json:"CreatorUin,omitnil,omitempty" name:"CreatorUin"`
+
+	// 记忆开关。读路径恒下发（含 false）；字段缺失 = 状态未知，不得当作关闭。仅 DescribeAgent 读路径填充，CreateAgent / ModifyAgent 回显不下发
+	MemoryEnabled *bool `json:"MemoryEnabled,omitnil,omitempty" name:"MemoryEnabled"`
+
+	// Agent 进化开关，口径同 MemoryEnabled。当前只存标志，不产生外部副作用
+	MemoryEvolutionEnabled *bool `json:"MemoryEvolutionEnabled,omitnil,omitempty" name:"MemoryEvolutionEnabled"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -3302,33 +3311,45 @@ func (r *ModifyAgentA2AConfigResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAgentRequestParams struct {
-	// Agent 业务 ID
+	// <p>Agent 业务 ID</p>
 	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
 
-	// Agent 名称（可选，仅传递需要更新的字段）
+	// <p>Agent 名称（可选，仅传递需要更新的字段）</p>
 	AgentName *string `json:"AgentName,omitnil,omitempty" name:"AgentName"`
 
-	// Agent 描述（可选）
+	// <p>Agent 描述（可选）</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 头像 URL（可选）
+	// <p>头像 URL（可选）</p>
 	AvatarUrl *string `json:"AvatarUrl,omitnil,omitempty" name:"AvatarUrl"`
+
+	// <p>agent记忆功能开关</p>
+	MemoryEnabled *bool `json:"MemoryEnabled,omitnil,omitempty" name:"MemoryEnabled"`
+
+	// <p>agent记忆进化开关</p>
+	MemoryEvolutionEnabled *bool `json:"MemoryEvolutionEnabled,omitnil,omitempty" name:"MemoryEvolutionEnabled"`
 }
 
 type ModifyAgentRequest struct {
 	*tchttp.BaseRequest
 	
-	// Agent 业务 ID
+	// <p>Agent 业务 ID</p>
 	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
 
-	// Agent 名称（可选，仅传递需要更新的字段）
+	// <p>Agent 名称（可选，仅传递需要更新的字段）</p>
 	AgentName *string `json:"AgentName,omitnil,omitempty" name:"AgentName"`
 
-	// Agent 描述（可选）
+	// <p>Agent 描述（可选）</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 头像 URL（可选）
+	// <p>头像 URL（可选）</p>
 	AvatarUrl *string `json:"AvatarUrl,omitnil,omitempty" name:"AvatarUrl"`
+
+	// <p>agent记忆功能开关</p>
+	MemoryEnabled *bool `json:"MemoryEnabled,omitnil,omitempty" name:"MemoryEnabled"`
+
+	// <p>agent记忆进化开关</p>
+	MemoryEvolutionEnabled *bool `json:"MemoryEvolutionEnabled,omitnil,omitempty" name:"MemoryEvolutionEnabled"`
 }
 
 func (r *ModifyAgentRequest) ToJsonString() string {
@@ -3347,6 +3368,8 @@ func (r *ModifyAgentRequest) FromJsonString(s string) error {
 	delete(f, "AgentName")
 	delete(f, "Description")
 	delete(f, "AvatarUrl")
+	delete(f, "MemoryEnabled")
+	delete(f, "MemoryEvolutionEnabled")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAgentRequest has unknown keys!", "")
 	}
@@ -3355,34 +3378,34 @@ func (r *ModifyAgentRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAgentResponseParams struct {
-	// Agent 业务 ID
+	// <p>Agent 业务 ID</p>
 	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
 
-	// Agent 名称
+	// <p>Agent 名称</p>
 	AgentName *string `json:"AgentName,omitnil,omitempty" name:"AgentName"`
 
-	// Agent 描述
+	// <p>Agent 描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 头像 URL
+	// <p>头像 URL</p>
 	AvatarUrl *string `json:"AvatarUrl,omitnil,omitempty" name:"AvatarUrl"`
 
-	// 是否调试 Agent
+	// <p>是否调试 Agent</p>
 	IsDebug *bool `json:"IsDebug,omitnil,omitempty" name:"IsDebug"`
 
-	// 创建时间（RFC3339）
+	// <p>创建时间（RFC3339）</p>
 	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
-	// 更新时间（RFC3339）
+	// <p>更新时间（RFC3339）</p>
 	ModifiedTime *string `json:"ModifiedTime,omitnil,omitempty" name:"ModifiedTime"`
 
-	// 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+	// <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
 	RoutingSet []*RoutingItem `json:"RoutingSet,omitnil,omitempty" name:"RoutingSet"`
 
-	// A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+	// <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
 	A2AConfig *A2AConfig `json:"A2AConfig,omitnil,omitempty" name:"A2AConfig"`
 
-	// 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+	// <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
 	AccountId *string `json:"AccountId,omitnil,omitempty" name:"AccountId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

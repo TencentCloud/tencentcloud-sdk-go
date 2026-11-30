@@ -286,4 +286,7 @@ const (
 
 	// UnauthorizedOperation.UnprovisionedTenant
 	UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+
+	// UnsupportedOperation.MemoryNotAvailable
+	UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
 )

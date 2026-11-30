@@ -155,6 +155,9 @@ const (
 	// 参数值错误: 绑定归档规则前需绑定沉降规则
 	INVALIDPARAMETERVALUE_BINDINFREQUENTACCESSFIRST = "InvalidParameterValue.BindInfrequentaccessFirst"
 
+	// 文件系统类型与凭证类型不匹配，选择合适的凭证
+	INVALIDPARAMETERVALUE_CERTTYPENOTMATCH = "InvalidParameterValue.CertTypeNotMatch"
+
 	// 无效的文件系统路径
 	INVALIDPARAMETERVALUE_CFSPATH = "InvalidParameterValue.CfsPath"
 
@@ -569,8 +572,14 @@ const (
 	// 该可用区不支持基础网络。
 	UNSUPPORTEDOPERATION_BASICNETINTERFACENOTSUPPORTED = "UnsupportedOperation.BasicNetInterfaceNotSupported"
 
+	// 该状态下的证书无法执行此操作
+	UNSUPPORTEDOPERATION_CERTOPERATIONNOTPERMITTED = "UnsupportedOperation.CertOperationNotPermitted"
+
 	// `IsCreateRealTimeSync` / `IsModifyRealTimeSync` / `IsSyncDelete` / `IsOverwrite` 仅在 `StorageType=ExternalStorage` 时支持设置为 `true`
 	UNSUPPORTEDOPERATION_FIELDONLYFOREXTERNALSTORAGE = "UnsupportedOperation.FieldOnlyForExternalStorage"
+
+	// 文件系统已经绑定凭证
+	UNSUPPORTEDOPERATION_FSALREADYBINDOTHERCERT = "UnsupportedOperation.FsAlreadyBindOtherCert"
 
 	// 该文件系统版本不支持当前操作
 	UNSUPPORTEDOPERATION_INVALIDCFSVERSION = "UnsupportedOperation.InvalidCfsVersion"

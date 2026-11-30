@@ -217,6 +217,9 @@ type CreateEndpointRequestParams struct {
 	// <p>模型 ID。可通过 DescribeModelList 接口获取。</p>
 	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
 
+	// <p>服务类型。取值：TEXT_GENERATION（文本生成）、IMAGE_GENERATION（图片生成）、VIDEO_GENERATION（视频生成）。</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
+
 	// <p>计费方式。取值：FREE（免费体验）、TOKEN（按 Token 计费）、TPM（TPM 保障）、COMPUTE_UNIT（按算力单元计费）。</p>
 	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
 
@@ -241,6 +244,9 @@ type CreateEndpointRequest struct {
 
 	// <p>模型 ID。可通过 DescribeModelList 接口获取。</p>
 	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+
+	// <p>服务类型。取值：TEXT_GENERATION（文本生成）、IMAGE_GENERATION（图片生成）、VIDEO_GENERATION（视频生成）。</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
 
 	// <p>计费方式。取值：FREE（免费体验）、TOKEN（按 Token 计费）、TPM（TPM 保障）、COMPUTE_UNIT（按算力单元计费）。</p>
 	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
@@ -272,6 +278,7 @@ func (r *CreateEndpointRequest) FromJsonString(s string) error {
 	}
 	delete(f, "EndpointName")
 	delete(f, "ModelId")
+	delete(f, "ServiceType")
 	delete(f, "ChargeType")
 	delete(f, "RPM")
 	delete(f, "TPM")
@@ -1387,6 +1394,101 @@ func (r *DescribeGlossaryEntriesResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeGlossaryEntriesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeModelCapabilityListRequestParams struct {
+	// <p>API 来源。取值：Model（模型广场）、ApiKey（推理服务）。默认值为 Model。</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// <p>模型 ID，不传则查询所有能力，传入则查询指定模型的能力。可通过 DescribeModelList 接口获取。</p>
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+
+	// <p>返回数量，默认为 20，最大值为 100。</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>偏移量，默认为 0。</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>过滤条件列表。支持的过滤字段：CapabilityName。</p>
+	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>排序条件列表。</p>
+	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
+}
+
+type DescribeModelCapabilityListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>API 来源。取值：Model（模型广场）、ApiKey（推理服务）。默认值为 Model。</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// <p>模型 ID，不传则查询所有能力，传入则查询指定模型的能力。可通过 DescribeModelList 接口获取。</p>
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+
+	// <p>返回数量，默认为 20，最大值为 100。</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>偏移量，默认为 0。</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>过滤条件列表。支持的过滤字段：CapabilityName。</p>
+	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>排序条件列表。</p>
+	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
+}
+
+func (r *DescribeModelCapabilityListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeModelCapabilityListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Source")
+	delete(f, "ModelId")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	delete(f, "Filters")
+	delete(f, "Sorts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeModelCapabilityListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeModelCapabilityListResponseParams struct {
+	// <p>能力列表。</p>
+	CapabilitySet []*ModelCapability `json:"CapabilitySet,omitnil,omitempty" name:"CapabilitySet"`
+
+	// <p>符合条件的能力总数。</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeModelCapabilityListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeModelCapabilityListResponseParams `json:"Response"`
+}
+
+func (r *DescribeModelCapabilityListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeModelCapabilityListResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -2595,6 +2697,20 @@ type Model struct {
 type ModelAccessInfo struct {
 	// 各站点的地域可用性列表。为空时表示未配置地域信息，模型不可用。
 	ModelSiteRegions []*ModelSiteRegion `json:"ModelSiteRegions,omitnil,omitempty" name:"ModelSiteRegions"`
+}
+
+type ModelCapability struct {
+	// <p>能力标识。</p><p>枚举值：</p><ul><li>DeepThink： 深度思考</li><li>StructOutput： 结构化输出</li><li>WebSearch： 联网搜索</li><li>FunctionCall： Function Calling</li><li>InputText： 文本输入</li><li>InputImage： 图片输入</li><li>InputVideo： 视频输入</li><li>InputAudio： 音频输入</li><li>Input3DModelFile： 3D模型文件输入</li><li>InputFile： 文件输入</li><li>OutputText： 文本输出</li><li>OutputImage： 图片输出</li><li>OutputVideo： 视频输出</li><li>OutputAudio： 音频输出</li><li>Output3DModelFile： 3D模型文件输出</li><li>CompletionsAPI： Completions API</li><li>AnthropicAPI： Anthropic API</li><li>ResponsesAPI： Response API</li></ul>
+	CapabilityName *string `json:"CapabilityName,omitnil,omitempty" name:"CapabilityName"`
+
+	// <p>能力值。</p><p>枚举值：</p><ul><li>true： 支持</li></ul>
+	CapabilityValue *string `json:"CapabilityValue,omitnil,omitempty" name:"CapabilityValue"`
+
+	// <p>能力显示名称。</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>能力描述。</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
 type ModelChargingInfo struct {

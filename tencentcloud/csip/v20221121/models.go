@@ -6081,6 +6081,12 @@ type ConditionMatch struct {
 
 	// <p>匹配条件，取值：EQUALS-等于/NOT_EQUALS-不等于/STARTS_WITH-以…开头/NOT_STARTS_WITH-不以…开头/ENDS_WITH-以…结尾/NOT_ENDS_WITH-不以…结尾/CONTAINS-包含/NOT_CONTAINS-不包含</p>
 	MatchType *string `json:"MatchType,omitnil,omitempty" name:"MatchType"`
+
+	// <p>节点ID匹配字符串</p>
+	NodeIDMatchString *string `json:"NodeIDMatchString,omitnil,omitempty" name:"NodeIDMatchString"`
+
+	// <p>节点名称匹配字符串</p>
+	NodeNameMatchString *string `json:"NodeNameMatchString,omitnil,omitempty" name:"NodeNameMatchString"`
 }
 
 type ConnectivityDetectConfig struct {
@@ -26526,6 +26532,228 @@ func (r *DescribeCWPLicenseBindScheduleResponse) FromJsonString(s string) error 
 }
 
 // Predefined struct for user
+type DescribeCWPMachineAppsRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineAppsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineAppsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineAppsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineAppsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineAppsResponseParams struct {
+	// <p>软件应用列表</p>
+	Apps []*MachineApp `json:"Apps,omitnil,omitempty" name:"Apps"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineAppsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineAppsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineAppsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineAppsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineCoreModulesRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineCoreModulesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineCoreModulesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineCoreModulesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineCoreModulesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineCoreModulesResponseParams struct {
+	// <p>内核模块列表</p>
+	CoreModules []*MachineCoreModule `json:"CoreModules,omitnil,omitempty" name:"CoreModules"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineCoreModulesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineCoreModulesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineCoreModulesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineCoreModulesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineDatabasesRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineDatabasesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineDatabasesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineDatabasesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineDatabasesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineDatabasesResponseParams struct {
+	// <p>数据库列表</p>
+	Databases []*MachineDatabase `json:"Databases,omitnil,omitempty" name:"Databases"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineDatabasesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineDatabasesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineDatabasesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineDatabasesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeCWPMachineDetailRequestParams struct {
 	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
@@ -26590,6 +26818,228 @@ func (r *DescribeCWPMachineDetailResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeCWPMachineEnvsRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineEnvsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineEnvsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineEnvsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineEnvsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineEnvsResponseParams struct {
+	// <p>环境变量列表</p>
+	Envs []*MachineEnv `json:"Envs,omitnil,omitempty" name:"Envs"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineEnvsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineEnvsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineEnvsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineEnvsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineInitServicesRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineInitServicesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineInitServicesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineInitServicesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineInitServicesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineInitServicesResponseParams struct {
+	// <p>启动服务列表</p>
+	InitServices []*MachineInitService `json:"InitServices,omitnil,omitempty" name:"InitServices"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineInitServicesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineInitServicesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineInitServicesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineInitServicesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineJarsRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineJarsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineJarsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineJarsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineJarsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineJarsResponseParams struct {
+	// <p>Jar包列表</p>
+	Jars []*MachineJar `json:"Jars,omitnil,omitempty" name:"Jars"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineJarsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineJarsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineJarsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineJarsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeCWPMachineOsListRequestParams struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
@@ -26643,6 +27093,812 @@ func (r *DescribeCWPMachineOsListResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCWPMachineOsListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachinePlanTasksRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachinePlanTasksRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachinePlanTasksRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachinePlanTasksRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachinePlanTasksRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachinePlanTasksResponseParams struct {
+	// <p>计划任务列表</p>
+	PlanTasks []*MachinePlanTask `json:"PlanTasks,omitnil,omitempty" name:"PlanTasks"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachinePlanTasksResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachinePlanTasksResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachinePlanTasksResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachinePlanTasksResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachinePortsRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachinePortsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachinePortsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachinePortsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachinePortsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachinePortsResponseParams struct {
+	// <p>端口列表</p>
+	MachinePorts []*MachinePort `json:"MachinePorts,omitnil,omitempty" name:"MachinePorts"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachinePortsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachinePortsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachinePortsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachinePortsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineProcessRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineProcessRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineProcessRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineProcessRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineProcessRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineProcessResponseParams struct {
+	// <p>进程列表</p>
+	Processes []*MachineProcess `json:"Processes,omitnil,omitempty" name:"Processes"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineProcessResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineProcessResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineProcessResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineProcessResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineSystemPkgsRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineSystemPkgsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineSystemPkgsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineSystemPkgsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineSystemPkgsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineSystemPkgsResponseParams struct {
+	// <p>系统安装包列表</p>
+	SystemPkgs []*MachineSystemPkg `json:"SystemPkgs,omitnil,omitempty" name:"SystemPkgs"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineSystemPkgsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineSystemPkgsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineSystemPkgsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineSystemPkgsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineSystemsRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineSystemsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineSystemsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineSystemsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineSystemsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineSystemsResponseParams struct {
+	// <p>资源监控列表</p>
+	Systems []*MachineSystem `json:"Systems,omitnil,omitempty" name:"Systems"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineSystemsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineSystemsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineSystemsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineSystemsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineUsersRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineUsersRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineUsersRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineUsersRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineUsersRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineUsersResponseParams struct {
+	// <p>账号列表</p>
+	Users []*MachineUser `json:"Users,omitnil,omitempty" name:"Users"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineUsersResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineUsersResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineUsersResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineUsersResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineVersionStatisticsRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeCWPMachineVersionStatisticsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeCWPMachineVersionStatisticsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineVersionStatisticsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineVersionStatisticsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineVersionStatisticsResponseParams struct {
+	// <p>基础版主机数</p>
+	BasicVersionNum *uint64 `json:"BasicVersionNum,omitnil,omitempty" name:"BasicVersionNum"`
+
+	// <p>专业版主机数</p>
+	ProVersionNum *uint64 `json:"ProVersionNum,omitnil,omitempty" name:"ProVersionNum"`
+
+	// <p>旗舰版主机数</p>
+	FlagshipNum *uint64 `json:"FlagshipNum,omitnil,omitempty" name:"FlagshipNum"`
+
+	// <p>普惠版主机数</p>
+	GeneralNum *uint64 `json:"GeneralNum,omitnil,omitempty" name:"GeneralNum"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineVersionStatisticsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineVersionStatisticsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineVersionStatisticsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineVersionStatisticsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebAppsRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineWebAppsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineWebAppsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebAppsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineWebAppsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebAppsResponseParams struct {
+	// <p>Web应用列表</p>
+	WebApps []*MachineWebApp `json:"WebApps,omitnil,omitempty" name:"WebApps"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineWebAppsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineWebAppsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineWebAppsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebAppsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebFramesRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineWebFramesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineWebFramesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebFramesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineWebFramesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebFramesResponseParams struct {
+	// <p>Web框架列表</p>
+	WebFrames []*MachineWebFrame `json:"WebFrames,omitnil,omitempty" name:"WebFrames"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineWebFramesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineWebFramesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineWebFramesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebFramesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebLocationsRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineWebLocationsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineWebLocationsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebLocationsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineWebLocationsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebLocationsResponseParams struct {
+	// <p>Web站点列表</p>
+	WebLocations []*MachineWebLocation `json:"WebLocations,omitnil,omitempty" name:"WebLocations"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineWebLocationsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineWebLocationsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineWebLocationsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebLocationsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebServicesRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineWebServicesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineWebServicesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebServicesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineWebServicesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebServicesResponseParams struct {
+	// <p>Web服务列表</p>
+	WebServices []*MachineWebService `json:"WebServices,omitnil,omitempty" name:"WebServices"`
+
+	// <p>总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineWebServicesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineWebServicesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineWebServicesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebServicesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -52305,6 +53561,106 @@ func (r *DescribeVulComponentRelateHostResponse) FromJsonString(s string) error 
 }
 
 // Predefined struct for user
+type DescribeVulFixRecommendListRequestParams struct {
+	// <p>当前待修复的漏洞ID列表。仅在传入 1 个漏洞ID时进行推荐</p>
+	VulIds []*int64 `json:"VulIds,omitnil,omitempty" name:"VulIds"`
+
+	// <p>用户在修复弹窗中已选中的主机实例ID列表。<br>推荐结果严格限制在该资产范围内。<br>取值范围：[1, 500]，超出返回参数错误</p>
+	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>分页偏移量<br>取值范围：[0, +∞)<br>默认值：0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每页返回数量<br>取值范围：[1, 100]<br>默认值：10</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeVulFixRecommendListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>当前待修复的漏洞ID列表。仅在传入 1 个漏洞ID时进行推荐</p>
+	VulIds []*int64 `json:"VulIds,omitnil,omitempty" name:"VulIds"`
+
+	// <p>用户在修复弹窗中已选中的主机实例ID列表。<br>推荐结果严格限制在该资产范围内。<br>取值范围：[1, 500]，超出返回参数错误</p>
+	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>分页偏移量<br>取值范围：[0, +∞)<br>默认值：0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每页返回数量<br>取值范围：[1, 100]<br>默认值：10</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeVulFixRecommendListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeVulFixRecommendListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "VulIds")
+	delete(f, "InstanceIds")
+	delete(f, "MemberId")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeVulFixRecommendListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeVulFixRecommendListResponseParams struct {
+	// <p>漏洞列表。首项固定为当前漏洞（IsCurrent=true），其余为推荐合并修复的漏洞</p>
+	Data []*VulFixRecommendItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// <p>总数量，含当前漏洞</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>推荐漏洞数量，不含当前漏洞</p>
+	RecommendCount *int64 `json:"RecommendCount,omitnil,omitempty" name:"RecommendCount"`
+
+	// <p>当前漏洞在所选资产上命中的组件名称列表，用于前端展示「相同资产+相同组件」提示</p>
+	BaseComponents []*string `json:"BaseComponents,omitnil,omitempty" name:"BaseComponents"`
+
+	// <p>全量漏洞ID列表（含当前漏洞）。用于前端跨页全选后提交修复任务，避免分页导致漏选</p>
+	AllVulIds []*int64 `json:"AllVulIds,omitnil,omitempty" name:"AllVulIds"`
+
+	// <p>推荐结果是否被截断。<br>true 表示所选资产数超过 500，或推荐漏洞数超过 50，本次未返回完整推荐</p>
+	Truncated *bool `json:"Truncated,omitnil,omitempty" name:"Truncated"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeVulFixRecommendListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeVulFixRecommendListResponseParams `json:"Response"`
+}
+
+func (r *DescribeVulFixRecommendListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeVulFixRecommendListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeVulFixTaskDetailRequestParams struct {
 	// <p>修复任务ID</p>
 	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
@@ -56277,6 +57633,21 @@ type EDRRule struct {
 
 	// <p>K8s API 规则，ContentType=k8s_api 的自定义规则填充</p>
 	K8sApiRule *RuleContentK8sAPI `json:"K8sApiRule,omitnil,omitempty" name:"K8sApiRule"`
+
+	// <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+	ContainerEscapeRules *RuleContentContainerEscape `json:"ContainerEscapeRules,omitnil,omitempty" name:"ContainerEscapeRules"`
+
+	// <p>内存马扫描白名单内容</p>
+	MemShellScanRule *RuleContentMemShellScan `json:"MemShellScanRule,omitnil,omitempty" name:"MemShellScanRule"`
+
+	// <p>漏洞防御和内存马注入白名单内容</p>
+	RaspAllowRule *RuleContentRaspAllow `json:"RaspAllowRule,omitnil,omitempty" name:"RaspAllowRule"`
+
+	// <p>直接选择的容器节点列表</p>
+	ContainerNodeInstanceIDs []*string `json:"ContainerNodeInstanceIDs,omitnil,omitempty" name:"ContainerNodeInstanceIDs"`
+
+	// <p>直接选择的超级节点列表</p>
+	SuperNodeUniqueIDs []*string `json:"SuperNodeUniqueIDs,omitnil,omitempty" name:"SuperNodeUniqueIDs"`
 }
 
 type EDRRuleTagItem struct {
@@ -56481,7 +57852,7 @@ type EDRScanTaskHostItem struct {
 }
 
 type EdrAlertCategoryCount struct {
-	// <p>告警大类</p>
+	// <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/CONTAINER_ESCAPE）</p>
 	AlertCategory *string `json:"AlertCategory,omitnil,omitempty" name:"AlertCategory"`
 
 	// <p>告警数量</p>
@@ -56521,10 +57892,10 @@ type EdrAlertDetail struct {
 	// <p>告警唯一标识</p>
 	AlertId *string `json:"AlertId,omitnil,omitempty" name:"AlertId"`
 
-	// <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API）</p>
+	// <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/APP_PROTECTION）</p><p>枚举值：</p><ul><li>VIRUS_TROJAN： 病毒木马</li><li>ABNORMAL_LOGIN： 异常登录</li><li>HOST_BEHAVIOR： 主机行为</li><li>NETWORK_BEHAVIOR： 网络行为</li><li>AI_LINK_ENGINE： 多行为攻击</li><li>K8S_API： K8s API 异常请求</li><li>APP_PROTECTION： 应用防护</li></ul>
 	AlertCategory *string `json:"AlertCategory,omitnil,omitempty" name:"AlertCategory"`
 
-	// <p>告警子类型（英文枚举：MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK）</p>
+	// <p>告警子类型（英文枚举：MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK/ABNORMAL_K8S_API_REQUEST）</p><p>枚举值：</p><ul><li>MALWARE_FILE： 恶意文件</li><li>MALWARE_PROCESS： 恶意进程</li><li>RISK_LOGIN： 异常登录</li><li>BRUTE_FORCE： 密码破解</li><li>MALICIOUS_REQUEST： 恶意请求</li><li>HIGH_RISK_COMMAND： 高危命令</li><li>PRIVILEGE_ESCALATION： 本地提权</li><li>REVERSE_SHELL： 反弹Shell</li><li>NETWORK_ATTACK： 网络攻击</li><li>VUL_DEFENSE： 漏洞防御</li><li>MEMORY_SHELL_INJECT： 内存马注入</li><li>MEMORY_SHELL_SCAN： 内存马扫描</li><li>MULTI_BEHAVIOR_ATTACK： 多行为攻击</li><li>ABNORMAL_K8S_API_REQUEST： K8s API 异常请求</li></ul>
 	AlertSubType *string `json:"AlertSubType,omitnil,omitempty" name:"AlertSubType"`
 
 	// <p>关联规则ID</p>
@@ -56685,6 +58056,12 @@ type EdrAlertDetail struct {
 
 	// <p>POD 唯一 id</p>
 	PodUniqueId *string `json:"PodUniqueId,omitnil,omitempty" name:"PodUniqueId"`
+
+	// <p>应用防护漏洞名称/攻击类型</p>
+	RaspAttackType *string `json:"RaspAttackType,omitnil,omitempty" name:"RaspAttackType"`
+
+	// <p>Java 内存马类型展示名，仅 MEMORY_SHELL_SCAN返回</p>
+	MemshellTypeName *string `json:"MemshellTypeName,omitnil,omitempty" name:"MemshellTypeName"`
 }
 
 type EdrAlertItem struct {
@@ -57481,25 +58858,25 @@ type FieldStyle struct {
 }
 
 type Filter struct {
-	// 查询数量限制
+	// <p>查询数量限制</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 查询偏移位置
+	// <p>查询偏移位置</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序采用升序还是降序 升:asc 降 desc
+	// <p>排序采用升序还是降序 升:asc 降 desc</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 需排序的字段
+	// <p>需排序的字段</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 
-	// 过滤的列及内容
+	// <p>过滤的列及内容</p>
 	Filters []*WhereFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 可填无， 日志使用查询时间
+	// <p>可填无， 日志使用查询时间</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 可填无， 日志使用查询时间
+	// <p>可填无， 日志使用查询时间</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 }
 
@@ -60479,6 +61856,64 @@ type Machine struct {
 	CanUnbind *bool `json:"CanUnbind,omitnil,omitempty" name:"CanUnbind"`
 }
 
+type MachineApp struct {
+	// <p>二进制路径</p>
+	BinPath *string `json:"BinPath,omitnil,omitempty" name:"BinPath"`
+
+	// <p>配置路径</p>
+	ConfigPath *string `json:"ConfigPath,omitnil,omitempty" name:"ConfigPath"`
+
+	// <p>描述</p>
+	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
+
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>关联进程数</p>
+	ProcessCount *int64 `json:"ProcessCount,omitnil,omitempty" name:"ProcessCount"`
+
+	// <p>类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
+type MachineBaseInfo struct {
+	// <p>账号AppId</p>
+	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
+
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>实例名称</p>
+	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
+
+	// <p>操作系统信息</p>
+	OsInfo *string `json:"OsInfo,omitnil,omitempty" name:"OsInfo"`
+
+	// <p>内网IP</p>
+	PrivateIP *string `json:"PrivateIP,omitnil,omitempty" name:"PrivateIP"`
+
+	// <p>主机唯一标识</p>
+	Quuid *string `json:"Quuid,omitnil,omitempty" name:"Quuid"`
+
+	// <p>外网IP</p>
+	WanIp *string `json:"WanIp,omitnil,omitempty" name:"WanIp"`
+}
+
 type MachineClearHistory struct {
 	// <p>ID值</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
@@ -60500,6 +61935,91 @@ type MachineClearHistory struct {
 
 	// <p>创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+}
+
+type MachineCoreModule struct {
+	// <p>描述</p>
+	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
+
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>内核模块ID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>依赖模块数</p>
+	ModuleCount *int64 `json:"ModuleCount,omitnil,omitempty" name:"ModuleCount"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>路径</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>被依赖进程数</p>
+	ProcessCount *int64 `json:"ProcessCount,omitnil,omitempty" name:"ProcessCount"`
+
+	// <p>大小</p>
+	Size *int64 `json:"Size,omitnil,omitempty" name:"Size"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
+type MachineDatabase struct {
+	// <p>绑定IP</p>
+	BindIp *string `json:"BindIp,omitnil,omitempty" name:"BindIp"`
+
+	// <p>配置文件路径</p>
+	ConfigPath *string `json:"ConfigPath,omitnil,omitempty" name:"ConfigPath"`
+
+	// <p>数据路径</p>
+	DataPath *string `json:"DataPath,omitnil,omitempty" name:"DataPath"`
+
+	// <p>数据库ID</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>所属分组</p>
+	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>日志文件路径</p>
+	LogPath *string `json:"LogPath,omitnil,omitempty" name:"LogPath"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>端口</p>
+	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// <p>协议</p>
+	Proto *string `json:"Proto,omitnil,omitempty" name:"Proto"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>运行用户</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
 }
 
 type MachineDetail struct {
@@ -60657,6 +62177,32 @@ type MachineDetail struct {
 	ClusterName *string `json:"ClusterName,omitnil,omitempty" name:"ClusterName"`
 }
 
+type MachineEnv struct {
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>用户</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>值</p>
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
 type MachineExtraInfo struct {
 	// 公网IP
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -60683,6 +62229,70 @@ type MachineExtraInfo struct {
 	HostName *string `json:"HostName,omitnil,omitempty" name:"HostName"`
 }
 
+type MachineInitService struct {
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>是否开机自启</p>
+	IsAutoRun *int64 `json:"IsAutoRun,omitnil,omitempty" name:"IsAutoRun"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>路径</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>用户</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+}
+
+type MachineJar struct {
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Jar包记录ID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>路径</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
 type MachineLoginType struct {
 	// <p>实例ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -60697,6 +62307,229 @@ type MachineLoginType struct {
 	LoginType *uint64 `json:"LoginType,omitnil,omitempty" name:"LoginType"`
 }
 
+type MachinePlanTask struct {
+	// <p>命令</p>
+	Command *string `json:"Command,omitnil,omitempty" name:"Command"`
+
+	// <p>配置路径</p>
+	ConfigPath *string `json:"ConfigPath,omitnil,omitempty" name:"ConfigPath"`
+
+	// <p>执行周期</p>
+	Cycle *string `json:"Cycle,omitnil,omitempty" name:"Cycle"`
+
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>启用状态，取值：0-未启用，1-启用</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>用户</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+}
+
+type MachinePort struct {
+	// <p>绑定IP</p>
+	BindIp *string `json:"BindIp,omitnil,omitempty" name:"BindIp"`
+
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>所属分组</p>
+	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>进程MD5</p>
+	Md5 *string `json:"Md5,omitnil,omitempty" name:"Md5"`
+
+	// <p>启动参数</p>
+	Param *string `json:"Param,omitnil,omitempty" name:"Param"`
+
+	// <p>父进程名</p>
+	ParentProcessName *string `json:"ParentProcessName,omitnil,omitempty" name:"ParentProcessName"`
+
+	// <p>进程ID</p>
+	Pid *string `json:"Pid,omitnil,omitempty" name:"Pid"`
+
+	// <p>端口</p>
+	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// <p>父进程PID</p>
+	Ppid *string `json:"Ppid,omitnil,omitempty" name:"Ppid"`
+
+	// <p>进程名称</p>
+	ProcessName *string `json:"ProcessName,omitnil,omitempty" name:"ProcessName"`
+
+	// <p>进程路径</p>
+	ProcessPath *string `json:"ProcessPath,omitnil,omitempty" name:"ProcessPath"`
+
+	// <p>进程版本</p>
+	ProcessVersion *string `json:"ProcessVersion,omitnil,omitempty" name:"ProcessVersion"`
+
+	// <p>协议</p>
+	Proto *string `json:"Proto,omitnil,omitempty" name:"Proto"`
+
+	// <p>启动时间（Unix时间戳）</p>
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>TTY</p>
+	Teletype *string `json:"Teletype,omitnil,omitempty" name:"Teletype"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>运行用户</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+}
+
+type MachineProcess struct {
+	// <p>进程说明</p>
+	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
+
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>所属分组</p>
+	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
+
+	// <p>数字签名，取值：0-无，1-有</p>
+	HasSign *int64 `json:"HasSign,omitnil,omitempty" name:"HasSign"`
+
+	// <p>是否包安装，取值：0-否，1-是</p>
+	InstallByPackage *int64 `json:"InstallByPackage,omitnil,omitempty" name:"InstallByPackage"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>进程MD5</p>
+	Md5 *string `json:"Md5,omitnil,omitempty" name:"Md5"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>软件包名</p>
+	PackageName *string `json:"PackageName,omitnil,omitempty" name:"PackageName"`
+
+	// <p>启动参数</p>
+	Param *string `json:"Param,omitnil,omitempty" name:"Param"`
+
+	// <p>父进程名</p>
+	ParentProcessName *string `json:"ParentProcessName,omitnil,omitempty" name:"ParentProcessName"`
+
+	// <p>路径</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>进程ID</p>
+	Pid *string `json:"Pid,omitnil,omitempty" name:"Pid"`
+
+	// <p>父进程PID</p>
+	Ppid *string `json:"Ppid,omitnil,omitempty" name:"Ppid"`
+
+	// <p>启动时间（Unix时间戳）</p>
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>TTY</p>
+	Tty *string `json:"Tty,omitnil,omitempty" name:"Tty"`
+
+	// <p>进程状态</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>用户</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
+type MachineSystem struct {
+	// <p>CPU信息</p>
+	Cpu *string `json:"Cpu,omitnil,omitempty" name:"Cpu"`
+
+	// <p>CPU使用率</p>
+	CpuLoad *string `json:"CpuLoad,omitnil,omitempty" name:"CpuLoad"`
+
+	// <p>CPU负载指标</p>
+	CpuLoadNum *string `json:"CpuLoadNum,omitnil,omitempty" name:"CpuLoadNum"`
+
+	// <p>CPU核数</p>
+	CpuSize *uint64 `json:"CpuSize,omitnil,omitempty" name:"CpuSize"`
+
+	// <p>磁盘使用率</p>
+	DiskLoad *string `json:"DiskLoad,omitnil,omitempty" name:"DiskLoad"`
+
+	// <p>磁盘大小(MB)</p>
+	DiskSize *uint64 `json:"DiskSize,omitnil,omitempty" name:"DiskSize"`
+
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>内存使用率</p>
+	MemLoad *string `json:"MemLoad,omitnil,omitempty" name:"MemLoad"`
+
+	// <p>内存大小(MB)</p>
+	MemSize *uint64 `json:"MemSize,omitnil,omitempty" name:"MemSize"`
+
+	// <p>分区数</p>
+	PartitionCount *uint64 `json:"PartitionCount,omitnil,omitempty" name:"PartitionCount"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
+type MachineSystemPkg struct {
+	// <p>描述</p>
+	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
+
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>安装时间（Unix时间戳）</p>
+	InstallTime *int64 `json:"InstallTime,omitnil,omitempty" name:"InstallTime"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
 type MachineTag struct {
 	// <p>关联标签ID</p>
 	Rid *int64 `json:"Rid,omitnil,omitempty" name:"Rid"`
@@ -60706,6 +62539,232 @@ type MachineTag struct {
 
 	// <p>标签ID</p>
 	TagId *uint64 `json:"TagId,omitnil,omitempty" name:"TagId"`
+}
+
+type MachineUser struct {
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>GID</p>
+	Gid *string `json:"Gid,omitnil,omitempty" name:"Gid"`
+
+	// <p>Home目录</p>
+	HomePath *string `json:"HomePath,omitnil,omitempty" name:"HomePath"`
+
+	// <p>是否域账号</p>
+	IsDomain *int64 `json:"IsDomain,omitnil,omitempty" name:"IsDomain"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>是否root</p>
+	IsRoot *int64 `json:"IsRoot,omitnil,omitempty" name:"IsRoot"`
+
+	// <p>是否允许SSH远程登录</p>
+	IsSshLogin *int64 `json:"IsSshLogin,omitnil,omitempty" name:"IsSshLogin"`
+
+	// <p>是否有sudo权限</p>
+	IsSudo *int64 `json:"IsSudo,omitnil,omitempty" name:"IsSudo"`
+
+	// <p>最近登录时间（Unix时间戳）</p>
+	LastLoginTime *int64 `json:"LastLoginTime,omitnil,omitempty" name:"LastLoginTime"`
+
+	// <p>登录方式</p>
+	LoginType *string `json:"LoginType,omitnil,omitempty" name:"LoginType"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>密码修改时间</p>
+	PasswordChangeTime *string `json:"PasswordChangeTime,omitnil,omitempty" name:"PasswordChangeTime"`
+
+	// <p>密码到期时间</p>
+	PasswordDueTime *string `json:"PasswordDueTime,omitnil,omitempty" name:"PasswordDueTime"`
+
+	// <p>密码锁定时间（天）</p>
+	PasswordLockDays *int64 `json:"PasswordLockDays,omitnil,omitempty" name:"PasswordLockDays"`
+
+	// <p>密码状态</p>
+	PasswordStatus *int64 `json:"PasswordStatus,omitnil,omitempty" name:"PasswordStatus"`
+
+	// <p>默认shell路径</p>
+	Shell *string `json:"Shell,omitnil,omitempty" name:"Shell"`
+
+	// <p>shell登录性</p>
+	ShellLoginStatus *int64 `json:"ShellLoginStatus,omitnil,omitempty" name:"ShellLoginStatus"`
+
+	// <p>状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>UID</p>
+	Uid *string `json:"Uid,omitnil,omitempty" name:"Uid"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>账号类型，取值：0-访客，1-标准，2-管理员</p>
+	UserType *int64 `json:"UserType,omitnil,omitempty" name:"UserType"`
+}
+
+type MachineWebApp struct {
+	// <p>应用描述</p>
+	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
+
+	// <p>域名</p>
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>插件数</p>
+	PluginCount *int64 `json:"PluginCount,omitnil,omitempty" name:"PluginCount"`
+
+	// <p>根路径</p>
+	RootPath *string `json:"RootPath,omitnil,omitempty" name:"RootPath"`
+
+	// <p>服务类型</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// <p>虚拟路径</p>
+	VirtualPath *string `json:"VirtualPath,omitnil,omitempty" name:"VirtualPath"`
+}
+
+type MachineWebFrame struct {
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>语言</p>
+	Lang *string `json:"Lang,omitnil,omitempty" name:"Lang"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>路径</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>服务类型</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
+type MachineWebLocation struct {
+	// <p>启动命令</p>
+	Command *string `json:"Command,omitnil,omitempty" name:"Command"`
+
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>绑定IP</p>
+	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>主目录</p>
+	MainPath *string `json:"MainPath,omitnil,omitempty" name:"MainPath"`
+
+	// <p>主目录所有者</p>
+	MainPathOwner *string `json:"MainPathOwner,omitnil,omitempty" name:"MainPathOwner"`
+
+	// <p>域名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>路径数</p>
+	PathCount *int64 `json:"PathCount,omitnil,omitempty" name:"PathCount"`
+
+	// <p>拥有者权限</p>
+	Permission *string `json:"Permission,omitnil,omitempty" name:"Permission"`
+
+	// <p>端口</p>
+	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// <p>协议</p>
+	Proto *string `json:"Proto,omitnil,omitempty" name:"Proto"`
+
+	// <p>安全模块状态，取值：0-未启用，1-启用，999-空（仅nginx）</p>
+	SafeStatus *int64 `json:"SafeStatus,omitnil,omitempty" name:"SafeStatus"`
+
+	// <p>服务类型</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>运行用户</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>Web站点ID</p>
+	WebId *string `json:"WebId,omitnil,omitempty" name:"WebId"`
+}
+
+type MachineWebService struct {
+	// <p>二进制路径</p>
+	BinPath *string `json:"BinPath,omitnil,omitempty" name:"BinPath"`
+
+	// <p>配置路径</p>
+	ConfigPath *string `json:"ConfigPath,omitnil,omitempty" name:"ConfigPath"`
+
+	// <p>首次采集时间（Unix时间戳）</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Web服务ID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>安装路径</p>
+	InstallPath *string `json:"InstallPath,omitnil,omitempty" name:"InstallPath"`
+
+	// <p>是否新增</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>主机基本信息</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>关联进程数</p>
+	ProcessCount *int64 `json:"ProcessCount,omitnil,omitempty" name:"ProcessCount"`
+
+	// <p>数据更新时间（Unix时间戳）</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>用户</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
 }
 
 type MiniTagItem struct {
@@ -65655,7 +67714,7 @@ type ModifyEDRRuleRequestParams struct {
 	// <p>策略名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API</p><p>枚举值：</p><ul><li>md5-文件MD5： File MD5</li></ul>
+	// <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API,vul_def 应用防护-漏洞防御,memshell_inject 应用防护-内存马注入,memshell_scan 应用防护-内存马扫描</p><p>枚举值：</p><ul><li>md5： 文件 MD5，文件查杀-恶意文件</li><li>custom_file：  自定义文件（文件名/目录正则），文件查杀-恶意文件</li><li>cmdline： 高危命令/反弹 Shell/本地提权</li><li>dns： 恶意域名，恶意请求</li><li>ip_inbound： 入站 IP，暴破/网络攻击/异常登录</li><li>ip_outbound： 出站 IP，恶意请求</li><li>process_network： 进程网络（进程 + 目标 IP/端口），反弹shell</li><li>k8s_api： K8s API 异常请求，仅集群范围</li><li>file_operation： 文件操作，高危命令-文件监控</li><li>vul_def： 应用防护-漏洞防御</li><li>memshell_inject： 应用防护-内存马注入</li><li>memshell_scan： 应用防护-内存马扫描</li></ul>
 	ContentType *string `json:"ContentType,omitnil,omitempty" name:"ContentType"`
 
 	// <p>告警等级 / Alert Level: 1-高危/High, 2-中危/Medium, 3-低危/Low, 4-提示/Reminder</p>
@@ -65735,6 +67794,21 @@ type ModifyEDRRuleRequestParams struct {
 
 	// <p>ContentType=k8s_api 时传入的 K8s API 规则，各非空字段的值需要 Base64 编码，k8s_api 规则只按集群生效</p>
 	K8sApiRule *RuleContentK8sAPI `json:"K8sApiRule,omitnil,omitempty" name:"K8sApiRule"`
+
+	// <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+	ContainerEscapeRules *RuleContentContainerEscape `json:"ContainerEscapeRules,omitnil,omitempty" name:"ContainerEscapeRules"`
+
+	// <p>内存马扫描白名单内容</p>
+	MemShellScanRule *RuleContentMemShellScan `json:"MemShellScanRule,omitnil,omitempty" name:"MemShellScanRule"`
+
+	// <p>漏洞防御和内存马注入白名单内容</p>
+	RaspAllowRule *RuleContentRaspAllow `json:"RaspAllowRule,omitnil,omitempty" name:"RaspAllowRule"`
+
+	// <p>容器高级配置-直接选择容器节点</p>
+	ContainerNodeInstanceIDsWithAppId []*InstanceIDWithAppIdItem `json:"ContainerNodeInstanceIDsWithAppId,omitnil,omitempty" name:"ContainerNodeInstanceIDsWithAppId"`
+
+	// <p>容器高级配置-直接选择超级节点</p>
+	SuperNodeUniqueIDsWithAppId []*SuperNodeWithAppIdItem `json:"SuperNodeUniqueIDsWithAppId,omitnil,omitempty" name:"SuperNodeUniqueIDsWithAppId"`
 }
 
 type ModifyEDRRuleRequest struct {
@@ -65761,7 +67835,7 @@ type ModifyEDRRuleRequest struct {
 	// <p>策略名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API</p><p>枚举值：</p><ul><li>md5-文件MD5： File MD5</li></ul>
+	// <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API,vul_def 应用防护-漏洞防御,memshell_inject 应用防护-内存马注入,memshell_scan 应用防护-内存马扫描</p><p>枚举值：</p><ul><li>md5： 文件 MD5，文件查杀-恶意文件</li><li>custom_file：  自定义文件（文件名/目录正则），文件查杀-恶意文件</li><li>cmdline： 高危命令/反弹 Shell/本地提权</li><li>dns： 恶意域名，恶意请求</li><li>ip_inbound： 入站 IP，暴破/网络攻击/异常登录</li><li>ip_outbound： 出站 IP，恶意请求</li><li>process_network： 进程网络（进程 + 目标 IP/端口），反弹shell</li><li>k8s_api： K8s API 异常请求，仅集群范围</li><li>file_operation： 文件操作，高危命令-文件监控</li><li>vul_def： 应用防护-漏洞防御</li><li>memshell_inject： 应用防护-内存马注入</li><li>memshell_scan： 应用防护-内存马扫描</li></ul>
 	ContentType *string `json:"ContentType,omitnil,omitempty" name:"ContentType"`
 
 	// <p>告警等级 / Alert Level: 1-高危/High, 2-中危/Medium, 3-低危/Low, 4-提示/Reminder</p>
@@ -65841,6 +67915,21 @@ type ModifyEDRRuleRequest struct {
 
 	// <p>ContentType=k8s_api 时传入的 K8s API 规则，各非空字段的值需要 Base64 编码，k8s_api 规则只按集群生效</p>
 	K8sApiRule *RuleContentK8sAPI `json:"K8sApiRule,omitnil,omitempty" name:"K8sApiRule"`
+
+	// <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+	ContainerEscapeRules *RuleContentContainerEscape `json:"ContainerEscapeRules,omitnil,omitempty" name:"ContainerEscapeRules"`
+
+	// <p>内存马扫描白名单内容</p>
+	MemShellScanRule *RuleContentMemShellScan `json:"MemShellScanRule,omitnil,omitempty" name:"MemShellScanRule"`
+
+	// <p>漏洞防御和内存马注入白名单内容</p>
+	RaspAllowRule *RuleContentRaspAllow `json:"RaspAllowRule,omitnil,omitempty" name:"RaspAllowRule"`
+
+	// <p>容器高级配置-直接选择容器节点</p>
+	ContainerNodeInstanceIDsWithAppId []*InstanceIDWithAppIdItem `json:"ContainerNodeInstanceIDsWithAppId,omitnil,omitempty" name:"ContainerNodeInstanceIDsWithAppId"`
+
+	// <p>容器高级配置-直接选择超级节点</p>
+	SuperNodeUniqueIDsWithAppId []*SuperNodeWithAppIdItem `json:"SuperNodeUniqueIDsWithAppId,omitnil,omitempty" name:"SuperNodeUniqueIDsWithAppId"`
 }
 
 func (r *ModifyEDRRuleRequest) ToJsonString() string {
@@ -65889,6 +67978,11 @@ func (r *ModifyEDRRuleRequest) FromJsonString(s string) error {
 	delete(f, "ConditionMatches")
 	delete(f, "FileOperationRules")
 	delete(f, "K8sApiRule")
+	delete(f, "ContainerEscapeRules")
+	delete(f, "MemShellScanRule")
+	delete(f, "RaspAllowRule")
+	delete(f, "ContainerNodeInstanceIDsWithAppId")
+	delete(f, "SuperNodeUniqueIDsWithAppId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyEDRRuleRequest has unknown keys!", "")
 	}
@@ -73307,6 +75401,14 @@ type RuleContentCmdLine struct {
 	AncestorProcess *RuleContentProcessInfo `json:"AncestorProcess,omitnil,omitempty" name:"AncestorProcess"`
 }
 
+type RuleContentContainerEscape struct {
+	// <p>进程路径（正则，可选）</p>
+	ProcessPath *string `json:"ProcessPath,omitnil,omitempty" name:"ProcessPath"`
+
+	// <p>进程命令行（正则，必填）</p>
+	CmdLine *string `json:"CmdLine,omitnil,omitempty" name:"CmdLine"`
+}
+
 type RuleContentFileOperation struct {
 	// <p>当前进程命令行信息（可选，未配置时该维度不参与匹配）</p>
 	Process *RuleContentProcessInfo `json:"Process,omitnil,omitempty" name:"Process"`
@@ -73356,6 +75458,26 @@ type RuleContentK8sAPI struct {
 	AuditID *string `json:"AuditID,omitnil,omitempty" name:"AuditID"`
 }
 
+type RuleContentMemShellScan struct {
+	// <p>内存马扫描规则匹配字段逻辑符</p><p>枚举值：</p><ul><li>0： 表示and，已填写的正则全部命中</li><li>1： 表示or，已填写的正则任一命中</li></ul>
+	LogicalSymbol *int64 `json:"LogicalSymbol,omitnil,omitempty" name:"LogicalSymbol"`
+
+	// <p>类名匹配正则</p>
+	ClassNameRegexp *string `json:"ClassNameRegexp,omitnil,omitempty" name:"ClassNameRegexp"`
+
+	// <p>父类名匹配正则</p>
+	SuperClassNameRegexp *string `json:"SuperClassNameRegexp,omitnil,omitempty" name:"SuperClassNameRegexp"`
+
+	// <p>继承的接口匹配正则</p>
+	InterfacesRegexp *string `json:"InterfacesRegexp,omitnil,omitempty" name:"InterfacesRegexp"`
+
+	// <p>注释匹配正则</p>
+	AnnotationsRegexp *string `json:"AnnotationsRegexp,omitnil,omitempty" name:"AnnotationsRegexp"`
+
+	// <p>所属类加载器</p>
+	LoaderClassNameRegexp *string `json:"LoaderClassNameRegexp,omitnil,omitempty" name:"LoaderClassNameRegexp"`
+}
+
 type RuleContentProcessInfo struct {
 	// <p>进程文件路径</p>
 	Exe *string `json:"Exe,omitnil,omitempty" name:"Exe"`
@@ -73376,6 +75498,23 @@ type RuleContentProcessNetwork struct {
 
 	// <p>目标端口列表（可选）: 支持1-65535, 为空表示不限端口</p>
 	DstPorts []*uint64 `json:"DstPorts,omitnil,omitempty" name:"DstPorts"`
+}
+
+type RuleContentRaspAllow struct {
+	// <p>加白方式</p><p>枚举值：</p><ul><li>0： 恶意特征加白</li><li>1： 请求URL加白</li><li>2： IP/URL阻断（暂不支持）</li></ul>
+	FilterType *int64 `json:"FilterType,omitnil,omitempty" name:"FilterType"`
+
+	// <p>匹配模式</p><p>枚举值：</p><ul><li>0： 完全匹配</li><li>1： 前缀匹配</li><li>2： 后缀匹配</li><li>4： 任意匹配</li><li>5： 部分匹配</li><li>6： 正则匹配</li></ul>
+	MatchMode *int64 `json:"MatchMode,omitnil,omitempty" name:"MatchMode"`
+
+	// <p>匹配内容</p>
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// <p>攻击类型id</p>
+	AttackType *string `json:"AttackType,omitnil,omitempty" name:"AttackType"`
+
+	// <p>来源 IP，IP/IP段，支持ipv4，多个用英文;隔开</p>
+	IP *string `json:"IP,omitnil,omitempty" name:"IP"`
 }
 
 type RuleStatisticsItem struct {
@@ -75662,6 +77801,14 @@ type SubnetAsset struct {
 
 	// 是否新资产 1新
 	IsNewAsset *uint64 `json:"IsNewAsset,omitnil,omitempty" name:"IsNewAsset"`
+}
+
+type SuperNodeWithAppIdItem struct {
+	// <p>用户ID</p>
+	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
+
+	// <p>超级节点唯一ID</p>
+	NodeUniqueID *string `json:"NodeUniqueID,omitnil,omitempty" name:"NodeUniqueID"`
 }
 
 // Predefined struct for user
@@ -78297,6 +80444,36 @@ type VulFixItem struct {
 
 	// <p>KB补丁ID，VulId和KBId二选一</p>
 	KBId *int64 `json:"KBId,omitnil,omitempty" name:"KBId"`
+}
+
+type VulFixRecommendItem struct {
+	// 漏洞ID
+	VulId *int64 `json:"VulId,omitnil,omitempty" name:"VulId"`
+
+	// 漏洞名称
+	VulName *string `json:"VulName,omitnil,omitempty" name:"VulName"`
+
+	// CVE编号
+	CveId *string `json:"CveId,omitnil,omitempty" name:"CveId"`
+
+	// 是否为当前待修复的漏洞。
+	// true 时前端展示「当前漏洞」标签，且该行不可取消勾选
+	IsCurrent *bool `json:"IsCurrent,omitnil,omitempty" name:"IsCurrent"`
+
+	// 影响主机数，已与请求参数 InstanceIds 取交集
+	AffectedHostCount *int64 `json:"AffectedHostCount,omitnil,omitempty" name:"AffectedHostCount"`
+
+	// 影响组件数，已限制在当前漏洞的组件范围内
+	AffectedComponentCount *int64 `json:"AffectedComponentCount,omitnil,omitempty" name:"AffectedComponentCount"`
+
+	// 影响主机实例ID列表，已与请求参数 InstanceIds 取交集，调用 CreateVulFixTask 时可直接作为该漏洞的修复资产范围
+	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
+
+	// 影响组件名称列表，已限制在当前漏洞的组件范围内
+	Components []*string `json:"Components,omitnil,omitempty" name:"Components"`
+
+	// 修复后是否需要重启系统
+	NeedReboot *bool `json:"NeedReboot,omitnil,omitempty" name:"NeedReboot"`
 }
 
 type VulFixStatusItem struct {

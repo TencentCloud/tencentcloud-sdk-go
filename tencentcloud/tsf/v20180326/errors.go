@@ -38,6 +38,9 @@ const (
 	// TSF云API调用申请角色临时凭证调用请求失败
 	FAILEDOPERATION_CAMROLEREQUESTERROR = "FailedOperation.CamRoleRequestError"
 
+	// 配置发布失败：无法连接配置中心服务器。
+	FAILEDOPERATION_CANNOTCONNCONSULSERVER = "FailedOperation.CanNotConnConsulServer"
+
 	// 调用CDI状态接口失败
 	FAILEDOPERATION_CDISTATUSFAILED = "FailedOperation.CdiStatusFailed"
 
@@ -100,6 +103,9 @@ const (
 
 	// 配置模板更新失败。
 	FAILEDOPERATION_CONFIGTEMPLATEUPDATEFAILED = "FailedOperation.ConfigTemplateUpdateFailed"
+
+	// 配置发布失败：配置中心服务器处理失败。
+	FAILEDOPERATION_CONSULSERVERERROR = "FailedOperation.ConsulServerError"
 
 	// 部署组处于运行状态，无法启动。
 	FAILEDOPERATION_CONTAINERGROUPGROUPHASRUN = "FailedOperation.ContainergroupGroupHasrun"

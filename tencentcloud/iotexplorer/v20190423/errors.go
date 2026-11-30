@@ -383,6 +383,9 @@ const (
 	// 转发的topic格式错误。
 	INVALIDPARAMETERVALUE_REPUBLISHTOPICFORMATERROR = "InvalidParameterValue.RepublishTopicFormatError"
 
+	// 规则名冲突：该名称已存在于其他实例下，errmsg 会附上冲突规则所在的实例 ID（旧规则为 ins-unknown）
+	INVALIDPARAMETERVALUE_RULENAMECONFLICT = "InvalidParameterValue.RuleNameConflict"
+
 	// 规则数量超过限制。
 	INVALIDPARAMETERVALUE_RULENUMBERBEYONDLIMIT = "InvalidParameterValue.RuleNumberBeyondLimit"
 

@@ -2643,6 +2643,114 @@ func (r *CreateAvatarEditingLiveResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateAvatarRealtimeSessionRequestParams struct {
+	// <p>通道ID，这里是待编辑的直播流的源ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>各种编辑场景的参考图</p>
+	ImageUrl *string `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
+
+	// <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>
+	ActionEnabled *bool `json:"ActionEnabled,omitnil,omitempty" name:"ActionEnabled"`
+
+	// <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>
+	ActionLibraryId *string `json:"ActionLibraryId,omitnil,omitempty" name:"ActionLibraryId"`
+
+	// <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>
+	Moderation *string `json:"Moderation,omitnil,omitempty" name:"Moderation"`
+
+	// <p>待机动作</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul>
+	IdleMotionEnabled *string `json:"IdleMotionEnabled,omitnil,omitempty" name:"IdleMotionEnabled"`
+
+	// <p>转推目标地址：把数字人画面推到客户自己直播账号的推流地址，只支持 rtmp</p>
+	PublishCdnUrl *string `json:"PublishCdnUrl,omitnil,omitempty" name:"PublishCdnUrl"`
+}
+
+type CreateAvatarRealtimeSessionRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>通道ID，这里是待编辑的直播流的源ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>各种编辑场景的参考图</p>
+	ImageUrl *string `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
+
+	// <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>
+	ActionEnabled *bool `json:"ActionEnabled,omitnil,omitempty" name:"ActionEnabled"`
+
+	// <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>
+	ActionLibraryId *string `json:"ActionLibraryId,omitnil,omitempty" name:"ActionLibraryId"`
+
+	// <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>
+	Moderation *string `json:"Moderation,omitnil,omitempty" name:"Moderation"`
+
+	// <p>待机动作</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul>
+	IdleMotionEnabled *string `json:"IdleMotionEnabled,omitnil,omitempty" name:"IdleMotionEnabled"`
+
+	// <p>转推目标地址：把数字人画面推到客户自己直播账号的推流地址，只支持 rtmp</p>
+	PublishCdnUrl *string `json:"PublishCdnUrl,omitnil,omitempty" name:"PublishCdnUrl"`
+}
+
+func (r *CreateAvatarRealtimeSessionRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAvatarRealtimeSessionRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ChannelId")
+	delete(f, "ImageUrl")
+	delete(f, "ActionEnabled")
+	delete(f, "ActionLibraryId")
+	delete(f, "Moderation")
+	delete(f, "IdleMotionEnabled")
+	delete(f, "PublishCdnUrl")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAvatarRealtimeSessionRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAvatarRealtimeSessionResponseParams struct {
+	// <p>实时编辑会话ID</p>
+	LiveId *string `json:"LiveId,omitnil,omitempty" name:"LiveId"`
+
+	// <p>实时编辑会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>通道ID，这里是待编辑的直播流的源ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>生成的直播画面转推失败信息</p>
+	RelayError *string `json:"RelayError,omitnil,omitempty" name:"RelayError"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateAvatarRealtimeSessionResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateAvatarRealtimeSessionResponseParams `json:"Response"`
+}
+
+func (r *CreateAvatarRealtimeSessionResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAvatarRealtimeSessionResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateCasterInputPushUrlRequestParams struct {
 	// 导播台ID
 	CasterId *uint64 `json:"CasterId,omitnil,omitempty" name:"CasterId"`
@@ -9624,6 +9732,84 @@ func (r *DescribeAvatarEditingLiveResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeAvatarEditingLiveResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAvatarRealtimeSessionRequestParams struct {
+	// <p>通道ID，通常是实时会话直播流ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+}
+
+type DescribeAvatarRealtimeSessionRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>通道ID，通常是实时会话直播流ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+}
+
+func (r *DescribeAvatarRealtimeSessionRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAvatarRealtimeSessionRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ChannelId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAvatarRealtimeSessionRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAvatarRealtimeSessionResponseParams struct {
+	// <p>通道ID，通常是实时会话直播流ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>实时编辑会话ID</p>
+	LiveId *string `json:"LiveId,omitnil,omitempty" name:"LiveId"`
+
+	// <p>实时会话流的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li><li>not_exist： 不存在</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>输出Mode</p>
+	CallMode *string `json:"CallMode,omitnil,omitempty" name:"CallMode"`
+
+	// <p>创建时间</p>
+	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
+
+	// <p>开播时刻</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，如果还没结束则该值为0</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>跟踪ID，用于查日志</p>
+	TraceId *string `json:"TraceId,omitnil,omitempty" name:"TraceId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAvatarRealtimeSessionResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAvatarRealtimeSessionResponseParams `json:"Response"`
+}
+
+func (r *DescribeAvatarRealtimeSessionResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAvatarRealtimeSessionResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -19299,6 +19485,66 @@ func (r *InsertTaskTemporaryFilesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type InterruptAvatarRealtimeRequestParams struct {
+	// <p>通道ID，通常是实时会话直播流的ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+}
+
+type InterruptAvatarRealtimeRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>通道ID，通常是实时会话直播流的ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+}
+
+func (r *InterruptAvatarRealtimeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *InterruptAvatarRealtimeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ChannelId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "InterruptAvatarRealtimeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type InterruptAvatarRealtimeResponseParams struct {
+	// <p>通道ID，通常是实时会话直播流的ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>实时会话ID</p>
+	LiveId *string `json:"LiveId,omitnil,omitempty" name:"LiveId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type InterruptAvatarRealtimeResponse struct {
+	*tchttp.BaseResponse
+	Response *InterruptAvatarRealtimeResponseParams `json:"Response"`
+}
+
+func (r *InterruptAvatarRealtimeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *InterruptAvatarRealtimeResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type LiveAvatarCloneFigureInfo struct {
 	// <p>克隆形象任务ID</p>
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
@@ -19356,6 +19602,20 @@ type LiveAvatarCloneFigureInfo struct {
 
 	// <p>形象克隆完成时间</p><p>参数格式：YYYY-MM</p>
 	EstimatedCompleteTime *string `json:"EstimatedCompleteTime,omitnil,omitempty" name:"EstimatedCompleteTime"`
+}
+
+type LiveAvatarMaterials struct {
+	// <p>切换场景所需要的参考图</p>
+	ImageUri *string `json:"ImageUri,omitnil,omitempty" name:"ImageUri"`
+
+	// <p>每张参考图的唯一标识，由调用方自己定义，核心作用是后续能定点移除这张图</p>
+	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>切换场景的类型</p><p>枚举值：</p><ul><li>object： 加手持物或者道具</li><li>garment： 换装</li><li>background： 换背景</li></ul><p>默认值：为空，表示服务端自动识别</p>
+	Kind *string `json:"Kind,omitnil,omitempty" name:"Kind"`
+
+	// <p>切换场景，配合参考图，更好的呈现效果</p>
+	UserText *string `json:"UserText,omitnil,omitempty" name:"UserText"`
 }
 
 type LiveCertDomainInfo struct {
@@ -23991,6 +24251,127 @@ type ScreenshotTask struct {
 }
 
 // Predefined struct for user
+type SendAvatarRealtimeTextRequestParams struct {
+	// <p>通道ID，通常是实时会话直播流ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>如果EnableLLm为false，则数字人会口播该文本；如果EnableLLm为true，则数字人会根据文本内容进行回复</p>
+	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
+
+	// <p>语音链接，会直接驱动数字人说话；与Text只用有一个有值，如果二者都有值，AudioUrl优先</p>
+	AudioUrl *string `json:"AudioUrl,omitnil,omitempty" name:"AudioUrl"`
+
+	// <p>控制数字人的动作</p>
+	ActionText *string `json:"ActionText,omitnil,omitempty" name:"ActionText"`
+
+	// <p>是否打断前面的对话</p><p>枚举值：</p><ul><li>ture： 打断</li><li>false： 不打断</li></ul><p>默认值：false</p>
+	Interrupt *bool `json:"Interrupt,omitnil,omitempty" name:"Interrupt"`
+
+	// <p>TTS 音色，必须传入 MiniMax 支持的VoiceId</p>
+	Voice *string `json:"Voice,omitnil,omitempty" name:"Voice"`
+
+	// <p>语速</p>
+	Speed *string `json:"Speed,omitnil,omitempty" name:"Speed"`
+
+	// <p>是否使用大模型，如果不使用，则数字人会口播该文本；如果使用，则数字人会根据文本内容进行回复</p>
+	EnableLLM *bool `json:"EnableLLM,omitnil,omitempty" name:"EnableLLM"`
+}
+
+type SendAvatarRealtimeTextRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>通道ID，通常是实时会话直播流ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>如果EnableLLm为false，则数字人会口播该文本；如果EnableLLm为true，则数字人会根据文本内容进行回复</p>
+	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
+
+	// <p>语音链接，会直接驱动数字人说话；与Text只用有一个有值，如果二者都有值，AudioUrl优先</p>
+	AudioUrl *string `json:"AudioUrl,omitnil,omitempty" name:"AudioUrl"`
+
+	// <p>控制数字人的动作</p>
+	ActionText *string `json:"ActionText,omitnil,omitempty" name:"ActionText"`
+
+	// <p>是否打断前面的对话</p><p>枚举值：</p><ul><li>ture： 打断</li><li>false： 不打断</li></ul><p>默认值：false</p>
+	Interrupt *bool `json:"Interrupt,omitnil,omitempty" name:"Interrupt"`
+
+	// <p>TTS 音色，必须传入 MiniMax 支持的VoiceId</p>
+	Voice *string `json:"Voice,omitnil,omitempty" name:"Voice"`
+
+	// <p>语速</p>
+	Speed *string `json:"Speed,omitnil,omitempty" name:"Speed"`
+
+	// <p>是否使用大模型，如果不使用，则数字人会口播该文本；如果使用，则数字人会根据文本内容进行回复</p>
+	EnableLLM *bool `json:"EnableLLM,omitnil,omitempty" name:"EnableLLM"`
+}
+
+func (r *SendAvatarRealtimeTextRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SendAvatarRealtimeTextRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ChannelId")
+	delete(f, "Text")
+	delete(f, "AudioUrl")
+	delete(f, "ActionText")
+	delete(f, "Interrupt")
+	delete(f, "Voice")
+	delete(f, "Speed")
+	delete(f, "EnableLLM")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SendAvatarRealtimeTextRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type SendAvatarRealtimeTextResponseParams struct {
+	// <p>通道ID，通常是待编辑的直播流的源ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>实时编辑会话ID</p>
+	LiveId *string `json:"LiveId,omitnil,omitempty" name:"LiveId"`
+
+	// <p>数字人口播的音频链接</p>
+	AudioUrl *string `json:"AudioUrl,omitnil,omitempty" name:"AudioUrl"`
+
+	// <p>本次数字人口播时长</p><p>单位：ms</p>
+	DurationMs *uint64 `json:"DurationMs,omitnil,omitempty" name:"DurationMs"`
+
+	// <p>选用大模型时的问题</p>
+	Question *string `json:"Question,omitnil,omitempty" name:"Question"`
+
+	// <p>选用大模型时的答案</p>
+	Answer *string `json:"Answer,omitnil,omitempty" name:"Answer"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type SendAvatarRealtimeTextResponse struct {
+	*tchttp.BaseResponse
+	Response *SendAvatarRealtimeTextResponseParams `json:"Response"`
+}
+
+func (r *SendAvatarRealtimeTextResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SendAvatarRealtimeTextResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type SendLiveCloudEffectRequestParams struct {
 	// 推流路径，与推流和播放地址中的AppName保持一致，默认为 live。
 	AppName *string `json:"AppName,omitnil,omitempty" name:"AppName"`
@@ -24639,6 +25020,66 @@ func (r *StopAvatarEditingLiveResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *StopAvatarEditingLiveResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StopAvatarRealtimeSessionRequestParams struct {
+	// <p>通道ID，通常是待发起实时会话流的源ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+}
+
+type StopAvatarRealtimeSessionRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>通道ID，通常是待发起实时会话流的源ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+}
+
+func (r *StopAvatarRealtimeSessionRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopAvatarRealtimeSessionRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ChannelId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StopAvatarRealtimeSessionRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StopAvatarRealtimeSessionResponseParams struct {
+	// <p>通道ID，通常是待实时会话流的源ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>实时会话ID</p>
+	LiveId *string `json:"LiveId,omitnil,omitempty" name:"LiveId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type StopAvatarRealtimeSessionResponse struct {
+	*tchttp.BaseResponse
+	Response *StopAvatarRealtimeSessionResponseParams `json:"Response"`
+}
+
+func (r *StopAvatarRealtimeSessionResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopAvatarRealtimeSessionResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -25465,6 +25906,86 @@ func (r *SwitchAvatarEditingSceneResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *SwitchAvatarEditingSceneResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type SwitchAvatarRealtimePromptRequestParams struct {
+	// <p>通道ID，通常是待编辑的直播流的源ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>动作类型</p><p>枚举值：</p><ul><li>switch： 切换</li><li>remove： 删除</li></ul>
+	OpType *string `json:"OpType,omitnil,omitempty" name:"OpType"`
+
+	// <p>切换动作的具体参数</p>
+	Images []*LiveAvatarMaterials `json:"Images,omitnil,omitempty" name:"Images"`
+}
+
+type SwitchAvatarRealtimePromptRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>通道ID，通常是待编辑的直播流的源ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>动作类型</p><p>枚举值：</p><ul><li>switch： 切换</li><li>remove： 删除</li></ul>
+	OpType *string `json:"OpType,omitnil,omitempty" name:"OpType"`
+
+	// <p>切换动作的具体参数</p>
+	Images []*LiveAvatarMaterials `json:"Images,omitnil,omitempty" name:"Images"`
+}
+
+func (r *SwitchAvatarRealtimePromptRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SwitchAvatarRealtimePromptRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ChannelId")
+	delete(f, "OpType")
+	delete(f, "Images")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SwitchAvatarRealtimePromptRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type SwitchAvatarRealtimePromptResponseParams struct {
+	// <p>通道ID，通常是待编辑的直播流的源ID</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>实时编辑会话ID</p>
+	LiveId *string `json:"LiveId,omitnil,omitempty" name:"LiveId"`
+
+	// <p>动作类型</p><p>枚举值：</p><ul><li>switch： 切换</li><li>remove： 删除</li></ul>
+	OpType *string `json:"OpType,omitnil,omitempty" name:"OpType"`
+
+	// <p>本次操作的个数</p><p>单位：个</p>
+	ImageNum *uint64 `json:"ImageNum,omitnil,omitempty" name:"ImageNum"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type SwitchAvatarRealtimePromptResponse struct {
+	*tchttp.BaseResponse
+	Response *SwitchAvatarRealtimePromptResponseParams `json:"Response"`
+}
+
+func (r *SwitchAvatarRealtimePromptResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SwitchAvatarRealtimePromptResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

@@ -299,6 +299,29 @@ type AlarmGroup struct {
 	ChannelType *int64 `json:"ChannelType,omitnil,omitempty" name:"ChannelType"`
 }
 
+type AnalysisAgentHealth struct {
+	// 健康状态。取值：NEEDS_ACTION / IMPROVABLE / GOOD / UNCHECKED
+	HealthStatus *string `json:"HealthStatus,omitnil,omitempty" name:"HealthStatus"`
+
+	// 检查后智能体配置或绑定资产有变化，结果已过期
+	Stale *bool `json:"Stale,omitnil,omitempty" name:"Stale"`
+
+	// BLOCKER 级别结论数
+	BlockerCount *int64 `json:"BlockerCount,omitnil,omitempty" name:"BlockerCount"`
+
+	// SUGGESTION 级别结论数
+	SuggestionCount *int64 `json:"SuggestionCount,omitnil,omitempty" name:"SuggestionCount"`
+
+	// HINT 级别结论数
+	HintCount *int64 `json:"HintCount,omitnil,omitempty" name:"HintCount"`
+
+	// 最近一次成功检查的完成时间，毫秒时间戳；从未成功检查过为 0
+	LastCheckTime *string `json:"LastCheckTime,omitnil,omitempty" name:"LastCheckTime"`
+
+	// 进行中的检查 ID；空串表示没有进行中的检查
+	RunningCheckId *string `json:"RunningCheckId,omitnil,omitempty" name:"RunningCheckId"`
+}
+
 type AnalysisSpaceListItem struct {
 	// <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
 	AnalysisSpaceId *string `json:"AnalysisSpaceId,omitnil,omitempty" name:"AnalysisSpaceId"`
@@ -341,6 +364,15 @@ type AnalysisSpaceListItem struct {
 	// <p>最新更新时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
+
+	// 健康度汇总（2026-11），用于列表页健康状态标签。
+	Health *AnalysisAgentHealth `json:"Health,omitnil,omitempty" name:"Health"`
+
+	// <p>数据资产准备状态：READY / PREPARING / FAILED；PREPARING 时前端应禁用对话等入口</p>
+	PrepareStatus *string `json:"PrepareStatus,omitnil,omitempty" name:"PrepareStatus"`
+
+	// <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+	PrepareError *string `json:"PrepareError,omitnil,omitempty" name:"PrepareError"`
 }
 
 type AnalysisSpacePermissionInfo struct {
@@ -957,6 +989,12 @@ type CreateAnalysisSpaceRequestParams struct {
 
 	// <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
 	Avatar *string `json:"Avatar,omitnil,omitempty" name:"Avatar"`
+
+	// <p>是否在后台准备数据资产（可选，默认 false）：true 时请求内只做参数校验，智能体置为 PREPARING 后立即返回，资源校验、写入和知识库同步在后台完成，前端轮询 GetAnalysisSpace 的 PrepareStatus；不传保持同步行为</p>
+	AsyncPrepare *bool `json:"AsyncPrepare,omitnil,omitempty" name:"AsyncPrepare"`
+
+	// <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。不传时按当前租户默认规则处理。</p>
+	ReportStyle *string `json:"ReportStyle,omitnil,omitempty" name:"ReportStyle"`
 }
 
 type CreateAnalysisSpaceRequest struct {
@@ -994,6 +1032,12 @@ type CreateAnalysisSpaceRequest struct {
 
 	// <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
 	Avatar *string `json:"Avatar,omitnil,omitempty" name:"Avatar"`
+
+	// <p>是否在后台准备数据资产（可选，默认 false）：true 时请求内只做参数校验，智能体置为 PREPARING 后立即返回，资源校验、写入和知识库同步在后台完成，前端轮询 GetAnalysisSpace 的 PrepareStatus；不传保持同步行为</p>
+	AsyncPrepare *bool `json:"AsyncPrepare,omitnil,omitempty" name:"AsyncPrepare"`
+
+	// <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。不传时按当前租户默认规则处理。</p>
+	ReportStyle *string `json:"ReportStyle,omitnil,omitempty" name:"ReportStyle"`
 }
 
 func (r *CreateAnalysisSpaceRequest) ToJsonString() string {
@@ -1019,6 +1063,8 @@ func (r *CreateAnalysisSpaceRequest) FromJsonString(s string) error {
 	delete(f, "HomepageImage")
 	delete(f, "WelcomeMessage")
 	delete(f, "Avatar")
+	delete(f, "AsyncPrepare")
+	delete(f, "ReportStyle")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAnalysisSpaceRequest has unknown keys!", "")
 	}
@@ -1053,6 +1099,9 @@ func (r *CreateAnalysisSpaceResponse) FromJsonString(s string) error {
 type CreateAnalysisSpaceRsp struct {
 	// 新建分析空间唯一标识。请保存该值，用于后续 GetAnalysisSpace、UpdateAnalysisSpace、DeleteAnalysisSpace 及资源绑定相关接口。
 	AnalysisSpaceId *string `json:"AnalysisSpaceId,omitnil,omitempty" name:"AnalysisSpaceId"`
+
+	// <p>数据资产准备状态：同步执行时为 READY，后台准备时为 PREPARING</p>
+	PrepareStatus *string `json:"PrepareStatus,omitnil,omitempty" name:"PrepareStatus"`
 }
 
 // Predefined struct for user
@@ -13480,6 +13529,9 @@ type UpdateAnalysisSpaceRequestParams struct {
 
 	// <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
 	Avatar *string `json:"Avatar,omitnil,omitempty" name:"Avatar"`
+
+	// <p>分析报告偏好（可选）：TRACEABLE=分析溯源，PRESENTATION=汇报与分享；未传表示不修改。</p>
+	ReportStyle *string `json:"ReportStyle,omitnil,omitempty" name:"ReportStyle"`
 }
 
 type UpdateAnalysisSpaceRequest struct {
@@ -13517,6 +13569,9 @@ type UpdateAnalysisSpaceRequest struct {
 
 	// <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
 	Avatar *string `json:"Avatar,omitnil,omitempty" name:"Avatar"`
+
+	// <p>分析报告偏好（可选）：TRACEABLE=分析溯源，PRESENTATION=汇报与分享；未传表示不修改。</p>
+	ReportStyle *string `json:"ReportStyle,omitnil,omitempty" name:"ReportStyle"`
 }
 
 func (r *UpdateAnalysisSpaceRequest) ToJsonString() string {
@@ -13542,6 +13597,7 @@ func (r *UpdateAnalysisSpaceRequest) FromJsonString(s string) error {
 	delete(f, "WelcomeMessage")
 	delete(f, "ShowSql")
 	delete(f, "Avatar")
+	delete(f, "ReportStyle")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateAnalysisSpaceRequest has unknown keys!", "")
 	}
