@@ -300,7 +300,7 @@ type CreateBatchVideoAnnotationJobRequestParams struct {
 	// <p>批量输入源信息（目录前缀）</p>
 	InputStorage *BatchS3SourceInfo `json:"InputStorage,omitnil,omitempty" name:"InputStorage"`
 
-	// <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li></ul>
+	// <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li><li>2： 粗标注</li></ul>
 	AnnotationType *int64 `json:"AnnotationType,omitnil,omitempty" name:"AnnotationType"`
 
 	// <p>标注上下文信息</p>
@@ -325,7 +325,7 @@ type CreateBatchVideoAnnotationJobRequest struct {
 	// <p>批量输入源信息（目录前缀）</p>
 	InputStorage *BatchS3SourceInfo `json:"InputStorage,omitnil,omitempty" name:"InputStorage"`
 
-	// <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li></ul>
+	// <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li><li>2： 粗标注</li></ul>
 	AnnotationType *int64 `json:"AnnotationType,omitnil,omitempty" name:"AnnotationType"`
 
 	// <p>标注上下文信息</p>
@@ -3306,14 +3306,14 @@ type RecentSessionInfo struct {
 
 // Predefined struct for user
 type RetryAnnotationTaskRequestParams struct {
-	// <p>处理项 ID，仅超时（3）或异常（4）状态可重试</p>
+	// <p>处理项 ID</p><p>取值参考：</p><ul><li><a href="https://cloud.tencent.com/document/api/1584/137347">CreateVideoAnnotationJob</a></li><li><a href="https://cloud.tencent.com/document/api/1584/137348">CreateBatchVideoAnnotationJob</a></li></ul><p>仅超时（3）或异常（4）状态可重试</p>
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 
 type RetryAnnotationTaskRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>处理项 ID，仅超时（3）或异常（4）状态可重试</p>
+	// <p>处理项 ID</p><p>取值参考：</p><ul><li><a href="https://cloud.tencent.com/document/api/1584/137347">CreateVideoAnnotationJob</a></li><li><a href="https://cloud.tencent.com/document/api/1584/137348">CreateBatchVideoAnnotationJob</a></li></ul><p>仅超时（3）或异常（4）状态可重试</p>
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 

@@ -776,6 +776,64 @@ type CatalogAutoCollectConfig struct {
 	TriggerConfig *MetaCollectTriggerConfig `json:"TriggerConfig,omitnil,omitempty" name:"TriggerConfig"`
 }
 
+type ColVO struct {
+	// 字段名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColName *string `json:"ColName,omitnil,omitempty" name:"ColName"`
+
+	// 字段属性类型: 0-DIMENSION 1-MEASURE
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColAttributeType *int64 `json:"ColAttributeType,omitnil,omitempty" name:"ColAttributeType"`
+
+	// 字段类型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColType *string `json:"ColType,omitnil,omitempty" name:"ColType"`
+
+	// 字段描述
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColDesc *string `json:"ColDesc,omitnil,omitempty" name:"ColDesc"`
+
+	// 是否分区字段
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PartitionCol *bool `json:"PartitionCol,omitnil,omitempty" name:"PartitionCol"`
+
+	// 字典表ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DictCodeId *string `json:"DictCodeId,omitnil,omitempty" name:"DictCodeId"`
+
+	// 字典表中文名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DictCodeName *string `json:"DictCodeName,omitnil,omitempty" name:"DictCodeName"`
+
+	// 时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimePrecision *int64 `json:"TimePrecision,omitnil,omitempty" name:"TimePrecision"`
+
+	// 关联维度标识
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DimensionName *string `json:"DimensionName,omitnil,omitempty" name:"DimensionName"`
+
+	// 关联维度名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DimensionLabel *string `json:"DimensionLabel,omitnil,omitempty" name:"DimensionLabel"`
+
+	// 是否选中
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Selected *bool `json:"Selected,omitnil,omitempty" name:"Selected"`
+
+	// 是否表达式字段
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IsExpression *bool `json:"IsExpression,omitnil,omitempty" name:"IsExpression"`
+
+	// 表达式
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Expression *string `json:"Expression,omitnil,omitempty" name:"Expression"`
+
+	// 表达式字段ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExpressionId *string `json:"ExpressionId,omitnil,omitempty" name:"ExpressionId"`
+}
+
 type ColumnBrief struct {
 	// 字段名称
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
@@ -3680,6 +3738,70 @@ type DeleteSchemaRsp struct {
 }
 
 // Predefined struct for user
+type DeleteSemanticModelRequestParams struct {
+	// <p>YAML</p>
+	YamlContent *string `json:"YamlContent,omitnil,omitempty" name:"YamlContent"`
+
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+}
+
+type DeleteSemanticModelRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>YAML</p>
+	YamlContent *string `json:"YamlContent,omitnil,omitempty" name:"YamlContent"`
+
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+}
+
+func (r *DeleteSemanticModelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteSemanticModelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "YamlContent")
+	delete(f, "WorkspaceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteSemanticModelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteSemanticModelResponseParams struct {
+	// <p>返回结果</p>
+	Data *YamlOpRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteSemanticModelResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteSemanticModelResponseParams `json:"Response"`
+}
+
+func (r *DeleteSemanticModelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteSemanticModelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteTableRequestParams struct {
 	// <p>数据目录名</p>
 	CatalogName *string `json:"CatalogName,omitnil,omitempty" name:"CatalogName"`
@@ -4247,6 +4369,272 @@ type DictItem struct {
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
+type DictItemVO struct {
+	// 字典键
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 字典值
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type DimensionSourceVO struct {
+	// 绑定记录 ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// 来源类型：0-数据表 1-逻辑视图
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceCategory *int64 `json:"SourceCategory,omitnil,omitempty" name:"SourceCategory"`
+
+	// 来源表信息（SourceCategory=0 时有值），含库名/表名/catalog
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Source *SourceVO `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// 逻辑视图 ID（SourceCategory=1 时有值）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LogicalViewId *string `json:"LogicalViewId,omitnil,omitempty" name:"LogicalViewId"`
+
+	// 逻辑视图名称（SourceCategory=1 时有值）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LogicalViewName *string `json:"LogicalViewName,omitnil,omitempty" name:"LogicalViewName"`
+
+	// 该来源下的维度字段名（各来源的列名可以不同）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColName *string `json:"ColName,omitnil,omitempty" name:"ColName"`
+
+	// 该来源下的字段类型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColType *string `json:"ColType,omitnil,omitempty" name:"ColType"`
+
+	// 该来源下的字段描述
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColDesc *string `json:"ColDesc,omitnil,omitempty" name:"ColDesc"`
+
+	// 该来源下的虚拟字段表达式；非空即虚拟字段；多来源限定同一目录，数据源/目录来源见顶层 DimensionVO 对应字段
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Expression *string `json:"Expression,omitnil,omitempty" name:"Expression"`
+
+	// 该来源下是否分区字段
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PartitionCol *bool `json:"PartitionCol,omitnil,omitempty" name:"PartitionCol"`
+
+	// 是否主绑定：字典取值来源、旧协议单值字段（ColName、Source）的取值来源；SourceList 中恰有一条为 true
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PrimaryBinding *bool `json:"PrimaryBinding,omitnil,omitempty" name:"PrimaryBinding"`
+}
+
+type DimensionTypeParamVO struct {
+	// 时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	WindowUnit *int64 `json:"WindowUnit,omitnil,omitempty" name:"WindowUnit"`
+
+	// 时间格式
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimeFormat *string `json:"TimeFormat,omitnil,omitempty" name:"TimeFormat"`
+
+	// 时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimePrecision *int64 `json:"TimePrecision,omitnil,omitempty" name:"TimePrecision"`
+
+	// 字典表ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DictCodeId *string `json:"DictCodeId,omitnil,omitempty" name:"DictCodeId"`
+
+	// 是否开始时间
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IsStart *bool `json:"IsStart,omitnil,omitempty" name:"IsStart"`
+
+	// 是否结束时间
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IsEnd *bool `json:"IsEnd,omitnil,omitempty" name:"IsEnd"`
+
+	// 字典项列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DictItems []*DictItemVO `json:"DictItems,omitnil,omitempty" name:"DictItems"`
+}
+
+// Predefined struct for user
+type DisableSemanticModelRequestParams struct {
+	// <p>YAML</p>
+	YamlContent *string `json:"YamlContent,omitnil,omitempty" name:"YamlContent"`
+
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+}
+
+type DisableSemanticModelRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>YAML</p>
+	YamlContent *string `json:"YamlContent,omitnil,omitempty" name:"YamlContent"`
+
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+}
+
+func (r *DisableSemanticModelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DisableSemanticModelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "YamlContent")
+	delete(f, "WorkspaceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DisableSemanticModelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DisableSemanticModelResponseParams struct {
+	// <p>返回结果</p>
+	Data *YamlOpRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DisableSemanticModelResponse struct {
+	*tchttp.BaseResponse
+	Response *DisableSemanticModelResponseParams `json:"Response"`
+}
+
+func (r *DisableSemanticModelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DisableSemanticModelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type EdgeRelationVO struct {
+	// 来源字段名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceNodeColName *string `json:"SourceNodeColName,omitnil,omitempty" name:"SourceNodeColName"`
+
+	// 目标字段名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TargetNodeColName *string `json:"TargetNodeColName,omitnil,omitempty" name:"TargetNodeColName"`
+
+	// 关系类型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RelationType *string `json:"RelationType,omitnil,omitempty" name:"RelationType"`
+}
+
+type EdgeVO struct {
+	// 连接ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EdgeId *string `json:"EdgeId,omitnil,omitempty" name:"EdgeId"`
+
+	// 来源节点ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceNodeId *string `json:"SourceNodeId,omitnil,omitempty" name:"SourceNodeId"`
+
+	// 来源handle
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceHandle *string `json:"SourceHandle,omitnil,omitempty" name:"SourceHandle"`
+
+	// 目标节点ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TargetNodeId *string `json:"TargetNodeId,omitnil,omitempty" name:"TargetNodeId"`
+
+	// 目标handle
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TargetHandle *string `json:"TargetHandle,omitnil,omitempty" name:"TargetHandle"`
+
+	// 关系列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EdgeRelationList []*EdgeRelationVO `json:"EdgeRelationList,omitnil,omitempty" name:"EdgeRelationList"`
+
+	// 连接类型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EdgeType *string `json:"EdgeType,omitnil,omitempty" name:"EdgeType"`
+
+	// join别名（YAML模型中joins[].name物化到edge的值；本体关系join_ref.name按此引用。非YAML创建或未命名时为空串）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	JoinName *string `json:"JoinName,omitnil,omitempty" name:"JoinName"`
+
+	// join描述（YAML模型中joins[].description物化到edge的值，可为空串）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	JoinDescription *string `json:"JoinDescription,omitnil,omitempty" name:"JoinDescription"`
+}
+
+// Predefined struct for user
+type EnableSemanticModelRequestParams struct {
+	// <p>YAML</p>
+	YamlContent *string `json:"YamlContent,omitnil,omitempty" name:"YamlContent"`
+
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+}
+
+type EnableSemanticModelRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>YAML</p>
+	YamlContent *string `json:"YamlContent,omitnil,omitempty" name:"YamlContent"`
+
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+}
+
+func (r *EnableSemanticModelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *EnableSemanticModelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "YamlContent")
+	delete(f, "WorkspaceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "EnableSemanticModelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type EnableSemanticModelResponseParams struct {
+	// <p>返回结果</p>
+	Data *YamlOpRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type EnableSemanticModelResponse struct {
+	*tchttp.BaseResponse
+	Response *EnableSemanticModelResponseParams `json:"Response"`
+}
+
+func (r *EnableSemanticModelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *EnableSemanticModelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type EntityTypeMeta struct {
 	// 实体类型，参考 ListEntityTypeMetas 返回值为准
 	EntityType *string `json:"EntityType,omitnil,omitempty" name:"EntityType"`
@@ -4261,6 +4649,144 @@ type ExperimentTag struct {
 
 	// 标签值
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+// Predefined struct for user
+type ExportSemanticModelRequestParams struct {
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>语义模型 ID，可通过 ListSemanticModels 接口获取</p>
+	SemanticModelId *string `json:"SemanticModelId,omitnil,omitempty" name:"SemanticModelId"`
+
+	// <p>指标 ID，可通过 ListMetrics 接口获取</p>
+	MetricId *string `json:"MetricId,omitnil,omitempty" name:"MetricId"`
+
+	// <p>维度 ID，可通过 ListDimensions 接口获取</p>
+	DimensionId *string `json:"DimensionId,omitnil,omitempty" name:"DimensionId"`
+
+	// <p>语义模型名称</p>
+	SemanticModelName *string `json:"SemanticModelName,omitnil,omitempty" name:"SemanticModelName"`
+
+	// <p>指标名称</p>
+	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
+
+	// <p>维度名称</p>
+	DimensionName *string `json:"DimensionName,omitnil,omitempty" name:"DimensionName"`
+
+	// <p>实体 ID，可通过 wedata 云 API 的 ListEntities 接口获取，也可改传 EntityName（实体英文名称）</p>
+	EntityId *string `json:"EntityId,omitnil,omitempty" name:"EntityId"`
+
+	// <p>实体名称</p>
+	EntityName *string `json:"EntityName,omitnil,omitempty" name:"EntityName"`
+}
+
+type ExportSemanticModelRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>语义模型 ID，可通过 ListSemanticModels 接口获取</p>
+	SemanticModelId *string `json:"SemanticModelId,omitnil,omitempty" name:"SemanticModelId"`
+
+	// <p>指标 ID，可通过 ListMetrics 接口获取</p>
+	MetricId *string `json:"MetricId,omitnil,omitempty" name:"MetricId"`
+
+	// <p>维度 ID，可通过 ListDimensions 接口获取</p>
+	DimensionId *string `json:"DimensionId,omitnil,omitempty" name:"DimensionId"`
+
+	// <p>语义模型名称</p>
+	SemanticModelName *string `json:"SemanticModelName,omitnil,omitempty" name:"SemanticModelName"`
+
+	// <p>指标名称</p>
+	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
+
+	// <p>维度名称</p>
+	DimensionName *string `json:"DimensionName,omitnil,omitempty" name:"DimensionName"`
+
+	// <p>实体 ID，可通过 wedata 云 API 的 ListEntities 接口获取，也可改传 EntityName（实体英文名称）</p>
+	EntityId *string `json:"EntityId,omitnil,omitempty" name:"EntityId"`
+
+	// <p>实体名称</p>
+	EntityName *string `json:"EntityName,omitnil,omitempty" name:"EntityName"`
+}
+
+func (r *ExportSemanticModelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ExportSemanticModelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "WorkspaceId")
+	delete(f, "SemanticModelId")
+	delete(f, "MetricId")
+	delete(f, "DimensionId")
+	delete(f, "SemanticModelName")
+	delete(f, "MetricName")
+	delete(f, "DimensionName")
+	delete(f, "EntityId")
+	delete(f, "EntityName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ExportSemanticModelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ExportSemanticModelResponseParams struct {
+	// <p>返回结果</p>
+	Data *ExportYamlRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ExportSemanticModelResponse struct {
+	*tchttp.BaseResponse
+	Response *ExportSemanticModelResponseParams `json:"Response"`
+}
+
+func (r *ExportSemanticModelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ExportSemanticModelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type ExportYamlRsp struct {
+	// <p>YAML</p>
+	YamlContent *string `json:"YamlContent,omitnil,omitempty" name:"YamlContent"`
+
+	// <p>类型</p>
+	AssetType *string `json:"AssetType,omitnil,omitempty" name:"AssetType"`
+
+	// <p>名称</p>
+	AssetName *string `json:"AssetName,omitnil,omitempty" name:"AssetName"`
+}
+
+type ExpressionVO struct {
+	// 字段名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColName *string `json:"ColName,omitnil,omitempty" name:"ColName"`
+
+	// 字段类型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColType *string `json:"ColType,omitnil,omitempty" name:"ColType"`
+
+	// 表达式
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Expression *string `json:"Expression,omitnil,omitempty" name:"Expression"`
 }
 
 type FeatureLookup struct {
@@ -5799,6 +6325,83 @@ type GetSchemaRsp struct {
 	// schema详情
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Schema *Schema `json:"Schema,omitnil,omitempty" name:"Schema"`
+}
+
+// Predefined struct for user
+type GetSemanticModelRequestParams struct {
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>模型ID，可通过ListSemanticModel接口获取</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>模型名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type GetSemanticModelRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>模型ID，可通过ListSemanticModel接口获取</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>模型名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+func (r *GetSemanticModelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *GetSemanticModelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "WorkspaceId")
+	delete(f, "Id")
+	delete(f, "Name")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "GetSemanticModelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type GetSemanticModelResponseParams struct {
+	// <p>返回结果</p>
+	Data *GetSemanticModelRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type GetSemanticModelResponse struct {
+	*tchttp.BaseResponse
+	Response *GetSemanticModelResponseParams `json:"Response"`
+}
+
+func (r *GetSemanticModelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *GetSemanticModelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type GetSemanticModelRsp struct {
+	// 语义模型详情
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Model *SemanticModelVO `json:"Model,omitnil,omitempty" name:"Model"`
 }
 
 // Predefined struct for user
@@ -9367,6 +9970,198 @@ type ListSchemasRsp struct {
 }
 
 // Predefined struct for user
+type ListSemanticModelsRequestParams struct {
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>模型ID列表，通过ListSemanticModels接口获取</p>
+	IdList []*string `json:"IdList,omitnil,omitempty" name:"IdList"`
+
+	// <p>关键词</p>
+	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
+
+	// <p>负责人列表</p>
+	OwnerList []*string `json:"OwnerList,omitnil,omitempty" name:"OwnerList"`
+
+	// <p>更新人列表</p>
+	UpdateUserList []*string `json:"UpdateUserList,omitnil,omitempty" name:"UpdateUserList"`
+
+	// <p>开始更新时间</p>
+	StartUpdateTime *string `json:"StartUpdateTime,omitnil,omitempty" name:"StartUpdateTime"`
+
+	// <p>结束更新时间</p>
+	EndUpdateTime *string `json:"EndUpdateTime,omitnil,omitempty" name:"EndUpdateTime"`
+
+	// <p>元数据状态列表</p>
+	MetadataStatusList []*int64 `json:"MetadataStatusList,omitnil,omitempty" name:"MetadataStatusList"`
+
+	// <p>排序方式</p>
+	OrderByUpdateTime *string `json:"OrderByUpdateTime,omitnil,omitempty" name:"OrderByUpdateTime"`
+
+	// <p>页码</p><p>页码，从 1 开始</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页大小</p><p>每页返回条数，取值范围 [10, 200]，默认 10</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>数据源 ID 筛选，关联 t_source.datasource_id（不传=不参与筛选），可通过ListConnections接口获取</p>
+	DatasourceId *string `json:"DatasourceId,omitnil,omitempty" name:"DatasourceId"`
+
+	// <p>筛选未关联任何数据源的语义模型（DatasourceId 为空且 FilterNullDatasource=true 时生效）</p>
+	FilterNullDatasource *bool `json:"FilterNullDatasource,omitnil,omitempty" name:"FilterNullDatasource"`
+
+	// <p>目录来源筛选，可选，取值: METALAKE / SETATS（非法取值报 InvalidParameterValue）。按语义模型主表（main_source_id 对应 t_source 行）的 table_type 过滤，与 SemanticModelVO.CatalogSource 归一规则一致：SETATS 仅匹配主表非直连且 table_type = 'SETATS' 的模型；METALAKE 匹配主表非直连且 table_type 非 'SETATS'（含存量空/脏 table_type 兜底）的模型；直连主表 / 无主表（含主表为逻辑视图）的模型不匹配任何 CatalogSource 筛选值。不传或空串表示不参与筛选</p>
+	CatalogSource *string `json:"CatalogSource,omitnil,omitempty" name:"CatalogSource"`
+
+	// <p>仅筛选未关联任何业务域的语义模型，默认 false。模型标签未命中任何存活业务域标签。true 时忽略 DomainIdList（两者互斥）</p>
+	OrphanOnly *bool `json:"OrphanOnly,omitnil,omitempty" name:"OrphanOnly"`
+
+	// <p>业务域 ID 列表，按业务域筛选。传入后通过业务域关联的标签反查命中的语义模型 ID 集合，与入参的 IdList 取并集进行查询。业务域 ID 可通过 wedata 云 API 的 ListOntologyDomains 接口获取</p>
+	DomainIdList []*int64 `json:"DomainIdList,omitnil,omitempty" name:"DomainIdList"`
+}
+
+type ListSemanticModelsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>模型ID列表，通过ListSemanticModels接口获取</p>
+	IdList []*string `json:"IdList,omitnil,omitempty" name:"IdList"`
+
+	// <p>关键词</p>
+	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
+
+	// <p>负责人列表</p>
+	OwnerList []*string `json:"OwnerList,omitnil,omitempty" name:"OwnerList"`
+
+	// <p>更新人列表</p>
+	UpdateUserList []*string `json:"UpdateUserList,omitnil,omitempty" name:"UpdateUserList"`
+
+	// <p>开始更新时间</p>
+	StartUpdateTime *string `json:"StartUpdateTime,omitnil,omitempty" name:"StartUpdateTime"`
+
+	// <p>结束更新时间</p>
+	EndUpdateTime *string `json:"EndUpdateTime,omitnil,omitempty" name:"EndUpdateTime"`
+
+	// <p>元数据状态列表</p>
+	MetadataStatusList []*int64 `json:"MetadataStatusList,omitnil,omitempty" name:"MetadataStatusList"`
+
+	// <p>排序方式</p>
+	OrderByUpdateTime *string `json:"OrderByUpdateTime,omitnil,omitempty" name:"OrderByUpdateTime"`
+
+	// <p>页码</p><p>页码，从 1 开始</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页大小</p><p>每页返回条数，取值范围 [10, 200]，默认 10</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>数据源 ID 筛选，关联 t_source.datasource_id（不传=不参与筛选），可通过ListConnections接口获取</p>
+	DatasourceId *string `json:"DatasourceId,omitnil,omitempty" name:"DatasourceId"`
+
+	// <p>筛选未关联任何数据源的语义模型（DatasourceId 为空且 FilterNullDatasource=true 时生效）</p>
+	FilterNullDatasource *bool `json:"FilterNullDatasource,omitnil,omitempty" name:"FilterNullDatasource"`
+
+	// <p>目录来源筛选，可选，取值: METALAKE / SETATS（非法取值报 InvalidParameterValue）。按语义模型主表（main_source_id 对应 t_source 行）的 table_type 过滤，与 SemanticModelVO.CatalogSource 归一规则一致：SETATS 仅匹配主表非直连且 table_type = 'SETATS' 的模型；METALAKE 匹配主表非直连且 table_type 非 'SETATS'（含存量空/脏 table_type 兜底）的模型；直连主表 / 无主表（含主表为逻辑视图）的模型不匹配任何 CatalogSource 筛选值。不传或空串表示不参与筛选</p>
+	CatalogSource *string `json:"CatalogSource,omitnil,omitempty" name:"CatalogSource"`
+
+	// <p>仅筛选未关联任何业务域的语义模型，默认 false。模型标签未命中任何存活业务域标签。true 时忽略 DomainIdList（两者互斥）</p>
+	OrphanOnly *bool `json:"OrphanOnly,omitnil,omitempty" name:"OrphanOnly"`
+
+	// <p>业务域 ID 列表，按业务域筛选。传入后通过业务域关联的标签反查命中的语义模型 ID 集合，与入参的 IdList 取并集进行查询。业务域 ID 可通过 wedata 云 API 的 ListOntologyDomains 接口获取</p>
+	DomainIdList []*int64 `json:"DomainIdList,omitnil,omitempty" name:"DomainIdList"`
+}
+
+func (r *ListSemanticModelsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ListSemanticModelsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "WorkspaceId")
+	delete(f, "IdList")
+	delete(f, "KeyWord")
+	delete(f, "OwnerList")
+	delete(f, "UpdateUserList")
+	delete(f, "StartUpdateTime")
+	delete(f, "EndUpdateTime")
+	delete(f, "MetadataStatusList")
+	delete(f, "OrderByUpdateTime")
+	delete(f, "PageNumber")
+	delete(f, "PageSize")
+	delete(f, "DatasourceId")
+	delete(f, "FilterNullDatasource")
+	delete(f, "CatalogSource")
+	delete(f, "OrphanOnly")
+	delete(f, "DomainIdList")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ListSemanticModelsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ListSemanticModelsResponseParams struct {
+	// <p>返回结果</p>
+	Data *ListSemanticModelsRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ListSemanticModelsResponse struct {
+	*tchttp.BaseResponse
+	Response *ListSemanticModelsResponseParams `json:"Response"`
+}
+
+func (r *ListSemanticModelsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ListSemanticModelsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type ListSemanticModelsRsp struct {
+	// 模型列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Models []*SemanticModelVO `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// 总数
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 页码
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// 每页大小
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// 已发布总数
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublishTotalCount *int64 `json:"PublishTotalCount,omitnil,omitempty" name:"PublishTotalCount"`
+
+	// 已下线总数
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DisableTotalCount *int64 `json:"DisableTotalCount,omitnil,omitempty" name:"DisableTotalCount"`
+
+	// 满足查询条件的数据总页数
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalPageNumber *int64 `json:"TotalPageNumber,omitnil,omitempty" name:"TotalPageNumber"`
+}
+
+// Predefined struct for user
 type ListTableNamesRequestParams struct {
 	// <p>数据目录名，必填</p>
 	CatalogName *string `json:"CatalogName,omitnil,omitempty" name:"CatalogName"`
@@ -11338,6 +12133,110 @@ type NameIdentifier struct {
 	ConnectionName *string `json:"ConnectionName,omitnil,omitempty" name:"ConnectionName"`
 }
 
+type NodeDataVO struct {
+	// 数据源ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasourceId *string `json:"DatasourceId,omitnil,omitempty" name:"DatasourceId"`
+
+	// 数据源名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasourceName *string `json:"DatasourceName,omitnil,omitempty" name:"DatasourceName"`
+
+	// 数据目录名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CatalogName *string `json:"CatalogName,omitnil,omitempty" name:"CatalogName"`
+
+	// 库ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// 库名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseName *string `json:"DatabaseName,omitnil,omitempty" name:"DatabaseName"`
+
+	// 表ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableId *string `json:"TableId,omitnil,omitempty" name:"TableId"`
+
+	// 表名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableName *string `json:"TableName,omitnil,omitempty" name:"TableName"`
+
+	// 表中文名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableNameCn *string `json:"TableNameCn,omitnil,omitempty" name:"TableNameCn"`
+
+	// 表描述
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableDesc *string `json:"TableDesc,omitnil,omitempty" name:"TableDesc"`
+
+	// 表类型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableType *string `json:"TableType,omitnil,omitempty" name:"TableType"`
+
+	// 是否主表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MainNode *bool `json:"MainNode,omitnil,omitempty" name:"MainNode"`
+
+	// 字段列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColList []*ColVO `json:"ColList,omitnil,omitempty" name:"ColList"`
+
+	// 表达式列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExpressionList []*ExpressionVO `json:"ExpressionList,omitnil,omitempty" name:"ExpressionList"`
+
+	// 接入类型: 0-PLATFORM
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AccessType *int64 `json:"AccessType,omitnil,omitempty" name:"AccessType"`
+
+	// 来源类型: 0-数据表 1-逻辑视图
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceCategory *int64 `json:"SourceCategory,omitnil,omitempty" name:"SourceCategory"`
+
+	// 逻辑视图ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LogicalViewId *string `json:"LogicalViewId,omitnil,omitempty" name:"LogicalViewId"`
+}
+
+type NodeTreeVO struct {
+	// 节点列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NodeList []*NodeVO `json:"NodeList,omitnil,omitempty" name:"NodeList"`
+
+	// 连接列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EdgeList []*EdgeVO `json:"EdgeList,omitnil,omitempty" name:"EdgeList"`
+}
+
+type NodeVO struct {
+	// 节点ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NodeId *string `json:"NodeId,omitnil,omitempty" name:"NodeId"`
+
+	// 节点类型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
+
+	// 节点坐标
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Position *string `json:"Position,omitnil,omitempty" name:"Position"`
+
+	// 节点数据
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NodeData *NodeDataVO `json:"NodeData,omitnil,omitempty" name:"NodeData"`
+}
+
+type OffsetWindowVO struct {
+	// 偏移窗口值
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OffsetWindowValue *string `json:"OffsetWindowValue,omitnil,omitempty" name:"OffsetWindowValue"`
+
+	// 时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OffsetWindowUnit *int64 `json:"OffsetWindowUnit,omitnil,omitempty" name:"OffsetWindowUnit"`
+}
+
 type OrderBy struct {
 	// 排序方向，Asc（升序）或 Desc（降序），大小写不敏感
 	Direction *string `json:"Direction,omitnil,omitempty" name:"Direction"`
@@ -12832,6 +13731,174 @@ type SearchResult struct {
 	CatalogSource *string `json:"CatalogSource,omitnil,omitempty" name:"CatalogSource"`
 }
 
+type SemanticModelVO struct {
+	// ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// 标识
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 描述
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
+
+	// 元数据状态: 3-草稿 1-已发布 2-已下线
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetadataStatus *int64 `json:"MetadataStatus,omitnil,omitempty" name:"MetadataStatus"`
+
+	// 负责人ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OwnerId *string `json:"OwnerId,omitnil,omitempty" name:"OwnerId"`
+
+	// 负责人
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OwnerName *string `json:"OwnerName,omitnil,omitempty" name:"OwnerName"`
+
+	// 关联指标ID列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RelatedMetricIdList []*string `json:"RelatedMetricIdList,omitnil,omitempty" name:"RelatedMetricIdList"`
+
+	// 关联指标列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RelatedMetricList []*SimpleMetricVO `json:"RelatedMetricList,omitnil,omitempty" name:"RelatedMetricList"`
+
+	// 主节点
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MainNode *SourceVO `json:"MainNode,omitnil,omitempty" name:"MainNode"`
+
+	// 节点树
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NodeTree *NodeTreeVO `json:"NodeTree,omitnil,omitempty" name:"NodeTree"`
+
+	// 发布人ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublishUserId *string `json:"PublishUserId,omitnil,omitempty" name:"PublishUserId"`
+
+	// 发布人
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublishUserName *string `json:"PublishUserName,omitnil,omitempty" name:"PublishUserName"`
+
+	// 发布时间（毫秒时间戳）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublishTime *string `json:"PublishTime,omitnil,omitempty" name:"PublishTime"`
+
+	// 应用ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TenantId *string `json:"TenantId,omitnil,omitempty" name:"TenantId"`
+
+	// 主账号ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OwnerUserId *string `json:"OwnerUserId,omitnil,omitempty" name:"OwnerUserId"`
+
+	// 子账号ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
+
+	// 唯一ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UniqueId *string `json:"UniqueId,omitnil,omitempty" name:"UniqueId"`
+
+	// 读写权限: 0-只读 1-可读写
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PermissionStatus *int64 `json:"PermissionStatus,omitnil,omitempty" name:"PermissionStatus"`
+
+	// 表列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableList []*SourceVO `json:"TableList,omitnil,omitempty" name:"TableList"`
+
+	// YAML ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	YamlId *string `json:"YamlId,omitnil,omitempty" name:"YamlId"`
+
+	// 创建来源类型: 0-表单创建 1-YAML创建
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreateSourceType *int64 `json:"CreateSourceType,omitnil,omitempty" name:"CreateSourceType"`
+
+	// 创建人ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreateUserId *string `json:"CreateUserId,omitnil,omitempty" name:"CreateUserId"`
+
+	// 创建人
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreateUserName *string `json:"CreateUserName,omitnil,omitempty" name:"CreateUserName"`
+
+	// 创建时间（毫秒时间戳）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 更新人ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdateUserId *string `json:"UpdateUserId,omitnil,omitempty" name:"UpdateUserId"`
+
+	// 更新人
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdateUserName *string `json:"UpdateUserName,omitnil,omitempty" name:"UpdateUserName"`
+
+	// 更新时间（毫秒时间戳）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// 工作空间ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// 工作空间名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	WorkspaceName *string `json:"WorkspaceName,omitnil,omitempty" name:"WorkspaceName"`
+
+	// 目录ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CatalogId *string `json:"CatalogId,omitnil,omitempty" name:"CatalogId"`
+
+	// 目录名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CatalogName *string `json:"CatalogName,omitnil,omitempty" name:"CatalogName"`
+
+	// 权限点列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PermissionPoints []*int64 `json:"PermissionPoints,omitnil,omitempty" name:"PermissionPoints"`
+
+	// 关联维度列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RelatedDimensionList []*SimpleDimensionVO `json:"RelatedDimensionList,omitnil,omitempty" name:"RelatedDimensionList"`
+
+	// 标签列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tags []*TagRefVO `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// 逻辑视图列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LogicalViewList []*SimpleLogicalViewVO `json:"LogicalViewList,omitnil,omitempty" name:"LogicalViewList"`
+
+	// <p>目录来源：TCC / SETATS；直连场景为空串</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CatalogSource *string `json:"CatalogSource,omitnil,omitempty" name:"CatalogSource"`
+
+	// 主表数据源类型：主表直连时为主表数据源类型（如 MYSQL / DORIS）；主表为逻辑视图时取主逻辑视图的数据源类型；平台接入（METALAKE / SETATS）或无主表时为空串
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasourceType *string `json:"DatasourceType,omitnil,omitempty" name:"DatasourceType"`
+}
+
+type SemanticSkippedOfflineItem struct {
+	// <p>对象类型：METRIC / MODEL / DIMENSION / ENTITY</p>
+	ItemType *string `json:"ItemType,omitnil,omitempty" name:"ItemType"`
+
+	// <p>对象ID</p>
+	ItemId *int64 `json:"ItemId,omitnil,omitempty" name:"ItemId"`
+
+	// <p>对象名称（label优先，name兜底），用于前端展示</p>
+	ItemName *string `json:"ItemName,omitnil,omitempty" name:"ItemName"`
+
+	// <p>跳过原因（如「当前用户没有该指标的Manage权限，已跳过下线」），面向前端提示的可读文案</p>
+	Reason *string `json:"Reason,omitnil,omitempty" name:"Reason"`
+}
+
 type SessionStatusItem struct {
 	// 对话 Session ID
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
@@ -12851,9 +13918,214 @@ type SessionStatusQueryItem struct {
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 }
 
+type SimpleDimensionVO struct {
+	// <p>维度ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>维度标识</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>维度标签</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
+
+	// <p>维度类型: 0-普通维度 1-时间维度 2-字典维度</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>维度描述</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>维度字段名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColName *string `json:"ColName,omitnil,omitempty" name:"ColName"`
+
+	// <p>维度参数JSON</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TypeParam *DimensionTypeParamVO `json:"TypeParam,omitnil,omitempty" name:"TypeParam"`
+
+	// <p>字典编码ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DictCodeId *string `json:"DictCodeId,omitnil,omitempty" name:"DictCodeId"`
+
+	// <p>来源ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceId *string `json:"SourceId,omitnil,omitempty" name:"SourceId"`
+
+	// <p>来源表信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Source *SourceVO `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// <p>负责人ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OwnerId *string `json:"OwnerId,omitnil,omitempty" name:"OwnerId"`
+
+	// <p>负责人名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Owner *string `json:"Owner,omitnil,omitempty" name:"Owner"`
+
+	// <p>更新时间（毫秒时间戳）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>逻辑视图ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LogicalViewId *string `json:"LogicalViewId,omitnil,omitempty" name:"LogicalViewId"`
+
+	// <p>逻辑视图名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LogicalViewName *string `json:"LogicalViewName,omitnil,omitempty" name:"LogicalViewName"`
+
+	// <p>来源类型: 0-数据表 1-逻辑视图</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceCategory *int64 `json:"SourceCategory,omitnil,omitempty" name:"SourceCategory"`
+
+	// <p>是否有该维度的查询权限</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HasColumnPermission *bool `json:"HasColumnPermission,omitnil,omitempty" name:"HasColumnPermission"`
+
+	// 维度关联的全部来源字段（指标详情/模型详情的维度展示用），物理表和逻辑视图均支持多个、可混合
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceList []*DimensionSourceVO `json:"SourceList,omitnil,omitempty" name:"SourceList"`
+
+	// 关联来源数量（= SourceList 长度，单来源维度为 1）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceCount *int64 `json:"SourceCount,omitnil,omitempty" name:"SourceCount"`
+}
+
+type SimpleLogicalViewVO struct {
+	// <p>逻辑视图ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>逻辑视图名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>逻辑视图描述</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+}
+
+type SimpleMetricVO struct {
+	// 指标ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// 指标英文名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 指标标签
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
+
+	// 指标业务口径
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 指标技术口径
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CalculateDescription *string `json:"CalculateDescription,omitnil,omitempty" name:"CalculateDescription"`
+
+	// 指标备注
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Note *string `json:"Note,omitnil,omitempty" name:"Note"`
+
+	// 指标等级: 0-未定义 1-T1 2-T2 3-T3
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetricLevel *int64 `json:"MetricLevel,omitnil,omitempty" name:"MetricLevel"`
+
+	// 指标类型: 0-简单指标 1-派生指标 2-转化指标 3-比例指标 4-累积指标等
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// 技术负责人ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DevelopOwnerId *string `json:"DevelopOwnerId,omitnil,omitempty" name:"DevelopOwnerId"`
+
+	// 技术负责人名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DevelopOwnerName *string `json:"DevelopOwnerName,omitnil,omitempty" name:"DevelopOwnerName"`
+
+	// 业务负责人ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BusinessOwnerId *string `json:"BusinessOwnerId,omitnil,omitempty" name:"BusinessOwnerId"`
+
+	// 业务负责人名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BusinessOwnerName *string `json:"BusinessOwnerName,omitnil,omitempty" name:"BusinessOwnerName"`
+
+	// 元数据状态: 3-草稿 1-已发布 2-已下线
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetadataStatus *int64 `json:"MetadataStatus,omitnil,omitempty" name:"MetadataStatus"`
+
+	// 指标首字母索引
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Index *string `json:"Index,omitnil,omitempty" name:"Index"`
+
+	// 偏移窗口
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OffsetWindow *OffsetWindowVO `json:"OffsetWindow,omitnil,omitempty" name:"OffsetWindow"`
+
+	// 指标过滤条件
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Filter *string `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// 来源ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceId *string `json:"SourceId,omitnil,omitempty" name:"SourceId"`
+
+	// 依赖指标SourceId列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RelatedSourceIdList []*string `json:"RelatedSourceIdList,omitnil,omitempty" name:"RelatedSourceIdList"`
+
+	// <p>逻辑视图 ID（与 SourceId 二选一，SourceCategory=1 时有值）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LogicalViewId *string `json:"LogicalViewId,omitnil,omitempty" name:"LogicalViewId"`
+
+	// <p>来源类型：0-数据源表 1-逻辑视图</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceCategory *int64 `json:"SourceCategory,omitnil,omitempty" name:"SourceCategory"`
+
+	// <p>依赖的简单指标的 LogicalViewId 列表（仅衍生指标有值，与 RelatedSourceIdList 互补：衍生指标可同时依赖数据表指标和逻辑视图指标，前端需两个列表都读取才能拿到完整的依赖来源集合）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RelatedLogicalViewIdList []*string `json:"RelatedLogicalViewIdList,omitnil,omitempty" name:"RelatedLogicalViewIdList"`
+}
+
 type SingleFieldPartitioning struct {
 	// 分区字段
 	FieldName *string `json:"FieldName,omitnil,omitempty" name:"FieldName"`
+}
+
+type SourceVO struct {
+	// <p>ID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>目录名</p>
+	CatalogName *string `json:"CatalogName,omitnil,omitempty" name:"CatalogName"`
+
+	// <p>库名</p>
+	DatabaseName *string `json:"DatabaseName,omitnil,omitempty" name:"DatabaseName"`
+
+	// <p>表名</p>
+	TableName *string `json:"TableName,omitnil,omitempty" name:"TableName"`
+
+	// <p>数据源 ID</p>
+	DatasourceId *string `json:"DatasourceId,omitnil,omitempty" name:"DatasourceId"`
+
+	// <p>表类型。直连（AccessType=1）：数据源 ConnectionType（MYSQL / DORIS / ...）；非直连（AccessType=2）：TCC / SETATS</p>
+	TableType *string `json:"TableType,omitnil,omitempty" name:"TableType"`
+
+	// <p>接入类型：1=DIRECT（直连数据源）2=PLATFORM（非直连 / 平台接入）</p>
+	AccessType *int64 `json:"AccessType,omitnil,omitempty" name:"AccessType"`
+
+	// <p>数据源名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasourceName *string `json:"DatasourceName,omitnil,omitempty" name:"DatasourceName"`
 }
 
 type SparseCheckoutConfig struct {
@@ -13214,6 +14486,28 @@ type TagMaskPolicyBrief struct {
 
 	// 关联建立时间（13位时间戳）
 	BindTime *string `json:"BindTime,omitnil,omitempty" name:"BindTime"`
+}
+
+type TagRefVO struct {
+	// 标签ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LabelId *string `json:"LabelId,omitnil,omitempty" name:"LabelId"`
+
+	// 标签值ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LabelValueId *string `json:"LabelValueId,omitnil,omitempty" name:"LabelValueId"`
+
+	// 标签名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LabelName *string `json:"LabelName,omitnil,omitempty" name:"LabelName"`
+
+	// 标签值
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LabelValue *string `json:"LabelValue,omitnil,omitempty" name:"LabelValue"`
+
+	// 是否已失效
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Stale *bool `json:"Stale,omitnil,omitempty" name:"Stale"`
 }
 
 type TagValueInfo struct {
@@ -16812,4 +18106,76 @@ type WorkspaceUserInfo struct {
 
 	// <p>合并后标签（用户直绑 + 用户组继承）</p>
 	Tags []*UserTagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
+}
+
+type YamlDetail struct {
+	// 名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 类型
+	ItemType *string `json:"ItemType,omitnil,omitempty" name:"ItemType"`
+
+	// 操作
+	OperationType *string `json:"OperationType,omitnil,omitempty" name:"OperationType"`
+
+	// 成功
+	Success *bool `json:"Success,omitnil,omitempty" name:"Success"`
+
+	// 错误
+	ErrorMessage *string `json:"ErrorMessage,omitnil,omitempty" name:"ErrorMessage"`
+
+	// ID
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+type YamlOpRsp struct {
+	// <p>成功</p>
+	Success *bool `json:"Success,omitnil,omitempty" name:"Success"`
+
+	// <p>消息</p>
+	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
+
+	// <p>汇总</p>
+	Summary *YamlSummary `json:"Summary,omitnil,omitempty" name:"Summary"`
+
+	// <p>模型</p>
+	Model *YamlDetail `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>维度</p>
+	Dimensions []*YamlDetail `json:"Dimensions,omitnil,omitempty" name:"Dimensions"`
+
+	// <p>指标</p>
+	Metrics []*YamlDetail `json:"Metrics,omitnil,omitempty" name:"Metrics"`
+
+	// <p>模型操作结果列表（YAML 用 models 数组写法时回填；YAML 用 model 单数写法时该字段为空，请读 Model）。model 与 models 在同一 YAML 内互斥；多 models 允许同时携带 metrics（通过 model_ref 归属）/ dimensions（与 model 解耦）</p>
+	Models []*YamlDetail `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// <p>实体操作结果列表（YAML 用 entities 数组写法时回填；YAML 用 entity 单数写法时该字段为空）。entity 与 entities 在同一 YAML 内互斥，不会同时出现</p>
+	Entities []*YamlDetail `json:"Entities,omitnil,omitempty" name:"Entities"`
+
+	// <p>异步任务ID(Async=true时返回,同步为0)</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>任务状态 PENDING/RUNNING/SUCCESS/FAILED</p>
+	TaskStatus *string `json:"TaskStatus,omitnil,omitempty" name:"TaskStatus"`
+
+	// <p>错误摘要(仅FAILED时非空)</p>
+	ErrorMessage *string `json:"ErrorMessage,omitnil,omitempty" name:"ErrorMessage"`
+
+	// <p>Force级联下线时因无权限等原因被跳过下线的对象明细（design §3.6）。整体仍Success，这些对象未下线并在此逐项列出（含可读Reason）。同步/预算内异步等价响应均回填此字段。</p>
+	SkippedOfflineItems []*SemanticSkippedOfflineItem `json:"SkippedOfflineItems,omitnil,omitempty" name:"SkippedOfflineItems"`
+}
+
+type YamlSummary struct {
+	// 总数
+	TotalItems *int64 `json:"TotalItems,omitnil,omitempty" name:"TotalItems"`
+
+	// 成功
+	SuccessCount *int64 `json:"SuccessCount,omitnil,omitempty" name:"SuccessCount"`
+
+	// 失败
+	FailedCount *int64 `json:"FailedCount,omitnil,omitempty" name:"FailedCount"`
+
+	// 操作类型
+	OperationType *string `json:"OperationType,omitnil,omitempty" name:"OperationType"`
 }

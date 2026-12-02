@@ -65,7 +65,7 @@ func NewActivateTWeCallLicenseResponse() (response *ActivateTWeCallLicenseRespon
 }
 
 // ActivateTWeCallLicense
-// 激活
+// 激活微信通话(TWeCall)一个或多个激活码，设备呼叫微信小程序前，必须先激活后才具备拨打微信小程序的权限。
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
@@ -76,7 +76,7 @@ func (c *Client) ActivateTWeCallLicense(request *ActivateTWeCallLicenseRequest) 
 }
 
 // ActivateTWeCallLicense
-// 激活
+// 激活微信通话(TWeCall)一个或多个激活码，设备呼叫微信小程序前，必须先激活后才具备拨打微信小程序的权限。
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"

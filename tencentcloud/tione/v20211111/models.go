@@ -386,17 +386,20 @@ type ContainerStatus struct {
 }
 
 type CosPathInfo struct {
-	// 存储桶
+	// <p>存储桶</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Bucket *string `json:"Bucket,omitnil,omitempty" name:"Bucket"`
 
-	// 所在地域
+	// <p>所在地域</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// 路径列表，目前只支持单个
+	// <p>路径列表，目前只支持单个</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Paths []*string `json:"Paths,omitnil,omitempty" name:"Paths"`
+
+	// <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
+	MountParams *string `json:"MountParams,omitnil,omitempty" name:"MountParams"`
 }
 
 // Predefined struct for user

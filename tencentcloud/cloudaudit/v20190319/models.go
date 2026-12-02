@@ -1103,44 +1103,44 @@ func (r *ListKeyAliasByRegionResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type LookUpEventsRequestParams struct {
-	// 开始时间
+	// <p>开始时间</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 结束时间
+	// <p>结束时间</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 检索条件
+	// <p>检索条件</p>
 	LookupAttributes []*LookupAttribute `json:"LookupAttributes,omitnil,omitempty" name:"LookupAttributes"`
 
-	// 查看更多日志的凭证
+	// <p>查看更多日志的凭证</p>
 	NextToken *string `json:"NextToken,omitnil,omitempty" name:"NextToken"`
 
-	// 返回日志的最大条数
+	// <p>返回日志的最大条数</p>
 	MaxResults *int64 `json:"MaxResults,omitnil,omitempty" name:"MaxResults"`
 
-	// 操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式
+	// <p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p>
 	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
 }
 
 type LookUpEventsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 开始时间
+	// <p>开始时间</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 结束时间
+	// <p>结束时间</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 检索条件
+	// <p>检索条件</p>
 	LookupAttributes []*LookupAttribute `json:"LookupAttributes,omitnil,omitempty" name:"LookupAttributes"`
 
-	// 查看更多日志的凭证
+	// <p>查看更多日志的凭证</p>
 	NextToken *string `json:"NextToken,omitnil,omitempty" name:"NextToken"`
 
-	// 返回日志的最大条数
+	// <p>返回日志的最大条数</p>
 	MaxResults *int64 `json:"MaxResults,omitnil,omitempty" name:"MaxResults"`
 
-	// 操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式
+	// <p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p>
 	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
 }
 
@@ -1170,16 +1170,16 @@ func (r *LookUpEventsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type LookUpEventsResponseParams struct {
-	// 查看更多日志的凭证
+	// <p>查看更多日志的凭证</p>
 	NextToken *string `json:"NextToken,omitnil,omitempty" name:"NextToken"`
 
-	// 日志集合
+	// <p>日志集合</p>
 	Events []*Event `json:"Events,omitnil,omitempty" name:"Events"`
 
-	// 日志集合是否结束
+	// <p>日志集合是否结束</p>
 	ListOver *bool `json:"ListOver,omitnil,omitempty" name:"ListOver"`
 
-	// 数量
+	// <p>数量</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

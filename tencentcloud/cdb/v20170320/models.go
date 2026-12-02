@@ -2873,6 +2873,9 @@ type CreateCloneInstanceRequestParams struct {
 
 	// <p>是否使用最新小版本号进行克隆。</p><p>枚举值：</p><ul><li>1： 是</li><li>0： 否</li></ul><p>默认值：0</p><p>默认和源实例的小版本号对齐</p>
 	UseLatestMinorVersion *int64 `json:"UseLatestMinorVersion,omitnil,omitempty" name:"UseLatestMinorVersion"`
+
+	// <p>支持半同步自定义降级</p>
+	SemiSyncAutoDegrade *bool `json:"SemiSyncAutoDegrade,omitnil,omitempty" name:"SemiSyncAutoDegrade"`
 }
 
 type CreateCloneInstanceRequest struct {
@@ -2967,6 +2970,9 @@ type CreateCloneInstanceRequest struct {
 
 	// <p>是否使用最新小版本号进行克隆。</p><p>枚举值：</p><ul><li>1： 是</li><li>0： 否</li></ul><p>默认值：0</p><p>默认和源实例的小版本号对齐</p>
 	UseLatestMinorVersion *int64 `json:"UseLatestMinorVersion,omitnil,omitempty" name:"UseLatestMinorVersion"`
+
+	// <p>支持半同步自定义降级</p>
+	SemiSyncAutoDegrade *bool `json:"SemiSyncAutoDegrade,omitnil,omitempty" name:"SemiSyncAutoDegrade"`
 }
 
 func (r *CreateCloneInstanceRequest) ToJsonString() string {
@@ -3011,6 +3017,7 @@ func (r *CreateCloneInstanceRequest) FromJsonString(s string) error {
 	delete(f, "Zone")
 	delete(f, "FourthZone")
 	delete(f, "UseLatestMinorVersion")
+	delete(f, "SemiSyncAutoDegrade")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCloneInstanceRequest has unknown keys!", "")
 	}
@@ -3284,6 +3291,9 @@ type CreateDBInstanceHourRequestParams struct {
 
 	// <p>弹性扩容参数（如果不传，则不开启）</p>
 	AutoStrategy *AutoStrategy `json:"AutoStrategy,omitnil,omitempty" name:"AutoStrategy"`
+
+	// <p>支持半同步自定义降级</p>
+	SemiSyncAutoDegrade *bool `json:"SemiSyncAutoDegrade,omitnil,omitempty" name:"SemiSyncAutoDegrade"`
 }
 
 type CreateDBInstanceHourRequest struct {
@@ -3426,6 +3436,9 @@ type CreateDBInstanceHourRequest struct {
 
 	// <p>弹性扩容参数（如果不传，则不开启）</p>
 	AutoStrategy *AutoStrategy `json:"AutoStrategy,omitnil,omitempty" name:"AutoStrategy"`
+
+	// <p>支持半同步自定义降级</p>
+	SemiSyncAutoDegrade *bool `json:"SemiSyncAutoDegrade,omitnil,omitempty" name:"SemiSyncAutoDegrade"`
 }
 
 func (r *CreateDBInstanceHourRequest) ToJsonString() string {
@@ -3486,6 +3499,7 @@ func (r *CreateDBInstanceHourRequest) FromJsonString(s string) error {
 	delete(f, "DestroyProtect")
 	delete(f, "FourthZone")
 	delete(f, "AutoStrategy")
+	delete(f, "SemiSyncAutoDegrade")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateDBInstanceHourRequest has unknown keys!", "")
 	}
@@ -3656,6 +3670,9 @@ type CreateDBInstanceRequestParams struct {
 
 	// <p>弹性扩容参数（如果不传，则不开启）</p>
 	AutoStrategy *AutoStrategy `json:"AutoStrategy,omitnil,omitempty" name:"AutoStrategy"`
+
+	// <p>支持半同步自定义降级</p>
+	SemiSyncAutoDegrade *bool `json:"SemiSyncAutoDegrade,omitnil,omitempty" name:"SemiSyncAutoDegrade"`
 }
 
 type CreateDBInstanceRequest struct {
@@ -3795,6 +3812,9 @@ type CreateDBInstanceRequest struct {
 
 	// <p>弹性扩容参数（如果不传，则不开启）</p>
 	AutoStrategy *AutoStrategy `json:"AutoStrategy,omitnil,omitempty" name:"AutoStrategy"`
+
+	// <p>支持半同步自定义降级</p>
+	SemiSyncAutoDegrade *bool `json:"SemiSyncAutoDegrade,omitnil,omitempty" name:"SemiSyncAutoDegrade"`
 }
 
 func (r *CreateDBInstanceRequest) ToJsonString() string {
@@ -3854,6 +3874,7 @@ func (r *CreateDBInstanceRequest) FromJsonString(s string) error {
 	delete(f, "DestroyProtect")
 	delete(f, "FourthZone")
 	delete(f, "AutoStrategy")
+	delete(f, "SemiSyncAutoDegrade")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateDBInstanceRequest has unknown keys!", "")
 	}
@@ -7352,6 +7373,9 @@ type DescribeDBFeaturesResponseParams struct {
 
 	// <p>可供升级的内核版本。</p>
 	TargetSubVersion *string `json:"TargetSubVersion,omitnil,omitempty" name:"TargetSubVersion"`
+
+	// <p>单点故障时是否自动从半同步降级成异步</p>
+	SemiSyncAuto *bool `json:"SemiSyncAuto,omitnil,omitempty" name:"SemiSyncAuto"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -13612,6 +13636,9 @@ type ModifyDBInstanceModesRequestParams struct {
 
 	// <p>数据同步方式，可选值：0-异步复制，1-半同步复制，2-强同步复制。</p>
 	ProtectMode *int64 `json:"ProtectMode,omitnil,omitempty" name:"ProtectMode"`
+
+	// <p>支持半同步自定义降级</p>
+	SemiSyncAutoDegrade *bool `json:"SemiSyncAutoDegrade,omitnil,omitempty" name:"SemiSyncAutoDegrade"`
 }
 
 type ModifyDBInstanceModesRequest struct {
@@ -13625,6 +13652,9 @@ type ModifyDBInstanceModesRequest struct {
 
 	// <p>数据同步方式，可选值：0-异步复制，1-半同步复制，2-强同步复制。</p>
 	ProtectMode *int64 `json:"ProtectMode,omitnil,omitempty" name:"ProtectMode"`
+
+	// <p>支持半同步自定义降级</p>
+	SemiSyncAutoDegrade *bool `json:"SemiSyncAutoDegrade,omitnil,omitempty" name:"SemiSyncAutoDegrade"`
 }
 
 func (r *ModifyDBInstanceModesRequest) ToJsonString() string {
@@ -13642,6 +13672,7 @@ func (r *ModifyDBInstanceModesRequest) FromJsonString(s string) error {
 	delete(f, "InstanceId")
 	delete(f, "Mode")
 	delete(f, "ProtectMode")
+	delete(f, "SemiSyncAutoDegrade")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyDBInstanceModesRequest has unknown keys!", "")
 	}
@@ -17915,6 +17946,9 @@ type UpgradeDBInstanceRequestParams struct {
 
 	// <p>备库 3 的可用区信息，默认为空，购买四节点主实例时可指定该参数。</p>
 	FourthZone *string `json:"FourthZone,omitnil,omitempty" name:"FourthZone"`
+
+	// <p>支持半同步自定义降级</p>
+	SemiSyncAutoDegrade *bool `json:"SemiSyncAutoDegrade,omitnil,omitempty" name:"SemiSyncAutoDegrade"`
 }
 
 type UpgradeDBInstanceRequest struct {
@@ -17982,6 +18016,9 @@ type UpgradeDBInstanceRequest struct {
 
 	// <p>备库 3 的可用区信息，默认为空，购买四节点主实例时可指定该参数。</p>
 	FourthZone *string `json:"FourthZone,omitnil,omitempty" name:"FourthZone"`
+
+	// <p>支持半同步自定义降级</p>
+	SemiSyncAutoDegrade *bool `json:"SemiSyncAutoDegrade,omitnil,omitempty" name:"SemiSyncAutoDegrade"`
 }
 
 func (r *UpgradeDBInstanceRequest) ToJsonString() string {
@@ -18017,6 +18054,7 @@ func (r *UpgradeDBInstanceRequest) FromJsonString(s string) error {
 	delete(f, "CheckFastUpgradeReboot")
 	delete(f, "DataCheckSensitive")
 	delete(f, "FourthZone")
+	delete(f, "SemiSyncAutoDegrade")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpgradeDBInstanceRequest has unknown keys!", "")
 	}

@@ -19775,6 +19775,10 @@ type ExplorationEventItem struct {
 	// <p>归一化页面 URL</p>
 	NormalizedPageUrl *string `json:"NormalizedPageUrl,omitnil,omitempty" name:"NormalizedPageUrl"`
 
+	// <p>来源页 URL；无来源页时省略</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Referrer *string `json:"Referrer,omitnil,omitempty" name:"Referrer"`
+
 	// <p>页面标题</p>
 	PageTitle *string `json:"PageTitle,omitnil,omitempty" name:"PageTitle"`
 

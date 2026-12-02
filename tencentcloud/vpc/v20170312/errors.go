@@ -1031,6 +1031,9 @@ const (
 	// 公网Clb不支持该规则。
 	UNSUPPORTEDOPERATION_CLBPOLICYLIMIT = "UnsupportedOperation.ClbPolicyLimit"
 
+	// 存在并发操作，请稍后重试。
+	UNSUPPORTEDOPERATION_CONCURRENTOPERATION = "UnsupportedOperation.ConcurrentOperation"
+
 	// 与该VPC下的TKE容器的网段重叠。
 	UNSUPPORTEDOPERATION_CONFLICTWITHDOCKERROUTE = "UnsupportedOperation.ConflictWithDockerRoute"
 

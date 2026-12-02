@@ -1,4 +1,4 @@
-# Release v1.3.224
+# Release v1.3.225
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -468,6 +468,41 @@
 
 ## 云数据库 MySQL(cdb) 版本：2017-03-20
 
+### 第 239 次发布
+
+发布时间：2026-12-02 01:15:21
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateCloneInstance](https://cloud.tencent.com/document/api/236/50424)
+
+	* 新增入参：SemiSyncAutoDegrade
+
+* [CreateDBInstance](https://cloud.tencent.com/document/api/236/15871)
+
+	* 新增入参：SemiSyncAutoDegrade
+
+* [CreateDBInstanceHour](https://cloud.tencent.com/document/api/236/15865)
+
+	* 新增入参：SemiSyncAutoDegrade
+
+* [DescribeDBFeatures](https://cloud.tencent.com/document/api/236/85925)
+
+	* 新增出参：SemiSyncAuto
+
+* [ModifyDBInstanceModes](https://cloud.tencent.com/document/api/236/123856)
+
+	* 新增入参：SemiSyncAutoDegrade
+
+* [UpgradeDBInstance](https://cloud.tencent.com/document/api/236/15876)
+
+	* 新增入参：SemiSyncAutoDegrade
+
+
 ### 第 238 次发布
 
 发布时间：2026-11-27 01:17:43
@@ -728,6 +763,32 @@
 
 ## 云安全中心(csip) 版本：2022-11-21
 
+### 第 121 次发布
+
+发布时间：2026-12-02 01:28:09
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeEdrAlertCountForAsset](https://cloud.tencent.com/document/api/664/135947)
+
+	* 新增入参：ResponseMode
+
+
+修改数据结构：
+
+* [AIAgentCredentialLocation](https://cloud.tencent.com/document/api/664/90825#AIAgentCredentialLocation)
+
+	* 新增成员：InstanceName
+
+* [HostAutoScaleConfig](https://cloud.tencent.com/document/api/664/90825#HostAutoScaleConfig)
+
+	* 新增成员：Mode
+
+
 ### 第 120 次发布
 
 发布时间：2026-11-30 20:58:58
@@ -825,6 +886,29 @@
 
 
 
+## 主机安全(cwp) 版本：2018-02-28
+
+### 第 173 次发布
+
+发布时间：2026-12-02 01:36:04
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [BruteAttackInfo](https://cloud.tencent.com/document/api/296/19867#BruteAttackInfo)
+
+	* 新增成员：MachineType
+
+* [HostLoginList](https://cloud.tencent.com/document/api/296/19867#HostLoginList)
+
+	* 新增成员：MachineType
+
+
+
+
 ## TDSQL-C MySQL 版(cynosdb) 版本：2019-01-07
 
 ### 第 205 次发布
@@ -870,6 +954,50 @@
 
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
+
+### 第 22 次发布
+
+发布时间：2026-12-02 01:43:31
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DeleteSemanticModel](https://cloud.tencent.com/document/api/1835/141632)
+* [DisableSemanticModel](https://cloud.tencent.com/document/api/1835/141631)
+* [EnableSemanticModel](https://cloud.tencent.com/document/api/1835/141630)
+* [ExportSemanticModel](https://cloud.tencent.com/document/api/1835/141629)
+* [GetSemanticModel](https://cloud.tencent.com/document/api/1835/141628)
+* [ListSemanticModels](https://cloud.tencent.com/document/api/1835/141627)
+
+新增数据结构：
+
+* [ColVO](https://cloud.tencent.com/document/api/1835/138006#ColVO)
+* [DictItemVO](https://cloud.tencent.com/document/api/1835/138006#DictItemVO)
+* [DimensionSourceVO](https://cloud.tencent.com/document/api/1835/138006#DimensionSourceVO)
+* [DimensionTypeParamVO](https://cloud.tencent.com/document/api/1835/138006#DimensionTypeParamVO)
+* [EdgeRelationVO](https://cloud.tencent.com/document/api/1835/138006#EdgeRelationVO)
+* [EdgeVO](https://cloud.tencent.com/document/api/1835/138006#EdgeVO)
+* [ExportYamlRsp](https://cloud.tencent.com/document/api/1835/138006#ExportYamlRsp)
+* [ExpressionVO](https://cloud.tencent.com/document/api/1835/138006#ExpressionVO)
+* [GetSemanticModelRsp](https://cloud.tencent.com/document/api/1835/138006#GetSemanticModelRsp)
+* [ListSemanticModelsRsp](https://cloud.tencent.com/document/api/1835/138006#ListSemanticModelsRsp)
+* [NodeDataVO](https://cloud.tencent.com/document/api/1835/138006#NodeDataVO)
+* [NodeTreeVO](https://cloud.tencent.com/document/api/1835/138006#NodeTreeVO)
+* [NodeVO](https://cloud.tencent.com/document/api/1835/138006#NodeVO)
+* [OffsetWindowVO](https://cloud.tencent.com/document/api/1835/138006#OffsetWindowVO)
+* [SemanticModelVO](https://cloud.tencent.com/document/api/1835/138006#SemanticModelVO)
+* [SemanticSkippedOfflineItem](https://cloud.tencent.com/document/api/1835/138006#SemanticSkippedOfflineItem)
+* [SimpleDimensionVO](https://cloud.tencent.com/document/api/1835/138006#SimpleDimensionVO)
+* [SimpleLogicalViewVO](https://cloud.tencent.com/document/api/1835/138006#SimpleLogicalViewVO)
+* [SimpleMetricVO](https://cloud.tencent.com/document/api/1835/138006#SimpleMetricVO)
+* [SourceVO](https://cloud.tencent.com/document/api/1835/138006#SourceVO)
+* [TagRefVO](https://cloud.tencent.com/document/api/1835/138006#TagRefVO)
+* [YamlDetail](https://cloud.tencent.com/document/api/1835/138006#YamlDetail)
+* [YamlOpRsp](https://cloud.tencent.com/document/api/1835/138006#YamlOpRsp)
+* [YamlSummary](https://cloud.tencent.com/document/api/1835/138006#YamlSummary)
 
 ### 第 21 次发布
 
@@ -1031,6 +1159,25 @@
 * [CreateCatalogRsp](https://cloud.tencent.com/document/api/1835/138006#CreateCatalogRsp)
 
 	* 新增成员：MetaCollectTaskConfigured
+
+
+
+
+## DNSPod(dnspod) 版本：2021-03-23
+
+### 第 55 次发布
+
+发布时间：2026-12-02 01:51:05
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateSubdomainValidateTXTValue](https://cloud.tencent.com/document/api/1427/113012)
+
+	* 新增出参：ExpireTime
 
 
 
@@ -1605,6 +1752,21 @@
 
 ## 文字识别(ocr) 版本：2018-11-19
 
+### 第 284 次发布
+
+发布时间：2026-12-02 02:25:03
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [QuestionSplitOCR](https://cloud.tencent.com/document/api/866/115930)
+
+	* 新增入参：AllowCrossColumn
+
+
 ### 第 283 次发布
 
 发布时间：2026-11-23 02:23:38
@@ -1700,6 +1862,21 @@
 
 
 ## 前端性能监控(rum) 版本：2021-06-22
+
+### 第 58 次发布
+
+发布时间：2026-12-02 02:30:54
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [ExplorationEventItem](https://cloud.tencent.com/document/api/1464/61476#ExplorationEventItem)
+
+	* 新增成员：Referrer
+
 
 ### 第 57 次发布
 
@@ -1945,7 +2122,49 @@
 
 
 
+## 高性能计算平台(thpc) 版本：2023-03-21
+
+### 第 47 次发布
+
+发布时间：2026-12-02 02:46:56
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [NodeOverview](https://cloud.tencent.com/document/api/1527/89579#NodeOverview)
+
+	* 新增成员：PrivateIp, HealthStatus
+
+
+
+
+## 高性能计算平台(thpc) 版本：2022-04-01
+
+
+
+## 高性能计算平台(thpc) 版本：2021-11-09
+
+
+
 ## TI-ONE 训练平台(tione) 版本：2021-11-11
+
+### 第 150 次发布
+
+发布时间：2026-12-02 02:47:35
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [CosPathInfo](https://cloud.tencent.com/document/api/851/75051#CosPathInfo)
+
+	* 新增成员：MountParams
+
 
 ### 第 149 次发布
 
@@ -2268,6 +2487,25 @@
 * [SecurityGroup](https://cloud.tencent.com/document/api/215/15824#SecurityGroup)
 
 	* 新增成员：ServiceManaged
+
+
+
+
+## Web 应用防火墙(waf) 版本：2018-01-25
+
+### 第 174 次发布
+
+发布时间：2026-12-02 03:04:08
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [AfterPayInstanceInfo](https://cloud.tencent.com/document/api/627/53609#AfterPayInstanceInfo)
+
+	* 新增成员：RCEExtendPkg
 
 
 

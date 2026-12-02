@@ -2899,101 +2899,92 @@ type Broadcasts struct {
 }
 
 type BruteAttackInfo struct {
-	// 唯一Id
+	// <p>唯一Id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 主机安全客户端唯一标识UUID
+	// <p>主机安全客户端唯一标识UUID</p>
 	Uuid *string `json:"Uuid,omitnil,omitempty" name:"Uuid"`
 
-	// 主机ip
+	// <p>主机ip</p>
 	MachineIp *string `json:"MachineIp,omitnil,omitempty" name:"MachineIp"`
 
-	// 主机名
+	// <p>主机名</p>
 	MachineName *string `json:"MachineName,omitnil,omitempty" name:"MachineName"`
 
-	// 用户名
+	// <p>用户名</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// 来源ip
+	// <p>来源ip</p>
 	SrcIp *string `json:"SrcIp,omitnil,omitempty" name:"SrcIp"`
 
-	// SUCCESS：破解成功；FAILED：破解失败
+	// <p>SUCCESS：破解成功；FAILED：破解失败</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 国家id
+	// <p>国家id</p>
 	Country *uint64 `json:"Country,omitnil,omitempty" name:"Country"`
 
-	// 城市id
+	// <p>城市id</p>
 	City *uint64 `json:"City,omitnil,omitempty" name:"City"`
 
-	// 省份id
+	// <p>省份id</p>
 	Province *uint64 `json:"Province,omitnil,omitempty" name:"Province"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 0 -不阻断(客户端版本不支持)
-	// 1 -已阻断
-	// 2 -阻断失败(程序异常)
-	// 3 -不阻断(内网不阻断)
-	// 4 -可用区不支持阻断
-	// 10-阻断中
-	// 81-不阻断(未开启阻断)
-	// 82-不阻断(非专业版)
-	// 83-不阻断(已加白名单)
-	// 86-不阻断(系统白名单)
-	// 87-不阻断(客户端离线)
-	// 88-不阻断(来源Ip归属相同客户)
-	// 89-不阻断(ipv6不支持阻断)
+	// <p>0 -未阻断(客户端版本过低或阻断尝试下发中（10秒内会更新阻断状态）。)<br>1 -阻断(本次已完成。)<br>2 -阻断失败(服务暂不可用，本次未成功阻断。)<br>3 -不阻断(来源 IP 为内网 IP，为降低误拦本次未阻断。)<br>4 -不阻断(可用区不支持阻断)<br>10-阻断中<br>81-不阻断(未开启自动阻断。)<br>82-不阻断(主机防护版本不支持阻断。)<br>83-不阻断(来源 IP 命中用户白名单。)<br>86-不阻断(来源 IP 命中智能过白（威胁情报白名单），为降低误拦本次未阻断。)<br>87-不阻断(客户端离线，无法下发阻断。)<br>88-不阻断(来源 IP 命中智能过白（归属于本账号下的公网IP），为降低误拦本次未阻断。)<br>89-不阻断(来源 IP 为 IPv6，暂不支持阻断。)<br>90-不阻断(来源 IP 命中智能过白（影响客户广度较低），为降低误拦本次未阻断。)</p>
 	BanStatus *uint64 `json:"BanStatus,omitnil,omitempty" name:"BanStatus"`
 
-	// 事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件
+	// <p>事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件</p>
 	EventType *uint64 `json:"EventType,omitnil,omitempty" name:"EventType"`
 
-	// 发生次数
+	// <p>发生次数</p>
 	Count *uint64 `json:"Count,omitnil,omitempty" name:"Count"`
 
-	// 机器UUID
+	// <p>机器UUID</p>
 	Quuid *string `json:"Quuid,omitnil,omitempty" name:"Quuid"`
 
-	// 是否为专业版（true/false）
+	// <p>是否为专业版（true/false）</p>
 	IsProVersion *bool `json:"IsProVersion,omitnil,omitempty" name:"IsProVersion"`
 
-	// 被攻击的服务的用户名
+	// <p>被攻击的服务的用户名</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
-	// 端口
+	// <p>端口</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 最近攻击时间
+	// <p>最近攻击时间</p>
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 0：待处理，1：忽略，5：已处理，6：加入白名单
+	// <p>0：待处理，1：忽略，5：已处理，6：加入白名单</p>
 	DataStatus *uint64 `json:"DataStatus,omitnil,omitempty" name:"DataStatus"`
 
-	// 附加信息
+	// <p>附加信息</p>
 	MachineExtraInfo *MachineExtraInfo `json:"MachineExtraInfo,omitnil,omitempty" name:"MachineExtraInfo"`
 
-	// 地理位置中文名
+	// <p>地理位置中文名</p>
 	Location *string `json:"Location,omitnil,omitempty" name:"Location"`
 
-	// 威胁等级：0低危，1中危，2高危
+	// <p>威胁等级：0低危，1中危，2高危</p>
 	RiskLevel *uint64 `json:"RiskLevel,omitnil,omitempty" name:"RiskLevel"`
 
-	// 事件来源：0--阻断规则，1--威胁情报
+	// <p>事件来源：0--阻断规则，1--威胁情报</p>
 	DataFrom *int64 `json:"DataFrom,omitnil,omitempty" name:"DataFrom"`
 
-	// 破解状态说明
+	// <p>破解状态说明</p>
 	AttackStatusDesc *string `json:"AttackStatusDesc,omitnil,omitempty" name:"AttackStatusDesc"`
 
-	// 阻断过期时间（仅阻断中事件有效）
+	// <p>阻断过期时间（仅阻断中事件有效）</p>
 	BanExpiredTime *string `json:"BanExpiredTime,omitnil,omitempty" name:"BanExpiredTime"`
 
-	// IP分析
+	// <p>IP分析</p>
 	IPAnalyse *IPAnalyse `json:"IPAnalyse,omitnil,omitempty" name:"IPAnalyse"`
+
+	// <p>机器类型</p>
+	MachineType *string `json:"MachineType,omitnil,omitempty" name:"MachineType"`
 }
 
 type BruteAttackRule struct {
@@ -38134,6 +38125,9 @@ type HostLoginList struct {
 
 	// <p>最近登录历史</p>
 	RecentLoginList []*RecentLoginItem `json:"RecentLoginList,omitnil,omitempty" name:"RecentLoginList"`
+
+	// <p>机器类型</p>
+	MachineType *string `json:"MachineType,omitnil,omitempty" name:"MachineType"`
 }
 
 type HostLoginWhiteObj struct {

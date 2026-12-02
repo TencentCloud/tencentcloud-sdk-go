@@ -1943,6 +1943,9 @@ type AfterPayInstanceInfo struct {
 
 	// <p>标签结构体</p>
 	TagInfos []*TagInfo `json:"TagInfos,omitnil,omitempty" name:"TagInfos"`
+
+	// <p>RCE QPS扩展包</p>
+	RCEExtendPkg *RCEExtendPkg `json:"RCEExtendPkg,omitnil,omitempty" name:"RCEExtendPkg"`
 }
 
 type AnonymousInfo struct {

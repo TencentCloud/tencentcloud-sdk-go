@@ -1723,7 +1723,7 @@ type CreateSubdomainValidateTXTValueResponseParams struct {
 	// <p>需要添加 TXT 记录的主域名。</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// <p>需要添加 TXT 记录的主机记录。</p>
+	// <p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>
 	//
 	// Deprecated: Subdomain is deprecated.
 	Subdomain *string `json:"Subdomain,omitnil,omitempty" name:"Subdomain"`
@@ -1739,6 +1739,9 @@ type CreateSubdomainValidateTXTValueResponseParams struct {
 
 	// <p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>
 	SubDomain *string `json:"SubDomain,omitnil,omitempty" name:"SubDomain"`
+
+	// <p>TXT 记录到期时间</p><p>参数格式：时间格式：Y-m-d H:i</p>
+	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`

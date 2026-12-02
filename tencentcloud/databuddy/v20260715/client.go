@@ -2067,6 +2067,72 @@ func (c *Client) DeleteSchemaWithContext(ctx context.Context, request *DeleteSch
     return
 }
 
+func NewDeleteSemanticModelRequest() (request *DeleteSemanticModelRequest) {
+    request = &DeleteSemanticModelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "DeleteSemanticModel")
+    
+    
+    return
+}
+
+func NewDeleteSemanticModelResponse() (response *DeleteSemanticModelResponse) {
+    response = &DeleteSemanticModelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteSemanticModel
+// 删除语义实体（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  FAILEDOPERATION_DIMENSIONDEPENDENCYERROR = "FailedOperation.DimensionDependencyError"
+//  FAILEDOPERATION_DIMENSIONINUSEBYENTITY = "FailedOperation.DimensionInUseByEntity"
+//  FAILEDOPERATION_DIMENSIONNOTFOUND = "FailedOperation.DimensionNotFound"
+//  FAILEDOPERATION_METRICINUSEBYENTITYDELETE = "FailedOperation.MetricInUseByEntityDelete"
+//  FAILEDOPERATION_SEMANTICMODELPUBLISHEDCANNOTDELETE = "FailedOperation.SemanticModelPublishedCannotDelete"
+//  FAILEDOPERATION_YAMLCONFIGDELETEFAILED = "FailedOperation.YamlConfigDeleteFailed"
+//  INVALIDPARAMETERVALUE_YAMLCONFIGINVALIDFORMAT = "InvalidParameterValue.YamlConfigInvalidFormat"
+//  RESOURCEINUSE_SEMANTICMODELINUSEBYENTITY = "ResourceInUse.SemanticModelInUseByEntity"
+func (c *Client) DeleteSemanticModel(request *DeleteSemanticModelRequest) (response *DeleteSemanticModelResponse, err error) {
+    return c.DeleteSemanticModelWithContext(context.Background(), request)
+}
+
+// DeleteSemanticModel
+// 删除语义实体（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  FAILEDOPERATION_DIMENSIONDEPENDENCYERROR = "FailedOperation.DimensionDependencyError"
+//  FAILEDOPERATION_DIMENSIONINUSEBYENTITY = "FailedOperation.DimensionInUseByEntity"
+//  FAILEDOPERATION_DIMENSIONNOTFOUND = "FailedOperation.DimensionNotFound"
+//  FAILEDOPERATION_METRICINUSEBYENTITYDELETE = "FailedOperation.MetricInUseByEntityDelete"
+//  FAILEDOPERATION_SEMANTICMODELPUBLISHEDCANNOTDELETE = "FailedOperation.SemanticModelPublishedCannotDelete"
+//  FAILEDOPERATION_YAMLCONFIGDELETEFAILED = "FailedOperation.YamlConfigDeleteFailed"
+//  INVALIDPARAMETERVALUE_YAMLCONFIGINVALIDFORMAT = "InvalidParameterValue.YamlConfigInvalidFormat"
+//  RESOURCEINUSE_SEMANTICMODELINUSEBYENTITY = "ResourceInUse.SemanticModelInUseByEntity"
+func (c *Client) DeleteSemanticModelWithContext(ctx context.Context, request *DeleteSemanticModelRequest) (response *DeleteSemanticModelResponse, err error) {
+    if request == nil {
+        request = NewDeleteSemanticModelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "DeleteSemanticModel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteSemanticModel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteSemanticModelResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteTableRequest() (request *DeleteTableRequest) {
     request = &DeleteTableRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2477,6 +2543,192 @@ func (c *Client) DeleteWorkspaceRoleWithContext(ctx context.Context, request *De
     return
 }
 
+func NewDisableSemanticModelRequest() (request *DisableSemanticModelRequest) {
+    request = &DisableSemanticModelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "DisableSemanticModel")
+    
+    
+    return
+}
+
+func NewDisableSemanticModelResponse() (response *DisableSemanticModelResponse) {
+    response = &DisableSemanticModelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DisableSemanticModel
+// 下线语义实体（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+func (c *Client) DisableSemanticModel(request *DisableSemanticModelRequest) (response *DisableSemanticModelResponse, err error) {
+    return c.DisableSemanticModelWithContext(context.Background(), request)
+}
+
+// DisableSemanticModel
+// 下线语义实体（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+func (c *Client) DisableSemanticModelWithContext(ctx context.Context, request *DisableSemanticModelRequest) (response *DisableSemanticModelResponse, err error) {
+    if request == nil {
+        request = NewDisableSemanticModelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "DisableSemanticModel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DisableSemanticModel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDisableSemanticModelResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewEnableSemanticModelRequest() (request *EnableSemanticModelRequest) {
+    request = &EnableSemanticModelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "EnableSemanticModel")
+    
+    
+    return
+}
+
+func NewEnableSemanticModelResponse() (response *EnableSemanticModelResponse) {
+    response = &EnableSemanticModelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// EnableSemanticModel
+// 上线语义实体（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+func (c *Client) EnableSemanticModel(request *EnableSemanticModelRequest) (response *EnableSemanticModelResponse, err error) {
+    return c.EnableSemanticModelWithContext(context.Background(), request)
+}
+
+// EnableSemanticModel
+// 上线语义实体（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+func (c *Client) EnableSemanticModelWithContext(ctx context.Context, request *EnableSemanticModelRequest) (response *EnableSemanticModelResponse, err error) {
+    if request == nil {
+        request = NewEnableSemanticModelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "EnableSemanticModel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("EnableSemanticModel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewEnableSemanticModelResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewExportSemanticModelRequest() (request *ExportSemanticModelRequest) {
+    request = &ExportSemanticModelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "ExportSemanticModel")
+    
+    
+    return
+}
+
+func NewExportSemanticModelResponse() (response *ExportSemanticModelResponse) {
+    response = &ExportSemanticModelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ExportSemanticModel
+// 导出语义资产（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+func (c *Client) ExportSemanticModel(request *ExportSemanticModelRequest) (response *ExportSemanticModelResponse, err error) {
+    return c.ExportSemanticModelWithContext(context.Background(), request)
+}
+
+// ExportSemanticModel
+// 导出语义资产（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+func (c *Client) ExportSemanticModelWithContext(ctx context.Context, request *ExportSemanticModelRequest) (response *ExportSemanticModelResponse, err error) {
+    if request == nil {
+        request = NewExportSemanticModelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "ExportSemanticModel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ExportSemanticModel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewExportSemanticModelResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewGetAnalysisSpaceRequest() (request *GetAnalysisSpaceRequest) {
     request = &GetAnalysisSpaceRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2500,14 +2752,13 @@ func NewGetAnalysisSpaceResponse() (response *GetAnalysisSpaceResponse) {
 // 获取分析空间详情（仅基础信息，不含资源列表）。资源列表请调用 ListAnalysisSpaceResources。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CALLTHIRDPARTAPIERROR = "FailedOperation.CallThirdPartApiError"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND_ONEFLOWRESOURCENOEXISTERROR = "ResourceNotFound.OneFlowResourceNoExistError"
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
 func (c *Client) GetAnalysisSpace(request *GetAnalysisSpaceRequest) (response *GetAnalysisSpaceResponse, err error) {
     return c.GetAnalysisSpaceWithContext(context.Background(), request)
 }
@@ -2516,14 +2767,13 @@ func (c *Client) GetAnalysisSpace(request *GetAnalysisSpaceRequest) (response *G
 // 获取分析空间详情（仅基础信息，不含资源列表）。资源列表请调用 ListAnalysisSpaceResources。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CALLTHIRDPARTAPIERROR = "FailedOperation.CallThirdPartApiError"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND_ONEFLOWRESOURCENOEXISTERROR = "ResourceNotFound.OneFlowResourceNoExistError"
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
 func (c *Client) GetAnalysisSpaceWithContext(ctx context.Context, request *GetAnalysisSpaceRequest) (response *GetAnalysisSpaceResponse, err error) {
     if request == nil {
         request = NewGetAnalysisSpaceRequest()
@@ -3225,6 +3475,58 @@ func (c *Client) GetSchemaWithContext(ctx context.Context, request *GetSchemaReq
     return
 }
 
+func NewGetSemanticModelRequest() (request *GetSemanticModelRequest) {
+    request = &GetSemanticModelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "GetSemanticModel")
+    
+    
+    return
+}
+
+func NewGetSemanticModelResponse() (response *GetSemanticModelResponse) {
+    response = &GetSemanticModelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// GetSemanticModel
+// 查询单个语义模型详情
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+func (c *Client) GetSemanticModel(request *GetSemanticModelRequest) (response *GetSemanticModelResponse, err error) {
+    return c.GetSemanticModelWithContext(context.Background(), request)
+}
+
+// GetSemanticModel
+// 查询单个语义模型详情
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+func (c *Client) GetSemanticModelWithContext(ctx context.Context, request *GetSemanticModelRequest) (response *GetSemanticModelResponse, err error) {
+    if request == nil {
+        request = NewGetSemanticModelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "GetSemanticModel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("GetSemanticModel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewGetSemanticModelResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewGetSessionStatusRequest() (request *GetSessionStatusRequest) {
     request = &GetSessionStatusRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -3248,11 +3550,8 @@ func NewGetSessionStatusResponse() (response *GetSessionStatusResponse) {
 // 查询会话任务运行状态（支持批量）
 //
 // 可能返回的错误码:
-//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
-//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
-//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
-//  RESOURCENOTFOUND_CATALOGNOTFOUND = "ResourceNotFound.CatalogNotFound"
-//  RESOURCENOTFOUND_SCHEMANOTFOUND = "ResourceNotFound.SchemaNotFound"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
 func (c *Client) GetSessionStatus(request *GetSessionStatusRequest) (response *GetSessionStatusResponse, err error) {
     return c.GetSessionStatusWithContext(context.Background(), request)
 }
@@ -3261,11 +3560,8 @@ func (c *Client) GetSessionStatus(request *GetSessionStatusRequest) (response *G
 // 查询会话任务运行状态（支持批量）
 //
 // 可能返回的错误码:
-//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
-//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
-//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
-//  RESOURCENOTFOUND_CATALOGNOTFOUND = "ResourceNotFound.CatalogNotFound"
-//  RESOURCENOTFOUND_SCHEMANOTFOUND = "ResourceNotFound.SchemaNotFound"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
 func (c *Client) GetSessionStatusWithContext(ctx context.Context, request *GetSessionStatusRequest) (response *GetSessionStatusResponse, err error) {
     if request == nil {
         request = NewGetSessionStatusRequest()
@@ -5171,6 +5467,62 @@ func (c *Client) ListSchemasWithContext(ctx context.Context, request *ListSchema
     request.SetContext(ctx)
     
     response = NewListSchemasResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewListSemanticModelsRequest() (request *ListSemanticModelsRequest) {
+    request = &ListSemanticModelsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "ListSemanticModels")
+    
+    
+    return
+}
+
+func NewListSemanticModelsResponse() (response *ListSemanticModelsResponse) {
+    response = &ListSemanticModelsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ListSemanticModels
+// 查询语义模型列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
+//  RESOURCENOTFOUND_CATALOGNOTFOUND = "ResourceNotFound.CatalogNotFound"
+func (c *Client) ListSemanticModels(request *ListSemanticModelsRequest) (response *ListSemanticModelsResponse, err error) {
+    return c.ListSemanticModelsWithContext(context.Background(), request)
+}
+
+// ListSemanticModels
+// 查询语义模型列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
+//  RESOURCENOTFOUND_CATALOGNOTFOUND = "ResourceNotFound.CatalogNotFound"
+func (c *Client) ListSemanticModelsWithContext(ctx context.Context, request *ListSemanticModelsRequest) (response *ListSemanticModelsResponse, err error) {
+    if request == nil {
+        request = NewListSemanticModelsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "ListSemanticModels")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ListSemanticModels require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewListSemanticModelsResponse()
     err = c.Send(request, response)
     return
 }
