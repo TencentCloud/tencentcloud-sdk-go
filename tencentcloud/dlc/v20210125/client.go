@@ -22353,6 +22353,7 @@ func NewUpdateStandardEngineResourceGroupBaseInfoResponse() (response *UpdateSta
 //  RESOURCENOTFOUND_DATAENGINENOTFOUND = "ResourceNotFound.DataEngineNotFound"
 //  RESOURCENOTFOUND_RESOURCENOTFOUNDCODE_GATEWAYNOTFOUND = "ResourceNotFound.ResourceNotFoundCode_GatewayNotFound"
 //  RESOURCEUNAVAILABLE_RESOURCEUNAVAILABLECODE_GATEWAYNOTRUNNING = "ResourceUnavailable.ResourceUnavailableCode_GatewayNotRunning"
+//  UNSUPPORTEDOPERATION_STRATEGYNOTSUPPORTED = "UnsupportedOperation.StrategyNotSupported"
 func (c *Client) UpdateStandardEngineResourceGroupBaseInfo(request *UpdateStandardEngineResourceGroupBaseInfoRequest) (response *UpdateStandardEngineResourceGroupBaseInfoResponse, err error) {
     return c.UpdateStandardEngineResourceGroupBaseInfoWithContext(context.Background(), request)
 }
@@ -22368,6 +22369,7 @@ func (c *Client) UpdateStandardEngineResourceGroupBaseInfo(request *UpdateStanda
 //  RESOURCENOTFOUND_DATAENGINENOTFOUND = "ResourceNotFound.DataEngineNotFound"
 //  RESOURCENOTFOUND_RESOURCENOTFOUNDCODE_GATEWAYNOTFOUND = "ResourceNotFound.ResourceNotFoundCode_GatewayNotFound"
 //  RESOURCEUNAVAILABLE_RESOURCEUNAVAILABLECODE_GATEWAYNOTRUNNING = "ResourceUnavailable.ResourceUnavailableCode_GatewayNotRunning"
+//  UNSUPPORTEDOPERATION_STRATEGYNOTSUPPORTED = "UnsupportedOperation.StrategyNotSupported"
 func (c *Client) UpdateStandardEngineResourceGroupBaseInfoWithContext(ctx context.Context, request *UpdateStandardEngineResourceGroupBaseInfoRequest) (response *UpdateStandardEngineResourceGroupBaseInfoResponse, err error) {
     if request == nil {
         request = NewUpdateStandardEngineResourceGroupBaseInfoRequest()

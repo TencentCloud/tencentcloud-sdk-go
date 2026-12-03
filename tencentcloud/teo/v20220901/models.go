@@ -27301,6 +27301,20 @@ type TopEntryValue struct {
 	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
 }
 
+type URLNormalizationParameters struct {
+	// <p>是否开启 URL 规范化。</p><p>枚举值：</p><ul><li>on： 开启 URL 规范化。</li><li>off： 关闭 URL 规范化。</li></ul><p>开启后，客户端请求到达边缘节点时按 RFC-3986 规范化；规则引擎、缓存刷新预热、安全防护等均基于规范化后的 URL。对客户端接入与回源请求双向生效。Token 鉴权计算仍使用规范化前的 URL。当 Switch 取值为 on 时，需要设置 URL 规范化的行为（是否开启反斜杠规范为正斜杠 ConvertBackslashesToForwardSlashes、是否开启合并连续正斜杠 CollapseConsecutiveSlashes、请求参数是否开启百分比编码 PercentEncodeRequestParams）。</p>
+	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
+
+	// <p>是否开启反斜杠规范为正斜杠。</p><p>枚举值：</p><ul><li>on： 开启反斜杠规范为正斜杠。</li><li>off： 不开启反斜杠规范为正斜杠。</li></ul><p>默认值：off</p><p>该字段属于 URL 规范化的行为，若您需要开启反斜杠规范为正斜杠，则需要打开 URL 规范化开关，即 Switch 取值为 on。</p>
+	ConvertBackslashesToForwardSlashes *string `json:"ConvertBackslashesToForwardSlashes,omitnil,omitempty" name:"ConvertBackslashesToForwardSlashes"`
+
+	// <p>是否开启合并连续正斜杠。</p><p>枚举值：</p><ul><li>on： 表示开启合并连续正斜杠。</li><li>off： 表示不开启合并连续正斜杠。</li></ul><p>默认值：off</p><p>该字段属于 URL 规范化的行为，若您需要开启合并连续正斜杠，则需要打开 URL 规范化开关，即 Switch 取值为 on。</p>
+	CollapseConsecutiveSlashes *string `json:"CollapseConsecutiveSlashes,omitnil,omitempty" name:"CollapseConsecutiveSlashes"`
+
+	// <p>请求参数是否开启百分比编码。</p><p>枚举值：</p><ul><li>on： 请求参数开启百分比编码。</li><li>off： 请求参数不开启百分比编码。</li></ul><p>默认值：off</p><p>该字段属于 URL 规范化的行为，若您需要请求参数开启百分比编码，则需要打开 URL 规范化开关，即 Switch 取值为 on。</p>
+	PercentEncodeRequestParams *string `json:"PercentEncodeRequestParams,omitnil,omitempty" name:"PercentEncodeRequestParams"`
+}
+
 type URLPath struct {
 	// 执行动作，取值有：
 	// <li>follow：跟随请求；</li>
@@ -27899,6 +27913,10 @@ type ZoneConfig struct {
 	// <p>标准 Debug 配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	StandardDebug *StandardDebugParameters `json:"StandardDebug,omitnil,omitempty" name:"StandardDebug"`
+
+	// <p>URL 规范化配置。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	URLNormalization *URLNormalizationParameters `json:"URLNormalization,omitnil,omitempty" name:"URLNormalization"`
 }
 
 type ZoneConfigParameters struct {

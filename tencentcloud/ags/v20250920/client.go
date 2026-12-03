@@ -1131,6 +1131,122 @@ func (c *Client) CreateSessionSpaceWithContext(ctx context.Context, request *Cre
     return
 }
 
+func NewCreateVolumeRequest() (request *CreateVolumeRequest) {
+    request = &CreateVolumeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ags", APIVersion, "CreateVolume")
+    
+    
+    return
+}
+
+func NewCreateVolumeResponse() (response *CreateVolumeResponse) {
+    response = &CreateVolumeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateVolume
+// 创建 Volume
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_DUPLICATEREQUEST = "FailedOperation.DuplicateRequest"
+//  FAILEDOPERATION_REQUESTINPROGRESS = "FailedOperation.RequestInProgress"
+//  INTERNALERROR = "InternalError"
+//  LIMITEXCEEDED_VOLUME = "LimitExceeded.Volume"
+func (c *Client) CreateVolume(request *CreateVolumeRequest) (response *CreateVolumeResponse, err error) {
+    return c.CreateVolumeWithContext(context.Background(), request)
+}
+
+// CreateVolume
+// 创建 Volume
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_DUPLICATEREQUEST = "FailedOperation.DuplicateRequest"
+//  FAILEDOPERATION_REQUESTINPROGRESS = "FailedOperation.RequestInProgress"
+//  INTERNALERROR = "InternalError"
+//  LIMITEXCEEDED_VOLUME = "LimitExceeded.Volume"
+func (c *Client) CreateVolumeWithContext(ctx context.Context, request *CreateVolumeRequest) (response *CreateVolumeResponse, err error) {
+    if request == nil {
+        request = NewCreateVolumeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ags", APIVersion, "CreateVolume")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateVolume require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateVolumeResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateVolumeTemplateRequest() (request *CreateVolumeTemplateRequest) {
+    request = &CreateVolumeTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ags", APIVersion, "CreateVolumeTemplate")
+    
+    
+    return
+}
+
+func NewCreateVolumeTemplateResponse() (response *CreateVolumeTemplateResponse) {
+    response = &CreateVolumeTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateVolumeTemplate
+// 创建 VolumeTemplate
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_DUPLICATEREQUEST = "FailedOperation.DuplicateRequest"
+//  FAILEDOPERATION_REQUESTINPROGRESS = "FailedOperation.RequestInProgress"
+//  INTERNALERROR = "InternalError"
+//  LIMITEXCEEDED_VOLUMETEMPLATE = "LimitExceeded.VolumeTemplate"
+func (c *Client) CreateVolumeTemplate(request *CreateVolumeTemplateRequest) (response *CreateVolumeTemplateResponse, err error) {
+    return c.CreateVolumeTemplateWithContext(context.Background(), request)
+}
+
+// CreateVolumeTemplate
+// 创建 VolumeTemplate
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_DUPLICATEREQUEST = "FailedOperation.DuplicateRequest"
+//  FAILEDOPERATION_REQUESTINPROGRESS = "FailedOperation.RequestInProgress"
+//  INTERNALERROR = "InternalError"
+//  LIMITEXCEEDED_VOLUMETEMPLATE = "LimitExceeded.VolumeTemplate"
+func (c *Client) CreateVolumeTemplateWithContext(ctx context.Context, request *CreateVolumeTemplateRequest) (response *CreateVolumeTemplateResponse, err error) {
+    if request == nil {
+        request = NewCreateVolumeTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ags", APIVersion, "CreateVolumeTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateVolumeTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateVolumeTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteAPIKeyRequest() (request *DeleteAPIKeyRequest) {
     request = &DeleteAPIKeyRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1811,6 +1927,116 @@ func (c *Client) DeleteSessionSpaceWithContext(ctx context.Context, request *Del
     request.SetContext(ctx)
     
     response = NewDeleteSessionSpaceResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteVolumeRequest() (request *DeleteVolumeRequest) {
+    request = &DeleteVolumeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ags", APIVersion, "DeleteVolume")
+    
+    
+    return
+}
+
+func NewDeleteVolumeResponse() (response *DeleteVolumeResponse) {
+    response = &DeleteVolumeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteVolume
+// 删除 Volume
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeleteVolume(request *DeleteVolumeRequest) (response *DeleteVolumeResponse, err error) {
+    return c.DeleteVolumeWithContext(context.Background(), request)
+}
+
+// DeleteVolume
+// 删除 Volume
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeleteVolumeWithContext(ctx context.Context, request *DeleteVolumeRequest) (response *DeleteVolumeResponse, err error) {
+    if request == nil {
+        request = NewDeleteVolumeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ags", APIVersion, "DeleteVolume")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteVolume require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteVolumeResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteVolumeTemplateRequest() (request *DeleteVolumeTemplateRequest) {
+    request = &DeleteVolumeTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ags", APIVersion, "DeleteVolumeTemplate")
+    
+    
+    return
+}
+
+func NewDeleteVolumeTemplateResponse() (response *DeleteVolumeTemplateResponse) {
+    response = &DeleteVolumeTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteVolumeTemplate
+// 删除 VolumeTemplate
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteVolumeTemplate(request *DeleteVolumeTemplateRequest) (response *DeleteVolumeTemplateResponse, err error) {
+    return c.DeleteVolumeTemplateWithContext(context.Background(), request)
+}
+
+// DeleteVolumeTemplate
+// 删除 VolumeTemplate
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteVolumeTemplateWithContext(ctx context.Context, request *DeleteVolumeTemplateRequest) (response *DeleteVolumeTemplateResponse, err error) {
+    if request == nil {
+        request = NewDeleteVolumeTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ags", APIVersion, "DeleteVolumeTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteVolumeTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteVolumeTemplateResponse()
     err = c.Send(request, response)
     return
 }
@@ -3425,6 +3651,110 @@ func (c *Client) DescribeSessionsWithContext(ctx context.Context, request *Descr
     return
 }
 
+func NewDescribeVolumeListRequest() (request *DescribeVolumeListRequest) {
+    request = &DescribeVolumeListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ags", APIVersion, "DescribeVolumeList")
+    
+    
+    return
+}
+
+func NewDescribeVolumeListResponse() (response *DescribeVolumeListResponse) {
+    response = &DescribeVolumeListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeVolumeList
+// 查询 Volume 列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVolumeList(request *DescribeVolumeListRequest) (response *DescribeVolumeListResponse, err error) {
+    return c.DescribeVolumeListWithContext(context.Background(), request)
+}
+
+// DescribeVolumeList
+// 查询 Volume 列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVolumeListWithContext(ctx context.Context, request *DescribeVolumeListRequest) (response *DescribeVolumeListResponse, err error) {
+    if request == nil {
+        request = NewDescribeVolumeListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ags", APIVersion, "DescribeVolumeList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeVolumeList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeVolumeListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeVolumeTemplateListRequest() (request *DescribeVolumeTemplateListRequest) {
+    request = &DescribeVolumeTemplateListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ags", APIVersion, "DescribeVolumeTemplateList")
+    
+    
+    return
+}
+
+func NewDescribeVolumeTemplateListResponse() (response *DescribeVolumeTemplateListResponse) {
+    response = &DescribeVolumeTemplateListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeVolumeTemplateList
+// 查询 VolumeTemplate 列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVolumeTemplateList(request *DescribeVolumeTemplateListRequest) (response *DescribeVolumeTemplateListResponse, err error) {
+    return c.DescribeVolumeTemplateListWithContext(context.Background(), request)
+}
+
+// DescribeVolumeTemplateList
+// 查询 VolumeTemplate 列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVolumeTemplateListWithContext(ctx context.Context, request *DescribeVolumeTemplateListRequest) (response *DescribeVolumeTemplateListResponse, err error) {
+    if request == nil {
+        request = NewDescribeVolumeTemplateListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ags", APIVersion, "DescribeVolumeTemplateList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeVolumeTemplateList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeVolumeTemplateListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewGetSkillPackageDownloadURLRequest() (request *GetSkillPackageDownloadURLRequest) {
     request = &GetSkillPackageDownloadURLRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -4653,6 +4983,116 @@ func (c *Client) UpdateSandboxToolWithContext(ctx context.Context, request *Upda
     request.SetContext(ctx)
     
     response = NewUpdateSandboxToolResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewUpdateVolumeRequest() (request *UpdateVolumeRequest) {
+    request = &UpdateVolumeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ags", APIVersion, "UpdateVolume")
+    
+    
+    return
+}
+
+func NewUpdateVolumeResponse() (response *UpdateVolumeResponse) {
+    response = &UpdateVolumeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UpdateVolume
+// 更新 Volume
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) UpdateVolume(request *UpdateVolumeRequest) (response *UpdateVolumeResponse, err error) {
+    return c.UpdateVolumeWithContext(context.Background(), request)
+}
+
+// UpdateVolume
+// 更新 Volume
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) UpdateVolumeWithContext(ctx context.Context, request *UpdateVolumeRequest) (response *UpdateVolumeResponse, err error) {
+    if request == nil {
+        request = NewUpdateVolumeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ags", APIVersion, "UpdateVolume")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UpdateVolume require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUpdateVolumeResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewUpdateVolumeTemplateRequest() (request *UpdateVolumeTemplateRequest) {
+    request = &UpdateVolumeTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ags", APIVersion, "UpdateVolumeTemplate")
+    
+    
+    return
+}
+
+func NewUpdateVolumeTemplateResponse() (response *UpdateVolumeTemplateResponse) {
+    response = &UpdateVolumeTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UpdateVolumeTemplate
+// 更新 VolumeTemplate
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) UpdateVolumeTemplate(request *UpdateVolumeTemplateRequest) (response *UpdateVolumeTemplateResponse, err error) {
+    return c.UpdateVolumeTemplateWithContext(context.Background(), request)
+}
+
+// UpdateVolumeTemplate
+// 更新 VolumeTemplate
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  INTERNALERROR = "InternalError"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) UpdateVolumeTemplateWithContext(ctx context.Context, request *UpdateVolumeTemplateRequest) (response *UpdateVolumeTemplateResponse, err error) {
+    if request == nil {
+        request = NewUpdateVolumeTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ags", APIVersion, "UpdateVolumeTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UpdateVolumeTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUpdateVolumeTemplateResponse()
     err = c.Send(request, response)
     return
 }

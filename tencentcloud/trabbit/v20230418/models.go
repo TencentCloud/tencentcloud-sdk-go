@@ -1771,26 +1771,26 @@ func (r *DescribeRabbitMQServerlessPermissionResponse) FromJsonString(s string) 
 
 // Predefined struct for user
 type DescribeRabbitMQServerlessQueueDetailRequestParams struct {
-	// 实例Id
+	// <p>实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// Vhost参数
+	// <p>Vhost参数</p>
 	VirtualHost *string `json:"VirtualHost,omitnil,omitempty" name:"VirtualHost"`
 
-	// 队列名称
+	// <p>队列名称</p>
 	QueueName *string `json:"QueueName,omitnil,omitempty" name:"QueueName"`
 }
 
 type DescribeRabbitMQServerlessQueueDetailRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例Id
+	// <p>实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// Vhost参数
+	// <p>Vhost参数</p>
 	VirtualHost *string `json:"VirtualHost,omitnil,omitempty" name:"VirtualHost"`
 
-	// 队列名称
+	// <p>队列名称</p>
 	QueueName *string `json:"QueueName,omitnil,omitempty" name:"QueueName"`
 }
 
@@ -1817,95 +1817,98 @@ func (r *DescribeRabbitMQServerlessQueueDetailRequest) FromJsonString(s string) 
 
 // Predefined struct for user
 type DescribeRabbitMQServerlessQueueDetailResponseParams struct {
-	// 实例id
+	// <p>实例id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// Vhost参数
+	// <p>Vhost参数</p>
 	VirtualHost *string `json:"VirtualHost,omitnil,omitempty" name:"VirtualHost"`
 
-	// 队列名称
+	// <p>队列名称</p>
 	QueueName *string `json:"QueueName,omitnil,omitempty" name:"QueueName"`
 
-	// 队列类型,取值classic或quorum
+	// <p>队列类型,取值classic或quorum</p>
 	QueueType *string `json:"QueueType,omitnil,omitempty" name:"QueueType"`
 
-	// 在线消费者数量
+	// <p>在线消费者数量</p>
 	Consumers *int64 `json:"Consumers,omitnil,omitempty" name:"Consumers"`
 
-	// 持久标记
+	// <p>持久标记</p>
 	Durable *bool `json:"Durable,omitnil,omitempty" name:"Durable"`
 
-	// 自动清除
+	// <p>自动清除</p>
 	AutoDelete *bool `json:"AutoDelete,omitnil,omitempty" name:"AutoDelete"`
 
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// MessageTTL参数,classic类型专用
+	// <p>MessageTTL参数,classic类型专用</p>
 	MessageTTL *int64 `json:"MessageTTL,omitnil,omitempty" name:"MessageTTL"`
 
-	// AutoExpire参数
+	// <p>AutoExpire参数</p>
 	AutoExpire *int64 `json:"AutoExpire,omitnil,omitempty" name:"AutoExpire"`
 
-	// MaxLength参数
+	// <p>MaxLength参数</p>
 	MaxLength *int64 `json:"MaxLength,omitnil,omitempty" name:"MaxLength"`
 
-	// MaxLengthBytes参数
+	// <p>MaxLengthBytes参数</p>
 	MaxLengthBytes *int64 `json:"MaxLengthBytes,omitnil,omitempty" name:"MaxLengthBytes"`
 
-	// DeliveryLimit参数,quorum类型专用
+	// <p>DeliveryLimit参数,quorum类型专用</p>
 	DeliveryLimit *int64 `json:"DeliveryLimit,omitnil,omitempty" name:"DeliveryLimit"`
 
-	// OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx
+	// <p>OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx</p>
 	OverflowBehaviour *string `json:"OverflowBehaviour,omitnil,omitempty" name:"OverflowBehaviour"`
 
-	// DeadLetterExchange参数
+	// <p>DeadLetterExchange参数</p>
 	DeadLetterExchange *string `json:"DeadLetterExchange,omitnil,omitempty" name:"DeadLetterExchange"`
 
-	// DeadLetterRoutingKey参数
+	// <p>DeadLetterRoutingKey参数</p>
 	DeadLetterRoutingKey *string `json:"DeadLetterRoutingKey,omitnil,omitempty" name:"DeadLetterRoutingKey"`
 
-	// SingleActiveConsumer参数
+	// <p>SingleActiveConsumer参数</p>
 	SingleActiveConsumer *bool `json:"SingleActiveConsumer,omitnil,omitempty" name:"SingleActiveConsumer"`
 
-	// MaximumPriority参数,classic类型专用
+	// <p>MaximumPriority参数,classic类型专用</p>
 	MaximumPriority *int64 `json:"MaximumPriority,omitnil,omitempty" name:"MaximumPriority"`
 
-	// LazyMode参数,classic类型专用
+	// <p>LazyMode参数,classic类型专用</p>
 	LazyMode *bool `json:"LazyMode,omitnil,omitempty" name:"LazyMode"`
 
-	// MasterLocator参数,classic类型专用
+	// <p>MasterLocator参数,classic类型专用</p>
 	MasterLocator *string `json:"MasterLocator,omitnil,omitempty" name:"MasterLocator"`
 
-	// MaxInMemoryLength参数,quorum类型专用
+	// <p>MaxInMemoryLength参数,quorum类型专用</p>
 	MaxInMemoryLength *int64 `json:"MaxInMemoryLength,omitnil,omitempty" name:"MaxInMemoryLength"`
 
-	// MaxInMemoryBytes参数,quorum类型专用
+	// <p>MaxInMemoryBytes参数,quorum类型专用</p>
 	MaxInMemoryBytes *int64 `json:"MaxInMemoryBytes,omitnil,omitempty" name:"MaxInMemoryBytes"`
 
-	// 创建时间戳,单位秒
+	// <p>创建时间戳,单位秒</p>
 	CreateTime *int64 `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 节点
+	// <p>节点</p>
 	Node *string `json:"Node,omitnil,omitempty" name:"Node"`
 
-	// 仲裁队列死信一致性策略
+	// <p>仲裁队列死信一致性策略</p>
 	DeadLetterStrategy *string `json:"DeadLetterStrategy,omitnil,omitempty" name:"DeadLetterStrategy"`
 
-	// 仲裁队列的领导者选举策略
+	// <p>仲裁队列的领导者选举策略</p>
 	QueueLeaderLocator *string `json:"QueueLeaderLocator,omitnil,omitempty" name:"QueueLeaderLocator"`
 
-	// 仲裁队列的初始副本组大小
+	// <p>仲裁队列的初始副本组大小</p>
 	QuorumInitialGroupSize *int64 `json:"QuorumInitialGroupSize,omitnil,omitempty" name:"QuorumInitialGroupSize"`
 
-	// 是否为独占队列
+	// <p>是否为独占队列</p>
 	Exclusive *bool `json:"Exclusive,omitnil,omitempty" name:"Exclusive"`
 
-	// 生效的策略名
+	// <p>生效的策略名</p>
 	Policy *string `json:"Policy,omitnil,omitempty" name:"Policy"`
 
-	// 扩展参数 key-value
+	// <p>扩展参数 key-value</p>
 	Arguments *string `json:"Arguments,omitnil,omitempty" name:"Arguments"`
+
+	// <p>消费超时时间</p><p>单位：分</p><p>默认值：30</p>
+	ConsumerTimeout *int64 `json:"ConsumerTimeout,omitnil,omitempty" name:"ConsumerTimeout"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -2133,58 +2136,50 @@ func (r *DescribeRabbitMQServerlessUserResponse) FromJsonString(s string) error 
 
 // Predefined struct for user
 type DescribeRabbitMQServerlessVirtualHostRequestParams struct {
-	// 集群实例Id
+	// <p>集群实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// vhost名,不传则查询全部
+	// <p>vhost名,不传则查询全部</p>
 	VirtualHost *string `json:"VirtualHost,omitnil,omitempty" name:"VirtualHost"`
 
-	// 分页Offset
+	// <p>分页Offset</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 分页Limit
+	// <p>分页Limit</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+	// <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
 	Filters *Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 排序依据的字段：
-	// MessageHeapCount - 消息堆积数；
-	// MessageRateInOut - 生产消费速率之和；
-	// MessageRateIn - 生产速率；
-	// MessageRateOut - 消费速率；
+	// <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
 	SortElement *string `json:"SortElement,omitnil,omitempty" name:"SortElement"`
 
-	// 排序顺序，ascend 或 descend
+	// <p>排序顺序，asc或 desc</p>
 	SortOrder *string `json:"SortOrder,omitnil,omitempty" name:"SortOrder"`
 }
 
 type DescribeRabbitMQServerlessVirtualHostRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群实例Id
+	// <p>集群实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// vhost名,不传则查询全部
+	// <p>vhost名,不传则查询全部</p>
 	VirtualHost *string `json:"VirtualHost,omitnil,omitempty" name:"VirtualHost"`
 
-	// 分页Offset
+	// <p>分页Offset</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 分页Limit
+	// <p>分页Limit</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+	// <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
 	Filters *Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 排序依据的字段：
-	// MessageHeapCount - 消息堆积数；
-	// MessageRateInOut - 生产消费速率之和；
-	// MessageRateIn - 生产速率；
-	// MessageRateOut - 消费速率；
+	// <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
 	SortElement *string `json:"SortElement,omitnil,omitempty" name:"SortElement"`
 
-	// 排序顺序，ascend 或 descend
+	// <p>排序顺序，asc或 desc</p>
 	SortOrder *string `json:"SortOrder,omitnil,omitempty" name:"SortOrder"`
 }
 
@@ -2215,10 +2210,10 @@ func (r *DescribeRabbitMQServerlessVirtualHostRequest) FromJsonString(s string) 
 
 // Predefined struct for user
 type DescribeRabbitMQServerlessVirtualHostResponseParams struct {
-	// 返回vhost数量
+	// <p>返回vhost数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// vhost详情列表
+	// <p>vhost详情列表</p>
 	VirtualHostList []*RabbitMQVirtualHostInfo `json:"VirtualHostList,omitnil,omitempty" name:"VirtualHostList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2606,51 +2601,63 @@ func (r *ModifyRabbitMQServerlessPermissionResponse) FromJsonString(s string) er
 
 // Predefined struct for user
 type ModifyRabbitMQServerlessQueueRequestParams struct {
-	// 实例Id
+	// <p>实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// Vhost参数
+	// <p>Vhost参数</p>
 	VirtualHost *string `json:"VirtualHost,omitnil,omitempty" name:"VirtualHost"`
 
-	// 队列名称
+	// <p>队列名称</p>
 	QueueName *string `json:"QueueName,omitnil,omitempty" name:"QueueName"`
 
-	// 新修改的备注
+	// <p>新修改的备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// MessageTTL参数单位ms,classic类型专用	
+	// <p>MessageTTL参数单位ms,classic类型专用</p>
 	MessageTTL *int64 `json:"MessageTTL,omitnil,omitempty" name:"MessageTTL"`
 
-	// DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。
+	// <p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p>
 	DeadLetterExchange *string `json:"DeadLetterExchange,omitnil,omitempty" name:"DeadLetterExchange"`
 
-	// DeadLetterRoutingKey参数。只能包含字母、数字、"."、"-"，"@"，"_"
+	// <p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p>
 	DeadLetterRoutingKey *string `json:"DeadLetterRoutingKey,omitnil,omitempty" name:"DeadLetterRoutingKey"`
+
+	// <p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p>
+	DeliveryLimit *uint64 `json:"DeliveryLimit,omitnil,omitempty" name:"DeliveryLimit"`
+
+	// <p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p>
+	ConsumerTimeout *uint64 `json:"ConsumerTimeout,omitnil,omitempty" name:"ConsumerTimeout"`
 }
 
 type ModifyRabbitMQServerlessQueueRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例Id
+	// <p>实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// Vhost参数
+	// <p>Vhost参数</p>
 	VirtualHost *string `json:"VirtualHost,omitnil,omitempty" name:"VirtualHost"`
 
-	// 队列名称
+	// <p>队列名称</p>
 	QueueName *string `json:"QueueName,omitnil,omitempty" name:"QueueName"`
 
-	// 新修改的备注
+	// <p>新修改的备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// MessageTTL参数单位ms,classic类型专用	
+	// <p>MessageTTL参数单位ms,classic类型专用</p>
 	MessageTTL *int64 `json:"MessageTTL,omitnil,omitempty" name:"MessageTTL"`
 
-	// DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。
+	// <p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p>
 	DeadLetterExchange *string `json:"DeadLetterExchange,omitnil,omitempty" name:"DeadLetterExchange"`
 
-	// DeadLetterRoutingKey参数。只能包含字母、数字、"."、"-"，"@"，"_"
+	// <p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p>
 	DeadLetterRoutingKey *string `json:"DeadLetterRoutingKey,omitnil,omitempty" name:"DeadLetterRoutingKey"`
+
+	// <p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p>
+	DeliveryLimit *uint64 `json:"DeliveryLimit,omitnil,omitempty" name:"DeliveryLimit"`
+
+	// <p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p>
+	ConsumerTimeout *uint64 `json:"ConsumerTimeout,omitnil,omitempty" name:"ConsumerTimeout"`
 }
 
 func (r *ModifyRabbitMQServerlessQueueRequest) ToJsonString() string {
@@ -2672,6 +2679,8 @@ func (r *ModifyRabbitMQServerlessQueueRequest) FromJsonString(s string) error {
 	delete(f, "MessageTTL")
 	delete(f, "DeadLetterExchange")
 	delete(f, "DeadLetterRoutingKey")
+	delete(f, "DeliveryLimit")
+	delete(f, "ConsumerTimeout")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyRabbitMQServerlessQueueRequest has unknown keys!", "")
 	}
@@ -2680,7 +2689,7 @@ func (r *ModifyRabbitMQServerlessQueueRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyRabbitMQServerlessQueueResponseParams struct {
-	// 队列名称
+	// <p>队列名称</p>
 	QueueName *string `json:"QueueName,omitnil,omitempty" name:"QueueName"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3010,6 +3019,12 @@ type RabbitMQClusterInfo struct {
 
 	// <p>消费超时时间，单位min</p>
 	ConsumerTimeout *uint64 `json:"ConsumerTimeout,omitnil,omitempty" name:"ConsumerTimeout"`
+
+	// <p>存储加密是否开启</p>
+	StoreEncryptEnabled *bool `json:"StoreEncryptEnabled,omitnil,omitempty" name:"StoreEncryptEnabled"`
+
+	// <p>开启的情况下使用的kmskeyid</p>
+	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
 }
 
 type RabbitMQClusterSpecInfo struct {
@@ -3246,14 +3261,23 @@ type RabbitMQQueueListInfo struct {
 }
 
 type RabbitMQServerlessAccessInfo struct {
-	// 公网域名
+	// <p>公网域名</p>
 	PublicAccessEndpoint *string `json:"PublicAccessEndpoint,omitnil,omitempty" name:"PublicAccessEndpoint"`
 
-	// 公网状态
+	// <p>公网状态</p>
 	PublicDataStreamStatus *string `json:"PublicDataStreamStatus,omitnil,omitempty" name:"PublicDataStreamStatus"`
 
-	// 公网CLB实例ID
+	// <p>公网CLB实例ID</p>
 	PublicClbId *string `json:"PublicClbId,omitnil,omitempty" name:"PublicClbId"`
+
+	// <p>tls端口绑定的clb</p>
+	TlsPublicClbId *string `json:"TlsPublicClbId,omitnil,omitempty" name:"TlsPublicClbId"`
+
+	// <p>tls公网接入点</p>
+	TlsPublicAccessEndpoint *string `json:"TlsPublicAccessEndpoint,omitnil,omitempty" name:"TlsPublicAccessEndpoint"`
+
+	// <p>tls公网接入点状态</p>
+	TlsPublicDataStreamStatus *string `json:"TlsPublicDataStreamStatus,omitnil,omitempty" name:"TlsPublicDataStreamStatus"`
 }
 
 type RabbitMQServerlessEndpoint struct {
@@ -3280,71 +3304,74 @@ type RabbitMQServerlessEndpoint struct {
 }
 
 type RabbitMQServerlessInstance struct {
-	// 实例Id
+	// <p>实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 实例名称
+	// <p>实例名称</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// 实例版本号
+	// <p>实例版本号</p>
 	InstanceVersion *string `json:"InstanceVersion,omitnil,omitempty" name:"InstanceVersion"`
 
-	// 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
+	// <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// TPS
+	// <p>TPS</p>
 	MaxTps *int64 `json:"MaxTps,omitnil,omitempty" name:"MaxTps"`
 
-	// 带宽
+	// <p>带宽</p>
 	MaxBandWidth *int64 `json:"MaxBandWidth,omitnil,omitempty" name:"MaxBandWidth"`
 
-	// 集群过期时间
+	// <p>集群过期时间</p>
 	ExpireTime *uint64 `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
-	// 自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)
+	// <p>自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)</p>
 	AutoRenewFlag *uint64 `json:"AutoRenewFlag,omitnil,omitempty" name:"AutoRenewFlag"`
 
-	// 0-后付费，1-预付费
+	// <p>0-后付费，1-预付费</p>
 	PayMode *uint64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 集群规格
+	// <p>集群规格</p>
 	SpecName *string `json:"SpecName,omitnil,omitempty" name:"SpecName"`
 
-	// 异常信息
+	// <p>异常信息</p>
 	ExceptionInformation *string `json:"ExceptionInformation,omitnil,omitempty" name:"ExceptionInformation"`
 
-	// 公网接入点
+	// <p>公网接入点</p>
 	PublicAccessEndpoint *string `json:"PublicAccessEndpoint,omitnil,omitempty" name:"PublicAccessEndpoint"`
 
-	// 私有网络接入点
+	// <p>私有网络接入点</p>
 	Vpcs []*RabbitMQServerlessEndpoint `json:"Vpcs,omitnil,omitempty" name:"Vpcs"`
 
-	// 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
+	// <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
 	ClusterStatus *int64 `json:"ClusterStatus,omitnil,omitempty" name:"ClusterStatus"`
 
-	// 集群类型：1
+	// <p>集群类型：1</p>
 	InstanceType *uint64 `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 过期时间
+	// <p>过期时间</p>
 	CreateTime *uint64 `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 为了兼容托管版，固定值 0
+	// <p>为了兼容托管版，固定值 0</p>
 	NodeCount *int64 `json:"NodeCount,omitnil,omitempty" name:"NodeCount"`
 
-	// 为了兼容托管版，固定值 0
+	// <p>为了兼容托管版，固定值 0</p>
 	MaxStorage *int64 `json:"MaxStorage,omitnil,omitempty" name:"MaxStorage"`
 
-	// 隔离时间
+	// <p>隔离时间</p>
 	IsolatedTime *uint64 `json:"IsolatedTime,omitnil,omitempty" name:"IsolatedTime"`
 
-	// Serverless 扩展字段
+	// <p>Serverless 扩展字段</p>
 	ServerlessExt *string `json:"ServerlessExt,omitnil,omitempty" name:"ServerlessExt"`
 
-	// 实例标签列表
+	// <p>实例标签列表</p>
 	Tags []*RabbitMQServerlessTag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>公网TLS接入点</p>
+	TlsPublicAccessEndpoint *string `json:"TlsPublicAccessEndpoint,omitnil,omitempty" name:"TlsPublicAccessEndpoint"`
 }
 
 type RabbitMQServerlessKeyValuePair struct {

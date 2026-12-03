@@ -4785,6 +4785,60 @@ func (c *Client) DescribeResourceSummaryWithContext(ctx context.Context, request
     return
 }
 
+func NewDescribeResourceUsageListRequest() (request *DescribeResourceUsageListRequest) {
+    request = &DescribeResourceUsageListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("adp", APIVersion, "DescribeResourceUsageList")
+    
+    
+    return
+}
+
+func NewDescribeResourceUsageListResponse() (response *DescribeResourceUsageListResponse) {
+    response = &DescribeResourceUsageListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeResourceUsageList
+// 查询账号资源详情，返回当前各项资源的配额与用量；每条用量均带资源类型（ResourceType）与计量单位（ResourceUnit），覆盖 PU、知识库存储容量、成员、共享知识库、空间、应用、云盘、专属并发、专属TPM、专属算力、应用接口QPM 等资源
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_PLAN = "ResourceNotFound.Plan"
+func (c *Client) DescribeResourceUsageList(request *DescribeResourceUsageListRequest) (response *DescribeResourceUsageListResponse, err error) {
+    return c.DescribeResourceUsageListWithContext(context.Background(), request)
+}
+
+// DescribeResourceUsageList
+// 查询账号资源详情，返回当前各项资源的配额与用量；每条用量均带资源类型（ResourceType）与计量单位（ResourceUnit），覆盖 PU、知识库存储容量、成员、共享知识库、空间、应用、云盘、专属并发、专属TPM、专属算力、应用接口QPM 等资源
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_PLAN = "ResourceNotFound.Plan"
+func (c *Client) DescribeResourceUsageListWithContext(ctx context.Context, request *DescribeResourceUsageListRequest) (response *DescribeResourceUsageListResponse, err error) {
+    if request == nil {
+        request = NewDescribeResourceUsageListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "adp", APIVersion, "DescribeResourceUsageList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeResourceUsageList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeResourceUsageListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeSkillCategoryListRequest() (request *DescribeSkillCategoryListRequest) {
     request = &DescribeSkillCategoryListRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -4808,8 +4862,9 @@ func NewDescribeSkillCategoryListResponse() (response *DescribeSkillCategoryList
 // 查询 Skill 分类列表
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_PLAN = "ResourceNotFound.Plan"
 func (c *Client) DescribeSkillCategoryList(request *DescribeSkillCategoryListRequest) (response *DescribeSkillCategoryListResponse, err error) {
     return c.DescribeSkillCategoryListWithContext(context.Background(), request)
 }
@@ -4818,8 +4873,9 @@ func (c *Client) DescribeSkillCategoryList(request *DescribeSkillCategoryListReq
 // 查询 Skill 分类列表
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_PLAN = "ResourceNotFound.Plan"
 func (c *Client) DescribeSkillCategoryListWithContext(ctx context.Context, request *DescribeSkillCategoryListRequest) (response *DescribeSkillCategoryListResponse, err error) {
     if request == nil {
         request = NewDescribeSkillCategoryListRequest()
@@ -4860,8 +4916,9 @@ func NewDescribeSkillDetailResponse() (response *DescribeSkillDetailResponse) {
 // 查询skill详情
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_PLAN = "ResourceNotFound.Plan"
 func (c *Client) DescribeSkillDetail(request *DescribeSkillDetailRequest) (response *DescribeSkillDetailResponse, err error) {
     return c.DescribeSkillDetailWithContext(context.Background(), request)
 }
@@ -4870,8 +4927,9 @@ func (c *Client) DescribeSkillDetail(request *DescribeSkillDetailRequest) (respo
 // 查询skill详情
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_PLAN = "ResourceNotFound.Plan"
 func (c *Client) DescribeSkillDetailWithContext(ctx context.Context, request *DescribeSkillDetailRequest) (response *DescribeSkillDetailResponse, err error) {
     if request == nil {
         request = NewDescribeSkillDetailRequest()
@@ -4912,8 +4970,9 @@ func NewDescribeSkillReferenceListResponse() (response *DescribeSkillReferenceLi
 // 查询某个 Skill 被引用的详情列表（按 SkillRefType 分组：OpenClaw / cloud agent / 企业助手 agent） 鉴权：同 DescribeSkillDetail（能看该 Skill 即可查）
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_PLAN = "ResourceNotFound.Plan"
 func (c *Client) DescribeSkillReferenceList(request *DescribeSkillReferenceListRequest) (response *DescribeSkillReferenceListResponse, err error) {
     return c.DescribeSkillReferenceListWithContext(context.Background(), request)
 }
@@ -4922,8 +4981,9 @@ func (c *Client) DescribeSkillReferenceList(request *DescribeSkillReferenceListR
 // 查询某个 Skill 被引用的详情列表（按 SkillRefType 分组：OpenClaw / cloud agent / 企业助手 agent） 鉴权：同 DescribeSkillDetail（能看该 Skill 即可查）
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_PLAN = "ResourceNotFound.Plan"
 func (c *Client) DescribeSkillReferenceListWithContext(ctx context.Context, request *DescribeSkillReferenceListRequest) (response *DescribeSkillReferenceListResponse, err error) {
     if request == nil {
         request = NewDescribeSkillReferenceListRequest()
@@ -4964,8 +5024,9 @@ func NewDescribeSkillSummaryListResponse() (response *DescribeSkillSummaryListRe
 // 查询 Skill 列表
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_PLAN = "ResourceNotFound.Plan"
 func (c *Client) DescribeSkillSummaryList(request *DescribeSkillSummaryListRequest) (response *DescribeSkillSummaryListResponse, err error) {
     return c.DescribeSkillSummaryListWithContext(context.Background(), request)
 }
@@ -4974,8 +5035,9 @@ func (c *Client) DescribeSkillSummaryList(request *DescribeSkillSummaryListReque
 // 查询 Skill 列表
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_PLAN = "ResourceNotFound.Plan"
 func (c *Client) DescribeSkillSummaryListWithContext(ctx context.Context, request *DescribeSkillSummaryListRequest) (response *DescribeSkillSummaryListResponse, err error) {
     if request == nil {
         request = NewDescribeSkillSummaryListRequest()

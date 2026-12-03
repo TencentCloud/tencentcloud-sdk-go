@@ -4124,6 +4124,9 @@ type SessionInfo struct {
 	// <p>如果该会话由任务触发，则携带触发其会话的任务ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>会话已记录的推理等级</p>
+	ThinkingLevel *string `json:"ThinkingLevel,omitnil,omitempty" name:"ThinkingLevel"`
 }
 
 type SkillInfo struct {

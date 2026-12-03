@@ -373,7 +373,7 @@ func NewCreateInstanceAccountResponse() (response *CreateInstanceAccountResponse
 }
 
 // CreateInstanceAccount
-// 本接口（CreateInstanceAccount）用于自定义访问实例的账号。
+// 本接口（CreateInstanceAccount）用于自定义访问实例的账号（仅存储版支持）。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"
@@ -385,7 +385,7 @@ func (c *Client) CreateInstanceAccount(request *CreateInstanceAccountRequest) (r
 }
 
 // CreateInstanceAccount
-// 本接口（CreateInstanceAccount）用于自定义访问实例的账号。
+// 本接口（CreateInstanceAccount）用于自定义访问实例的账号（仅存储版支持）。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"
@@ -497,7 +497,7 @@ func NewDeleteInstanceAccountResponse() (response *DeleteInstanceAccountResponse
 }
 
 // DeleteInstanceAccount
-// 本接口（DeleteInstanceAccount）用于删除实例自定义账号。
+// 本接口（DeleteInstanceAccount）用于删除实例自定义账号（仅存储版支持）。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"
@@ -509,7 +509,7 @@ func (c *Client) DeleteInstanceAccount(request *DeleteInstanceAccountRequest) (r
 }
 
 // DeleteInstanceAccount
-// 本接口（DeleteInstanceAccount）用于删除实例自定义账号。
+// 本接口（DeleteInstanceAccount）用于删除实例自定义账号（仅存储版支持）。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"
@@ -745,7 +745,7 @@ func NewDescribeInstanceAccountResponse() (response *DescribeInstanceAccountResp
 }
 
 // DescribeInstanceAccount
-// 本接口（DescribeInstanceAccount）用于查看实例账号信息。
+// 本接口（DescribeInstanceAccount）用于查看实例账号信息（仅存储版支持）。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"
@@ -756,7 +756,7 @@ func (c *Client) DescribeInstanceAccount(request *DescribeInstanceAccountRequest
 }
 
 // DescribeInstanceAccount
-// 本接口（DescribeInstanceAccount）用于查看实例账号信息。
+// 本接口（DescribeInstanceAccount）用于查看实例账号信息（仅存储版支持）。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"
@@ -1805,6 +1805,64 @@ func (c *Client) DestroyPrepaidInstanceWithContext(ctx context.Context, request 
     return
 }
 
+func NewDisableReplicaReadonlyRequest() (request *DisableReplicaReadonlyRequest) {
+    request = &DisableReplicaReadonlyRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("keewidb", APIVersion, "DisableReplicaReadonly")
+    
+    
+    return
+}
+
+func NewDisableReplicaReadonlyResponse() (response *DisableReplicaReadonlyResponse) {
+    response = &DisableReplicaReadonlyResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DisableReplicaReadonly
+// 本接口（DisableReplicaReadonly）用于禁用副本只读功能（仅存储版支持）。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"
+//  FAILEDOPERATION_UNSUPPORTERROR = "FailedOperation.UnSupportError"
+//  INTERNALERROR_DBOPERATIONFAILED = "InternalError.DbOperationFailed"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_PERMISSIONDENIED = "InvalidParameter.PermissionDenied"
+func (c *Client) DisableReplicaReadonly(request *DisableReplicaReadonlyRequest) (response *DisableReplicaReadonlyResponse, err error) {
+    return c.DisableReplicaReadonlyWithContext(context.Background(), request)
+}
+
+// DisableReplicaReadonly
+// 本接口（DisableReplicaReadonly）用于禁用副本只读功能（仅存储版支持）。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"
+//  FAILEDOPERATION_UNSUPPORTERROR = "FailedOperation.UnSupportError"
+//  INTERNALERROR_DBOPERATIONFAILED = "InternalError.DbOperationFailed"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_PERMISSIONDENIED = "InvalidParameter.PermissionDenied"
+func (c *Client) DisableReplicaReadonlyWithContext(ctx context.Context, request *DisableReplicaReadonlyRequest) (response *DisableReplicaReadonlyResponse, err error) {
+    if request == nil {
+        request = NewDisableReplicaReadonlyRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "keewidb", APIVersion, "DisableReplicaReadonly")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DisableReplicaReadonly require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDisableReplicaReadonlyResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDisassociateSecurityGroupsRequest() (request *DisassociateSecurityGroupsRequest) {
     request = &DisassociateSecurityGroupsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1859,6 +1917,66 @@ func (c *Client) DisassociateSecurityGroupsWithContext(ctx context.Context, requ
     request.SetContext(ctx)
     
     response = NewDisassociateSecurityGroupsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewEnableReplicaReadonlyRequest() (request *EnableReplicaReadonlyRequest) {
+    request = &EnableReplicaReadonlyRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("keewidb", APIVersion, "EnableReplicaReadonly")
+    
+    
+    return
+}
+
+func NewEnableReplicaReadonlyResponse() (response *EnableReplicaReadonlyResponse) {
+    response = &EnableReplicaReadonlyResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// EnableReplicaReadonly
+// 本接口（EnableReplicaReadonly）用于启用副本只读功能（仅存储版支持）。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"
+//  FAILEDOPERATION_UNSUPPORTERROR = "FailedOperation.UnSupportError"
+//  INTERNALERROR_DBOPERATIONFAILED = "InternalError.DbOperationFailed"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_PERMISSIONDENIED = "InvalidParameter.PermissionDenied"
+//  RESOURCEUNAVAILABLE_INSTANCECONFERROR = "ResourceUnavailable.InstanceConfError"
+func (c *Client) EnableReplicaReadonly(request *EnableReplicaReadonlyRequest) (response *EnableReplicaReadonlyResponse, err error) {
+    return c.EnableReplicaReadonlyWithContext(context.Background(), request)
+}
+
+// EnableReplicaReadonly
+// 本接口（EnableReplicaReadonly）用于启用副本只读功能（仅存储版支持）。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"
+//  FAILEDOPERATION_UNSUPPORTERROR = "FailedOperation.UnSupportError"
+//  INTERNALERROR_DBOPERATIONFAILED = "InternalError.DbOperationFailed"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_PERMISSIONDENIED = "InvalidParameter.PermissionDenied"
+//  RESOURCEUNAVAILABLE_INSTANCECONFERROR = "ResourceUnavailable.InstanceConfError"
+func (c *Client) EnableReplicaReadonlyWithContext(ctx context.Context, request *EnableReplicaReadonlyRequest) (response *EnableReplicaReadonlyResponse, err error) {
+    if request == nil {
+        request = NewEnableReplicaReadonlyRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "keewidb", APIVersion, "EnableReplicaReadonly")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("EnableReplicaReadonly require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewEnableReplicaReadonlyResponse()
     err = c.Send(request, response)
     return
 }
@@ -2133,7 +2251,7 @@ func NewModifyInstanceAccountResponse() (response *ModifyInstanceAccountResponse
 }
 
 // ModifyInstanceAccount
-// 本接口（ModifyInstanceAccount）用于修改实例账号。
+// 本接口（ModifyInstanceAccount）用于修改实例账号（仅存储版支持）。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"
@@ -2146,7 +2264,7 @@ func (c *Client) ModifyInstanceAccount(request *ModifyInstanceAccountRequest) (r
 }
 
 // ModifyInstanceAccount
-// 本接口（ModifyInstanceAccount）用于修改实例账号。
+// 本接口（ModifyInstanceAccount）用于修改实例账号（仅存储版支持）。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_SYSTEMERROR = "FailedOperation.SystemError"

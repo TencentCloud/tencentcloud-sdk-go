@@ -153,7 +153,7 @@ type ApproverInfo struct {
 	// <p>【在用文件发起合同场景下才有效，模板发起场景下需要在模板中配置】指定个人签署方查看合同的校验方式,可以传值如下:</p><ul><li>  **1**   : （默认）人脸识别,人脸识别后才能合同内容</li><li>  **2**  : 手机号验证, 用户手机号和参与方手机号(ApproverMobile)相同即可查看合同内容（当手写签名方式为OCR_ESIGN时，该校验方式无效，因为这种签名方式依赖实名认证）</li></ul>注: <ul><li>如果合同流程设置ApproverVerifyType查看合同的校验方式,    则忽略此签署人的查看合同的校验方式</li><li>此字段可传多个校验方式</li></ul>
 	ApproverVerifyTypes []*int64 `json:"ApproverVerifyTypes,omitnil,omitempty" name:"ApproverVerifyTypes"`
 
-	// <p>【在用文件发起合同场景下才有效，模板发起场景下需要在模板中配置】您可以指定签署方签署合同的认证校验方式，可传递以下值：</p><ul><li>**1**：人脸认证，需进行人脸识别成功后才能签署合同；</li><li>**2**：签署密码，需输入与用户在腾讯电子签设置的密码一致才能校验成功进行合同签署；</li><li>**3**：运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行合同签署。（如果是港澳台客户，建议不要选择这个）</li><li>**5**：设备指纹识别，需要对比手机机主预留的指纹信息，校验一致才能成功进行合同签署。（iOS系统暂不支持该校验方式）</li><li>**6**：设备面容识别，需要对比手机机主预留的人脸信息，校验一致才能成功进行合同签署。（Android系统暂不支持该校验方式）</li></ul><p>默认为：<br>1(人脸认证 ),2(签署密码),3(运营商三要素),5(设备指纹识别),6(设备面容识别)</p><p>注：</p><ol><li>用<font color="red">模板创建合同场景</font>, 签署人的认证方式需要在配置模板的时候指定, <font color="red">在创建合同重新指定无效</font></li><li>运营商三要素认证方式对手机号运营商及前缀有限制,可以参考<a href="https://qian.tencent.com/developers/company/mobile_support">运营商支持列表类</a>得到具体的支持说明</li><li>校验方式不允许只包含<font color="red">设备指纹识别</font>和<font color="red">设备面容识别</font>，至少需要再增加一种其他校验方式。</li><li><font color="red">设备指纹识别</font>和<font color="red">设备面容识别</font>只支持小程序使用，其他端暂不支持。</li></ol>
+	// <p>【在用文件发起合同场景下才有效，模板发起场景下需要在模板中配置】您可以指定签署方签署合同的认证校验方式，可传递以下值：</p><ul><li>**1**：人脸认证，需进行人脸识别成功后才能签署合同；</li><li>**2**：签署密码，需输入与用户在腾讯电子签设置的密码一致才能校验成功进行合同签署；</li><li>**3**：运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行合同签署。（如果是港澳台客户，建议不要选择这个）</li><li>**5**：设备指纹识别，需要对比手机机主预留的指纹信息，校验一致才能成功进行合同签署。（iOS系统暂不支持该校验方式）</li><li>**6**：设备面容识别，需要对比手机机主预留的人脸信息，校验一致才能成功进行合同签署。（Android系统暂不支持该校验方式）</li>  <li>**7**：视频双录认证，签署时需通过「语音问答或点头确认」完成签署意愿核身，并同步进行人脸核身与视频录制，校验一致且意愿确认通  过后方可签署合同。<font color="red">该方式不能与其他认证校验方式同时选择</font></li></ul><p>默认为：<br>1(人脸认证 ),2(签署密码),3(运营商三要素),5(设备指纹识别),6(设备面容识别)</p><p>注：</p><ol><li>用<font color="red">模板创建合同场景</font>, 签署人的认证方式需要在配置模板的时候指定, <font color="red">在创建合同重新指定无效</font></li><li>运营商三要素认证方式对手机号运营商及前缀有限制,可以参考<a href="https://qian.tencent.com/developers/company/mobile_support">运营商支持列表类</a>得到具体的支持说明</li><li>校验方式不允许只包含<font color="red">设备指纹识别</font>和<font color="red">设备面容识别</font>，至少需要再增加一种其他校验方式。</li><li><font color="red">设备指纹识别</font>和<font color="red">设备面容识别</font>只支持小程序使用，其他端暂不支持。</li><li><font color="red">视频双录认证(7) 不可与其他认证校验方式同时选择</font>：若 ApproverSignTypes 中同时传入 7 与 1/2/3/5/6任意值，接口将返回错误「视频双录认证不可与其他认证方式同时选择」。</li><li><font color="red">视频双录认证(7) 仅支持个人签署方</font>（ApproverType=1）：企业签署方(0)、个人授权签(7)、个人PIN码签(10) 指定该方式将被拒绝。</li><li>指定视频双录认证(7) 时，需同时通过 <font color="red">Intention</font> 字段配置视频核身意图（见下方 Intention<br>字段说明）；<font color="red">未传 Intention 不会报错</font>，系统将自动补充默认的问答配置；</li></ol>
 	ApproverSignTypes []*int64 `json:"ApproverSignTypes,omitnil,omitempty" name:"ApproverSignTypes"`
 
 	// <p>此签署人（员工或者个人）签署前，是否需要发起方企业审批，取值如下：<ul><li><strong>false</strong>：（默认）不需要审批，直接签署。</li><li><strong>true</strong>：需要走审批流程。当到对应参与人签署时，会阻塞其签署操作，等待企业内部审批完成。</li></ul>企业可以通过CreateFlowSignReview审批接口通知腾讯电子签平台企业内部审批结果<ul><li>如果企业通知腾讯电子签平台审核通过，签署方可继续签署动作。</li><li>如果企业通知腾讯电子签平台审核未通过，平台将继续阻塞签署方的签署动作，直到企业通知平台审核通过。</li></ul>注：<code>此功能可用于与发起方企业内部的审批流程进行关联，支持手动、“授权签”合同</code><img src="https://qcloudimg.tencent-cloud.cn/raw/b14d5188ed0229d1401e74a9a49cab6d.png" alt="image"></p>
@@ -185,6 +185,12 @@ type ApproverInfo struct {
 
 	// <h2>PinCode计算规则</h2>  <p>当使用 PIN 码授权签进行身份验证时，需要按以下规则生成 <code>PinCode</code>。</p>  <h3 id="计算公式">计算公式</h3>  <pre><code class="language-text">PinCode = HMAC_SHA256(SHA256(PIN 码)，合同名称) </code></pre>  <p>示例： PinCode = HMAC_SHA256(SHA256("v0ZIwH8lRDLsWRHJWJT7PR05FoXdl4S2")，"给张三的入职合同")</p>  <table> <thead> <tr> <th>参数</th> <th>说明</th> </tr> </thead>  <tbody> <tr> <td><strong>PIN 码</strong></td> <td>企业员工、他方(合作方)企业、个人授权的 PIN 码</td> </tr>  <tr> <td><strong>合同名称</strong></td> <td>签署流程名称，即FlowName，<font color="#FF0000">需去除合同名称前后空格后再进行计算</font></td> </tr>   </tbody> </table>
 	PinCode *string `json:"PinCode,omitnil,omitempty" name:"PinCode"`
+
+	// <p>用于指定签署方签署合同的证书等级，<font color="red">仅个人签署方有效</font>。可传递以下值：<br>  <ul><li><strong>BASIC</strong>：基础级（默认）；</li><br>  <li><strong>ADVANCED</strong>：高等级证书。</li></ul></p><p>注：</p><ol><li>企业签署方(0)、个人授权签(7)、个人PIN码签(10) 指定 ADVANCED 将被拒绝，返回「企业签署方，暂不支持高等级证书」。</li><li><font color="red">合同组发起场景下，同一签署方在不同子合同中的证书等级必须一致</font>；不一致时整个合同组发起请求失败，返回「合同组中，同一个签署方，其签署证书等级要一致」。注意：不传（空字符串）与 BASIC 语义相同但会被判定为不一致，建议同一签署方在各子合同中保持写法统一。</li></ol><p>枚举值：</p><ul><li>BASIC： 基础级证书</li><li>ADVANCED： 高等级证书</li></ul><p>默认值：BASIC</p>
+	CertificateLevel *string `json:"CertificateLevel,omitnil,omitempty" name:"CertificateLevel"`
+
+	// <p>视频核身意图配置.<br>【仅在签署认证方式指定为视频双录认证(7)，或签署证书等级指定为 ADVANCED 时有效；<br>    模板发起场景下，若模板已配置，则以模板中的配置为准】<br>  用于指定签署方的视频核身意图配置（语音问答 / 点头确认的播报文案、识别参数，以及视频核身认证次数上限）。<br>  可传递以下字段：<br>  <ul><li><strong>IntentionType</strong>：视频核身意图类型，<font color="red">必填</font>。可传递 <strong>1</strong>（QUESTION_ANSWER，问答模<br>  式，系统语音播报问题并核验签署人的语音回答）、<strong>2</strong>（NOD，点头模式，系统语音播报提示文本并由签署人点头确认）；<font color="red">传 0（UNKNOWN_INTENTION）将被拒绝</font>，返回「视频双录认证必须同时配置问答或点头模式」。</li><br>  <li><strong>IntentionQuestions</strong>：问答模式下的播报问题与标准答案列表，问答模式必填，<font color="red">当前仅支持 1<br>  轮问答</font>。每项包含 Question（系统语音播报的问题文本）与 Answers（用于自动判断回答是否命中的标准答案列表）。</li><br>  <li><strong>IntentionActions</strong>：点头模式下的播报文本列表，点头模式必填，<font color="red">当前仅支持 1 个提示文本</font>。每项包含<br>  Text（系统语音播报的文本，例如「请问您本次业务是本人自愿办理吗？如是，请点头确认。」）。</li><br>  <li><strong>RuleIdConfig</strong>：语音识别与播报配置，非必填。包含<br>  MouthOpenRecognition（用户语音回答过程中是否开启张嘴识别检测，默认不开启，仅问答模式生效）与<br>  Speed（语音播报速度，问答与点头模式均生效，取值 0 智能语速(默认) / 1 固定1倍速 / 2 固定1.2倍速 / 3 固定1.5倍速）。</li><br>  <li><strong>VideoVerifyTimesLimit</strong>：视频核身认证次数上限。</li></ul></p><p>  默认为：<br>  不传整个 Intention 时，系统自动补充「问答模式 + 预制问题与标准答案」，接口不会报错。</p><p>  注：</p><ol><li><font color="red">问答模式与点头模式互斥</font>：指定问答模式时 IntentionActions 会被置空，指定点头模式时 IntentionQuestions<br>会被置空。</li><li>文案长度与数量限制：Question / Text 按字符数限制 <font color="red">250 个字符</font>；Answers 列表最多 50 个、单个答案不超过<br>10 个字符且不可为空；问答与点头的轮数上限各为 10 轮。</li><li><font color="red">所有问答 /<br>点头文案（含系统自动补充的预制文案）均会进行敏感词校验</font>，命中敏感词时返回「视频核身意图配置有误，请重新输入后再次提交」。</li><li>用<font color="red">模板创建合同场景</font>，视频核身意图需要在配置模板时指定；模板已配置有效意图时，<font color="red">创建合同时传入的 Intention 不会生效，最终以模板配置为准</font>（模板未配置时才使用创建合同时传入的配置）。</li></ol>
+	Intention *Intention `json:"Intention,omitnil,omitempty" name:"Intention"`
 }
 
 type ApproverItem struct {
@@ -15781,6 +15787,12 @@ type FlowCreateApprover struct {
 
 	// <h2>PinCode计算规则</h2>  <p>当使用 PIN 码授权签进行身份验证时，需要按以下规则生成 <code>PinCode</code>。</p>  <h3 id="计算公式">计算公式</h3>  <pre><code class="language-text">PinCode = HMAC_SHA256(SHA256(PIN 码)，合同名称) </code></pre>  <p>示例： PinCode = HMAC_SHA256(SHA256("v0ZIwH8lRDLsWRHJWJT7PR05FoXdl4S2")，"给张三的入职合同")</p>  <table> <thead> <tr> <th>参数</th> <th>说明</th> </tr> </thead>  <tbody> <tr> <td><strong>PIN 码</strong></td> <td>企业员工、他方(合作方)企业、个人授权的 PIN 码</td> </tr>  <tr> <td><strong>合同名称</strong></td> <td>签署流程名称，即FlowName，<font color="#FF0000">需去除合同名称前后空格后再进行计算</font></td> </tr>   </tbody> </table>
 	PinCode *string `json:"PinCode,omitnil,omitempty" name:"PinCode"`
+
+	// <p>签署须知：签署前会弹窗让用户阅读，最长字数：500个中文字符</p>    <p>入参限制：仅在文件发起模式下生效，模板发起请在模板的签署人高级属性中配置。</p>
+	SignInstructionContent *string `json:"SignInstructionContent,omitnil,omitempty" name:"SignInstructionContent"`
+
+	// <p>用于指定签署方签署合同的证书等级，<font color="red">仅个人签署方有效</font>。可传递以下值：  <ul><li><strong>BASIC</strong>：基础级（默认）；</li>  <li><strong>ADVANCED</strong>：高等级证书。</li></ul>注：  1. 企业签署方(0)、个人授权签(7)、个人PIN码签(10) 指定 ADVANCED 将被拒绝，返回「企业签署方，暂不支持高等级证书」。  2. <font color="red">合同组发起场景下，同一签署方在不同子合同中的证书等级必须一致</font>；不一致时整个合同组发起请求失败，返回「合同组中，同一个签署方，其签署证书等级要一致」。注意：不传（空字符串）与 BASIC 语义相同但会被判定为不一致，建议同一签署方在各子合同中保持写法统一。</p><p>枚举值：</p><ul><li>BASIC： 基础级证书</li><li>ADVANCED： 高等级证书</li></ul><p>默认值：BASIC</p>
+	CertificateLevel *string `json:"CertificateLevel,omitnil,omitempty" name:"CertificateLevel"`
 }
 
 type FlowDetailInfo struct {
@@ -16434,6 +16446,9 @@ type Intention struct {
 
 	// <p>视频核身相关配置</p>
 	RuleIdConfig *RuleIdConfig `json:"RuleIdConfig,omitnil,omitempty" name:"RuleIdConfig"`
+
+	// <p>视频核身认证失败次数上限</p><p>取值范围：[1, 10]</p><p>默认值：5</p><p>&lt;1（含 0、负数）或 &gt;10 → 回落默认 5，不报错</p>
+	VideoVerifyTimesLimit *uint64 `json:"VideoVerifyTimesLimit,omitnil,omitempty" name:"VideoVerifyTimesLimit"`
 }
 
 type IntentionAction struct {

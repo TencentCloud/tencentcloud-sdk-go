@@ -119,6 +119,106 @@ func (c *Client) ChatCompletionWithContext(ctx context.Context, request *ChatCom
     return
 }
 
+func NewCreateAggregatedMetricConfigRequest() (request *CreateAggregatedMetricConfigRequest) {
+    request = &CreateAggregatedMetricConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateAggregatedMetricConfig")
+    
+    
+    return
+}
+
+func NewCreateAggregatedMetricConfigResponse() (response *CreateAggregatedMetricConfigResponse) {
+    response = &CreateAggregatedMetricConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateAggregatedMetricConfig
+// 创建聚合指标配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateAggregatedMetricConfig(request *CreateAggregatedMetricConfigRequest) (response *CreateAggregatedMetricConfigResponse, err error) {
+    return c.CreateAggregatedMetricConfigWithContext(context.Background(), request)
+}
+
+// CreateAggregatedMetricConfig
+// 创建聚合指标配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateAggregatedMetricConfigWithContext(ctx context.Context, request *CreateAggregatedMetricConfigRequest) (response *CreateAggregatedMetricConfigResponse, err error) {
+    if request == nil {
+        request = NewCreateAggregatedMetricConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateAggregatedMetricConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateAggregatedMetricConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateAggregatedMetricConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateBaselineRequest() (request *CreateBaselineRequest) {
+    request = &CreateBaselineRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateBaseline")
+    
+    
+    return
+}
+
+func NewCreateBaselineResponse() (response *CreateBaselineResponse) {
+    response = &CreateBaselineResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateBaseline
+// 创建基线标准
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateBaseline(request *CreateBaselineRequest) (response *CreateBaselineResponse, err error) {
+    return c.CreateBaselineWithContext(context.Background(), request)
+}
+
+// CreateBaseline
+// 创建基线标准
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateBaselineWithContext(ctx context.Context, request *CreateBaselineRequest) (response *CreateBaselineResponse, err error) {
+    if request == nil {
+        request = NewCreateBaselineRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateBaseline")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateBaseline require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateBaselineResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateDataSourceRequest() (request *CreateDataSourceRequest) {
     request = &CreateDataSourceRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -142,13 +242,7 @@ func NewCreateDataSourceResponse() (response *CreateDataSourceResponse) {
 // 创建数据源
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_INVALIDAUTHTOKEN = "FailedOperation.InvalidAuthToken"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_MODELISOFFLINE = "InvalidParameter.ModelIsOffline"
-//  INVALIDPARAMETER_TGWINVALIDINTERFACE = "InvalidParameter.TgwInvalidInterface"
-//  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) CreateDataSource(request *CreateDataSourceRequest) (response *CreateDataSourceResponse, err error) {
     return c.CreateDataSourceWithContext(context.Background(), request)
 }
@@ -157,13 +251,7 @@ func (c *Client) CreateDataSource(request *CreateDataSourceRequest) (response *C
 // 创建数据源
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_INVALIDAUTHTOKEN = "FailedOperation.InvalidAuthToken"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_MODELISOFFLINE = "InvalidParameter.ModelIsOffline"
-//  INVALIDPARAMETER_TGWINVALIDINTERFACE = "InvalidParameter.TgwInvalidInterface"
-//  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) CreateDataSourceWithContext(ctx context.Context, request *CreateDataSourceRequest) (response *CreateDataSourceResponse, err error) {
     if request == nil {
         request = NewCreateDataSourceRequest()
@@ -283,6 +371,370 @@ func (c *Client) CreateDatasetWithContext(ctx context.Context, request *CreateDa
     request.SetContext(ctx)
     
     response = NewCreateDatasetResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateEvaluationCustomSpecRequest() (request *CreateEvaluationCustomSpecRequest) {
+    request = &CreateEvaluationCustomSpecRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateEvaluationCustomSpec")
+    
+    
+    return
+}
+
+func NewCreateEvaluationCustomSpecResponse() (response *CreateEvaluationCustomSpecResponse) {
+    response = &CreateEvaluationCustomSpecResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateEvaluationCustomSpec
+// 创建评测任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_DCCOSCLIENTERR = "FailedOperation.DCCosClientErr"
+//  FAILEDOPERATION_DCCREATEASYNCTASKERROR = "FailedOperation.DCCreateAsyncTaskError"
+//  FAILEDOPERATION_DCCREATEUSERCOSCLIENTERR = "FailedOperation.DCCreateUserCosClientErr"
+//  FAILEDOPERATION_DCDATAANNOTATIONRPCERR = "FailedOperation.DCDataAnnotationRpcErr"
+//  FAILEDOPERATION_DCDATAREPORPCERR = "FailedOperation.DCDatarepoRpcErr"
+//  FAILEDOPERATION_DCDATASETEXCEEDLIMIT = "FailedOperation.DCDatasetExceedLimit"
+//  FAILEDOPERATION_DCDATASETSTATUSNOTREADY = "FailedOperation.DCDatasetStatusNotReady"
+//  FAILEDOPERATION_DCGETUSERTEMPORARYSECRETERR = "FailedOperation.DCGetUserTemporarySecretErr"
+//  FAILEDOPERATION_DCMARSHALDATAERR = "FailedOperation.DCMarshalDataErr"
+//  FAILEDOPERATION_DCQUERYDATASETCONTENTERR = "FailedOperation.DCQueryDatasetContentErr"
+//  FAILEDOPERATION_DCUNMARSHALDATAERR = "FailedOperation.DCUnmarshalDataErr"
+//  FAILEDOPERATION_DCUNSUPPORTEDOPERATION = "FailedOperation.DCUnsupportedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_CFSPATHCOLLISION = "InvalidParameterValue.CfsPathCollision"
+//  INVALIDPARAMETERVALUE_DCANNOTATIONTYPE = "InvalidParameterValue.DCAnnotationType"
+//  INVALIDPARAMETERVALUE_DCCOSPATHINFO = "InvalidParameterValue.DCCosPathInfo"
+//  INVALIDPARAMETERVALUE_DCDATASETANNOTATIONNOTMATCH = "InvalidParameterValue.DCDatasetAnnotationNotMatch"
+//  INVALIDPARAMETERVALUE_DCDATASETIDNOTEXIST = "InvalidParameterValue.DCDatasetIdNotExist"
+//  INVALIDPARAMETERVALUE_DCDATASETNAMEEXIST = "InvalidParameterValue.DCDatasetNameExist"
+//  INVALIDPARAMETERVALUE_DCDATASETTYPE = "InvalidParameterValue.DCDatasetType"
+//  INVALIDPARAMETERVALUE_DCFILTERVALUES = "InvalidParameterValue.DCFilterValues"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) CreateEvaluationCustomSpec(request *CreateEvaluationCustomSpecRequest) (response *CreateEvaluationCustomSpecResponse, err error) {
+    return c.CreateEvaluationCustomSpecWithContext(context.Background(), request)
+}
+
+// CreateEvaluationCustomSpec
+// 创建评测任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_DCCOSCLIENTERR = "FailedOperation.DCCosClientErr"
+//  FAILEDOPERATION_DCCREATEASYNCTASKERROR = "FailedOperation.DCCreateAsyncTaskError"
+//  FAILEDOPERATION_DCCREATEUSERCOSCLIENTERR = "FailedOperation.DCCreateUserCosClientErr"
+//  FAILEDOPERATION_DCDATAANNOTATIONRPCERR = "FailedOperation.DCDataAnnotationRpcErr"
+//  FAILEDOPERATION_DCDATAREPORPCERR = "FailedOperation.DCDatarepoRpcErr"
+//  FAILEDOPERATION_DCDATASETEXCEEDLIMIT = "FailedOperation.DCDatasetExceedLimit"
+//  FAILEDOPERATION_DCDATASETSTATUSNOTREADY = "FailedOperation.DCDatasetStatusNotReady"
+//  FAILEDOPERATION_DCGETUSERTEMPORARYSECRETERR = "FailedOperation.DCGetUserTemporarySecretErr"
+//  FAILEDOPERATION_DCMARSHALDATAERR = "FailedOperation.DCMarshalDataErr"
+//  FAILEDOPERATION_DCQUERYDATASETCONTENTERR = "FailedOperation.DCQueryDatasetContentErr"
+//  FAILEDOPERATION_DCUNMARSHALDATAERR = "FailedOperation.DCUnmarshalDataErr"
+//  FAILEDOPERATION_DCUNSUPPORTEDOPERATION = "FailedOperation.DCUnsupportedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_CFSPATHCOLLISION = "InvalidParameterValue.CfsPathCollision"
+//  INVALIDPARAMETERVALUE_DCANNOTATIONTYPE = "InvalidParameterValue.DCAnnotationType"
+//  INVALIDPARAMETERVALUE_DCCOSPATHINFO = "InvalidParameterValue.DCCosPathInfo"
+//  INVALIDPARAMETERVALUE_DCDATASETANNOTATIONNOTMATCH = "InvalidParameterValue.DCDatasetAnnotationNotMatch"
+//  INVALIDPARAMETERVALUE_DCDATASETIDNOTEXIST = "InvalidParameterValue.DCDatasetIdNotExist"
+//  INVALIDPARAMETERVALUE_DCDATASETNAMEEXIST = "InvalidParameterValue.DCDatasetNameExist"
+//  INVALIDPARAMETERVALUE_DCDATASETTYPE = "InvalidParameterValue.DCDatasetType"
+//  INVALIDPARAMETERVALUE_DCFILTERVALUES = "InvalidParameterValue.DCFilterValues"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) CreateEvaluationCustomSpecWithContext(ctx context.Context, request *CreateEvaluationCustomSpecRequest) (response *CreateEvaluationCustomSpecResponse, err error) {
+    if request == nil {
+        request = NewCreateEvaluationCustomSpecRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateEvaluationCustomSpec")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateEvaluationCustomSpec require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateEvaluationCustomSpecResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateEvaluationDatasetMetricsRequest() (request *CreateEvaluationDatasetMetricsRequest) {
+    request = &CreateEvaluationDatasetMetricsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateEvaluationDatasetMetrics")
+    
+    
+    return
+}
+
+func NewCreateEvaluationDatasetMetricsResponse() (response *CreateEvaluationDatasetMetricsResponse) {
+    response = &CreateEvaluationDatasetMetricsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateEvaluationDatasetMetrics
+// 创建评测的数据集指标配置
+//
+// 备注：因为数据集可能含有15个指标，每个指标可能含有10个步骤，每个步骤可能最长可配置400000字符的脚本/打分模板。
+//
+// 因此需要单独创建每个数据集的配置，否则一个请求体可能装不下
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateEvaluationDatasetMetrics(request *CreateEvaluationDatasetMetricsRequest) (response *CreateEvaluationDatasetMetricsResponse, err error) {
+    return c.CreateEvaluationDatasetMetricsWithContext(context.Background(), request)
+}
+
+// CreateEvaluationDatasetMetrics
+// 创建评测的数据集指标配置
+//
+// 备注：因为数据集可能含有15个指标，每个指标可能含有10个步骤，每个步骤可能最长可配置400000字符的脚本/打分模板。
+//
+// 因此需要单独创建每个数据集的配置，否则一个请求体可能装不下
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateEvaluationDatasetMetricsWithContext(ctx context.Context, request *CreateEvaluationDatasetMetricsRequest) (response *CreateEvaluationDatasetMetricsResponse, err error) {
+    if request == nil {
+        request = NewCreateEvaluationDatasetMetricsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateEvaluationDatasetMetrics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateEvaluationDatasetMetrics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateEvaluationDatasetMetricsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateEvaluationJudgeTemplateRequest() (request *CreateEvaluationJudgeTemplateRequest) {
+    request = &CreateEvaluationJudgeTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateEvaluationJudgeTemplate")
+    
+    
+    return
+}
+
+func NewCreateEvaluationJudgeTemplateResponse() (response *CreateEvaluationJudgeTemplateResponse) {
+    response = &CreateEvaluationJudgeTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateEvaluationJudgeTemplate
+// 创建评测打分模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateEvaluationJudgeTemplate(request *CreateEvaluationJudgeTemplateRequest) (response *CreateEvaluationJudgeTemplateResponse, err error) {
+    return c.CreateEvaluationJudgeTemplateWithContext(context.Background(), request)
+}
+
+// CreateEvaluationJudgeTemplate
+// 创建评测打分模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateEvaluationJudgeTemplateWithContext(ctx context.Context, request *CreateEvaluationJudgeTemplateRequest) (response *CreateEvaluationJudgeTemplateResponse, err error) {
+    if request == nil {
+        request = NewCreateEvaluationJudgeTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateEvaluationJudgeTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateEvaluationJudgeTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateEvaluationJudgeTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateEvaluationModelInfoRequest() (request *CreateEvaluationModelInfoRequest) {
+    request = &CreateEvaluationModelInfoRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateEvaluationModelInfo")
+    
+    
+    return
+}
+
+func NewCreateEvaluationModelInfoResponse() (response *CreateEvaluationModelInfoResponse) {
+    response = &CreateEvaluationModelInfoResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateEvaluationModelInfo
+// 创建一个供应商及其下至少一个模型配置，返回供应商 ID 和模型 ID 列表
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateEvaluationModelInfo(request *CreateEvaluationModelInfoRequest) (response *CreateEvaluationModelInfoResponse, err error) {
+    return c.CreateEvaluationModelInfoWithContext(context.Background(), request)
+}
+
+// CreateEvaluationModelInfo
+// 创建一个供应商及其下至少一个模型配置，返回供应商 ID 和模型 ID 列表
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateEvaluationModelInfoWithContext(ctx context.Context, request *CreateEvaluationModelInfoRequest) (response *CreateEvaluationModelInfoResponse, err error) {
+    if request == nil {
+        request = NewCreateEvaluationModelInfoRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateEvaluationModelInfo")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateEvaluationModelInfo require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateEvaluationModelInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateEvaluationSetRequest() (request *CreateEvaluationSetRequest) {
+    request = &CreateEvaluationSetRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateEvaluationSet")
+    
+    
+    return
+}
+
+func NewCreateEvaluationSetResponse() (response *CreateEvaluationSetResponse) {
+    response = &CreateEvaluationSetResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateEvaluationSet
+// 创建评测项
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateEvaluationSet(request *CreateEvaluationSetRequest) (response *CreateEvaluationSetResponse, err error) {
+    return c.CreateEvaluationSetWithContext(context.Background(), request)
+}
+
+// CreateEvaluationSet
+// 创建评测项
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateEvaluationSetWithContext(ctx context.Context, request *CreateEvaluationSetRequest) (response *CreateEvaluationSetResponse, err error) {
+    if request == nil {
+        request = NewCreateEvaluationSetRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateEvaluationSet")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateEvaluationSet require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateEvaluationSetResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateEvaluationTemplateRequest() (request *CreateEvaluationTemplateRequest) {
+    request = &CreateEvaluationTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateEvaluationTemplate")
+    
+    
+    return
+}
+
+func NewCreateEvaluationTemplateResponse() (response *CreateEvaluationTemplateResponse) {
+    response = &CreateEvaluationTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateEvaluationTemplate
+// 创建评测模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateEvaluationTemplate(request *CreateEvaluationTemplateRequest) (response *CreateEvaluationTemplateResponse, err error) {
+    return c.CreateEvaluationTemplateWithContext(context.Background(), request)
+}
+
+// CreateEvaluationTemplate
+// 创建评测模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateEvaluationTemplateWithContext(ctx context.Context, request *CreateEvaluationTemplateRequest) (response *CreateEvaluationTemplateResponse, err error) {
+    if request == nil {
+        request = NewCreateEvaluationTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateEvaluationTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateEvaluationTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateEvaluationTemplateResponse()
     err = c.Send(request, response)
     return
 }
@@ -777,6 +1229,168 @@ func (c *Client) CreateNotebookImageWithContext(ctx context.Context, request *Cr
     return
 }
 
+func NewCreateObjectiveEvaluationRequest() (request *CreateObjectiveEvaluationRequest) {
+    request = &CreateObjectiveEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateObjectiveEvaluation")
+    
+    
+    return
+}
+
+func NewCreateObjectiveEvaluationResponse() (response *CreateObjectiveEvaluationResponse) {
+    response = &CreateObjectiveEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateObjectiveEvaluation
+// 创建客观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateObjectiveEvaluation(request *CreateObjectiveEvaluationRequest) (response *CreateObjectiveEvaluationResponse, err error) {
+    return c.CreateObjectiveEvaluationWithContext(context.Background(), request)
+}
+
+// CreateObjectiveEvaluation
+// 创建客观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateObjectiveEvaluationWithContext(ctx context.Context, request *CreateObjectiveEvaluationRequest) (response *CreateObjectiveEvaluationResponse, err error) {
+    if request == nil {
+        request = NewCreateObjectiveEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateObjectiveEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateObjectiveEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateObjectiveEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateObjectiveEvaluationDraftRequest() (request *CreateObjectiveEvaluationDraftRequest) {
+    request = &CreateObjectiveEvaluationDraftRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateObjectiveEvaluationDraft")
+    
+    
+    return
+}
+
+func NewCreateObjectiveEvaluationDraftResponse() (response *CreateObjectiveEvaluationDraftResponse) {
+    response = &CreateObjectiveEvaluationDraftResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateObjectiveEvaluationDraft
+// 创建客观评测草稿
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateObjectiveEvaluationDraft(request *CreateObjectiveEvaluationDraftRequest) (response *CreateObjectiveEvaluationDraftResponse, err error) {
+    return c.CreateObjectiveEvaluationDraftWithContext(context.Background(), request)
+}
+
+// CreateObjectiveEvaluationDraft
+// 创建客观评测草稿
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateObjectiveEvaluationDraftWithContext(ctx context.Context, request *CreateObjectiveEvaluationDraftRequest) (response *CreateObjectiveEvaluationDraftResponse, err error) {
+    if request == nil {
+        request = NewCreateObjectiveEvaluationDraftRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateObjectiveEvaluationDraft")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateObjectiveEvaluationDraft require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateObjectiveEvaluationDraftResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreatePerformanceEvaluationRequest() (request *CreatePerformanceEvaluationRequest) {
+    request = &CreatePerformanceEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreatePerformanceEvaluation")
+    
+    
+    return
+}
+
+func NewCreatePerformanceEvaluationResponse() (response *CreatePerformanceEvaluationResponse) {
+    response = &CreatePerformanceEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreatePerformanceEvaluation
+// 创建性能评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreatePerformanceEvaluation(request *CreatePerformanceEvaluationRequest) (response *CreatePerformanceEvaluationResponse, err error) {
+    return c.CreatePerformanceEvaluationWithContext(context.Background(), request)
+}
+
+// CreatePerformanceEvaluation
+// 创建性能评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreatePerformanceEvaluationWithContext(ctx context.Context, request *CreatePerformanceEvaluationRequest) (response *CreatePerformanceEvaluationResponse, err error) {
+    if request == nil {
+        request = NewCreatePerformanceEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreatePerformanceEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreatePerformanceEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreatePerformanceEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreatePresignedNotebookUrlRequest() (request *CreatePresignedNotebookUrlRequest) {
     request = &CreatePresignedNotebookUrlRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -913,6 +1527,62 @@ func (c *Client) CreateRoleWithContext(ctx context.Context, request *CreateRoleR
     request.SetContext(ctx)
     
     response = NewCreateRoleResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateSubjectiveEvaluationRequest() (request *CreateSubjectiveEvaluationRequest) {
+    request = &CreateSubjectiveEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateSubjectiveEvaluation")
+    
+    
+    return
+}
+
+func NewCreateSubjectiveEvaluationResponse() (response *CreateSubjectiveEvaluationResponse) {
+    response = &CreateSubjectiveEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateSubjectiveEvaluation
+// 创建主观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateSubjectiveEvaluation(request *CreateSubjectiveEvaluationRequest) (response *CreateSubjectiveEvaluationResponse, err error) {
+    return c.CreateSubjectiveEvaluationWithContext(context.Background(), request)
+}
+
+// CreateSubjectiveEvaluation
+// 创建主观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateSubjectiveEvaluationWithContext(ctx context.Context, request *CreateSubjectiveEvaluationRequest) (response *CreateSubjectiveEvaluationResponse, err error) {
+    if request == nil {
+        request = NewCreateSubjectiveEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateSubjectiveEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateSubjectiveEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateSubjectiveEvaluationResponse()
     err = c.Send(request, response)
     return
 }
@@ -1157,6 +1827,106 @@ func (c *Client) CreateTrainingTaskWithContext(ctx context.Context, request *Cre
     return
 }
 
+func NewDeleteAggregatedMetricConfigRequest() (request *DeleteAggregatedMetricConfigRequest) {
+    request = &DeleteAggregatedMetricConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteAggregatedMetricConfig")
+    
+    
+    return
+}
+
+func NewDeleteAggregatedMetricConfigResponse() (response *DeleteAggregatedMetricConfigResponse) {
+    response = &DeleteAggregatedMetricConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteAggregatedMetricConfig
+// 删除聚合指标配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteAggregatedMetricConfig(request *DeleteAggregatedMetricConfigRequest) (response *DeleteAggregatedMetricConfigResponse, err error) {
+    return c.DeleteAggregatedMetricConfigWithContext(context.Background(), request)
+}
+
+// DeleteAggregatedMetricConfig
+// 删除聚合指标配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteAggregatedMetricConfigWithContext(ctx context.Context, request *DeleteAggregatedMetricConfigRequest) (response *DeleteAggregatedMetricConfigResponse, err error) {
+    if request == nil {
+        request = NewDeleteAggregatedMetricConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteAggregatedMetricConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteAggregatedMetricConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteAggregatedMetricConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteBaselineRequest() (request *DeleteBaselineRequest) {
+    request = &DeleteBaselineRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteBaseline")
+    
+    
+    return
+}
+
+func NewDeleteBaselineResponse() (response *DeleteBaselineResponse) {
+    response = &DeleteBaselineResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteBaseline
+// 删除基线标准
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteBaseline(request *DeleteBaselineRequest) (response *DeleteBaselineResponse, err error) {
+    return c.DeleteBaselineWithContext(context.Background(), request)
+}
+
+// DeleteBaseline
+// 删除基线标准
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteBaselineWithContext(ctx context.Context, request *DeleteBaselineRequest) (response *DeleteBaselineResponse, err error) {
+    if request == nil {
+        request = NewDeleteBaselineRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteBaseline")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteBaseline require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteBaselineResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteDataSourceRequest() (request *DeleteDataSourceRequest) {
     request = &DeleteDataSourceRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1181,61 +1951,6 @@ func NewDeleteDataSourceResponse() (response *DeleteDataSourceResponse) {
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_DUPLICATENAMETASKISCREATING = "FailedOperation.DuplicateNameTaskIsCreating"
-//  FAILEDOPERATION_FREEZEBILLFAILED = "FailedOperation.FreezeBillFailed"
-//  FAILEDOPERATION_QUERYRESOURCESPECFAILED = "FailedOperation.QueryResourceSpecFailed"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_BINDINGTAGSFAILED = "InternalError.BindingTagsFailed"
-//  INTERNALERROR_CFSNOTFOUND = "InternalError.CFSNotFound"
-//  INTERNALERROR_CHECKFSPATHACCESSIBILITYFAILED = "InternalError.CheckFSPathAccessibilityFailed"
-//  INTERNALERROR_CREATETCRINSTANCETOKENFAILED = "InternalError.CreateTcrInstanceTokenFailed"
-//  INTERNALERROR_GETCFSFILESYSTEMSFAILED = "InternalError.GetCFSFileSystemsFailed"
-//  INTERNALERROR_GETCFSMOUNTINFOFAILED = "InternalError.GetCFSMountInfoFailed"
-//  INTERNALERROR_QUERYHDFSINFOFAILED = "InternalError.QueryHDFSInfoFailed"
-//  INTERNALERROR_QUERYRESOURCEGROUPFAILED = "InternalError.QueryResourceGroupFailed"
-//  INTERNALERROR_QUERYRESOURCESPECFAILED = "InternalError.QueryResourceSpecFailed"
-//  INTERNALERROR_QUERYSUBNETINFOFAILED = "InternalError.QuerySubnetInfoFailed"
-//  INTERNALERROR_QUERYVPCINFOFAILED = "InternalError.QueryVPCInfoFailed"
-//  INTERNALERROR_VALIDATECREATETASKFAILED = "InternalError.ValidateCreateTaskFailed"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_AIMARKETOUTPUTCONFIGEMPTY = "InvalidParameterValue.AIMarketOutputConfigEmpty"
-//  INVALIDPARAMETERVALUE_AIMARKETPUBLICALGOVERSIONNOTEXIST = "InvalidParameterValue.AIMarketPublicAlgoVersionNotExist"
-//  INVALIDPARAMETERVALUE_BACKOFFLIMITILLEGAL = "InvalidParameterValue.BackOffLimitIllegal"
-//  INVALIDPARAMETERVALUE_BACKOFFLIMITNOTSUPPORT = "InvalidParameterValue.BackOffLimitNotSupport"
-//  INVALIDPARAMETERVALUE_COSPATHNOTEXIST = "InvalidParameterValue.CosPathNotExist"
-//  INVALIDPARAMETERVALUE_DATASETNUMLIMITEXCEEDED = "InvalidParameterValue.DatasetNumLimitExceeded"
-//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
-//  INVALIDPARAMETERVALUE_FSPATHINACCESSIBLE = "InvalidParameterValue.FSPathInaccessible"
-//  INVALIDPARAMETERVALUE_FRAMEWORKVERSIONNOTSUPPORT = "InvalidParameterValue.FrameworkVersionNotSupport"
-//  INVALIDPARAMETERVALUE_GETCFSMOUNTIPFAILED = "InvalidParameterValue.GetCFSMountIPFailed"
-//  INVALIDPARAMETERVALUE_GETGOOSEFSFAILED = "InvalidParameterValue.GetGooseFSFailed"
-//  INVALIDPARAMETERVALUE_GOOSEFSNOTEXIST = "InvalidParameterValue.GooseFSNotExist"
-//  INVALIDPARAMETERVALUE_IMAGEILLEGAL = "InvalidParameterValue.ImageIllegal"
-//  INVALIDPARAMETERVALUE_IMAGENOTFOUND = "InvalidParameterValue.ImageNotFound"
-//  INVALIDPARAMETERVALUE_NOTALLOW = "InvalidParameterValue.NotAllow"
-//  INVALIDPARAMETERVALUE_PARAMLENGTHEXCEEDLIMIT = "InvalidParameterValue.ParamLengthExceedLimit"
-//  INVALIDPARAMETERVALUE_PATHILLEGAL = "InvalidParameterValue.PathIllegal"
-//  INVALIDPARAMETERVALUE_QUERYVPCINFOFAILED = "InvalidParameterValue.QueryVPCInfoFailed"
-//  INVALIDPARAMETERVALUE_RDMACONFIGILLEGAL = "InvalidParameterValue.RDMAConfigIllegal"
-//  INVALIDPARAMETERVALUE_RESOURCECONFIGILLEGAL = "InvalidParameterValue.ResourceConfigIllegal"
-//  INVALIDPARAMETERVALUE_TAIJIRESOURCECONFIGILLEGAL = "InvalidParameterValue.TAIJIResourceConfigIllegal"
-//  INVALIDPARAMETERVALUE_UNSUPPORTEDDATACONFIG = "InvalidParameterValue.UnsupportedDataConfig"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED_BALANCEINSUFFICIENT = "OperationDenied.BalanceInsufficient"
-//  OPERATIONDENIED_BILLINGEXCEPTION = "OperationDenied.BillingException"
-//  OPERATIONDENIED_BILLINGSTATUSRESOURCEINSUFFICIENT = "OperationDenied.BillingStatusResourceInsufficient"
-//  OPERATIONDENIED_IPILLEGAL = "OperationDenied.IpIllegal"
-//  OPERATIONDENIED_MIYINGBALANCEINSUFFICIENT = "OperationDenied.MIYINGBalanceInsufficient"
-//  OPERATIONDENIED_NETWORKCIDRILLEGAL = "OperationDenied.NetworkCidrIllegal"
-//  OPERATIONDENIED_NOTALLOW = "OperationDenied.NotAllow"
-//  OPERATIONDENIED_RESOURCEGROUPINSUFFICIENT = "OperationDenied.ResourceGroupInsufficient"
-//  OPERATIONDENIED_SUBNETILLEGAL = "OperationDenied.SubnetIllegal"
-//  OPERATIONDENIED_TAIJIAPPLICATIONGROUPINSUFFICIENT = "OperationDenied.TAIJIApplicationGroupInsufficient"
-//  OPERATIONDENIED_WHITELISTQUOTAEXCEED = "OperationDenied.WhitelistQuotaExceed"
-//  RESOURCENOTFOUND_CFSNOTFOUND = "ResourceNotFound.CfsNotFound"
-//  RESOURCENOTFOUND_VPCNOTFOUND = "ResourceNotFound.VPCNotFound"
-//  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) DeleteDataSource(request *DeleteDataSourceRequest) (response *DeleteDataSourceResponse, err error) {
     return c.DeleteDataSourceWithContext(context.Background(), request)
 }
@@ -1245,61 +1960,6 @@ func (c *Client) DeleteDataSource(request *DeleteDataSourceRequest) (response *D
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_DUPLICATENAMETASKISCREATING = "FailedOperation.DuplicateNameTaskIsCreating"
-//  FAILEDOPERATION_FREEZEBILLFAILED = "FailedOperation.FreezeBillFailed"
-//  FAILEDOPERATION_QUERYRESOURCESPECFAILED = "FailedOperation.QueryResourceSpecFailed"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_BINDINGTAGSFAILED = "InternalError.BindingTagsFailed"
-//  INTERNALERROR_CFSNOTFOUND = "InternalError.CFSNotFound"
-//  INTERNALERROR_CHECKFSPATHACCESSIBILITYFAILED = "InternalError.CheckFSPathAccessibilityFailed"
-//  INTERNALERROR_CREATETCRINSTANCETOKENFAILED = "InternalError.CreateTcrInstanceTokenFailed"
-//  INTERNALERROR_GETCFSFILESYSTEMSFAILED = "InternalError.GetCFSFileSystemsFailed"
-//  INTERNALERROR_GETCFSMOUNTINFOFAILED = "InternalError.GetCFSMountInfoFailed"
-//  INTERNALERROR_QUERYHDFSINFOFAILED = "InternalError.QueryHDFSInfoFailed"
-//  INTERNALERROR_QUERYRESOURCEGROUPFAILED = "InternalError.QueryResourceGroupFailed"
-//  INTERNALERROR_QUERYRESOURCESPECFAILED = "InternalError.QueryResourceSpecFailed"
-//  INTERNALERROR_QUERYSUBNETINFOFAILED = "InternalError.QuerySubnetInfoFailed"
-//  INTERNALERROR_QUERYVPCINFOFAILED = "InternalError.QueryVPCInfoFailed"
-//  INTERNALERROR_VALIDATECREATETASKFAILED = "InternalError.ValidateCreateTaskFailed"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_AIMARKETOUTPUTCONFIGEMPTY = "InvalidParameterValue.AIMarketOutputConfigEmpty"
-//  INVALIDPARAMETERVALUE_AIMARKETPUBLICALGOVERSIONNOTEXIST = "InvalidParameterValue.AIMarketPublicAlgoVersionNotExist"
-//  INVALIDPARAMETERVALUE_BACKOFFLIMITILLEGAL = "InvalidParameterValue.BackOffLimitIllegal"
-//  INVALIDPARAMETERVALUE_BACKOFFLIMITNOTSUPPORT = "InvalidParameterValue.BackOffLimitNotSupport"
-//  INVALIDPARAMETERVALUE_COSPATHNOTEXIST = "InvalidParameterValue.CosPathNotExist"
-//  INVALIDPARAMETERVALUE_DATASETNUMLIMITEXCEEDED = "InvalidParameterValue.DatasetNumLimitExceeded"
-//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
-//  INVALIDPARAMETERVALUE_FSPATHINACCESSIBLE = "InvalidParameterValue.FSPathInaccessible"
-//  INVALIDPARAMETERVALUE_FRAMEWORKVERSIONNOTSUPPORT = "InvalidParameterValue.FrameworkVersionNotSupport"
-//  INVALIDPARAMETERVALUE_GETCFSMOUNTIPFAILED = "InvalidParameterValue.GetCFSMountIPFailed"
-//  INVALIDPARAMETERVALUE_GETGOOSEFSFAILED = "InvalidParameterValue.GetGooseFSFailed"
-//  INVALIDPARAMETERVALUE_GOOSEFSNOTEXIST = "InvalidParameterValue.GooseFSNotExist"
-//  INVALIDPARAMETERVALUE_IMAGEILLEGAL = "InvalidParameterValue.ImageIllegal"
-//  INVALIDPARAMETERVALUE_IMAGENOTFOUND = "InvalidParameterValue.ImageNotFound"
-//  INVALIDPARAMETERVALUE_NOTALLOW = "InvalidParameterValue.NotAllow"
-//  INVALIDPARAMETERVALUE_PARAMLENGTHEXCEEDLIMIT = "InvalidParameterValue.ParamLengthExceedLimit"
-//  INVALIDPARAMETERVALUE_PATHILLEGAL = "InvalidParameterValue.PathIllegal"
-//  INVALIDPARAMETERVALUE_QUERYVPCINFOFAILED = "InvalidParameterValue.QueryVPCInfoFailed"
-//  INVALIDPARAMETERVALUE_RDMACONFIGILLEGAL = "InvalidParameterValue.RDMAConfigIllegal"
-//  INVALIDPARAMETERVALUE_RESOURCECONFIGILLEGAL = "InvalidParameterValue.ResourceConfigIllegal"
-//  INVALIDPARAMETERVALUE_TAIJIRESOURCECONFIGILLEGAL = "InvalidParameterValue.TAIJIResourceConfigIllegal"
-//  INVALIDPARAMETERVALUE_UNSUPPORTEDDATACONFIG = "InvalidParameterValue.UnsupportedDataConfig"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED_BALANCEINSUFFICIENT = "OperationDenied.BalanceInsufficient"
-//  OPERATIONDENIED_BILLINGEXCEPTION = "OperationDenied.BillingException"
-//  OPERATIONDENIED_BILLINGSTATUSRESOURCEINSUFFICIENT = "OperationDenied.BillingStatusResourceInsufficient"
-//  OPERATIONDENIED_IPILLEGAL = "OperationDenied.IpIllegal"
-//  OPERATIONDENIED_MIYINGBALANCEINSUFFICIENT = "OperationDenied.MIYINGBalanceInsufficient"
-//  OPERATIONDENIED_NETWORKCIDRILLEGAL = "OperationDenied.NetworkCidrIllegal"
-//  OPERATIONDENIED_NOTALLOW = "OperationDenied.NotAllow"
-//  OPERATIONDENIED_RESOURCEGROUPINSUFFICIENT = "OperationDenied.ResourceGroupInsufficient"
-//  OPERATIONDENIED_SUBNETILLEGAL = "OperationDenied.SubnetIllegal"
-//  OPERATIONDENIED_TAIJIAPPLICATIONGROUPINSUFFICIENT = "OperationDenied.TAIJIApplicationGroupInsufficient"
-//  OPERATIONDENIED_WHITELISTQUOTAEXCEED = "OperationDenied.WhitelistQuotaExceed"
-//  RESOURCENOTFOUND_CFSNOTFOUND = "ResourceNotFound.CfsNotFound"
-//  RESOURCENOTFOUND_VPCNOTFOUND = "ResourceNotFound.VPCNotFound"
-//  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) DeleteDataSourceWithContext(ctx context.Context, request *DeleteDataSourceRequest) (response *DeleteDataSourceResponse, err error) {
     if request == nil {
         request = NewDeleteDataSourceRequest()
@@ -1417,6 +2077,310 @@ func (c *Client) DeleteDatasetWithContext(ctx context.Context, request *DeleteDa
     request.SetContext(ctx)
     
     response = NewDeleteDatasetResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteEvaluationCustomSpecRequest() (request *DeleteEvaluationCustomSpecRequest) {
+    request = &DeleteEvaluationCustomSpecRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteEvaluationCustomSpec")
+    
+    
+    return
+}
+
+func NewDeleteEvaluationCustomSpecResponse() (response *DeleteEvaluationCustomSpecResponse) {
+    response = &DeleteEvaluationCustomSpecResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEvaluationCustomSpec
+// 删除评测任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DCCOSCLIENTERR = "FailedOperation.DCCosClientErr"
+//  FAILEDOPERATION_DCCREATEASYNCTASKERROR = "FailedOperation.DCCreateAsyncTaskError"
+//  FAILEDOPERATION_DCCREATEUSERCOSCLIENTERR = "FailedOperation.DCCreateUserCosClientErr"
+//  FAILEDOPERATION_DCDATAANNOTATIONRPCERR = "FailedOperation.DCDataAnnotationRpcErr"
+//  FAILEDOPERATION_DCDATAREPORPCERR = "FailedOperation.DCDatarepoRpcErr"
+//  FAILEDOPERATION_DCDATASETEXCEEDLIMIT = "FailedOperation.DCDatasetExceedLimit"
+//  FAILEDOPERATION_DCDATASETSTATUSNOTREADY = "FailedOperation.DCDatasetStatusNotReady"
+//  FAILEDOPERATION_DCGETUSERTEMPORARYSECRETERR = "FailedOperation.DCGetUserTemporarySecretErr"
+//  FAILEDOPERATION_DCMARSHALDATAERR = "FailedOperation.DCMarshalDataErr"
+//  FAILEDOPERATION_DCQUERYDATASETCONTENTERR = "FailedOperation.DCQueryDatasetContentErr"
+//  FAILEDOPERATION_DCUNMARSHALDATAERR = "FailedOperation.DCUnmarshalDataErr"
+//  FAILEDOPERATION_DCUNSUPPORTEDOPERATION = "FailedOperation.DCUnsupportedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_DCANNOTATIONTYPE = "InvalidParameterValue.DCAnnotationType"
+//  INVALIDPARAMETERVALUE_DCCOSPATHINFO = "InvalidParameterValue.DCCosPathInfo"
+//  INVALIDPARAMETERVALUE_DCDATASETANNOTATIONNOTMATCH = "InvalidParameterValue.DCDatasetAnnotationNotMatch"
+//  INVALIDPARAMETERVALUE_DCDATASETIDNOTEXIST = "InvalidParameterValue.DCDatasetIdNotExist"
+//  INVALIDPARAMETERVALUE_DCDATASETNAMEEXIST = "InvalidParameterValue.DCDatasetNameExist"
+//  INVALIDPARAMETERVALUE_DCDATASETTYPE = "InvalidParameterValue.DCDatasetType"
+//  INVALIDPARAMETERVALUE_DCFILTERVALUES = "InvalidParameterValue.DCFilterValues"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DeleteEvaluationCustomSpec(request *DeleteEvaluationCustomSpecRequest) (response *DeleteEvaluationCustomSpecResponse, err error) {
+    return c.DeleteEvaluationCustomSpecWithContext(context.Background(), request)
+}
+
+// DeleteEvaluationCustomSpec
+// 删除评测任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DCCOSCLIENTERR = "FailedOperation.DCCosClientErr"
+//  FAILEDOPERATION_DCCREATEASYNCTASKERROR = "FailedOperation.DCCreateAsyncTaskError"
+//  FAILEDOPERATION_DCCREATEUSERCOSCLIENTERR = "FailedOperation.DCCreateUserCosClientErr"
+//  FAILEDOPERATION_DCDATAANNOTATIONRPCERR = "FailedOperation.DCDataAnnotationRpcErr"
+//  FAILEDOPERATION_DCDATAREPORPCERR = "FailedOperation.DCDatarepoRpcErr"
+//  FAILEDOPERATION_DCDATASETEXCEEDLIMIT = "FailedOperation.DCDatasetExceedLimit"
+//  FAILEDOPERATION_DCDATASETSTATUSNOTREADY = "FailedOperation.DCDatasetStatusNotReady"
+//  FAILEDOPERATION_DCGETUSERTEMPORARYSECRETERR = "FailedOperation.DCGetUserTemporarySecretErr"
+//  FAILEDOPERATION_DCMARSHALDATAERR = "FailedOperation.DCMarshalDataErr"
+//  FAILEDOPERATION_DCQUERYDATASETCONTENTERR = "FailedOperation.DCQueryDatasetContentErr"
+//  FAILEDOPERATION_DCUNMARSHALDATAERR = "FailedOperation.DCUnmarshalDataErr"
+//  FAILEDOPERATION_DCUNSUPPORTEDOPERATION = "FailedOperation.DCUnsupportedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_DCANNOTATIONTYPE = "InvalidParameterValue.DCAnnotationType"
+//  INVALIDPARAMETERVALUE_DCCOSPATHINFO = "InvalidParameterValue.DCCosPathInfo"
+//  INVALIDPARAMETERVALUE_DCDATASETANNOTATIONNOTMATCH = "InvalidParameterValue.DCDatasetAnnotationNotMatch"
+//  INVALIDPARAMETERVALUE_DCDATASETIDNOTEXIST = "InvalidParameterValue.DCDatasetIdNotExist"
+//  INVALIDPARAMETERVALUE_DCDATASETNAMEEXIST = "InvalidParameterValue.DCDatasetNameExist"
+//  INVALIDPARAMETERVALUE_DCDATASETTYPE = "InvalidParameterValue.DCDatasetType"
+//  INVALIDPARAMETERVALUE_DCFILTERVALUES = "InvalidParameterValue.DCFilterValues"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DeleteEvaluationCustomSpecWithContext(ctx context.Context, request *DeleteEvaluationCustomSpecRequest) (response *DeleteEvaluationCustomSpecResponse, err error) {
+    if request == nil {
+        request = NewDeleteEvaluationCustomSpecRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteEvaluationCustomSpec")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEvaluationCustomSpec require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEvaluationCustomSpecResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteEvaluationJudgeTemplateRequest() (request *DeleteEvaluationJudgeTemplateRequest) {
+    request = &DeleteEvaluationJudgeTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteEvaluationJudgeTemplate")
+    
+    
+    return
+}
+
+func NewDeleteEvaluationJudgeTemplateResponse() (response *DeleteEvaluationJudgeTemplateResponse) {
+    response = &DeleteEvaluationJudgeTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEvaluationJudgeTemplate
+// 删除评测打分模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteEvaluationJudgeTemplate(request *DeleteEvaluationJudgeTemplateRequest) (response *DeleteEvaluationJudgeTemplateResponse, err error) {
+    return c.DeleteEvaluationJudgeTemplateWithContext(context.Background(), request)
+}
+
+// DeleteEvaluationJudgeTemplate
+// 删除评测打分模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteEvaluationJudgeTemplateWithContext(ctx context.Context, request *DeleteEvaluationJudgeTemplateRequest) (response *DeleteEvaluationJudgeTemplateResponse, err error) {
+    if request == nil {
+        request = NewDeleteEvaluationJudgeTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteEvaluationJudgeTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEvaluationJudgeTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEvaluationJudgeTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteEvaluationModelInfoRequest() (request *DeleteEvaluationModelInfoRequest) {
+    request = &DeleteEvaluationModelInfoRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteEvaluationModelInfo")
+    
+    
+    return
+}
+
+func NewDeleteEvaluationModelInfoResponse() (response *DeleteEvaluationModelInfoResponse) {
+    response = &DeleteEvaluationModelInfoResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEvaluationModelInfo
+// 按供应商删除待评测模型服务配置，并同步删除其下所属模型
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteEvaluationModelInfo(request *DeleteEvaluationModelInfoRequest) (response *DeleteEvaluationModelInfoResponse, err error) {
+    return c.DeleteEvaluationModelInfoWithContext(context.Background(), request)
+}
+
+// DeleteEvaluationModelInfo
+// 按供应商删除待评测模型服务配置，并同步删除其下所属模型
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteEvaluationModelInfoWithContext(ctx context.Context, request *DeleteEvaluationModelInfoRequest) (response *DeleteEvaluationModelInfoResponse, err error) {
+    if request == nil {
+        request = NewDeleteEvaluationModelInfoRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteEvaluationModelInfo")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEvaluationModelInfo require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEvaluationModelInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteEvaluationSetRequest() (request *DeleteEvaluationSetRequest) {
+    request = &DeleteEvaluationSetRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteEvaluationSet")
+    
+    
+    return
+}
+
+func NewDeleteEvaluationSetResponse() (response *DeleteEvaluationSetResponse) {
+    response = &DeleteEvaluationSetResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEvaluationSet
+// 删除评测项
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteEvaluationSet(request *DeleteEvaluationSetRequest) (response *DeleteEvaluationSetResponse, err error) {
+    return c.DeleteEvaluationSetWithContext(context.Background(), request)
+}
+
+// DeleteEvaluationSet
+// 删除评测项
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteEvaluationSetWithContext(ctx context.Context, request *DeleteEvaluationSetRequest) (response *DeleteEvaluationSetResponse, err error) {
+    if request == nil {
+        request = NewDeleteEvaluationSetRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteEvaluationSet")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEvaluationSet require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEvaluationSetResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteEvaluationTemplateRequest() (request *DeleteEvaluationTemplateRequest) {
+    request = &DeleteEvaluationTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteEvaluationTemplate")
+    
+    
+    return
+}
+
+func NewDeleteEvaluationTemplateResponse() (response *DeleteEvaluationTemplateResponse) {
+    response = &DeleteEvaluationTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEvaluationTemplate
+// 删除评测模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteEvaluationTemplate(request *DeleteEvaluationTemplateRequest) (response *DeleteEvaluationTemplateResponse, err error) {
+    return c.DeleteEvaluationTemplateWithContext(context.Background(), request)
+}
+
+// DeleteEvaluationTemplate
+// 删除评测模板
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteEvaluationTemplateWithContext(ctx context.Context, request *DeleteEvaluationTemplateRequest) (response *DeleteEvaluationTemplateResponse, err error) {
+    if request == nil {
+        request = NewDeleteEvaluationTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteEvaluationTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEvaluationTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEvaluationTemplateResponse()
     err = c.Send(request, response)
     return
 }
@@ -1891,6 +2855,118 @@ func (c *Client) DeleteNotebookWithContext(ctx context.Context, request *DeleteN
     return
 }
 
+func NewDeleteObjectiveEvaluationRequest() (request *DeleteObjectiveEvaluationRequest) {
+    request = &DeleteObjectiveEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteObjectiveEvaluation")
+    
+    
+    return
+}
+
+func NewDeleteObjectiveEvaluationResponse() (response *DeleteObjectiveEvaluationResponse) {
+    response = &DeleteObjectiveEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteObjectiveEvaluation
+// 删除客观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteObjectiveEvaluation(request *DeleteObjectiveEvaluationRequest) (response *DeleteObjectiveEvaluationResponse, err error) {
+    return c.DeleteObjectiveEvaluationWithContext(context.Background(), request)
+}
+
+// DeleteObjectiveEvaluation
+// 删除客观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteObjectiveEvaluationWithContext(ctx context.Context, request *DeleteObjectiveEvaluationRequest) (response *DeleteObjectiveEvaluationResponse, err error) {
+    if request == nil {
+        request = NewDeleteObjectiveEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteObjectiveEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteObjectiveEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteObjectiveEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeletePerformanceEvaluationRequest() (request *DeletePerformanceEvaluationRequest) {
+    request = &DeletePerformanceEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeletePerformanceEvaluation")
+    
+    
+    return
+}
+
+func NewDeletePerformanceEvaluationResponse() (response *DeletePerformanceEvaluationResponse) {
+    response = &DeletePerformanceEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeletePerformanceEvaluation
+// 删除性能评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeletePerformanceEvaluation(request *DeletePerformanceEvaluationRequest) (response *DeletePerformanceEvaluationResponse, err error) {
+    return c.DeletePerformanceEvaluationWithContext(context.Background(), request)
+}
+
+// DeletePerformanceEvaluation
+// 删除性能评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeletePerformanceEvaluationWithContext(ctx context.Context, request *DeletePerformanceEvaluationRequest) (response *DeletePerformanceEvaluationResponse, err error) {
+    if request == nil {
+        request = NewDeletePerformanceEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeletePerformanceEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeletePerformanceEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeletePerformanceEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteRoleRequest() (request *DeleteRoleRequest) {
     request = &DeleteRoleRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1914,20 +2990,9 @@ func NewDeleteRoleResponse() (response *DeleteRoleResponse) {
 // 删除权限角色
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_DELETENOTEBOOKSTORAGEFAILED = "FailedOperation.DeleteNotebookStorageFailed"
-//  FAILEDOPERATION_NOTALLOW = "FailedOperation.NotAllow"
-//  FAILEDOPERATION_RELEASESSHPORTFAILED = "FailedOperation.ReleaseSSHPortFailed"
-//  FAILEDOPERATION_UNBINDINGTAGSFAILED = "FailedOperation.UnBindingTagsFailed"
-//  FAILEDOPERATION_UNSUBMITNOTALLOWTOSTOP = "FailedOperation.UnSubmitNotAllowToStop"
-//  FAILEDOPERATION_UNFREEZEBILLFAILED = "FailedOperation.UnfreezeBillFailed"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  MISSINGPARAMETER = "MissingParameter"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) DeleteRole(request *DeleteRoleRequest) (response *DeleteRoleResponse, err error) {
     return c.DeleteRoleWithContext(context.Background(), request)
@@ -1937,20 +3002,9 @@ func (c *Client) DeleteRole(request *DeleteRoleRequest) (response *DeleteRoleRes
 // 删除权限角色
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_DELETENOTEBOOKSTORAGEFAILED = "FailedOperation.DeleteNotebookStorageFailed"
-//  FAILEDOPERATION_NOTALLOW = "FailedOperation.NotAllow"
-//  FAILEDOPERATION_RELEASESSHPORTFAILED = "FailedOperation.ReleaseSSHPortFailed"
-//  FAILEDOPERATION_UNBINDINGTAGSFAILED = "FailedOperation.UnBindingTagsFailed"
-//  FAILEDOPERATION_UNSUBMITNOTALLOWTOSTOP = "FailedOperation.UnSubmitNotAllowToStop"
-//  FAILEDOPERATION_UNFREEZEBILLFAILED = "FailedOperation.UnfreezeBillFailed"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  MISSINGPARAMETER = "MissingParameter"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) DeleteRoleWithContext(ctx context.Context, request *DeleteRoleRequest) (response *DeleteRoleResponse, err error) {
     if request == nil {
@@ -1965,6 +3019,62 @@ func (c *Client) DeleteRoleWithContext(ctx context.Context, request *DeleteRoleR
     request.SetContext(ctx)
     
     response = NewDeleteRoleResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteSubjectiveEvaluationRequest() (request *DeleteSubjectiveEvaluationRequest) {
+    request = &DeleteSubjectiveEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteSubjectiveEvaluation")
+    
+    
+    return
+}
+
+func NewDeleteSubjectiveEvaluationResponse() (response *DeleteSubjectiveEvaluationResponse) {
+    response = &DeleteSubjectiveEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteSubjectiveEvaluation
+// 删除主观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteSubjectiveEvaluation(request *DeleteSubjectiveEvaluationRequest) (response *DeleteSubjectiveEvaluationResponse, err error) {
+    return c.DeleteSubjectiveEvaluationWithContext(context.Background(), request)
+}
+
+// DeleteSubjectiveEvaluation
+// 删除主观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteSubjectiveEvaluationWithContext(ctx context.Context, request *DeleteSubjectiveEvaluationRequest) (response *DeleteSubjectiveEvaluationResponse, err error) {
+    if request == nil {
+        request = NewDeleteSubjectiveEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteSubjectiveEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteSubjectiveEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteSubjectiveEvaluationResponse()
     err = c.Send(request, response)
     return
 }
@@ -2165,6 +3275,106 @@ func (c *Client) DeleteTrainingTaskWithContext(ctx context.Context, request *Del
     return
 }
 
+func NewDeleteUploadedAggregatedMetricsFileRequest() (request *DeleteUploadedAggregatedMetricsFileRequest) {
+    request = &DeleteUploadedAggregatedMetricsFileRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteUploadedAggregatedMetricsFile")
+    
+    
+    return
+}
+
+func NewDeleteUploadedAggregatedMetricsFileResponse() (response *DeleteUploadedAggregatedMetricsFileResponse) {
+    response = &DeleteUploadedAggregatedMetricsFileResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteUploadedAggregatedMetricsFile
+// 删除已上传的聚合指标配置文件
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteUploadedAggregatedMetricsFile(request *DeleteUploadedAggregatedMetricsFileRequest) (response *DeleteUploadedAggregatedMetricsFileResponse, err error) {
+    return c.DeleteUploadedAggregatedMetricsFileWithContext(context.Background(), request)
+}
+
+// DeleteUploadedAggregatedMetricsFile
+// 删除已上传的聚合指标配置文件
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteUploadedAggregatedMetricsFileWithContext(ctx context.Context, request *DeleteUploadedAggregatedMetricsFileRequest) (response *DeleteUploadedAggregatedMetricsFileResponse, err error) {
+    if request == nil {
+        request = NewDeleteUploadedAggregatedMetricsFileRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteUploadedAggregatedMetricsFile")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteUploadedAggregatedMetricsFile require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteUploadedAggregatedMetricsFileResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteUploadedDatasetMetricsFileRequest() (request *DeleteUploadedDatasetMetricsFileRequest) {
+    request = &DeleteUploadedDatasetMetricsFileRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteUploadedDatasetMetricsFile")
+    
+    
+    return
+}
+
+func NewDeleteUploadedDatasetMetricsFileResponse() (response *DeleteUploadedDatasetMetricsFileResponse) {
+    response = &DeleteUploadedDatasetMetricsFileResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteUploadedDatasetMetricsFile
+// 删除已上传的指标配置文件
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteUploadedDatasetMetricsFile(request *DeleteUploadedDatasetMetricsFileRequest) (response *DeleteUploadedDatasetMetricsFileResponse, err error) {
+    return c.DeleteUploadedDatasetMetricsFileWithContext(context.Background(), request)
+}
+
+// DeleteUploadedDatasetMetricsFile
+// 删除已上传的指标配置文件
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeleteUploadedDatasetMetricsFileWithContext(ctx context.Context, request *DeleteUploadedDatasetMetricsFileRequest) (response *DeleteUploadedDatasetMetricsFileResponse, err error) {
+    if request == nil {
+        request = NewDeleteUploadedDatasetMetricsFileRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteUploadedDatasetMetricsFile")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteUploadedDatasetMetricsFile require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteUploadedDatasetMetricsFileResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeAccessRulesRequest() (request *DescribeAccessRulesRequest) {
     request = &DescribeAccessRulesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2188,11 +3398,7 @@ func NewDescribeAccessRulesResponse() (response *DescribeAccessRulesResponse) {
 // 列取访问权限规则列表
 //
 // 可能返回的错误码:
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_NOTALLOW = "InternalError.NotAllow"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  FAILEDOPERATION = "FailedOperation"
 func (c *Client) DescribeAccessRules(request *DescribeAccessRulesRequest) (response *DescribeAccessRulesResponse, err error) {
     return c.DescribeAccessRulesWithContext(context.Background(), request)
 }
@@ -2201,11 +3407,7 @@ func (c *Client) DescribeAccessRules(request *DescribeAccessRulesRequest) (respo
 // 列取访问权限规则列表
 //
 // 可能返回的错误码:
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_NOTALLOW = "InternalError.NotAllow"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  FAILEDOPERATION = "FailedOperation"
 func (c *Client) DescribeAccessRulesWithContext(ctx context.Context, request *DescribeAccessRulesRequest) (response *DescribeAccessRulesResponse, err error) {
     if request == nil {
         request = NewDescribeAccessRulesRequest()
@@ -2219,6 +3421,156 @@ func (c *Client) DescribeAccessRulesWithContext(ctx context.Context, request *De
     request.SetContext(ctx)
     
     response = NewDescribeAccessRulesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAggregatedMetricConfigsRequest() (request *DescribeAggregatedMetricConfigsRequest) {
+    request = &DescribeAggregatedMetricConfigsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeAggregatedMetricConfigs")
+    
+    
+    return
+}
+
+func NewDescribeAggregatedMetricConfigsResponse() (response *DescribeAggregatedMetricConfigsResponse) {
+    response = &DescribeAggregatedMetricConfigsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAggregatedMetricConfigs
+// 获取聚合指标配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeAggregatedMetricConfigs(request *DescribeAggregatedMetricConfigsRequest) (response *DescribeAggregatedMetricConfigsResponse, err error) {
+    return c.DescribeAggregatedMetricConfigsWithContext(context.Background(), request)
+}
+
+// DescribeAggregatedMetricConfigs
+// 获取聚合指标配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeAggregatedMetricConfigsWithContext(ctx context.Context, request *DescribeAggregatedMetricConfigsRequest) (response *DescribeAggregatedMetricConfigsResponse, err error) {
+    if request == nil {
+        request = NewDescribeAggregatedMetricConfigsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeAggregatedMetricConfigs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAggregatedMetricConfigs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAggregatedMetricConfigsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAggregatedMetricsFilesCredentialRequest() (request *DescribeAggregatedMetricsFilesCredentialRequest) {
+    request = &DescribeAggregatedMetricsFilesCredentialRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeAggregatedMetricsFilesCredential")
+    
+    
+    return
+}
+
+func NewDescribeAggregatedMetricsFilesCredentialResponse() (response *DescribeAggregatedMetricsFilesCredentialResponse) {
+    response = &DescribeAggregatedMetricsFilesCredentialResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAggregatedMetricsFilesCredential
+// 获取聚合指标配置文件上传密钥
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeAggregatedMetricsFilesCredential(request *DescribeAggregatedMetricsFilesCredentialRequest) (response *DescribeAggregatedMetricsFilesCredentialResponse, err error) {
+    return c.DescribeAggregatedMetricsFilesCredentialWithContext(context.Background(), request)
+}
+
+// DescribeAggregatedMetricsFilesCredential
+// 获取聚合指标配置文件上传密钥
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeAggregatedMetricsFilesCredentialWithContext(ctx context.Context, request *DescribeAggregatedMetricsFilesCredentialRequest) (response *DescribeAggregatedMetricsFilesCredentialResponse, err error) {
+    if request == nil {
+        request = NewDescribeAggregatedMetricsFilesCredentialRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeAggregatedMetricsFilesCredential")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAggregatedMetricsFilesCredential require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAggregatedMetricsFilesCredentialResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAggregatedMetricsOutputFileRequest() (request *DescribeAggregatedMetricsOutputFileRequest) {
+    request = &DescribeAggregatedMetricsOutputFileRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeAggregatedMetricsOutputFile")
+    
+    
+    return
+}
+
+func NewDescribeAggregatedMetricsOutputFileResponse() (response *DescribeAggregatedMetricsOutputFileResponse) {
+    response = &DescribeAggregatedMetricsOutputFileResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAggregatedMetricsOutputFile
+// 获取聚合指标对比结果
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeAggregatedMetricsOutputFile(request *DescribeAggregatedMetricsOutputFileRequest) (response *DescribeAggregatedMetricsOutputFileResponse, err error) {
+    return c.DescribeAggregatedMetricsOutputFileWithContext(context.Background(), request)
+}
+
+// DescribeAggregatedMetricsOutputFile
+// 获取聚合指标对比结果
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeAggregatedMetricsOutputFileWithContext(ctx context.Context, request *DescribeAggregatedMetricsOutputFileRequest) (response *DescribeAggregatedMetricsOutputFileResponse, err error) {
+    if request == nil {
+        request = NewDescribeAggregatedMetricsOutputFileRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeAggregatedMetricsOutputFile")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAggregatedMetricsOutputFile require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAggregatedMetricsOutputFileResponse()
     err = c.Send(request, response)
     return
 }
@@ -2277,6 +3629,180 @@ func (c *Client) DescribeAnnotatedTaskListWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewDescribeAnnotatedTaskListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeBaselineComparisonDataRequest() (request *DescribeBaselineComparisonDataRequest) {
+    request = &DescribeBaselineComparisonDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeBaselineComparisonData")
+    
+    
+    return
+}
+
+func NewDescribeBaselineComparisonDataResponse() (response *DescribeBaselineComparisonDataResponse) {
+    response = &DescribeBaselineComparisonDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeBaselineComparisonData
+// 按已选基线查询可对比的评测项、指标选项和基线指标值；任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+func (c *Client) DescribeBaselineComparisonData(request *DescribeBaselineComparisonDataRequest) (response *DescribeBaselineComparisonDataResponse, err error) {
+    return c.DescribeBaselineComparisonDataWithContext(context.Background(), request)
+}
+
+// DescribeBaselineComparisonData
+// 按已选基线查询可对比的评测项、指标选项和基线指标值；任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+func (c *Client) DescribeBaselineComparisonDataWithContext(ctx context.Context, request *DescribeBaselineComparisonDataRequest) (response *DescribeBaselineComparisonDataResponse, err error) {
+    if request == nil {
+        request = NewDescribeBaselineComparisonDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeBaselineComparisonData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeBaselineComparisonData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeBaselineComparisonDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeBaselineComparisonOverviewRequest() (request *DescribeBaselineComparisonOverviewRequest) {
+    request = &DescribeBaselineComparisonOverviewRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeBaselineComparisonOverview")
+    
+    
+    return
+}
+
+func NewDescribeBaselineComparisonOverviewResponse() (response *DescribeBaselineComparisonOverviewResponse) {
+    response = &DescribeBaselineComparisonOverviewResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeBaselineComparisonOverview
+// 查询基线标准模型能力对比的入口概览；不分页，统计和模型摘要覆盖调用方有读取权限的全部可对比基线，只统计类别为 QUALITY 或 EFFICIENCY 的基线
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+func (c *Client) DescribeBaselineComparisonOverview(request *DescribeBaselineComparisonOverviewRequest) (response *DescribeBaselineComparisonOverviewResponse, err error) {
+    return c.DescribeBaselineComparisonOverviewWithContext(context.Background(), request)
+}
+
+// DescribeBaselineComparisonOverview
+// 查询基线标准模型能力对比的入口概览；不分页，统计和模型摘要覆盖调用方有读取权限的全部可对比基线，只统计类别为 QUALITY 或 EFFICIENCY 的基线
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+func (c *Client) DescribeBaselineComparisonOverviewWithContext(ctx context.Context, request *DescribeBaselineComparisonOverviewRequest) (response *DescribeBaselineComparisonOverviewResponse, err error) {
+    if request == nil {
+        request = NewDescribeBaselineComparisonOverviewRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeBaselineComparisonOverview")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeBaselineComparisonOverview require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeBaselineComparisonOverviewResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeBaselineListRequest() (request *DescribeBaselineListRequest) {
+    request = &DescribeBaselineListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeBaselineList")
+    
+    
+    return
+}
+
+func NewDescribeBaselineListResponse() (response *DescribeBaselineListResponse) {
+    response = &DescribeBaselineListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeBaselineList
+// 获取基线标准列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+func (c *Client) DescribeBaselineList(request *DescribeBaselineListRequest) (response *DescribeBaselineListResponse, err error) {
+    return c.DescribeBaselineListWithContext(context.Background(), request)
+}
+
+// DescribeBaselineList
+// 获取基线标准列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+func (c *Client) DescribeBaselineListWithContext(ctx context.Context, request *DescribeBaselineListRequest) (response *DescribeBaselineListResponse, err error) {
+    if request == nil {
+        request = NewDescribeBaselineListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeBaselineList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeBaselineList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeBaselineListResponse()
     err = c.Send(request, response)
     return
 }
@@ -2771,6 +4297,346 @@ func (c *Client) DescribeBuildInImagesWithContext(ctx context.Context, request *
     return
 }
 
+func NewDescribeComparisonResultsRequest() (request *DescribeComparisonResultsRequest) {
+    request = &DescribeComparisonResultsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeComparisonResults")
+    
+    
+    return
+}
+
+func NewDescribeComparisonResultsResponse() (response *DescribeComparisonResultsResponse) {
+    response = &DescribeComparisonResultsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeComparisonResults
+// 对比大模型评测
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_UNAUTHORIZEDOPERATION = "FailedOperation.UnauthorizedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeComparisonResults(request *DescribeComparisonResultsRequest) (response *DescribeComparisonResultsResponse, err error) {
+    return c.DescribeComparisonResultsWithContext(context.Background(), request)
+}
+
+// DescribeComparisonResults
+// 对比大模型评测
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_UNAUTHORIZEDOPERATION = "FailedOperation.UnauthorizedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeComparisonResultsWithContext(ctx context.Context, request *DescribeComparisonResultsRequest) (response *DescribeComparisonResultsResponse, err error) {
+    if request == nil {
+        request = NewDescribeComparisonResultsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeComparisonResults")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeComparisonResults require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeComparisonResultsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeComparisonsOutputsRequest() (request *DescribeComparisonsOutputsRequest) {
+    request = &DescribeComparisonsOutputsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeComparisonsOutputs")
+    
+    
+    return
+}
+
+func NewDescribeComparisonsOutputsResponse() (response *DescribeComparisonsOutputsResponse) {
+    response = &DescribeComparisonsOutputsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeComparisonsOutputs
+// 下载对比结果
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  FAILEDOPERATION_UNAUTHORIZEDOPERATION = "FailedOperation.UnauthorizedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_UNAUTHORIZEDOPERATION = "OperationDenied.UnauthorizedOperation"
+func (c *Client) DescribeComparisonsOutputs(request *DescribeComparisonsOutputsRequest) (response *DescribeComparisonsOutputsResponse, err error) {
+    return c.DescribeComparisonsOutputsWithContext(context.Background(), request)
+}
+
+// DescribeComparisonsOutputs
+// 下载对比结果
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  FAILEDOPERATION_UNAUTHORIZEDOPERATION = "FailedOperation.UnauthorizedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_UNAUTHORIZEDOPERATION = "OperationDenied.UnauthorizedOperation"
+func (c *Client) DescribeComparisonsOutputsWithContext(ctx context.Context, request *DescribeComparisonsOutputsRequest) (response *DescribeComparisonsOutputsResponse, err error) {
+    if request == nil {
+        request = NewDescribeComparisonsOutputsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeComparisonsOutputs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeComparisonsOutputs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeComparisonsOutputsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCrossAccountLogHistogramRequest() (request *DescribeCrossAccountLogHistogramRequest) {
+    request = &DescribeCrossAccountLogHistogramRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeCrossAccountLogHistogram")
+    
+    
+    return
+}
+
+func NewDescribeCrossAccountLogHistogramResponse() (response *DescribeCrossAccountLogHistogramResponse) {
+    response = &DescribeCrossAccountLogHistogramResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCrossAccountLogHistogram
+// 获取跨账号日志数量直方图
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeCrossAccountLogHistogram(request *DescribeCrossAccountLogHistogramRequest) (response *DescribeCrossAccountLogHistogramResponse, err error) {
+    return c.DescribeCrossAccountLogHistogramWithContext(context.Background(), request)
+}
+
+// DescribeCrossAccountLogHistogram
+// 获取跨账号日志数量直方图
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeCrossAccountLogHistogramWithContext(ctx context.Context, request *DescribeCrossAccountLogHistogramRequest) (response *DescribeCrossAccountLogHistogramResponse, err error) {
+    if request == nil {
+        request = NewDescribeCrossAccountLogHistogramRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeCrossAccountLogHistogram")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCrossAccountLogHistogram require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCrossAccountLogHistogramResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCrossAccountLogsRequest() (request *DescribeCrossAccountLogsRequest) {
+    request = &DescribeCrossAccountLogsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeCrossAccountLogs")
+    
+    
+    return
+}
+
+func NewDescribeCrossAccountLogsResponse() (response *DescribeCrossAccountLogsResponse) {
+    response = &DescribeCrossAccountLogsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCrossAccountLogs
+// 跨账号检索分析日志
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeCrossAccountLogs(request *DescribeCrossAccountLogsRequest) (response *DescribeCrossAccountLogsResponse, err error) {
+    return c.DescribeCrossAccountLogsWithContext(context.Background(), request)
+}
+
+// DescribeCrossAccountLogs
+// 跨账号检索分析日志
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeCrossAccountLogsWithContext(ctx context.Context, request *DescribeCrossAccountLogsRequest) (response *DescribeCrossAccountLogsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCrossAccountLogsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeCrossAccountLogs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCrossAccountLogs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCrossAccountLogsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCrossAccountLogsetsRequest() (request *DescribeCrossAccountLogsetsRequest) {
+    request = &DescribeCrossAccountLogsetsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeCrossAccountLogsets")
+    
+    
+    return
+}
+
+func NewDescribeCrossAccountLogsetsResponse() (response *DescribeCrossAccountLogsetsResponse) {
+    response = &DescribeCrossAccountLogsetsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCrossAccountLogsets
+// 获取跨账号日志集列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeCrossAccountLogsets(request *DescribeCrossAccountLogsetsRequest) (response *DescribeCrossAccountLogsetsResponse, err error) {
+    return c.DescribeCrossAccountLogsetsWithContext(context.Background(), request)
+}
+
+// DescribeCrossAccountLogsets
+// 获取跨账号日志集列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeCrossAccountLogsetsWithContext(ctx context.Context, request *DescribeCrossAccountLogsetsRequest) (response *DescribeCrossAccountLogsetsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCrossAccountLogsetsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeCrossAccountLogsets")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCrossAccountLogsets require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCrossAccountLogsetsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCrossAccountTopicsRequest() (request *DescribeCrossAccountTopicsRequest) {
+    request = &DescribeCrossAccountTopicsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeCrossAccountTopics")
+    
+    
+    return
+}
+
+func NewDescribeCrossAccountTopicsResponse() (response *DescribeCrossAccountTopicsResponse) {
+    response = &DescribeCrossAccountTopicsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCrossAccountTopics
+// 获取跨账号日志主题列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeCrossAccountTopics(request *DescribeCrossAccountTopicsRequest) (response *DescribeCrossAccountTopicsResponse, err error) {
+    return c.DescribeCrossAccountTopicsWithContext(context.Background(), request)
+}
+
+// DescribeCrossAccountTopics
+// 获取跨账号日志主题列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeCrossAccountTopicsWithContext(ctx context.Context, request *DescribeCrossAccountTopicsRequest) (response *DescribeCrossAccountTopicsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCrossAccountTopicsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeCrossAccountTopics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCrossAccountTopics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCrossAccountTopicsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeDataSourceRequest() (request *DescribeDataSourceRequest) {
     request = &DescribeDataSourceRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2794,12 +4660,9 @@ func NewDescribeDataSourceResponse() (response *DescribeDataSourceResponse) {
 // 获取数据源详情
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_QUERYBINDINGTAGSFAILED = "FailedOperation.QueryBindingTagsFailed"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  MISSINGPARAMETER = "MissingParameter"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) DescribeDataSource(request *DescribeDataSourceRequest) (response *DescribeDataSourceResponse, err error) {
     return c.DescribeDataSourceWithContext(context.Background(), request)
@@ -2809,12 +4672,9 @@ func (c *Client) DescribeDataSource(request *DescribeDataSourceRequest) (respons
 // 获取数据源详情
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_QUERYBINDINGTAGSFAILED = "FailedOperation.QueryBindingTagsFailed"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  MISSINGPARAMETER = "MissingParameter"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) DescribeDataSourceWithContext(ctx context.Context, request *DescribeDataSourceRequest) (response *DescribeDataSourceResponse, err error) {
     if request == nil {
@@ -2856,12 +4716,9 @@ func NewDescribeDataSourcesResponse() (response *DescribeDataSourcesResponse) {
 // 获取数据源列表
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_QUERYBINDINGTAGSFAILED = "FailedOperation.QueryBindingTagsFailed"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  MISSINGPARAMETER = "MissingParameter"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) DescribeDataSources(request *DescribeDataSourcesRequest) (response *DescribeDataSourcesResponse, err error) {
     return c.DescribeDataSourcesWithContext(context.Background(), request)
@@ -2871,12 +4728,9 @@ func (c *Client) DescribeDataSources(request *DescribeDataSourcesRequest) (respo
 // 获取数据源列表
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_QUERYBINDINGTAGSFAILED = "FailedOperation.QueryBindingTagsFailed"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  MISSINGPARAMETER = "MissingParameter"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) DescribeDataSourcesWithContext(ctx context.Context, request *DescribeDataSourcesRequest) (response *DescribeDataSourcesResponse, err error) {
     if request == nil {
@@ -2891,6 +4745,56 @@ func (c *Client) DescribeDataSourcesWithContext(ctx context.Context, request *De
     request.SetContext(ctx)
     
     response = NewDescribeDataSourcesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDatasetMetricsFilesCredentialRequest() (request *DescribeDatasetMetricsFilesCredentialRequest) {
+    request = &DescribeDatasetMetricsFilesCredentialRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeDatasetMetricsFilesCredential")
+    
+    
+    return
+}
+
+func NewDescribeDatasetMetricsFilesCredentialResponse() (response *DescribeDatasetMetricsFilesCredentialResponse) {
+    response = &DescribeDatasetMetricsFilesCredentialResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDatasetMetricsFilesCredential
+// 获取上传指标配置COS临时目录凭证
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeDatasetMetricsFilesCredential(request *DescribeDatasetMetricsFilesCredentialRequest) (response *DescribeDatasetMetricsFilesCredentialResponse, err error) {
+    return c.DescribeDatasetMetricsFilesCredentialWithContext(context.Background(), request)
+}
+
+// DescribeDatasetMetricsFilesCredential
+// 获取上传指标配置COS临时目录凭证
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeDatasetMetricsFilesCredentialWithContext(ctx context.Context, request *DescribeDatasetMetricsFilesCredentialRequest) (response *DescribeDatasetMetricsFilesCredentialResponse, err error) {
+    if request == nil {
+        request = NewDescribeDatasetMetricsFilesCredentialRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeDatasetMetricsFilesCredential")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDatasetMetricsFilesCredential require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDatasetMetricsFilesCredentialResponse()
     err = c.Send(request, response)
     return
 }
@@ -2993,6 +4897,954 @@ func (c *Client) DescribeDatasetsWithContext(ctx context.Context, request *Descr
     request.SetContext(ctx)
     
     response = NewDescribeDatasetsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationBuiltInDatasetsRequest() (request *DescribeEvaluationBuiltInDatasetsRequest) {
+    request = &DescribeEvaluationBuiltInDatasetsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationBuiltInDatasets")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationBuiltInDatasetsResponse() (response *DescribeEvaluationBuiltInDatasetsResponse) {
+    response = &DescribeEvaluationBuiltInDatasetsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationBuiltInDatasets
+// 获取内置评测集
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
+func (c *Client) DescribeEvaluationBuiltInDatasets(request *DescribeEvaluationBuiltInDatasetsRequest) (response *DescribeEvaluationBuiltInDatasetsResponse, err error) {
+    return c.DescribeEvaluationBuiltInDatasetsWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationBuiltInDatasets
+// 获取内置评测集
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
+func (c *Client) DescribeEvaluationBuiltInDatasetsWithContext(ctx context.Context, request *DescribeEvaluationBuiltInDatasetsRequest) (response *DescribeEvaluationBuiltInDatasetsResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationBuiltInDatasetsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationBuiltInDatasets")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationBuiltInDatasets require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationBuiltInDatasetsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationComparisonContextRequest() (request *DescribeEvaluationComparisonContextRequest) {
+    request = &DescribeEvaluationComparisonContextRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationComparisonContext")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationComparisonContextResponse() (response *DescribeEvaluationComparisonContextResponse) {
+    response = &DescribeEvaluationComparisonContextResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationComparisonContext
+// 按已选模型返回模板清单、对比分组的执行记录候选与评测项指标选项；Models 与 ModelTemplateSelections 必须且只能填写一个
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
+func (c *Client) DescribeEvaluationComparisonContext(request *DescribeEvaluationComparisonContextRequest) (response *DescribeEvaluationComparisonContextResponse, err error) {
+    return c.DescribeEvaluationComparisonContextWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationComparisonContext
+// 按已选模型返回模板清单、对比分组的执行记录候选与评测项指标选项；Models 与 ModelTemplateSelections 必须且只能填写一个
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
+func (c *Client) DescribeEvaluationComparisonContextWithContext(ctx context.Context, request *DescribeEvaluationComparisonContextRequest) (response *DescribeEvaluationComparisonContextResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationComparisonContextRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationComparisonContext")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationComparisonContext require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationComparisonContextResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationComparisonModelListRequest() (request *DescribeEvaluationComparisonModelListRequest) {
+    request = &DescribeEvaluationComparisonModelListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationComparisonModelList")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationComparisonModelListResponse() (response *DescribeEvaluationComparisonModelListResponse) {
+    response = &DescribeEvaluationComparisonModelListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationComparisonModelList
+// 按模型身份聚合评测模板任务，返回可参与任务报告对比的模型列表；筛选在服务端聚合与分页之前生效
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
+func (c *Client) DescribeEvaluationComparisonModelList(request *DescribeEvaluationComparisonModelListRequest) (response *DescribeEvaluationComparisonModelListResponse, err error) {
+    return c.DescribeEvaluationComparisonModelListWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationComparisonModelList
+// 按模型身份聚合评测模板任务，返回可参与任务报告对比的模型列表；筛选在服务端聚合与分页之前生效
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
+func (c *Client) DescribeEvaluationComparisonModelListWithContext(ctx context.Context, request *DescribeEvaluationComparisonModelListRequest) (response *DescribeEvaluationComparisonModelListResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationComparisonModelListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationComparisonModelList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationComparisonModelList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationComparisonModelListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationComparisonResultsRequest() (request *DescribeEvaluationComparisonResultsRequest) {
+    request = &DescribeEvaluationComparisonResultsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationComparisonResults")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationComparisonResultsResponse() (response *DescribeEvaluationComparisonResultsResponse) {
+    response = &DescribeEvaluationComparisonResultsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationComparisonResults
+// 按执行记录、模型下标和评测项指标范围查询对比取值；任一执行记录不存在、无权限或模型下标越界时整体失败，不返回部分结果
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
+func (c *Client) DescribeEvaluationComparisonResults(request *DescribeEvaluationComparisonResultsRequest) (response *DescribeEvaluationComparisonResultsResponse, err error) {
+    return c.DescribeEvaluationComparisonResultsWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationComparisonResults
+// 按执行记录、模型下标和评测项指标范围查询对比取值；任一执行记录不存在、无权限或模型下标越界时整体失败，不返回部分结果
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
+func (c *Client) DescribeEvaluationComparisonResultsWithContext(ctx context.Context, request *DescribeEvaluationComparisonResultsRequest) (response *DescribeEvaluationComparisonResultsResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationComparisonResultsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationComparisonResults")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationComparisonResults require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationComparisonResultsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationCustomSpecListRequest() (request *DescribeEvaluationCustomSpecListRequest) {
+    request = &DescribeEvaluationCustomSpecListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationCustomSpecList")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationCustomSpecListResponse() (response *DescribeEvaluationCustomSpecListResponse) {
+    response = &DescribeEvaluationCustomSpecListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationCustomSpecList
+// 获取评测任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
+func (c *Client) DescribeEvaluationCustomSpecList(request *DescribeEvaluationCustomSpecListRequest) (response *DescribeEvaluationCustomSpecListResponse, err error) {
+    return c.DescribeEvaluationCustomSpecListWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationCustomSpecList
+// 获取评测任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_NOPERMISSION = "FailedOperation.NoPermission"
+//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
+func (c *Client) DescribeEvaluationCustomSpecListWithContext(ctx context.Context, request *DescribeEvaluationCustomSpecListRequest) (response *DescribeEvaluationCustomSpecListResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationCustomSpecListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationCustomSpecList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationCustomSpecList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationCustomSpecListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationDatasetMetricsRequest() (request *DescribeEvaluationDatasetMetricsRequest) {
+    request = &DescribeEvaluationDatasetMetricsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationDatasetMetrics")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationDatasetMetricsResponse() (response *DescribeEvaluationDatasetMetricsResponse) {
+    response = &DescribeEvaluationDatasetMetricsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationDatasetMetrics
+// 获取指标配置详情（根据指标配置ID）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationDatasetMetrics(request *DescribeEvaluationDatasetMetricsRequest) (response *DescribeEvaluationDatasetMetricsResponse, err error) {
+    return c.DescribeEvaluationDatasetMetricsWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationDatasetMetrics
+// 获取指标配置详情（根据指标配置ID）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationDatasetMetricsWithContext(ctx context.Context, request *DescribeEvaluationDatasetMetricsRequest) (response *DescribeEvaluationDatasetMetricsResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationDatasetMetricsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationDatasetMetrics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationDatasetMetrics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationDatasetMetricsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationJudgeAdjustmentAsyncResponseRequest() (request *DescribeEvaluationJudgeAdjustmentAsyncResponseRequest) {
+    request = &DescribeEvaluationJudgeAdjustmentAsyncResponseRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationJudgeAdjustmentAsyncResponse")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationJudgeAdjustmentAsyncResponseResponse() (response *DescribeEvaluationJudgeAdjustmentAsyncResponseResponse) {
+    response = &DescribeEvaluationJudgeAdjustmentAsyncResponseResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationJudgeAdjustmentAsyncResponse
+// 获取指标调试待评测服务响应：获取异步结果
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeAdjustmentAsyncResponse(request *DescribeEvaluationJudgeAdjustmentAsyncResponseRequest) (response *DescribeEvaluationJudgeAdjustmentAsyncResponseResponse, err error) {
+    return c.DescribeEvaluationJudgeAdjustmentAsyncResponseWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationJudgeAdjustmentAsyncResponse
+// 获取指标调试待评测服务响应：获取异步结果
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeAdjustmentAsyncResponseWithContext(ctx context.Context, request *DescribeEvaluationJudgeAdjustmentAsyncResponseRequest) (response *DescribeEvaluationJudgeAdjustmentAsyncResponseResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationJudgeAdjustmentAsyncResponseRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationJudgeAdjustmentAsyncResponse")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationJudgeAdjustmentAsyncResponse require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationJudgeAdjustmentAsyncResponseResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationJudgeAdjustmentAsyncScoreRequest() (request *DescribeEvaluationJudgeAdjustmentAsyncScoreRequest) {
+    request = &DescribeEvaluationJudgeAdjustmentAsyncScoreRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationJudgeAdjustmentAsyncScore")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationJudgeAdjustmentAsyncScoreResponse() (response *DescribeEvaluationJudgeAdjustmentAsyncScoreResponse) {
+    response = &DescribeEvaluationJudgeAdjustmentAsyncScoreResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationJudgeAdjustmentAsyncScore
+// 获取指标调试的异步打分：获取异步结果
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeAdjustmentAsyncScore(request *DescribeEvaluationJudgeAdjustmentAsyncScoreRequest) (response *DescribeEvaluationJudgeAdjustmentAsyncScoreResponse, err error) {
+    return c.DescribeEvaluationJudgeAdjustmentAsyncScoreWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationJudgeAdjustmentAsyncScore
+// 获取指标调试的异步打分：获取异步结果
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeAdjustmentAsyncScoreWithContext(ctx context.Context, request *DescribeEvaluationJudgeAdjustmentAsyncScoreRequest) (response *DescribeEvaluationJudgeAdjustmentAsyncScoreResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationJudgeAdjustmentAsyncScoreRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationJudgeAdjustmentAsyncScore")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationJudgeAdjustmentAsyncScore require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationJudgeAdjustmentAsyncScoreResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationJudgeAdjustmentResponseRequest() (request *DescribeEvaluationJudgeAdjustmentResponseRequest) {
+    request = &DescribeEvaluationJudgeAdjustmentResponseRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationJudgeAdjustmentResponse")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationJudgeAdjustmentResponseResponse() (response *DescribeEvaluationJudgeAdjustmentResponseResponse) {
+    response = &DescribeEvaluationJudgeAdjustmentResponseResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationJudgeAdjustmentResponse
+// 获取指标调试待评测服务响应：创建异步请求
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeAdjustmentResponse(request *DescribeEvaluationJudgeAdjustmentResponseRequest) (response *DescribeEvaluationJudgeAdjustmentResponseResponse, err error) {
+    return c.DescribeEvaluationJudgeAdjustmentResponseWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationJudgeAdjustmentResponse
+// 获取指标调试待评测服务响应：创建异步请求
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeAdjustmentResponseWithContext(ctx context.Context, request *DescribeEvaluationJudgeAdjustmentResponseRequest) (response *DescribeEvaluationJudgeAdjustmentResponseResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationJudgeAdjustmentResponseRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationJudgeAdjustmentResponse")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationJudgeAdjustmentResponse require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationJudgeAdjustmentResponseResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationJudgeAdjustmentScoreRequest() (request *DescribeEvaluationJudgeAdjustmentScoreRequest) {
+    request = &DescribeEvaluationJudgeAdjustmentScoreRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationJudgeAdjustmentScore")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationJudgeAdjustmentScoreResponse() (response *DescribeEvaluationJudgeAdjustmentScoreResponse) {
+    response = &DescribeEvaluationJudgeAdjustmentScoreResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationJudgeAdjustmentScore
+// 获取指标调试的异步打分：创建异步请求
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeAdjustmentScore(request *DescribeEvaluationJudgeAdjustmentScoreRequest) (response *DescribeEvaluationJudgeAdjustmentScoreResponse, err error) {
+    return c.DescribeEvaluationJudgeAdjustmentScoreWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationJudgeAdjustmentScore
+// 获取指标调试的异步打分：创建异步请求
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeAdjustmentScoreWithContext(ctx context.Context, request *DescribeEvaluationJudgeAdjustmentScoreRequest) (response *DescribeEvaluationJudgeAdjustmentScoreResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationJudgeAdjustmentScoreRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationJudgeAdjustmentScore")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationJudgeAdjustmentScore require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationJudgeAdjustmentScoreResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationJudgeTemplateContentRequest() (request *DescribeEvaluationJudgeTemplateContentRequest) {
+    request = &DescribeEvaluationJudgeTemplateContentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationJudgeTemplateContent")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationJudgeTemplateContentResponse() (response *DescribeEvaluationJudgeTemplateContentResponse) {
+    response = &DescribeEvaluationJudgeTemplateContentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationJudgeTemplateContent
+// 获取评测打分模板内容
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeTemplateContent(request *DescribeEvaluationJudgeTemplateContentRequest) (response *DescribeEvaluationJudgeTemplateContentResponse, err error) {
+    return c.DescribeEvaluationJudgeTemplateContentWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationJudgeTemplateContent
+// 获取评测打分模板内容
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeTemplateContentWithContext(ctx context.Context, request *DescribeEvaluationJudgeTemplateContentRequest) (response *DescribeEvaluationJudgeTemplateContentResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationJudgeTemplateContentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationJudgeTemplateContent")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationJudgeTemplateContent require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationJudgeTemplateContentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationJudgeTemplateListRequest() (request *DescribeEvaluationJudgeTemplateListRequest) {
+    request = &DescribeEvaluationJudgeTemplateListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationJudgeTemplateList")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationJudgeTemplateListResponse() (response *DescribeEvaluationJudgeTemplateListResponse) {
+    response = &DescribeEvaluationJudgeTemplateListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationJudgeTemplateList
+// 获取评测打分模板名称列表
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeTemplateList(request *DescribeEvaluationJudgeTemplateListRequest) (response *DescribeEvaluationJudgeTemplateListResponse, err error) {
+    return c.DescribeEvaluationJudgeTemplateListWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationJudgeTemplateList
+// 获取评测打分模板名称列表
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationJudgeTemplateListWithContext(ctx context.Context, request *DescribeEvaluationJudgeTemplateListRequest) (response *DescribeEvaluationJudgeTemplateListResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationJudgeTemplateListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationJudgeTemplateList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationJudgeTemplateList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationJudgeTemplateListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationModelInfoListRequest() (request *DescribeEvaluationModelInfoListRequest) {
+    request = &DescribeEvaluationModelInfoListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationModelInfoList")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationModelInfoListResponse() (response *DescribeEvaluationModelInfoListResponse) {
+    response = &DescribeEvaluationModelInfoListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationModelInfoList
+// 按 BY_SUPPLIER 或 BY_MODEL 查询待评测模型服务配置；响应不返回鉴权值
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationModelInfoList(request *DescribeEvaluationModelInfoListRequest) (response *DescribeEvaluationModelInfoListResponse, err error) {
+    return c.DescribeEvaluationModelInfoListWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationModelInfoList
+// 按 BY_SUPPLIER 或 BY_MODEL 查询待评测模型服务配置；响应不返回鉴权值
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeEvaluationModelInfoListWithContext(ctx context.Context, request *DescribeEvaluationModelInfoListRequest) (response *DescribeEvaluationModelInfoListResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationModelInfoListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationModelInfoList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationModelInfoList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationModelInfoListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationPathNameRequest() (request *DescribeEvaluationPathNameRequest) {
+    request = &DescribeEvaluationPathNameRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationPathName")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationPathNameResponse() (response *DescribeEvaluationPathNameResponse) {
+    response = &DescribeEvaluationPathNameResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationPathName
+// 查询评测路径名称
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeEvaluationPathName(request *DescribeEvaluationPathNameRequest) (response *DescribeEvaluationPathNameResponse, err error) {
+    return c.DescribeEvaluationPathNameWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationPathName
+// 查询评测路径名称
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeEvaluationPathNameWithContext(ctx context.Context, request *DescribeEvaluationPathNameRequest) (response *DescribeEvaluationPathNameResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationPathNameRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationPathName")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationPathName require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationPathNameResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationSetListRequest() (request *DescribeEvaluationSetListRequest) {
+    request = &DescribeEvaluationSetListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationSetList")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationSetListResponse() (response *DescribeEvaluationSetListResponse) {
+    response = &DescribeEvaluationSetListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationSetList
+// 获取评测项
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeEvaluationSetList(request *DescribeEvaluationSetListRequest) (response *DescribeEvaluationSetListResponse, err error) {
+    return c.DescribeEvaluationSetListWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationSetList
+// 获取评测项
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeEvaluationSetListWithContext(ctx context.Context, request *DescribeEvaluationSetListRequest) (response *DescribeEvaluationSetListResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationSetListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationSetList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationSetList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationSetListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationSummariesRequest() (request *DescribeEvaluationSummariesRequest) {
+    request = &DescribeEvaluationSummariesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationSummaries")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationSummariesResponse() (response *DescribeEvaluationSummariesResponse) {
+    response = &DescribeEvaluationSummariesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationSummaries
+// 获取评测结果
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeEvaluationSummaries(request *DescribeEvaluationSummariesRequest) (response *DescribeEvaluationSummariesResponse, err error) {
+    return c.DescribeEvaluationSummariesWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationSummaries
+// 获取评测结果
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeEvaluationSummariesWithContext(ctx context.Context, request *DescribeEvaluationSummariesRequest) (response *DescribeEvaluationSummariesResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationSummariesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationSummaries")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationSummaries require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationSummariesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationTemplateListRequest() (request *DescribeEvaluationTemplateListRequest) {
+    request = &DescribeEvaluationTemplateListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationTemplateList")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationTemplateListResponse() (response *DescribeEvaluationTemplateListResponse) {
+    response = &DescribeEvaluationTemplateListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationTemplateList
+// 获取评测模板
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeEvaluationTemplateList(request *DescribeEvaluationTemplateListRequest) (response *DescribeEvaluationTemplateListResponse, err error) {
+    return c.DescribeEvaluationTemplateListWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationTemplateList
+// 获取评测模板
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeEvaluationTemplateListWithContext(ctx context.Context, request *DescribeEvaluationTemplateListRequest) (response *DescribeEvaluationTemplateListResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationTemplateListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationTemplateList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationTemplateList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationTemplateListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeEvaluationsMetricsRequest() (request *DescribeEvaluationsMetricsRequest) {
+    request = &DescribeEvaluationsMetricsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeEvaluationsMetrics")
+    
+    
+    return
+}
+
+func NewDescribeEvaluationsMetricsResponse() (response *DescribeEvaluationsMetricsResponse) {
+    response = &DescribeEvaluationsMetricsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEvaluationsMetrics
+// 获取评测任务对应的所有评测指标
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeEvaluationsMetrics(request *DescribeEvaluationsMetricsRequest) (response *DescribeEvaluationsMetricsResponse, err error) {
+    return c.DescribeEvaluationsMetricsWithContext(context.Background(), request)
+}
+
+// DescribeEvaluationsMetrics
+// 获取评测任务对应的所有评测指标
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeEvaluationsMetricsWithContext(ctx context.Context, request *DescribeEvaluationsMetricsRequest) (response *DescribeEvaluationsMetricsResponse, err error) {
+    if request == nil {
+        request = NewDescribeEvaluationsMetricsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeEvaluationsMetrics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEvaluationsMetrics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEvaluationsMetricsResponse()
     err = c.Send(request, response)
     return
 }
@@ -3185,6 +6037,290 @@ func (c *Client) DescribeInferTemplatesWithContext(ctx context.Context, request 
     request.SetContext(ctx)
     
     response = NewDescribeInferTemplatesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeJudgeTemplateHintsRequest() (request *DescribeJudgeTemplateHintsRequest) {
+    request = &DescribeJudgeTemplateHintsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeJudgeTemplateHints")
+    
+    
+    return
+}
+
+func NewDescribeJudgeTemplateHintsResponse() (response *DescribeJudgeTemplateHintsResponse) {
+    response = &DescribeJudgeTemplateHintsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeJudgeTemplateHints
+// 获取打分模板输入提示
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_APIGATEWAYQUERYFAILED = "FailedOperation.ApiGatewayQueryFailed"
+//  FAILEDOPERATION_BILLINGQUERYFAILED = "FailedOperation.BillingQueryFailed"
+//  FAILEDOPERATION_CLUSTERQUERYFAILED = "FailedOperation.ClusterQueryFailed"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  FAILEDOPERATION_STSQUERYFAILED = "FailedOperation.StsQueryFailed"
+//  FAILEDOPERATION_UNKNOWNINSTANCETYPE = "FailedOperation.UnknownInstanceType"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  OPERATIONDENIED_BALANCEINSUFFICIENT = "OperationDenied.BalanceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeJudgeTemplateHints(request *DescribeJudgeTemplateHintsRequest) (response *DescribeJudgeTemplateHintsResponse, err error) {
+    return c.DescribeJudgeTemplateHintsWithContext(context.Background(), request)
+}
+
+// DescribeJudgeTemplateHints
+// 获取打分模板输入提示
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_APIGATEWAYQUERYFAILED = "FailedOperation.ApiGatewayQueryFailed"
+//  FAILEDOPERATION_BILLINGQUERYFAILED = "FailedOperation.BillingQueryFailed"
+//  FAILEDOPERATION_CLUSTERQUERYFAILED = "FailedOperation.ClusterQueryFailed"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  FAILEDOPERATION_STSQUERYFAILED = "FailedOperation.StsQueryFailed"
+//  FAILEDOPERATION_UNKNOWNINSTANCETYPE = "FailedOperation.UnknownInstanceType"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  OPERATIONDENIED_BALANCEINSUFFICIENT = "OperationDenied.BalanceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeJudgeTemplateHintsWithContext(ctx context.Context, request *DescribeJudgeTemplateHintsRequest) (response *DescribeJudgeTemplateHintsResponse, err error) {
+    if request == nil {
+        request = NewDescribeJudgeTemplateHintsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeJudgeTemplateHints")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeJudgeTemplateHints require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeJudgeTemplateHintsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeJudgedDatumRequest() (request *DescribeJudgedDatumRequest) {
+    request = &DescribeJudgedDatumRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeJudgedDatum")
+    
+    
+    return
+}
+
+func NewDescribeJudgedDatumResponse() (response *DescribeJudgedDatumResponse) {
+    response = &DescribeJudgedDatumResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeJudgedDatum
+// 获取评测后单条评测数据集内容
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeJudgedDatum(request *DescribeJudgedDatumRequest) (response *DescribeJudgedDatumResponse, err error) {
+    return c.DescribeJudgedDatumWithContext(context.Background(), request)
+}
+
+// DescribeJudgedDatum
+// 获取评测后单条评测数据集内容
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeJudgedDatumWithContext(ctx context.Context, request *DescribeJudgedDatumRequest) (response *DescribeJudgedDatumResponse, err error) {
+    if request == nil {
+        request = NewDescribeJudgedDatumRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeJudgedDatum")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeJudgedDatum require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeJudgedDatumResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeJudgedDatumScoringDetailRequest() (request *DescribeJudgedDatumScoringDetailRequest) {
+    request = &DescribeJudgedDatumScoringDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeJudgedDatumScoringDetail")
+    
+    
+    return
+}
+
+func NewDescribeJudgedDatumScoringDetailResponse() (response *DescribeJudgedDatumScoringDetailResponse) {
+    response = &DescribeJudgedDatumScoringDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeJudgedDatumScoringDetail
+// 获取单条评测结果详情
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeJudgedDatumScoringDetail(request *DescribeJudgedDatumScoringDetailRequest) (response *DescribeJudgedDatumScoringDetailResponse, err error) {
+    return c.DescribeJudgedDatumScoringDetailWithContext(context.Background(), request)
+}
+
+// DescribeJudgedDatumScoringDetail
+// 获取单条评测结果详情
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeJudgedDatumScoringDetailWithContext(ctx context.Context, request *DescribeJudgedDatumScoringDetailRequest) (response *DescribeJudgedDatumScoringDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeJudgedDatumScoringDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeJudgedDatumScoringDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeJudgedDatumScoringDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeJudgedDatumScoringDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLLMAPIConnectivityRequest() (request *DescribeLLMAPIConnectivityRequest) {
+    request = &DescribeLLMAPIConnectivityRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeLLMAPIConnectivity")
+    
+    
+    return
+}
+
+func NewDescribeLLMAPIConnectivityResponse() (response *DescribeLLMAPIConnectivityResponse) {
+    response = &DescribeLLMAPIConnectivityResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLLMAPIConnectivity
+// 模型评测第三方API连通性测试
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeLLMAPIConnectivity(request *DescribeLLMAPIConnectivityRequest) (response *DescribeLLMAPIConnectivityResponse, err error) {
+    return c.DescribeLLMAPIConnectivityWithContext(context.Background(), request)
+}
+
+// DescribeLLMAPIConnectivity
+// 模型评测第三方API连通性测试
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeLLMAPIConnectivityWithContext(ctx context.Context, request *DescribeLLMAPIConnectivityRequest) (response *DescribeLLMAPIConnectivityResponse, err error) {
+    if request == nil {
+        request = NewDescribeLLMAPIConnectivityRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeLLMAPIConnectivity")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLLMAPIConnectivity require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLLMAPIConnectivityResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLatestComparisonEvaluationsRequest() (request *DescribeLatestComparisonEvaluationsRequest) {
+    request = &DescribeLatestComparisonEvaluationsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeLatestComparisonEvaluations")
+    
+    
+    return
+}
+
+func NewDescribeLatestComparisonEvaluationsResponse() (response *DescribeLatestComparisonEvaluationsResponse) {
+    response = &DescribeLatestComparisonEvaluationsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLatestComparisonEvaluations
+// 获取该子用户上一次的模型对比情况，包括所选的任务，以及对应任务包含的模型、CFS评测集/开源数据集
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeLatestComparisonEvaluations(request *DescribeLatestComparisonEvaluationsRequest) (response *DescribeLatestComparisonEvaluationsResponse, err error) {
+    return c.DescribeLatestComparisonEvaluationsWithContext(context.Background(), request)
+}
+
+// DescribeLatestComparisonEvaluations
+// 获取该子用户上一次的模型对比情况，包括所选的任务，以及对应任务包含的模型、CFS评测集/开源数据集
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeLatestComparisonEvaluationsWithContext(ctx context.Context, request *DescribeLatestComparisonEvaluationsRequest) (response *DescribeLatestComparisonEvaluationsResponse, err error) {
+    if request == nil {
+        request = NewDescribeLatestComparisonEvaluationsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeLatestComparisonEvaluations")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLatestComparisonEvaluations require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLatestComparisonEvaluationsResponse()
     err = c.Send(request, response)
     return
 }
@@ -4283,6 +7419,668 @@ func (c *Client) DescribeNotebooksWithContext(ctx context.Context, request *Desc
     return
 }
 
+func NewDescribeObjectiveEvaluationRequest() (request *DescribeObjectiveEvaluationRequest) {
+    request = &DescribeObjectiveEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeObjectiveEvaluation")
+    
+    
+    return
+}
+
+func NewDescribeObjectiveEvaluationResponse() (response *DescribeObjectiveEvaluationResponse) {
+    response = &DescribeObjectiveEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeObjectiveEvaluation
+// 获取客观评测详情
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeObjectiveEvaluation(request *DescribeObjectiveEvaluationRequest) (response *DescribeObjectiveEvaluationResponse, err error) {
+    return c.DescribeObjectiveEvaluationWithContext(context.Background(), request)
+}
+
+// DescribeObjectiveEvaluation
+// 获取客观评测详情
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeObjectiveEvaluationWithContext(ctx context.Context, request *DescribeObjectiveEvaluationRequest) (response *DescribeObjectiveEvaluationResponse, err error) {
+    if request == nil {
+        request = NewDescribeObjectiveEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeObjectiveEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeObjectiveEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeObjectiveEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeObjectiveEvaluationDraftRequest() (request *DescribeObjectiveEvaluationDraftRequest) {
+    request = &DescribeObjectiveEvaluationDraftRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeObjectiveEvaluationDraft")
+    
+    
+    return
+}
+
+func NewDescribeObjectiveEvaluationDraftResponse() (response *DescribeObjectiveEvaluationDraftResponse) {
+    response = &DescribeObjectiveEvaluationDraftResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeObjectiveEvaluationDraft
+// 获取客观评测草稿
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeObjectiveEvaluationDraft(request *DescribeObjectiveEvaluationDraftRequest) (response *DescribeObjectiveEvaluationDraftResponse, err error) {
+    return c.DescribeObjectiveEvaluationDraftWithContext(context.Background(), request)
+}
+
+// DescribeObjectiveEvaluationDraft
+// 获取客观评测草稿
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeObjectiveEvaluationDraftWithContext(ctx context.Context, request *DescribeObjectiveEvaluationDraftRequest) (response *DescribeObjectiveEvaluationDraftResponse, err error) {
+    if request == nil {
+        request = NewDescribeObjectiveEvaluationDraftRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeObjectiveEvaluationDraft")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeObjectiveEvaluationDraft require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeObjectiveEvaluationDraftResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeObjectiveEvaluationMetricsRequest() (request *DescribeObjectiveEvaluationMetricsRequest) {
+    request = &DescribeObjectiveEvaluationMetricsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeObjectiveEvaluationMetrics")
+    
+    
+    return
+}
+
+func NewDescribeObjectiveEvaluationMetricsResponse() (response *DescribeObjectiveEvaluationMetricsResponse) {
+    response = &DescribeObjectiveEvaluationMetricsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeObjectiveEvaluationMetrics
+// 获取自动评测整体指标
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeObjectiveEvaluationMetrics(request *DescribeObjectiveEvaluationMetricsRequest) (response *DescribeObjectiveEvaluationMetricsResponse, err error) {
+    return c.DescribeObjectiveEvaluationMetricsWithContext(context.Background(), request)
+}
+
+// DescribeObjectiveEvaluationMetrics
+// 获取自动评测整体指标
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeObjectiveEvaluationMetricsWithContext(ctx context.Context, request *DescribeObjectiveEvaluationMetricsRequest) (response *DescribeObjectiveEvaluationMetricsResponse, err error) {
+    if request == nil {
+        request = NewDescribeObjectiveEvaluationMetricsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeObjectiveEvaluationMetrics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeObjectiveEvaluationMetrics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeObjectiveEvaluationMetricsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeObjectiveEvaluationOutputsRequest() (request *DescribeObjectiveEvaluationOutputsRequest) {
+    request = &DescribeObjectiveEvaluationOutputsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeObjectiveEvaluationOutputs")
+    
+    
+    return
+}
+
+func NewDescribeObjectiveEvaluationOutputsResponse() (response *DescribeObjectiveEvaluationOutputsResponse) {
+    response = &DescribeObjectiveEvaluationOutputsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeObjectiveEvaluationOutputs
+// 获取客观评测模型推理输出
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeObjectiveEvaluationOutputs(request *DescribeObjectiveEvaluationOutputsRequest) (response *DescribeObjectiveEvaluationOutputsResponse, err error) {
+    return c.DescribeObjectiveEvaluationOutputsWithContext(context.Background(), request)
+}
+
+// DescribeObjectiveEvaluationOutputs
+// 获取客观评测模型推理输出
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeObjectiveEvaluationOutputsWithContext(ctx context.Context, request *DescribeObjectiveEvaluationOutputsRequest) (response *DescribeObjectiveEvaluationOutputsResponse, err error) {
+    if request == nil {
+        request = NewDescribeObjectiveEvaluationOutputsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeObjectiveEvaluationOutputs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeObjectiveEvaluationOutputs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeObjectiveEvaluationOutputsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeObjectiveEvaluationProgressRequest() (request *DescribeObjectiveEvaluationProgressRequest) {
+    request = &DescribeObjectiveEvaluationProgressRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeObjectiveEvaluationProgress")
+    
+    
+    return
+}
+
+func NewDescribeObjectiveEvaluationProgressResponse() (response *DescribeObjectiveEvaluationProgressResponse) {
+    response = &DescribeObjectiveEvaluationProgressResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeObjectiveEvaluationProgress
+// 获取客观评测推理进度
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeObjectiveEvaluationProgress(request *DescribeObjectiveEvaluationProgressRequest) (response *DescribeObjectiveEvaluationProgressResponse, err error) {
+    return c.DescribeObjectiveEvaluationProgressWithContext(context.Background(), request)
+}
+
+// DescribeObjectiveEvaluationProgress
+// 获取客观评测推理进度
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeObjectiveEvaluationProgressWithContext(ctx context.Context, request *DescribeObjectiveEvaluationProgressRequest) (response *DescribeObjectiveEvaluationProgressResponse, err error) {
+    if request == nil {
+        request = NewDescribeObjectiveEvaluationProgressRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeObjectiveEvaluationProgress")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeObjectiveEvaluationProgress require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeObjectiveEvaluationProgressResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeObjectiveEvaluationReuseCandidatesRequest() (request *DescribeObjectiveEvaluationReuseCandidatesRequest) {
+    request = &DescribeObjectiveEvaluationReuseCandidatesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeObjectiveEvaluationReuseCandidates")
+    
+    
+    return
+}
+
+func NewDescribeObjectiveEvaluationReuseCandidatesResponse() (response *DescribeObjectiveEvaluationReuseCandidatesResponse) {
+    response = &DescribeObjectiveEvaluationReuseCandidatesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeObjectiveEvaluationReuseCandidates
+// 获取自动评测复用已有结果的 execution 候选
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeObjectiveEvaluationReuseCandidates(request *DescribeObjectiveEvaluationReuseCandidatesRequest) (response *DescribeObjectiveEvaluationReuseCandidatesResponse, err error) {
+    return c.DescribeObjectiveEvaluationReuseCandidatesWithContext(context.Background(), request)
+}
+
+// DescribeObjectiveEvaluationReuseCandidates
+// 获取自动评测复用已有结果的 execution 候选
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeObjectiveEvaluationReuseCandidatesWithContext(ctx context.Context, request *DescribeObjectiveEvaluationReuseCandidatesRequest) (response *DescribeObjectiveEvaluationReuseCandidatesResponse, err error) {
+    if request == nil {
+        request = NewDescribeObjectiveEvaluationReuseCandidatesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeObjectiveEvaluationReuseCandidates")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeObjectiveEvaluationReuseCandidates require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeObjectiveEvaluationReuseCandidatesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeObjectiveEvaluationsRequest() (request *DescribeObjectiveEvaluationsRequest) {
+    request = &DescribeObjectiveEvaluationsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeObjectiveEvaluations")
+    
+    
+    return
+}
+
+func NewDescribeObjectiveEvaluationsResponse() (response *DescribeObjectiveEvaluationsResponse) {
+    response = &DescribeObjectiveEvaluationsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeObjectiveEvaluations
+// 获取客观评测任务列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeObjectiveEvaluations(request *DescribeObjectiveEvaluationsRequest) (response *DescribeObjectiveEvaluationsResponse, err error) {
+    return c.DescribeObjectiveEvaluationsWithContext(context.Background(), request)
+}
+
+// DescribeObjectiveEvaluations
+// 获取客观评测任务列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeObjectiveEvaluationsWithContext(ctx context.Context, request *DescribeObjectiveEvaluationsRequest) (response *DescribeObjectiveEvaluationsResponse, err error) {
+    if request == nil {
+        request = NewDescribeObjectiveEvaluationsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeObjectiveEvaluations")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeObjectiveEvaluations require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeObjectiveEvaluationsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePerformanceEvaluationRequest() (request *DescribePerformanceEvaluationRequest) {
+    request = &DescribePerformanceEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribePerformanceEvaluation")
+    
+    
+    return
+}
+
+func NewDescribePerformanceEvaluationResponse() (response *DescribePerformanceEvaluationResponse) {
+    response = &DescribePerformanceEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePerformanceEvaluation
+// 获取性能评测详情
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePerformanceEvaluation(request *DescribePerformanceEvaluationRequest) (response *DescribePerformanceEvaluationResponse, err error) {
+    return c.DescribePerformanceEvaluationWithContext(context.Background(), request)
+}
+
+// DescribePerformanceEvaluation
+// 获取性能评测详情
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePerformanceEvaluationWithContext(ctx context.Context, request *DescribePerformanceEvaluationRequest) (response *DescribePerformanceEvaluationResponse, err error) {
+    if request == nil {
+        request = NewDescribePerformanceEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribePerformanceEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePerformanceEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePerformanceEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePerformanceEvaluationListRequest() (request *DescribePerformanceEvaluationListRequest) {
+    request = &DescribePerformanceEvaluationListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribePerformanceEvaluationList")
+    
+    
+    return
+}
+
+func NewDescribePerformanceEvaluationListResponse() (response *DescribePerformanceEvaluationListResponse) {
+    response = &DescribePerformanceEvaluationListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePerformanceEvaluationList
+// 获取性能评测任务列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePerformanceEvaluationList(request *DescribePerformanceEvaluationListRequest) (response *DescribePerformanceEvaluationListResponse, err error) {
+    return c.DescribePerformanceEvaluationListWithContext(context.Background(), request)
+}
+
+// DescribePerformanceEvaluationList
+// 获取性能评测任务列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePerformanceEvaluationListWithContext(ctx context.Context, request *DescribePerformanceEvaluationListRequest) (response *DescribePerformanceEvaluationListResponse, err error) {
+    if request == nil {
+        request = NewDescribePerformanceEvaluationListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribePerformanceEvaluationList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePerformanceEvaluationList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePerformanceEvaluationListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePerformanceEvaluationMetricsRequest() (request *DescribePerformanceEvaluationMetricsRequest) {
+    request = &DescribePerformanceEvaluationMetricsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribePerformanceEvaluationMetrics")
+    
+    
+    return
+}
+
+func NewDescribePerformanceEvaluationMetricsResponse() (response *DescribePerformanceEvaluationMetricsResponse) {
+    response = &DescribePerformanceEvaluationMetricsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePerformanceEvaluationMetrics
+// 获取性能评测整体结果
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePerformanceEvaluationMetrics(request *DescribePerformanceEvaluationMetricsRequest) (response *DescribePerformanceEvaluationMetricsResponse, err error) {
+    return c.DescribePerformanceEvaluationMetricsWithContext(context.Background(), request)
+}
+
+// DescribePerformanceEvaluationMetrics
+// 获取性能评测整体结果
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePerformanceEvaluationMetricsWithContext(ctx context.Context, request *DescribePerformanceEvaluationMetricsRequest) (response *DescribePerformanceEvaluationMetricsResponse, err error) {
+    if request == nil {
+        request = NewDescribePerformanceEvaluationMetricsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribePerformanceEvaluationMetrics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePerformanceEvaluationMetrics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePerformanceEvaluationMetricsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePerformanceEvaluationOutputsRequest() (request *DescribePerformanceEvaluationOutputsRequest) {
+    request = &DescribePerformanceEvaluationOutputsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribePerformanceEvaluationOutputs")
+    
+    
+    return
+}
+
+func NewDescribePerformanceEvaluationOutputsResponse() (response *DescribePerformanceEvaluationOutputsResponse) {
+    response = &DescribePerformanceEvaluationOutputsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePerformanceEvaluationOutputs
+// 获取性能评测结果下载链接
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePerformanceEvaluationOutputs(request *DescribePerformanceEvaluationOutputsRequest) (response *DescribePerformanceEvaluationOutputsResponse, err error) {
+    return c.DescribePerformanceEvaluationOutputsWithContext(context.Background(), request)
+}
+
+// DescribePerformanceEvaluationOutputs
+// 获取性能评测结果下载链接
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePerformanceEvaluationOutputsWithContext(ctx context.Context, request *DescribePerformanceEvaluationOutputsRequest) (response *DescribePerformanceEvaluationOutputsResponse, err error) {
+    if request == nil {
+        request = NewDescribePerformanceEvaluationOutputsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribePerformanceEvaluationOutputs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePerformanceEvaluationOutputs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePerformanceEvaluationOutputsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePerformanceEvaluationReuseCandidatesRequest() (request *DescribePerformanceEvaluationReuseCandidatesRequest) {
+    request = &DescribePerformanceEvaluationReuseCandidatesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribePerformanceEvaluationReuseCandidates")
+    
+    
+    return
+}
+
+func NewDescribePerformanceEvaluationReuseCandidatesResponse() (response *DescribePerformanceEvaluationReuseCandidatesResponse) {
+    response = &DescribePerformanceEvaluationReuseCandidatesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePerformanceEvaluationReuseCandidates
+// 获取性能评测复用已有结果的执行记录候选结果
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePerformanceEvaluationReuseCandidates(request *DescribePerformanceEvaluationReuseCandidatesRequest) (response *DescribePerformanceEvaluationReuseCandidatesResponse, err error) {
+    return c.DescribePerformanceEvaluationReuseCandidatesWithContext(context.Background(), request)
+}
+
+// DescribePerformanceEvaluationReuseCandidates
+// 获取性能评测复用已有结果的执行记录候选结果
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePerformanceEvaluationReuseCandidatesWithContext(ctx context.Context, request *DescribePerformanceEvaluationReuseCandidatesRequest) (response *DescribePerformanceEvaluationReuseCandidatesResponse, err error) {
+    if request == nil {
+        request = NewDescribePerformanceEvaluationReuseCandidatesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribePerformanceEvaluationReuseCandidates")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePerformanceEvaluationReuseCandidates require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePerformanceEvaluationReuseCandidatesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribePlatformImagesRequest() (request *DescribePlatformImagesRequest) {
     request = &DescribePlatformImagesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -4627,6 +8425,62 @@ func (c *Client) DescribeRolesWithContext(ctx context.Context, request *Describe
     return
 }
 
+func NewDescribeScoringDetailRequest() (request *DescribeScoringDetailRequest) {
+    request = &DescribeScoringDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeScoringDetail")
+    
+    
+    return
+}
+
+func NewDescribeScoringDetailResponse() (response *DescribeScoringDetailResponse) {
+    response = &DescribeScoringDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeScoringDetail
+// 获取打分页面的信息
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeScoringDetail(request *DescribeScoringDetailRequest) (response *DescribeScoringDetailResponse, err error) {
+    return c.DescribeScoringDetailWithContext(context.Background(), request)
+}
+
+// DescribeScoringDetail
+// 获取打分页面的信息
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeScoringDetailWithContext(ctx context.Context, request *DescribeScoringDetailRequest) (response *DescribeScoringDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeScoringDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeScoringDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeScoringDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeScoringDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeSubAccountLinuxUserInfosRequest() (request *DescribeSubAccountLinuxUserInfosRequest) {
     request = &DescribeSubAccountLinuxUserInfosRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -4675,6 +8529,230 @@ func (c *Client) DescribeSubAccountLinuxUserInfosWithContext(ctx context.Context
     request.SetContext(ctx)
     
     response = NewDescribeSubAccountLinuxUserInfosResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeSubjectiveEvaluationRequest() (request *DescribeSubjectiveEvaluationRequest) {
+    request = &DescribeSubjectiveEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeSubjectiveEvaluation")
+    
+    
+    return
+}
+
+func NewDescribeSubjectiveEvaluationResponse() (response *DescribeSubjectiveEvaluationResponse) {
+    response = &DescribeSubjectiveEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeSubjectiveEvaluation
+// 获取主观评测详情
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeSubjectiveEvaluation(request *DescribeSubjectiveEvaluationRequest) (response *DescribeSubjectiveEvaluationResponse, err error) {
+    return c.DescribeSubjectiveEvaluationWithContext(context.Background(), request)
+}
+
+// DescribeSubjectiveEvaluation
+// 获取主观评测详情
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeSubjectiveEvaluationWithContext(ctx context.Context, request *DescribeSubjectiveEvaluationRequest) (response *DescribeSubjectiveEvaluationResponse, err error) {
+    if request == nil {
+        request = NewDescribeSubjectiveEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeSubjectiveEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeSubjectiveEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeSubjectiveEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeSubjectiveEvaluationOutputsRequest() (request *DescribeSubjectiveEvaluationOutputsRequest) {
+    request = &DescribeSubjectiveEvaluationOutputsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeSubjectiveEvaluationOutputs")
+    
+    
+    return
+}
+
+func NewDescribeSubjectiveEvaluationOutputsResponse() (response *DescribeSubjectiveEvaluationOutputsResponse) {
+    response = &DescribeSubjectiveEvaluationOutputsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeSubjectiveEvaluationOutputs
+// 获取主观评测模型推理输出
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeSubjectiveEvaluationOutputs(request *DescribeSubjectiveEvaluationOutputsRequest) (response *DescribeSubjectiveEvaluationOutputsResponse, err error) {
+    return c.DescribeSubjectiveEvaluationOutputsWithContext(context.Background(), request)
+}
+
+// DescribeSubjectiveEvaluationOutputs
+// 获取主观评测模型推理输出
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeSubjectiveEvaluationOutputsWithContext(ctx context.Context, request *DescribeSubjectiveEvaluationOutputsRequest) (response *DescribeSubjectiveEvaluationOutputsResponse, err error) {
+    if request == nil {
+        request = NewDescribeSubjectiveEvaluationOutputsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeSubjectiveEvaluationOutputs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeSubjectiveEvaluationOutputs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeSubjectiveEvaluationOutputsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeSubjectiveEvaluationProgressRequest() (request *DescribeSubjectiveEvaluationProgressRequest) {
+    request = &DescribeSubjectiveEvaluationProgressRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeSubjectiveEvaluationProgress")
+    
+    
+    return
+}
+
+func NewDescribeSubjectiveEvaluationProgressResponse() (response *DescribeSubjectiveEvaluationProgressResponse) {
+    response = &DescribeSubjectiveEvaluationProgressResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeSubjectiveEvaluationProgress
+// 获取主观评测推理进度接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeSubjectiveEvaluationProgress(request *DescribeSubjectiveEvaluationProgressRequest) (response *DescribeSubjectiveEvaluationProgressResponse, err error) {
+    return c.DescribeSubjectiveEvaluationProgressWithContext(context.Background(), request)
+}
+
+// DescribeSubjectiveEvaluationProgress
+// 获取主观评测推理进度接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeSubjectiveEvaluationProgressWithContext(ctx context.Context, request *DescribeSubjectiveEvaluationProgressRequest) (response *DescribeSubjectiveEvaluationProgressResponse, err error) {
+    if request == nil {
+        request = NewDescribeSubjectiveEvaluationProgressRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeSubjectiveEvaluationProgress")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeSubjectiveEvaluationProgress require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeSubjectiveEvaluationProgressResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeSubjectiveEvaluationsRequest() (request *DescribeSubjectiveEvaluationsRequest) {
+    request = &DescribeSubjectiveEvaluationsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeSubjectiveEvaluations")
+    
+    
+    return
+}
+
+func NewDescribeSubjectiveEvaluationsResponse() (response *DescribeSubjectiveEvaluationsResponse) {
+    response = &DescribeSubjectiveEvaluationsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeSubjectiveEvaluations
+// 获取主观评测任务列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeSubjectiveEvaluations(request *DescribeSubjectiveEvaluationsRequest) (response *DescribeSubjectiveEvaluationsResponse, err error) {
+    return c.DescribeSubjectiveEvaluationsWithContext(context.Background(), request)
+}
+
+// DescribeSubjectiveEvaluations
+// 获取主观评测任务列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeSubjectiveEvaluationsWithContext(ctx context.Context, request *DescribeSubjectiveEvaluationsRequest) (response *DescribeSubjectiveEvaluationsResponse, err error) {
+    if request == nil {
+        request = NewDescribeSubjectiveEvaluationsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeSubjectiveEvaluations")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeSubjectiveEvaluations require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeSubjectiveEvaluationsResponse()
     err = c.Send(request, response)
     return
 }
@@ -5069,6 +9147,206 @@ func (c *Client) DescribeTrainingTasksWithContext(ctx context.Context, request *
     return
 }
 
+func NewDescribeUploadedAggregatedMetricsConfigRequest() (request *DescribeUploadedAggregatedMetricsConfigRequest) {
+    request = &DescribeUploadedAggregatedMetricsConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeUploadedAggregatedMetricsConfig")
+    
+    
+    return
+}
+
+func NewDescribeUploadedAggregatedMetricsConfigResponse() (response *DescribeUploadedAggregatedMetricsConfigResponse) {
+    response = &DescribeUploadedAggregatedMetricsConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeUploadedAggregatedMetricsConfig
+// 获取已上传文件解析后的指标配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeUploadedAggregatedMetricsConfig(request *DescribeUploadedAggregatedMetricsConfigRequest) (response *DescribeUploadedAggregatedMetricsConfigResponse, err error) {
+    return c.DescribeUploadedAggregatedMetricsConfigWithContext(context.Background(), request)
+}
+
+// DescribeUploadedAggregatedMetricsConfig
+// 获取已上传文件解析后的指标配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeUploadedAggregatedMetricsConfigWithContext(ctx context.Context, request *DescribeUploadedAggregatedMetricsConfigRequest) (response *DescribeUploadedAggregatedMetricsConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeUploadedAggregatedMetricsConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeUploadedAggregatedMetricsConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeUploadedAggregatedMetricsConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeUploadedAggregatedMetricsConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeUploadedAggregatedMetricsFilesRequest() (request *DescribeUploadedAggregatedMetricsFilesRequest) {
+    request = &DescribeUploadedAggregatedMetricsFilesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeUploadedAggregatedMetricsFiles")
+    
+    
+    return
+}
+
+func NewDescribeUploadedAggregatedMetricsFilesResponse() (response *DescribeUploadedAggregatedMetricsFilesResponse) {
+    response = &DescribeUploadedAggregatedMetricsFilesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeUploadedAggregatedMetricsFiles
+// 获取已上传的聚合指标配置文件
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeUploadedAggregatedMetricsFiles(request *DescribeUploadedAggregatedMetricsFilesRequest) (response *DescribeUploadedAggregatedMetricsFilesResponse, err error) {
+    return c.DescribeUploadedAggregatedMetricsFilesWithContext(context.Background(), request)
+}
+
+// DescribeUploadedAggregatedMetricsFiles
+// 获取已上传的聚合指标配置文件
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeUploadedAggregatedMetricsFilesWithContext(ctx context.Context, request *DescribeUploadedAggregatedMetricsFilesRequest) (response *DescribeUploadedAggregatedMetricsFilesResponse, err error) {
+    if request == nil {
+        request = NewDescribeUploadedAggregatedMetricsFilesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeUploadedAggregatedMetricsFiles")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeUploadedAggregatedMetricsFiles require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeUploadedAggregatedMetricsFilesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeUploadedDatasetMetricsConfigRequest() (request *DescribeUploadedDatasetMetricsConfigRequest) {
+    request = &DescribeUploadedDatasetMetricsConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeUploadedDatasetMetricsConfig")
+    
+    
+    return
+}
+
+func NewDescribeUploadedDatasetMetricsConfigResponse() (response *DescribeUploadedDatasetMetricsConfigResponse) {
+    response = &DescribeUploadedDatasetMetricsConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeUploadedDatasetMetricsConfig
+// 获取已上传文件解析后的指标配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeUploadedDatasetMetricsConfig(request *DescribeUploadedDatasetMetricsConfigRequest) (response *DescribeUploadedDatasetMetricsConfigResponse, err error) {
+    return c.DescribeUploadedDatasetMetricsConfigWithContext(context.Background(), request)
+}
+
+// DescribeUploadedDatasetMetricsConfig
+// 获取已上传文件解析后的指标配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeUploadedDatasetMetricsConfigWithContext(ctx context.Context, request *DescribeUploadedDatasetMetricsConfigRequest) (response *DescribeUploadedDatasetMetricsConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeUploadedDatasetMetricsConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeUploadedDatasetMetricsConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeUploadedDatasetMetricsConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeUploadedDatasetMetricsConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeUploadedDatasetMetricsFilesRequest() (request *DescribeUploadedDatasetMetricsFilesRequest) {
+    request = &DescribeUploadedDatasetMetricsFilesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeUploadedDatasetMetricsFiles")
+    
+    
+    return
+}
+
+func NewDescribeUploadedDatasetMetricsFilesResponse() (response *DescribeUploadedDatasetMetricsFilesResponse) {
+    response = &DescribeUploadedDatasetMetricsFilesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeUploadedDatasetMetricsFiles
+// 获取已上传的指标配置文件
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeUploadedDatasetMetricsFiles(request *DescribeUploadedDatasetMetricsFilesRequest) (response *DescribeUploadedDatasetMetricsFilesResponse, err error) {
+    return c.DescribeUploadedDatasetMetricsFilesWithContext(context.Background(), request)
+}
+
+// DescribeUploadedDatasetMetricsFiles
+// 获取已上传的指标配置文件
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeUploadedDatasetMetricsFilesWithContext(ctx context.Context, request *DescribeUploadedDatasetMetricsFilesRequest) (response *DescribeUploadedDatasetMetricsFilesResponse, err error) {
+    if request == nil {
+        request = NewDescribeUploadedDatasetMetricsFilesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeUploadedDatasetMetricsFiles")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeUploadedDatasetMetricsFiles require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeUploadedDatasetMetricsFilesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeWorkspaceRequest() (request *DescribeWorkspaceRequest) {
     request = &DescribeWorkspaceRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -5092,16 +9370,7 @@ func NewDescribeWorkspaceResponse() (response *DescribeWorkspaceResponse) {
 // 查询工作空间详情
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_QUERYRESOURCESPECFAILED = "FailedOperation.QueryResourceSpecFailed"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_QUERYBINDINGTAGSFAILED = "InternalError.QueryBindingTagsFailed"
-//  INTERNALERROR_QUERYPRICEFAILED = "InternalError.QueryPriceFailed"
-//  INTERNALERROR_QUERYRESOURCEGROUPNAMESFAILED = "InternalError.QueryResourceGroupNamesFailed"
-//  INTERNALERROR_QUERYRESOURCESPECFAILED = "InternalError.QueryResourceSpecFailed"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE_FRAMEWORKVERSIONNOTSUPPORT = "InvalidParameterValue.FrameworkVersionNotSupport"
-//  INVALIDPARAMETERVALUE_PAGELIMITEXCEEDED = "InvalidParameterValue.PageLimitExceeded"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  FAILEDOPERATION = "FailedOperation"
 func (c *Client) DescribeWorkspace(request *DescribeWorkspaceRequest) (response *DescribeWorkspaceResponse, err error) {
     return c.DescribeWorkspaceWithContext(context.Background(), request)
 }
@@ -5110,16 +9379,7 @@ func (c *Client) DescribeWorkspace(request *DescribeWorkspaceRequest) (response 
 // 查询工作空间详情
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_QUERYRESOURCESPECFAILED = "FailedOperation.QueryResourceSpecFailed"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_QUERYBINDINGTAGSFAILED = "InternalError.QueryBindingTagsFailed"
-//  INTERNALERROR_QUERYPRICEFAILED = "InternalError.QueryPriceFailed"
-//  INTERNALERROR_QUERYRESOURCEGROUPNAMESFAILED = "InternalError.QueryResourceGroupNamesFailed"
-//  INTERNALERROR_QUERYRESOURCESPECFAILED = "InternalError.QueryResourceSpecFailed"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE_FRAMEWORKVERSIONNOTSUPPORT = "InvalidParameterValue.FrameworkVersionNotSupport"
-//  INVALIDPARAMETERVALUE_PAGELIMITEXCEEDED = "InvalidParameterValue.PageLimitExceeded"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  FAILEDOPERATION = "FailedOperation"
 func (c *Client) DescribeWorkspaceWithContext(ctx context.Context, request *DescribeWorkspaceRequest) (response *DescribeWorkspaceResponse, err error) {
     if request == nil {
         request = NewDescribeWorkspaceRequest()
@@ -5160,16 +9420,7 @@ func NewDescribeWorkspaceMembersResponse() (response *DescribeWorkspaceMembersRe
 // 查询空间成员列表
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_QUERYRESOURCESPECFAILED = "FailedOperation.QueryResourceSpecFailed"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_QUERYBINDINGTAGSFAILED = "InternalError.QueryBindingTagsFailed"
-//  INTERNALERROR_QUERYPRICEFAILED = "InternalError.QueryPriceFailed"
-//  INTERNALERROR_QUERYRESOURCEGROUPNAMESFAILED = "InternalError.QueryResourceGroupNamesFailed"
-//  INTERNALERROR_QUERYRESOURCESPECFAILED = "InternalError.QueryResourceSpecFailed"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE_FRAMEWORKVERSIONNOTSUPPORT = "InvalidParameterValue.FrameworkVersionNotSupport"
-//  INVALIDPARAMETERVALUE_PAGELIMITEXCEEDED = "InvalidParameterValue.PageLimitExceeded"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  FAILEDOPERATION = "FailedOperation"
 func (c *Client) DescribeWorkspaceMembers(request *DescribeWorkspaceMembersRequest) (response *DescribeWorkspaceMembersResponse, err error) {
     return c.DescribeWorkspaceMembersWithContext(context.Background(), request)
 }
@@ -5178,16 +9429,7 @@ func (c *Client) DescribeWorkspaceMembers(request *DescribeWorkspaceMembersReque
 // 查询空间成员列表
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_QUERYRESOURCESPECFAILED = "FailedOperation.QueryResourceSpecFailed"
-//  INTERNALERROR = "InternalError"
-//  INTERNALERROR_QUERYBINDINGTAGSFAILED = "InternalError.QueryBindingTagsFailed"
-//  INTERNALERROR_QUERYPRICEFAILED = "InternalError.QueryPriceFailed"
-//  INTERNALERROR_QUERYRESOURCEGROUPNAMESFAILED = "InternalError.QueryResourceGroupNamesFailed"
-//  INTERNALERROR_QUERYRESOURCESPECFAILED = "InternalError.QueryResourceSpecFailed"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE_FRAMEWORKVERSIONNOTSUPPORT = "InvalidParameterValue.FrameworkVersionNotSupport"
-//  INVALIDPARAMETERVALUE_PAGELIMITEXCEEDED = "InvalidParameterValue.PageLimitExceeded"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  FAILEDOPERATION = "FailedOperation"
 func (c *Client) DescribeWorkspaceMembersWithContext(ctx context.Context, request *DescribeWorkspaceMembersRequest) (response *DescribeWorkspaceMembersResponse, err error) {
     if request == nil {
         request = NewDescribeWorkspaceMembersRequest()
@@ -6415,6 +10657,206 @@ func (c *Client) EnableTrainingTaskClsConfigWithContext(ctx context.Context, req
     return
 }
 
+func NewModifyBaselineRequest() (request *ModifyBaselineRequest) {
+    request = &ModifyBaselineRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyBaseline")
+    
+    
+    return
+}
+
+func NewModifyBaselineResponse() (response *ModifyBaselineResponse) {
+    response = &ModifyBaselineResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBaseline
+// 编辑基线标准
+//
+// 可能返回的错误码:
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyBaseline(request *ModifyBaselineRequest) (response *ModifyBaselineResponse, err error) {
+    return c.ModifyBaselineWithContext(context.Background(), request)
+}
+
+// ModifyBaseline
+// 编辑基线标准
+//
+// 可能返回的错误码:
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyBaselineWithContext(ctx context.Context, request *ModifyBaselineRequest) (response *ModifyBaselineResponse, err error) {
+    if request == nil {
+        request = NewModifyBaselineRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyBaseline")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBaseline require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBaselineResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyEvaluationModelInfoRequest() (request *ModifyEvaluationModelInfoRequest) {
+    request = &ModifyEvaluationModelInfoRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyEvaluationModelInfo")
+    
+    
+    return
+}
+
+func NewModifyEvaluationModelInfoResponse() (response *ModifyEvaluationModelInfoResponse) {
+    response = &ModifyEvaluationModelInfoResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyEvaluationModelInfo
+// 编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
+//
+// 可能返回的错误码:
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyEvaluationModelInfo(request *ModifyEvaluationModelInfoRequest) (response *ModifyEvaluationModelInfoResponse, err error) {
+    return c.ModifyEvaluationModelInfoWithContext(context.Background(), request)
+}
+
+// ModifyEvaluationModelInfo
+// 编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
+//
+// 可能返回的错误码:
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyEvaluationModelInfoWithContext(ctx context.Context, request *ModifyEvaluationModelInfoRequest) (response *ModifyEvaluationModelInfoResponse, err error) {
+    if request == nil {
+        request = NewModifyEvaluationModelInfoRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyEvaluationModelInfo")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyEvaluationModelInfo require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyEvaluationModelInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyEvaluationSetRequest() (request *ModifyEvaluationSetRequest) {
+    request = &ModifyEvaluationSetRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyEvaluationSet")
+    
+    
+    return
+}
+
+func NewModifyEvaluationSetResponse() (response *ModifyEvaluationSetResponse) {
+    response = &ModifyEvaluationSetResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyEvaluationSet
+// 编辑评测项
+//
+// 可能返回的错误码:
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyEvaluationSet(request *ModifyEvaluationSetRequest) (response *ModifyEvaluationSetResponse, err error) {
+    return c.ModifyEvaluationSetWithContext(context.Background(), request)
+}
+
+// ModifyEvaluationSet
+// 编辑评测项
+//
+// 可能返回的错误码:
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyEvaluationSetWithContext(ctx context.Context, request *ModifyEvaluationSetRequest) (response *ModifyEvaluationSetResponse, err error) {
+    if request == nil {
+        request = NewModifyEvaluationSetRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyEvaluationSet")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyEvaluationSet require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyEvaluationSetResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyEvaluationTemplateRequest() (request *ModifyEvaluationTemplateRequest) {
+    request = &ModifyEvaluationTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyEvaluationTemplate")
+    
+    
+    return
+}
+
+func NewModifyEvaluationTemplateResponse() (response *ModifyEvaluationTemplateResponse) {
+    response = &ModifyEvaluationTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyEvaluationTemplate
+// 编辑评测模板
+//
+// 可能返回的错误码:
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyEvaluationTemplate(request *ModifyEvaluationTemplateRequest) (response *ModifyEvaluationTemplateResponse, err error) {
+    return c.ModifyEvaluationTemplateWithContext(context.Background(), request)
+}
+
+// ModifyEvaluationTemplate
+// 编辑评测模板
+//
+// 可能返回的错误码:
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyEvaluationTemplateWithContext(ctx context.Context, request *ModifyEvaluationTemplateRequest) (response *ModifyEvaluationTemplateResponse, err error) {
+    if request == nil {
+        request = NewModifyEvaluationTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyEvaluationTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyEvaluationTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyEvaluationTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyModelServiceRequest() (request *ModifyModelServiceRequest) {
     request = &ModifyModelServiceRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -6825,6 +11267,338 @@ func (c *Client) ModifyNotebookTagsWithContext(ctx context.Context, request *Mod
     return
 }
 
+func NewModifyObjectiveEvaluationRequest() (request *ModifyObjectiveEvaluationRequest) {
+    request = &ModifyObjectiveEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyObjectiveEvaluation")
+    
+    
+    return
+}
+
+func NewModifyObjectiveEvaluationResponse() (response *ModifyObjectiveEvaluationResponse) {
+    response = &ModifyObjectiveEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyObjectiveEvaluation
+// 编辑客观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyObjectiveEvaluation(request *ModifyObjectiveEvaluationRequest) (response *ModifyObjectiveEvaluationResponse, err error) {
+    return c.ModifyObjectiveEvaluationWithContext(context.Background(), request)
+}
+
+// ModifyObjectiveEvaluation
+// 编辑客观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyObjectiveEvaluationWithContext(ctx context.Context, request *ModifyObjectiveEvaluationRequest) (response *ModifyObjectiveEvaluationResponse, err error) {
+    if request == nil {
+        request = NewModifyObjectiveEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyObjectiveEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyObjectiveEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyObjectiveEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyObjectiveEvaluationMetricsWeightsRequest() (request *ModifyObjectiveEvaluationMetricsWeightsRequest) {
+    request = &ModifyObjectiveEvaluationMetricsWeightsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyObjectiveEvaluationMetricsWeights")
+    
+    
+    return
+}
+
+func NewModifyObjectiveEvaluationMetricsWeightsResponse() (response *ModifyObjectiveEvaluationMetricsWeightsResponse) {
+    response = &ModifyObjectiveEvaluationMetricsWeightsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyObjectiveEvaluationMetricsWeights
+// 修改评测整体指标权重
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyObjectiveEvaluationMetricsWeights(request *ModifyObjectiveEvaluationMetricsWeightsRequest) (response *ModifyObjectiveEvaluationMetricsWeightsResponse, err error) {
+    return c.ModifyObjectiveEvaluationMetricsWeightsWithContext(context.Background(), request)
+}
+
+// ModifyObjectiveEvaluationMetricsWeights
+// 修改评测整体指标权重
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyObjectiveEvaluationMetricsWeightsWithContext(ctx context.Context, request *ModifyObjectiveEvaluationMetricsWeightsRequest) (response *ModifyObjectiveEvaluationMetricsWeightsResponse, err error) {
+    if request == nil {
+        request = NewModifyObjectiveEvaluationMetricsWeightsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyObjectiveEvaluationMetricsWeights")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyObjectiveEvaluationMetricsWeights require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyObjectiveEvaluationMetricsWeightsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyObjectiveEvaluationNameRequest() (request *ModifyObjectiveEvaluationNameRequest) {
+    request = &ModifyObjectiveEvaluationNameRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyObjectiveEvaluationName")
+    
+    
+    return
+}
+
+func NewModifyObjectiveEvaluationNameResponse() (response *ModifyObjectiveEvaluationNameResponse) {
+    response = &ModifyObjectiveEvaluationNameResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyObjectiveEvaluationName
+// 修改客观评测名称
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) ModifyObjectiveEvaluationName(request *ModifyObjectiveEvaluationNameRequest) (response *ModifyObjectiveEvaluationNameResponse, err error) {
+    return c.ModifyObjectiveEvaluationNameWithContext(context.Background(), request)
+}
+
+// ModifyObjectiveEvaluationName
+// 修改客观评测名称
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) ModifyObjectiveEvaluationNameWithContext(ctx context.Context, request *ModifyObjectiveEvaluationNameRequest) (response *ModifyObjectiveEvaluationNameResponse, err error) {
+    if request == nil {
+        request = NewModifyObjectiveEvaluationNameRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyObjectiveEvaluationName")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyObjectiveEvaluationName require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyObjectiveEvaluationNameResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyObjevalTagsRequest() (request *ModifyObjevalTagsRequest) {
+    request = &ModifyObjevalTagsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyObjevalTags")
+    
+    
+    return
+}
+
+func NewModifyObjevalTagsResponse() (response *ModifyObjevalTagsResponse) {
+    response = &ModifyObjevalTagsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyObjevalTags
+// 修改客观评测任务标签
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyObjevalTags(request *ModifyObjevalTagsRequest) (response *ModifyObjevalTagsResponse, err error) {
+    return c.ModifyObjevalTagsWithContext(context.Background(), request)
+}
+
+// ModifyObjevalTags
+// 修改客观评测任务标签
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyObjevalTagsWithContext(ctx context.Context, request *ModifyObjevalTagsRequest) (response *ModifyObjevalTagsResponse, err error) {
+    if request == nil {
+        request = NewModifyObjevalTagsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyObjevalTags")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyObjevalTags require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyObjevalTagsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyPerformanceEvaluationRequest() (request *ModifyPerformanceEvaluationRequest) {
+    request = &ModifyPerformanceEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyPerformanceEvaluation")
+    
+    
+    return
+}
+
+func NewModifyPerformanceEvaluationResponse() (response *ModifyPerformanceEvaluationResponse) {
+    response = &ModifyPerformanceEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyPerformanceEvaluation
+// 修改性能评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyPerformanceEvaluation(request *ModifyPerformanceEvaluationRequest) (response *ModifyPerformanceEvaluationResponse, err error) {
+    return c.ModifyPerformanceEvaluationWithContext(context.Background(), request)
+}
+
+// ModifyPerformanceEvaluation
+// 修改性能评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyPerformanceEvaluationWithContext(ctx context.Context, request *ModifyPerformanceEvaluationRequest) (response *ModifyPerformanceEvaluationResponse, err error) {
+    if request == nil {
+        request = NewModifyPerformanceEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyPerformanceEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyPerformanceEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyPerformanceEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyPerformanceEvaluationConclusionConfigRequest() (request *ModifyPerformanceEvaluationConclusionConfigRequest) {
+    request = &ModifyPerformanceEvaluationConclusionConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyPerformanceEvaluationConclusionConfig")
+    
+    
+    return
+}
+
+func NewModifyPerformanceEvaluationConclusionConfigResponse() (response *ModifyPerformanceEvaluationConclusionConfigResponse) {
+    response = &ModifyPerformanceEvaluationConclusionConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyPerformanceEvaluationConclusionConfig
+// 编辑性能评测任务最终指标配置
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyPerformanceEvaluationConclusionConfig(request *ModifyPerformanceEvaluationConclusionConfigRequest) (response *ModifyPerformanceEvaluationConclusionConfigResponse, err error) {
+    return c.ModifyPerformanceEvaluationConclusionConfigWithContext(context.Background(), request)
+}
+
+// ModifyPerformanceEvaluationConclusionConfig
+// 编辑性能评测任务最终指标配置
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyPerformanceEvaluationConclusionConfigWithContext(ctx context.Context, request *ModifyPerformanceEvaluationConclusionConfigRequest) (response *ModifyPerformanceEvaluationConclusionConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyPerformanceEvaluationConclusionConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyPerformanceEvaluationConclusionConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyPerformanceEvaluationConclusionConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyPerformanceEvaluationConclusionConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyRoleRequest() (request *ModifyRoleRequest) {
     request = &ModifyRoleRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -6848,11 +11622,10 @@ func NewModifyRoleResponse() (response *ModifyRoleResponse) {
 // 修改自定义角色
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_BINDINGTAGSFAILED = "FailedOperation.BindingTagsFailed"
-//  INTERNALERROR_BINDINGTAGSFAILED = "InternalError.BindingTagsFailed"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) ModifyRole(request *ModifyRoleRequest) (response *ModifyRoleResponse, err error) {
     return c.ModifyRoleWithContext(context.Background(), request)
 }
@@ -6861,11 +11634,10 @@ func (c *Client) ModifyRole(request *ModifyRoleRequest) (response *ModifyRoleRes
 // 修改自定义角色
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_BINDINGTAGSFAILED = "FailedOperation.BindingTagsFailed"
-//  INTERNALERROR_BINDINGTAGSFAILED = "InternalError.BindingTagsFailed"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) ModifyRoleWithContext(ctx context.Context, request *ModifyRoleRequest) (response *ModifyRoleResponse, err error) {
     if request == nil {
         request = NewModifyRoleRequest()
@@ -6906,11 +11678,10 @@ func NewModifyRoleAccessRulesResponse() (response *ModifyRoleAccessRulesResponse
 // 修改自定义角色的权限规则
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_BINDINGTAGSFAILED = "FailedOperation.BindingTagsFailed"
-//  INTERNALERROR_BINDINGTAGSFAILED = "InternalError.BindingTagsFailed"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) ModifyRoleAccessRules(request *ModifyRoleAccessRulesRequest) (response *ModifyRoleAccessRulesResponse, err error) {
     return c.ModifyRoleAccessRulesWithContext(context.Background(), request)
 }
@@ -6919,11 +11690,10 @@ func (c *Client) ModifyRoleAccessRules(request *ModifyRoleAccessRulesRequest) (r
 // 修改自定义角色的权限规则
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_BINDINGTAGSFAILED = "FailedOperation.BindingTagsFailed"
-//  INTERNALERROR_BINDINGTAGSFAILED = "InternalError.BindingTagsFailed"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) ModifyRoleAccessRulesWithContext(ctx context.Context, request *ModifyRoleAccessRulesRequest) (response *ModifyRoleAccessRulesResponse, err error) {
     if request == nil {
         request = NewModifyRoleAccessRulesRequest()
@@ -6964,11 +11734,10 @@ func NewModifyRoleUserGrantResponse() (response *ModifyRoleUserGrantResponse) {
 // 修改角色下用户的授权状态
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_BINDINGTAGSFAILED = "FailedOperation.BindingTagsFailed"
-//  INTERNALERROR_BINDINGTAGSFAILED = "InternalError.BindingTagsFailed"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) ModifyRoleUserGrant(request *ModifyRoleUserGrantRequest) (response *ModifyRoleUserGrantResponse, err error) {
     return c.ModifyRoleUserGrantWithContext(context.Background(), request)
 }
@@ -6977,11 +11746,10 @@ func (c *Client) ModifyRoleUserGrant(request *ModifyRoleUserGrantRequest) (respo
 // 修改角色下用户的授权状态
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_BINDINGTAGSFAILED = "FailedOperation.BindingTagsFailed"
-//  INTERNALERROR_BINDINGTAGSFAILED = "InternalError.BindingTagsFailed"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) ModifyRoleUserGrantWithContext(ctx context.Context, request *ModifyRoleUserGrantRequest) (response *ModifyRoleUserGrantResponse, err error) {
     if request == nil {
         request = NewModifyRoleUserGrantRequest()
@@ -7095,6 +11863,170 @@ func (c *Client) ModifyServiceGroupWeightsWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewModifyServiceGroupWeightsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifySubevalTagsRequest() (request *ModifySubevalTagsRequest) {
+    request = &ModifySubevalTagsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifySubevalTags")
+    
+    
+    return
+}
+
+func NewModifySubevalTagsResponse() (response *ModifySubevalTagsResponse) {
+    response = &ModifySubevalTagsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifySubevalTags
+// 修改主观评测任务标签
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifySubevalTags(request *ModifySubevalTagsRequest) (response *ModifySubevalTagsResponse, err error) {
+    return c.ModifySubevalTagsWithContext(context.Background(), request)
+}
+
+// ModifySubevalTags
+// 修改主观评测任务标签
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifySubevalTagsWithContext(ctx context.Context, request *ModifySubevalTagsRequest) (response *ModifySubevalTagsResponse, err error) {
+    if request == nil {
+        request = NewModifySubevalTagsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifySubevalTags")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifySubevalTags require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifySubevalTagsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifySubjectiveEvaluationRequest() (request *ModifySubjectiveEvaluationRequest) {
+    request = &ModifySubjectiveEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifySubjectiveEvaluation")
+    
+    
+    return
+}
+
+func NewModifySubjectiveEvaluationResponse() (response *ModifySubjectiveEvaluationResponse) {
+    response = &ModifySubjectiveEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifySubjectiveEvaluation
+// 编辑主观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifySubjectiveEvaluation(request *ModifySubjectiveEvaluationRequest) (response *ModifySubjectiveEvaluationResponse, err error) {
+    return c.ModifySubjectiveEvaluationWithContext(context.Background(), request)
+}
+
+// ModifySubjectiveEvaluation
+// 编辑主观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifySubjectiveEvaluationWithContext(ctx context.Context, request *ModifySubjectiveEvaluationRequest) (response *ModifySubjectiveEvaluationResponse, err error) {
+    if request == nil {
+        request = NewModifySubjectiveEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifySubjectiveEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifySubjectiveEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifySubjectiveEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifySubjectiveEvaluationNameRequest() (request *ModifySubjectiveEvaluationNameRequest) {
+    request = &ModifySubjectiveEvaluationNameRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifySubjectiveEvaluationName")
+    
+    
+    return
+}
+
+func NewModifySubjectiveEvaluationNameResponse() (response *ModifySubjectiveEvaluationNameResponse) {
+    response = &ModifySubjectiveEvaluationNameResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifySubjectiveEvaluationName
+// 修改主观评测名称
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) ModifySubjectiveEvaluationName(request *ModifySubjectiveEvaluationNameRequest) (response *ModifySubjectiveEvaluationNameResponse, err error) {
+    return c.ModifySubjectiveEvaluationNameWithContext(context.Background(), request)
+}
+
+// ModifySubjectiveEvaluationName
+// 修改主观评测名称
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) ModifySubjectiveEvaluationNameWithContext(ctx context.Context, request *ModifySubjectiveEvaluationNameRequest) (response *ModifySubjectiveEvaluationNameResponse, err error) {
+    if request == nil {
+        request = NewModifySubjectiveEvaluationNameRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifySubjectiveEvaluationName")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifySubjectiveEvaluationName require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifySubjectiveEvaluationNameResponse()
     err = c.Send(request, response)
     return
 }
@@ -7725,6 +12657,174 @@ func (c *Client) StopNotebookWithContext(ctx context.Context, request *StopNoteb
     return
 }
 
+func NewStopObjectiveEvaluationRequest() (request *StopObjectiveEvaluationRequest) {
+    request = &StopObjectiveEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "StopObjectiveEvaluation")
+    
+    
+    return
+}
+
+func NewStopObjectiveEvaluationResponse() (response *StopObjectiveEvaluationResponse) {
+    response = &StopObjectiveEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// StopObjectiveEvaluation
+// 停止客观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) StopObjectiveEvaluation(request *StopObjectiveEvaluationRequest) (response *StopObjectiveEvaluationResponse, err error) {
+    return c.StopObjectiveEvaluationWithContext(context.Background(), request)
+}
+
+// StopObjectiveEvaluation
+// 停止客观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) StopObjectiveEvaluationWithContext(ctx context.Context, request *StopObjectiveEvaluationRequest) (response *StopObjectiveEvaluationResponse, err error) {
+    if request == nil {
+        request = NewStopObjectiveEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "StopObjectiveEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("StopObjectiveEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewStopObjectiveEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewStopPerformanceEvaluationRequest() (request *StopPerformanceEvaluationRequest) {
+    request = &StopPerformanceEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "StopPerformanceEvaluation")
+    
+    
+    return
+}
+
+func NewStopPerformanceEvaluationResponse() (response *StopPerformanceEvaluationResponse) {
+    response = &StopPerformanceEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// StopPerformanceEvaluation
+// 停止性能评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) StopPerformanceEvaluation(request *StopPerformanceEvaluationRequest) (response *StopPerformanceEvaluationResponse, err error) {
+    return c.StopPerformanceEvaluationWithContext(context.Background(), request)
+}
+
+// StopPerformanceEvaluation
+// 停止性能评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) StopPerformanceEvaluationWithContext(ctx context.Context, request *StopPerformanceEvaluationRequest) (response *StopPerformanceEvaluationResponse, err error) {
+    if request == nil {
+        request = NewStopPerformanceEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "StopPerformanceEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("StopPerformanceEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewStopPerformanceEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewStopSubjectiveEvaluationRequest() (request *StopSubjectiveEvaluationRequest) {
+    request = &StopSubjectiveEvaluationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "StopSubjectiveEvaluation")
+    
+    
+    return
+}
+
+func NewStopSubjectiveEvaluationResponse() (response *StopSubjectiveEvaluationResponse) {
+    response = &StopSubjectiveEvaluationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// StopSubjectiveEvaluation
+// 停止主观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) StopSubjectiveEvaluation(request *StopSubjectiveEvaluationRequest) (response *StopSubjectiveEvaluationResponse, err error) {
+    return c.StopSubjectiveEvaluationWithContext(context.Background(), request)
+}
+
+// StopSubjectiveEvaluation
+// 停止主观评测接口
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) StopSubjectiveEvaluationWithContext(ctx context.Context, request *StopSubjectiveEvaluationRequest) (response *StopSubjectiveEvaluationResponse, err error) {
+    if request == nil {
+        request = NewStopSubjectiveEvaluationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "StopSubjectiveEvaluation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("StopSubjectiveEvaluation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewStopSubjectiveEvaluationResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewStopTrainingTaskRequest() (request *StopTrainingTaskRequest) {
     request = &StopTrainingTaskRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -7789,6 +12889,62 @@ func (c *Client) StopTrainingTaskWithContext(ctx context.Context, request *StopT
     return
 }
 
+func NewSubmitEvaluationScoreRequest() (request *SubmitEvaluationScoreRequest) {
+    request = &SubmitEvaluationScoreRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "SubmitEvaluationScore")
+    
+    
+    return
+}
+
+func NewSubmitEvaluationScoreResponse() (response *SubmitEvaluationScoreResponse) {
+    response = &SubmitEvaluationScoreResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// SubmitEvaluationScore
+// 对在线服务的回复进行打分
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) SubmitEvaluationScore(request *SubmitEvaluationScoreRequest) (response *SubmitEvaluationScoreResponse, err error) {
+    return c.SubmitEvaluationScoreWithContext(context.Background(), request)
+}
+
+// SubmitEvaluationScore
+// 对在线服务的回复进行打分
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) SubmitEvaluationScoreWithContext(ctx context.Context, request *SubmitEvaluationScoreRequest) (response *SubmitEvaluationScoreResponse, err error) {
+    if request == nil {
+        request = NewSubmitEvaluationScoreRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "SubmitEvaluationScore")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("SubmitEvaluationScore require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewSubmitEvaluationScoreResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewUpdateDataSourceRequest() (request *UpdateDataSourceRequest) {
     request = &UpdateDataSourceRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -7813,12 +12969,8 @@ func NewUpdateDataSourceResponse() (response *UpdateDataSourceResponse) {
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
-//  INTERNALERROR_NOTALLOW = "InternalError.NotAllow"
-//  INTERNALERROR_STOPJOBINSTANCEFAILED = "InternalError.StopJobInstanceFailed"
-//  INTERNALERROR_UNSUBMITTEDSTATUSNOTALLOWSTOP = "InternalError.UnSubmittedStatusNotAllowStop"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  MISSINGPARAMETER = "MissingParameter"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) UpdateDataSource(request *UpdateDataSourceRequest) (response *UpdateDataSourceResponse, err error) {
     return c.UpdateDataSourceWithContext(context.Background(), request)
@@ -7829,12 +12981,8 @@ func (c *Client) UpdateDataSource(request *UpdateDataSourceRequest) (response *U
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
-//  INTERNALERROR_NOTALLOW = "InternalError.NotAllow"
-//  INTERNALERROR_STOPJOBINSTANCEFAILED = "InternalError.StopJobInstanceFailed"
-//  INTERNALERROR_UNSUBMITTEDSTATUSNOTALLOWSTOP = "InternalError.UnSubmittedStatusNotAllowStop"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  MISSINGPARAMETER = "MissingParameter"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) UpdateDataSourceWithContext(ctx context.Context, request *UpdateDataSourceRequest) (response *UpdateDataSourceResponse, err error) {
     if request == nil {
@@ -7877,12 +13025,8 @@ func NewUpdateMountLimitResponse() (response *UpdateMountLimitResponse) {
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
-//  INTERNALERROR_NOTALLOW = "InternalError.NotAllow"
-//  INTERNALERROR_STOPJOBINSTANCEFAILED = "InternalError.StopJobInstanceFailed"
-//  INTERNALERROR_UNSUBMITTEDSTATUSNOTALLOWSTOP = "InternalError.UnSubmittedStatusNotAllowStop"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  MISSINGPARAMETER = "MissingParameter"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) UpdateMountLimit(request *UpdateMountLimitRequest) (response *UpdateMountLimitResponse, err error) {
     return c.UpdateMountLimitWithContext(context.Background(), request)
@@ -7893,12 +13037,8 @@ func (c *Client) UpdateMountLimit(request *UpdateMountLimitRequest) (response *U
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  INTERNALERROR_NOPERMISSION = "InternalError.NoPermission"
-//  INTERNALERROR_NOTALLOW = "InternalError.NotAllow"
-//  INTERNALERROR_STOPJOBINSTANCEFAILED = "InternalError.StopJobInstanceFailed"
-//  INTERNALERROR_UNSUBMITTEDSTATUSNOTALLOWSTOP = "InternalError.UnSubmittedStatusNotAllowStop"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  MISSINGPARAMETER = "MissingParameter"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) UpdateMountLimitWithContext(ctx context.Context, request *UpdateMountLimitRequest) (response *UpdateMountLimitResponse, err error) {
     if request == nil {

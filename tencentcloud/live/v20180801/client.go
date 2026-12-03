@@ -5069,6 +5069,58 @@ func (c *Client) DeleteCasterOutputInfoWithContext(ctx context.Context, request 
     return
 }
 
+func NewDeleteCustomDictTemplateRequest() (request *DeleteCustomDictTemplateRequest) {
+    request = &DeleteCustomDictTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DeleteCustomDictTemplate")
+    
+    
+    return
+}
+
+func NewDeleteCustomDictTemplateResponse() (response *DeleteCustomDictTemplateResponse) {
+    response = &DeleteCustomDictTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteCustomDictTemplate
+// 删除字幕热词模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DeleteCustomDictTemplate(request *DeleteCustomDictTemplateRequest) (response *DeleteCustomDictTemplateResponse, err error) {
+    return c.DeleteCustomDictTemplateWithContext(context.Background(), request)
+}
+
+// DeleteCustomDictTemplate
+// 删除字幕热词模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DeleteCustomDictTemplateWithContext(ctx context.Context, request *DeleteCustomDictTemplateRequest) (response *DeleteCustomDictTemplateResponse, err error) {
+    if request == nil {
+        request = NewDeleteCustomDictTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DeleteCustomDictTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteCustomDictTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteCustomDictTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteLiveAvatarCloneFigureRequest() (request *DeleteLiveAvatarCloneFigureRequest) {
     request = &DeleteLiveAvatarCloneFigureRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -5093,16 +5145,7 @@ func NewDeleteLiveAvatarCloneFigureResponse() (response *DeleteLiveAvatarCloneFi
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CASTERNOTFOUND = "FailedOperation.CasterNotFound"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
-//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DeleteLiveAvatarCloneFigure(request *DeleteLiveAvatarCloneFigureRequest) (response *DeleteLiveAvatarCloneFigureResponse, err error) {
     return c.DeleteLiveAvatarCloneFigureWithContext(context.Background(), request)
 }
@@ -5112,16 +5155,7 @@ func (c *Client) DeleteLiveAvatarCloneFigure(request *DeleteLiveAvatarCloneFigur
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CASTERNOTFOUND = "FailedOperation.CasterNotFound"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
-//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DeleteLiveAvatarCloneFigureWithContext(ctx context.Context, request *DeleteLiveAvatarCloneFigureRequest) (response *DeleteLiveAvatarCloneFigureResponse, err error) {
     if request == nil {
         request = NewDeleteLiveAvatarCloneFigureRequest()
@@ -5163,16 +5197,7 @@ func NewDeleteLiveAvatarRoomResponse() (response *DeleteLiveAvatarRoomResponse) 
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CASTERNOTFOUND = "FailedOperation.CasterNotFound"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
-//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DeleteLiveAvatarRoom(request *DeleteLiveAvatarRoomRequest) (response *DeleteLiveAvatarRoomResponse, err error) {
     return c.DeleteLiveAvatarRoomWithContext(context.Background(), request)
 }
@@ -5182,16 +5207,7 @@ func (c *Client) DeleteLiveAvatarRoom(request *DeleteLiveAvatarRoomRequest) (res
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CASTERNOTFOUND = "FailedOperation.CasterNotFound"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
-//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DeleteLiveAvatarRoomWithContext(ctx context.Context, request *DeleteLiveAvatarRoomRequest) (response *DeleteLiveAvatarRoomResponse, err error) {
     if request == nil {
         request = NewDeleteLiveAvatarRoomRequest()
@@ -5233,16 +5249,7 @@ func NewDeleteLiveAvatarScriptResponse() (response *DeleteLiveAvatarScriptRespon
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CASTERNOTFOUND = "FailedOperation.CasterNotFound"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
-//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DeleteLiveAvatarScript(request *DeleteLiveAvatarScriptRequest) (response *DeleteLiveAvatarScriptResponse, err error) {
     return c.DeleteLiveAvatarScriptWithContext(context.Background(), request)
 }
@@ -5252,16 +5259,7 @@ func (c *Client) DeleteLiveAvatarScript(request *DeleteLiveAvatarScriptRequest) 
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CASTERNOTFOUND = "FailedOperation.CasterNotFound"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
-//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
-//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
-//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
-//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DeleteLiveAvatarScriptWithContext(ctx context.Context, request *DeleteLiveAvatarScriptRequest) (response *DeleteLiveAvatarScriptResponse, err error) {
     if request == nil {
         request = NewDeleteLiveAvatarScriptRequest()
@@ -7121,6 +7119,58 @@ func (c *Client) DeleteScreenshotTaskWithContext(ctx context.Context, request *D
     request.SetContext(ctx)
     
     response = NewDeleteScreenshotTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteSubtitleTemplateRequest() (request *DeleteSubtitleTemplateRequest) {
+    request = &DeleteSubtitleTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DeleteSubtitleTemplate")
+    
+    
+    return
+}
+
+func NewDeleteSubtitleTemplateResponse() (response *DeleteSubtitleTemplateResponse) {
+    response = &DeleteSubtitleTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteSubtitleTemplate
+// 删除字幕模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DeleteSubtitleTemplate(request *DeleteSubtitleTemplateRequest) (response *DeleteSubtitleTemplateResponse, err error) {
+    return c.DeleteSubtitleTemplateWithContext(context.Background(), request)
+}
+
+// DeleteSubtitleTemplate
+// 删除字幕模板。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DeleteSubtitleTemplateWithContext(ctx context.Context, request *DeleteSubtitleTemplateRequest) (response *DeleteSubtitleTemplateResponse, err error) {
+    if request == nil {
+        request = NewDeleteSubtitleTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DeleteSubtitleTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteSubtitleTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteSubtitleTemplateResponse()
     err = c.Send(request, response)
     return
 }

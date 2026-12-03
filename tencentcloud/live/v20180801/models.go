@@ -5755,11 +5755,41 @@ type CreateLiveTranscodeTemplateRequestParams struct {
 	// <p>自适应码率，子转码模板信息，当 IsAdaptiveBitRate 为 1 时有效。</p>
 	AdaptiveChildren []*ChildTemplateInfo `json:"AdaptiveChildren,omitnil,omitempty" name:"AdaptiveChildren"`
 
+	// <p>HLS 分片类型。<br>可选值：ts、fmp4、空字符串。<br>注：编码方式为 H.265 时生效；非 H.265 时可将该字段设置为空字符串。</p>
+	HlsContainerFormat *string `json:"HlsContainerFormat,omitnil,omitempty" name:"HlsContainerFormat"`
+
+	// <p>编码标签。<br>可选值：hvc1、hev1、空字符串。<br>注：HLS 分片类型选择 fmp4 时生效；非 fmp4 时可将该字段设置为空字符串。</p>
+	HlsMp4VideoCodecTag *string `json:"HlsMp4VideoCodecTag,omitnil,omitempty" name:"HlsMp4VideoCodecTag"`
+
+	// <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+	OpenFaceBlur *int64 `json:"OpenFaceBlur,omitnil,omitempty" name:"OpenFaceBlur"`
+
+	// <p>响度。</p>
+	Loudness *float64 `json:"Loudness,omitnil,omitempty" name:"Loudness"`
+
+	// <p>直播字幕模板 Id 。</p>
+	SubtitleTemplateId *int64 `json:"SubtitleTemplateId,omitnil,omitempty" name:"SubtitleTemplateId"`
+
 	// <p>是否智能降码，1 表示智能降码。如果设置了智能降码，AiTransCode  = 1、Height = 0、VideoBitrate = 0、AdaptBitratePercent、AudienceThreshold 必须传递。</p>
 	AudienceDrivenTranscode *int64 `json:"AudienceDrivenTranscode,omitnil,omitempty" name:"AudienceDrivenTranscode"`
 
 	// <p>智能降码人数阈值，当 AudienceDrivenTranscode = 1 时需要传递。</p><p>取值范围：[100, 1000000]</p>
 	AudienceThreshold *int64 `json:"AudienceThreshold,omitnil,omitempty" name:"AudienceThreshold"`
+
+	// <p>音频采样率，控制音频采样频率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+	AudioSampleRate *int64 `json:"AudioSampleRate,omitnil,omitempty" name:"AudioSampleRate"`
+
+	// <p>音频声道数</p><p>单位：路</p><p>1=单声道，2=双声道</p>
+	AudioChannels *int64 `json:"AudioChannels,omitnil,omitempty" name:"AudioChannels"`
+
+	// <p>是否透传 SEI 信息    </p><p>0=否，1=是</p>
+	PassthroughSEI *int64 `json:"PassthroughSEI,omitnil,omitempty" name:"PassthroughSEI"`
+
+	// <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>取之范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+	IdleStopTime *int64 `json:"IdleStopTime,omitnil,omitempty" name:"IdleStopTime"`
+
+	// <p>视频码率上限</p><p>取值范围：[101, 2000]</p><p>单位：kbps</p>
+	MaxVideoBitrate *int64 `json:"MaxVideoBitrate,omitnil,omitempty" name:"MaxVideoBitrate"`
 }
 
 type CreateLiveTranscodeTemplateRequest struct {
@@ -5837,11 +5867,41 @@ type CreateLiveTranscodeTemplateRequest struct {
 	// <p>自适应码率，子转码模板信息，当 IsAdaptiveBitRate 为 1 时有效。</p>
 	AdaptiveChildren []*ChildTemplateInfo `json:"AdaptiveChildren,omitnil,omitempty" name:"AdaptiveChildren"`
 
+	// <p>HLS 分片类型。<br>可选值：ts、fmp4、空字符串。<br>注：编码方式为 H.265 时生效；非 H.265 时可将该字段设置为空字符串。</p>
+	HlsContainerFormat *string `json:"HlsContainerFormat,omitnil,omitempty" name:"HlsContainerFormat"`
+
+	// <p>编码标签。<br>可选值：hvc1、hev1、空字符串。<br>注：HLS 分片类型选择 fmp4 时生效；非 fmp4 时可将该字段设置为空字符串。</p>
+	HlsMp4VideoCodecTag *string `json:"HlsMp4VideoCodecTag,omitnil,omitempty" name:"HlsMp4VideoCodecTag"`
+
+	// <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+	OpenFaceBlur *int64 `json:"OpenFaceBlur,omitnil,omitempty" name:"OpenFaceBlur"`
+
+	// <p>响度。</p>
+	Loudness *float64 `json:"Loudness,omitnil,omitempty" name:"Loudness"`
+
+	// <p>直播字幕模板 Id 。</p>
+	SubtitleTemplateId *int64 `json:"SubtitleTemplateId,omitnil,omitempty" name:"SubtitleTemplateId"`
+
 	// <p>是否智能降码，1 表示智能降码。如果设置了智能降码，AiTransCode  = 1、Height = 0、VideoBitrate = 0、AdaptBitratePercent、AudienceThreshold 必须传递。</p>
 	AudienceDrivenTranscode *int64 `json:"AudienceDrivenTranscode,omitnil,omitempty" name:"AudienceDrivenTranscode"`
 
 	// <p>智能降码人数阈值，当 AudienceDrivenTranscode = 1 时需要传递。</p><p>取值范围：[100, 1000000]</p>
 	AudienceThreshold *int64 `json:"AudienceThreshold,omitnil,omitempty" name:"AudienceThreshold"`
+
+	// <p>音频采样率，控制音频采样频率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+	AudioSampleRate *int64 `json:"AudioSampleRate,omitnil,omitempty" name:"AudioSampleRate"`
+
+	// <p>音频声道数</p><p>单位：路</p><p>1=单声道，2=双声道</p>
+	AudioChannels *int64 `json:"AudioChannels,omitnil,omitempty" name:"AudioChannels"`
+
+	// <p>是否透传 SEI 信息    </p><p>0=否，1=是</p>
+	PassthroughSEI *int64 `json:"PassthroughSEI,omitnil,omitempty" name:"PassthroughSEI"`
+
+	// <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>取之范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+	IdleStopTime *int64 `json:"IdleStopTime,omitnil,omitempty" name:"IdleStopTime"`
+
+	// <p>视频码率上限</p><p>取值范围：[101, 2000]</p><p>单位：kbps</p>
+	MaxVideoBitrate *int64 `json:"MaxVideoBitrate,omitnil,omitempty" name:"MaxVideoBitrate"`
 }
 
 func (r *CreateLiveTranscodeTemplateRequest) ToJsonString() string {
@@ -5880,8 +5940,18 @@ func (r *CreateLiveTranscodeTemplateRequest) FromJsonString(s string) error {
 	delete(f, "DRMTracks")
 	delete(f, "IsAdaptiveBitRate")
 	delete(f, "AdaptiveChildren")
+	delete(f, "HlsContainerFormat")
+	delete(f, "HlsMp4VideoCodecTag")
+	delete(f, "OpenFaceBlur")
+	delete(f, "Loudness")
+	delete(f, "SubtitleTemplateId")
 	delete(f, "AudienceDrivenTranscode")
 	delete(f, "AudienceThreshold")
+	delete(f, "AudioSampleRate")
+	delete(f, "AudioChannels")
+	delete(f, "PassthroughSEI")
+	delete(f, "IdleStopTime")
+	delete(f, "MaxVideoBitrate")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLiveTranscodeTemplateRequest has unknown keys!", "")
 	}
@@ -7325,6 +7395,60 @@ func (r *DeleteCasterResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteCasterResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCustomDictTemplateRequestParams struct {
+	// 字幕模板 ID 。
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+type DeleteCustomDictTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// 字幕模板 ID 。
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+func (r *DeleteCustomDictTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCustomDictTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCustomDictTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCustomDictTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteCustomDictTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteCustomDictTemplateResponseParams `json:"Response"`
+}
+
+func (r *DeleteCustomDictTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCustomDictTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -8921,6 +9045,60 @@ func (r *DeleteScreenshotTaskResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteScreenshotTaskResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteSubtitleTemplateRequestParams struct {
+	// <p>字幕模板 ID 。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+type DeleteSubtitleTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>字幕模板 ID 。</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+func (r *DeleteSubtitleTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteSubtitleTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteSubtitleTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteSubtitleTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteSubtitleTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteSubtitleTemplateResponseParams `json:"Response"`
+}
+
+func (r *DeleteSubtitleTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteSubtitleTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -22477,11 +22655,41 @@ type ModifyLiveTranscodeTemplateRequestParams struct {
 	// <p>自适应码率，子转码模板信息，当 IsAdaptiveBitRate 为 1 时有效。</p>
 	AdaptiveChildren []*ChildTemplateInfo `json:"AdaptiveChildren,omitnil,omitempty" name:"AdaptiveChildren"`
 
+	// <p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p>
+	HlsContainerFormat *string `json:"HlsContainerFormat,omitnil,omitempty" name:"HlsContainerFormat"`
+
+	// <p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p>
+	HlsMp4VideoCodecTag *string `json:"HlsMp4VideoCodecTag,omitnil,omitempty" name:"HlsMp4VideoCodecTag"`
+
+	// <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+	OpenFaceBlur *int64 `json:"OpenFaceBlur,omitnil,omitempty" name:"OpenFaceBlur"`
+
+	// <p>响度。</p>
+	Loudness *float64 `json:"Loudness,omitnil,omitempty" name:"Loudness"`
+
+	// <p>直播字幕模板 Id 。</p>
+	SubtitleTemplateId *int64 `json:"SubtitleTemplateId,omitnil,omitempty" name:"SubtitleTemplateId"`
+
 	// <p>是否智能降码，1 表示智能降码。</p>
 	AudienceDrivenTranscode *int64 `json:"AudienceDrivenTranscode,omitnil,omitempty" name:"AudienceDrivenTranscode"`
 
 	// <p>智能降码人数阈值，当 AudienceDrivenTranscode = 1 时生效。  取值范围：[100, 1000000]。</p>
 	AudienceThreshold *int64 `json:"AudienceThreshold,omitnil,omitempty" name:"AudienceThreshold"`
+
+	// <p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+	AudioSampleRate *int64 `json:"AudioSampleRate,omitnil,omitempty" name:"AudioSampleRate"`
+
+	// <p>音频声道：1/2</p><p>单位：路</p>
+	AudioChannels *int64 `json:"AudioChannels,omitnil,omitempty" name:"AudioChannels"`
+
+	// <p>是否透传 SEI 信息</p><p>0=否，1=是</p>
+	PassthroughSEI *int64 `json:"PassthroughSEI,omitnil,omitempty" name:"PassthroughSEI"`
+
+	// <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+	IdleStopTime *int64 `json:"IdleStopTime,omitnil,omitempty" name:"IdleStopTime"`
+
+	// <p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p>
+	MaxVideoBitrate *int64 `json:"MaxVideoBitrate,omitnil,omitempty" name:"MaxVideoBitrate"`
 }
 
 type ModifyLiveTranscodeTemplateRequest struct {
@@ -22556,11 +22764,41 @@ type ModifyLiveTranscodeTemplateRequest struct {
 	// <p>自适应码率，子转码模板信息，当 IsAdaptiveBitRate 为 1 时有效。</p>
 	AdaptiveChildren []*ChildTemplateInfo `json:"AdaptiveChildren,omitnil,omitempty" name:"AdaptiveChildren"`
 
+	// <p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p>
+	HlsContainerFormat *string `json:"HlsContainerFormat,omitnil,omitempty" name:"HlsContainerFormat"`
+
+	// <p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p>
+	HlsMp4VideoCodecTag *string `json:"HlsMp4VideoCodecTag,omitnil,omitempty" name:"HlsMp4VideoCodecTag"`
+
+	// <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+	OpenFaceBlur *int64 `json:"OpenFaceBlur,omitnil,omitempty" name:"OpenFaceBlur"`
+
+	// <p>响度。</p>
+	Loudness *float64 `json:"Loudness,omitnil,omitempty" name:"Loudness"`
+
+	// <p>直播字幕模板 Id 。</p>
+	SubtitleTemplateId *int64 `json:"SubtitleTemplateId,omitnil,omitempty" name:"SubtitleTemplateId"`
+
 	// <p>是否智能降码，1 表示智能降码。</p>
 	AudienceDrivenTranscode *int64 `json:"AudienceDrivenTranscode,omitnil,omitempty" name:"AudienceDrivenTranscode"`
 
 	// <p>智能降码人数阈值，当 AudienceDrivenTranscode = 1 时生效。  取值范围：[100, 1000000]。</p>
 	AudienceThreshold *int64 `json:"AudienceThreshold,omitnil,omitempty" name:"AudienceThreshold"`
+
+	// <p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+	AudioSampleRate *int64 `json:"AudioSampleRate,omitnil,omitempty" name:"AudioSampleRate"`
+
+	// <p>音频声道：1/2</p><p>单位：路</p>
+	AudioChannels *int64 `json:"AudioChannels,omitnil,omitempty" name:"AudioChannels"`
+
+	// <p>是否透传 SEI 信息</p><p>0=否，1=是</p>
+	PassthroughSEI *int64 `json:"PassthroughSEI,omitnil,omitempty" name:"PassthroughSEI"`
+
+	// <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+	IdleStopTime *int64 `json:"IdleStopTime,omitnil,omitempty" name:"IdleStopTime"`
+
+	// <p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p>
+	MaxVideoBitrate *int64 `json:"MaxVideoBitrate,omitnil,omitempty" name:"MaxVideoBitrate"`
 }
 
 func (r *ModifyLiveTranscodeTemplateRequest) ToJsonString() string {
@@ -22598,8 +22836,18 @@ func (r *ModifyLiveTranscodeTemplateRequest) FromJsonString(s string) error {
 	delete(f, "DRMTracks")
 	delete(f, "IsAdaptiveBitRate")
 	delete(f, "AdaptiveChildren")
+	delete(f, "HlsContainerFormat")
+	delete(f, "HlsMp4VideoCodecTag")
+	delete(f, "OpenFaceBlur")
+	delete(f, "Loudness")
+	delete(f, "SubtitleTemplateId")
 	delete(f, "AudienceDrivenTranscode")
 	delete(f, "AudienceThreshold")
+	delete(f, "AudioSampleRate")
+	delete(f, "AudioChannels")
+	delete(f, "PassthroughSEI")
+	delete(f, "IdleStopTime")
+	delete(f, "MaxVideoBitrate")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLiveTranscodeTemplateRequest has unknown keys!", "")
 	}

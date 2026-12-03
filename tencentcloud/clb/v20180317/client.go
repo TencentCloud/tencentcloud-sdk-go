@@ -1744,7 +1744,9 @@ func NewCreateModelResponse() (response *CreateModelResponse) {
 // 创建 BYOK 模型
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_CAPACITY = "InvalidParameter.Capacity"
 //  INVALIDPARAMETER_INPUTMODALITY = "InvalidParameter.InputModality"
+//  UNSUPPORTEDOPERATION_CAPACITYNOTSUPPORTED = "UnsupportedOperation.CapacityNotSupported"
 func (c *Client) CreateModel(request *CreateModelRequest) (response *CreateModelResponse, err error) {
     return c.CreateModelWithContext(context.Background(), request)
 }
@@ -1753,7 +1755,9 @@ func (c *Client) CreateModel(request *CreateModelRequest) (response *CreateModel
 // 创建 BYOK 模型
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_CAPACITY = "InvalidParameter.Capacity"
 //  INVALIDPARAMETER_INPUTMODALITY = "InvalidParameter.InputModality"
+//  UNSUPPORTEDOPERATION_CAPACITYNOTSUPPORTED = "UnsupportedOperation.CapacityNotSupported"
 func (c *Client) CreateModelWithContext(ctx context.Context, request *CreateModelRequest) (response *CreateModelResponse, err error) {
     if request == nil {
         request = NewCreateModelRequest()
@@ -1794,7 +1798,9 @@ func NewCreateModelRouterResponse() (response *CreateModelRouterResponse) {
 // 创建模型路由实例
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_CAPACITY = "InvalidParameter.Capacity"
 //  INVALIDPARAMETER_INPUTMODALITY = "InvalidParameter.InputModality"
+//  UNSUPPORTEDOPERATION_CAPACITYNOTSUPPORTED = "UnsupportedOperation.CapacityNotSupported"
 func (c *Client) CreateModelRouter(request *CreateModelRouterRequest) (response *CreateModelRouterResponse, err error) {
     return c.CreateModelRouterWithContext(context.Background(), request)
 }
@@ -1803,7 +1809,9 @@ func (c *Client) CreateModelRouter(request *CreateModelRouterRequest) (response 
 // 创建模型路由实例
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_CAPACITY = "InvalidParameter.Capacity"
 //  INVALIDPARAMETER_INPUTMODALITY = "InvalidParameter.InputModality"
+//  UNSUPPORTEDOPERATION_CAPACITYNOTSUPPORTED = "UnsupportedOperation.CapacityNotSupported"
 func (c *Client) CreateModelRouterWithContext(ctx context.Context, request *CreateModelRouterRequest) (response *CreateModelRouterResponse, err error) {
     if request == nil {
         request = NewCreateModelRouterRequest()

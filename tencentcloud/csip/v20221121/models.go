@@ -5470,6 +5470,14 @@ type CloudFunctionItem struct {
 	AccountInfo *string `json:"AccountInfo,omitnil,omitempty" name:"AccountInfo"`
 }
 
+type CloudMachineInfo struct {
+	// <p>云服务商枚举</p>
+	CloudFromEnum *string `json:"CloudFromEnum,omitnil,omitempty" name:"CloudFromEnum"`
+
+	// <p>主机数量</p>
+	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
+}
+
 type ClusterBaselinePolicy struct {
 	// <p>基线策略 ID。</p>
 	PolicyID *uint64 `json:"PolicyID,omitnil,omitempty" name:"PolicyID"`
@@ -28152,6 +28160,84 @@ func (r *DescribeCWPScanIpInfoResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCWPScanIpInfoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPSummaryRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeCWPSummaryRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeCWPSummaryRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPSummaryRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPSummaryRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPSummaryResponseParams struct {
+	// <p>暴露机器数量</p>
+	ExposedMachineCount *int64 `json:"ExposedMachineCount,omitnil,omitempty" name:"ExposedMachineCount"`
+
+	// <p>未安装主机安全Agent的机器数量</p>
+	UninstalledAgentCount *int64 `json:"UninstalledAgentCount,omitnil,omitempty" name:"UninstalledAgentCount"`
+
+	// <p>Agent已离线的机器数量</p>
+	OfflineAgentCount *int64 `json:"OfflineAgentCount,omitnil,omitempty" name:"OfflineAgentCount"`
+
+	// <p>基础版的机器数量</p>
+	UnauthorizedAgentCount *int64 `json:"UnauthorizedAgentCount,omitnil,omitempty" name:"UnauthorizedAgentCount"`
+
+	// <p>新机器数量（最近15天）</p>
+	NewMachineCount *int64 `json:"NewMachineCount,omitnil,omitempty" name:"NewMachineCount"`
+
+	// <p>未防护机器数量</p>
+	NotProtectedCount *int64 `json:"NotProtectedCount,omitnil,omitempty" name:"NotProtectedCount"`
+
+	// <p>多云主机统计</p>
+	CloudMachineInfo []*CloudMachineInfo `json:"CloudMachineInfo,omitnil,omitempty" name:"CloudMachineInfo"`
+
+	// <p>剩余配额</p>
+	LeftQuota *uint64 `json:"LeftQuota,omitnil,omitempty" name:"LeftQuota"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPSummaryResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPSummaryResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPSummaryResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPSummaryResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

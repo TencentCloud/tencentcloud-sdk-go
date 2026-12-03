@@ -1502,6 +1502,9 @@ const (
 	// SSL客户端状态不可用，不支持下载
 	UNSUPPORTEDOPERATION_SSLCLIENTCERTDISABLEUNSUPPORTEDDOWNLOADSSLCLIENTCERT = "UnsupportedOperation.SSLClientCertDisableUnsupportedDownloadSSLClientCert"
 
+	// 托管安全组仅支持托管方操作
+	UNSUPPORTEDOPERATION_SECURITYGROUPSERVICEMANAGED = "UnsupportedOperation.SecurityGroupServiceManaged"
+
 	// 服务在当前地域不支持。
 	UNSUPPORTEDOPERATION_SERVICEUNSUPPORTEDREGION = "UnsupportedOperation.ServiceUnsupportedRegion"
 

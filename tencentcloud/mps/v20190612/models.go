@@ -20326,9 +20326,13 @@ type ImageEnhanceConfig struct {
 }
 
 type ImageEraseConfig struct {
-	// 图标擦除配置。
+	// <p>图标擦除配置。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ImageEraseLogo *ImageEraseLogoConfig `json:"ImageEraseLogo,omitnil,omitempty" name:"ImageEraseLogo"`
+
+	// <p>通用图像物体擦除</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ImageEraseObject *ImageEraseObjectConfig `json:"ImageEraseObject,omitnil,omitempty" name:"ImageEraseObject"`
 }
 
 type ImageEraseLogoConfig struct {
@@ -20349,6 +20353,20 @@ type ImageEraseLogoConfig struct {
 
 	// <p>擦除图像水印时，选择特定水印类型，可选值：</p><p>枚举值：</p><ul><li>corner_watermark： 擦除常规定点水印</li><li>tiled_watermark： 擦除全图平铺水印</li><li>auto_detect_type： 自动识别水印类型擦除</li><li>selected_watermark： 跳过自动擦除，按指定位置进行水印擦除</li></ul>
 	WatermarkType *string `json:"WatermarkType,omitnil,omitempty" name:"WatermarkType"`
+}
+
+type ImageEraseObjectConfig struct {
+	// <p>能力配置开关，可选值：</p><p>ON：开启；<br>OFF：关闭。<br>默认值：ON。</p>
+	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
+
+	// <p>涂抹擦除的mask文件输入信息</p>
+	MaskInfo *MediaInputInfo `json:"MaskInfo,omitnil,omitempty" name:"MaskInfo"`
+
+	// <p>不同擦除能力的模型档位，可选值：</p><p>枚举值：</p><p>erase-lite： 偏向擦除速度和性价比<br>erase-flash： 偏向擦除效果</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>当需要进行场景化自动擦除，设定需要擦除的对象。</p>
+	ErasePrompt *string `json:"ErasePrompt,omitnil,omitempty" name:"ErasePrompt"`
 }
 
 type ImageProcessOutputConfig struct {
@@ -30042,7 +30060,7 @@ type StreamUrlDetail struct {
 
 // Predefined struct for user
 type SubmitHunyuan3DTaskRequestParams struct {
-	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
+	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
 	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
 
 	// <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
@@ -30085,7 +30103,7 @@ type SubmitHunyuan3DTaskRequestParams struct {
 type SubmitHunyuan3DTaskRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
+	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
 	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
 
 	// <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>

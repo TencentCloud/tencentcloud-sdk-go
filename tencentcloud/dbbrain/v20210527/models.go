@@ -2576,6 +2576,91 @@ func (r *CreateSqlFilterResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateTableSpaceDataRefreshTaskV2RequestParams struct {
+	// <p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
+	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
+
+	// <p>数据库名（SchemaName）。与 TableName 同时传入时执行单库刷新（仅刷新指定表）。</p>
+	TableSchema *string `json:"TableSchema,omitnil,omitempty" name:"TableSchema"`
+
+	// <p>表名（TableName）。与 TableSchema 同时传入时执行单库刷新；支持逗号分隔多个表名，</p>
+	TableName *string `json:"TableName,omitnil,omitempty" name:"TableName"`
+
+	// <p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>InstanceId（字段详细说明待补充）</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type CreateTableSpaceDataRefreshTaskV2Request struct {
+	*tchttp.BaseRequest
+	
+	// <p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
+	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
+
+	// <p>数据库名（SchemaName）。与 TableName 同时传入时执行单库刷新（仅刷新指定表）。</p>
+	TableSchema *string `json:"TableSchema,omitnil,omitempty" name:"TableSchema"`
+
+	// <p>表名（TableName）。与 TableSchema 同时传入时执行单库刷新；支持逗号分隔多个表名，</p>
+	TableName *string `json:"TableName,omitnil,omitempty" name:"TableName"`
+
+	// <p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>InstanceId（字段详细说明待补充）</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *CreateTableSpaceDataRefreshTaskV2Request) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateTableSpaceDataRefreshTaskV2Request) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Product")
+	delete(f, "TableSchema")
+	delete(f, "TableName")
+	delete(f, "ClusterId")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateTableSpaceDataRefreshTaskV2Request has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateTableSpaceDataRefreshTaskV2ResponseParams struct {
+	// <p>AsyncRequestId（字段详细说明待补充）</p>
+	AsyncRequestId *int64 `json:"AsyncRequestId,omitnil,omitempty" name:"AsyncRequestId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateTableSpaceDataRefreshTaskV2Response struct {
+	*tchttp.BaseResponse
+	Response *CreateTableSpaceDataRefreshTaskV2ResponseParams `json:"Response"`
+}
+
+func (r *CreateTableSpaceDataRefreshTaskV2Response) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateTableSpaceDataRefreshTaskV2Response) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateUserAutonomyProfileRequestParams struct {
 	// 配置类型，为需要配置的功能枚举值，目前包含以下枚举值：AutonomyGlobal（自治功能全局配置）、RedisAutoScaleUp（Redis自治扩容配置）
 	ProfileType *string `json:"ProfileType,omitnil,omitempty" name:"ProfileType"`
@@ -8805,6 +8890,136 @@ func (r *DescribeSqlTemplateResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeTableSpaceDataRefreshTasksV2RequestParams struct {
+	// <p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
+	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
+
+	// <p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>实例 ID，可选；为空时按用户维度查询。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>AsyncRequestIds（字段详细说明待补充）</p>
+	AsyncRequestIds []*int64 `json:"AsyncRequestIds,omitnil,omitempty" name:"AsyncRequestIds"`
+
+	// <p>TaskStatuses（字段详细说明待补充）</p>
+	TaskStatuses []*string `json:"TaskStatuses,omitnil,omitempty" name:"TaskStatuses"`
+
+	// <p>任务创建时间起始（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>任务创建时间结束（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>默认 CreateTime。</p>
+	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
+
+	// <p>默认 DESC。</p>
+	OrderDirection *string `json:"OrderDirection,omitnil,omitempty" name:"OrderDirection"`
+
+	// <p>查询开始位置（偏移量），默认 0。</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>列表查询数量，默认 10。</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeTableSpaceDataRefreshTasksV2Request struct {
+	*tchttp.BaseRequest
+	
+	// <p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
+	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
+
+	// <p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>实例 ID，可选；为空时按用户维度查询。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>AsyncRequestIds（字段详细说明待补充）</p>
+	AsyncRequestIds []*int64 `json:"AsyncRequestIds,omitnil,omitempty" name:"AsyncRequestIds"`
+
+	// <p>TaskStatuses（字段详细说明待补充）</p>
+	TaskStatuses []*string `json:"TaskStatuses,omitnil,omitempty" name:"TaskStatuses"`
+
+	// <p>任务创建时间起始（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>任务创建时间结束（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>默认 CreateTime。</p>
+	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
+
+	// <p>默认 DESC。</p>
+	OrderDirection *string `json:"OrderDirection,omitnil,omitempty" name:"OrderDirection"`
+
+	// <p>查询开始位置（偏移量），默认 0。</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>列表查询数量，默认 10。</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeTableSpaceDataRefreshTasksV2Request) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTableSpaceDataRefreshTasksV2Request) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Product")
+	delete(f, "ClusterId")
+	delete(f, "InstanceId")
+	delete(f, "AsyncRequestIds")
+	delete(f, "TaskStatuses")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "OrderBy")
+	delete(f, "OrderDirection")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeTableSpaceDataRefreshTasksV2Request has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTableSpaceDataRefreshTasksV2ResponseParams struct {
+	// <p>任务列表。</p>
+	Tasks []*TableSpaceDataRefreshTasksTaskInfo `json:"Tasks,omitnil,omitempty" name:"Tasks"`
+
+	// <p>查询结果总数量。</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeTableSpaceDataRefreshTasksV2Response struct {
+	*tchttp.BaseResponse
+	Response *DescribeTableSpaceDataRefreshTasksV2ResponseParams `json:"Response"`
+}
+
+func (r *DescribeTableSpaceDataRefreshTasksV2Response) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTableSpaceDataRefreshTasksV2Response) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeTableSpaceDataV2RequestParams struct {
 	// <p>实例ID。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
@@ -11886,6 +12101,44 @@ type TableSpaceData struct {
 
 	// 表对应的独立物理文件大小（MB）。
 	PhysicalFileSize *float64 `json:"PhysicalFileSize,omitnil,omitempty" name:"PhysicalFileSize"`
+}
+
+type TableSpaceDataRefreshTasksTaskInfo struct {
+	// <p>AsyncRequestId（字段详细说明待补充）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AsyncRequestId *int64 `json:"AsyncRequestId,omitnil,omitempty" name:"AsyncRequestId"`
+
+	// <p>InstanceId（字段详细说明待补充）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>TaskStatus（字段详细说明待补充）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TaskStatus *string `json:"TaskStatus,omitnil,omitempty" name:"TaskStatus"`
+
+	// <p>底层 task_item 状态，仅 mysql TableSpace 会基于该字段做 TaskStatus 兜底。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	InternalTaskStatus *string `json:"InternalTaskStatus,omitnil,omitempty" name:"InternalTaskStatus"`
+
+	// <p>Progress（字段详细说明待补充）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Progress *int64 `json:"Progress,omitnil,omitempty" name:"Progress"`
+
+	// <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Item（字段详细说明待补充）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Item *string `json:"Item,omitnil,omitempty" name:"Item"`
 }
 
 type TableSpaceTimeSeries struct {

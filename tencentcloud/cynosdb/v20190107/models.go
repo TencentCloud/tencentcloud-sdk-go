@@ -18545,26 +18545,26 @@ func (r *ModifyClusterNameResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyClusterParamRequestParams struct {
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验
+	// <p>要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验</p>
 	ParamList []*ParamItem `json:"ParamList,omitnil,omitempty" name:"ParamList"`
 
-	// 维护期间执行-yes,立即执行-no
+	// <p>维护期间执行-yes,立即执行-no</p>
 	IsInMaintainPeriod *string `json:"IsInMaintainPeriod,omitnil,omitempty" name:"IsInMaintainPeriod"`
 }
 
 type ModifyClusterParamRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验
+	// <p>要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验</p>
 	ParamList []*ParamItem `json:"ParamList,omitnil,omitempty" name:"ParamList"`
 
-	// 维护期间执行-yes,立即执行-no
+	// <p>维护期间执行-yes,立即执行-no</p>
 	IsInMaintainPeriod *string `json:"IsInMaintainPeriod,omitnil,omitempty" name:"IsInMaintainPeriod"`
 }
 
@@ -18591,8 +18591,11 @@ func (r *ModifyClusterParamRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyClusterParamResponseParams struct {
-	// 异步请求Id，用于查询结果
+	// <p>异步请求Id，用于查询结果</p>
 	AsyncRequestId *string `json:"AsyncRequestId,omitnil,omitempty" name:"AsyncRequestId"`
+
+	// <p>任务ID</p>
+	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -19272,38 +19275,38 @@ func (r *ModifyInstanceNameResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyInstanceParamRequestParams struct {
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
 
-	// 集群参数列表，例如 [{           "CurrentValue":"2",        "ParamName":"auto_increment_increment"}]
+	// <p>集群参数列表，例如 [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}]</p>
 	ClusterParamList []*ModifyParamItem `json:"ClusterParamList,omitnil,omitempty" name:"ClusterParamList"`
 
-	// 实例参数列表，例如[{           "CurrentValue":"2",        "ParamName":"innodb_stats_transient_sample_pages"}]
+	// <p>实例参数列表，例如[{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}]</p>
 	InstanceParamList []*ModifyParamItem `json:"InstanceParamList,omitnil,omitempty" name:"InstanceParamList"`
 
-	// yes：在运维时间窗内修改，no：立即执行（默认值）
+	// <p>yes：在运维时间窗内修改，no：立即执行（默认值）</p>
 	IsInMaintainPeriod *string `json:"IsInMaintainPeriod,omitnil,omitempty" name:"IsInMaintainPeriod"`
 }
 
 type ModifyInstanceParamRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
 
-	// 集群参数列表，例如 [{           "CurrentValue":"2",        "ParamName":"auto_increment_increment"}]
+	// <p>集群参数列表，例如 [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}]</p>
 	ClusterParamList []*ModifyParamItem `json:"ClusterParamList,omitnil,omitempty" name:"ClusterParamList"`
 
-	// 实例参数列表，例如[{           "CurrentValue":"2",        "ParamName":"innodb_stats_transient_sample_pages"}]
+	// <p>实例参数列表，例如[{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}]</p>
 	InstanceParamList []*ModifyParamItem `json:"InstanceParamList,omitnil,omitempty" name:"InstanceParamList"`
 
-	// yes：在运维时间窗内修改，no：立即执行（默认值）
+	// <p>yes：在运维时间窗内修改，no：立即执行（默认值）</p>
 	IsInMaintainPeriod *string `json:"IsInMaintainPeriod,omitnil,omitempty" name:"IsInMaintainPeriod"`
 }
 
@@ -19332,7 +19335,10 @@ func (r *ModifyInstanceParamRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyInstanceParamResponseParams struct {
-	// 任务ID
+	// <p>任务ID</p>
+	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>异步任务流ID</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -23826,66 +23832,62 @@ type RoAddr struct {
 
 // Predefined struct for user
 type RollBackClusterRequestParams struct {
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档
+	// <p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p>
 	RollbackStrategy *string `json:"RollbackStrategy,omitnil,omitempty" name:"RollbackStrategy"`
 
-	// 备份文件ID。
-	// 回档策略为按备份文件回档时必填。
+	// <p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p>
 	RollbackId *uint64 `json:"RollbackId,omitnil,omitempty" name:"RollbackId"`
 
-	// 期望回档时间。
-	// 回档策略为timeRollback按时间点回档时必填。
+	// <p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p>
 	ExpectTime *string `json:"ExpectTime,omitnil,omitempty" name:"ExpectTime"`
 
-	// 期望阈值（已废弃）
+	// <p>期望阈值（已废弃）</p>
 	ExpectTimeThresh *uint64 `json:"ExpectTimeThresh,omitnil,omitempty" name:"ExpectTimeThresh"`
 
-	// 回档数据库列表
+	// <p>回档数据库列表</p>
 	RollbackDatabases []*RollbackDatabase `json:"RollbackDatabases,omitnil,omitempty" name:"RollbackDatabases"`
 
-	// 回档数据库表列表
+	// <p>回档数据库表列表</p>
 	RollbackTables []*RollbackTable `json:"RollbackTables,omitnil,omitempty" name:"RollbackTables"`
 
-	// 按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）
+	// <p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p>
 	RollbackMode *string `json:"RollbackMode,omitnil,omitempty" name:"RollbackMode"`
 
-	// 保险箱id
+	// <p>保险箱id</p>
 	VaultId *string `json:"VaultId,omitnil,omitempty" name:"VaultId"`
 }
 
 type RollBackClusterRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档
+	// <p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p>
 	RollbackStrategy *string `json:"RollbackStrategy,omitnil,omitempty" name:"RollbackStrategy"`
 
-	// 备份文件ID。
-	// 回档策略为按备份文件回档时必填。
+	// <p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p>
 	RollbackId *uint64 `json:"RollbackId,omitnil,omitempty" name:"RollbackId"`
 
-	// 期望回档时间。
-	// 回档策略为timeRollback按时间点回档时必填。
+	// <p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p>
 	ExpectTime *string `json:"ExpectTime,omitnil,omitempty" name:"ExpectTime"`
 
-	// 期望阈值（已废弃）
+	// <p>期望阈值（已废弃）</p>
 	ExpectTimeThresh *uint64 `json:"ExpectTimeThresh,omitnil,omitempty" name:"ExpectTimeThresh"`
 
-	// 回档数据库列表
+	// <p>回档数据库列表</p>
 	RollbackDatabases []*RollbackDatabase `json:"RollbackDatabases,omitnil,omitempty" name:"RollbackDatabases"`
 
-	// 回档数据库表列表
+	// <p>回档数据库表列表</p>
 	RollbackTables []*RollbackTable `json:"RollbackTables,omitnil,omitempty" name:"RollbackTables"`
 
-	// 按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）
+	// <p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p>
 	RollbackMode *string `json:"RollbackMode,omitnil,omitempty" name:"RollbackMode"`
 
-	// 保险箱id
+	// <p>保险箱id</p>
 	VaultId *string `json:"VaultId,omitnil,omitempty" name:"VaultId"`
 }
 
@@ -23918,7 +23920,10 @@ func (r *RollBackClusterRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RollBackClusterResponseParams struct {
-	// 任务流ID
+	// <p>任务ID</p>
+	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>异步任务流ID</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

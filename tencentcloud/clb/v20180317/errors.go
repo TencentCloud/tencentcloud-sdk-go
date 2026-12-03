@@ -89,6 +89,9 @@ const (
 	// 附件不合规。
 	INVALIDPARAMETER_ATTACHMENTS = "InvalidParameter.Attachments"
 
+	// 容量配置无效，请检查容量配置是否符合配置要求。
+	INVALIDPARAMETER_CAPACITY = "InvalidParameter.Capacity"
+
 	// 为确保资源不泄露，保证创建的资源ID幂等性。通过ClientToken创建资源，当订单流程已结束且发货失败，或订单流程长时间未更新时，提示当前ClientToken已经超时过期。
 	INVALIDPARAMETER_CLIENTTOKENLIMITEXCEEDED = "InvalidParameter.ClientTokenLimitExceeded"
 
@@ -202,6 +205,9 @@ const (
 
 	// Budget只支持企业型实例
 	UNSUPPORTEDOPERATION_BUDGETONLYSUPPORTSENTERPRISE = "UnsupportedOperation.BudgetOnlySupportsEnterprise"
+
+	// 容量配置仅支持生文模型。
+	UNSUPPORTEDOPERATION_CAPACITYNOTSUPPORTED = "UnsupportedOperation.CapacityNotSupported"
 
 	// UnsupportedOperation.InvalidModelRouterStatus
 	UNSUPPORTEDOPERATION_INVALIDMODELROUTERSTATUS = "UnsupportedOperation.InvalidModelRouterStatus"

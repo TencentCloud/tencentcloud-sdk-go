@@ -18463,6 +18463,90 @@ func (c *Client) DescribeCWPScanIpInfoWithContext(ctx context.Context, request *
     return
 }
 
+func NewDescribeCWPSummaryRequest() (request *DescribeCWPSummaryRequest) {
+    request = &DescribeCWPSummaryRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPSummary")
+    
+    
+    return
+}
+
+func NewDescribeCWPSummaryResponse() (response *DescribeCWPSummaryResponse) {
+    response = &DescribeCWPSummaryResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPSummary
+// 主机数据概览
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeCWPSummary(request *DescribeCWPSummaryRequest) (response *DescribeCWPSummaryResponse, err error) {
+    return c.DescribeCWPSummaryWithContext(context.Background(), request)
+}
+
+// DescribeCWPSummary
+// 主机数据概览
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeCWPSummaryWithContext(ctx context.Context, request *DescribeCWPSummaryRequest) (response *DescribeCWPSummaryResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPSummaryRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPSummary")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPSummary require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPSummaryResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCWPTaskDurationRequest() (request *DescribeCWPTaskDurationRequest) {
     request = &DescribeCWPTaskDurationRequest{
         BaseRequest: &tchttp.BaseRequest{},

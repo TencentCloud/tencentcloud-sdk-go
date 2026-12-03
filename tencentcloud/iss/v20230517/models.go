@@ -1504,6 +1504,88 @@ type ChannelInfo struct {
 }
 
 // Predefined struct for user
+type ControlCloudRecordRequestParams struct {
+	// <p>通道 ID。</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>录像会话 ID，取自 Flv 回放地址中的 session 查询参数。</p><p>参数格式：https://domain/playback/{ChannelId}/record.flv?starttime=1727164597&amp;endtime=1727164770&amp;session={SessionId}&amp;token=<strong>****</strong></p>
+	Session *string `json:"Session,omitnil,omitempty" name:"Session"`
+
+	// <p>录像控制操作。取值：play（播放）、pause（暂停）、stop（关闭）。</p>
+	ControlAction *string `json:"ControlAction,omitnil,omitempty" name:"ControlAction"`
+
+	// <p>跳转位置，单位为秒，表示相对录像开始时间的偏移量。取值范围：≥ 0；0 表示从录像开始时间播放。仅当 ControlAction 为 play 时生效，且不可与 Scale 同时传入。</p>
+	Position *int64 `json:"Position,omitnil,omitempty" name:"Position"`
+
+	// <p>播放倍速。可选值：0.25、0.5、1、2、4、8。仅当 ControlAction 为 play 时生效，且不可与 Position 同时传入。</p>
+	Scale *float64 `json:"Scale,omitnil,omitempty" name:"Scale"`
+}
+
+type ControlCloudRecordRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>通道 ID。</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>录像会话 ID，取自 Flv 回放地址中的 session 查询参数。</p><p>参数格式：https://domain/playback/{ChannelId}/record.flv?starttime=1727164597&amp;endtime=1727164770&amp;session={SessionId}&amp;token=<strong>****</strong></p>
+	Session *string `json:"Session,omitnil,omitempty" name:"Session"`
+
+	// <p>录像控制操作。取值：play（播放）、pause（暂停）、stop（关闭）。</p>
+	ControlAction *string `json:"ControlAction,omitnil,omitempty" name:"ControlAction"`
+
+	// <p>跳转位置，单位为秒，表示相对录像开始时间的偏移量。取值范围：≥ 0；0 表示从录像开始时间播放。仅当 ControlAction 为 play 时生效，且不可与 Scale 同时传入。</p>
+	Position *int64 `json:"Position,omitnil,omitempty" name:"Position"`
+
+	// <p>播放倍速。可选值：0.25、0.5、1、2、4、8。仅当 ControlAction 为 play 时生效，且不可与 Position 同时传入。</p>
+	Scale *float64 `json:"Scale,omitnil,omitempty" name:"Scale"`
+}
+
+func (r *ControlCloudRecordRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ControlCloudRecordRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ChannelId")
+	delete(f, "Session")
+	delete(f, "ControlAction")
+	delete(f, "Position")
+	delete(f, "Scale")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ControlCloudRecordRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ControlCloudRecordResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ControlCloudRecordResponse struct {
+	*tchttp.BaseResponse
+	Response *ControlCloudRecordResponseParams `json:"Response"`
+}
+
+func (r *ControlCloudRecordResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ControlCloudRecordResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ControlDevicePTZRequestParams struct {
 	// 通道 ID（从通道查询接口DescribeDeviceChannel中获取）
 	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
@@ -7574,8 +7656,11 @@ type RecordPlanOptData struct {
 }
 
 type RecordPlaybackUrl struct {
-	// hls回放url
+	// <p>hls回放url</p>
 	Hls *string `json:"Hls,omitnil,omitempty" name:"Hls"`
+
+	// <p>flv播放地址</p>
+	Flv *string `json:"Flv,omitnil,omitempty" name:"Flv"`
 }
 
 type RecordRetrieveTaskChannelInfo struct {
@@ -7658,14 +7743,17 @@ type RecordTemplateTimeSections struct {
 }
 
 type RecordTimeLine struct {
-	// 时间片段开始时间，UTC秒数，例如：1662114146
+	// <p>时间片段开始时间，UTC秒数，例如：1662114146</p>
 	Begin *uint64 `json:"Begin,omitnil,omitempty" name:"Begin"`
 
-	// 时间片段结束时间，UTC秒数，例如：1662114146
+	// <p>时间片段结束时间，UTC秒数，例如：1662114146</p>
 	End *uint64 `json:"End,omitnil,omitempty" name:"End"`
 
-	// 对应时间片段的播放url
+	// <p>对应时间片段的hls播放url</p>
 	HlsUrl *string `json:"HlsUrl,omitnil,omitempty" name:"HlsUrl"`
+
+	// <p>对应时间片段的flv播放url</p>
+	FlvUrl *string `json:"FlvUrl,omitnil,omitempty" name:"FlvUrl"`
 }
 
 // Predefined struct for user

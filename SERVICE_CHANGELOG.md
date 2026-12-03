@@ -1,6 +1,75 @@
-# Release v1.3.225
+# Release v1.3.226
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
+
+### 第 46 次发布
+
+发布时间：2026-12-03 01:03:39
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeSystemVariableList](https://cloud.tencent.com/document/api/1759/132528)
+
+	* <font color="#dd0000">**修改入参**：</font>AppId
+
+
+新增数据结构：
+
+* [FixedValue](https://cloud.tencent.com/document/api/1759/132545#FixedValue)
+* [ParamValueConfig](https://cloud.tencent.com/document/api/1759/132545#ParamValueConfig)
+
+修改数据结构：
+
+* [PluginParam](https://cloud.tencent.com/document/api/1759/132545#PluginParam)
+
+	* 新增成员：DefaultValueConfig
+
+* [RequestParam](https://cloud.tencent.com/document/api/1759/132545#RequestParam)
+
+	* 新增成员：DefaultValueConfig
+
+* [SearchAdvancedConfig](https://cloud.tencent.com/document/api/1759/132545#SearchAdvancedConfig)
+
+	* 新增成员：GraphDecomposeModel
+
+
+### 第 45 次发布
+
+发布时间：2026-12-02 16:19:03
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeResourceUsageList](https://cloud.tencent.com/document/api/1759/141648)
+
+新增数据结构：
+
+* [CommandExecutionInfo](https://cloud.tencent.com/document/api/1759/132545#CommandExecutionInfo)
+* [ConversationSecureInput](https://cloud.tencent.com/document/api/1759/132545#ConversationSecureInput)
+* [ConversationSecureInputItem](https://cloud.tencent.com/document/api/1759/132545#ConversationSecureInputItem)
+* [ResourceUsage](https://cloud.tencent.com/document/api/1759/132545#ResourceUsage)
+
+修改数据结构：
+
+* [ConversationContent](https://cloud.tencent.com/document/api/1759/132545#ConversationContent)
+
+	* 新增成员：SecureInput
+
+* [ConversationMessageExtraInfo](https://cloud.tencent.com/document/api/1759/132545#ConversationMessageExtraInfo)
+
+	* 新增成员：CommandExecutionInfo, ToolDescription
+
+* [SearchContext](https://cloud.tencent.com/document/api/1759/132545#SearchContext)
+
+	* 新增成员：SpaceId
+
 
 ### 第 44 次发布
 
@@ -134,6 +203,38 @@
 
 ## Agent 沙箱服务(ags) 版本：2025-09-20
 
+### 第 43 次发布
+
+发布时间：2026-12-03 01:05:08
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateVolume](https://cloud.tencent.com/document/api/1814/141666)
+* [CreateVolumeTemplate](https://cloud.tencent.com/document/api/1814/141661)
+* [DeleteVolume](https://cloud.tencent.com/document/api/1814/141665)
+* [DeleteVolumeTemplate](https://cloud.tencent.com/document/api/1814/141660)
+* [DescribeVolumeList](https://cloud.tencent.com/document/api/1814/141664)
+* [DescribeVolumeTemplateList](https://cloud.tencent.com/document/api/1814/141659)
+* [UpdateVolume](https://cloud.tencent.com/document/api/1814/141663)
+* [UpdateVolumeTemplate](https://cloud.tencent.com/document/api/1814/141658)
+
+新增数据结构：
+
+* [AgentCbsSource](https://cloud.tencent.com/document/api/1814/124823#AgentCbsSource)
+* [AgentCbsSpec](https://cloud.tencent.com/document/api/1814/124823#AgentCbsSpec)
+* [CfsSource](https://cloud.tencent.com/document/api/1814/124823#CfsSource)
+* [CfsSpec](https://cloud.tencent.com/document/api/1814/124823#CfsSpec)
+* [CosSource](https://cloud.tencent.com/document/api/1814/124823#CosSource)
+* [CosSpec](https://cloud.tencent.com/document/api/1814/124823#CosSpec)
+* [Storage](https://cloud.tencent.com/document/api/1814/124823#Storage)
+* [StorageSpec](https://cloud.tencent.com/document/api/1814/124823#StorageSpec)
+* [Volume](https://cloud.tencent.com/document/api/1814/124823#Volume)
+* [VolumeTemplate](https://cloud.tencent.com/document/api/1814/124823#VolumeTemplate)
+
 ### 第 42 次发布
 
 发布时间：2026-11-27 01:07:08
@@ -193,6 +294,29 @@
 新增数据结构：
 
 * [PreCacheImageCleanupPolicy](https://cloud.tencent.com/document/api/1814/124823#PreCacheImageCleanupPolicy)
+
+
+
+## 应用型负载均衡(alb) 版本：2025-10-30
+
+### 第 6 次发布
+
+发布时间：2026-12-03 01:06:13
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [CorsConfig](https://cloud.tencent.com/document/api/1822/133738#CorsConfig)
+
+修改数据结构：
+
+* [RuleAction](https://cloud.tencent.com/document/api/1822/133738#RuleAction)
+
+	* 新增成员：CorsConfig
+
 
 
 
@@ -666,6 +790,21 @@
 
 ## 负载均衡(clb) 版本：2018-03-17
 
+### 第 178 次发布
+
+发布时间：2026-12-03 01:23:39
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateModel](https://cloud.tencent.com/document/api/214/133679)
+
+	* 新增入参：ConnectionType, IntranetSite
+
+
 ### 第 177 次发布
 
 发布时间：2026-12-01 01:26:13
@@ -762,6 +901,22 @@
 
 
 ## 云安全中心(csip) 版本：2022-11-21
+
+### 第 122 次发布
+
+发布时间：2026-12-03 01:29:26
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeCWPSummary](https://cloud.tencent.com/document/api/664/141667)
+
+新增数据结构：
+
+* [CloudMachineInfo](https://cloud.tencent.com/document/api/664/90825#CloudMachineInfo)
 
 ### 第 121 次发布
 
@@ -910,6 +1065,29 @@
 
 
 ## TDSQL-C MySQL 版(cynosdb) 版本：2019-01-07
+
+### 第 206 次发布
+
+发布时间：2026-12-03 01:41:14
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ModifyClusterParam](https://cloud.tencent.com/document/api/1003/63365)
+
+	* 新增出参：TaskId
+
+* [ModifyInstanceParam](https://cloud.tencent.com/document/api/1003/92727)
+
+	* 新增出参：TaskId
+
+* [RollBackCluster](https://cloud.tencent.com/document/api/1003/70115)
+
+	* 新增出参：TaskId
+
 
 ### 第 205 次发布
 
@@ -1163,6 +1341,31 @@
 
 
 
+## 数据库智能管家 DBbrain(dbbrain) 版本：2021-05-27
+
+### 第 72 次发布
+
+发布时间：2026-12-03 01:44:59
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateTableSpaceDataRefreshTaskV2](https://cloud.tencent.com/document/api/1130/141669)
+* [DescribeTableSpaceDataRefreshTasksV2](https://cloud.tencent.com/document/api/1130/141668)
+
+新增数据结构：
+
+* [TableSpaceDataRefreshTasksTaskInfo](https://cloud.tencent.com/document/api/1130/57812#TableSpaceDataRefreshTasksTaskInfo)
+
+
+
+## 数据库智能管家 DBbrain(dbbrain) 版本：2019-10-16
+
+
+
 ## DNSPod(dnspod) 版本：2021-03-23
 
 ### 第 55 次发布
@@ -1331,6 +1534,33 @@
 
 
 
+## 腾讯电子签企业版(ess) 版本：2020-11-11
+
+### 第 331 次发布
+
+发布时间：2026-12-03 01:57:34
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [ApproverInfo](https://cloud.tencent.com/document/api/1323/70369#ApproverInfo)
+
+	* 新增成员：CertificateLevel, Intention
+
+* [FlowCreateApprover](https://cloud.tencent.com/document/api/1323/70369#FlowCreateApprover)
+
+	* 新增成员：SignInstructionContent, CertificateLevel
+
+* [Intention](https://cloud.tencent.com/document/api/1323/70369#Intention)
+
+	* 新增成员：VideoVerifyTimesLimit
+
+
+
+
 ## 人脸核身(faceid) 版本：2018-03-01
 
 ### 第 94 次发布
@@ -1447,6 +1677,50 @@
 
 
 
+## 智能视图计算平台(iss) 版本：2023-05-17
+
+### 第 40 次发布
+
+发布时间：2026-12-03 02:11:12
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [ControlCloudRecord](https://cloud.tencent.com/document/api/1344/141670)
+
+修改数据结构：
+
+* [RecordPlaybackUrl](https://cloud.tencent.com/document/api/1344/95952#RecordPlaybackUrl)
+
+	* 新增成员：Flv
+
+* [RecordTimeLine](https://cloud.tencent.com/document/api/1344/95952#RecordTimeLine)
+
+	* 新增成员：FlvUrl
+
+
+
+
+## 云数据库 KeeWiDB(keewidb) 版本：2022-03-08
+
+### 第 15 次发布
+
+发布时间：2026-12-03 02:12:14
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DisableReplicaReadonly](https://cloud.tencent.com/document/api/1520/141672)
+* [EnableReplicaReadonly](https://cloud.tencent.com/document/api/1520/141671)
+
+
+
 ## 密钥管理系统(kms) 版本：2019-01-18
 
 ### 第 34 次发布
@@ -1482,6 +1756,30 @@
 
 
 ## 云直播CSS(live) 版本：2018-08-01
+
+### 第 199 次发布
+
+发布时间：2026-12-03 02:14:41
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DeleteCustomDictTemplate](https://cloud.tencent.com/document/api/267/141674)
+* [DeleteSubtitleTemplate](https://cloud.tencent.com/document/api/267/141673)
+
+修改接口：
+
+* [CreateLiveTranscodeTemplate](https://cloud.tencent.com/document/api/267/32646)
+
+	* 新增入参：HlsContainerFormat, HlsMp4VideoCodecTag, OpenFaceBlur, Loudness, SubtitleTemplateId, AudioSampleRate, AudioChannels, PassthroughSEI, IdleStopTime, MaxVideoBitrate
+
+* [ModifyLiveTranscodeTemplate](https://cloud.tencent.com/document/api/267/32640)
+
+	* 新增入参：HlsContainerFormat, HlsMp4VideoCodecTag, OpenFaceBlur, Loudness, SubtitleTemplateId, AudioSampleRate, AudioChannels, PassthroughSEI, IdleStopTime, MaxVideoBitrate
+
 
 ### 第 198 次发布
 
@@ -1649,6 +1947,21 @@
 
 ## 腾讯云可观测平台(monitor) 版本：2023-06-16
 
+### 第 18 次发布
+
+发布时间：2026-12-03 02:21:13
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [SessionInfo](https://cloud.tencent.com/document/api/248/115881#SessionInfo)
+
+	* 新增成员：ThinkingLevel
+
+
 
 
 ## 腾讯云可观测平台(monitor) 版本：2018-07-24
@@ -1668,6 +1981,25 @@
 
 
 ## 媒体处理(mps) 版本：2019-06-12
+
+### 第 263 次发布
+
+发布时间：2026-12-03 02:21:38
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [ImageEraseObjectConfig](https://cloud.tencent.com/document/api/862/37615#ImageEraseObjectConfig)
+
+修改数据结构：
+
+* [ImageEraseConfig](https://cloud.tencent.com/document/api/862/37615#ImageEraseConfig)
+
+	* 新增成员：ImageEraseObject
+
 
 ### 第 262 次发布
 
@@ -1751,6 +2083,25 @@
 
 
 ## 文字识别(ocr) 版本：2018-11-19
+
+### 第 285 次发布
+
+发布时间：2026-12-03 02:25:32
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [MultimodalDocParse](https://cloud.tencent.com/document/api/866/133224)
+
+	* 新增出参：FailedPages, SuccessPageNum, FailPageNum
+
+* [RecognizeTableAccurateOCR](https://cloud.tencent.com/document/api/866/86721)
+
+	* 新增入参：EnableTableCellCoord
+
 
 ### 第 284 次发布
 
@@ -2021,6 +2372,25 @@
 
 ## 边缘安全加速平台(teo) 版本：2022-09-01
 
+### 第 178 次发布
+
+发布时间：2026-12-03 02:44:33
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [URLNormalizationParameters](https://cloud.tencent.com/document/api/1552/80721#URLNormalizationParameters)
+
+修改数据结构：
+
+* [ZoneConfig](https://cloud.tencent.com/document/api/1552/80721#ZoneConfig)
+
+	* 新增成员：URLNormalization
+
+
 ### 第 177 次发布
 
 发布时间：2026-11-30 04:46:31
@@ -2150,6 +2520,260 @@
 
 
 ## TI-ONE 训练平台(tione) 版本：2021-11-11
+
+### 第 151 次发布
+
+发布时间：2026-12-03 02:47:29
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateAggregatedMetricConfig](https://cloud.tencent.com/document/api/851/141773)
+* [CreateBaseline](https://cloud.tencent.com/document/api/851/141772)
+* [CreateEvaluationCustomSpec](https://cloud.tencent.com/document/api/851/141771)
+* [CreateEvaluationDatasetMetrics](https://cloud.tencent.com/document/api/851/141770)
+* [CreateEvaluationJudgeTemplate](https://cloud.tencent.com/document/api/851/141769)
+* [CreateEvaluationModelInfo](https://cloud.tencent.com/document/api/851/141768)
+* [CreateEvaluationSet](https://cloud.tencent.com/document/api/851/141767)
+* [CreateEvaluationTemplate](https://cloud.tencent.com/document/api/851/141766)
+* [CreateObjectiveEvaluation](https://cloud.tencent.com/document/api/851/141765)
+* [CreateObjectiveEvaluationDraft](https://cloud.tencent.com/document/api/851/141764)
+* [CreatePerformanceEvaluation](https://cloud.tencent.com/document/api/851/141763)
+* [CreateSubjectiveEvaluation](https://cloud.tencent.com/document/api/851/141762)
+* [DeleteAggregatedMetricConfig](https://cloud.tencent.com/document/api/851/141761)
+* [DeleteBaseline](https://cloud.tencent.com/document/api/851/141760)
+* [DeleteEvaluationCustomSpec](https://cloud.tencent.com/document/api/851/141759)
+* [DeleteEvaluationJudgeTemplate](https://cloud.tencent.com/document/api/851/141758)
+* [DeleteEvaluationModelInfo](https://cloud.tencent.com/document/api/851/141757)
+* [DeleteEvaluationSet](https://cloud.tencent.com/document/api/851/141756)
+* [DeleteEvaluationTemplate](https://cloud.tencent.com/document/api/851/141755)
+* [DeleteObjectiveEvaluation](https://cloud.tencent.com/document/api/851/141754)
+* [DeletePerformanceEvaluation](https://cloud.tencent.com/document/api/851/141753)
+* [DeleteSubjectiveEvaluation](https://cloud.tencent.com/document/api/851/141752)
+* [DeleteUploadedAggregatedMetricsFile](https://cloud.tencent.com/document/api/851/141751)
+* [DeleteUploadedDatasetMetricsFile](https://cloud.tencent.com/document/api/851/141750)
+* [DescribeAggregatedMetricConfigs](https://cloud.tencent.com/document/api/851/141749)
+* [DescribeAggregatedMetricsFilesCredential](https://cloud.tencent.com/document/api/851/141748)
+* [DescribeAggregatedMetricsOutputFile](https://cloud.tencent.com/document/api/851/141747)
+* [DescribeBaselineComparisonData](https://cloud.tencent.com/document/api/851/141746)
+* [DescribeBaselineComparisonOverview](https://cloud.tencent.com/document/api/851/141745)
+* [DescribeBaselineList](https://cloud.tencent.com/document/api/851/141744)
+* [DescribeComparisonResults](https://cloud.tencent.com/document/api/851/141743)
+* [DescribeComparisonsOutputs](https://cloud.tencent.com/document/api/851/141742)
+* [DescribeCrossAccountLogHistogram](https://cloud.tencent.com/document/api/851/141741)
+* [DescribeCrossAccountLogs](https://cloud.tencent.com/document/api/851/141740)
+* [DescribeCrossAccountLogsets](https://cloud.tencent.com/document/api/851/141739)
+* [DescribeCrossAccountTopics](https://cloud.tencent.com/document/api/851/141738)
+* [DescribeDatasetMetricsFilesCredential](https://cloud.tencent.com/document/api/851/141737)
+* [DescribeEvaluationBuiltInDatasets](https://cloud.tencent.com/document/api/851/141736)
+* [DescribeEvaluationComparisonContext](https://cloud.tencent.com/document/api/851/141735)
+* [DescribeEvaluationComparisonModelList](https://cloud.tencent.com/document/api/851/141734)
+* [DescribeEvaluationComparisonResults](https://cloud.tencent.com/document/api/851/141733)
+* [DescribeEvaluationCustomSpecList](https://cloud.tencent.com/document/api/851/141732)
+* [DescribeEvaluationDatasetMetrics](https://cloud.tencent.com/document/api/851/141731)
+* [DescribeEvaluationJudgeAdjustmentAsyncResponse](https://cloud.tencent.com/document/api/851/141730)
+* [DescribeEvaluationJudgeAdjustmentAsyncScore](https://cloud.tencent.com/document/api/851/141729)
+* [DescribeEvaluationJudgeAdjustmentResponse](https://cloud.tencent.com/document/api/851/141728)
+* [DescribeEvaluationJudgeAdjustmentScore](https://cloud.tencent.com/document/api/851/141727)
+* [DescribeEvaluationJudgeTemplateContent](https://cloud.tencent.com/document/api/851/141726)
+* [DescribeEvaluationJudgeTemplateList](https://cloud.tencent.com/document/api/851/141725)
+* [DescribeEvaluationModelInfoList](https://cloud.tencent.com/document/api/851/141724)
+* [DescribeEvaluationPathName](https://cloud.tencent.com/document/api/851/141723)
+* [DescribeEvaluationSetList](https://cloud.tencent.com/document/api/851/141722)
+* [DescribeEvaluationSummaries](https://cloud.tencent.com/document/api/851/141721)
+* [DescribeEvaluationTemplateList](https://cloud.tencent.com/document/api/851/141720)
+* [DescribeEvaluationsMetrics](https://cloud.tencent.com/document/api/851/141719)
+* [DescribeJudgeTemplateHints](https://cloud.tencent.com/document/api/851/141718)
+* [DescribeJudgedDatum](https://cloud.tencent.com/document/api/851/141717)
+* [DescribeJudgedDatumScoringDetail](https://cloud.tencent.com/document/api/851/141716)
+* [DescribeLLMAPIConnectivity](https://cloud.tencent.com/document/api/851/141715)
+* [DescribeLatestComparisonEvaluations](https://cloud.tencent.com/document/api/851/141714)
+* [DescribeObjectiveEvaluation](https://cloud.tencent.com/document/api/851/141713)
+* [DescribeObjectiveEvaluationDraft](https://cloud.tencent.com/document/api/851/141712)
+* [DescribeObjectiveEvaluationMetrics](https://cloud.tencent.com/document/api/851/141711)
+* [DescribeObjectiveEvaluationOutputs](https://cloud.tencent.com/document/api/851/141710)
+* [DescribeObjectiveEvaluationProgress](https://cloud.tencent.com/document/api/851/141709)
+* [DescribeObjectiveEvaluationReuseCandidates](https://cloud.tencent.com/document/api/851/141708)
+* [DescribeObjectiveEvaluations](https://cloud.tencent.com/document/api/851/141707)
+* [DescribePerformanceEvaluation](https://cloud.tencent.com/document/api/851/141706)
+* [DescribePerformanceEvaluationList](https://cloud.tencent.com/document/api/851/141705)
+* [DescribePerformanceEvaluationMetrics](https://cloud.tencent.com/document/api/851/141704)
+* [DescribePerformanceEvaluationOutputs](https://cloud.tencent.com/document/api/851/141703)
+* [DescribePerformanceEvaluationReuseCandidates](https://cloud.tencent.com/document/api/851/141702)
+* [DescribeScoringDetail](https://cloud.tencent.com/document/api/851/141701)
+* [DescribeSubjectiveEvaluation](https://cloud.tencent.com/document/api/851/141700)
+* [DescribeSubjectiveEvaluationOutputs](https://cloud.tencent.com/document/api/851/141699)
+* [DescribeSubjectiveEvaluationProgress](https://cloud.tencent.com/document/api/851/141698)
+* [DescribeSubjectiveEvaluations](https://cloud.tencent.com/document/api/851/141697)
+* [DescribeUploadedAggregatedMetricsConfig](https://cloud.tencent.com/document/api/851/141696)
+* [DescribeUploadedAggregatedMetricsFiles](https://cloud.tencent.com/document/api/851/141695)
+* [DescribeUploadedDatasetMetricsConfig](https://cloud.tencent.com/document/api/851/141694)
+* [DescribeUploadedDatasetMetricsFiles](https://cloud.tencent.com/document/api/851/141693)
+* [ModifyBaseline](https://cloud.tencent.com/document/api/851/141692)
+* [ModifyEvaluationModelInfo](https://cloud.tencent.com/document/api/851/141691)
+* [ModifyEvaluationSet](https://cloud.tencent.com/document/api/851/141690)
+* [ModifyEvaluationTemplate](https://cloud.tencent.com/document/api/851/141689)
+* [ModifyObjectiveEvaluation](https://cloud.tencent.com/document/api/851/141688)
+* [ModifyObjectiveEvaluationMetricsWeights](https://cloud.tencent.com/document/api/851/141687)
+* [ModifyObjectiveEvaluationName](https://cloud.tencent.com/document/api/851/141686)
+* [ModifyObjevalTags](https://cloud.tencent.com/document/api/851/141685)
+* [ModifyPerformanceEvaluation](https://cloud.tencent.com/document/api/851/141684)
+* [ModifyPerformanceEvaluationConclusionConfig](https://cloud.tencent.com/document/api/851/141683)
+* [ModifySubevalTags](https://cloud.tencent.com/document/api/851/141682)
+* [ModifySubjectiveEvaluation](https://cloud.tencent.com/document/api/851/141681)
+* [ModifySubjectiveEvaluationName](https://cloud.tencent.com/document/api/851/141680)
+* [StopObjectiveEvaluation](https://cloud.tencent.com/document/api/851/141679)
+* [StopPerformanceEvaluation](https://cloud.tencent.com/document/api/851/141678)
+* [StopSubjectiveEvaluation](https://cloud.tencent.com/document/api/851/141677)
+* [SubmitEvaluationScore](https://cloud.tencent.com/document/api/851/141676)
+
+新增数据结构：
+
+* [AdjustmentInferenceResult](https://cloud.tencent.com/document/api/851/75051#AdjustmentInferenceResult)
+* [AdjustmentJudgeResult](https://cloud.tencent.com/document/api/851/75051#AdjustmentJudgeResult)
+* [AggregatedMetric](https://cloud.tencent.com/document/api/851/75051#AggregatedMetric)
+* [AggregatedMetricConfig](https://cloud.tencent.com/document/api/851/75051#AggregatedMetricConfig)
+* [AuthorizationHTTPHeader](https://cloud.tencent.com/document/api/851/75051#AuthorizationHTTPHeader)
+* [Baseline](https://cloud.tencent.com/document/api/851/75051#Baseline)
+* [BaselineComparisonBrief](https://cloud.tencent.com/document/api/851/75051#BaselineComparisonBrief)
+* [BaselineComparisonEvaluationSetOption](https://cloud.tencent.com/document/api/851/75051#BaselineComparisonEvaluationSetOption)
+* [BaselineComparisonMetricOption](https://cloud.tencent.com/document/api/851/75051#BaselineComparisonMetricOption)
+* [BaselineComparisonModelSummary](https://cloud.tencent.com/document/api/851/75051#BaselineComparisonModelSummary)
+* [BaselineMetric](https://cloud.tencent.com/document/api/851/75051#BaselineMetric)
+* [BuiltInEvaluationDataset](https://cloud.tencent.com/document/api/851/75051#BuiltInEvaluationDataset)
+* [BuiltInEvaluationDatasetItem](https://cloud.tencent.com/document/api/851/75051#BuiltInEvaluationDatasetItem)
+* [CapacityProbingConfig](https://cloud.tencent.com/document/api/851/75051#CapacityProbingConfig)
+* [ClsAnonymousInfo](https://cloud.tencent.com/document/api/851/75051#ClsAnonymousInfo)
+* [ClsColumn](https://cloud.tencent.com/document/api/851/75051#ClsColumn)
+* [ClsConditionInfo](https://cloud.tencent.com/document/api/851/75051#ClsConditionInfo)
+* [ClsFilter](https://cloud.tencent.com/document/api/851/75051#ClsFilter)
+* [ClsHighLightItem](https://cloud.tencent.com/document/api/851/75051#ClsHighLightItem)
+* [ClsHistogramInfo](https://cloud.tencent.com/document/api/851/75051#ClsHistogramInfo)
+* [ClsLogInfo](https://cloud.tencent.com/document/api/851/75051#ClsLogInfo)
+* [ClsLogItem](https://cloud.tencent.com/document/api/851/75051#ClsLogItem)
+* [ClsLogItems](https://cloud.tencent.com/document/api/851/75051#ClsLogItems)
+* [ClsLogsetInfo](https://cloud.tencent.com/document/api/851/75051#ClsLogsetInfo)
+* [ClsMultiTopicSearchInformation](https://cloud.tencent.com/document/api/851/75051#ClsMultiTopicSearchInformation)
+* [ClsSearchLogErrors](https://cloud.tencent.com/document/api/851/75051#ClsSearchLogErrors)
+* [ClsSearchLogInfos](https://cloud.tencent.com/document/api/851/75051#ClsSearchLogInfos)
+* [ClsSearchLogTopics](https://cloud.tencent.com/document/api/851/75051#ClsSearchLogTopics)
+* [ClsTag](https://cloud.tencent.com/document/api/851/75051#ClsTag)
+* [ClsTopicExtendInfo](https://cloud.tencent.com/document/api/851/75051#ClsTopicExtendInfo)
+* [ClsTopicInfo](https://cloud.tencent.com/document/api/851/75051#ClsTopicInfo)
+* [ComparisonCurrentTaskSelection](https://cloud.tencent.com/document/api/851/75051#ComparisonCurrentTaskSelection)
+* [ComparisonEvaluationSetKey](https://cloud.tencent.com/document/api/851/75051#ComparisonEvaluationSetKey)
+* [ComparisonEvaluationSetOption](https://cloud.tencent.com/document/api/851/75051#ComparisonEvaluationSetOption)
+* [ComparisonEvaluationSetResult](https://cloud.tencent.com/document/api/851/75051#ComparisonEvaluationSetResult)
+* [ComparisonEvaluationSetSelection](https://cloud.tencent.com/document/api/851/75051#ComparisonEvaluationSetSelection)
+* [ComparisonMetricOption](https://cloud.tencent.com/document/api/851/75051#ComparisonMetricOption)
+* [ComparisonMetricPoint](https://cloud.tencent.com/document/api/851/75051#ComparisonMetricPoint)
+* [ComparisonMetricResult](https://cloud.tencent.com/document/api/851/75051#ComparisonMetricResult)
+* [ComparisonModelIdentity](https://cloud.tencent.com/document/api/851/75051#ComparisonModelIdentity)
+* [ComparisonModelTemplateSelection](https://cloud.tencent.com/document/api/851/75051#ComparisonModelTemplateSelection)
+* [ComparisonModelTemplates](https://cloud.tencent.com/document/api/851/75051#ComparisonModelTemplates)
+* [ComparisonTaskGroup](https://cloud.tencent.com/document/api/851/75051#ComparisonTaskGroup)
+* [ComparisonTaskOption](https://cloud.tencent.com/document/api/851/75051#ComparisonTaskOption)
+* [ComparisonTaskResult](https://cloud.tencent.com/document/api/851/75051#ComparisonTaskResult)
+* [ComparisonTaskSelection](https://cloud.tencent.com/document/api/851/75051#ComparisonTaskSelection)
+* [ComparisonTemplateBrief](https://cloud.tencent.com/document/api/851/75051#ComparisonTemplateBrief)
+* [ConcurrencyTestConfig](https://cloud.tencent.com/document/api/851/75051#ConcurrencyTestConfig)
+* [CrossAccountConfig](https://cloud.tencent.com/document/api/851/75051#CrossAccountConfig)
+* [DatasetNameWithDatasetMetricsId](https://cloud.tencent.com/document/api/851/75051#DatasetNameWithDatasetMetricsId)
+* [DatasetProgress](https://cloud.tencent.com/document/api/851/75051#DatasetProgress)
+* [DatasetWithResults](https://cloud.tencent.com/document/api/851/75051#DatasetWithResults)
+* [DetailedMetric](https://cloud.tencent.com/document/api/851/75051#DetailedMetric)
+* [EvalFilter](https://cloud.tencent.com/document/api/851/75051#EvalFilter)
+* [EvalModel](https://cloud.tencent.com/document/api/851/75051#EvalModel)
+* [EvalModelInfo](https://cloud.tencent.com/document/api/851/75051#EvalModelInfo)
+* [EvaluationCOSCredential](https://cloud.tencent.com/document/api/851/75051#EvaluationCOSCredential)
+* [EvaluationComparisonModelSummary](https://cloud.tencent.com/document/api/851/75051#EvaluationComparisonModelSummary)
+* [EvaluationCountByDataset](https://cloud.tencent.com/document/api/851/75051#EvaluationCountByDataset)
+* [EvaluationCustomSpec](https://cloud.tencent.com/document/api/851/75051#EvaluationCustomSpec)
+* [EvaluationDatasetCategoryEntry](https://cloud.tencent.com/document/api/851/75051#EvaluationDatasetCategoryEntry)
+* [EvaluationDatasetDetailedStatus](https://cloud.tencent.com/document/api/851/75051#EvaluationDatasetDetailedStatus)
+* [EvaluationEventAttachment](https://cloud.tencent.com/document/api/851/75051#EvaluationEventAttachment)
+* [EvaluationFile](https://cloud.tencent.com/document/api/851/75051#EvaluationFile)
+* [EvaluationFrameworkEnv](https://cloud.tencent.com/document/api/851/75051#EvaluationFrameworkEnv)
+* [EvaluationMetricConfig](https://cloud.tencent.com/document/api/851/75051#EvaluationMetricConfig)
+* [EvaluationModelDetailedStatus](https://cloud.tencent.com/document/api/851/75051#EvaluationModelDetailedStatus)
+* [EvaluationModelMetrics](https://cloud.tencent.com/document/api/851/75051#EvaluationModelMetrics)
+* [EvaluationModelServiceEnv](https://cloud.tencent.com/document/api/851/75051#EvaluationModelServiceEnv)
+* [EvaluationModelSupplierBrief](https://cloud.tencent.com/document/api/851/75051#EvaluationModelSupplierBrief)
+* [EvaluationModelView](https://cloud.tencent.com/document/api/851/75051#EvaluationModelView)
+* [EvaluationMountSpec](https://cloud.tencent.com/document/api/851/75051#EvaluationMountSpec)
+* [EvaluationOutput](https://cloud.tencent.com/document/api/851/75051#EvaluationOutput)
+* [EvaluationResource](https://cloud.tencent.com/document/api/851/75051#EvaluationResource)
+* [EvaluationSet](https://cloud.tencent.com/document/api/851/75051#EvaluationSet)
+* [EvaluationSetBaseline](https://cloud.tencent.com/document/api/851/75051#EvaluationSetBaseline)
+* [EvaluationSetReference](https://cloud.tencent.com/document/api/851/75051#EvaluationSetReference)
+* [EvaluationStoppingCondition](https://cloud.tencent.com/document/api/851/75051#EvaluationStoppingCondition)
+* [EvaluationSummary](https://cloud.tencent.com/document/api/851/75051#EvaluationSummary)
+* [EvaluationTaskStatistics](https://cloud.tencent.com/document/api/851/75051#EvaluationTaskStatistics)
+* [EvaluationTemplate](https://cloud.tencent.com/document/api/851/75051#EvaluationTemplate)
+* [ExecutionRecord](https://cloud.tencent.com/document/api/851/75051#ExecutionRecord)
+* [InferredResultsAsModel](https://cloud.tencent.com/document/api/851/75051#InferredResultsAsModel)
+* [JudgeModel](https://cloud.tencent.com/document/api/851/75051#JudgeModel)
+* [JudgeModelDetail](https://cloud.tencent.com/document/api/851/75051#JudgeModelDetail)
+* [JudgeTemplateHint](https://cloud.tencent.com/document/api/851/75051#JudgeTemplateHint)
+* [JudgeTemplateInfo](https://cloud.tencent.com/document/api/851/75051#JudgeTemplateInfo)
+* [JudgedDetail](https://cloud.tencent.com/document/api/851/75051#JudgedDetail)
+* [JudgedMetric](https://cloud.tencent.com/document/api/851/75051#JudgedMetric)
+* [JudgedMetricAndWeight](https://cloud.tencent.com/document/api/851/75051#JudgedMetricAndWeight)
+* [LogParam](https://cloud.tencent.com/document/api/851/75051#LogParam)
+* [LogPullConfig](https://cloud.tencent.com/document/api/851/75051#LogPullConfig)
+* [LogReplayConfig](https://cloud.tencent.com/document/api/851/75051#LogReplayConfig)
+* [MetricConcurrencyConfig](https://cloud.tencent.com/document/api/851/75051#MetricConcurrencyConfig)
+* [MetricIntro](https://cloud.tencent.com/document/api/851/75051#MetricIntro)
+* [MetricScoreRange](https://cloud.tencent.com/document/api/851/75051#MetricScoreRange)
+* [MetricsReuseSpec](https://cloud.tencent.com/document/api/851/75051#MetricsReuseSpec)
+* [ModelDatasetMetrics](https://cloud.tencent.com/document/api/851/75051#ModelDatasetMetrics)
+* [ModelMetricConclusionConfig](https://cloud.tencent.com/document/api/851/75051#ModelMetricConclusionConfig)
+* [ModelMetrics](https://cloud.tencent.com/document/api/851/75051#ModelMetrics)
+* [ModelPerfConfig](https://cloud.tencent.com/document/api/851/75051#ModelPerfConfig)
+* [ModelProgress](https://cloud.tencent.com/document/api/851/75051#ModelProgress)
+* [ModelServiceAPIInfo](https://cloud.tencent.com/document/api/851/75051#ModelServiceAPIInfo)
+* [ObjectiveEvaluation](https://cloud.tencent.com/document/api/851/75051#ObjectiveEvaluation)
+* [ObjectiveEvaluationReuseCandidate](https://cloud.tencent.com/document/api/851/75051#ObjectiveEvaluationReuseCandidate)
+* [ObjectiveMetric](https://cloud.tencent.com/document/api/851/75051#ObjectiveMetric)
+* [ObjevalCompMetric](https://cloud.tencent.com/document/api/851/75051#ObjevalCompMetric)
+* [ObjevalCompResult](https://cloud.tencent.com/document/api/851/75051#ObjevalCompResult)
+* [ObjevalEvent](https://cloud.tencent.com/document/api/851/75051#ObjevalEvent)
+* [PerformanceConfigMetrics](https://cloud.tencent.com/document/api/851/75051#PerformanceConfigMetrics)
+* [PerformanceEvaluation](https://cloud.tencent.com/document/api/851/75051#PerformanceEvaluation)
+* [PerformanceEvaluationConfig](https://cloud.tencent.com/document/api/851/75051#PerformanceEvaluationConfig)
+* [PerformanceEvaluationMetricGroup](https://cloud.tencent.com/document/api/851/75051#PerformanceEvaluationMetricGroup)
+* [PerformanceEvaluationReuseCandidate](https://cloud.tencent.com/document/api/851/75051#PerformanceEvaluationReuseCandidate)
+* [PerformanceModelMetrics](https://cloud.tencent.com/document/api/851/75051#PerformanceModelMetrics)
+* [PerformanceStageMetrics](https://cloud.tencent.com/document/api/851/75051#PerformanceStageMetrics)
+* [PerformanceTimeSeriesPoint](https://cloud.tencent.com/document/api/851/75051#PerformanceTimeSeriesPoint)
+* [PipelineDetailedResults](https://cloud.tencent.com/document/api/851/75051#PipelineDetailedResults)
+* [PipelineItem](https://cloud.tencent.com/document/api/851/75051#PipelineItem)
+* [PipelineItemResult](https://cloud.tencent.com/document/api/851/75051#PipelineItemResult)
+* [PostProcessDetail](https://cloud.tencent.com/document/api/851/75051#PostProcessDetail)
+* [PreProcessDetail](https://cloud.tencent.com/document/api/851/75051#PreProcessDetail)
+* [PublicAlgo](https://cloud.tencent.com/document/api/851/75051#PublicAlgo)
+* [ReplayComparison](https://cloud.tencent.com/document/api/851/75051#ReplayComparison)
+* [ResponseScore](https://cloud.tencent.com/document/api/851/75051#ResponseScore)
+* [ScoreInfo](https://cloud.tencent.com/document/api/851/75051#ScoreInfo)
+* [ScoringInput](https://cloud.tencent.com/document/api/851/75051#ScoringInput)
+* [SimpleCFSConfig](https://cloud.tencent.com/document/api/851/75051#SimpleCFSConfig)
+* [StoppingConditionItem](https://cloud.tencent.com/document/api/851/75051#StoppingConditionItem)
+* [SubevalCompMetric](https://cloud.tencent.com/document/api/851/75051#SubevalCompMetric)
+* [SubevalCompResult](https://cloud.tencent.com/document/api/851/75051#SubevalCompResult)
+* [SubjectiveEvaluation](https://cloud.tencent.com/document/api/851/75051#SubjectiveEvaluation)
+* [SubjectiveEvaluationEvent](https://cloud.tencent.com/document/api/851/75051#SubjectiveEvaluationEvent)
+* [SubjectiveMetric](https://cloud.tencent.com/document/api/851/75051#SubjectiveMetric)
+* [Supplier](https://cloud.tencent.com/document/api/851/75051#Supplier)
+* [ThirdPartyAPIInfo](https://cloud.tencent.com/document/api/851/75051#ThirdPartyAPIInfo)
+* [UserLogConfig](https://cloud.tencent.com/document/api/851/75051#UserLogConfig)
+* [WarmupConfig](https://cloud.tencent.com/document/api/851/75051#WarmupConfig)
+* [WarmupDataset](https://cloud.tencent.com/document/api/851/75051#WarmupDataset)
+* [WeightOfMetric](https://cloud.tencent.com/document/api/851/75051#WeightOfMetric)
+* [WeightsOfDataset](https://cloud.tencent.com/document/api/851/75051#WeightsOfDataset)
+* [WhichModel](https://cloud.tencent.com/document/api/851/75051#WhichModel)
 
 ### 第 150 次发布
 
@@ -2296,6 +2920,44 @@
 
 
 
+## 消息队列 RabbitMQ Serverless 版(trabbit) 版本：2023-04-18
+
+### 第 9 次发布
+
+发布时间：2026-12-03 02:52:41
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeRabbitMQServerlessQueueDetail](https://cloud.tencent.com/document/api/1495/116133)
+
+	* 新增出参：ConsumerTimeout
+
+* [ModifyRabbitMQServerlessQueue](https://cloud.tencent.com/document/api/1495/116127)
+
+	* 新增入参：DeliveryLimit, ConsumerTimeout
+
+
+修改数据结构：
+
+* [RabbitMQClusterInfo](https://cloud.tencent.com/document/api/1495/116155#RabbitMQClusterInfo)
+
+	* 新增成员：StoreEncryptEnabled, KmsKeyId
+
+* [RabbitMQServerlessAccessInfo](https://cloud.tencent.com/document/api/1495/116155#RabbitMQServerlessAccessInfo)
+
+	* 新增成员：TlsPublicClbId, TlsPublicAccessEndpoint, TlsPublicDataStreamStatus
+
+* [RabbitMQServerlessInstance](https://cloud.tencent.com/document/api/1495/116155#RabbitMQServerlessInstance)
+
+	* 新增成员：TlsPublicAccessEndpoint
+
+
+
+
 ## 实时音视频(trtc) 版本：2019-07-22
 
 ### 第 163 次发布
@@ -2391,6 +3053,32 @@
 
 ## TSF-Polaris&ZK&网关(tse) 版本：2020-12-07
 
+### 第 121 次发布
+
+发布时间：2026-12-03 02:55:16
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateEngine](https://cloud.tencent.com/document/api/1364/75218)
+
+	* 新增入参：ZooKeeperConfigInfoList
+
+
+新增数据结构：
+
+* [ZooKeeperConfigInfo](https://cloud.tencent.com/document/api/1364/54942#ZooKeeperConfigInfo)
+
+修改数据结构：
+
+* [SREInstance](https://cloud.tencent.com/document/api/1364/54942#SREInstance)
+
+	* 新增成员：TagInfos
+
+
 ### 第 120 次发布
 
 发布时间：2026-11-26 03:16:36
@@ -2473,6 +3161,25 @@
 
 
 ## 私有网络(vpc) 版本：2017-03-12
+
+### 第 317 次发布
+
+发布时间：2026-12-03 03:02:01
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeVpnGatewaySslServerLogs](https://cloud.tencent.com/document/api/215/141774)
+
+修改数据结构：
+
+* [CCN](https://cloud.tencent.com/document/api/215/15824#CCN)
+
+	* 新增成员：PostpaidBillingStatus
+
 
 ### 第 316 次发布
 
@@ -2566,6 +3273,21 @@
 
 
 ## 数据开发治理平台 WeData(wedata) 版本：2021-08-20
+
+### 第 211 次发布
+
+发布时间：2026-12-03 03:07:37
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [InstanceLifeCycleOpsDto](https://cloud.tencent.com/document/api/1267/76336#InstanceLifeCycleOpsDto)
+
+	* 新增成员：ServerlessResourceSpec, ServerlessImageId, ServerlessImageName
+
 
 ### 第 210 次发布
 

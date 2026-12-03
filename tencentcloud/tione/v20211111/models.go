@@ -34,6 +34,28 @@ type AccessRule struct {
 	ActionTypeName []*string `json:"ActionTypeName,omitnil,omitempty" name:"ActionTypeName"`
 }
 
+type AdjustmentInferenceResult struct {
+	// 推理状态
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 推理错误信息
+	Error *string `json:"Error,omitnil,omitempty" name:"Error"`
+
+	// 待评测模型的回答，JSON字符串列表
+	Responses []*string `json:"Responses,omitnil,omitempty" name:"Responses"`
+}
+
+type AdjustmentJudgeResult struct {
+	// 当前数据集某一条数据打分状态
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 打分各节点详情
+	PipelineDetailedResults *PipelineDetailedResults `json:"PipelineDetailedResults,omitnil,omitempty" name:"PipelineDetailedResults"`
+
+	// 打分失败的具体原因
+	Error *string `json:"Error,omitnil,omitempty" name:"Error"`
+}
+
 type AggregatePublicAlgoVersion struct {
 	// 用于聚合的系列名字
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -42,6 +64,28 @@ type AggregatePublicAlgoVersion struct {
 	// 算法公共版本列表
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PublicAlgoVersions []*PublicAlgoVersion `json:"PublicAlgoVersions,omitnil,omitempty" name:"PublicAlgoVersions"`
+}
+
+type AggregatedMetric struct {
+	// 聚合指标名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 聚合方式
+	Method *string `json:"Method,omitnil,omitempty" name:"Method"`
+
+	// 聚合指标所包含的评测指标
+	DetailedMetrics []*DetailedMetric `json:"DetailedMetrics,omitnil,omitempty" name:"DetailedMetrics"`
+}
+
+type AggregatedMetricConfig struct {
+	// 聚合指标配置Id
+	AggregatedMetricConfigId *string `json:"AggregatedMetricConfigId,omitnil,omitempty" name:"AggregatedMetricConfigId"`
+
+	// 聚合指标配置名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 聚合指标
+	AggregatedMetrics []*AggregatedMetric `json:"AggregatedMetrics,omitnil,omitempty" name:"AggregatedMetrics"`
 }
 
 type AnnotationTaskInfo struct {
@@ -182,6 +226,155 @@ type AuthTokenLimit struct {
 	Max *uint64 `json:"Max,omitnil,omitempty" name:"Max"`
 }
 
+type AuthorizationHTTPHeader struct {
+	// 鉴权HTTP Header名称
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 鉴权HTTP Header值
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type Baseline struct {
+	// 基线标准ID，编辑时需要填写
+	BaselineId *string `json:"BaselineId,omitnil,omitempty" name:"BaselineId"`
+
+	// 类别/来源：SUPPLIER(供应商)、OTHERS(其他)
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// 基线标准名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 类型：CAPABILITY(功能)、EFFICIENCY(性能)、QUALITY(效果)
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// 创建者信息
+	Creator *UserBriefInfo `json:"Creator,omitnil,omitempty" name:"Creator"`
+
+	// 负责人列表
+	AdministratorList []*UserBriefInfo `json:"AdministratorList,omitnil,omitempty" name:"AdministratorList"`
+
+	// 备注，最大长度512
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 更新时间
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// 模型名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 供应商名称，当Source为SUPPLIER时不为空，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+	SupplierName *string `json:"SupplierName,omitnil,omitempty" name:"SupplierName"`
+
+	// 评测任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 评测集基线指标的列表
+	EvaluationSetBaselineList []*EvaluationSetBaseline `json:"EvaluationSetBaselineList,omitnil,omitempty" name:"EvaluationSetBaselineList"`
+
+	// 创建时间
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 模型版本；历史数据允许为空
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// 模型卡型；历史数据允许为空
+	GPUType *string `json:"GPUType,omitnil,omitempty" name:"GPUType"`
+
+	// 配置管理中的模型 ID；与 SupplierId 同时非空表示 MANAGED，手工录入或历史数据允许为空
+	EvaluationModelInfoId *string `json:"EvaluationModelInfoId,omitnil,omitempty" name:"EvaluationModelInfoId"`
+
+	// 配置管理中的供应商 ID；与 EvaluationModelInfoId 同时非空表示 MANAGED MANAGED 时后端使用配置覆盖 SupplierName、ModelName、Version 和 GPUType
+	SupplierId *string `json:"SupplierId,omitnil,omitempty" name:"SupplierId"`
+}
+
+type BaselineComparisonBrief struct {
+	// 基线ID
+	BaselineId *string `json:"BaselineId,omitnil,omitempty" name:"BaselineId"`
+
+	// 基线名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 基线类别，只会是 QUALITY 或 EFFICIENCY；CAPABILITY 基线不参与对比
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// 基线更新时间
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
+type BaselineComparisonEvaluationSetOption struct {
+	// 效果基线的键为 Category + EvaluationSetId，性能基线额外包含 ConfigName
+	Key *ComparisonEvaluationSetKey `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 是否为共同评测集；交集按评测类型分别计算 QUALITY 评测集在全部已选 QUALITY 基线中都存在即为共同，EFFICIENCY 同理 不做跨类型交集：已选基线可以同时含效果和性能基线，跨类型求交必然为空
+	IsCommon *bool `json:"IsCommon,omitnil,omitempty" name:"IsCommon"`
+
+	// 每个评测类型默认选中该类型下第一个共同评测集 该类型没有共同评测集时不设默认项，由前端手工选择非共同项查看已有数据
+	DefaultSelected *bool `json:"DefaultSelected,omitnil,omitempty" name:"DefaultSelected"`
+
+	// 该评测项下的可选指标，按指标名升序
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetricOptions []*BaselineComparisonMetricOption `json:"MetricOptions,omitnil,omitempty" name:"MetricOptions"`
+}
+
+type BaselineComparisonMetricOption struct {
+	// 指标名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 指标单位，基线对比中恒为空：基线只保存指标名、值和上下偏差 性能指标的单位按既有约定包含在指标名中，例如 "TTFT(s)"，前端从指标名读取
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+
+	// 恒为 true：可用指标即默认选中的指标，与所在评测集是否被默认选中无关 这样用户手工切到非共同评测集时前端仍有默认指标可用
+	DefaultSelected *bool `json:"DefaultSelected,omitnil,omitempty" name:"DefaultSelected"`
+}
+
+type BaselineComparisonModelSummary struct {
+	// 模型身份
+	Model *ComparisonModelIdentity `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 该模型身份下的可对比基线，按更新时间降序、基线ID升序
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Baselines []*BaselineComparisonBrief `json:"Baselines,omitnil,omitempty" name:"Baselines"`
+}
+
+type BaselineMetric struct {
+	// 基线指标名，仅支持中英文、数字、下划线、短横，只能以中英文、数字开头，最大长度256
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 指标值
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// 上偏差
+	UpperDeviation *float64 `json:"UpperDeviation,omitnil,omitempty" name:"UpperDeviation"`
+
+	// 下偏差
+	LowerDeviation *float64 `json:"LowerDeviation,omitnil,omitempty" name:"LowerDeviation"`
+}
+
+type BuiltInEvaluationDataset struct {
+	// 内置评测集 ID
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// 内置评测集名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 内置评测集简介
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 内置评测集样例
+	Samples []*BuiltInEvaluationDatasetItem `json:"Samples,omitnil,omitempty" name:"Samples"`
+
+	// 评测指标简介
+	MetricIntros []*MetricIntro `json:"MetricIntros,omitnil,omitempty" name:"MetricIntros"`
+}
+
+type BuiltInEvaluationDatasetItem struct {
+	// 内置数据集原始题目文本
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// 标准答案
+	GT *string `json:"GT,omitnil,omitempty" name:"GT"`
+}
+
 type CBSConfig struct {
 	// 存储大小
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -223,6 +416,44 @@ type CamTag struct {
 
 	// tag值
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type CapacityProbingConfig struct {
+	// 测试方式，取值为 `BY_DURATION`（按时间）或 `BY_REQUEST_COUNT`（按请求数量）
+	TestMethod *string `json:"TestMethod,omitnil,omitempty" name:"TestMethod"`
+
+	// 起始并发数
+	StartConcurrency *int64 `json:"StartConcurrency,omitnil,omitempty" name:"StartConcurrency"`
+
+	// 递增步长
+	ConcurrencyIncrement *int64 `json:"ConcurrencyIncrement,omitnil,omitempty" name:"ConcurrencyIncrement"`
+
+	// 梯度时长（秒），每个梯度持续的时间
+	StepDurationInSeconds *int64 `json:"StepDurationInSeconds,omitnil,omitempty" name:"StepDurationInSeconds"`
+
+	// 输入长度（Token 数）
+	InputTokenNumber *int64 `json:"InputTokenNumber,omitnil,omitempty" name:"InputTokenNumber"`
+
+	// 输出长度（Token 数）
+	OutputTokenNumber *int64 `json:"OutputTokenNumber,omitnil,omitempty" name:"OutputTokenNumber"`
+
+	// 预热配置
+	WarmupConfig *WarmupConfig `json:"WarmupConfig,omitnil,omitempty" name:"WarmupConfig"`
+
+	// 终止条件
+	StoppingCondition *EvaluationStoppingCondition `json:"StoppingCondition,omitnil,omitempty" name:"StoppingCondition"`
+
+	// 发送策略，`WAITING` 表示等待 worker 收到响应，`CONTINUOUS` 表示不等待持续发送
+	SendingStrategy *string `json:"SendingStrategy,omitnil,omitempty" name:"SendingStrategy"`
+
+	// 目标 TPM，单位为万 TPM，例如 20 表示 200000 TPM
+	TargetTPM *float64 `json:"TargetTPM,omitnil,omitempty" name:"TargetTPM"`
+
+	// TPM 探测比例，例如 [0.5, 0.75, 1, 1.2] 表示探测达到 50%、75%、100%、120% 目标 TPM 时的性能表现
+	TPMProbeRatios []*float64 `json:"TPMProbeRatios,omitnil,omitempty" name:"TPMProbeRatios"`
+
+	// 达到目标 TPM 后的持续压测时长（秒）
+	TargetTPMInSeconds *int64 `json:"TargetTPMInSeconds,omitnil,omitempty" name:"TargetTPMInSeconds"`
 }
 
 // Predefined struct for user
@@ -337,12 +568,554 @@ type Choice struct {
 	Index *int64 `json:"Index,omitnil,omitempty" name:"Index"`
 }
 
+type ClsAnonymousInfo struct {
+	// 操作列表，支持 trackLog 和 realtimeProducer
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Operations []*string `json:"Operations,omitnil,omitempty" name:"Operations"`
+
+	// 条件列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Conditions []*ClsConditionInfo `json:"Conditions,omitnil,omitempty" name:"Conditions"`
+}
+
+type ClsColumn struct {
+	// 列的名字
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 列的属性
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+type ClsConditionInfo struct {
+	// 条件属性，目前只支持 VpcID
+	Attributes *string `json:"Attributes,omitnil,omitempty" name:"Attributes"`
+
+	// 条件规则，1:等于，2:不等于
+	Rule *uint64 `json:"Rule,omitnil,omitempty" name:"Rule"`
+
+	// 对应条件属性的值
+	ConditionValue *string `json:"ConditionValue,omitnil,omitempty" name:"ConditionValue"`
+}
+
+type ClsFilter struct {
+	// 需要过滤的字段
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 需要过滤的值
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
+}
+
+type ClsHighLightItem struct {
+	// 高亮的日志字段名称
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 高亮的关键词
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
+}
+
+type ClsHistogramInfo struct {
+	// 统计周期内的日志条数
+	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
+
+	// 按 period 取整后的 unix timestamp，单位毫秒
+	BTime *int64 `json:"BTime,omitnil,omitempty" name:"BTime"`
+}
+
+type ClsLogInfo struct {
+	// 日志时间，单位 ms
+	Time *int64 `json:"Time,omitnil,omitempty" name:"Time"`
+
+	// 日志主题 ID
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// 日志主题名称
+	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
+
+	// 日志来源 IP
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// 日志文件名称
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// 日志上报请求包的 ID
+	PkgId *string `json:"PkgId,omitnil,omitempty" name:"PkgId"`
+
+	// 请求包内日志的 ID
+	PkgLogId *string `json:"PkgLogId,omitnil,omitempty" name:"PkgLogId"`
+
+	// 符合检索条件的关键词，用于高亮
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HighLights []*ClsHighLightItem `json:"HighLights,omitnil,omitempty" name:"HighLights"`
+
+	// 日志内容的 Json 序列化字符串
+	LogJson *string `json:"LogJson,omitnil,omitempty" name:"LogJson"`
+
+	// 日志来源主机名称
+	HostName *string `json:"HostName,omitnil,omitempty" name:"HostName"`
+
+	// 原始日志（仅在日志创建索引异常时有值）
+	RawLog *string `json:"RawLog,omitnil,omitempty" name:"RawLog"`
+
+	// 日志创建索引异常原因（仅在日志创建索引异常时有值）
+	IndexStatus *string `json:"IndexStatus,omitnil,omitempty" name:"IndexStatus"`
+}
+
+type ClsLogItem struct {
+	// 日志 Key
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 日志 Value
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type ClsLogItems struct {
+	// 分析结果返回的 KV 数据对
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Data []*ClsLogItem `json:"Data,omitnil,omitempty" name:"Data"`
+}
+
+type ClsLogsetInfo struct {
+	// 日志集 ID
+	LogsetId *string `json:"LogsetId,omitnil,omitempty" name:"LogsetId"`
+
+	// 日志集名称
+	LogsetName *string `json:"LogsetName,omitnil,omitempty" name:"LogsetName"`
+
+	// 创建时间，格式 YYYY-MM-DD HH:MM:SS
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 非空则表示创建该日志集的服务方 Uin
+	AssumerUin *uint64 `json:"AssumerUin,omitnil,omitempty" name:"AssumerUin"`
+
+	// 云产品标识
+	AssumerName *string `json:"AssumerName,omitnil,omitempty" name:"AssumerName"`
+
+	// 日志集绑定的标签
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tags []*ClsTag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// 日志集下日志主题的数目
+	TopicCount *int64 `json:"TopicCount,omitnil,omitempty" name:"TopicCount"`
+
+	// 非空则表示创建该日志集的服务方角色
+	RoleName *string `json:"RoleName,omitnil,omitempty" name:"RoleName"`
+
+	// 日志集下指标主题的数目
+	MetricTopicCount *int64 `json:"MetricTopicCount,omitnil,omitempty" name:"MetricTopicCount"`
+}
+
+type ClsMultiTopicSearchInformation struct {
+	// 要检索分析的日志主题 ID
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// 透传上次接口返回的 Context 值
+	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
+}
+
+type ClsSearchLogErrors struct {
+	// 日志主题 ID
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// 错误信息
+	ErrorMsg *string `json:"ErrorMsg,omitnil,omitempty" name:"ErrorMsg"`
+
+	// 错误码
+	ErrorCodeStr *string `json:"ErrorCodeStr,omitnil,omitempty" name:"ErrorCodeStr"`
+}
+
+type ClsSearchLogInfos struct {
+	// 日志主题 ID
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// 日志存储生命周期
+	Period *int64 `json:"Period,omitnil,omitempty" name:"Period"`
+
+	// 透传本次接口返回的 Context 值
+	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
+}
+
+type ClsSearchLogTopics struct {
+	// 多日志主题检索对应的错误信息
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Errors []*ClsSearchLogErrors `json:"Errors,omitnil,omitempty" name:"Errors"`
+
+	// 多日志主题检索各日志主题信息
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Infos []*ClsSearchLogInfos `json:"Infos,omitnil,omitempty" name:"Infos"`
+}
+
+type ClsTag struct {
+	// 标签键
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 标签值
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type ClsTopicExtendInfo struct {
+	// 日志主题免鉴权配置信息
+	AnonymousAccess *ClsAnonymousInfo `json:"AnonymousAccess,omitnil,omitempty" name:"AnonymousAccess"`
+}
+
+type ClsTopicInfo struct {
+	// 日志集 ID
+	LogsetId *string `json:"LogsetId,omitnil,omitempty" name:"LogsetId"`
+
+	// 主题 ID
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// 主题名称
+	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
+
+	// 主题分区个数
+	PartitionCount *int64 `json:"PartitionCount,omitnil,omitempty" name:"PartitionCount"`
+
+	// 主题是否开启索引
+	Index *bool `json:"Index,omitnil,omitempty" name:"Index"`
+
+	// 非空则表示创建该日志主题的服务方 Uin
+	AssumerUin *uint64 `json:"AssumerUin,omitnil,omitempty" name:"AssumerUin"`
+
+	// 云产品标识
+	AssumerName *string `json:"AssumerName,omitnil,omitempty" name:"AssumerName"`
+
+	// 创建时间，格式 yyyy-MM-dd HH:mm:ss
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 主题是否开启采集
+	Status *bool `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 主题绑定的标签信息
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tags []*ClsTag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// 非空则表示创建该日志主题的服务方使用的角色
+	RoleName *string `json:"RoleName,omitnil,omitempty" name:"RoleName"`
+
+	// 该主题是否开启自动分裂
+	AutoSplit *bool `json:"AutoSplit,omitnil,omitempty" name:"AutoSplit"`
+
+	// 开启自动分裂时允许的最大分区数
+	MaxSplitPartitions *int64 `json:"MaxSplitPartitions,omitnil,omitempty" name:"MaxSplitPartitions"`
+
+	// 主题的存储类型，hot/cold
+	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// 生命周期，单位天
+	Period *int64 `json:"Period,omitnil,omitempty" name:"Period"`
+
+	// 云产品二级标识
+	SubAssumerName *string `json:"SubAssumerName,omitnil,omitempty" name:"SubAssumerName"`
+
+	// 主题描述
+	Describes *string `json:"Describes,omitnil,omitempty" name:"Describes"`
+
+	// 日志沉降标准存储生命周期，0 为未开启
+	HotPeriod *uint64 `json:"HotPeriod,omitnil,omitempty" name:"HotPeriod"`
+
+	// kms-cls 服务秘钥 id
+	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
+
+	// 主题类型，0:日志主题，1:指标主题
+	BizType *uint64 `json:"BizType,omitnil,omitempty" name:"BizType"`
+
+	// 免鉴权开关
+	IsWebTracking *bool `json:"IsWebTracking,omitnil,omitempty" name:"IsWebTracking"`
+
+	// 日志主题扩展信息
+	Extends *ClsTopicExtendInfo `json:"Extends,omitnil,omitempty" name:"Extends"`
+
+	// 异步迁移任务 ID
+	TopicAsyncTaskID *string `json:"TopicAsyncTaskID,omitnil,omitempty" name:"TopicAsyncTaskID"`
+
+	// 异步迁移状态
+	MigrationStatus *uint64 `json:"MigrationStatus,omitnil,omitempty" name:"MigrationStatus"`
+
+	// 异步迁移完成后预计生效日期
+	EffectiveDate *string `json:"EffectiveDate,omitnil,omitempty" name:"EffectiveDate"`
+
+	// 是否开启记录公网来源 ip 和服务端接收时间
+	IsSourceFrom *bool `json:"IsSourceFrom,omitnil,omitempty" name:"IsSourceFrom"`
+
+	// 当前计费模式
+	BillingMode *uint64 `json:"BillingMode,omitnil,omitempty" name:"BillingMode"`
+
+	// 异步任务成功后的新计费模式
+	NewBillingMode *uint64 `json:"NewBillingMode,omitnil,omitempty" name:"NewBillingMode"`
+}
+
 type CodeRepoConfig struct {
 	// 代码仓库Id
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
 	// 代码仓下载目标地址
 	TargetPath *string `json:"TargetPath,omitnil,omitempty" name:"TargetPath"`
+}
+
+type ComparisonCurrentTaskSelection struct {
+	// 模型身份
+	Model *ComparisonModelIdentity `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// 评测模板ID，与模型身份、评测类别共同定位一个对比分组
+	EvaluationTemplateId *string `json:"EvaluationTemplateId,omitnil,omitempty" name:"EvaluationTemplateId"`
+
+	// 该分组使用的执行记录ID；必须落在该分组的候选执行记录里，否则报参数错误
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 必须使用 Context 为当前 TaskId 返回的值，从 0 开始
+	ModelIndex *int64 `json:"ModelIndex,omitnil,omitempty" name:"ModelIndex"`
+}
+
+type ComparisonEvaluationSetKey struct {
+	// 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// 评测项ID
+	EvaluationSetId *string `json:"EvaluationSetId,omitnil,omitempty" name:"EvaluationSetId"`
+
+	// 评测项名称，仅用于展示 同一评测项在不同历史基线中保存了不同名称时，取更新时间最新的基线中的名称
+	EvaluationSetName *string `json:"EvaluationSetName,omitnil,omitempty" name:"EvaluationSetName"`
+
+	// 压测配置名称，用于区分同一评测集下的不同压测配置 性能评测填写；效果评测恒为空。历史数据没有配置名称时为空，按空配置参与比较
+	ConfigName *string `json:"ConfigName,omitnil,omitempty" name:"ConfigName"`
+}
+
+type ComparisonEvaluationSetOption struct {
+	// 效果评测的键为 Category 加评测项ID，性能评测额外包含压测配置名称
+	Key *ComparisonEvaluationSetKey `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 该评测项下的可选指标
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetricOptions []*ComparisonMetricOption `json:"MetricOptions,omitnil,omitempty" name:"MetricOptions"`
+
+	// 是否为共同评测集：该评测类型下全部已选模型的 CurrentTask 都存在这个评测集键 交集按评测类型分别计算，不跨类型求交，否则混选效果和性能基线时必然为空
+	IsCommon *bool `json:"IsCommon,omitnil,omitempty" name:"IsCommon"`
+
+	// 每个评测类型默认选中该类型下第一个共同评测集 该类型没有共同评测集时不设默认项，由前端手工选择非共同项查看已有数据
+	DefaultSelected *bool `json:"DefaultSelected,omitnil,omitempty" name:"DefaultSelected"`
+}
+
+type ComparisonEvaluationSetResult struct {
+	// 该组指标所属的评测项
+	EvaluationSet *ComparisonEvaluationSetKey `json:"EvaluationSet,omitnil,omitempty" name:"EvaluationSet"`
+
+	// 该评测项下的指标取值
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Metrics []*ComparisonMetricResult `json:"Metrics,omitnil,omitempty" name:"Metrics"`
+}
+
+type ComparisonEvaluationSetSelection struct {
+	// 评测项键；其中 Category 必须与执行记录的评测类别一致，否则报参数错误
+	EvaluationSet *ComparisonEvaluationSetKey `json:"EvaluationSet,omitnil,omitempty" name:"EvaluationSet"`
+
+	// 该评测项下要查询的指标名称；只返回请求指标与该评测项候选指标的交集
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
+}
+
+type ComparisonMetricOption struct {
+	// 指标名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 指标单位；效果指标取落库结果里的单位，性能指标按既有约定含在指标名中，此时为空
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+}
+
+type ComparisonMetricPoint struct {
+	// 该指标点来自哪条基线
+	BaselineId *string `json:"BaselineId,omitnil,omitempty" name:"BaselineId"`
+
+	// 该基线的模型身份
+	Model *ComparisonModelIdentity `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 该指标点所属的评测项
+	EvaluationSet *ComparisonEvaluationSetKey `json:"EvaluationSet,omitnil,omitempty" name:"EvaluationSet"`
+
+	// 指标名称
+	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
+
+	// 指标值；IsInvalid 为 true 时是零值，不能当作真实值 0
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// 指标单位，基线对比中恒为空，单位按既有约定包含在 MetricName 中
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+
+	// 值是否缺失 true: 该基线在这个评测集下没有这个指标，Value 为零值，不能当作真实值 0 false: Value 是基线中保存的真实值
+	IsInvalid *bool `json:"IsInvalid,omitnil,omitempty" name:"IsInvalid"`
+}
+
+type ComparisonMetricResult struct {
+	// 指标名称
+	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
+
+	// 指标值；IsInvalid 为 true 时是零值，不能当作真实值 0
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// 指标单位；性能指标按既有约定含在指标名中，此时为空
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+
+	// 值是否缺失 true: 请求的指标在结果中不存在，或性能结果文件缺失，Value 为零值 false: Value 是结果中的真实值
+	IsInvalid *bool `json:"IsInvalid,omitnil,omitempty" name:"IsInvalid"`
+}
+
+type ComparisonModelIdentity struct {
+	// 供应商名称，取基线中保存的快照，不读取配置管理中的模型当前值
+	SupplierName *string `json:"SupplierName,omitnil,omitempty" name:"SupplierName"`
+
+	// 模型名称
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 模型版本，历史基线为空时按空值参与匹配，不与非空值合并
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// 模型卡型，历史基线为空时按空值参与匹配，不与非空值合并
+	GPUType *string `json:"GPUType,omitnil,omitempty" name:"GPUType"`
+}
+
+type ComparisonModelTemplateSelection struct {
+	// 模型身份
+	Model *ComparisonModelIdentity `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 显式选择；空列表表示该模型明确不选择任何模板
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EvaluationTemplateIds []*string `json:"EvaluationTemplateIds,omitnil,omitempty" name:"EvaluationTemplateIds"`
+}
+
+type ComparisonModelTemplates struct {
+	// 模型身份
+	Model *ComparisonModelIdentity `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 该模型身份关联的全部评测模板
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Templates []*ComparisonTemplateBrief `json:"Templates,omitnil,omitempty" name:"Templates"`
+}
+
+type ComparisonTaskGroup struct {
+	// 模型身份
+	Model *ComparisonModelIdentity `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// 该分组使用的评测模板
+	Template *ComparisonTemplateBrief `json:"Template,omitnil,omitempty" name:"Template"`
+
+	// 当前用于对比的执行记录；请求未指定时取该分组排序第一的执行记录
+	CurrentTask *ComparisonTaskOption `json:"CurrentTask,omitnil,omitempty" name:"CurrentTask"`
+
+	// 当前分组全部有权限、状态为 COMPLETED 的 execution 元信息
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tasks []*ComparisonTaskOption `json:"Tasks,omitnil,omitempty" name:"Tasks"`
+}
+
+type ComparisonTaskOption struct {
+	// 执行记录ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 该执行记录所属的逻辑任务ID
+	MainTaskId *string `json:"MainTaskId,omitnil,omitempty" name:"MainTaskId"`
+
+	// 是该 TaskId 中的模型下标，从 0 开始 同一模型在不同 execution 中的下标可以不同，前端必须原样回传，不能跨 execution 复用 与其它接口响应中从 1 开始的 ModelIndex 不是同一口径
+	ModelIndex *int64 `json:"ModelIndex,omitnil,omitempty" name:"ModelIndex"`
+
+	// 该执行记录中这个下标对应的模型身份
+	Model *ComparisonModelIdentity `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// 该执行记录使用的评测模板ID
+	EvaluationTemplateId *string `json:"EvaluationTemplateId,omitnil,omitempty" name:"EvaluationTemplateId"`
+
+	// 评测模板名称快照，查不到时为空，由前端退回展示模板ID
+	EvaluationTemplateName *string `json:"EvaluationTemplateName,omitnil,omitempty" name:"EvaluationTemplateName"`
+
+	// 任务名称
+	TaskName *string `json:"TaskName,omitnil,omitempty" name:"TaskName"`
+
+	// 执行记录结束时间
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// 逻辑任务内的执行序号，从 1 开始
+	ExecutionSeq *int64 `json:"ExecutionSeq,omitnil,omitempty" name:"ExecutionSeq"`
+}
+
+type ComparisonTaskResult struct {
+	// 执行记录ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 该执行记录所属的逻辑任务ID
+	MainTaskId *string `json:"MainTaskId,omitnil,omitempty" name:"MainTaskId"`
+
+	// 该执行记录中的模型下标，从 0 开始，与请求原样对应
+	ModelIndex *int64 `json:"ModelIndex,omitnil,omitempty" name:"ModelIndex"`
+
+	// 该下标对应的模型身份
+	Model *ComparisonModelIdentity `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 按评测项组织的指标结果
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EvaluationSetResults []*ComparisonEvaluationSetResult `json:"EvaluationSetResults,omitnil,omitempty" name:"EvaluationSetResults"`
+}
+
+type ComparisonTaskSelection struct {
+	// 执行记录ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 必须原样使用 Context 为当前 TaskId 返回的值，不能由前端计算或跨 execution 复用 从 0 开始，与其它接口响应中从 1 开始的 ModelIndex 不是同一口径
+	ModelIndex *int64 `json:"ModelIndex,omitnil,omitempty" name:"ModelIndex"`
+
+	// 该模型要查询的评测项与指标范围
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EvaluationSetSelections []*ComparisonEvaluationSetSelection `json:"EvaluationSetSelections,omitnil,omitempty" name:"EvaluationSetSelections"`
+}
+
+type ComparisonTemplateBrief struct {
+	// 评测模板ID
+	EvaluationTemplateId *string `json:"EvaluationTemplateId,omitnil,omitempty" name:"EvaluationTemplateId"`
+
+	// 评测模板名称，取任务创建时的名称快照；模板改名或删除后仍按创建时的名称展示
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+}
+
+type ConcurrencyTestConfig struct {
+	// 测试方式，取值为 `BY_DURATION`（按时间）或 `BY_REQUEST_COUNT`（按请求数量），默认 `BY_DURATION`
+	TestMethod *string `json:"TestMethod,omitnil,omitempty" name:"TestMethod"`
+
+	// 并发数
+	Concurrency []*int64 `json:"Concurrency,omitnil,omitempty" name:"Concurrency"`
+
+	// 上下文上限长度
+	ContextLength *int64 `json:"ContextLength,omitnil,omitempty" name:"ContextLength"`
+
+	// 输入长度（Token 数）
+	InputTokenNumber *int64 `json:"InputTokenNumber,omitnil,omitempty" name:"InputTokenNumber"`
+
+	// 输出长度（Token 数）
+	OutputTokenNumber *int64 `json:"OutputTokenNumber,omitnil,omitempty" name:"OutputTokenNumber"`
+
+	// 评测持续时间（秒），TestMethod 为 `BY_DURATION` 时生效
+	DurationInSeconds *int64 `json:"DurationInSeconds,omitnil,omitempty" name:"DurationInSeconds"`
+
+	// 请求数（与并发数对应），TestMethod 为 `BY_REQUEST_COUNT` 时生效
+	RequestNumber []*int64 `json:"RequestNumber,omitnil,omitempty" name:"RequestNumber"`
+
+	// 预热配置
+	WarmupConfig *WarmupConfig `json:"WarmupConfig,omitnil,omitempty" name:"WarmupConfig"`
+
+	// 终止条件
+	StoppingCondition *EvaluationStoppingCondition `json:"StoppingCondition,omitnil,omitempty" name:"StoppingCondition"`
+
+	// 发送策略，`WAITING` 表示等待 worker 收到响应，`CONTINUOUS` 表示不等待持续发送
+	SendingStrategy *string `json:"SendingStrategy,omitnil,omitempty" name:"SendingStrategy"`
 }
 
 type Container struct {
@@ -400,6 +1173,134 @@ type CosPathInfo struct {
 
 	// <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
 	MountParams *string `json:"MountParams,omitnil,omitempty" name:"MountParams"`
+}
+
+// Predefined struct for user
+type CreateAggregatedMetricConfigRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 聚合指标配置
+	AggregatedMetricConfig *AggregatedMetricConfig `json:"AggregatedMetricConfig,omitnil,omitempty" name:"AggregatedMetricConfig"`
+}
+
+type CreateAggregatedMetricConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 聚合指标配置
+	AggregatedMetricConfig *AggregatedMetricConfig `json:"AggregatedMetricConfig,omitnil,omitempty" name:"AggregatedMetricConfig"`
+}
+
+func (r *CreateAggregatedMetricConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAggregatedMetricConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "AggregatedMetricConfig")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAggregatedMetricConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAggregatedMetricConfigResponseParams struct {
+	// 聚合指标配置ID
+	AggregatedMetricConfigId *string `json:"AggregatedMetricConfigId,omitnil,omitempty" name:"AggregatedMetricConfigId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateAggregatedMetricConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateAggregatedMetricConfigResponseParams `json:"Response"`
+}
+
+func (r *CreateAggregatedMetricConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAggregatedMetricConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateBaselineRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>基线标准</p>
+	Baseline *Baseline `json:"Baseline,omitnil,omitempty" name:"Baseline"`
+}
+
+type CreateBaselineRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>基线标准</p>
+	Baseline *Baseline `json:"Baseline,omitnil,omitempty" name:"Baseline"`
+}
+
+func (r *CreateBaselineRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateBaselineRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Baseline")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateBaselineRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateBaselineResponseParams struct {
+	// <p>基线标准ID</p>
+	BaselineId *string `json:"BaselineId,omitnil,omitempty" name:"BaselineId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateBaselineResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateBaselineResponseParams `json:"Response"`
+}
+
+func (r *CreateBaselineResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateBaselineResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -661,6 +1562,415 @@ func (r *CreateDatasetResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateDatasetResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationCustomSpecRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务配置
+	CustomSpec *EvaluationCustomSpec `json:"CustomSpec,omitnil,omitempty" name:"CustomSpec"`
+}
+
+type CreateEvaluationCustomSpecRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务配置
+	CustomSpec *EvaluationCustomSpec `json:"CustomSpec,omitnil,omitempty" name:"CustomSpec"`
+}
+
+func (r *CreateEvaluationCustomSpecRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationCustomSpecRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "CustomSpec")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateEvaluationCustomSpecRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationCustomSpecResponseParams struct {
+	// 用户任务配置ID
+	SpecId *string `json:"SpecId,omitnil,omitempty" name:"SpecId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateEvaluationCustomSpecResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateEvaluationCustomSpecResponseParams `json:"Response"`
+}
+
+func (r *CreateEvaluationCustomSpecResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationCustomSpecResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationDatasetMetricsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// ID指标和数据集
+	DatasetMetricsId *string `json:"DatasetMetricsId,omitnil,omitempty" name:"DatasetMetricsId"`
+
+	// 该数据集包含的指标配置
+	UserMetrics []*EvaluationMetricConfig `json:"UserMetrics,omitnil,omitempty" name:"UserMetrics"`
+}
+
+type CreateEvaluationDatasetMetricsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// ID指标和数据集
+	DatasetMetricsId *string `json:"DatasetMetricsId,omitnil,omitempty" name:"DatasetMetricsId"`
+
+	// 该数据集包含的指标配置
+	UserMetrics []*EvaluationMetricConfig `json:"UserMetrics,omitnil,omitempty" name:"UserMetrics"`
+}
+
+func (r *CreateEvaluationDatasetMetricsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationDatasetMetricsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "DatasetMetricsId")
+	delete(f, "UserMetrics")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateEvaluationDatasetMetricsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationDatasetMetricsResponseParams struct {
+	// 该数据集-指标配置的ID
+	DatasetMetricsId *string `json:"DatasetMetricsId,omitnil,omitempty" name:"DatasetMetricsId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateEvaluationDatasetMetricsResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateEvaluationDatasetMetricsResponseParams `json:"Response"`
+}
+
+func (r *CreateEvaluationDatasetMetricsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationDatasetMetricsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationJudgeTemplateRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 模板名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 模板内容
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// 模板类型，包含前处理、后处理与打分三种类型
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
+}
+
+type CreateEvaluationJudgeTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 模板名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 模板内容
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// 模板类型，包含前处理、后处理与打分三种类型
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
+}
+
+func (r *CreateEvaluationJudgeTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationJudgeTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Name")
+	delete(f, "Content")
+	delete(f, "NodeType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateEvaluationJudgeTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationJudgeTemplateResponseParams struct {
+	// 打分模板ID
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateEvaluationJudgeTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateEvaluationJudgeTemplateResponseParams `json:"Response"`
+}
+
+func (r *CreateEvaluationJudgeTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationJudgeTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationModelInfoRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 供应商及其下的模型列表；ModelInfoList 至少一个元素
+	Supplier *Supplier `json:"Supplier,omitnil,omitempty" name:"Supplier"`
+}
+
+type CreateEvaluationModelInfoRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 供应商及其下的模型列表；ModelInfoList 至少一个元素
+	Supplier *Supplier `json:"Supplier,omitnil,omitempty" name:"Supplier"`
+}
+
+func (r *CreateEvaluationModelInfoRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationModelInfoRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Supplier")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateEvaluationModelInfoRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationModelInfoResponseParams struct {
+	// 新建的供应商 ID
+	SupplierId *string `json:"SupplierId,omitnil,omitempty" name:"SupplierId"`
+
+	// 新建的模型 ID 列表，顺序与请求的 ModelInfoList 一致
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModelInfoIds []*string `json:"ModelInfoIds,omitnil,omitempty" name:"ModelInfoIds"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateEvaluationModelInfoResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateEvaluationModelInfoResponseParams `json:"Response"`
+}
+
+func (r *CreateEvaluationModelInfoResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationModelInfoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationSetRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测项</p>
+	EvaluationSet *EvaluationSet `json:"EvaluationSet,omitnil,omitempty" name:"EvaluationSet"`
+}
+
+type CreateEvaluationSetRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测项</p>
+	EvaluationSet *EvaluationSet `json:"EvaluationSet,omitnil,omitempty" name:"EvaluationSet"`
+}
+
+func (r *CreateEvaluationSetRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationSetRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "EvaluationSet")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateEvaluationSetRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationSetResponseParams struct {
+	// <p>评测项ID</p>
+	EvaluationSetId *string `json:"EvaluationSetId,omitnil,omitempty" name:"EvaluationSetId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateEvaluationSetResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateEvaluationSetResponseParams `json:"Response"`
+}
+
+func (r *CreateEvaluationSetResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationSetResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationTemplateRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测模板</p>
+	EvaluationTemplate *EvaluationTemplate `json:"EvaluationTemplate,omitnil,omitempty" name:"EvaluationTemplate"`
+}
+
+type CreateEvaluationTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测模板</p>
+	EvaluationTemplate *EvaluationTemplate `json:"EvaluationTemplate,omitnil,omitempty" name:"EvaluationTemplate"`
+}
+
+func (r *CreateEvaluationTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "EvaluationTemplate")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateEvaluationTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEvaluationTemplateResponseParams struct {
+	// <p>评测模板ID</p>
+	EvaluationTemplateId *string `json:"EvaluationTemplateId,omitnil,omitempty" name:"EvaluationTemplateId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateEvaluationTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateEvaluationTemplateResponseParams `json:"Response"`
+}
+
+func (r *CreateEvaluationTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEvaluationTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -1670,6 +2980,359 @@ func (r *CreateNotebookResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateObjectiveEvaluationDraftRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID（如果是基于已创建的草稿进行编辑，保存时需要填写TaskId）
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 用户创建草稿时需要提供名称，以重名校验
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 草稿内容，完全由前端解析、控制的字符串，后端不作修改
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// 标签
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+}
+
+type CreateObjectiveEvaluationDraftRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID（如果是基于已创建的草稿进行编辑，保存时需要填写TaskId）
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 用户创建草稿时需要提供名称，以重名校验
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 草稿内容，完全由前端解析、控制的字符串，后端不作修改
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// 标签
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+}
+
+func (r *CreateObjectiveEvaluationDraftRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateObjectiveEvaluationDraftRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "Name")
+	delete(f, "Content")
+	delete(f, "Tags")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateObjectiveEvaluationDraftRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateObjectiveEvaluationDraftResponseParams struct {
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateObjectiveEvaluationDraftResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateObjectiveEvaluationDraftResponseParams `json:"Response"`
+}
+
+func (r *CreateObjectiveEvaluationDraftResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateObjectiveEvaluationDraftResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateObjectiveEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>模型配置</p>
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// <p>描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>创建来源</p>
+	CreateSource *string `json:"CreateSource,omitnil,omitempty" name:"CreateSource"`
+
+	// <p>计费</p>
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// <p>资源</p>
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// <p>预付费资源</p>
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// <p>资源类型</p>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>资源组名称</p>
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// <p>资源组类型</p>
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// <p>部署类型</p>
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>评测集</p>
+	InputDatasets []*SimpleCFSConfig `json:"InputDatasets,omitnil,omitempty" name:"InputDatasets"`
+
+	// <p>后付费资源信息</p>
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// <p>草稿-&gt;任务需填写</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>评测模式</p>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>自定义评测模式评测集资源</p>
+	JobResource *EvaluationResource `json:"JobResource,omitnil,omitempty" name:"JobResource"`
+
+	// <p>评测模板</p>
+	EvaluationTemplate *EvaluationTemplate `json:"EvaluationTemplate,omitnil,omitempty" name:"EvaluationTemplate"`
+
+	// <p>评测次数</p>
+	Repetition *uint64 `json:"Repetition,omitnil,omitempty" name:"Repetition"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+}
+
+type CreateObjectiveEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>模型配置</p>
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// <p>描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>创建来源</p>
+	CreateSource *string `json:"CreateSource,omitnil,omitempty" name:"CreateSource"`
+
+	// <p>计费</p>
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// <p>资源</p>
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// <p>预付费资源</p>
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// <p>资源类型</p>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>资源组名称</p>
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// <p>资源组类型</p>
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// <p>部署类型</p>
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>评测集</p>
+	InputDatasets []*SimpleCFSConfig `json:"InputDatasets,omitnil,omitempty" name:"InputDatasets"`
+
+	// <p>后付费资源信息</p>
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// <p>草稿-&gt;任务需填写</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>评测模式</p>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>自定义评测模式评测集资源</p>
+	JobResource *EvaluationResource `json:"JobResource,omitnil,omitempty" name:"JobResource"`
+
+	// <p>评测模板</p>
+	EvaluationTemplate *EvaluationTemplate `json:"EvaluationTemplate,omitnil,omitempty" name:"EvaluationTemplate"`
+
+	// <p>评测次数</p>
+	Repetition *uint64 `json:"Repetition,omitnil,omitempty" name:"Repetition"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+}
+
+func (r *CreateObjectiveEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateObjectiveEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Name")
+	delete(f, "Models")
+	delete(f, "Description")
+	delete(f, "CreateSource")
+	delete(f, "ChargeType")
+	delete(f, "ResourceGroupId")
+	delete(f, "Resources")
+	delete(f, "InstanceType")
+	delete(f, "ResourceGroupName")
+	delete(f, "ResourceGroupSWType")
+	delete(f, "DeployType")
+	delete(f, "InstancePerReplicas")
+	delete(f, "Tags")
+	delete(f, "InputDatasets")
+	delete(f, "InstanceTypeAlias")
+	delete(f, "TaskId")
+	delete(f, "Mode")
+	delete(f, "JobResource")
+	delete(f, "EvaluationTemplate")
+	delete(f, "Repetition")
+	delete(f, "ResourceSupplyAttribute")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateObjectiveEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateObjectiveEvaluationResponseParams struct {
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateObjectiveEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateObjectiveEvaluationResponseParams `json:"Response"`
+}
+
+func (r *CreateObjectiveEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateObjectiveEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreatePerformanceEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>性能评测配置</p>
+	PerformanceEvaluation *PerformanceEvaluation `json:"PerformanceEvaluation,omitnil,omitempty" name:"PerformanceEvaluation"`
+}
+
+type CreatePerformanceEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>性能评测配置</p>
+	PerformanceEvaluation *PerformanceEvaluation `json:"PerformanceEvaluation,omitnil,omitempty" name:"PerformanceEvaluation"`
+}
+
+func (r *CreatePerformanceEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreatePerformanceEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "PerformanceEvaluation")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreatePerformanceEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreatePerformanceEvaluationResponseParams struct {
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreatePerformanceEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *CreatePerformanceEvaluationResponseParams `json:"Response"`
+}
+
+func (r *CreatePerformanceEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreatePerformanceEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreatePresignedNotebookUrlRequestParams struct {
 	// Notebook ID
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
@@ -1801,6 +3464,175 @@ func (r *CreateRoleResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateRoleResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateSubjectiveEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>模型配置</p>
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// <p>描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>计费</p>
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// <p>资源</p>
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// <p>预付费资源</p>
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// <p>资源类型</p>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>资源组名称</p>
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// <p>部署类型</p>
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>评测集</p>
+	InputDatasets []*SimpleCFSConfig `json:"InputDatasets,omitnil,omitempty" name:"InputDatasets"`
+
+	// <p>后付费资源信息</p>
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// <p>评测输出配置</p>
+	Output *EvaluationOutput `json:"Output,omitnil,omitempty" name:"Output"`
+
+	// <p>资源组纳管/托管类型</p>
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+}
+
+type CreateSubjectiveEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>模型配置</p>
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// <p>描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>计费</p>
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// <p>资源</p>
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// <p>预付费资源</p>
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// <p>资源类型</p>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>资源组名称</p>
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// <p>部署类型</p>
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>评测集</p>
+	InputDatasets []*SimpleCFSConfig `json:"InputDatasets,omitnil,omitempty" name:"InputDatasets"`
+
+	// <p>后付费资源信息</p>
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// <p>评测输出配置</p>
+	Output *EvaluationOutput `json:"Output,omitnil,omitempty" name:"Output"`
+
+	// <p>资源组纳管/托管类型</p>
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+}
+
+func (r *CreateSubjectiveEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateSubjectiveEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Name")
+	delete(f, "Models")
+	delete(f, "Description")
+	delete(f, "ChargeType")
+	delete(f, "ResourceGroupId")
+	delete(f, "Resources")
+	delete(f, "InstanceType")
+	delete(f, "ResourceGroupName")
+	delete(f, "DeployType")
+	delete(f, "InstancePerReplicas")
+	delete(f, "Tags")
+	delete(f, "InputDatasets")
+	delete(f, "InstanceTypeAlias")
+	delete(f, "Output")
+	delete(f, "ResourceGroupSWType")
+	delete(f, "ResourceSupplyAttribute")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateSubjectiveEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateSubjectiveEvaluationResponseParams struct {
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateSubjectiveEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateSubjectiveEvaluationResponseParams `json:"Response"`
+}
+
+func (r *CreateSubjectiveEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateSubjectiveEvaluationResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -2341,6 +4173,20 @@ type CronScaleJob struct {
 	ExcludeDates []*string `json:"ExcludeDates,omitnil,omitempty" name:"ExcludeDates"`
 }
 
+type CrossAccountConfig struct {
+	// 跨账号拉取时，被拉取日志所属账号的主账号 Uin
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// 跨账号拉取时使用的角色名称
+	RoleName *string `json:"RoleName,omitnil,omitempty" name:"RoleName"`
+
+	// 角色 ARN
+	RoleArn *string `json:"RoleArn,omitnil,omitempty" name:"RoleArn"`
+
+	// 外部 ID
+	ExternalId *string `json:"ExternalId,omitnil,omitempty" name:"ExternalId"`
+}
+
 type CrossTenantENIInfo struct {
 	// Pod IP
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -2753,6 +4599,37 @@ type DatasetInfo struct {
 	IsCfsUpdated *bool `json:"IsCfsUpdated,omitnil,omitempty" name:"IsCfsUpdated"`
 }
 
+type DatasetNameWithDatasetMetricsId struct {
+	// 数据集名称
+	DatasetName *string `json:"DatasetName,omitnil,omitempty" name:"DatasetName"`
+
+	// 指标配置ID
+	DatasetMetricsId *string `json:"DatasetMetricsId,omitnil,omitempty" name:"DatasetMetricsId"`
+}
+
+type DatasetProgress struct {
+	// 数据集配置
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasetCFSConfig *SimpleCFSConfig `json:"DatasetCFSConfig,omitnil,omitempty" name:"DatasetCFSConfig"`
+
+	// 已标注数量
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ScoredCount *uint64 `json:"ScoredCount,omitnil,omitempty" name:"ScoredCount"`
+
+	// 总数
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+}
+
+type DatasetWithResults struct {
+	// 评测集路径信息
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasetCFSConfig *SimpleCFSConfig `json:"DatasetCFSConfig,omitnil,omitempty" name:"DatasetCFSConfig"`
+
+	// 评测输出配置
+	Outputs []*EvaluationOutput `json:"Outputs,omitnil,omitempty" name:"Outputs"`
+}
+
 type DefaultInnerCallInfo struct {
 	// 可以进行调用的VPC-ID
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -2767,6 +4644,128 @@ type DefaultNginxGatewayCallInfo struct {
 	// host
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+}
+
+// Predefined struct for user
+type DeleteAggregatedMetricConfigRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 聚合指标配置ID
+	AggregatedMetricConfigId *string `json:"AggregatedMetricConfigId,omitnil,omitempty" name:"AggregatedMetricConfigId"`
+}
+
+type DeleteAggregatedMetricConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 聚合指标配置ID
+	AggregatedMetricConfigId *string `json:"AggregatedMetricConfigId,omitnil,omitempty" name:"AggregatedMetricConfigId"`
+}
+
+func (r *DeleteAggregatedMetricConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteAggregatedMetricConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "AggregatedMetricConfigId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteAggregatedMetricConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteAggregatedMetricConfigResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteAggregatedMetricConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteAggregatedMetricConfigResponseParams `json:"Response"`
+}
+
+func (r *DeleteAggregatedMetricConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteAggregatedMetricConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteBaselineRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>基线标准ID</p>
+	BaselineId *string `json:"BaselineId,omitnil,omitempty" name:"BaselineId"`
+}
+
+type DeleteBaselineRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>基线标准ID</p>
+	BaselineId *string `json:"BaselineId,omitnil,omitempty" name:"BaselineId"`
+}
+
+func (r *DeleteBaselineRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteBaselineRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "BaselineId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteBaselineRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteBaselineResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteBaselineResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteBaselineResponseParams `json:"Response"`
+}
+
+func (r *DeleteBaselineResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteBaselineResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -2898,6 +4897,311 @@ func (r *DeleteDatasetResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteDatasetResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEvaluationCustomSpecRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务配置ID
+	SpecId *string `json:"SpecId,omitnil,omitempty" name:"SpecId"`
+}
+
+type DeleteEvaluationCustomSpecRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务配置ID
+	SpecId *string `json:"SpecId,omitnil,omitempty" name:"SpecId"`
+}
+
+func (r *DeleteEvaluationCustomSpecRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEvaluationCustomSpecRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "SpecId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteEvaluationCustomSpecRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEvaluationCustomSpecResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteEvaluationCustomSpecResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteEvaluationCustomSpecResponseParams `json:"Response"`
+}
+
+func (r *DeleteEvaluationCustomSpecResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEvaluationCustomSpecResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEvaluationJudgeTemplateRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 打分模板ID
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+type DeleteEvaluationJudgeTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 打分模板ID
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+func (r *DeleteEvaluationJudgeTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEvaluationJudgeTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteEvaluationJudgeTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEvaluationJudgeTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteEvaluationJudgeTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteEvaluationJudgeTemplateResponseParams `json:"Response"`
+}
+
+func (r *DeleteEvaluationJudgeTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEvaluationJudgeTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEvaluationModelInfoRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 待删除的供应商 ID；其下所属模型一并删除
+	SupplierId *string `json:"SupplierId,omitnil,omitempty" name:"SupplierId"`
+}
+
+type DeleteEvaluationModelInfoRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 待删除的供应商 ID；其下所属模型一并删除
+	SupplierId *string `json:"SupplierId,omitnil,omitempty" name:"SupplierId"`
+}
+
+func (r *DeleteEvaluationModelInfoRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEvaluationModelInfoRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "SupplierId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteEvaluationModelInfoRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEvaluationModelInfoResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteEvaluationModelInfoResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteEvaluationModelInfoResponseParams `json:"Response"`
+}
+
+func (r *DeleteEvaluationModelInfoResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEvaluationModelInfoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEvaluationSetRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测项ID</p>
+	EvaluationSetId *string `json:"EvaluationSetId,omitnil,omitempty" name:"EvaluationSetId"`
+}
+
+type DeleteEvaluationSetRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测项ID</p>
+	EvaluationSetId *string `json:"EvaluationSetId,omitnil,omitempty" name:"EvaluationSetId"`
+}
+
+func (r *DeleteEvaluationSetRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEvaluationSetRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "EvaluationSetId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteEvaluationSetRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEvaluationSetResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteEvaluationSetResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteEvaluationSetResponseParams `json:"Response"`
+}
+
+func (r *DeleteEvaluationSetResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEvaluationSetResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEvaluationTemplateRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测模板ID</p>
+	EvaluationTemplateId *string `json:"EvaluationTemplateId,omitnil,omitempty" name:"EvaluationTemplateId"`
+}
+
+type DeleteEvaluationTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测模板ID</p>
+	EvaluationTemplateId *string `json:"EvaluationTemplateId,omitnil,omitempty" name:"EvaluationTemplateId"`
+}
+
+func (r *DeleteEvaluationTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEvaluationTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "EvaluationTemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteEvaluationTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEvaluationTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteEvaluationTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteEvaluationTemplateResponseParams `json:"Response"`
+}
+
+func (r *DeleteEvaluationTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEvaluationTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -3291,6 +5595,128 @@ func (r *DeleteNotebookResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DeleteObjectiveEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DeleteObjectiveEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DeleteObjectiveEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteObjectiveEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteObjectiveEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteObjectiveEvaluationResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteObjectiveEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteObjectiveEvaluationResponseParams `json:"Response"`
+}
+
+func (r *DeleteObjectiveEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteObjectiveEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeletePerformanceEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DeletePerformanceEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DeletePerformanceEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeletePerformanceEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeletePerformanceEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeletePerformanceEvaluationResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeletePerformanceEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *DeletePerformanceEvaluationResponseParams `json:"Response"`
+}
+
+func (r *DeletePerformanceEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeletePerformanceEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteRoleRequestParams struct {
 	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
 	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
@@ -3348,6 +5774,67 @@ func (r *DeleteRoleResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteRoleResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteSubjectiveEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DeleteSubjectiveEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DeleteSubjectiveEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteSubjectiveEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteSubjectiveEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteSubjectiveEvaluationResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteSubjectiveEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteSubjectiveEvaluationResponseParams `json:"Response"`
+}
+
+func (r *DeleteSubjectiveEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteSubjectiveEvaluationResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -3556,6 +6043,128 @@ func (r *DeleteTrainingTaskResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DeleteUploadedAggregatedMetricsFileRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 已上传的文件
+	File *EvaluationFile `json:"File,omitnil,omitempty" name:"File"`
+}
+
+type DeleteUploadedAggregatedMetricsFileRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 已上传的文件
+	File *EvaluationFile `json:"File,omitnil,omitempty" name:"File"`
+}
+
+func (r *DeleteUploadedAggregatedMetricsFileRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteUploadedAggregatedMetricsFileRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "File")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteUploadedAggregatedMetricsFileRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteUploadedAggregatedMetricsFileResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteUploadedAggregatedMetricsFileResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteUploadedAggregatedMetricsFileResponseParams `json:"Response"`
+}
+
+func (r *DeleteUploadedAggregatedMetricsFileResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteUploadedAggregatedMetricsFileResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteUploadedDatasetMetricsFileRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 已上传的文件
+	File *EvaluationFile `json:"File,omitnil,omitempty" name:"File"`
+}
+
+type DeleteUploadedDatasetMetricsFileRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 已上传的文件
+	File *EvaluationFile `json:"File,omitnil,omitempty" name:"File"`
+}
+
+func (r *DeleteUploadedDatasetMetricsFileRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteUploadedDatasetMetricsFileRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "File")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteUploadedDatasetMetricsFileRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteUploadedDatasetMetricsFileResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteUploadedDatasetMetricsFileResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteUploadedDatasetMetricsFileResponseParams `json:"Response"`
+}
+
+func (r *DeleteUploadedDatasetMetricsFileResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteUploadedDatasetMetricsFileResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeAccessRulesRequestParams struct {
 	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
 	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
@@ -3621,6 +6230,197 @@ func (r *DescribeAccessRulesResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeAccessRulesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAggregatedMetricConfigsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type DescribeAggregatedMetricConfigsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+func (r *DescribeAggregatedMetricConfigsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAggregatedMetricConfigsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAggregatedMetricConfigsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAggregatedMetricConfigsResponseParams struct {
+	// 聚合指标配置
+	AggregatedMetricConfigs []*AggregatedMetricConfig `json:"AggregatedMetricConfigs,omitnil,omitempty" name:"AggregatedMetricConfigs"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAggregatedMetricConfigsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAggregatedMetricConfigsResponseParams `json:"Response"`
+}
+
+func (r *DescribeAggregatedMetricConfigsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAggregatedMetricConfigsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAggregatedMetricsFilesCredentialRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type DescribeAggregatedMetricsFilesCredentialRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+func (r *DescribeAggregatedMetricsFilesCredentialRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAggregatedMetricsFilesCredentialRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAggregatedMetricsFilesCredentialRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAggregatedMetricsFilesCredentialResponseParams struct {
+	// 临时COS目录
+	TempFolder *string `json:"TempFolder,omitnil,omitempty" name:"TempFolder"`
+
+	// 临时COS桶
+	TempBucket *string `json:"TempBucket,omitnil,omitempty" name:"TempBucket"`
+
+	// 临时COS凭证
+	TempCosCredential *EvaluationCOSCredential `json:"TempCosCredential,omitnil,omitempty" name:"TempCosCredential"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAggregatedMetricsFilesCredentialResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAggregatedMetricsFilesCredentialResponseParams `json:"Response"`
+}
+
+func (r *DescribeAggregatedMetricsFilesCredentialResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAggregatedMetricsFilesCredentialResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAggregatedMetricsOutputFileRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 聚合指标对比结果内容
+	CSVContent *string `json:"CSVContent,omitnil,omitempty" name:"CSVContent"`
+
+	// 对比结果文件名称
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+}
+
+type DescribeAggregatedMetricsOutputFileRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 聚合指标对比结果内容
+	CSVContent *string `json:"CSVContent,omitnil,omitempty" name:"CSVContent"`
+
+	// 对比结果文件名称
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+}
+
+func (r *DescribeAggregatedMetricsOutputFileRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAggregatedMetricsOutputFileRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "CSVContent")
+	delete(f, "FileName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAggregatedMetricsOutputFileRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAggregatedMetricsOutputFileResponseParams struct {
+	// 聚合指标对比结果下载链接
+	DownloadURL *string `json:"DownloadURL,omitnil,omitempty" name:"DownloadURL"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAggregatedMetricsOutputFileResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAggregatedMetricsOutputFileResponseParams `json:"Response"`
+}
+
+func (r *DescribeAggregatedMetricsOutputFileResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAggregatedMetricsOutputFileResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -3724,6 +6524,239 @@ func (r *DescribeAnnotatedTaskListResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeAnnotatedTaskListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBaselineComparisonDataRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 已选基线；必须全部存在、全部有读取权限且类别都是 QUALITY 或 EFFICIENCY 【后端校验】任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
+	BaselineIds []*string `json:"BaselineIds,omitnil,omitempty" name:"BaselineIds"`
+}
+
+type DescribeBaselineComparisonDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 已选基线；必须全部存在、全部有读取权限且类别都是 QUALITY 或 EFFICIENCY 【后端校验】任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
+	BaselineIds []*string `json:"BaselineIds,omitnil,omitempty" name:"BaselineIds"`
+}
+
+func (r *DescribeBaselineComparisonDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBaselineComparisonDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "BaselineIds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeBaselineComparisonDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBaselineComparisonDataResponseParams struct {
+	// 按评测类型分组返回，QUALITY 在前、EFFICIENCY 在后，组内共同评测集置顶
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EvaluationSets []*BaselineComparisonEvaluationSetOption `json:"EvaluationSets,omitnil,omitempty" name:"EvaluationSets"`
+
+	// 全部已选基线在上述评测集和指标上的原始值 雷达图、柱状图、基准模型差值和效果聚合指标由前端计算，后端不保存选择
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetricPoints []*ComparisonMetricPoint `json:"MetricPoints,omitnil,omitempty" name:"MetricPoints"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeBaselineComparisonDataResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeBaselineComparisonDataResponseParams `json:"Response"`
+}
+
+func (r *DescribeBaselineComparisonDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBaselineComparisonDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBaselineComparisonOverviewRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// Filter.Name 仅支持 ModelName
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+}
+
+type DescribeBaselineComparisonOverviewRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// Filter.Name 仅支持 ModelName
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+}
+
+func (r *DescribeBaselineComparisonOverviewRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBaselineComparisonOverviewRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Filters")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeBaselineComparisonOverviewRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBaselineComparisonOverviewResponseParams struct {
+	// 去重后的模型身份数
+	ModelCount *int64 `json:"ModelCount,omitnil,omitempty" name:"ModelCount"`
+
+	// 可对比基线数
+	BaselineCount *int64 `json:"BaselineCount,omitnil,omitempty" name:"BaselineCount"`
+
+	// 去重后的评测集键数
+	EvaluationSetCount *int64 `json:"EvaluationSetCount,omitnil,omitempty" name:"EvaluationSetCount"`
+
+	// 去重后的评测集键加指标名组合数，同名指标分属不同评测集时分别计数
+	MetricCount *int64 `json:"MetricCount,omitnil,omitempty" name:"MetricCount"`
+
+	// 按模型身份聚合的基线摘要，按模型名称、供应商、版本、卡型升序
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Models []*BaselineComparisonModelSummary `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeBaselineComparisonOverviewResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeBaselineComparisonOverviewResponseParams `json:"Response"`
+}
+
+func (r *DescribeBaselineComparisonOverviewResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBaselineComparisonOverviewResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBaselineListRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>筛选条件</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>偏移量</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每次请求的量</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeBaselineListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>筛选条件</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>偏移量</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每次请求的量</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeBaselineListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBaselineListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeBaselineListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBaselineListResponseParams struct {
+	// <p>总量</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>基线标准列表</p>
+	BaselineList []*Baseline `json:"BaselineList,omitnil,omitempty" name:"BaselineList"`
+
+	// <p>供应商列表</p>
+	SupplierList []*string `json:"SupplierList,omitnil,omitempty" name:"SupplierList"`
+
+	// <p>模型名称列表</p>
+	ModelNameList []*string `json:"ModelNameList,omitnil,omitempty" name:"ModelNameList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeBaselineListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeBaselineListResponseParams `json:"Response"`
+}
+
+func (r *DescribeBaselineListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBaselineListResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -4274,6 +7307,678 @@ func (r *DescribeBuildInImagesResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeComparisonResultsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 指定用户选了哪些客观评测任务
+	ObjectiveEvaluationIds []*string `json:"ObjectiveEvaluationIds,omitnil,omitempty" name:"ObjectiveEvaluationIds"`
+
+	// 指定用户选了哪些主观评测任务
+	SubjectiveEvaluationIds []*string `json:"SubjectiveEvaluationIds,omitnil,omitempty" name:"SubjectiveEvaluationIds"`
+
+	// 指定客观评测选了哪些开源数据集
+	EvaluationSuites []*string `json:"EvaluationSuites,omitnil,omitempty" name:"EvaluationSuites"`
+
+	// 指定主观评测选了哪些评测集
+	SubjectiveDatasets []*SimpleCFSConfig `json:"SubjectiveDatasets,omitnil,omitempty" name:"SubjectiveDatasets"`
+
+	// 指定客观评测选了哪些模型
+	ModelsForObjevals []*WhichModel `json:"ModelsForObjevals,omitnil,omitempty" name:"ModelsForObjevals"`
+
+	// 指定主观评测选了哪些模型
+	ModelsForSubevals []*WhichModel `json:"ModelsForSubevals,omitnil,omitempty" name:"ModelsForSubevals"`
+
+	// 是否重置
+	Reset *bool `json:"Reset,omitnil,omitempty" name:"Reset"`
+}
+
+type DescribeComparisonResultsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 指定用户选了哪些客观评测任务
+	ObjectiveEvaluationIds []*string `json:"ObjectiveEvaluationIds,omitnil,omitempty" name:"ObjectiveEvaluationIds"`
+
+	// 指定用户选了哪些主观评测任务
+	SubjectiveEvaluationIds []*string `json:"SubjectiveEvaluationIds,omitnil,omitempty" name:"SubjectiveEvaluationIds"`
+
+	// 指定客观评测选了哪些开源数据集
+	EvaluationSuites []*string `json:"EvaluationSuites,omitnil,omitempty" name:"EvaluationSuites"`
+
+	// 指定主观评测选了哪些评测集
+	SubjectiveDatasets []*SimpleCFSConfig `json:"SubjectiveDatasets,omitnil,omitempty" name:"SubjectiveDatasets"`
+
+	// 指定客观评测选了哪些模型
+	ModelsForObjevals []*WhichModel `json:"ModelsForObjevals,omitnil,omitempty" name:"ModelsForObjevals"`
+
+	// 指定主观评测选了哪些模型
+	ModelsForSubevals []*WhichModel `json:"ModelsForSubevals,omitnil,omitempty" name:"ModelsForSubevals"`
+
+	// 是否重置
+	Reset *bool `json:"Reset,omitnil,omitempty" name:"Reset"`
+}
+
+func (r *DescribeComparisonResultsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeComparisonResultsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "ObjectiveEvaluationIds")
+	delete(f, "SubjectiveEvaluationIds")
+	delete(f, "EvaluationSuites")
+	delete(f, "SubjectiveDatasets")
+	delete(f, "ModelsForObjevals")
+	delete(f, "ModelsForSubevals")
+	delete(f, "Reset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeComparisonResultsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeComparisonResultsResponseParams struct {
+	// 客观评测对比结果
+	ObjevalCompResults []*ObjevalCompResult `json:"ObjevalCompResults,omitnil,omitempty" name:"ObjevalCompResults"`
+
+	// 主观评测对比结果
+	SubevalCompResults []*SubevalCompResult `json:"SubevalCompResults,omitnil,omitempty" name:"SubevalCompResults"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeComparisonResultsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeComparisonResultsResponseParams `json:"Response"`
+}
+
+func (r *DescribeComparisonResultsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeComparisonResultsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeComparisonsOutputsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 指定用户选了哪些客观评测任务
+	ObjectiveEvaluationIds []*string `json:"ObjectiveEvaluationIds,omitnil,omitempty" name:"ObjectiveEvaluationIds"`
+
+	// 指定用户选了哪些主观评测任务
+	SubjectiveEvaluationIds []*string `json:"SubjectiveEvaluationIds,omitnil,omitempty" name:"SubjectiveEvaluationIds"`
+
+	// 指定客观评测选了哪些开源数据集
+	EvaluationSuites []*string `json:"EvaluationSuites,omitnil,omitempty" name:"EvaluationSuites"`
+
+	// 指定主观评测选了哪些评测集
+	SubjectiveDatasets []*SimpleCFSConfig `json:"SubjectiveDatasets,omitnil,omitempty" name:"SubjectiveDatasets"`
+
+	// 指定客观评测选了哪些模型
+	ModelsForObjevals []*WhichModel `json:"ModelsForObjevals,omitnil,omitempty" name:"ModelsForObjevals"`
+
+	// 指定主观评测选了哪些模型
+	ModelsForSubevals []*WhichModel `json:"ModelsForSubevals,omitnil,omitempty" name:"ModelsForSubevals"`
+}
+
+type DescribeComparisonsOutputsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 指定用户选了哪些客观评测任务
+	ObjectiveEvaluationIds []*string `json:"ObjectiveEvaluationIds,omitnil,omitempty" name:"ObjectiveEvaluationIds"`
+
+	// 指定用户选了哪些主观评测任务
+	SubjectiveEvaluationIds []*string `json:"SubjectiveEvaluationIds,omitnil,omitempty" name:"SubjectiveEvaluationIds"`
+
+	// 指定客观评测选了哪些开源数据集
+	EvaluationSuites []*string `json:"EvaluationSuites,omitnil,omitempty" name:"EvaluationSuites"`
+
+	// 指定主观评测选了哪些评测集
+	SubjectiveDatasets []*SimpleCFSConfig `json:"SubjectiveDatasets,omitnil,omitempty" name:"SubjectiveDatasets"`
+
+	// 指定客观评测选了哪些模型
+	ModelsForObjevals []*WhichModel `json:"ModelsForObjevals,omitnil,omitempty" name:"ModelsForObjevals"`
+
+	// 指定主观评测选了哪些模型
+	ModelsForSubevals []*WhichModel `json:"ModelsForSubevals,omitnil,omitempty" name:"ModelsForSubevals"`
+}
+
+func (r *DescribeComparisonsOutputsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeComparisonsOutputsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "ObjectiveEvaluationIds")
+	delete(f, "SubjectiveEvaluationIds")
+	delete(f, "EvaluationSuites")
+	delete(f, "SubjectiveDatasets")
+	delete(f, "ModelsForObjevals")
+	delete(f, "ModelsForSubevals")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeComparisonsOutputsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeComparisonsOutputsResponseParams struct {
+	// 下载链接
+	DownloadURL *string `json:"DownloadURL,omitnil,omitempty" name:"DownloadURL"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeComparisonsOutputsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeComparisonsOutputsResponseParams `json:"Response"`
+}
+
+func (r *DescribeComparisonsOutputsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeComparisonsOutputsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCrossAccountLogHistogramRequestParams struct {
+	// 跨账号 CLS 拉取公共配置
+	Config *UserLogConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// 要查询的日志的起始时间，Unix 时间戳，单位 ms
+	From *int64 `json:"From,omitnil,omitempty" name:"From"`
+
+	// 要查询的日志的结束时间，Unix 时间戳，单位 ms
+	To *int64 `json:"To,omitnil,omitempty" name:"To"`
+
+	// 检索分析语句
+	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
+
+	// 要查询的日志主题 ID
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// 时间间隔，单位 ms，限制 (To-From)/Interval <= 200
+	Interval *int64 `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// 检索语法规则，0:Lucene，1:CQL（默认 0）
+	SyntaxRule *uint64 `json:"SyntaxRule,omitnil,omitempty" name:"SyntaxRule"`
+}
+
+type DescribeCrossAccountLogHistogramRequest struct {
+	*tchttp.BaseRequest
+	
+	// 跨账号 CLS 拉取公共配置
+	Config *UserLogConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// 要查询的日志的起始时间，Unix 时间戳，单位 ms
+	From *int64 `json:"From,omitnil,omitempty" name:"From"`
+
+	// 要查询的日志的结束时间，Unix 时间戳，单位 ms
+	To *int64 `json:"To,omitnil,omitempty" name:"To"`
+
+	// 检索分析语句
+	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
+
+	// 要查询的日志主题 ID
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// 时间间隔，单位 ms，限制 (To-From)/Interval <= 200
+	Interval *int64 `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// 检索语法规则，0:Lucene，1:CQL（默认 0）
+	SyntaxRule *uint64 `json:"SyntaxRule,omitnil,omitempty" name:"SyntaxRule"`
+}
+
+func (r *DescribeCrossAccountLogHistogramRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCrossAccountLogHistogramRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Config")
+	delete(f, "From")
+	delete(f, "To")
+	delete(f, "Query")
+	delete(f, "TopicId")
+	delete(f, "Interval")
+	delete(f, "SyntaxRule")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCrossAccountLogHistogramRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCrossAccountLogHistogramResponseParams struct {
+	// 统计周期，单位 ms
+	Interval *int64 `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// 命中关键字的日志总条数
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 周期内统计结果详情
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HistogramInfos []*ClsHistogramInfo `json:"HistogramInfos,omitnil,omitempty" name:"HistogramInfos"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCrossAccountLogHistogramResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCrossAccountLogHistogramResponseParams `json:"Response"`
+}
+
+func (r *DescribeCrossAccountLogHistogramResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCrossAccountLogHistogramResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCrossAccountLogsRequestParams struct {
+	// 跨账号 CLS 拉取公共配置
+	Config *UserLogConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// 要检索分析的日志的起始时间，Unix 时间戳（毫秒）
+	From *int64 `json:"From,omitnil,omitempty" name:"From"`
+
+	// 要检索分析的日志的结束时间，Unix 时间戳（毫秒）
+	To *int64 `json:"To,omitnil,omitempty" name:"To"`
+
+	// 检索分析语句，最大长度 12KB
+	QueryString *string `json:"QueryString,omitnil,omitempty" name:"QueryString"`
+
+	// 检索语法规则，0:Lucene，1:CQL（默认 1）
+	QuerySyntax *uint64 `json:"QuerySyntax,omitnil,omitempty" name:"QuerySyntax"`
+
+	// 单个日志主题 ID（与 Topics 二选一）
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// 多日志主题列表（与 TopicId 二选一），最大 50 个
+	Topics []*ClsMultiTopicSearchInformation `json:"Topics,omitnil,omitempty" name:"Topics"`
+
+	// 原始日志按时间排序返回，asc/desc，默认 desc
+	Sort *string `json:"Sort,omitnil,omitempty" name:"Sort"`
+
+	// 单次查询返回的原始日志条数，默认 100，最大 1000
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 查询原始日志的偏移量，默认 0
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 透传上次接口返回的 Context 值
+	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
+
+	// 统计分析采样率，默认 1（不采样）
+	SamplingRate *float64 `json:"SamplingRate,omitnil,omitempty" name:"SamplingRate"`
+
+	// true 使用新的检索结果返回方式（AnalysisRecords/Columns）
+	UseNewAnalysis *bool `json:"UseNewAnalysis,omitnil,omitempty" name:"UseNewAnalysis"`
+
+	// 是否高亮符合检索条件的关键词
+	HighLight *bool `json:"HighLight,omitnil,omitempty" name:"HighLight"`
+}
+
+type DescribeCrossAccountLogsRequest struct {
+	*tchttp.BaseRequest
+	
+	// 跨账号 CLS 拉取公共配置
+	Config *UserLogConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// 要检索分析的日志的起始时间，Unix 时间戳（毫秒）
+	From *int64 `json:"From,omitnil,omitempty" name:"From"`
+
+	// 要检索分析的日志的结束时间，Unix 时间戳（毫秒）
+	To *int64 `json:"To,omitnil,omitempty" name:"To"`
+
+	// 检索分析语句，最大长度 12KB
+	QueryString *string `json:"QueryString,omitnil,omitempty" name:"QueryString"`
+
+	// 检索语法规则，0:Lucene，1:CQL（默认 1）
+	QuerySyntax *uint64 `json:"QuerySyntax,omitnil,omitempty" name:"QuerySyntax"`
+
+	// 单个日志主题 ID（与 Topics 二选一）
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// 多日志主题列表（与 TopicId 二选一），最大 50 个
+	Topics []*ClsMultiTopicSearchInformation `json:"Topics,omitnil,omitempty" name:"Topics"`
+
+	// 原始日志按时间排序返回，asc/desc，默认 desc
+	Sort *string `json:"Sort,omitnil,omitempty" name:"Sort"`
+
+	// 单次查询返回的原始日志条数，默认 100，最大 1000
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 查询原始日志的偏移量，默认 0
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 透传上次接口返回的 Context 值
+	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
+
+	// 统计分析采样率，默认 1（不采样）
+	SamplingRate *float64 `json:"SamplingRate,omitnil,omitempty" name:"SamplingRate"`
+
+	// true 使用新的检索结果返回方式（AnalysisRecords/Columns）
+	UseNewAnalysis *bool `json:"UseNewAnalysis,omitnil,omitempty" name:"UseNewAnalysis"`
+
+	// 是否高亮符合检索条件的关键词
+	HighLight *bool `json:"HighLight,omitnil,omitempty" name:"HighLight"`
+}
+
+func (r *DescribeCrossAccountLogsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCrossAccountLogsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Config")
+	delete(f, "From")
+	delete(f, "To")
+	delete(f, "QueryString")
+	delete(f, "QuerySyntax")
+	delete(f, "TopicId")
+	delete(f, "Topics")
+	delete(f, "Sort")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	delete(f, "Context")
+	delete(f, "SamplingRate")
+	delete(f, "UseNewAnalysis")
+	delete(f, "HighLight")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCrossAccountLogsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCrossAccountLogsResponseParams struct {
+	// 透传本次接口返回的 Context 值
+	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
+
+	// 符合检索条件的日志是否已全部返回
+	ListOver *bool `json:"ListOver,omitnil,omitempty" name:"ListOver"`
+
+	// 返回的是否为统计分析（SQL）结果
+	Analysis *bool `json:"Analysis,omitnil,omitempty" name:"Analysis"`
+
+	// 匹配检索条件的原始日志
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Results []*ClsLogInfo `json:"Results,omitnil,omitempty" name:"Results"`
+
+	// 日志统计分析结果的列名（UseNewAnalysis 为 false 时生效）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColNames []*string `json:"ColNames,omitnil,omitempty" name:"ColNames"`
+
+	// 日志统计分析结果（UseNewAnalysis 为 false 时生效）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AnalysisResults []*ClsLogItems `json:"AnalysisResults,omitnil,omitempty" name:"AnalysisResults"`
+
+	// 日志统计分析结果（UseNewAnalysis 为 true 时生效）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AnalysisRecords []*string `json:"AnalysisRecords,omitnil,omitempty" name:"AnalysisRecords"`
+
+	// 日志统计分析结果的列属性（UseNewAnalysis 为 true 时生效）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Columns []*ClsColumn `json:"Columns,omitnil,omitempty" name:"Columns"`
+
+	// 本次统计分析使用的采样率
+	SamplingRate *float64 `json:"SamplingRate,omitnil,omitempty" name:"SamplingRate"`
+
+	// 多日志主题检索时，各日志主题的基本信息
+	Topics *ClsSearchLogTopics `json:"Topics,omitnil,omitempty" name:"Topics"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCrossAccountLogsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCrossAccountLogsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCrossAccountLogsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCrossAccountLogsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCrossAccountLogsetsRequestParams struct {
+	// 跨账号 CLS 拉取公共配置
+	Config *UserLogConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// 过滤条件，支持 logsetName/logsetId/tagKey 等
+	Filters []*ClsFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 分页的偏移量，默认值为 0
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 分页单页的限制数目，默认值为 20，最大值 100
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeCrossAccountLogsetsRequest struct {
+	*tchttp.BaseRequest
+	
+	// 跨账号 CLS 拉取公共配置
+	Config *UserLogConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// 过滤条件，支持 logsetName/logsetId/tagKey 等
+	Filters []*ClsFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 分页的偏移量，默认值为 0
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 分页单页的限制数目，默认值为 20，最大值 100
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeCrossAccountLogsetsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCrossAccountLogsetsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Config")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCrossAccountLogsetsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCrossAccountLogsetsResponseParams struct {
+	// 分页的总数目
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 日志集列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Logsets []*ClsLogsetInfo `json:"Logsets,omitnil,omitempty" name:"Logsets"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCrossAccountLogsetsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCrossAccountLogsetsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCrossAccountLogsetsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCrossAccountLogsetsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCrossAccountTopicsRequestParams struct {
+	// 跨账号 CLS 拉取公共配置
+	Config *UserLogConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// 过滤条件，支持 topicName/logsetName/topicId/logsetId/tagKey 等
+	Filters []*ClsFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 分页的偏移量，默认值为 0
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 分页单页限制数目，默认值为 20，最大值 100
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 控制 Filters 相关字段是否精确匹配
+	PreciseSearch *uint64 `json:"PreciseSearch,omitnil,omitempty" name:"PreciseSearch"`
+
+	// 主题类型，0:日志主题（默认），1:指标主题
+	BizType *uint64 `json:"BizType,omitnil,omitempty" name:"BizType"`
+}
+
+type DescribeCrossAccountTopicsRequest struct {
+	*tchttp.BaseRequest
+	
+	// 跨账号 CLS 拉取公共配置
+	Config *UserLogConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// 过滤条件，支持 topicName/logsetName/topicId/logsetId/tagKey 等
+	Filters []*ClsFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 分页的偏移量，默认值为 0
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 分页单页限制数目，默认值为 20，最大值 100
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 控制 Filters 相关字段是否精确匹配
+	PreciseSearch *uint64 `json:"PreciseSearch,omitnil,omitempty" name:"PreciseSearch"`
+
+	// 主题类型，0:日志主题（默认），1:指标主题
+	BizType *uint64 `json:"BizType,omitnil,omitempty" name:"BizType"`
+}
+
+func (r *DescribeCrossAccountTopicsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCrossAccountTopicsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Config")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "PreciseSearch")
+	delete(f, "BizType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCrossAccountTopicsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCrossAccountTopicsResponseParams struct {
+	// 主题列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Topics []*ClsTopicInfo `json:"Topics,omitnil,omitempty" name:"Topics"`
+
+	// 总数目
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCrossAccountTopicsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCrossAccountTopicsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCrossAccountTopicsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCrossAccountTopicsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeDataSourceRequestParams struct {
 	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
 	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
@@ -4440,6 +8145,69 @@ func (r *DescribeDataSourcesResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeDatasetMetricsFilesCredentialRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type DescribeDatasetMetricsFilesCredentialRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+func (r *DescribeDatasetMetricsFilesCredentialRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatasetMetricsFilesCredentialRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDatasetMetricsFilesCredentialRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDatasetMetricsFilesCredentialResponseParams struct {
+	// 临时COS目录
+	TempFolder *string `json:"TempFolder,omitnil,omitempty" name:"TempFolder"`
+
+	// 临时COS桶
+	TempBucket *string `json:"TempBucket,omitnil,omitempty" name:"TempBucket"`
+
+	// 临时COS凭证
+	TempCosCredential *EvaluationCOSCredential `json:"TempCosCredential,omitnil,omitempty" name:"TempCosCredential"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDatasetMetricsFilesCredentialResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDatasetMetricsFilesCredentialResponseParams `json:"Response"`
+}
+
+func (r *DescribeDatasetMetricsFilesCredentialResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatasetMetricsFilesCredentialResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeDatasetsRequestParams struct {
 	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
 	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
@@ -4568,6 +8336,1372 @@ func (r *DescribeDatasetsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeDatasetsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationBuiltInDatasetsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type DescribeEvaluationBuiltInDatasetsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+func (r *DescribeEvaluationBuiltInDatasetsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationBuiltInDatasetsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationBuiltInDatasetsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationBuiltInDatasetsResponseParams struct {
+	// <p>内置的客观评测集</p>
+	ObjevalEntries []*EvaluationDatasetCategoryEntry `json:"ObjevalEntries,omitnil,omitempty" name:"ObjevalEntries"`
+
+	// <p>内置性能评测集配置</p>
+	BuiltInEvaluationDatasetList []*BuiltInEvaluationDataset `json:"BuiltInEvaluationDatasetList,omitnil,omitempty" name:"BuiltInEvaluationDatasetList"`
+
+	// <p>性能评测配置</p>
+	PerformanceEvaluationConfigList []*PerformanceEvaluationConfig `json:"PerformanceEvaluationConfigList,omitnil,omitempty" name:"PerformanceEvaluationConfigList"`
+
+	// <p>性能评测指标组</p>
+	PerformanceEvaluationMetricGroupList []*PerformanceEvaluationMetricGroup `json:"PerformanceEvaluationMetricGroupList,omitnil,omitempty" name:"PerformanceEvaluationMetricGroupList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationBuiltInDatasetsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationBuiltInDatasetsResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationBuiltInDatasetsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationBuiltInDatasetsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationComparisonContextRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 初始化模式使用；与 ModelTemplateSelections 必须且只能填写一个
+	Models []*ComparisonModelIdentity `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// 显式模板模式使用；与 Models 必须且只能填写一个
+	ModelTemplateSelections []*ComparisonModelTemplateSelection `json:"ModelTemplateSelections,omitnil,omitempty" name:"ModelTemplateSelections"`
+
+	// 可选；未指定的分组使用最新 completed execution
+	CurrentTasks []*ComparisonCurrentTaskSelection `json:"CurrentTasks,omitnil,omitempty" name:"CurrentTasks"`
+}
+
+type DescribeEvaluationComparisonContextRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 初始化模式使用；与 ModelTemplateSelections 必须且只能填写一个
+	Models []*ComparisonModelIdentity `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// 显式模板模式使用；与 Models 必须且只能填写一个
+	ModelTemplateSelections []*ComparisonModelTemplateSelection `json:"ModelTemplateSelections,omitnil,omitempty" name:"ModelTemplateSelections"`
+
+	// 可选；未指定的分组使用最新 completed execution
+	CurrentTasks []*ComparisonCurrentTaskSelection `json:"CurrentTasks,omitnil,omitempty" name:"CurrentTasks"`
+}
+
+func (r *DescribeEvaluationComparisonContextRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationComparisonContextRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Models")
+	delete(f, "ModelTemplateSelections")
+	delete(f, "CurrentTasks")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationComparisonContextRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationComparisonContextResponseParams struct {
+	// 各模型身份关联的评测模板清单
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModelTemplates []*ComparisonModelTemplates `json:"ModelTemplates,omitnil,omitempty" name:"ModelTemplates"`
+
+	// 按模型身份、评测类别和评测模板划分的对比分组
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TaskGroups []*ComparisonTaskGroup `json:"TaskGroups,omitnil,omitempty" name:"TaskGroups"`
+
+	// 评测项选项，只针对各分组的 CurrentTask 计算 按评测类别分组返回，QUALITY 在前、EFFICIENCY 在后，组内共同评测项置顶
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EvaluationSets []*ComparisonEvaluationSetOption `json:"EvaluationSets,omitnil,omitempty" name:"EvaluationSets"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationComparisonContextResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationComparisonContextResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationComparisonContextResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationComparisonContextResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationComparisonModelListRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测、BOTH 为两类都要
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// Filter.Name 支持 ModelName、EvaluationTemplateId；筛选在服务端聚合与分页之前生效， TotalCount 同样是筛选后的总数
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 偏移量，作用于聚合后的模型身份
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 返回数量，作用于聚合后的模型身份
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeEvaluationComparisonModelListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测、BOTH 为两类都要
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// Filter.Name 支持 ModelName、EvaluationTemplateId；筛选在服务端聚合与分页之前生效， TotalCount 同样是筛选后的总数
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 偏移量，作用于聚合后的模型身份
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 返回数量，作用于聚合后的模型身份
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeEvaluationComparisonModelListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationComparisonModelListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Category")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationComparisonModelListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationComparisonModelListResponseParams struct {
+	// 权限范围内的顶部逻辑任务统计，不受当前列表筛选和分页影响
+	Statistics *EvaluationTaskStatistics `json:"Statistics,omitnil,omitempty" name:"Statistics"`
+
+	// 筛选后去重的模型身份总数
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 模型列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Models []*EvaluationComparisonModelSummary `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationComparisonModelListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationComparisonModelListResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationComparisonModelListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationComparisonModelListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationComparisonResultsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 上限 20：性能结果需要按 execution 下载并解压结果文件，无上限会打死接口
+	Selections []*ComparisonTaskSelection `json:"Selections,omitnil,omitempty" name:"Selections"`
+}
+
+type DescribeEvaluationComparisonResultsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 上限 20：性能结果需要按 execution 下载并解压结果文件，无上限会打死接口
+	Selections []*ComparisonTaskSelection `json:"Selections,omitnil,omitempty" name:"Selections"`
+}
+
+func (r *DescribeEvaluationComparisonResultsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationComparisonResultsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Selections")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationComparisonResultsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationComparisonResultsResponseParams struct {
+	// 每个执行记录加模型下标一项
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Results []*ComparisonTaskResult `json:"Results,omitnil,omitempty" name:"Results"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationComparisonResultsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationComparisonResultsResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationComparisonResultsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationComparisonResultsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationCustomSpecListRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 过滤
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 偏移量
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 获取量
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 标签过滤
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+}
+
+type DescribeEvaluationCustomSpecListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 过滤
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 偏移量
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 获取量
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 标签过滤
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+}
+
+func (r *DescribeEvaluationCustomSpecListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationCustomSpecListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "TagFilters")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationCustomSpecListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationCustomSpecListResponseParams struct {
+	// 任务配置
+	CustomSpecList []*EvaluationCustomSpec `json:"CustomSpecList,omitnil,omitempty" name:"CustomSpecList"`
+
+	// 总量
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationCustomSpecListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationCustomSpecListResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationCustomSpecListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationCustomSpecListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationDatasetMetricsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 数据集-指标配置ID
+	DatasetMetricsId *string `json:"DatasetMetricsId,omitnil,omitempty" name:"DatasetMetricsId"`
+}
+
+type DescribeEvaluationDatasetMetricsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 数据集-指标配置ID
+	DatasetMetricsId *string `json:"DatasetMetricsId,omitnil,omitempty" name:"DatasetMetricsId"`
+}
+
+func (r *DescribeEvaluationDatasetMetricsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationDatasetMetricsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "DatasetMetricsId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationDatasetMetricsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationDatasetMetricsResponseParams struct {
+	// 该数据集包含的指标配置
+	UserMetrics []*EvaluationMetricConfig `json:"UserMetrics,omitnil,omitempty" name:"UserMetrics"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationDatasetMetricsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationDatasetMetricsResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationDatasetMetricsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationDatasetMetricsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeAdjustmentAsyncResponseRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 调试推理任务ID
+	InferenceId *string `json:"InferenceId,omitnil,omitempty" name:"InferenceId"`
+}
+
+type DescribeEvaluationJudgeAdjustmentAsyncResponseRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 调试推理任务ID
+	InferenceId *string `json:"InferenceId,omitnil,omitempty" name:"InferenceId"`
+}
+
+func (r *DescribeEvaluationJudgeAdjustmentAsyncResponseRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeAdjustmentAsyncResponseRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "InferenceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationJudgeAdjustmentAsyncResponseRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeAdjustmentAsyncResponseResponseParams struct {
+	// 调试推理结果
+	AdjustmentInferenceResults []*AdjustmentInferenceResult `json:"AdjustmentInferenceResults,omitnil,omitempty" name:"AdjustmentInferenceResults"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationJudgeAdjustmentAsyncResponseResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationJudgeAdjustmentAsyncResponseResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationJudgeAdjustmentAsyncResponseResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeAdjustmentAsyncResponseResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeAdjustmentAsyncScoreRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 调试打分任务ID
+	AdjustmentId *string `json:"AdjustmentId,omitnil,omitempty" name:"AdjustmentId"`
+}
+
+type DescribeEvaluationJudgeAdjustmentAsyncScoreRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 调试打分任务ID
+	AdjustmentId *string `json:"AdjustmentId,omitnil,omitempty" name:"AdjustmentId"`
+}
+
+func (r *DescribeEvaluationJudgeAdjustmentAsyncScoreRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeAdjustmentAsyncScoreRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "AdjustmentId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationJudgeAdjustmentAsyncScoreRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeAdjustmentAsyncScoreResponseParams struct {
+	// 调试打分结果
+	AdjustmentJudgeResults []*AdjustmentJudgeResult `json:"AdjustmentJudgeResults,omitnil,omitempty" name:"AdjustmentJudgeResults"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationJudgeAdjustmentAsyncScoreResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationJudgeAdjustmentAsyncScoreResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationJudgeAdjustmentAsyncScoreResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeAdjustmentAsyncScoreResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeAdjustmentResponseRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 调试推理待评测模型配置详情
+	Model *EvalModel `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 调试推理数据
+	Data []*string `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 数据集详情
+	Dataset *SimpleCFSConfig `json:"Dataset,omitnil,omitempty" name:"Dataset"`
+}
+
+type DescribeEvaluationJudgeAdjustmentResponseRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 调试推理待评测模型配置详情
+	Model *EvalModel `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 调试推理数据
+	Data []*string `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 数据集详情
+	Dataset *SimpleCFSConfig `json:"Dataset,omitnil,omitempty" name:"Dataset"`
+}
+
+func (r *DescribeEvaluationJudgeAdjustmentResponseRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeAdjustmentResponseRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Model")
+	delete(f, "Data")
+	delete(f, "Dataset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationJudgeAdjustmentResponseRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeAdjustmentResponseResponseParams struct {
+	// 调试推理任务ID
+	InferenceId *string `json:"InferenceId,omitnil,omitempty" name:"InferenceId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationJudgeAdjustmentResponseResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationJudgeAdjustmentResponseResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationJudgeAdjustmentResponseResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeAdjustmentResponseResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeAdjustmentScoreRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 调试评测指标配置
+	UserMetrics *EvaluationMetricConfig `json:"UserMetrics,omitnil,omitempty" name:"UserMetrics"`
+
+	// 调试打分数据+推理结果组合的列表
+	ScoringInputs []*ScoringInput `json:"ScoringInputs,omitnil,omitempty" name:"ScoringInputs"`
+
+	// 数据集详情
+	Dataset *SimpleCFSConfig `json:"Dataset,omitnil,omitempty" name:"Dataset"`
+}
+
+type DescribeEvaluationJudgeAdjustmentScoreRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 调试评测指标配置
+	UserMetrics *EvaluationMetricConfig `json:"UserMetrics,omitnil,omitempty" name:"UserMetrics"`
+
+	// 调试打分数据+推理结果组合的列表
+	ScoringInputs []*ScoringInput `json:"ScoringInputs,omitnil,omitempty" name:"ScoringInputs"`
+
+	// 数据集详情
+	Dataset *SimpleCFSConfig `json:"Dataset,omitnil,omitempty" name:"Dataset"`
+}
+
+func (r *DescribeEvaluationJudgeAdjustmentScoreRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeAdjustmentScoreRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "UserMetrics")
+	delete(f, "ScoringInputs")
+	delete(f, "Dataset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationJudgeAdjustmentScoreRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeAdjustmentScoreResponseParams struct {
+	// 调试打分任务ID
+	AdjustmentId *string `json:"AdjustmentId,omitnil,omitempty" name:"AdjustmentId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationJudgeAdjustmentScoreResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationJudgeAdjustmentScoreResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationJudgeAdjustmentScoreResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeAdjustmentScoreResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeTemplateContentRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 打分模板ID
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// 打分模板类型：BUILT_IN 内置 USER 用户创建
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+type DescribeEvaluationJudgeTemplateContentRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 打分模板ID
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// 打分模板类型：BUILT_IN 内置 USER 用户创建
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+func (r *DescribeEvaluationJudgeTemplateContentRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeTemplateContentRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TemplateId")
+	delete(f, "Type")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationJudgeTemplateContentRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeTemplateContentResponseParams struct {
+	// 打分模板内容
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// 相关联的模板信息
+	RelatedTemplateInfos []*JudgeTemplateInfo `json:"RelatedTemplateInfos,omitnil,omitempty" name:"RelatedTemplateInfos"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationJudgeTemplateContentResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationJudgeTemplateContentResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationJudgeTemplateContentResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeTemplateContentResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeTemplateListRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 模板类型
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
+}
+
+type DescribeEvaluationJudgeTemplateListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 模板类型
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
+}
+
+func (r *DescribeEvaluationJudgeTemplateListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeTemplateListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "NodeType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationJudgeTemplateListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationJudgeTemplateListResponseParams struct {
+	// 内置打分模板信息
+	BuiltInTemplates []*JudgeTemplateInfo `json:"BuiltInTemplates,omitnil,omitempty" name:"BuiltInTemplates"`
+
+	// 用户打分模板信息
+	UserTemplates []*JudgeTemplateInfo `json:"UserTemplates,omitnil,omitempty" name:"UserTemplates"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationJudgeTemplateListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationJudgeTemplateListResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationJudgeTemplateListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationJudgeTemplateListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationModelInfoListRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 查询视图：BY_SUPPLIER 按供应商聚合，BY_MODEL 按模型记录平铺
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// Filter.Name: - Supplier 供应商名称 - ModelName 模型名称 - SupplierId 供应商ID - ModelInfoId 模型ID
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 分页偏移量，默认 0
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 分页大小，取值范围 (0, 1000]
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeEvaluationModelInfoListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 查询视图：BY_SUPPLIER 按供应商聚合，BY_MODEL 按模型记录平铺
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// Filter.Name: - Supplier 供应商名称 - ModelName 模型名称 - SupplierId 供应商ID - ModelInfoId 模型ID
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 分页偏移量，默认 0
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 分页大小，取值范围 (0, 1000]
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeEvaluationModelInfoListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationModelInfoListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Mode")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationModelInfoListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationModelInfoListResponseParams struct {
+	// BY_SUPPLIER 模式按供应商计数，BY_MODEL 模式按模型记录计数
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 供应商视图；仅在 BY_SUPPLIER 模式返回；AuthorizationHTTPHeader.Value 永不返回
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SupplierList []*Supplier `json:"SupplierList,omitnil,omitempty" name:"SupplierList"`
+
+	// 模型视图；仅在 BY_MODEL 模式返回
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModelList []*EvaluationModelView `json:"ModelList,omitnil,omitempty" name:"ModelList"`
+
+	// 当前项目历史录入过的卡型候选，不是固定枚举
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	GPUTypeHistoryList []*string `json:"GPUTypeHistoryList,omitnil,omitempty" name:"GPUTypeHistoryList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationModelInfoListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationModelInfoListResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationModelInfoListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationModelInfoListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationPathNameRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 要查询的物料类型
+	MaterialType *string `json:"MaterialType,omitnil,omitempty" name:"MaterialType"`
+
+	// CFS信息
+	CFSConfig *SimpleCFSConfig `json:"CFSConfig,omitnil,omitempty" name:"CFSConfig"`
+}
+
+type DescribeEvaluationPathNameRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 要查询的物料类型
+	MaterialType *string `json:"MaterialType,omitnil,omitempty" name:"MaterialType"`
+
+	// CFS信息
+	CFSConfig *SimpleCFSConfig `json:"CFSConfig,omitnil,omitempty" name:"CFSConfig"`
+}
+
+func (r *DescribeEvaluationPathNameRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationPathNameRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "MaterialType")
+	delete(f, "CFSConfig")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationPathNameRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationPathNameResponseParams struct {
+	// 名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationPathNameResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationPathNameResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationPathNameResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationPathNameResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationSetListRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>筛选条件</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>偏移量</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每次请求的量</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>来源</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+}
+
+type DescribeEvaluationSetListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>筛选条件</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>偏移量</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每次请求的量</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>来源</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+}
+
+func (r *DescribeEvaluationSetListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationSetListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "Source")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationSetListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationSetListResponseParams struct {
+	// <p>总量</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>评测项列表</p>
+	EvaluationSetList []*EvaluationSet `json:"EvaluationSetList,omitnil,omitempty" name:"EvaluationSetList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationSetListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationSetListResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationSetListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationSetListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationSummariesRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 训练ID
+	TrainTaskId *string `json:"TrainTaskId,omitnil,omitempty" name:"TrainTaskId"`
+
+	// 训练实例ID
+	TrainInstanceId *string `json:"TrainInstanceId,omitnil,omitempty" name:"TrainInstanceId"`
+}
+
+type DescribeEvaluationSummariesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 训练ID
+	TrainTaskId *string `json:"TrainTaskId,omitnil,omitempty" name:"TrainTaskId"`
+
+	// 训练实例ID
+	TrainInstanceId *string `json:"TrainInstanceId,omitnil,omitempty" name:"TrainInstanceId"`
+}
+
+func (r *DescribeEvaluationSummariesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationSummariesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TrainTaskId")
+	delete(f, "TrainInstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationSummariesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationSummariesResponseParams struct {
+	// 评测结果
+	EvaluationSummaries []*EvaluationSummary `json:"EvaluationSummaries,omitnil,omitempty" name:"EvaluationSummaries"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationSummariesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationSummariesResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationSummariesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationSummariesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationTemplateListRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>筛选条件</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>偏移量</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每次请求的量</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeEvaluationTemplateListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>筛选条件</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>偏移量</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每次请求的量</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeEvaluationTemplateListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationTemplateListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationTemplateListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationTemplateListResponseParams struct {
+	// <p>总量</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>评测模板列表</p>
+	EvaluationTemplateList []*EvaluationTemplate `json:"EvaluationTemplateList,omitnil,omitempty" name:"EvaluationTemplateList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationTemplateListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationTemplateListResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationTemplateListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationTemplateListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationsMetricsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskIds []*string `json:"TaskIds,omitnil,omitempty" name:"TaskIds"`
+
+	// 聚合指标页面前端保存的信息
+	SavedSpec *string `json:"SavedSpec,omitnil,omitempty" name:"SavedSpec"`
+}
+
+type DescribeEvaluationsMetricsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskIds []*string `json:"TaskIds,omitnil,omitempty" name:"TaskIds"`
+
+	// 聚合指标页面前端保存的信息
+	SavedSpec *string `json:"SavedSpec,omitnil,omitempty" name:"SavedSpec"`
+}
+
+func (r *DescribeEvaluationsMetricsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationsMetricsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskIds")
+	delete(f, "SavedSpec")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEvaluationsMetricsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEvaluationsMetricsResponseParams struct {
+	// 所有任务相关联的评测指标
+	EvaluationModelMetrics []*EvaluationModelMetrics `json:"EvaluationModelMetrics,omitnil,omitempty" name:"EvaluationModelMetrics"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEvaluationsMetricsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEvaluationsMetricsResponseParams `json:"Response"`
+}
+
+func (r *DescribeEvaluationsMetricsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEvaluationsMetricsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -4827,6 +9961,429 @@ func (r *DescribeInferTemplatesResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeInferTemplatesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeJudgeTemplateHintsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type DescribeJudgeTemplateHintsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+func (r *DescribeJudgeTemplateHintsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeJudgeTemplateHintsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeJudgeTemplateHintsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeJudgeTemplateHintsResponseParams struct {
+	// 打分模板输入提示
+	Hints []*JudgeTemplateHint `json:"Hints,omitnil,omitempty" name:"Hints"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeJudgeTemplateHintsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeJudgeTemplateHintsResponseParams `json:"Response"`
+}
+
+func (r *DescribeJudgeTemplateHintsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeJudgeTemplateHintsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeJudgedDatumRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务ID</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>评测集索引，从1开始</p>
+	DatasetIndex *uint64 `json:"DatasetIndex,omitnil,omitempty" name:"DatasetIndex"`
+
+	// <p>Name: Status     // - ALL:全部     // - FAILED:失败     // - SUCCEEDED:成功</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>第几条（由于是offset故从0开始）</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>评测指标分数范围筛选条件</p>
+	MetricScoreRangeFilter *MetricScoreRange `json:"MetricScoreRangeFilter,omitnil,omitempty" name:"MetricScoreRangeFilter"`
+}
+
+type DescribeJudgedDatumRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务ID</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>评测集索引，从1开始</p>
+	DatasetIndex *uint64 `json:"DatasetIndex,omitnil,omitempty" name:"DatasetIndex"`
+
+	// <p>Name: Status     // - ALL:全部     // - FAILED:失败     // - SUCCEEDED:成功</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>第几条（由于是offset故从0开始）</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>评测指标分数范围筛选条件</p>
+	MetricScoreRangeFilter *MetricScoreRange `json:"MetricScoreRangeFilter,omitnil,omitempty" name:"MetricScoreRangeFilter"`
+}
+
+func (r *DescribeJudgedDatumRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeJudgedDatumRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "DatasetIndex")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "MetricScoreRangeFilter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeJudgedDatumRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeJudgedDatumResponseParams struct {
+	// <p>数据类型</p><ul><li>BUILT_IN_OBJDS: 内置客观评测集：返回BuiltInEvaluationDatasetItem字段</li><li>USER: 用户评测集：返回Data字段</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>在框1的“数据预览”里，按需求展示成：role为user的列表元素<br><pre><code>    [role:user] 1+1=?    [role:user] 1+2=?</code></pre></p><p>在框2里，展示每个字段，并且messages不做过滤，格式类似框1</p>
+	Data *string `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// <p>内置评测集数据</p>
+	BuiltInEvaluationDatasetItem *BuiltInEvaluationDatasetItem `json:"BuiltInEvaluationDatasetItem,omitnil,omitempty" name:"BuiltInEvaluationDatasetItem"`
+
+	// <p>本数据集最多包含多少条数据（后续传入的 DatumIndex 需要小于等于该值）</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>失败条数</p>
+	FailedCount *uint64 `json:"FailedCount,omitnil,omitempty" name:"FailedCount"`
+
+	// <p>该条数据实际为第几条数据，用于进一步请求打分详情</p>
+	DatumIndex *uint64 `json:"DatumIndex,omitnil,omitempty" name:"DatumIndex"`
+
+	// <p>评测指标分数范围筛选条件</p>
+	MetricScoreRangeList []*MetricScoreRange `json:"MetricScoreRangeList,omitnil,omitempty" name:"MetricScoreRangeList"`
+
+	// <p>分数范围过滤后的数据总数</p>
+	FilteredTotalCount *uint64 `json:"FilteredTotalCount,omitnil,omitempty" name:"FilteredTotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeJudgedDatumResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeJudgedDatumResponseParams `json:"Response"`
+}
+
+func (r *DescribeJudgedDatumResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeJudgedDatumResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeJudgedDatumScoringDetailRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 选择的模型的名称
+	ModelNames []*string `json:"ModelNames,omitnil,omitempty" name:"ModelNames"`
+
+	// 评测集索引，从1开始
+	DatasetIndex *uint64 `json:"DatasetIndex,omitnil,omitempty" name:"DatasetIndex"`
+
+	// 该条数据是第几条，从1开始
+	DatumIndex *uint64 `json:"DatumIndex,omitnil,omitempty" name:"DatumIndex"`
+
+	// 评测指标名
+	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
+}
+
+type DescribeJudgedDatumScoringDetailRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 选择的模型的名称
+	ModelNames []*string `json:"ModelNames,omitnil,omitempty" name:"ModelNames"`
+
+	// 评测集索引，从1开始
+	DatasetIndex *uint64 `json:"DatasetIndex,omitnil,omitempty" name:"DatasetIndex"`
+
+	// 该条数据是第几条，从1开始
+	DatumIndex *uint64 `json:"DatumIndex,omitnil,omitempty" name:"DatumIndex"`
+
+	// 评测指标名
+	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
+}
+
+func (r *DescribeJudgedDatumScoringDetailRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeJudgedDatumScoringDetailRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "ModelNames")
+	delete(f, "DatasetIndex")
+	delete(f, "DatumIndex")
+	delete(f, "MetricName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeJudgedDatumScoringDetailRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeJudgedDatumScoringDetailResponseParams struct {
+	// 模型输出与打分详情
+	Details []*JudgedDetail `json:"Details,omitnil,omitempty" name:"Details"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeJudgedDatumScoringDetailResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeJudgedDatumScoringDetailResponseParams `json:"Response"`
+}
+
+func (r *DescribeJudgedDatumScoringDetailResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeJudgedDatumScoringDetailResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLLMAPIConnectivityRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测第三方url及鉴权信息</p>
+	ThirdPartyAPIInfo *ThirdPartyAPIInfo `json:"ThirdPartyAPIInfo,omitnil,omitempty" name:"ThirdPartyAPIInfo"`
+
+	// <p>评测时所需推理参数</p>
+	InferParam *string `json:"InferParam,omitnil,omitempty" name:"InferParam"`
+
+	// <p>模型名称</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 配置管理模式的供应商 ID；与 ModelInfoId 同时填写，后端读取保存的鉴权信息
+	SupplierId *string `json:"SupplierId,omitnil,omitempty" name:"SupplierId"`
+
+	// 配置管理模式的模型 ID；与 SupplierId 同时填写
+	ModelInfoId *string `json:"ModelInfoId,omitnil,omitempty" name:"ModelInfoId"`
+}
+
+type DescribeLLMAPIConnectivityRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测第三方url及鉴权信息</p>
+	ThirdPartyAPIInfo *ThirdPartyAPIInfo `json:"ThirdPartyAPIInfo,omitnil,omitempty" name:"ThirdPartyAPIInfo"`
+
+	// <p>评测时所需推理参数</p>
+	InferParam *string `json:"InferParam,omitnil,omitempty" name:"InferParam"`
+
+	// <p>模型名称</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 配置管理模式的供应商 ID；与 ModelInfoId 同时填写，后端读取保存的鉴权信息
+	SupplierId *string `json:"SupplierId,omitnil,omitempty" name:"SupplierId"`
+
+	// 配置管理模式的模型 ID；与 SupplierId 同时填写
+	ModelInfoId *string `json:"ModelInfoId,omitnil,omitempty" name:"ModelInfoId"`
+}
+
+func (r *DescribeLLMAPIConnectivityRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLLMAPIConnectivityRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "ThirdPartyAPIInfo")
+	delete(f, "InferParam")
+	delete(f, "ModelName")
+	delete(f, "SupplierId")
+	delete(f, "ModelInfoId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLLMAPIConnectivityRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLLMAPIConnectivityResponseParams struct {
+	// <p>访问状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>针对Status进一步说明</p>
+	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
+
+	// <p>提示内容，前端进一步提示</p>
+	Hint *string `json:"Hint,omitnil,omitempty" name:"Hint"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLLMAPIConnectivityResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLLMAPIConnectivityResponseParams `json:"Response"`
+}
+
+func (r *DescribeLLMAPIConnectivityResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLLMAPIConnectivityResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLatestComparisonEvaluationsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type DescribeLatestComparisonEvaluationsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+func (r *DescribeLatestComparisonEvaluationsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLatestComparisonEvaluationsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLatestComparisonEvaluationsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLatestComparisonEvaluationsResponseParams struct {
+	// 所选的客观评测列表
+	ObjectiveEvaluations []*ObjectiveEvaluation `json:"ObjectiveEvaluations,omitnil,omitempty" name:"ObjectiveEvaluations"`
+
+	// 所选的主观评测列表
+	SubjectiveEvaluations []*SubjectiveEvaluation `json:"SubjectiveEvaluations,omitnil,omitempty" name:"SubjectiveEvaluations"`
+
+	// 保存的聚合指标页面信息
+	SavedSpec *string `json:"SavedSpec,omitnil,omitempty" name:"SavedSpec"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLatestComparisonEvaluationsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLatestComparisonEvaluationsResponseParams `json:"Response"`
+}
+
+func (r *DescribeLatestComparisonEvaluationsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLatestComparisonEvaluationsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -6002,6 +11559,1028 @@ func (r *DescribeNotebooksResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeObjectiveEvaluationDraftRequestParams struct {
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type DescribeObjectiveEvaluationDraftRequest struct {
+	*tchttp.BaseRequest
+	
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+func (r *DescribeObjectiveEvaluationDraftRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationDraftRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TaskId")
+	delete(f, "TiProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeObjectiveEvaluationDraftRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationDraftResponseParams struct {
+	// 评测名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 草稿内容
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// 该任务的Tag
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeObjectiveEvaluationDraftResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeObjectiveEvaluationDraftResponseParams `json:"Response"`
+}
+
+func (r *DescribeObjectiveEvaluationDraftResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationDraftResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationMetricsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribeObjectiveEvaluationMetricsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribeObjectiveEvaluationMetricsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationMetricsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeObjectiveEvaluationMetricsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationMetricsResponseParams struct {
+	// 所有模型在所有数据集下的所有指标及权重
+	ModelMetrics []*ModelMetrics `json:"ModelMetrics,omitnil,omitempty" name:"ModelMetrics"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeObjectiveEvaluationMetricsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeObjectiveEvaluationMetricsResponseParams `json:"Response"`
+}
+
+func (r *DescribeObjectiveEvaluationMetricsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationMetricsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationOutputsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribeObjectiveEvaluationOutputsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribeObjectiveEvaluationOutputsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationOutputsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeObjectiveEvaluationOutputsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationOutputsResponseParams struct {
+	// 下载链接
+	EvaluationCosUrl *string `json:"EvaluationCosUrl,omitnil,omitempty" name:"EvaluationCosUrl"`
+
+	// 评测名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeObjectiveEvaluationOutputsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeObjectiveEvaluationOutputsResponseParams `json:"Response"`
+}
+
+func (r *DescribeObjectiveEvaluationOutputsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationOutputsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationProgressRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribeObjectiveEvaluationProgressRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribeObjectiveEvaluationProgressRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationProgressRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeObjectiveEvaluationProgressRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationProgressResponseParams struct {
+	// 评测进度
+	Progress *float64 `json:"Progress,omitnil,omitempty" name:"Progress"`
+
+	//  评测进度详情
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Events []*ObjevalEvent `json:"Events,omitnil,omitempty" name:"Events"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeObjectiveEvaluationProgressResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeObjectiveEvaluationProgressResponseParams `json:"Response"`
+}
+
+func (r *DescribeObjectiveEvaluationProgressResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationProgressResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribeObjectiveEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribeObjectiveEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeObjectiveEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationResponseParams struct {
+	// <p>模型</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// <p>评测集</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Datasets []*SimpleCFSConfig `json:"Datasets,omitnil,omitempty" name:"Datasets"`
+
+	// <p>评测名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>日志查询参数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LogParams []*LogParam `json:"LogParams,omitnil,omitempty" name:"LogParams"`
+
+	// <p>标签</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>计费</p>
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// <p>资源</p>
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// <p>预付费资源</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// <p>资源类型</p>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>资源组名称</p>
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// <p>部署类型</p>
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// <p>Uin</p>
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// <p>SubUin</p>
+	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
+
+	// <p>SubUinName</p>
+	SubUinName *string `json:"SubUinName,omitnil,omitempty" name:"SubUinName"`
+
+	// <p>Region</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>纳管类型信息</p>
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// <p>创建时间，RFC3339</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>后付费资源信息</p>
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// <p>TRAIN</p>
+	CreateSource *string `json:"CreateSource,omitnil,omitempty" name:"CreateSource"`
+
+	// <p>评测任务创建时的版本，决定评测任务可展示的内容</p>
+	Functionality *string `json:"Functionality,omitnil,omitempty" name:"Functionality"`
+
+	// <p>模型-评测集详细状态，同ObjevalEvent</p>
+	DetailedStatuses []*EvaluationModelDetailedStatus `json:"DetailedStatuses,omitnil,omitempty" name:"DetailedStatuses"`
+
+	// <p>评测模式</p>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>评测脚本资源</p>
+	JobResource *EvaluationResource `json:"JobResource,omitnil,omitempty" name:"JobResource"`
+
+	// <p>评测模板</p>
+	EvaluationTemplate *EvaluationTemplate `json:"EvaluationTemplate,omitnil,omitempty" name:"EvaluationTemplate"`
+
+	// 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+	MainTaskId *string `json:"MainTaskId,omitnil,omitempty" name:"MainTaskId"`
+
+	// 当前 execution 序号
+	ExecutionSeq *int64 `json:"ExecutionSeq,omitnil,omitempty" name:"ExecutionSeq"`
+
+	// 当前 execution 进入终态的时间，RFC3339
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// 当前 execution 是否为最新
+	IsLatest *bool `json:"IsLatest,omitnil,omitempty" name:"IsLatest"`
+
+	// 同逻辑任务下全部 execution，按 ExecutionSeq 降序（最新在前），供详情页切换
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExecutionRecords []*ExecutionRecord `json:"ExecutionRecords,omitnil,omitempty" name:"ExecutionRecords"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeObjectiveEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeObjectiveEvaluationResponseParams `json:"Response"`
+}
+
+func (r *DescribeObjectiveEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationReuseCandidatesRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// TaskId 永远表示精确 execution id；复用候选查询不使用 TaskId/MainTaskId 作为筛选条件 Filter.Name: Status DatasetName ModelName Mode 复用候选按 execution × model × dataset 维度匹配，且按逻辑任务聚合统计 TotalTaskCount
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 标签过滤条件
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+
+	// 分页偏移量
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 分页大小
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeObjectiveEvaluationReuseCandidatesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// TaskId 永远表示精确 execution id；复用候选查询不使用 TaskId/MainTaskId 作为筛选条件 Filter.Name: Status DatasetName ModelName Mode 复用候选按 execution × model × dataset 维度匹配，且按逻辑任务聚合统计 TotalTaskCount
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 标签过滤条件
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+
+	// 分页偏移量
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 分页大小
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeObjectiveEvaluationReuseCandidatesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationReuseCandidatesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Filters")
+	delete(f, "TagFilters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeObjectiveEvaluationReuseCandidatesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationReuseCandidatesResponseParams struct {
+	// 命中的逻辑任务总数（MainTaskId 去重后）
+	TotalTaskCount *int64 `json:"TotalTaskCount,omitnil,omitempty" name:"TotalTaskCount"`
+
+	// 按数据集聚合的逻辑任务数量
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CountsByDataset []*EvaluationCountByDataset `json:"CountsByDataset,omitnil,omitempty" name:"CountsByDataset"`
+
+	// 当前页的 execution 候选，供用户选择具体 execution 复用
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Candidates []*ObjectiveEvaluationReuseCandidate `json:"Candidates,omitnil,omitempty" name:"Candidates"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeObjectiveEvaluationReuseCandidatesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeObjectiveEvaluationReuseCandidatesResponseParams `json:"Response"`
+}
+
+func (r *DescribeObjectiveEvaluationReuseCandidatesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationReuseCandidatesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 过滤
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// Offset
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// Limit
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 标签过滤
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+
+	// 列表返回粒度 todo(wenxinglai): 后端目前仅校验 DetailLevel；RECORD_BRIEF / RECORD_DETAIL 的差异化返回暂未实现 空字符串或 `NONE`：仅返回每个逻辑任务的 latest execution（默认） `RECORD_BRIEF`：同时返回 ExecutionRecords `RECORD_DETAIL`：同时返回评测详情（TODO：暂未实现，预留枚举值）
+	DetailLevel *string `json:"DetailLevel,omitnil,omitempty" name:"DetailLevel"`
+}
+
+type DescribeObjectiveEvaluationsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 过滤
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// Offset
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// Limit
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 标签过滤
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+
+	// 列表返回粒度 todo(wenxinglai): 后端目前仅校验 DetailLevel；RECORD_BRIEF / RECORD_DETAIL 的差异化返回暂未实现 空字符串或 `NONE`：仅返回每个逻辑任务的 latest execution（默认） `RECORD_BRIEF`：同时返回 ExecutionRecords `RECORD_DETAIL`：同时返回评测详情（TODO：暂未实现，预留枚举值）
+	DetailLevel *string `json:"DetailLevel,omitnil,omitempty" name:"DetailLevel"`
+}
+
+func (r *DescribeObjectiveEvaluationsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "TagFilters")
+	delete(f, "DetailLevel")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeObjectiveEvaluationsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeObjectiveEvaluationsResponseParams struct {
+	// 总数
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 评测列表
+	Evaluations []*ObjectiveEvaluation `json:"Evaluations,omitnil,omitempty" name:"Evaluations"`
+
+	// 权限范围内的顶部逻辑任务统计，不受当前列表筛选和分页影响
+	Statistics *EvaluationTaskStatistics `json:"Statistics,omitnil,omitempty" name:"Statistics"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeObjectiveEvaluationsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeObjectiveEvaluationsResponseParams `json:"Response"`
+}
+
+func (r *DescribeObjectiveEvaluationsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeObjectiveEvaluationsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePerformanceEvaluationListRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>过滤条件</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>分页</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>查询任务数量</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>标签过滤条件</p>
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+}
+
+type DescribePerformanceEvaluationListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>过滤条件</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>分页</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>查询任务数量</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>标签过滤条件</p>
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+}
+
+func (r *DescribePerformanceEvaluationListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePerformanceEvaluationListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "TagFilters")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePerformanceEvaluationListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePerformanceEvaluationListResponseParams struct {
+	// <p>任务总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>任务详情</p>
+	PerformanceEvaluationList []*PerformanceEvaluation `json:"PerformanceEvaluationList,omitnil,omitempty" name:"PerformanceEvaluationList"`
+
+	// <p>逻辑数据任务</p>
+	Statistics *EvaluationTaskStatistics `json:"Statistics,omitnil,omitempty" name:"Statistics"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePerformanceEvaluationListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePerformanceEvaluationListResponseParams `json:"Response"`
+}
+
+func (r *DescribePerformanceEvaluationListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePerformanceEvaluationListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePerformanceEvaluationMetricsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务ID</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 为 true 时跳过时序数据，响应不返回 TimeSeriesMetrics
+	SkipTimeSeriesMetrics *bool `json:"SkipTimeSeriesMetrics,omitnil,omitempty" name:"SkipTimeSeriesMetrics"`
+
+	// 为 true 时结合各配置的 ObservedMetrics 过滤，只返回被观察的指标； 某配置 ObservedMetrics 为空时该配置不过滤（返回全量）
+	FilterObservedMetrics *bool `json:"FilterObservedMetrics,omitnil,omitempty" name:"FilterObservedMetrics"`
+}
+
+type DescribePerformanceEvaluationMetricsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务ID</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 为 true 时跳过时序数据，响应不返回 TimeSeriesMetrics
+	SkipTimeSeriesMetrics *bool `json:"SkipTimeSeriesMetrics,omitnil,omitempty" name:"SkipTimeSeriesMetrics"`
+
+	// 为 true 时结合各配置的 ObservedMetrics 过滤，只返回被观察的指标； 某配置 ObservedMetrics 为空时该配置不过滤（返回全量）
+	FilterObservedMetrics *bool `json:"FilterObservedMetrics,omitnil,omitempty" name:"FilterObservedMetrics"`
+}
+
+func (r *DescribePerformanceEvaluationMetricsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePerformanceEvaluationMetricsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "SkipTimeSeriesMetrics")
+	delete(f, "FilterObservedMetrics")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePerformanceEvaluationMetricsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePerformanceEvaluationMetricsResponseParams struct {
+	// <p>模型压测结果</p>
+	ModelMetrics []*PerformanceModelMetrics `json:"ModelMetrics,omitnil,omitempty" name:"ModelMetrics"`
+
+	// <p>模型压测结论</p>
+	ModelMetricConclusionConfigList []*ModelMetricConclusionConfig `json:"ModelMetricConclusionConfigList,omitnil,omitempty" name:"ModelMetricConclusionConfigList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePerformanceEvaluationMetricsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePerformanceEvaluationMetricsResponseParams `json:"Response"`
+}
+
+func (r *DescribePerformanceEvaluationMetricsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePerformanceEvaluationMetricsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePerformanceEvaluationOutputsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribePerformanceEvaluationOutputsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribePerformanceEvaluationOutputsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePerformanceEvaluationOutputsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePerformanceEvaluationOutputsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePerformanceEvaluationOutputsResponseParams struct {
+	// <p>下载链接</p>
+	EvaluationCosUrl *string `json:"EvaluationCosUrl,omitnil,omitempty" name:"EvaluationCosUrl"`
+
+	// <p>评测名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePerformanceEvaluationOutputsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePerformanceEvaluationOutputsResponseParams `json:"Response"`
+}
+
+func (r *DescribePerformanceEvaluationOutputsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePerformanceEvaluationOutputsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePerformanceEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 执行记录 ID（execution id），指定要查看的 execution
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribePerformanceEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 执行记录 ID（execution id），指定要查看的 execution
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribePerformanceEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePerformanceEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePerformanceEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePerformanceEvaluationResponseParams struct {
+	// 性能评测详情
+	PerformanceEvaluation *PerformanceEvaluation `json:"PerformanceEvaluation,omitnil,omitempty" name:"PerformanceEvaluation"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePerformanceEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePerformanceEvaluationResponseParams `json:"Response"`
+}
+
+func (r *DescribePerformanceEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePerformanceEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePerformanceEvaluationReuseCandidatesRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// Filter.Name: - Status - ConfigName 压测配置名称（PerformanceEvaluationConfig.Name） - ModelName 复用候选按 execution × model × config 维度匹配，且按逻辑任务聚合统计 TotalTaskCount
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 标签过滤条件
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+
+	// 分页偏移量
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 分页大小
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribePerformanceEvaluationReuseCandidatesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// Filter.Name: - Status - ConfigName 压测配置名称（PerformanceEvaluationConfig.Name） - ModelName 复用候选按 execution × model × config 维度匹配，且按逻辑任务聚合统计 TotalTaskCount
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 标签过滤条件
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+
+	// 分页偏移量
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 分页大小
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribePerformanceEvaluationReuseCandidatesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePerformanceEvaluationReuseCandidatesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Filters")
+	delete(f, "TagFilters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePerformanceEvaluationReuseCandidatesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePerformanceEvaluationReuseCandidatesResponseParams struct {
+	// 命中的逻辑任务总数（MainTaskId 去重后）
+	TotalTaskCount *int64 `json:"TotalTaskCount,omitnil,omitempty" name:"TotalTaskCount"`
+
+	// 按压测配置名称聚合的逻辑任务数量（字段名沿用通用结构）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CountsByDataset []*EvaluationCountByDataset `json:"CountsByDataset,omitnil,omitempty" name:"CountsByDataset"`
+
+	// 当前页的 execution 候选，供用户选择具体 execution 复用
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Candidates []*PerformanceEvaluationReuseCandidate `json:"Candidates,omitnil,omitempty" name:"Candidates"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePerformanceEvaluationReuseCandidatesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePerformanceEvaluationReuseCandidatesResponseParams `json:"Response"`
+}
+
+func (r *DescribePerformanceEvaluationReuseCandidatesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePerformanceEvaluationReuseCandidatesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribePlatformImagesRequestParams struct {
 	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
 	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
@@ -6554,6 +13133,109 @@ func (r *DescribeRolesResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeScoringDetailRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 过滤
+	Filters []*EvalFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 不包含筛选条件的绝对序号——这是总体的第几条: 从1开始
+	Index *uint64 `json:"Index,omitnil,omitempty" name:"Index"`
+
+	// 基于Index和Filters的上一条、下一条
+	Direction *string `json:"Direction,omitnil,omitempty" name:"Direction"`
+}
+
+type DescribeScoringDetailRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 过滤
+	Filters []*EvalFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 不包含筛选条件的绝对序号——这是总体的第几条: 从1开始
+	Index *uint64 `json:"Index,omitnil,omitempty" name:"Index"`
+
+	// 基于Index和Filters的上一条、下一条
+	Direction *string `json:"Direction,omitnil,omitempty" name:"Direction"`
+}
+
+func (r *DescribeScoringDetailRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeScoringDetailRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "Filters")
+	delete(f, "Index")
+	delete(f, "Direction")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeScoringDetailRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeScoringDetailResponseParams struct {
+	// TaskId
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 用户请求时的过滤器
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Filters []*EvalFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	//  此刻各数据集的打分情况
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasetProgress []*DatasetProgress `json:"DatasetProgress,omitnil,omitempty" name:"DatasetProgress"`
+
+	// 返回的是第几条
+	Index *uint64 `json:"Index,omitnil,omitempty" name:"Index"`
+
+	// prompt、response和打分
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ScoreInfo *ScoreInfo `json:"ScoreInfo,omitnil,omitempty" name:"ScoreInfo"`
+
+	// Tip 提示
+	Tip *string `json:"Tip,omitnil,omitempty" name:"Tip"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeScoringDetailResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeScoringDetailResponseParams `json:"Response"`
+}
+
+func (r *DescribeScoringDetailResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeScoringDetailResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeSubAccountLinuxUserInfosRequestParams struct {
 	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
 	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
@@ -6631,6 +13313,393 @@ func (r *DescribeSubAccountLinuxUserInfosResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeSubAccountLinuxUserInfosResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubjectiveEvaluationOutputsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribeSubjectiveEvaluationOutputsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribeSubjectiveEvaluationOutputsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubjectiveEvaluationOutputsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSubjectiveEvaluationOutputsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubjectiveEvaluationOutputsResponseParams struct {
+	// 下载链接
+	EvaluationCosUrl *string `json:"EvaluationCosUrl,omitnil,omitempty" name:"EvaluationCosUrl"`
+
+	// 评测名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeSubjectiveEvaluationOutputsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeSubjectiveEvaluationOutputsResponseParams `json:"Response"`
+}
+
+func (r *DescribeSubjectiveEvaluationOutputsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubjectiveEvaluationOutputsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubjectiveEvaluationProgressRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribeSubjectiveEvaluationProgressRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribeSubjectiveEvaluationProgressRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubjectiveEvaluationProgressRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSubjectiveEvaluationProgressRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubjectiveEvaluationProgressResponseParams struct {
+	// 评测进度
+	Progress *float64 `json:"Progress,omitnil,omitempty" name:"Progress"`
+
+	// 评测详细进度
+	Events []*SubjectiveEvaluationEvent `json:"Events,omitnil,omitempty" name:"Events"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeSubjectiveEvaluationProgressResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeSubjectiveEvaluationProgressResponseParams `json:"Response"`
+}
+
+func (r *DescribeSubjectiveEvaluationProgressResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubjectiveEvaluationProgressResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubjectiveEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribeSubjectiveEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribeSubjectiveEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubjectiveEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSubjectiveEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubjectiveEvaluationResponseParams struct {
+	// 模型与标注、得分
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModelProgress []*ModelProgress `json:"ModelProgress,omitnil,omitempty" name:"ModelProgress"`
+
+	// 评测集及其对应推理结果信息
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasetAndResults []*DatasetWithResults `json:"DatasetAndResults,omitnil,omitempty" name:"DatasetAndResults"`
+
+	// 评测名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 评测状态
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 日志查询参数
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LogParams []*LogParam `json:"LogParams,omitnil,omitempty" name:"LogParams"`
+
+	// 标签
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// 描述
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 计费
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// 资源
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// 预付费资源
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// 资源类型
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// 资源组名称
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// 部署类型
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// Uin
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// SubUin
+	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
+
+	// SubUinName
+	SubUinName *string `json:"SubUinName,omitnil,omitempty" name:"SubUinName"`
+
+	// Region
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// 模型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// 评测集
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Datasets []*SimpleCFSConfig `json:"Datasets,omitnil,omitempty" name:"Datasets"`
+
+	// 纳管类型信息
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// 创建时间，RFC3339
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 后付费资源信息
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// 评测输出配置
+	Output *EvaluationOutput `json:"Output,omitnil,omitempty" name:"Output"`
+
+	// 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+	MainTaskId *string `json:"MainTaskId,omitnil,omitempty" name:"MainTaskId"`
+
+	// 当前 execution 序号
+	ExecutionSeq *int64 `json:"ExecutionSeq,omitnil,omitempty" name:"ExecutionSeq"`
+
+	// 当前 execution 进入终态的时间，RFC3339
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// 当前 execution 是否为最新
+	IsLatest *bool `json:"IsLatest,omitnil,omitempty" name:"IsLatest"`
+
+	// 同逻辑任务下全部 execution，按 ExecutionSeq 降序（最新在前），供详情页切换
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExecutionRecords []*ExecutionRecord `json:"ExecutionRecords,omitnil,omitempty" name:"ExecutionRecords"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeSubjectiveEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeSubjectiveEvaluationResponseParams `json:"Response"`
+}
+
+func (r *DescribeSubjectiveEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubjectiveEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubjectiveEvaluationsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 过滤
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// Offset
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// Limit
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 标签过滤
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+
+	// 列表返回粒度 todo(wenxinglai): 后端目前仅校验 DetailLevel；RECORD_BRIEF / RECORD_DETAIL 的差异化返回暂未实现 空字符串或 `NONE`：仅返回每个逻辑任务的 latest execution（默认） `RECORD_BRIEF`：同时返回 ExecutionRecords `RECORD_DETAIL`：同时返回评测详情（TODO：暂未实现，预留枚举值）
+	DetailLevel *string `json:"DetailLevel,omitnil,omitempty" name:"DetailLevel"`
+}
+
+type DescribeSubjectiveEvaluationsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 过滤
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// Offset
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// Limit
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// 标签过滤
+	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+
+	// 列表返回粒度 todo(wenxinglai): 后端目前仅校验 DetailLevel；RECORD_BRIEF / RECORD_DETAIL 的差异化返回暂未实现 空字符串或 `NONE`：仅返回每个逻辑任务的 latest execution（默认） `RECORD_BRIEF`：同时返回 ExecutionRecords `RECORD_DETAIL`：同时返回评测详情（TODO：暂未实现，预留枚举值）
+	DetailLevel *string `json:"DetailLevel,omitnil,omitempty" name:"DetailLevel"`
+}
+
+func (r *DescribeSubjectiveEvaluationsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubjectiveEvaluationsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "TagFilters")
+	delete(f, "DetailLevel")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSubjectiveEvaluationsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubjectiveEvaluationsResponseParams struct {
+	// 总数
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 评测列表
+	Evaluations []*SubjectiveEvaluation `json:"Evaluations,omitnil,omitempty" name:"Evaluations"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeSubjectiveEvaluationsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeSubjectiveEvaluationsResponseParams `json:"Response"`
+}
+
+func (r *DescribeSubjectiveEvaluationsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubjectiveEvaluationsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -7095,6 +14164,247 @@ func (r *DescribeTrainingTasksResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeUploadedAggregatedMetricsConfigRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type DescribeUploadedAggregatedMetricsConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+func (r *DescribeUploadedAggregatedMetricsConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUploadedAggregatedMetricsConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeUploadedAggregatedMetricsConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUploadedAggregatedMetricsConfigResponseParams struct {
+	// 聚合指标配置情况
+	AggregatedMetricConfigs []*AggregatedMetricConfig `json:"AggregatedMetricConfigs,omitnil,omitempty" name:"AggregatedMetricConfigs"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeUploadedAggregatedMetricsConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeUploadedAggregatedMetricsConfigResponseParams `json:"Response"`
+}
+
+func (r *DescribeUploadedAggregatedMetricsConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUploadedAggregatedMetricsConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUploadedAggregatedMetricsFilesRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type DescribeUploadedAggregatedMetricsFilesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+func (r *DescribeUploadedAggregatedMetricsFilesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUploadedAggregatedMetricsFilesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeUploadedAggregatedMetricsFilesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUploadedAggregatedMetricsFilesResponseParams struct {
+	// 打分配置文件
+	JudgeConfig *EvaluationFile `json:"JudgeConfig,omitnil,omitempty" name:"JudgeConfig"`
+
+	// 其他文件
+	Related []*EvaluationFile `json:"Related,omitnil,omitempty" name:"Related"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeUploadedAggregatedMetricsFilesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeUploadedAggregatedMetricsFilesResponseParams `json:"Response"`
+}
+
+func (r *DescribeUploadedAggregatedMetricsFilesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUploadedAggregatedMetricsFilesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUploadedDatasetMetricsConfigRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 用户已选择的数据集名称
+	DatasetNames []*string `json:"DatasetNames,omitnil,omitempty" name:"DatasetNames"`
+}
+
+type DescribeUploadedDatasetMetricsConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 用户已选择的数据集名称
+	DatasetNames []*string `json:"DatasetNames,omitnil,omitempty" name:"DatasetNames"`
+}
+
+func (r *DescribeUploadedDatasetMetricsConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUploadedDatasetMetricsConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "DatasetNames")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeUploadedDatasetMetricsConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUploadedDatasetMetricsConfigResponseParams struct {
+	// 指标配置情况
+	DatasetMetricsIds []*DatasetNameWithDatasetMetricsId `json:"DatasetMetricsIds,omitnil,omitempty" name:"DatasetMetricsIds"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeUploadedDatasetMetricsConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeUploadedDatasetMetricsConfigResponseParams `json:"Response"`
+}
+
+func (r *DescribeUploadedDatasetMetricsConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUploadedDatasetMetricsConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUploadedDatasetMetricsFilesRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type DescribeUploadedDatasetMetricsFilesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+func (r *DescribeUploadedDatasetMetricsFilesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUploadedDatasetMetricsFilesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeUploadedDatasetMetricsFilesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUploadedDatasetMetricsFilesResponseParams struct {
+	// 打分配置文件
+	JudgeConfig *EvaluationFile `json:"JudgeConfig,omitnil,omitempty" name:"JudgeConfig"`
+
+	// 其他文件
+	Related []*EvaluationFile `json:"Related,omitnil,omitempty" name:"Related"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeUploadedDatasetMetricsFilesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeUploadedDatasetMetricsFilesResponseParams `json:"Response"`
+}
+
+func (r *DescribeUploadedDatasetMetricsFilesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUploadedDatasetMetricsFilesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeWorkspaceMembersRequestParams struct {
 	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
 	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
@@ -7492,6 +14802,14 @@ func (r *DescribeWorkspacesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type DetailedMetric struct {
+	// 数据集名称
+	DatasetName *string `json:"DatasetName,omitnil,omitempty" name:"DatasetName"`
+
+	// 评测指标名称
+	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
+}
+
 type DeviceImageInfo struct {
 	// 设备类型, 支持GPU等
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -7605,6 +14923,589 @@ type EnvVar struct {
 	IsPrivate *bool `json:"IsPrivate,omitnil,omitempty" name:"IsPrivate"`
 }
 
+type EvalFilter struct {
+	// 过滤字段名称	
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 过滤字段取值	
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
+
+	// 是否开启反向查询
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Negative *bool `json:"Negative,omitnil,omitempty" name:"Negative"`
+
+	// 是否开启模糊匹配	
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Fuzzy *bool `json:"Fuzzy,omitnil,omitempty" name:"Fuzzy"`
+}
+
+type EvalModel struct {
+	// <p>模型通过CFS路径指定</p>
+	ModelCFSConfig *SimpleCFSConfig `json:"ModelCFSConfig,omitnil,omitempty" name:"ModelCFSConfig"`
+
+	// <p>内置大模型</p>
+	PublicAlgo *PublicAlgo `json:"PublicAlgo,omitnil,omitempty" name:"PublicAlgo"`
+
+	// <p>推理超参</p>
+	InferParam *string `json:"InferParam,omitnil,omitempty" name:"InferParam"`
+
+	// <p>推理服务启动参数</p>
+	ModelServiceCommand *string `json:"ModelServiceCommand,omitnil,omitempty" name:"ModelServiceCommand"`
+
+	// <p>推理服务环境变量</p>
+	ModelServiceEnvs []*EvaluationModelServiceEnv `json:"ModelServiceEnvs,omitnil,omitempty" name:"ModelServiceEnvs"`
+
+	// <p>评测脚本环境变量</p>
+	EvaluationFrameworkEnvs []*EvaluationFrameworkEnv `json:"EvaluationFrameworkEnvs,omitnil,omitempty" name:"EvaluationFrameworkEnvs"`
+
+	// <p>评测 system prompt</p>
+	SystemPrompt *string `json:"SystemPrompt,omitnil,omitempty" name:"SystemPrompt"`
+
+	// <p>模型名称（如果有）</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>模型服务调用信息</p>
+	ModelServiceAPIInfo *ModelServiceAPIInfo `json:"ModelServiceAPIInfo,omitnil,omitempty" name:"ModelServiceAPIInfo"`
+
+	// <p>第三方API调用信息</p>
+	ThirdPartyAPIInfo *ThirdPartyAPIInfo `json:"ThirdPartyAPIInfo,omitnil,omitempty" name:"ThirdPartyAPIInfo"`
+
+	// <p>数据源</p>
+	PublicDataSource *PublicDataSourceFS `json:"PublicDataSource,omitnil,omitempty" name:"PublicDataSource"`
+
+	// <p>GooseFSx文件系统配置</p>
+	GooseFSx *GooseFSx `json:"GooseFSx,omitnil,omitempty" name:"GooseFSx"`
+
+	// <p>COS物料</p>
+	CosPathInfo *CosPathInfo `json:"CosPathInfo,omitnil,omitempty" name:"CosPathInfo"`
+
+	// <p>评测集中推理结果作为模型的输出</p>
+	InferredResultsAsModel *InferredResultsAsModel `json:"InferredResultsAsModel,omitnil,omitempty" name:"InferredResultsAsModel"`
+
+	// <p>指标复用的配置</p>
+	MetricsReuseSpecs []*MetricsReuseSpec `json:"MetricsReuseSpecs,omitnil,omitempty" name:"MetricsReuseSpecs"`
+
+	// <p>推理服务的镜像</p>
+	ModelServiceImageInfo *ImageInfo `json:"ModelServiceImageInfo,omitnil,omitempty" name:"ModelServiceImageInfo"`
+
+	// <p>GooseFS配置</p>
+	GooseFSSource *GooseFS `json:"GooseFSSource,omitnil,omitempty" name:"GooseFSSource"`
+
+	// 本模型在本次评测中关联的基线标准 ID；填写时校验基线是否存在
+	BaselineIdList []*string `json:"BaselineIdList,omitnil,omitempty" name:"BaselineIdList"`
+
+	// 供应商名称；MANAGED 模式可不传，由后端从配置覆盖
+	SupplierName *string `json:"SupplierName,omitnil,omitempty" name:"SupplierName"`
+
+	// GooseFSx 客户端集群 ID；PublicDataSource 底层为 GooseFSx 时填写，与训练保持一致
+	GooseFSxClientClusterId *string `json:"GooseFSxClientClusterId,omitnil,omitempty" name:"GooseFSxClientClusterId"`
+
+	// 模型版本；历史数据和非页面调用允许为空
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// 模型卡型；历史数据和非页面调用允许为空
+	GPUType *string `json:"GPUType,omitnil,omitempty" name:"GPUType"`
+
+	// 模型信息来源；空字符串兼容历史调用；MANAGED 仅支持效果评测和性能评测
+	ModelSource *string `json:"ModelSource,omitnil,omitempty" name:"ModelSource"`
+
+	// 配置管理中的模型 ID；MANAGED 时与 SupplierId 同时必填
+	EvaluationModelInfoId *string `json:"EvaluationModelInfoId,omitnil,omitempty" name:"EvaluationModelInfoId"`
+
+	// 配置管理中的供应商 ID；MANAGED 时与 EvaluationModelInfoId 同时必填 MANAGED 模式下，后端使用配置覆盖 Name、Version、GPUType、SupplierName 和 ThirdPartyAPIInfo
+	SupplierId *string `json:"SupplierId,omitnil,omitempty" name:"SupplierId"`
+}
+
+type EvalModelInfo struct {
+	// 模型名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 模型版本
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// 模型部署使用的卡型
+	GPUType *string `json:"GPUType,omitnil,omitempty" name:"GPUType"`
+
+	// 模型描述
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 创建响应和查询响应返回；单独修改模型时必填
+	ModelInfoId *string `json:"ModelInfoId,omitnil,omitempty" name:"ModelInfoId"`
+
+	// 查询响应返回；单独修改模型时用于校验所属供应商
+	SupplierId *string `json:"SupplierId,omitnil,omitempty" name:"SupplierId"`
+
+	// 创建者
+	Creator *UserBriefInfo `json:"Creator,omitnil,omitempty" name:"Creator"`
+
+	// 更新时间
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// 创建时间
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+}
+
+type EvaluationCOSCredential struct {
+	// 临时SecretId
+	TempSecretId *string `json:"TempSecretId,omitnil,omitempty" name:"TempSecretId"`
+
+	// 临时SecretKey
+	TempSecretKey *string `json:"TempSecretKey,omitnil,omitempty" name:"TempSecretKey"`
+
+	// 临时token
+	Token *string `json:"Token,omitnil,omitempty" name:"Token"`
+
+	// 有效期时长
+	ExpiredTime *int64 `json:"ExpiredTime,omitnil,omitempty" name:"ExpiredTime"`
+
+	// 有效期开始时间
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// 过期时间
+	Expiration *string `json:"Expiration,omitnil,omitempty" name:"Expiration"`
+}
+
+type EvaluationComparisonModelSummary struct {
+	// 模型身份
+	Model *ComparisonModelIdentity `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 该模型身份出现过的评测类别，去重
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Categories []*string `json:"Categories,omitnil,omitempty" name:"Categories"`
+
+	// 按 MainTaskId 去重后的逻辑任务数
+	TaskCount *int64 `json:"TaskCount,omitnil,omitempty" name:"TaskCount"`
+
+	// latest execution 状态为 COMPLETED 的逻辑任务数
+	CompletedTaskCount *int64 `json:"CompletedTaskCount,omitnil,omitempty" name:"CompletedTaskCount"`
+
+	// 该模型身份下已完成执行记录的最近结束时间
+	LatestEvaluationTime *string `json:"LatestEvaluationTime,omitnil,omitempty" name:"LatestEvaluationTime"`
+
+	// 该模型身份关联过的评测模板，按评测类别加模板ID去重，名称取最近一次快照
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Templates []*ComparisonTemplateBrief `json:"Templates,omitnil,omitempty" name:"Templates"`
+}
+
+type EvaluationCountByDataset struct {
+	// 数据集名称
+	DatasetName *string `json:"DatasetName,omitnil,omitempty" name:"DatasetName"`
+
+	// 总数量
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+}
+
+type EvaluationCustomSpec struct {
+	// ID
+	SpecId *string `json:"SpecId,omitnil,omitempty" name:"SpecId"`
+
+	// 名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 创建者主账号
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// 创建者子账号
+	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
+
+	// 创建者名称
+	SubUinName *string `json:"SubUinName,omitnil,omitempty" name:"SubUinName"`
+
+	// 创建时间（RFC3339）
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 更新时间（RFC3339）
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// 标签
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// 镜像
+	ImageInfo *ImageInfo `json:"ImageInfo,omitnil,omitempty" name:"ImageInfo"`
+
+	// 启动命令
+	StartCommand *string `json:"StartCommand,omitnil,omitempty" name:"StartCommand"`
+
+	// 环境变量
+	Envs []*EvaluationFrameworkEnv `json:"Envs,omitnil,omitempty" name:"Envs"`
+
+	// 挂载配置
+	MountSpecs []*EvaluationMountSpec `json:"MountSpecs,omitnil,omitempty" name:"MountSpecs"`
+
+	// 用户备注
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 资源所属工作空间 ID，默认空间为 "0"；仅列表查询返回，创建与编辑时忽略本字段
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type EvaluationDatasetCategoryEntry struct {
+	// 评测集类别
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// 内置客观评测集
+	ObjectiveDatasets []*BuiltInEvaluationDataset `json:"ObjectiveDatasets,omitnil,omitempty" name:"ObjectiveDatasets"`
+
+	// 子类别
+	Entries []*EvaluationDatasetCategoryEntry `json:"Entries,omitnil,omitempty" name:"Entries"`
+}
+
+type EvaluationDatasetDetailedStatus struct {
+	// 数据集名称
+	DatasetName *string `json:"DatasetName,omitnil,omitempty" name:"DatasetName"`
+
+	// 数据集索引，从1开始
+	DatasetIndex *int64 `json:"DatasetIndex,omitnil,omitempty" name:"DatasetIndex"`
+
+	// 评测状态，和ObjevalEvent保持一致
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type EvaluationEventAttachment struct {
+	// 附属信息类别
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// 客观评测指标
+	ObjectiveMetrics []*ObjectiveMetric `json:"ObjectiveMetrics,omitnil,omitempty" name:"ObjectiveMetrics"`
+
+	// 如果 Type == `JudgedMetrics`，则返回自动评测指标数组
+	JudgedMetrics []*JudgedMetric `json:"JudgedMetrics,omitnil,omitempty" name:"JudgedMetrics"`
+}
+
+type EvaluationFile struct {
+	// 评测文件名
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type EvaluationFrameworkEnv struct {
+	// 环境变量名
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 环境变量值
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type EvaluationMetricConfig struct {
+	// 指标名
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 打分节点
+	Pipeline []*PipelineItem `json:"Pipeline,omitnil,omitempty" name:"Pipeline"`
+}
+
+type EvaluationModelDetailedStatus struct {
+	// 模型名
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 模型索引，从1开始
+	ModelIndex *int64 `json:"ModelIndex,omitnil,omitempty" name:"ModelIndex"`
+
+	// 该模型的评测状态，和ObjevalEvent保持一致
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 模型下数据集的评测状态
+	DatasetStatuses []*EvaluationDatasetDetailedStatus `json:"DatasetStatuses,omitnil,omitempty" name:"DatasetStatuses"`
+}
+
+type EvaluationModelMetrics struct {
+	// 评测任务相关的评测指标
+	ModelMetrics []*ModelMetrics `json:"ModelMetrics,omitnil,omitempty" name:"ModelMetrics"`
+}
+
+type EvaluationModelServiceEnv struct {
+	// 环境变量名
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 环境变量值
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type EvaluationModelSupplierBrief struct {
+	// 供应商 ID
+	SupplierId *string `json:"SupplierId,omitnil,omitempty" name:"SupplierId"`
+
+	// 供应商名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 供应商服务地址
+	URL *string `json:"URL,omitnil,omitempty" name:"URL"`
+
+	// 调用对话补全的 Path
+	PathSuffix *string `json:"PathSuffix,omitnil,omitempty" name:"PathSuffix"`
+
+	// 供应商负责人列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AdministratorList []*UserBriefInfo `json:"AdministratorList,omitnil,omitempty" name:"AdministratorList"`
+}
+
+type EvaluationModelView struct {
+	// 模型配置
+	ModelInfo *EvalModelInfo `json:"ModelInfo,omitnil,omitempty" name:"ModelInfo"`
+
+	// 该模型所属供应商的非敏感摘要
+	Supplier *EvaluationModelSupplierBrief `json:"Supplier,omitnil,omitempty" name:"Supplier"`
+}
+
+type EvaluationMountSpec struct {
+	// <p>挂载路径</p>
+	MappingPath *string `json:"MappingPath,omitnil,omitempty" name:"MappingPath"`
+
+	// <p>类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>数据源</p>
+	PublicDataSource *PublicDataSourceFS `json:"PublicDataSource,omitnil,omitempty" name:"PublicDataSource"`
+
+	// <p>GooseFSx配置</p>
+	GooseFSx *GooseFSx `json:"GooseFSx,omitnil,omitempty" name:"GooseFSx"`
+
+	// <p>数据集配置</p>
+	PublicDataset *DataSetConfig `json:"PublicDataset,omitnil,omitempty" name:"PublicDataset"`
+
+	// <p>COS配置</p>
+	CosPathInfo *CosPathInfo `json:"CosPathInfo,omitnil,omitempty" name:"CosPathInfo"`
+
+	// <p>GooseFS配置</p>
+	GooseFSSource *GooseFS `json:"GooseFSSource,omitnil,omitempty" name:"GooseFSSource"`
+
+	// <p>用于 PublicDataset 和 PublicDataSource 中底层为 GooseFSx 的情况</p>
+	GooseFSxClientClusterId *string `json:"GooseFSxClientClusterId,omitnil,omitempty" name:"GooseFSxClientClusterId"`
+
+	// <p>是否只读</p>
+	ReadOnly *bool `json:"ReadOnly,omitnil,omitempty" name:"ReadOnly"`
+}
+
+type EvaluationOutput struct {
+	// <p>输出配置的类型，例如<br>&quot;&quot;: CFS<br>&quot;PUBLIC_DATA_SOURCE&quot;: 数据源<br>&quot;GOOSEFSX&quot;: GooseFSx<br>&quot;COS&quot;: COS</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>相关输出底层配置的ID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>相关输出底层配置的路径</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>当Type填COS时，填写本字段</p>
+	CosPathInfo *CosPathInfo `json:"CosPathInfo,omitnil,omitempty" name:"CosPathInfo"`
+
+	// <p>GooseFS配置</p>
+	GooseFSSource *GooseFS `json:"GooseFSSource,omitnil,omitempty" name:"GooseFSSource"`
+
+	// GooseFSx 配置
+	GooseFSx *GooseFSx `json:"GooseFSx,omitnil,omitempty" name:"GooseFSx"`
+
+	// GooseFSx 客户端集群 ID，输出到公有数据源且底层为 GooseFSx 时填写
+	GooseFSxClientClusterId *string `json:"GooseFSxClientClusterId,omitnil,omitempty" name:"GooseFSxClientClusterId"`
+}
+
+type EvaluationResource struct {
+	// 计费与资源
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// 计费与资源 
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// 资源组名称
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// 计费与资源 
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// 资源类型
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// 后付费资源信息
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// 部署类型
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// 资源组类型
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+}
+
+type EvaluationSet struct {
+	// 评测集ID
+	EvaluationSetId *string `json:"EvaluationSetId,omitnil,omitempty" name:"EvaluationSetId"`
+
+	// 评测模式
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// 名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 评测集
+	Dataset *SimpleCFSConfig `json:"Dataset,omitnil,omitempty" name:"Dataset"`
+
+	// 创建者
+	Creator *UserBriefInfo `json:"Creator,omitnil,omitempty" name:"Creator"`
+
+	// 负责人
+	AdministratorList []*UserBriefInfo `json:"AdministratorList,omitnil,omitempty" name:"AdministratorList"`
+
+	// 备注
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 评测集标签
+	KeywordList []*string `json:"KeywordList,omitnil,omitempty" name:"KeywordList"`
+
+	// 更新时间
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// 创建时间
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 来源
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// 资源说明，示例：推荐 CPU 4核、内存 8G
+	ResourceRemark *string `json:"ResourceRemark,omitnil,omitempty" name:"ResourceRemark"`
+
+	// 类型
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// 用于记录性能评测的评测项中用户关注的指标
+	PerformanceEvaluationMetricNameList []*MetricIntro `json:"PerformanceEvaluationMetricNameList,omitnil,omitempty" name:"PerformanceEvaluationMetricNameList"`
+
+	// 数据集就绪状态；CLS 日志数据回放评测项创建后，日志数据在后台异步拉取，本字段反映拉取进度 "PULLING": 数据集拉取中（尚未就绪） "READY":   数据集已就绪 "FAILED":  数据集拉取失败
+	DatasetStatus *string `json:"DatasetStatus,omitnil,omitempty" name:"DatasetStatus"`
+
+	// DatasetStatus 为 `FAILED` 时的失败原因
+	DatasetFailureReason *string `json:"DatasetFailureReason,omitnil,omitempty" name:"DatasetFailureReason"`
+}
+
+type EvaluationSetBaseline struct {
+	// 评测项ID
+	EvaluationSetId *string `json:"EvaluationSetId,omitnil,omitempty" name:"EvaluationSetId"`
+
+	// 评测项名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 基线指标列表，至少1个元素；每个元素的名称不重复，且名称集合等于对应评测项的Dataset.MetricNames
+	BaselineMetricList []*BaselineMetric `json:"BaselineMetricList,omitnil,omitempty" name:"BaselineMetricList"`
+
+	// 压测配置名称，取 PerformanceEvaluationConfig.Name 性能基线用于区分同一评测项下的多组压测配置，例如“并发10-短文本”和“并发50-长文本” 【后端校验】1. Category 为 EFFICIENCY 以外的基线必须为空; 2. 历史性能基线为空时按空配置参与对比
+	ConfigName *string `json:"ConfigName,omitnil,omitempty" name:"ConfigName"`
+}
+
+type EvaluationSetReference struct {
+	// 评测项ID
+	EvaluationSetId *string `json:"EvaluationSetId,omitnil,omitempty" name:"EvaluationSetId"`
+
+	// 针对评测项进行了修改的部分
+	Dataset *SimpleCFSConfig `json:"Dataset,omitnil,omitempty" name:"Dataset"`
+
+	// 评测项来源
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+}
+
+type EvaluationStoppingCondition struct {
+	// 最大并发数，达到后停止（容量探测模式下生效）
+	MaxConcurrency *int64 `json:"MaxConcurrency,omitnil,omitempty" name:"MaxConcurrency"`
+
+	// 最大运行时长（秒），达到后停止
+	MaxDurationInSeconds *int64 `json:"MaxDurationInSeconds,omitnil,omitempty" name:"MaxDurationInSeconds"`
+
+	// 最大失败率（0~1），达到后停止，例如 0.1 表示 10%
+	MaxFailureRate *float64 `json:"MaxFailureRate,omitnil,omitempty" name:"MaxFailureRate"`
+
+	// token 最低生成速度，单位为 token/s，达到后停止
+	MinOutputThroughput *float64 `json:"MinOutputThroughput,omitnil,omitempty" name:"MinOutputThroughput"`
+
+	// 其他终止条件列表，采用 key-value 结构，满足任一条件即触发停止
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Conditions []*StoppingConditionItem `json:"Conditions,omitnil,omitempty" name:"Conditions"`
+}
+
+type EvaluationSummary struct {
+	// 任务id
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 评测类型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EvaluationType *string `json:"EvaluationType,omitnil,omitempty" name:"EvaluationType"`
+
+	// 创建时间
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 客观评测指标
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ObjectiveMetrics []*ObjectiveMetric `json:"ObjectiveMetrics,omitnil,omitempty" name:"ObjectiveMetrics"`
+
+	// 主观评测指标
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SubjectiveMetrics []*SubjectiveMetric `json:"SubjectiveMetrics,omitnil,omitempty" name:"SubjectiveMetrics"`
+
+	// 评测名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TaskName *string `json:"TaskName,omitnil,omitempty" name:"TaskName"`
+}
+
+type EvaluationTaskStatistics struct {
+	// 权限范围内的逻辑任务总数
+	TotalTaskCount *int64 `json:"TotalTaskCount,omitnil,omitempty" name:"TotalTaskCount"`
+
+	// latest execution 状态为 COMPLETED 的逻辑任务数
+	CompletedTaskCount *int64 `json:"CompletedTaskCount,omitnil,omitempty" name:"CompletedTaskCount"`
+
+	// latest execution 状态为 EVALUATING 的逻辑任务数
+	EvaluatingTaskCount *int64 `json:"EvaluatingTaskCount,omitnil,omitempty" name:"EvaluatingTaskCount"`
+
+	// latest execution 由评测模板创建的逻辑任务数
+	TemplateTaskCount *int64 `json:"TemplateTaskCount,omitnil,omitempty" name:"TemplateTaskCount"`
+}
+
+type EvaluationTemplate struct {
+	// <p>评测模板ID</p>
+	EvaluationTemplateId *string `json:"EvaluationTemplateId,omitnil,omitempty" name:"EvaluationTemplateId"`
+
+	// <p>类型：CAPABILITY(功能)、EFFICIENCY(性能)、QUALITY(效果)</p>
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// <p>评测模板名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>【入参】评测模板对评测集的引用，以及独立出来可修改的部分</p>
+	EvaluationSetReferenceList []*EvaluationSetReference `json:"EvaluationSetReferenceList,omitnil,omitempty" name:"EvaluationSetReferenceList"`
+
+	// <p>【出参】评测项列表</p>
+	EvaluationSetList []*EvaluationSet `json:"EvaluationSetList,omitnil,omitempty" name:"EvaluationSetList"`
+
+	// <p>创建者信息</p>
+	Creator *UserBriefInfo `json:"Creator,omitnil,omitempty" name:"Creator"`
+
+	// <p>负责人列表</p>
+	AdministratorList []*UserBriefInfo `json:"AdministratorList,omitnil,omitempty" name:"AdministratorList"`
+
+	// <p>备注，最大长度512</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>更新时间</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>重复运行次数</p>
+	Repetition *uint64 `json:"Repetition,omitnil,omitempty" name:"Repetition"`
+
+	// <p>创建时间</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>评测配置</p>
+	PerformanceEvaluationConfigList []*PerformanceEvaluationConfig `json:"PerformanceEvaluationConfigList,omitnil,omitempty" name:"PerformanceEvaluationConfigList"`
+
+	// <p>评测使用资源</p>
+	JobResource *EvaluationResource `json:"JobResource,omitnil,omitempty" name:"JobResource"`
+}
+
 type Event struct {
 	// 事件的id
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -7642,6 +15543,26 @@ type Event struct {
 type ExecAction struct {
 	// 执行命令列表
 	Command []*string `json:"Command,omitnil,omitempty" name:"Command"`
+}
+
+type ExecutionRecord struct {
+	// 执行记录 ID（execution id）；切换详情及调用具体能力时使用
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 逻辑任务内的执行序号，从 1 开始
+	ExecutionSeq *int64 `json:"ExecutionSeq,omitnil,omitempty" name:"ExecutionSeq"`
+
+	// 本次执行创建/启动时间，RFC3339
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 本次执行进入终态的时间，RFC3339；未终态时为空
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// 本次执行状态，枚举值与同类型列表项 Status 一致
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 是否为该逻辑任务下最新 execution（冗余展示字段）
+	IsLatest *bool `json:"IsLatest,omitnil,omitempty" name:"IsLatest"`
 }
 
 type ExposeNetworkConfig struct {
@@ -7965,6 +15886,11 @@ type InferTemplateGroup struct {
 	InferTemplates []*InferTemplate `json:"InferTemplates,omitnil,omitempty" name:"InferTemplates"`
 }
 
+type InferredResultsAsModel struct {
+	// 包含推理结果的评测集名称
+	RelatedDatasetNames []*string `json:"RelatedDatasetNames,omitnil,omitempty" name:"RelatedDatasetNames"`
+}
+
 type IngressPrivateLinkInfo struct {
 	// 用户VpcId
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -8091,6 +16017,114 @@ type IntranetCallInfo struct {
 	PrivateLinkInfosV2 []*PrivateLinkInfo `json:"PrivateLinkInfosV2,omitnil,omitempty" name:"PrivateLinkInfosV2"`
 }
 
+type JudgeModel struct {
+	// 裁判模型名
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 裁判模型API来源：
+	// MS：在线服务
+	// URL：第三方URL
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// 在线服务调用信息
+	ModelServiceAPIInfo *ModelServiceAPIInfo `json:"ModelServiceAPIInfo,omitnil,omitempty" name:"ModelServiceAPIInfo"`
+
+	// 第三方URL调用信息
+	ThirdPartyAPIInfo *ThirdPartyAPIInfo `json:"ThirdPartyAPIInfo,omitnil,omitempty" name:"ThirdPartyAPIInfo"`
+
+	// 裁判模型的调用参数，JSON
+	GenerationParams *string `json:"GenerationParams,omitnil,omitempty" name:"GenerationParams"`
+
+	// 裁判模型打分模板内容
+	JudgeTemplateContent *string `json:"JudgeTemplateContent,omitnil,omitempty" name:"JudgeTemplateContent"`
+
+	// 调用裁判员模型的SystemPrompt
+	SystemPrompt *string `json:"SystemPrompt,omitnil,omitempty" name:"SystemPrompt"`
+
+	// 如果用户从页面创建，本字段记录了打分模板是从哪个内置/自定义打分模板创建的
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+type JudgeModelDetail struct {
+	// Prompt输入
+	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
+
+	// 对应需求单区域3节点1的“模型评价”
+	Response *string `json:"Response,omitnil,omitempty" name:"Response"`
+
+	// 错误信息
+	Error *string `json:"Error,omitnil,omitempty" name:"Error"`
+
+	// 裁判模型名称
+	JudgeName *string `json:"JudgeName,omitnil,omitempty" name:"JudgeName"`
+}
+
+type JudgeTemplateHint struct {
+	// 提示字段
+	Hint *string `json:"Hint,omitnil,omitempty" name:"Hint"`
+
+	// 提示描述
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+}
+
+type JudgeTemplateInfo struct {
+	// 名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 打分模板ID
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// 模板类型
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
+
+	// 模板内容
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+}
+
+type JudgedDetail struct {
+	// 待评测模型的输入，JSON字符串。例如：
+	// ```json
+	// {
+	//       "messages":[
+	//            {"role":"system","content":"xxx"},
+	//            {"role":"user","content":"1+1=?"},
+	//            {"role":"assistant","content":"2"},
+	//            {"role":"user","content":"1+2=?"},
+	//            {"role":"assistant","content":"3"}],
+	//       "seed":123
+	// }
+	// ```
+	Request *string `json:"Request,omitnil,omitempty" name:"Request"`
+
+	// 裁判模型打分详情
+	PipelineDetailedResults *PipelineDetailedResults `json:"PipelineDetailedResults,omitnil,omitempty" name:"PipelineDetailedResults"`
+
+	// 待评测模型的回答，JSON字符串列表
+	Responses []*string `json:"Responses,omitnil,omitempty" name:"Responses"`
+}
+
+type JudgedMetric struct {
+	// <p>指标名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>指标值</p>
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// <p>值是否无效</p>
+	IsInvalid *bool `json:"IsInvalid,omitnil,omitempty" name:"IsInvalid"`
+
+	// <p>单位</p>
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+}
+
+type JudgedMetricAndWeight struct {
+	// 模型在该数据集下的一个评测指标
+	Metric *JudgedMetric `json:"Metric,omitnil,omitempty" name:"Metric"`
+
+	// 该指标的权重
+	Weight *float64 `json:"Weight,omitnil,omitempty" name:"Weight"`
+}
+
 type LabelValue struct {
 	// 标签名称
 	LabelName *string `json:"LabelName,omitnil,omitempty" name:"LabelName"`
@@ -8143,6 +16177,83 @@ type LogIdentity struct {
 	PkgLogId *string `json:"PkgLogId,omitnil,omitempty" name:"PkgLogId"`
 }
 
+type LogParam struct {
+	// 查询用字段
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Service *string `json:"Service,omitnil,omitempty" name:"Service"`
+
+	// 查询用字段
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
+
+	// 查询用字段
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// 查询用字段
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// 查询起始时间
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+}
+
+type LogPullConfig struct {
+	// <p>拉取方式</p>
+	PullMode *string `json:"PullMode,omitnil,omitempty" name:"PullMode"`
+
+	// <p>跨账号拉取配置 【后端校验】 PullMode == <code>CROSS_ACCOUNT</code> 时必填</p>
+	CrossAccountConfig *CrossAccountConfig `json:"CrossAccountConfig,omitnil,omitempty" name:"CrossAccountConfig"`
+
+	// <p>日志时间范围起始，RFC3339 格式，如 <code>2026-04-01T10:00:00+08:00</code></p>
+	LogStartTime *string `json:"LogStartTime,omitnil,omitempty" name:"LogStartTime"`
+
+	// <p>日志时间范围结束，RFC3339 格式，如 <code>2026-04-01T11:00:00+08:00</code></p>
+	LogEndTime *string `json:"LogEndTime,omitnil,omitempty" name:"LogEndTime"`
+
+	// <p>筛选条件，JSON 格式的字符串，用于过滤需要拉取的日志</p>
+	FilterQuery *string `json:"FilterQuery,omitnil,omitempty" name:"FilterQuery"`
+
+	// <p>日志集 ID（CLS LogSet）</p>
+	LogSetId *string `json:"LogSetId,omitnil,omitempty" name:"LogSetId"`
+
+	// <p>日志主题 ID（CLS LogTopic）</p>
+	LogTopicId *string `json:"LogTopicId,omitnil,omitempty" name:"LogTopicId"`
+
+	// <p>拉取到的日志总条数</p>
+	LogTotalNumber *string `json:"LogTotalNumber,omitnil,omitempty" name:"LogTotalNumber"`
+
+	// <p>CLS 日志所在地域（如 &#39;ap-guangzhou&#39; 广州、&#39;ap-shanghai&#39; 上海）</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+}
+
+type LogReplayConfig struct {
+	// 预热比例，范围 [0, 1]，例如 0.1 表示用前 10% 的回放数据进行预热
+	WarmupRatio *float64 `json:"WarmupRatio,omitnil,omitempty" name:"WarmupRatio"`
+
+	// 回放模式 "BY_TIMESTAMP":  按时间戳回放，按日志原始时间间隔还原真实流量节奏 "BY_CONCURRENCY": 多并发回放，以固定并发回放日志请求 "BY_SESSION_ID": 按 session id 回放，按会话粒度组织并回放请求
+	ReplayMode *string `json:"ReplayMode,omitnil,omitempty" name:"ReplayMode"`
+
+	// 数据集中 session id 对应的字段名
+	SessionIdField *string `json:"SessionIdField,omitnil,omitempty" name:"SessionIdField"`
+
+	// 数据集中时间戳对应的字段名
+	TimestampField *string `json:"TimestampField,omitnil,omitempty" name:"TimestampField"`
+
+	// 数据集中请求体对应的字段名
+	RequestBodyField *string `json:"RequestBodyField,omitnil,omitempty" name:"RequestBodyField"`
+
+	// 并发上限
+	MaxConcurrency *int64 `json:"MaxConcurrency,omitnil,omitempty" name:"MaxConcurrency"`
+
+	// 终止条件
+	StoppingCondition *EvaluationStoppingCondition `json:"StoppingCondition,omitnil,omitempty" name:"StoppingCondition"`
+
+	// 动态控制并发的配置，JSON 格式的字符串 根据运行时指标动态调整并发，目前仅支持 ttft、tpm 两类指标，填写示例：{"ttft": 2.0, "tpm": 100000}
+	DynamicConcurrencyControl *string `json:"DynamicConcurrencyControl,omitnil,omitempty" name:"DynamicConcurrencyControl"`
+}
+
 type MaterialInfo struct {
 	// 存储类型
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -8186,6 +16297,14 @@ type Message struct {
 	MultiModalContents []*MultiModalContent `json:"MultiModalContents,omitnil,omitempty" name:"MultiModalContents"`
 }
 
+type MetricConcurrencyConfig struct {
+	// 指标名
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 选定的并发数
+	Concurrency *int64 `json:"Concurrency,omitnil,omitempty" name:"Concurrency"`
+}
+
 type MetricData struct {
 	// 训练任务id
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
@@ -8213,6 +16332,48 @@ type MetricData struct {
 	// 数据点。数组元素为不同指标的数据。数组长度不超过10。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Points []*DataPoint `json:"Points,omitnil,omitempty" name:"Points"`
+}
+
+type MetricIntro struct {
+	// 指标名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 指标简介
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 指标单位
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+}
+
+type MetricScoreRange struct {
+	// <p>评测指标名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>该评测指标下最小评分值</p>
+	Min *float64 `json:"Min,omitnil,omitempty" name:"Min"`
+
+	// <p>该评测指标下最大评分值</p>
+	Max *float64 `json:"Max,omitnil,omitempty" name:"Max"`
+}
+
+type MetricsReuseSpec struct {
+	// 评测ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 评测名称
+	TaskName *string `json:"TaskName,omitnil,omitempty" name:"TaskName"`
+
+	// 被复用的模型名称
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 被复用的数据集名称
+	DatasetName *string `json:"DatasetName,omitnil,omitempty" name:"DatasetName"`
+
+	// 用户复用的指标
+	Attachments []*EvaluationEventAttachment `json:"Attachments,omitnil,omitempty" name:"Attachments"`
+
+	// 性能评测复用：复用该任务下该模型的哪个压测配置（PerformanceEvaluationConfig.Name）的全部结果
+	PerformanceEvaluationConfigName *string `json:"PerformanceEvaluationConfigName,omitnil,omitempty" name:"PerformanceEvaluationConfigName"`
 }
 
 type ModelAccelerateTask struct {
@@ -8407,6 +16568,38 @@ type ModelAccelerateVersion struct {
 	ModelCosPath *CosPathInfo `json:"ModelCosPath,omitnil,omitempty" name:"ModelCosPath"`
 }
 
+type ModelDatasetMetrics struct {
+	// 评测集索引，从1开始
+	DatasetIndex *uint64 `json:"DatasetIndex,omitnil,omitempty" name:"DatasetIndex"`
+
+	// 该模型在该数据集上的分数
+	DatasetScore *float64 `json:"DatasetScore,omitnil,omitempty" name:"DatasetScore"`
+
+	// 该分数是否无效
+	IsScoreInvalid *bool `json:"IsScoreInvalid,omitnil,omitempty" name:"IsScoreInvalid"`
+
+	// 这个评测集占模型总分的权重，0~1的数字
+	DatasetWeight *float64 `json:"DatasetWeight,omitnil,omitempty" name:"DatasetWeight"`
+
+	// 该模型在该数据集下的所有指标和权重
+	MetricsAndWeights []*JudgedMetricAndWeight `json:"MetricsAndWeights,omitnil,omitempty" name:"MetricsAndWeights"`
+
+	// 失败的错误码
+	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
+
+	// 失败的错误信息
+	FailureReason *string `json:"FailureReason,omitnil,omitempty" name:"FailureReason"`
+
+	// 透传对应模型、对应数据集的（Subject 为 `MODEL_DATASET`） Event 的 Status
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 数据集名称
+	DatasetName *string `json:"DatasetName,omitnil,omitempty" name:"DatasetName"`
+
+	// 数据集类型
+	DatasetType *string `json:"DatasetType,omitnil,omitempty" name:"DatasetType"`
+}
+
 type ModelInfo struct {
 	// <p>模型版本id, DescribeTrainingModelVersion查询模型接口时的id<br>自动学习类型的模型填写自动学习的任务id</p>
 	ModelVersionId *string `json:"ModelVersionId,omitnil,omitempty" name:"ModelVersionId"`
@@ -8465,6 +16658,83 @@ type ModelInputInfo struct {
 	ModelInputDimension []*string `json:"ModelInputDimension,omitnil,omitempty" name:"ModelInputDimension"`
 }
 
+type ModelMetricConclusionConfig struct {
+	// 模型名称
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 该模型下的压测配置结论
+	ModelPerfConfigList []*ModelPerfConfig `json:"ModelPerfConfigList,omitnil,omitempty" name:"ModelPerfConfigList"`
+}
+
+type ModelMetrics struct {
+	// 模型索引，从1开始
+	ModelIndex *uint64 `json:"ModelIndex,omitnil,omitempty" name:"ModelIndex"`
+
+	// 该模型在所有数据集下的所有指标
+	DatasetScores []*ModelDatasetMetrics `json:"DatasetScores,omitnil,omitempty" name:"DatasetScores"`
+
+	// 模型的分数
+	ModelScore *float64 `json:"ModelScore,omitnil,omitempty" name:"ModelScore"`
+
+	// 该分数是否**无效**
+	IsScoreInvalid *bool `json:"IsScoreInvalid,omitnil,omitempty" name:"IsScoreInvalid"`
+
+	// 模型名称
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 模型完成第一个评测集的时间
+	FirstCompletionTime *string `json:"FirstCompletionTime,omitnil,omitempty" name:"FirstCompletionTime"`
+}
+
+type ModelPerfConfig struct {
+	// 压测配置名称，对应 PerformanceEvaluationConfig.Name
+	ConfigName *string `json:"ConfigName,omitnil,omitempty" name:"ConfigName"`
+
+	// 各指标选定的并发
+	MetricConcurrencyConfigList []*MetricConcurrencyConfig `json:"MetricConcurrencyConfigList,omitnil,omitempty" name:"MetricConcurrencyConfigList"`
+}
+
+type ModelProgress struct {
+	// 模型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Model *EvalModel `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 已标注数量
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ScoredCount *uint64 `json:"ScoredCount,omitnil,omitempty" name:"ScoredCount"`
+
+	// 总数
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 人工标注得分
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Score *float64 `json:"Score,omitnil,omitempty" name:"Score"`
+}
+
+type ModelServiceAPIInfo struct {
+	// 服务组ID
+	ServiceGroupId *string `json:"ServiceGroupId,omitnil,omitempty" name:"ServiceGroupId"`
+
+	// 服务组名称
+	ServiceGroupName *string `json:"ServiceGroupName,omitnil,omitempty" name:"ServiceGroupName"`
+
+	// 服务ID
+	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
+
+	// 服务版本
+	ServiceVersion *string `json:"ServiceVersion,omitnil,omitempty" name:"ServiceVersion"`
+
+	// URL前缀
+	URLPrefix *string `json:"URLPrefix,omitnil,omitempty" name:"URLPrefix"`
+
+	// 路径后缀
+	PathSuffix *string `json:"PathSuffix,omitnil,omitempty" name:"PathSuffix"`
+
+	// 鉴权Token
+	AuthToken *string `json:"AuthToken,omitnil,omitempty" name:"AuthToken"`
+}
+
 type ModelSource struct {
 	// 来源
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -8509,6 +16779,266 @@ type ModelSource struct {
 	// 自定义推理环境
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ReasoningImageInfo *ImageInfo `json:"ReasoningImageInfo,omitnil,omitempty" name:"ReasoningImageInfo"`
+}
+
+// Predefined struct for user
+type ModifyBaselineRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>基线标准</p>
+	Baseline *Baseline `json:"Baseline,omitnil,omitempty" name:"Baseline"`
+}
+
+type ModifyBaselineRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>基线标准</p>
+	Baseline *Baseline `json:"Baseline,omitnil,omitempty" name:"Baseline"`
+}
+
+func (r *ModifyBaselineRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyBaselineRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Baseline")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyBaselineRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyBaselineResponseParams struct {
+	// <p>基线标准ID</p>
+	BaselineId *string `json:"BaselineId,omitnil,omitempty" name:"BaselineId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyBaselineResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyBaselineResponseParams `json:"Response"`
+}
+
+func (r *ModifyBaselineResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyBaselineResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEvaluationModelInfoRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 按供应商维度编辑时填写；与 ModelInfo 必须且只能填写一个
+	Supplier *Supplier `json:"Supplier,omitnil,omitempty" name:"Supplier"`
+
+	// 单独编辑模型时填写；与 Supplier 必须且只能填写一个
+	ModelInfo *EvalModelInfo `json:"ModelInfo,omitnil,omitempty" name:"ModelInfo"`
+}
+
+type ModifyEvaluationModelInfoRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 按供应商维度编辑时填写；与 ModelInfo 必须且只能填写一个
+	Supplier *Supplier `json:"Supplier,omitnil,omitempty" name:"Supplier"`
+
+	// 单独编辑模型时填写；与 Supplier 必须且只能填写一个
+	ModelInfo *EvalModelInfo `json:"ModelInfo,omitnil,omitempty" name:"ModelInfo"`
+}
+
+func (r *ModifyEvaluationModelInfoRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEvaluationModelInfoRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "Supplier")
+	delete(f, "ModelInfo")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyEvaluationModelInfoRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEvaluationModelInfoResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyEvaluationModelInfoResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyEvaluationModelInfoResponseParams `json:"Response"`
+}
+
+func (r *ModifyEvaluationModelInfoResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEvaluationModelInfoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEvaluationSetRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测项</p>
+	EvaluationSet *EvaluationSet `json:"EvaluationSet,omitnil,omitempty" name:"EvaluationSet"`
+}
+
+type ModifyEvaluationSetRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测项</p>
+	EvaluationSet *EvaluationSet `json:"EvaluationSet,omitnil,omitempty" name:"EvaluationSet"`
+}
+
+func (r *ModifyEvaluationSetRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEvaluationSetRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "EvaluationSet")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyEvaluationSetRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEvaluationSetResponseParams struct {
+	// <p>评测项ID</p>
+	EvaluationSetId *string `json:"EvaluationSetId,omitnil,omitempty" name:"EvaluationSetId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyEvaluationSetResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyEvaluationSetResponseParams `json:"Response"`
+}
+
+func (r *ModifyEvaluationSetResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEvaluationSetResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEvaluationTemplateRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测模板</p>
+	EvaluationTemplate *EvaluationTemplate `json:"EvaluationTemplate,omitnil,omitempty" name:"EvaluationTemplate"`
+}
+
+type ModifyEvaluationTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>评测模板</p>
+	EvaluationTemplate *EvaluationTemplate `json:"EvaluationTemplate,omitnil,omitempty" name:"EvaluationTemplate"`
+}
+
+func (r *ModifyEvaluationTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEvaluationTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "EvaluationTemplate")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyEvaluationTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEvaluationTemplateResponseParams struct {
+	// <p>评测模板ID</p>
+	EvaluationTemplateId *string `json:"EvaluationTemplateId,omitnil,omitempty" name:"EvaluationTemplateId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyEvaluationTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyEvaluationTemplateResponseParams `json:"Response"`
+}
+
+func (r *ModifyEvaluationTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEvaluationTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -9283,6 +17813,550 @@ func (r *ModifyNotebookTagsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifyObjectiveEvaluationMetricsWeightsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 数据集与指标权重
+	DatasetWeights []*WeightsOfDataset `json:"DatasetWeights,omitnil,omitempty" name:"DatasetWeights"`
+}
+
+type ModifyObjectiveEvaluationMetricsWeightsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 数据集与指标权重
+	DatasetWeights []*WeightsOfDataset `json:"DatasetWeights,omitnil,omitempty" name:"DatasetWeights"`
+}
+
+func (r *ModifyObjectiveEvaluationMetricsWeightsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyObjectiveEvaluationMetricsWeightsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "DatasetWeights")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyObjectiveEvaluationMetricsWeightsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyObjectiveEvaluationMetricsWeightsResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyObjectiveEvaluationMetricsWeightsResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyObjectiveEvaluationMetricsWeightsResponseParams `json:"Response"`
+}
+
+func (r *ModifyObjectiveEvaluationMetricsWeightsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyObjectiveEvaluationMetricsWeightsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyObjectiveEvaluationNameRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 任务名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type ModifyObjectiveEvaluationNameRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 任务名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+func (r *ModifyObjectiveEvaluationNameRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyObjectiveEvaluationNameRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "Name")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyObjectiveEvaluationNameRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyObjectiveEvaluationNameResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyObjectiveEvaluationNameResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyObjectiveEvaluationNameResponseParams `json:"Response"`
+}
+
+func (r *ModifyObjectiveEvaluationNameResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyObjectiveEvaluationNameResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyObjectiveEvaluationRequestParams struct {
+	// <p>任务ID</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>评测集</p>
+	InputDatasets []*SimpleCFSConfig `json:"InputDatasets,omitnil,omitempty" name:"InputDatasets"`
+
+	// <p>模型配置</p>
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// <p>描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>创建来源</p>
+	CreateSource *string `json:"CreateSource,omitnil,omitempty" name:"CreateSource"`
+
+	// <p>计费</p>
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// <p>资源</p>
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// <p>预付费资源</p>
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// <p>资源类型</p>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>资源组名称</p>
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// <p>部署类型</p>
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>后付费资源信息</p>
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// <p>评测脚本资源</p>
+	JobResource *EvaluationResource `json:"JobResource,omitnil,omitempty" name:"JobResource"`
+
+	// <p>评测模式</p>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>资源组类型</p>
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// <p>评测模板</p>
+	EvaluationTemplate *EvaluationTemplate `json:"EvaluationTemplate,omitnil,omitempty" name:"EvaluationTemplate"`
+
+	// <p>评测次数（默认为1）</p>
+	Repetition *uint64 `json:"Repetition,omitnil,omitempty" name:"Repetition"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+}
+
+type ModifyObjectiveEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>任务ID</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>评测集</p>
+	InputDatasets []*SimpleCFSConfig `json:"InputDatasets,omitnil,omitempty" name:"InputDatasets"`
+
+	// <p>模型配置</p>
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// <p>描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>创建来源</p>
+	CreateSource *string `json:"CreateSource,omitnil,omitempty" name:"CreateSource"`
+
+	// <p>计费</p>
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// <p>资源</p>
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// <p>预付费资源</p>
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// <p>资源类型</p>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>资源组名称</p>
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// <p>部署类型</p>
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>后付费资源信息</p>
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// <p>评测脚本资源</p>
+	JobResource *EvaluationResource `json:"JobResource,omitnil,omitempty" name:"JobResource"`
+
+	// <p>评测模式</p>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>资源组类型</p>
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// <p>评测模板</p>
+	EvaluationTemplate *EvaluationTemplate `json:"EvaluationTemplate,omitnil,omitempty" name:"EvaluationTemplate"`
+
+	// <p>评测次数（默认为1）</p>
+	Repetition *uint64 `json:"Repetition,omitnil,omitempty" name:"Repetition"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+}
+
+func (r *ModifyObjectiveEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyObjectiveEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TaskId")
+	delete(f, "TiProjectId")
+	delete(f, "Name")
+	delete(f, "InputDatasets")
+	delete(f, "Models")
+	delete(f, "Description")
+	delete(f, "CreateSource")
+	delete(f, "ChargeType")
+	delete(f, "ResourceGroupId")
+	delete(f, "Resources")
+	delete(f, "InstanceType")
+	delete(f, "ResourceGroupName")
+	delete(f, "DeployType")
+	delete(f, "InstancePerReplicas")
+	delete(f, "Tags")
+	delete(f, "InstanceTypeAlias")
+	delete(f, "JobResource")
+	delete(f, "Mode")
+	delete(f, "ResourceGroupSWType")
+	delete(f, "EvaluationTemplate")
+	delete(f, "Repetition")
+	delete(f, "ResourceSupplyAttribute")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyObjectiveEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyObjectiveEvaluationResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyObjectiveEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyObjectiveEvaluationResponseParams `json:"Response"`
+}
+
+func (r *ModifyObjectiveEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyObjectiveEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyObjevalTagsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 评测ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 标签
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+}
+
+type ModifyObjevalTagsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 评测ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 标签
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+}
+
+func (r *ModifyObjevalTagsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyObjevalTagsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "Tags")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyObjevalTagsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyObjevalTagsResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyObjevalTagsResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyObjevalTagsResponseParams `json:"Response"`
+}
+
+func (r *ModifyObjevalTagsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyObjevalTagsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPerformanceEvaluationConclusionConfigRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务ID</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>性能评测模型整体结论</p>
+	ModelMetricConclusionConfigList []*ModelMetricConclusionConfig `json:"ModelMetricConclusionConfigList,omitnil,omitempty" name:"ModelMetricConclusionConfigList"`
+}
+
+type ModifyPerformanceEvaluationConclusionConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务ID</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>性能评测模型整体结论</p>
+	ModelMetricConclusionConfigList []*ModelMetricConclusionConfig `json:"ModelMetricConclusionConfigList,omitnil,omitempty" name:"ModelMetricConclusionConfigList"`
+}
+
+func (r *ModifyPerformanceEvaluationConclusionConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPerformanceEvaluationConclusionConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "ModelMetricConclusionConfigList")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyPerformanceEvaluationConclusionConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPerformanceEvaluationConclusionConfigResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyPerformanceEvaluationConclusionConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyPerformanceEvaluationConclusionConfigResponseParams `json:"Response"`
+}
+
+func (r *ModifyPerformanceEvaluationConclusionConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPerformanceEvaluationConclusionConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPerformanceEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>压测配置</p>
+	PerformanceEvaluation *PerformanceEvaluation `json:"PerformanceEvaluation,omitnil,omitempty" name:"PerformanceEvaluation"`
+
+	// <p>接口修改内容</p>
+	ModificationField *PerformanceEvaluation `json:"ModificationField,omitnil,omitempty" name:"ModificationField"`
+}
+
+type ModifyPerformanceEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>压测配置</p>
+	PerformanceEvaluation *PerformanceEvaluation `json:"PerformanceEvaluation,omitnil,omitempty" name:"PerformanceEvaluation"`
+
+	// <p>接口修改内容</p>
+	ModificationField *PerformanceEvaluation `json:"ModificationField,omitnil,omitempty" name:"ModificationField"`
+}
+
+func (r *ModifyPerformanceEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPerformanceEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "PerformanceEvaluation")
+	delete(f, "ModificationField")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyPerformanceEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPerformanceEvaluationResponseParams struct {
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyPerformanceEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyPerformanceEvaluationResponseParams `json:"Response"`
+}
+
+func (r *ModifyPerformanceEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPerformanceEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyRoleAccessRulesRequestParams struct {
 
 }
@@ -9552,6 +18626,315 @@ func (r *ModifyServiceGroupWeightsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyServiceGroupWeightsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySubevalTagsRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 评测ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 标签
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+}
+
+type ModifySubevalTagsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 评测ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 标签
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+}
+
+func (r *ModifySubevalTagsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySubevalTagsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "Tags")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifySubevalTagsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySubevalTagsResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifySubevalTagsResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifySubevalTagsResponseParams `json:"Response"`
+}
+
+func (r *ModifySubevalTagsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySubevalTagsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySubjectiveEvaluationNameRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 任务名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type ModifySubjectiveEvaluationNameRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 任务名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+func (r *ModifySubjectiveEvaluationNameRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySubjectiveEvaluationNameRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "Name")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifySubjectiveEvaluationNameRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySubjectiveEvaluationNameResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifySubjectiveEvaluationNameResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifySubjectiveEvaluationNameResponseParams `json:"Response"`
+}
+
+func (r *ModifySubjectiveEvaluationNameResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySubjectiveEvaluationNameResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySubjectiveEvaluationRequestParams struct {
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 评测集
+	InputDatasets []*SimpleCFSConfig `json:"InputDatasets,omitnil,omitempty" name:"InputDatasets"`
+
+	// 模型配置
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// 评测输出配置
+	Output *EvaluationOutput `json:"Output,omitnil,omitempty" name:"Output"`
+
+	// 描述
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 计费
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// 资源
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// 预付费资源
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// 资源类型
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// 资源组名称
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// 部署类型
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// 标签
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// 后付费资源信息
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// 资源组软件类型
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+}
+
+type ModifySubjectiveEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 评测集
+	InputDatasets []*SimpleCFSConfig `json:"InputDatasets,omitnil,omitempty" name:"InputDatasets"`
+
+	// 模型配置
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// 评测输出配置
+	Output *EvaluationOutput `json:"Output,omitnil,omitempty" name:"Output"`
+
+	// 描述
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 计费
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// 资源
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// 预付费资源
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// 资源类型
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// 资源组名称
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// 部署类型
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// 标签
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// 后付费资源信息
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// 资源组软件类型
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+}
+
+func (r *ModifySubjectiveEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySubjectiveEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TaskId")
+	delete(f, "TiProjectId")
+	delete(f, "Name")
+	delete(f, "InputDatasets")
+	delete(f, "Models")
+	delete(f, "Output")
+	delete(f, "Description")
+	delete(f, "ChargeType")
+	delete(f, "ResourceGroupId")
+	delete(f, "Resources")
+	delete(f, "InstanceType")
+	delete(f, "ResourceGroupName")
+	delete(f, "DeployType")
+	delete(f, "InstancePerReplicas")
+	delete(f, "Tags")
+	delete(f, "InstanceTypeAlias")
+	delete(f, "ResourceGroupSWType")
+	delete(f, "ResourceSupplyAttribute")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifySubjectiveEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySubjectiveEvaluationResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifySubjectiveEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifySubjectiveEvaluationResponseParams `json:"Response"`
+}
+
+func (r *ModifySubjectiveEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySubjectiveEvaluationResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -10125,6 +19508,299 @@ type NumOrPercent struct {
 	Value *int64 `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
+type ObjectiveEvaluation struct {
+	// 任务ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 评测名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 进度
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Progress *float64 `json:"Progress,omitnil,omitempty" name:"Progress"`
+
+	// 状态
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	//  失败原因
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FailureReason *string `json:"FailureReason,omitnil,omitempty" name:"FailureReason"`
+
+	// 创建时间
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 计费与资源
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// 计费与资源 
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// 计费与资源 
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// 资源类型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// 资源组名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// 错误码
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
+
+	// 计费信息
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BillingInfo *string `json:"BillingInfo,omitnil,omitempty" name:"BillingInfo"`
+
+	// 计费状态
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BusinessStatus *string `json:"BusinessStatus,omitnil,omitempty" name:"BusinessStatus"`
+
+	// 评测的模型列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// 评测集
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Datasets []*SimpleCFSConfig `json:"Datasets,omitnil,omitempty" name:"Datasets"`
+
+	// 评测的开源数据集
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EvaluationSuites []*string `json:"EvaluationSuites,omitnil,omitempty" name:"EvaluationSuites"`
+
+	// 标签
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// 资源组类型
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// 已运行时长（秒）
+	DurationInSeconds *int64 `json:"DurationInSeconds,omitnil,omitempty" name:"DurationInSeconds"`
+
+	// 部署类型
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// Uin
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// SubUin
+	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
+
+	// SubUinName
+	SubUinName *string `json:"SubUinName,omitnil,omitempty" name:"SubUinName"`
+
+	// Region
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// 评测进度详情
+	Events []*ObjevalEvent `json:"Events,omitnil,omitempty" name:"Events"`
+
+	// 后付费资源信息
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// TRAIN
+	CreateSource *string `json:"CreateSource,omitnil,omitempty" name:"CreateSource"`
+
+	// 评测进度
+	JudgingProgress *float64 `json:"JudgingProgress,omitnil,omitempty" name:"JudgingProgress"`
+
+	// 模型第一个评测集完成的时间
+	FirstCompletionTime *string `json:"FirstCompletionTime,omitnil,omitempty" name:"FirstCompletionTime"`
+
+	// 评测模式
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// 评测脚本资源
+	JobResource *EvaluationResource `json:"JobResource,omitnil,omitempty" name:"JobResource"`
+
+	// 评测模板，当 Mode == EVALUATION_TEMPLATE 时返回
+	EvaluationTemplate *EvaluationTemplate `json:"EvaluationTemplate,omitnil,omitempty" name:"EvaluationTemplate"`
+
+	// 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+	MainTaskId *string `json:"MainTaskId,omitnil,omitempty" name:"MainTaskId"`
+
+	// 逻辑任务内的执行序号，从 1 开始
+	ExecutionSeq *int64 `json:"ExecutionSeq,omitnil,omitempty" name:"ExecutionSeq"`
+
+	// 本次 execution 进入终态的时间，RFC3339；未终态时为空
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// 是否为该逻辑任务下最新 execution（冗余展示字段）
+	IsLatest *bool `json:"IsLatest,omitnil,omitempty" name:"IsLatest"`
+
+	// 同逻辑任务下全部 execution 摘要；仅当列表请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExecutionRecords []*ExecutionRecord `json:"ExecutionRecords,omitnil,omitempty" name:"ExecutionRecords"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+
+	// 资源所属工作空间 ID，默认空间为 "0"
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type ObjectiveEvaluationReuseCandidate struct {
+	// 逻辑任务 ID
+	MainTaskId *string `json:"MainTaskId,omitnil,omitempty" name:"MainTaskId"`
+
+	// 执行记录 ID（execution id）
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 逻辑任务名称
+	TaskName *string `json:"TaskName,omitnil,omitempty" name:"TaskName"`
+
+	// 命中的模型名
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 命中的数据集名
+	DatasetName *string `json:"DatasetName,omitnil,omitempty" name:"DatasetName"`
+
+	// execution 状态
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// execution 创建时间，RFC3339
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// execution 完成时间，RFC3339；未终态时为空
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// execution 序号
+	ExecutionSeq *int64 `json:"ExecutionSeq,omitnil,omitempty" name:"ExecutionSeq"`
+
+	// 是否为当前逻辑任务的最新 execution
+	IsLatest *bool `json:"IsLatest,omitnil,omitempty" name:"IsLatest"`
+
+	// 该 execution 在该模型和数据集下可复用的指标
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Attachments []*EvaluationEventAttachment `json:"Attachments,omitnil,omitempty" name:"Attachments"`
+}
+
+type ObjectiveMetric struct {
+	// 数据集文件路径
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasetFilepath *string `json:"DatasetFilepath,omitnil,omitempty" name:"DatasetFilepath"`
+
+	// 指标名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 指标值
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// 客观评测集
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EvaluationSuite *string `json:"EvaluationSuite,omitnil,omitempty" name:"EvaluationSuite"`
+
+	// 指标单位
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+}
+
+type ObjevalCompMetric struct {
+	// 当前数据是哪个任务评出来的（ID）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 当前数据是哪个任务评出来的（任务名）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TaskName *string `json:"TaskName,omitnil,omitempty" name:"TaskName"`
+
+	// 当前数据是任务的哪个模型评出来的：行名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Model *EvalModel `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 当前数据是任务的哪个开源数据集评出来的：列名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EvaluationSuite *string `json:"EvaluationSuite,omitnil,omitempty" name:"EvaluationSuite"`
+
+	// 当前数据的值
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type ObjevalCompResult struct {
+	// 当前是哪个指标对应的数据
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
+
+	// 客观评测对比表格数据点
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ObjevalCompMetrics []*ObjevalCompMetric `json:"ObjevalCompMetrics,omitnil,omitempty" name:"ObjevalCompMetrics"`
+}
+
+type ObjevalEvent struct {
+	// <p>// Subject 事件主题：<br>// <code>MODEL_DEPLOYMENT</code>: 模型部署 -&gt; 列表页<br>// <code>MODEL</code>: 评测当前模型 -&gt; 结果页<br>// <code>MODEL_DATASET</code>: 评测当前数据集 -&gt; 列表页 + 结果页</p>
+	Subject *string `json:"Subject,omitnil,omitempty" name:"Subject"`
+
+	// <p>状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>关于哪个模型（从 1 开始）</p>
+	ModelIndex *int64 `json:"ModelIndex,omitnil,omitempty" name:"ModelIndex"`
+
+	// <p>关于哪个评测集（从 1 开始）</p>
+	DatasetIndex *int64 `json:"DatasetIndex,omitnil,omitempty" name:"DatasetIndex"`
+
+	// <p>进度的总量</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>进度的已完成量</p>
+	FinishedCount *int64 `json:"FinishedCount,omitnil,omitempty" name:"FinishedCount"`
+
+	// <p>事件开始时间</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>事件结束时间</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>已持续时长（秒）</p>
+	DurationInSeconds *int64 `json:"DurationInSeconds,omitnil,omitempty" name:"DurationInSeconds"`
+
+	// <p>预估剩余时长（秒）</p>
+	RemainingDurationInSeconds *int64 `json:"RemainingDurationInSeconds,omitnil,omitempty" name:"RemainingDurationInSeconds"`
+
+	// <p>评测时间附属信息</p>
+	Attachments []*EvaluationEventAttachment `json:"Attachments,omitnil,omitempty" name:"Attachments"`
+
+	// <p>评测集</p>
+	Dataset *SimpleCFSConfig `json:"Dataset,omitnil,omitempty" name:"Dataset"`
+
+	// <p>客观评测用户自定义评测集裁判员模型打分进度</p>
+	JudgedCount *int64 `json:"JudgedCount,omitnil,omitempty" name:"JudgedCount"`
+
+	// <p>推理失败数量</p>
+	InferenceFailureCount *int64 `json:"InferenceFailureCount,omitnil,omitempty" name:"InferenceFailureCount"`
+
+	// <p>打分失败数量</p>
+	JudgingFailureCount *int64 `json:"JudgingFailureCount,omitnil,omitempty" name:"JudgingFailureCount"`
+
+	// <p>评测运行的模式</p>
+	JobMode *string `json:"JobMode,omitnil,omitempty" name:"JobMode"`
+
+	// <p>评测相关的模型</p>
+	Model *EvalModel `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>失败原因错误码；Status 为 PENDING 时可能承载排队原因对应的错误码；空字符串表示无</p>
+	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
+
+	// <p>失败原因；Status 为 PENDING 时可能承载排队原因；空字符串表示无</p>
+	FailureReason *string `json:"FailureReason,omitnil,omitempty" name:"FailureReason"`
+}
+
 type OperatorInfo struct {
 	// <p>操作者子账号 UIN</p>
 	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
@@ -10145,6 +19821,280 @@ type Option struct {
 
 	// <p>指标值</p>
 	Value *int64 `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type PerformanceConfigMetrics struct {
+	// <p>压测配置名称</p>
+	ConfigName *string `json:"ConfigName,omitnil,omitempty" name:"ConfigName"`
+
+	// <p>该配置下的评测状态</p><p>枚举值：</p><ul><li>COMPLETED： 配置任务完成</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>失败时的错误码</p>
+	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
+
+	// <p>失败后的详细错误信息</p>
+	FailureReason *string `json:"FailureReason,omitnil,omitempty" name:"FailureReason"`
+
+	// <p>该配置的评测模式</p><p>枚举值：</p><ul><li>CONCURRENCY_TEST： 多并发压测</li></ul>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>各阶段（并发数/梯度）的指标结果</p>
+	StageMetrics []*PerformanceStageMetrics `json:"StageMetrics,omitnil,omitempty" name:"StageMetrics"`
+
+	// <p>配置压测执行时长</p>
+	DurationInSeconds *uint64 `json:"DurationInSeconds,omitnil,omitempty" name:"DurationInSeconds"`
+
+	// 仅 LOG_REPLAY 模式有值：本次回放结果与 CLS 原始日志记录值的聚合对比
+	ReplayComparison *ReplayComparison `json:"ReplayComparison,omitnil,omitempty" name:"ReplayComparison"`
+}
+
+type PerformanceEvaluation struct {
+	// <p>任务ID</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>任务名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>模型配置</p>
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// <p>任务描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>压测配置</p>
+	PerformanceEvaluationConfigList []*PerformanceEvaluationConfig `json:"PerformanceEvaluationConfigList,omitnil,omitempty" name:"PerformanceEvaluationConfigList"`
+
+	// <p>任务资源</p>
+	JobResource *EvaluationResource `json:"JobResource,omitnil,omitempty" name:"JobResource"`
+
+	// <p>评测配置模版ID</p>
+	EvaluationTemplateId *string `json:"EvaluationTemplateId,omitnil,omitempty" name:"EvaluationTemplateId"`
+
+	// <p>评测状态</p><p>枚举值：</p><ul><li>FAILED： 评测失败</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>运行时长</p><p>单位：秒</p>
+	DurationInSeconds *int64 `json:"DurationInSeconds,omitnil,omitempty" name:"DurationInSeconds"`
+
+	// <p>失败原因</p>
+	FailureReason *string `json:"FailureReason,omitnil,omitempty" name:"FailureReason"`
+
+	// <p>失败错误码</p>
+	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
+
+	// <p>创建时间</p><p>参数格式：2026-04-23 12:23:10</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>更新时间</p><p>参数格式：2026-04-23 12:23:10</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>评测事件详情</p>
+	Events []*ObjevalEvent `json:"Events,omitnil,omitempty" name:"Events"`
+
+	// <p>日志查询参数</p>
+	LogParams []*LogParam `json:"LogParams,omitnil,omitempty" name:"LogParams"`
+
+	// <p>用户uin</p>
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// <p>用户subuin</p>
+	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
+
+	// <p>用户subuin名称</p>
+	SubUinName *string `json:"SubUinName,omitnil,omitempty" name:"SubUinName"`
+
+	// <p>地域</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>评测模式</p><p>枚举值：</p><ul><li>EVALUATION_TEMPLATE：  从评测模板创建</li></ul>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>计费详情</p>
+	BillingInfo *string `json:"BillingInfo,omitnil,omitempty" name:"BillingInfo"`
+
+	// <p>计费状态</p>
+	BusinessStatus *string `json:"BusinessStatus,omitnil,omitempty" name:"BusinessStatus"`
+
+	// 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+	MainTaskId *string `json:"MainTaskId,omitnil,omitempty" name:"MainTaskId"`
+
+	// 逻辑任务内的执行序号，从 1 开始
+	ExecutionSeq *int64 `json:"ExecutionSeq,omitnil,omitempty" name:"ExecutionSeq"`
+
+	// 本次 execution 进入终态的时间，RFC3339；未终态时为空
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// 是否为该逻辑任务下最新 execution（冗余展示字段）
+	IsLatest *bool `json:"IsLatest,omitnil,omitempty" name:"IsLatest"`
+
+	// 同逻辑任务下全部 execution 摘要；详情接口返回，列表仅当请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExecutionRecords []*ExecutionRecord `json:"ExecutionRecords,omitnil,omitempty" name:"ExecutionRecords"`
+}
+
+type PerformanceEvaluationConfig struct {
+	// <p>性能评测配置名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>性能评测模式</p>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>多并发模式配置</p>
+	ConcurrencyTestConfig *ConcurrencyTestConfig `json:"ConcurrencyTestConfig,omitnil,omitempty" name:"ConcurrencyTestConfig"`
+
+	// <p>容量探测配置</p>
+	CapacityProbeConfig *CapacityProbingConfig `json:"CapacityProbeConfig,omitnil,omitempty" name:"CapacityProbeConfig"`
+
+	// <p>指标名列表</p>
+	ObservedMetrics []*string `json:"ObservedMetrics,omitnil,omitempty" name:"ObservedMetrics"`
+
+	// <p>评测集</p>
+	EvaluationSet *EvaluationSet `json:"EvaluationSet,omitnil,omitempty" name:"EvaluationSet"`
+
+	// <p>评测集来源</p>
+	DatasetSource *string `json:"DatasetSource,omitnil,omitempty" name:"DatasetSource"`
+
+	// <p>Tokenizer路径</p>
+	TokenizerPath *string `json:"TokenizerPath,omitnil,omitempty" name:"TokenizerPath"`
+
+	// <p>推理超参</p>
+	InferenceParams *string `json:"InferenceParams,omitnil,omitempty" name:"InferenceParams"`
+
+	// CLS 日志数据回放模式配置 【后端校验】Mode = LOG_REPLAY 时必填
+	LogReplayConfig *LogReplayConfig `json:"LogReplayConfig,omitnil,omitempty" name:"LogReplayConfig"`
+}
+
+type PerformanceEvaluationMetricGroup struct {
+	// 指标组名称，例如 `TTFT（首Token耗时）`
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 指标简介，包含指标名、介绍和指标单位
+	MetricIntros []*MetricIntro `json:"MetricIntros,omitnil,omitempty" name:"MetricIntros"`
+}
+
+type PerformanceEvaluationReuseCandidate struct {
+	// 逻辑任务 ID
+	MainTaskId *string `json:"MainTaskId,omitnil,omitempty" name:"MainTaskId"`
+
+	// 执行记录 ID（execution id）
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 逻辑任务名称
+	TaskName *string `json:"TaskName,omitnil,omitempty" name:"TaskName"`
+
+	// 命中的模型名
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 命中的数据集名
+	DatasetName *string `json:"DatasetName,omitnil,omitempty" name:"DatasetName"`
+
+	// execution 状态
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// execution 创建时间，RFC3339
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// execution 完成时间，RFC3339；未终态时为空
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// execution 序号
+	ExecutionSeq *int64 `json:"ExecutionSeq,omitnil,omitempty" name:"ExecutionSeq"`
+
+	// 是否为当前逻辑任务的最新 execution
+	IsLatest *bool `json:"IsLatest,omitnil,omitempty" name:"IsLatest"`
+
+	// 该 execution 在该模型和数据集下可复用的指标
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Metrics []*JudgedMetric `json:"Metrics,omitnil,omitempty" name:"Metrics"`
+}
+
+type PerformanceModelMetrics struct {
+	// 模型名称
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 该模型在各压测配置下的指标结果
+	ConfigMetrics []*PerformanceConfigMetrics `json:"ConfigMetrics,omitnil,omitempty" name:"ConfigMetrics"`
+}
+
+type PerformanceStageMetrics struct {
+	// <p>并发数</p>
+	Concurrency *uint64 `json:"Concurrency,omitnil,omitempty" name:"Concurrency"`
+
+	// <p>评测配置并发阶段下标</p>
+	StageIndex *uint64 `json:"StageIndex,omitnil,omitempty" name:"StageIndex"`
+
+	// <p>评测状态</p><p>枚举值：</p><ul><li>FAILED： 失败</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>性能指标列表</p>
+	Metrics []*JudgedMetric `json:"Metrics,omitnil,omitempty" name:"Metrics"`
+
+	// <p>时序数据</p>
+	TimeSeriesMetrics []*PerformanceTimeSeriesPoint `json:"TimeSeriesMetrics,omitnil,omitempty" name:"TimeSeriesMetrics"`
+
+	// <p>负载阶段</p>
+	Load *float64 `json:"Load,omitnil,omitempty" name:"Load"`
+
+	// <p>开始时间</p><p>参数格式：2026-04-23 12:23:10</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间</p><p>参数格式：2026-04-23 12:23:10</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+}
+
+type PerformanceTimeSeriesPoint struct {
+	// 数据点时间戳，RFC3339 格式，如 `2026-04-01T10:00:30+08:00`
+	Timestamp *string `json:"Timestamp,omitnil,omitempty" name:"Timestamp"`
+
+	// 距离评测开始的秒数
+	ElapsedSeconds *uint64 `json:"ElapsedSeconds,omitnil,omitempty" name:"ElapsedSeconds"`
+
+	// 该时刻的各项指标值
+	Metrics []*JudgedMetric `json:"Metrics,omitnil,omitempty" name:"Metrics"`
+}
+
+type PipelineDetailedResults struct {
+	// 分数
+	Score *float64 `json:"Score,omitnil,omitempty" name:"Score"`
+
+	// 裁判模型打分详情
+	PipelineItemResults []*PipelineItemResult `json:"PipelineItemResults,omitnil,omitempty" name:"PipelineItemResults"`
+}
+
+type PipelineItem struct {
+	// PREPROCESS 前处理     JUDGE_MODEL 裁判员模型
+	// POSTPROCESS 后处理
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// （前处理/后处理的）脚本内容
+	FileContent *string `json:"FileContent,omitnil,omitempty" name:"FileContent"`
+
+	// 裁判模型配置
+	JudgeModel *JudgeModel `json:"JudgeModel,omitnil,omitempty" name:"JudgeModel"`
+
+	// 处理脚本模板ID
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+type PipelineItemResult struct {
+	// Type 步骤类型
+	// - PREPROCESS： 前处理
+	// - JUDGE_MODEL：裁判模型打分
+	// - POSTPROCESS：后处理
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// 前处理详情
+	PreProcessDetail *PreProcessDetail `json:"PreProcessDetail,omitnil,omitempty" name:"PreProcessDetail"`
+
+	// 裁判模型打分详情
+	JudgeModelDetail *JudgeModelDetail `json:"JudgeModelDetail,omitnil,omitempty" name:"JudgeModelDetail"`
+
+	// 后处理详情
+	PostProcessDetail *PostProcessDetail `json:"PostProcessDetail,omitnil,omitempty" name:"PostProcessDetail"`
+
+	// 该结果是否是平台默认添加的步骤而产生的
+	IsDefault *bool `json:"IsDefault,omitnil,omitempty" name:"IsDefault"`
 }
 
 type PlatformImageInfo struct {
@@ -10310,6 +20260,22 @@ type PodSSHInfo struct {
 	LoginCommand *string `json:"LoginCommand,omitnil,omitempty" name:"LoginCommand"`
 }
 
+type PostProcessDetail struct {
+	// 结果
+	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 错误信息
+	Error *string `json:"Error,omitnil,omitempty" name:"Error"`
+}
+
+type PreProcessDetail struct {
+	// 结果
+	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 错误信息
+	Error *string `json:"Error,omitnil,omitempty" name:"Error"`
+}
+
 type PresetImageInfo struct {
 	// <p>镜像id</p>
 	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
@@ -10450,6 +20416,24 @@ type ProbeAction struct {
 
 	// 探针类型，默认 HTTPGet，可选值：HTTPGet、Exec、TCPSocket
 	ActionType *string `json:"ActionType,omitnil,omitempty" name:"ActionType"`
+}
+
+type PublicAlgo struct {
+	// Llama3 系列模型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
+
+	// llama_3_8b_chat-v1
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublicAlgoVersionId *string `json:"PublicAlgoVersionId,omitnil,omitempty" name:"PublicAlgoVersionId"`
+
+	// v1
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// llama_3_8b_chat
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublicAlgoGroupId *string `json:"PublicAlgoGroupId,omitnil,omitempty" name:"PublicAlgoGroupId"`
 }
 
 type PublicAlgoVersion struct {
@@ -10650,6 +20634,12 @@ type RepairTaskInfo struct {
 
 	// <p>产品类型，支持取值：<br>    //<br>    // - <code>CVM</code>：云服务器<br>    // - <code>CDH</code>：专用宿主机<br>    // - <code>CPM2.0</code>：裸金属云服务器</p>
 	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
+}
+
+type ReplayComparison struct {
+	// 扁平化的对比指标，Name 编码「<指标> <维度> <统计量>」，例如： "Output Tokens Diff P90"、"Latency Replay Mean"、"TTFT Reference Max" 指标：Output Tokens / Input Tokens / Latency / TTFT / TPOT / Cache Hit Rate 维度：Replay（回放）/ Reference（CLS 原始）/ Diff（差值） 统计量：Count / Mean / Min / Max / AbsMean（仅 Diff）/ P10 / P50 / P75 / P90 / P95 / P99
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Metrics []*JudgedMetric `json:"Metrics,omitnil,omitempty" name:"Metrics"`
 }
 
 type ResourceConf struct {
@@ -10875,6 +20865,24 @@ type ResourceSupplyAttribute struct {
 	ClusterType *string `json:"ClusterType,omitnil,omitempty" name:"ClusterType"`
 }
 
+type ResponseScore struct {
+	// model 1
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 回答
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Response *string `json:"Response,omitnil,omitempty" name:"Response"`
+
+	// 是否打分
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IsScored *bool `json:"IsScored,omitnil,omitempty" name:"IsScored"`
+
+	// 打分
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Score *float64 `json:"Score,omitnil,omitempty" name:"Score"`
+}
+
 type RoleBriefInfo struct {
 	// <p>角色id</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -10972,6 +20980,28 @@ type SchemaInfo struct {
 
 	// 数据类型
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+type ScoreInfo struct {
+	// 评测集的提示
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
+
+	// 评测集的标准响应
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StandardResponse *string `json:"StandardResponse,omitnil,omitempty" name:"StandardResponse"`
+
+	// 打分
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ResponseScores []*ResponseScore `json:"ResponseScores,omitnil,omitempty" name:"ResponseScores"`
+}
+
+type ScoringInput struct {
+	// 数据集的一条输入
+	Data *string `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 该数据的推理结果
+	Responses []*string `json:"Responses,omitnil,omitempty" name:"Responses"`
 }
 
 type Service struct {
@@ -11502,6 +21532,59 @@ type SidecarSpec struct {
 	ImageInfo *ImageInfo `json:"ImageInfo,omitnil,omitempty" name:"ImageInfo"`
 }
 
+type SimpleCFSConfig struct {
+	// <p>cfs的实例的ID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>存储的路径</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>评测集类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>评测集名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>本评测集使用时的推理参数</p>
+	InferParam *string `json:"InferParam,omitnil,omitempty" name:"InferParam"`
+
+	// <p>裁判模型打分代码环境变量</p>
+	JudgingFrameworkEnvs []*EvaluationFrameworkEnv `json:"JudgingFrameworkEnvs,omitnil,omitempty" name:"JudgingFrameworkEnvs"`
+
+	// <p>数据集-指标配置的ID（非内置评测集必传）</p>
+	DatasetMetricsId *string `json:"DatasetMetricsId,omitnil,omitempty" name:"DatasetMetricsId"`
+
+	// <p>本数据集已配置的指标的指标名：后端返回用</p>
+	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
+
+	// <p>COS物料</p>
+	CosPathInfo *CosPathInfo `json:"CosPathInfo,omitnil,omitempty" name:"CosPathInfo"`
+
+	// <p>评测集包含推理结果的模型名称</p>
+	InferredForModels []*string `json:"InferredForModels,omitnil,omitempty" name:"InferredForModels"`
+
+	// <p>自定义评测任务配置</p>
+	CustomSpec *EvaluationCustomSpec `json:"CustomSpec,omitnil,omitempty" name:"CustomSpec"`
+
+	// <p>待评测的文件名，为空默认为评测目录下所有文件</p>
+	FileRelativePaths []*string `json:"FileRelativePaths,omitnil,omitempty" name:"FileRelativePaths"`
+
+	// <p>GooseFS配置</p>
+	GooseFSSource *GooseFS `json:"GooseFSSource,omitnil,omitempty" name:"GooseFSSource"`
+
+	// GooseFSx 配置
+	GooseFSx *GooseFSx `json:"GooseFSx,omitnil,omitempty" name:"GooseFSx"`
+
+	// GooseFSx 客户端集群 ID
+	GooseFSxClientClusterId *string `json:"GooseFSxClientClusterId,omitnil,omitempty" name:"GooseFSxClientClusterId"`
+
+	// CLS 日志数据拉取配置 【后端校验】Type = `CLS_LOG` 时必填；拉取结果保存到本 Input 的 CosPathInfo
+	LogPullConfig *LogPullConfig `json:"LogPullConfig,omitnil,omitempty" name:"LogPullConfig"`
+
+	// CLS 日志数据拉取目标存储类型 【后端校验】Type = `CLS_LOG` 时必填
+	LogPullTargetStorageType *string `json:"LogPullTargetStorageType,omitnil,omitempty" name:"LogPullTargetStorageType"`
+}
+
 type SmartRouter struct {
 	// 智能路由开关状态（true=已开启，false=未开启/已停止）
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
@@ -11944,6 +22027,189 @@ func (r *StopNotebookResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type StopObjectiveEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type StopObjectiveEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *StopObjectiveEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopObjectiveEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StopObjectiveEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StopObjectiveEvaluationResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type StopObjectiveEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *StopObjectiveEvaluationResponseParams `json:"Response"`
+}
+
+func (r *StopObjectiveEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopObjectiveEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StopPerformanceEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type StopPerformanceEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// <p>任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *StopPerformanceEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopPerformanceEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StopPerformanceEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StopPerformanceEvaluationResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type StopPerformanceEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *StopPerformanceEvaluationResponseParams `json:"Response"`
+}
+
+func (r *StopPerformanceEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopPerformanceEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StopSubjectiveEvaluationRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type StopSubjectiveEvaluationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *StopSubjectiveEvaluationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopSubjectiveEvaluationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StopSubjectiveEvaluationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StopSubjectiveEvaluationResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type StopSubjectiveEvaluationResponse struct {
+	*tchttp.BaseResponse
+	Response *StopSubjectiveEvaluationResponseParams `json:"Response"`
+}
+
+func (r *StopSubjectiveEvaluationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopSubjectiveEvaluationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type StopTrainingTaskRequestParams struct {
 	// 训练任务ID
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
@@ -12004,6 +22270,14 @@ func (r *StopTrainingTaskResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type StoppingConditionItem struct {
+	// 指标名，达到对应 Value 阈值后停止，常见取值： "MaxTTFT":              最大 TTFT（秒） "MaxTPOT":              最大 TPOT（秒） "MaxE2E":               最大 E2E（秒）
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 该指标对应的阈值
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
 type StorageExtraConf struct {
 	// <p>cfs的存储类型<br>  // HP:通用性能型<br>  // SD:通用标准型<br>  // TP:turbo性能型<br>  // TB:turbo标准型<br>  // THP:吞吐型</p>
 	CFSStorageType *string `json:"CFSStorageType,omitnil,omitempty" name:"CFSStorageType"`
@@ -12036,6 +22310,340 @@ type SubAccountInfo struct {
 
 	// 更新时间
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
+type SubevalCompMetric struct {
+	// 当前数据是哪个任务评出来的（ID）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 当前数据是哪个任务评出来的（任务名）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TaskName *string `json:"TaskName,omitnil,omitempty" name:"TaskName"`
+
+	// 当前数据是任务的哪个模型评出来的：行名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Model *EvalModel `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 当前数据是任务的哪个CFS的数据集评出来的：列名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Dataset *SimpleCFSConfig `json:"Dataset,omitnil,omitempty" name:"Dataset"`
+
+	// 当前数据的值
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type SubevalCompResult struct {
+	// 当前是哪个指标对应的数据
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
+
+	// 主观评测对比表格数据点
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SubevalCompMetrics []*SubevalCompMetric `json:"SubevalCompMetrics,omitnil,omitempty" name:"SubevalCompMetrics"`
+}
+
+type SubjectiveEvaluation struct {
+	// <p>任务ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>评测名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>进度</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Progress *float64 `json:"Progress,omitnil,omitempty" name:"Progress"`
+
+	// <p>状态</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>失败原因</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FailureReason *string `json:"FailureReason,omitnil,omitempty" name:"FailureReason"`
+
+	// <p>创建时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>计费与资源</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// <p>计费与资源</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
+
+	// <p>计费与资源</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Resources *ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// <p>资源类型</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>资源组名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ResourceGroupName *string `json:"ResourceGroupName,omitnil,omitempty" name:"ResourceGroupName"`
+
+	// <p>错误码</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
+
+	// <p>计费信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BillingInfo *string `json:"BillingInfo,omitnil,omitempty" name:"BillingInfo"`
+
+	// <p>计费状态</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BusinessStatus *string `json:"BusinessStatus,omitnil,omitempty" name:"BusinessStatus"`
+
+	// <p>评测的模型列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Models []*EvalModel `json:"Models,omitnil,omitempty" name:"Models"`
+
+	// <p>评测集</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Datasets []*SimpleCFSConfig `json:"Datasets,omitnil,omitempty" name:"Datasets"`
+
+	// <p>标签</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>资源组类型</p>
+	ResourceGroupSWType *string `json:"ResourceGroupSWType,omitnil,omitempty" name:"ResourceGroupSWType"`
+
+	// <p>部署类型</p>
+	DeployType *string `json:"DeployType,omitnil,omitempty" name:"DeployType"`
+
+	// <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+	InstancePerReplicas *int64 `json:"InstancePerReplicas,omitnil,omitempty" name:"InstancePerReplicas"`
+
+	// <p>Uin</p>
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// <p>SubUin</p>
+	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
+
+	// <p>SubUinName</p>
+	SubUinName *string `json:"SubUinName,omitnil,omitempty" name:"SubUinName"`
+
+	// <p>Region</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>后付费资源信息</p>
+	InstanceTypeAlias *string `json:"InstanceTypeAlias,omitnil,omitempty" name:"InstanceTypeAlias"`
+
+	// <p>已运行时长（秒）</p>
+	DurationInSeconds *int64 `json:"DurationInSeconds,omitnil,omitempty" name:"DurationInSeconds"`
+
+	// <p>估算剩余时长<br>如果EndTime存在且不为空，则 DurationInSeconds := time.Now() - StartTime<br>否则为估算剩余时长</p>
+	RemainingDurationInSeconds *int64 `json:"RemainingDurationInSeconds,omitnil,omitempty" name:"RemainingDurationInSeconds"`
+
+	// <p>评测进度详情</p>
+	Events []*ObjevalEvent `json:"Events,omitnil,omitempty" name:"Events"`
+
+	// <p>模型第一个评测集完成的时间</p>
+	FirstCompletionTime *string `json:"FirstCompletionTime,omitnil,omitempty" name:"FirstCompletionTime"`
+
+	// 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+	MainTaskId *string `json:"MainTaskId,omitnil,omitempty" name:"MainTaskId"`
+
+	// 逻辑任务内的执行序号，从 1 开始
+	ExecutionSeq *int64 `json:"ExecutionSeq,omitnil,omitempty" name:"ExecutionSeq"`
+
+	// 本次 execution 进入终态的时间，RFC3339；未终态时为空
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// 是否为该逻辑任务下最新 execution（冗余展示字段）
+	IsLatest *bool `json:"IsLatest,omitnil,omitempty" name:"IsLatest"`
+
+	// 同逻辑任务下全部 execution 摘要；仅当列表请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExecutionRecords []*ExecutionRecord `json:"ExecutionRecords,omitnil,omitempty" name:"ExecutionRecords"`
+
+	// <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+
+	// 资源所属工作空间 ID，默认空间为 "0"
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+}
+
+type SubjectiveEvaluationEvent struct {
+	// <p>// Subject 事件主题：<br>// <code>MODEL_DEPLOYMENT</code>: 模型部署 -&gt; 列表页<br>// <code>MODEL</code>: 评测当前模型 -&gt; 结果页<br>// <code>MODEL_DATASET</code>: 评测当前数据集 -&gt; 列表页 + 结果页</p>
+	Subject *string `json:"Subject,omitnil,omitempty" name:"Subject"`
+
+	// <p>状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>关于哪个模型（从 1 开始）</p>
+	ModelIndex *int64 `json:"ModelIndex,omitnil,omitempty" name:"ModelIndex"`
+
+	// <p>关于哪个评测集（从 1 开始）</p>
+	DatasetIndex *int64 `json:"DatasetIndex,omitnil,omitempty" name:"DatasetIndex"`
+
+	// <p>进度的总量</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>进度的已完成量</p>
+	FinishedCount *int64 `json:"FinishedCount,omitnil,omitempty" name:"FinishedCount"`
+
+	// <p>事件开始时间</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>事件结束时间</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>已持续时长（秒）</p>
+	DurationInSeconds *int64 `json:"DurationInSeconds,omitnil,omitempty" name:"DurationInSeconds"`
+
+	// <p>预估剩余时长（秒）</p>
+	RemainingDurationInSeconds *int64 `json:"RemainingDurationInSeconds,omitnil,omitempty" name:"RemainingDurationInSeconds"`
+
+	// <p>评测时间附属信息</p>
+	Attachments []*EvaluationEventAttachment `json:"Attachments,omitnil,omitempty" name:"Attachments"`
+
+	// <p>评测集</p>
+	Dataset *SimpleCFSConfig `json:"Dataset,omitnil,omitempty" name:"Dataset"`
+
+	// <p>模型</p>
+	Model *EvalModel `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>任务模式</p>
+	JobMode *string `json:"JobMode,omitnil,omitempty" name:"JobMode"`
+
+	// <p>失败原因错误码；Status 为 PENDING 时可能承载排队原因对应的错误码；空字符串表示无</p>
+	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
+
+	// <p>失败原因；Status 为 PENDING 时可能承载排队原因；空字符串表示无</p>
+	FailureReason *string `json:"FailureReason,omitnil,omitempty" name:"FailureReason"`
+}
+
+type SubjectiveMetric struct {
+	// 指标值
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+// Predefined struct for user
+type SubmitEvaluationScoreRequestParams struct {
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 总体的第几条
+	Index *uint64 `json:"Index,omitnil,omitempty" name:"Index"`
+
+	// 打分
+	Scores []*float64 `json:"Scores,omitnil,omitempty" name:"Scores"`
+}
+
+type SubmitEvaluationScoreRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 总体的第几条
+	Index *uint64 `json:"Index,omitnil,omitempty" name:"Index"`
+
+	// 打分
+	Scores []*float64 `json:"Scores,omitnil,omitempty" name:"Scores"`
+}
+
+func (r *SubmitEvaluationScoreRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SubmitEvaluationScoreRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TiProjectId")
+	delete(f, "TaskId")
+	delete(f, "Index")
+	delete(f, "Scores")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SubmitEvaluationScoreRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type SubmitEvaluationScoreResponseParams struct {
+	// 任务id
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 总体的第几条
+	Index *uint64 `json:"Index,omitnil,omitempty" name:"Index"`
+
+	// 打分
+	Scores []*float64 `json:"Scores,omitnil,omitempty" name:"Scores"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type SubmitEvaluationScoreResponse struct {
+	*tchttp.BaseResponse
+	Response *SubmitEvaluationScoreResponseParams `json:"Response"`
+}
+
+func (r *SubmitEvaluationScoreResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SubmitEvaluationScoreResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type Supplier struct {
+	// 供应商名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 供应商服务地址
+	URL *string `json:"URL,omitnil,omitempty" name:"URL"`
+
+	// 调用对话补全的 Path 自1.9.9.4起本参数生效
+	PathSuffix *string `json:"PathSuffix,omitnil,omitempty" name:"PathSuffix"`
+
+	// 查询响应仅返回 Key，不返回 Value。 修改时 Key 非空且 Value 为空表示保留原 Value，Key 与 Value 都为空表示清空鉴权。
+	AuthorizationHTTPHeader *AuthorizationHTTPHeader `json:"AuthorizationHTTPHeader,omitnil,omitempty" name:"AuthorizationHTTPHeader"`
+
+	// 负责人列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AdministratorList []*UserBriefInfo `json:"AdministratorList,omitnil,omitempty" name:"AdministratorList"`
+
+	// 该供应商下的模型配置列表，至少一个元素
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModelInfoList []*EvalModelInfo `json:"ModelInfoList,omitnil,omitempty" name:"ModelInfoList"`
+
+	// 创建响应和查询响应返回；修改供应商时必填
+	SupplierId *string `json:"SupplierId,omitnil,omitempty" name:"SupplierId"`
+
+	// 创建者
+	Creator *UserBriefInfo `json:"Creator,omitnil,omitempty" name:"Creator"`
+
+	// 更新时间
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// 创建时间
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 }
 
 type TCPSocketAction struct {
@@ -12073,6 +22681,17 @@ type TagFilter struct {
 
 	// 多个标签值
 	TagValues []*string `json:"TagValues,omitnil,omitempty" name:"TagValues"`
+}
+
+type ThirdPartyAPIInfo struct {
+	// 第三方URL
+	URL *string `json:"URL,omitnil,omitempty" name:"URL"`
+
+	// 评测第三方服务鉴权HTTP Header信息
+	AuthorizationHTTPHeader *AuthorizationHTTPHeader `json:"AuthorizationHTTPHeader,omitnil,omitempty" name:"AuthorizationHTTPHeader"`
+
+	// 调用对话补全的 Path
+	PathSuffix *string `json:"PathSuffix,omitnil,omitempty" name:"PathSuffix"`
 }
 
 type TrainParam struct {
@@ -12733,6 +23352,17 @@ type UserBriefInfo struct {
 	SubUinName *string `json:"SubUinName,omitnil,omitempty" name:"SubUinName"`
 }
 
+type UserLogConfig struct {
+	// 拉取模式
+	PullMode *string `json:"PullMode,omitnil,omitempty" name:"PullMode"`
+
+	// 跨账号拉取配置 【后端校验】 PullMode == `CROSS_ACCOUNT` 时必填
+	CrossAccountConfig *CrossAccountConfig `json:"CrossAccountConfig,omitnil,omitempty" name:"CrossAccountConfig"`
+
+	// 跨账号拉取的 CLS 地域
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+}
+
 type UserRoleInfo struct {
 	// <p>子账号</p>
 	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
@@ -12762,12 +23392,63 @@ type VolumeMount struct {
 	PublicDataSource *PublicDataSourceFS `json:"PublicDataSource,omitnil,omitempty" name:"PublicDataSource"`
 }
 
+type WarmupConfig struct {
+	// 预热时长（秒）
+	WarmupDurationInSeconds *int64 `json:"WarmupDurationInSeconds,omitnil,omitempty" name:"WarmupDurationInSeconds"`
+
+	// 预热并发数
+	WarmupConcurrency *int64 `json:"WarmupConcurrency,omitnil,omitempty" name:"WarmupConcurrency"`
+
+	// 预热数据集
+	WarmupDataset *WarmupDataset `json:"WarmupDataset,omitnil,omitempty" name:"WarmupDataset"`
+}
+
+type WarmupDataset struct {
+	// 预热数据来源，`INPUT` 使用 Dataset 字段，`EVALUATION_SET` 使用 EvaluationSet 字段，`RANDOM` 使用随机数据
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// 预热数据集输入，Source 为 `INPUT` 时填写
+	Dataset *SimpleCFSConfig `json:"Dataset,omitnil,omitempty" name:"Dataset"`
+
+	// 预热使用的评测项，Source 为 `EVALUATION_SET` 时填写
+	EvaluationSet *EvaluationSet `json:"EvaluationSet,omitnil,omitempty" name:"EvaluationSet"`
+}
+
 type WeightEntry struct {
 	// 服务id
 	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
 	// 流量权重值，ServiceGroup 下，不同服务版本根据权重比例分配流量
 	Weight *uint64 `json:"Weight,omitnil,omitempty" name:"Weight"`
+}
+
+type WeightOfMetric struct {
+	// 指标名
+	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
+
+	// 指标的权重
+	Weight *float64 `json:"Weight,omitnil,omitempty" name:"Weight"`
+}
+
+type WeightsOfDataset struct {
+	// 评测集索引，从1开始
+	DatasetIndex *uint64 `json:"DatasetIndex,omitnil,omitempty" name:"DatasetIndex"`
+
+	// 该评测集分数占整体分数的权重
+	Weight *float64 `json:"Weight,omitnil,omitempty" name:"Weight"`
+
+	// 指标的名称和权重
+	MetricsWeights []*WeightOfMetric `json:"MetricsWeights,omitnil,omitempty" name:"MetricsWeights"`
+}
+
+type WhichModel struct {
+	// 指定选的这个模型是哪个任务评测的
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 指定选的这个模型是这个任务评测的第几个模型
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModelIndex *uint64 `json:"ModelIndex,omitnil,omitempty" name:"ModelIndex"`
 }
 
 type WorkloadStatus struct {

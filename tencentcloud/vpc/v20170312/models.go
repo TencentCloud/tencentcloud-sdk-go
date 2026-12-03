@@ -2553,6 +2553,9 @@ type CCN struct {
 
 	// <p>服务等级模式</p><p>枚举值：</p><ul><li>0： 云联网模式</li><li>1： 地域间模式</li></ul>
 	ServiceLevelMode *uint64 `json:"ServiceLevelMode,omitnil,omitempty" name:"ServiceLevelMode"`
+
+	// <p>后付费计费状态</p><p>枚举值：</p><ul><li>NORMAL： 正常</li><li>ISOLATED： 隔离</li></ul>
+	PostpaidBillingStatus *string `json:"PostpaidBillingStatus,omitnil,omitempty" name:"PostpaidBillingStatus"`
 }
 
 type CcnAttachedInstance struct {
@@ -23041,6 +23044,104 @@ func (r *DescribeVpnGatewaySslClientsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeVpnGatewaySslServerLogsRequestParams struct {
+	// <p>SSL-VPN-SERVER实例ID。形如：vpns-f49l6u0z。</p>
+	SslVpnServerId *string `json:"SslVpnServerId,omitnil,omitempty" name:"SslVpnServerId"`
+
+	// <p>查询SSL-VPN-SERVER日志的开始时间；查询的起始时间，Unix 时间戳，单位：毫秒（ms）。</p>
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>查询SSL-VPN-SERVER日志的结束时间；Unix 时间戳，单位：毫秒（ms）u200b，需晚于 StartTime。</p>
+	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>偏移量</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>请求对象个数</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>时区信息，IANA 时区格式</p><p>默认值：Asia/Shanghai</p>
+	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
+}
+
+type DescribeVpnGatewaySslServerLogsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>SSL-VPN-SERVER实例ID。形如：vpns-f49l6u0z。</p>
+	SslVpnServerId *string `json:"SslVpnServerId,omitnil,omitempty" name:"SslVpnServerId"`
+
+	// <p>查询SSL-VPN-SERVER日志的开始时间；查询的起始时间，Unix 时间戳，单位：毫秒（ms）。</p>
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>查询SSL-VPN-SERVER日志的结束时间；Unix 时间戳，单位：毫秒（ms）u200b，需晚于 StartTime。</p>
+	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>偏移量</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>请求对象个数</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>时区信息，IANA 时区格式</p><p>默认值：Asia/Shanghai</p>
+	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
+}
+
+func (r *DescribeVpnGatewaySslServerLogsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeVpnGatewaySslServerLogsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SslVpnServerId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "Timezone")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeVpnGatewaySslServerLogsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeVpnGatewaySslServerLogsResponseParams struct {
+	// <p>日志数量</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>日志</p>
+	Logs []*string `json:"Logs,omitnil,omitempty" name:"Logs"`
+
+	// <p>时区信息，IANA 时区格式</p>
+	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeVpnGatewaySslServerLogsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeVpnGatewaySslServerLogsResponseParams `json:"Response"`
+}
+
+func (r *DescribeVpnGatewaySslServerLogsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeVpnGatewaySslServerLogsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeVpnGatewaySslServersRequestParams struct {
 	// 偏移量。
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
@@ -27823,50 +27924,50 @@ func (r *ModifyCcnAttachedInstancesAttributeResponse) FromJsonString(s string) e
 
 // Predefined struct for user
 type ModifyCcnAttributeRequestParams struct {
-	// CCN实例ID。形如：ccn-f49l6u0z。
+	// <p>CCN实例ID。形如：ccn-f49l6u0z。</p>
 	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 
-	// CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+	// <p>CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
 	CcnName *string `json:"CcnName,omitnil,omitempty" name:"CcnName"`
 
-	// CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+	// <p>CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
 	CcnDescription *string `json:"CcnDescription,omitnil,omitempty" name:"CcnDescription"`
 
-	// 是否开启等价路由功能。`False` 不开启，`True` 开启。
+	// <p>是否开启等价路由功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
 	RouteECMPFlag *bool `json:"RouteECMPFlag,omitnil,omitempty" name:"RouteECMPFlag"`
 
-	// 是否开启路由重叠功能。`False` 不开启，`True` 开启。
+	// <p>是否开启路由重叠功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
 	RouteOverlapFlag *bool `json:"RouteOverlapFlag,omitnil,omitempty" name:"RouteOverlapFlag"`
 
-	// 是否开启qos功能。`False` 不开启，`True` 开启。
+	// <p>是否开启qos功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
 	TrafficMarkingPolicyFlag *bool `json:"TrafficMarkingPolicyFlag,omitnil,omitempty" name:"TrafficMarkingPolicyFlag"`
 
-	// 是否切换为混合计费
+	// <p>是否切换为混合计费</p>
 	MixedBillingFlag *bool `json:"MixedBillingFlag,omitnil,omitempty" name:"MixedBillingFlag"`
 }
 
 type ModifyCcnAttributeRequest struct {
 	*tchttp.BaseRequest
 	
-	// CCN实例ID。形如：ccn-f49l6u0z。
+	// <p>CCN实例ID。形如：ccn-f49l6u0z。</p>
 	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 
-	// CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+	// <p>CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
 	CcnName *string `json:"CcnName,omitnil,omitempty" name:"CcnName"`
 
-	// CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+	// <p>CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
 	CcnDescription *string `json:"CcnDescription,omitnil,omitempty" name:"CcnDescription"`
 
-	// 是否开启等价路由功能。`False` 不开启，`True` 开启。
+	// <p>是否开启等价路由功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
 	RouteECMPFlag *bool `json:"RouteECMPFlag,omitnil,omitempty" name:"RouteECMPFlag"`
 
-	// 是否开启路由重叠功能。`False` 不开启，`True` 开启。
+	// <p>是否开启路由重叠功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
 	RouteOverlapFlag *bool `json:"RouteOverlapFlag,omitnil,omitempty" name:"RouteOverlapFlag"`
 
-	// 是否开启qos功能。`False` 不开启，`True` 开启。
+	// <p>是否开启qos功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
 	TrafficMarkingPolicyFlag *bool `json:"TrafficMarkingPolicyFlag,omitnil,omitempty" name:"TrafficMarkingPolicyFlag"`
 
-	// 是否切换为混合计费
+	// <p>是否切换为混合计费</p>
 	MixedBillingFlag *bool `json:"MixedBillingFlag,omitnil,omitempty" name:"MixedBillingFlag"`
 }
 

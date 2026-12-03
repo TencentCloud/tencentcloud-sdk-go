@@ -1956,6 +1956,32 @@ type CodeToolConfig struct {
 	Outputs []*ResponseParam `json:"Outputs,omitnil,omitempty" name:"Outputs"`
 }
 
+type CommandExecutionInfo struct {
+	// <p>命令参数；一期为空</p>
+	Args *string `json:"Args,omitnil,omitempty" name:"Args"`
+
+	// <p>命令名，一期仅支持 goal</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>命令执行状态</p><p>枚举值：</p><ul><li>0： 未指定</li><li>1： 执行中：创建目标后进入执行状态</li><li>2： 已暂停：用户停止生成</li><li>3： 已完成：模型标记目标已达成</li><li>4： 已阻塞：模型标记遇到阻塞或系统熔断</li><li>5： 预算耗尽：执行步数预算耗尽</li><li>6： 失败：Run 执行出错或被审核中断</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>命令结束原因</p>
+	Reason *string `json:"Reason,omitnil,omitempty" name:"Reason"`
+
+	// <p>命令运行步数</p>
+	Round *int64 `json:"Round,omitnil,omitempty" name:"Round"`
+
+	// <p>命令开始时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>命令结束时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>命令耗时（毫秒）</p>
+	ElapsedMs *string `json:"ElapsedMs,omitnil,omitempty" name:"ElapsedMs"`
+}
+
 type ComplexBilling struct {
 	// <p>复合计费列表</p>
 	ComplexList []*ComplexBillingItem `json:"ComplexList,omitnil,omitempty" name:"ComplexList"`
@@ -2174,6 +2200,10 @@ type ConversationContent struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	File *ConversationFileInfo `json:"File,omitnil,omitempty" name:"File"`
 
+	// <p>MCP-APP调用信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	McpApp *ConversationMcpApp `json:"McpApp,omitnil,omitempty" name:"McpApp"`
+
 	// <p>选项卡列表</p>
 	OptionCardList []*string `json:"OptionCardList,omitnil,omitempty" name:"OptionCardList"`
 
@@ -2222,9 +2252,9 @@ type ConversationContent struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	WorkflowInput *string `json:"WorkflowInput,omitnil,omitempty" name:"WorkflowInput"`
 
-	// <p>MCP-APP调用信息</p>
+	// <p>安全输入组件</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
-	McpApp *ConversationMcpApp `json:"McpApp,omitnil,omitempty" name:"McpApp"`
+	SecureInput *ConversationSecureInput `json:"SecureInput,omitnil,omitempty" name:"SecureInput"`
 }
 
 type ConversationExperience struct {
@@ -2292,11 +2322,11 @@ type ConversationFileInfo struct {
 	// <p>文件下载链接</p>
 	FileUrl *string `json:"FileUrl,omitnil,omitempty" name:"FileUrl"`
 
-	// <p>文件在沙箱中的原始路径</p>
-	LocalPath *string `json:"LocalPath,omitnil,omitempty" name:"LocalPath"`
-
 	// <p>文件审核状态</p><p>枚举值：</p><ul><li>1： 审核中</li><li>2： 审核通过</li><li>3： 审核不通过</li></ul>
 	AuditStatus *uint64 `json:"AuditStatus,omitnil,omitempty" name:"AuditStatus"`
+
+	// <p>文件在沙箱中的原始路径</p>
+	LocalPath *string `json:"LocalPath,omitnil,omitempty" name:"LocalPath"`
 }
 
 type ConversationMcpApp struct {
@@ -2390,6 +2420,9 @@ type ConversationMessageExtraInfo struct {
 	// <p>是否可以点赞点踩</p>
 	CanRate *bool `json:"CanRate,omitnil,omitempty" name:"CanRate"`
 
+	// <p>命令执行信息</p>
+	CommandExecutionInfo []*CommandExecutionInfo `json:"CommandExecutionInfo,omitnil,omitempty" name:"CommandExecutionInfo"`
+
 	// <p>消息处理开始时间戳（毫秒）</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
@@ -2398,6 +2431,12 @@ type ConversationMessageExtraInfo struct {
 
 	// <p>是否大模型生成</p>
 	IsModelGenerated *bool `json:"IsModelGenerated,omitnil,omitempty" name:"IsModelGenerated"`
+
+	// <p>是否是子 Agent 的消息</p>
+	IsSubAgent *bool `json:"IsSubAgent,omitnil,omitempty" name:"IsSubAgent"`
+
+	// <p>是否是 Agent Team 模式下的 teammate 成员</p>
+	IsTeammate *bool `json:"IsTeammate,omitnil,omitempty" name:"IsTeammate"`
 
 	// <p>用户反馈标签列表</p>
 	ReasonList []*string `json:"ReasonList,omitnil,omitempty" name:"ReasonList"`
@@ -2411,20 +2450,17 @@ type ConversationMessageExtraInfo struct {
 	// <p>子 Agent 运行 Id</p>
 	SubAgentRunId *string `json:"SubAgentRunId,omitnil,omitempty" name:"SubAgentRunId"`
 
-	// <p>是否是子 Agent 的消息</p>
-	IsSubAgent *bool `json:"IsSubAgent,omitnil,omitempty" name:"IsSubAgent"`
-
 	// <p>子 Agent 线程 ID</p>
 	SubAgentThreadId *string `json:"SubAgentThreadId,omitnil,omitempty" name:"SubAgentThreadId"`
-
-	// <p>是否是 Agent Team 模式下的 teammate 成员</p>
-	IsTeammate *bool `json:"IsTeammate,omitnil,omitempty" name:"IsTeammate"`
 
 	// <p>Agent Team 模式下的 teammate 名称</p>
 	TeammateName *string `json:"TeammateName,omitnil,omitempty" name:"TeammateName"`
 
 	// <p>工作流节点名称</p>
 	WorkflowNodeName *string `json:"WorkflowNodeName,omitnil,omitempty" name:"WorkflowNodeName"`
+
+	// <p>工具描述</p>
+	ToolDescription *string `json:"ToolDescription,omitnil,omitempty" name:"ToolDescription"`
 }
 
 type ConversationQuestion struct {
@@ -2567,6 +2603,31 @@ type ConversationResetInfo struct {
 
 	// <p>最近一次重置边界；该记录及更早的记录不再作为对话上下文</p>
 	ResetThroughRecordId *string `json:"ResetThroughRecordId,omitnil,omitempty" name:"ResetThroughRecordId"`
+}
+
+type ConversationSecureInput struct {
+	// <p>安全输入组件标题</p>
+	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
+
+	// <p>安全输入项</p>
+	ItemList []*ConversationSecureInputItem `json:"ItemList,omitnil,omitempty" name:"ItemList"`
+}
+
+type ConversationSecureInputItem struct {
+	// <p>安全输入项Key</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>安全输入项显示名称</p>
+	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
+
+	// <p>安全输入项描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>安全输入项值</p>
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// <p>是否必填</p>
+	IsRequired *bool `json:"IsRequired,omitnil,omitempty" name:"IsRequired"`
 }
 
 type ConversationWidget struct {
@@ -4761,7 +4822,7 @@ type CustomVariable struct {
 }
 
 type DBRetrievalConfig struct {
-	// <p>是否启用</p>
+	// 是否启用
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 }
 
@@ -9988,6 +10049,66 @@ func (r *DescribeResourceSummaryResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeResourceUsageListRequestParams struct {
+	// <p>空间 ID；当前版本忽略该参数，一律按企业维度聚合返回</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+}
+
+type DescribeResourceUsageListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>空间 ID；当前版本忽略该参数，一律按企业维度聚合返回</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+}
+
+func (r *DescribeResourceUsageListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeResourceUsageListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SpaceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeResourceUsageListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeResourceUsageListResponseParams struct {
+	// <p>各项资源的配额与用量；每条记录均带资源类型（ResourceType）与计量单位（ResourceUnit），未购买的资源配额为 0</p>
+	ResourceUsage []*ResourceUsage `json:"ResourceUsage,omitnil,omitempty" name:"ResourceUsage"`
+
+	// <p>包数量</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeResourceUsageListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeResourceUsageListResponseParams `json:"Response"`
+}
+
+func (r *DescribeResourceUsageListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeResourceUsageListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeSkillCategoryListRequestParams struct {
 
 }
@@ -11197,13 +11318,13 @@ type DocQuery struct {
 }
 
 type DocRetrievalConfig struct {
-	// <p>置信度阈值</p>
+	// 置信度阈值
 	Confidence *float64 `json:"Confidence,omitnil,omitempty" name:"Confidence"`
 
-	// <p>是否启用</p>
+	// 是否启用
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 
-	// <p>返回前 N 条</p>
+	// 返回前 N 条
 	TopN *uint64 `json:"TopN,omitnil,omitempty" name:"TopN"`
 }
 
@@ -11331,7 +11452,7 @@ type ExecuteConfig struct {
 }
 
 type ExpirationAwareness struct {
-	// <p>是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序</p>
+	// 是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 }
 
@@ -11673,8 +11794,13 @@ type Filter struct {
 }
 
 type FinalRerankConfig struct {
-	// <p>模型名称</p>
+	// 模型名称
 	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+}
+
+type FixedValue struct {
+	// <p>固定值</p>
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
 type GenerateModel struct {
@@ -11684,7 +11810,7 @@ type GenerateModel struct {
 }
 
 type GraphRAG struct {
-	// <p>是否启用</p>
+	// 是否启用
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 }
 
@@ -11886,37 +12012,37 @@ type KBPermission struct {
 }
 
 type KBRetrievalConfig struct {
-	// <p>数据库检索配置</p>
+	// 数据库检索配置
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DbRetrievalConfig *DBRetrievalConfig `json:"DbRetrievalConfig,omitnil,omitempty" name:"DbRetrievalConfig"`
 
-	// <p>文档检索配置</p>
+	// 文档检索配置
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DocRetrievalConfig *DocRetrievalConfig `json:"DocRetrievalConfig,omitnil,omitempty" name:"DocRetrievalConfig"`
 
-	// <p>知识库 ID</p>
+	// 知识库 ID
 	KbId *string `json:"KbId,omitnil,omitempty" name:"KbId"`
 
-	// <p>检索可选配置</p>
+	// 检索可选配置
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	OptionConfig *RetrievalOption `json:"OptionConfig,omitnil,omitempty" name:"OptionConfig"`
 
-	// <p>QA 检索配置</p>
+	// QA 检索配置
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	QaRetrievalConfig *QARetrievalConfig `json:"QaRetrievalConfig,omitnil,omitempty" name:"QaRetrievalConfig"`
 
-	// <p>rerank 配置</p>
+	// rerank 配置
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	RerankConfig *RerankConfig `json:"RerankConfig,omitnil,omitempty" name:"RerankConfig"`
 
-	// <p>检索过滤配置</p>
+	// 检索过滤配置
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SearchFilterConfig *SearchFilterConfig `json:"SearchFilterConfig,omitnil,omitempty" name:"SearchFilterConfig"`
 
-	// <p>检索策略：1=混合，2=语义，3=关键词，4=无<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></tbody></table></p>
+	// 检索策略：1=混合，2=语义，3=关键词，4=无<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></table>
 	StrategyType *int64 `json:"StrategyType,omitnil,omitempty" name:"StrategyType"`
 
-	// <p>text2sql 模型</p>
+	// text2sql 模型
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TextToSqlModel *ModelDetailInfo `json:"TextToSqlModel,omitnil,omitempty" name:"TextToSqlModel"`
 }
@@ -14587,6 +14713,17 @@ type Operator struct {
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 }
 
+type ParamValueConfig struct {
+	// <p>参数配置来源</p><p>取值范围：[0, 2]</p><p>默认值：1</p><p>用户指定数据来源</p>
+	ParamValueSource *int64 `json:"ParamValueSource,omitnil,omitempty" name:"ParamValueSource"`
+
+	// <p>用户指定数据</p>
+	FixedValue *FixedValue `json:"FixedValue,omitnil,omitempty" name:"FixedValue"`
+
+	// <p>系统参数来源</p>
+	SystemVariable *SystemVariable `json:"SystemVariable,omitnil,omitempty" name:"SystemVariable"`
+}
+
 // Predefined struct for user
 type PauseAppTriggerRequestParams struct {
 	// <p>应用ID</p>
@@ -14740,17 +14877,21 @@ type PluginOperation struct {
 }
 
 type PluginParam struct {
-	// 参数配置是否隐藏不可见
+	// <p>参数配置是否隐藏不可见</p>
 	IsGlobalHidden *bool `json:"IsGlobalHidden,omitnil,omitempty" name:"IsGlobalHidden"`
 
-	// 参数是否必填
+	// <p>参数是否必填</p>
 	IsRequired *bool `json:"IsRequired,omitnil,omitempty" name:"IsRequired"`
 
-	// 参数名称
+	// <p>参数名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 参数值
+	// <p>参数值</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// <p>默认值配置</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DefaultValueConfig *ParamValueConfig `json:"DefaultValueConfig,omitnil,omitempty" name:"DefaultValueConfig"`
 }
 
 type PluginProfile struct {
@@ -15092,13 +15233,13 @@ type QAQuery struct {
 }
 
 type QARetrievalConfig struct {
-	// <p>置信度阈值</p>
+	// 置信度阈值
 	Confidence *float64 `json:"Confidence,omitnil,omitempty" name:"Confidence"`
 
-	// <p>是否启用</p>
+	// 是否启用
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 
-	// <p>返回前 N 条</p>
+	// 返回前 N 条
 	TopN *uint64 `json:"TopN,omitnil,omitempty" name:"TopN"`
 }
 
@@ -15452,13 +15593,17 @@ type RequestParam struct {
 
 	// <table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>PARAM_TYPE_STRING</td><td>0</td><td>字符串</td></tr><tr><td>PARAM_TYPE_INT</td><td>1</td><td>整数</td></tr><tr><td>PARAM_TYPE_FLOAT</td><td>2</td><td>浮点数</td></tr><tr><td>PARAM_TYPE_BOOL</td><td>3</td><td>布尔值</td></tr><tr><td>PARAM_TYPE_OBJECT</td><td>4</td><td>对象</td></tr><tr><td>PARAM_TYPE_ARRAY_STRING</td><td>5</td><td>字符串数组</td></tr><tr><td>PARAM_TYPE_ARRAY_INT</td><td>6</td><td>整数数组</td></tr><tr><td>PARAM_TYPE_ARRAY_FLOAT</td><td>7</td><td>浮点数数组</td></tr><tr><td>PARAM_TYPE_ARRAY_BOOL</td><td>8</td><td>布尔值数组</td></tr><tr><td>PARAM_TYPE_ARRAY_OBJECT</td><td>9</td><td>对象数组</td></tr><tr><td>PARAM_TYPE_ARRAY_ARRAY</td><td>20</td><td>数组嵌套</td></tr><tr><td>PARAM_TYPE_NULL</td><td>99</td><td>空值</td></tr><tr><td>PARAM_TYPE_UNSPECIFIED</td><td>100</td><td>未指定类型，用于OneOf和AnyOf场景</td></tr></tbody></table>
 	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>默认值配置</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DefaultValueConfig *ParamValueConfig `json:"DefaultValueConfig,omitnil,omitempty" name:"DefaultValueConfig"`
 }
 
 type RerankConfig struct {
-	// <p>是否启用</p>
+	// 是否启用
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 
-	// <p>模型名称</p>
+	// 模型名称
 	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 }
 
@@ -15599,6 +15744,29 @@ type ResourcePackageInfo struct {
 
 	// <p>云盘用量</p><p>单位：GB</p>
 	CloudDiskUsage *float64 `json:"CloudDiskUsage,omitnil,omitempty" name:"CloudDiskUsage"`
+}
+
+type ResourceUsage struct {
+	// <p>最近7天即将到期的额度</p><p>单位：无</p><p>默认值：0</p>
+	ExpiringQuota *float64 `json:"ExpiringQuota,omitnil,omitempty" name:"ExpiringQuota"`
+
+	// <p>配额上限；未购买时为 0；IsUnlimited 为 true 时该值无意义</p>
+	Quota *float64 `json:"Quota,omitnil,omitempty" name:"Quota"`
+
+	// <p>计量单位，同时决定 Quota/Used 的取值范围；枚举值：RESOURCE_UNIT_COUNT(1) 个、RESOURCE_UNIT_BYTE(2) 字节、RESOURCE_UNIT_PU(3) PU（仅此单位允许小数）、RESOURCE_UNIT_QPM(4) 次/分钟、RESOURCE_UNIT_TPM(5) token/分钟、RESOURCE_UNIT_CONCURRENCY(6) 并发路数、RESOURCE_UNIT_COMPUTE_UNIT(7) 计算单元</p><table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>RESOURCE_UNIT_UNSPECIFIED</td><td>0</td><td>未指定</td></tr><tr><td>RESOURCE_UNIT_COUNT</td><td>1</td><td>个（成员、空间、应用、共享知识库数量等）</td></tr><tr><td>RESOURCE_UNIT_BYTE</td><td>2</td><td>字节（知识库容量、云盘容量）</td></tr><tr><td>RESOURCE_UNIT_PU</td><td>3</td><td>PU</td></tr><tr><td>RESOURCE_UNIT_QPM</td><td>4</td><td>次/分钟（应用接口 QPM）</td></tr><tr><td>RESOURCE_UNIT_TPM</td><td>5</td><td>token/分钟（专属 TPM）</td></tr><tr><td>RESOURCE_UNIT_CONCURRENCY</td><td>6</td><td>并发路数（专属并发）</td></tr><tr><td>RESOURCE_UNIT_COMPUTE_UNIT</td><td>7</td><td>计算单元（专属算力）</td></tr></tbody></table>
+	Unit *int64 `json:"Unit,omitnil,omitempty" name:"Unit"`
+
+	// <p>已用量；规格型资源（专属并发/专属 TPM/专属算力/应用接口 QPM）无用量概念，恒为 -1</p>
+	Used *float64 `json:"Used,omitnil,omitempty" name:"Used"`
+
+	// <p>计费资源类型</p><p>枚举值：</p><ul><li>1： 套餐包</li><li>2： PU（资源包 PU / PU 扩容包）</li><li>3： 空间数量（工作空间扩容包）</li><li>4： 成员数量（坐席包，基础账号）</li><li>5： 知识库存储容量（知识库扩容包）</li><li>6： 共享知识库数量（知识库数量扩容包）</li><li>7： 应用数量（应用数量扩容包）</li><li>8：  云盘存储容量（云盘容量扩容包）</li><li>9： 应用接口 QPM（应用接口 QPM 并发扩容包）</li><li>10： 专属并发（规格型，无用量）</li><li>11：  专属 TPM（规格型，无用量）</li><li>12： 专属算力/计算单元（规格型，无用量）</li></ul>
+	ResourceType *uint64 `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>赠送额度</p><p>单位：无</p><p>默认值：0</p><p>单位：无</p>
+	SendQuota *float64 `json:"SendQuota,omitnil,omitempty" name:"SendQuota"`
+
+	// <p>套餐包额度</p><p>单位：无</p><p>默认值：0</p>
+	PlanQuota *float64 `json:"PlanQuota,omitnil,omitempty" name:"PlanQuota"`
 }
 
 type ResponseParam struct {
@@ -15769,15 +15937,15 @@ func (r *ResumeWorkflowRunResponse) FromJsonString(s string) error {
 }
 
 type RetrievalOption struct {
-	// <p>时效性检索增强配置</p>
+	// 时效性检索增强配置
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ExpirationAwareness *ExpirationAwareness `json:"ExpirationAwareness,omitnil,omitempty" name:"ExpirationAwareness"`
 
-	// <p>GraphRAG配置</p>
+	// GraphRAG配置
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	GraphRag *GraphRAG `json:"GraphRag,omitnil,omitempty" name:"GraphRag"`
 
-	// <p>表格增强配置</p>
+	// 表格增强配置
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TableEnhancement *TableEnhancement `json:"TableEnhancement,omitnil,omitempty" name:"TableEnhancement"`
 }
@@ -16142,6 +16310,10 @@ type SearchAdvancedConfig struct {
 
 	// <p>最终返回结果数</p>
 	RecallCount *uint64 `json:"RecallCount,omitnil,omitempty" name:"RecallCount"`
+
+	// <p>图谱问题分解模型</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	GraphDecomposeModel *ModelDetailInfo `json:"GraphDecomposeModel,omitnil,omitempty" name:"GraphDecomposeModel"`
 }
 
 type SearchBilling struct {
@@ -16161,30 +16333,33 @@ type SearchContext struct {
 
 	// <p>访客 ID</p>
 	VisitorId *string `json:"VisitorId,omitnil,omitempty" name:"VisitorId"`
+
+	// <p>空间 ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 type SearchFilter struct {
-	// <p>检索过滤类型<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></tbody></table></p>
+	// 检索过滤类型<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></table>
 	FilterType *int64 `json:"FilterType,omitnil,omitempty" name:"FilterType"`
 
-	// <p>过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID</p>
+	// 过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID
 	FilterValueList []*string `json:"FilterValueList,omitnil,omitempty" name:"FilterValueList"`
 
-	// <p>用户自定义标签 ID</p>
+	// 用户自定义标签 ID
 	LabelId *string `json:"LabelId,omitnil,omitempty" name:"LabelId"`
 
-	// <p>逻辑运算符：AND 或 OR<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></tbody></table></p>
+	// 逻辑运算符：AND 或 OR<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></table>
 	LogicOp *int64 `json:"LogicOp,omitnil,omitempty" name:"LogicOp"`
 
-	// <p>嵌套检索过滤</p>
+	// 嵌套检索过滤
 	SearchFilterList []*SearchFilter `json:"SearchFilterList,omitnil,omitempty" name:"SearchFilterList"`
 }
 
 type SearchFilterConfig struct {
-	// <p>是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识</p>
+	// 是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识
 	OnlyRetrievalSelectedLabel *bool `json:"OnlyRetrievalSelectedLabel,omitnil,omitempty" name:"OnlyRetrievalSelectedLabel"`
 
-	// <p>检索过滤</p>
+	// 检索过滤
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SearchFilter *SearchFilter `json:"SearchFilter,omitnil,omitempty" name:"SearchFilter"`
 }
@@ -16799,7 +16974,7 @@ type SystemVariable struct {
 }
 
 type TableEnhancement struct {
-	// <p>是否启用</p>
+	// 是否启用
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 }
 

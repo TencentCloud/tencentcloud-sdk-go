@@ -290,6 +290,26 @@ type CertificateInfo struct {
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
+type CorsConfig struct {
+	// <p>允许的访问来源列表，支持*或单个或多个值，单个值需以http://或https://开头</p>
+	AllowOrigin []*string `json:"AllowOrigin,omitnil,omitempty" name:"AllowOrigin"`
+
+	// <p>允许的 HTTP 方法，取值：GET，POST，PUT，DELETE，HEAD，OPTIONS，PATCH。</p>
+	AllowMethods []*string `json:"AllowMethods,omitnil,omitempty" name:"AllowMethods"`
+
+	// <p>允许跨域的Header列表，支持*或单个、多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度 32 个字符</p>
+	AllowHeaders []*string `json:"AllowHeaders,omitnil,omitempty" name:"AllowHeaders"`
+
+	// <p>允许暴露的 Header，支持*或单个或多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度32 个字符</p>
+	ExposeHeaders []*string `json:"ExposeHeaders,omitnil,omitempty" name:"ExposeHeaders"`
+
+	// <p>否允许携带凭证信息。</p><p>枚举值：</p><ul><li>on： 是</li><li>off： 否</li></ul>
+	AllowCredentials *string `json:"AllowCredentials,omitnil,omitempty" name:"AllowCredentials"`
+
+	// <p>预检请求最大缓存时间</p><p>取值范围：[0, 2592000]</p><p>单位：秒</p>
+	MaxAge *int64 `json:"MaxAge,omitnil,omitempty" name:"MaxAge"`
+}
+
 // Predefined struct for user
 type CreateHealthCheckTemplateRequestParams struct {
 	// 是否预览此次请求。
@@ -4968,36 +4988,32 @@ func (r *RemoveTargetsFromTargetGroupResponse) FromJsonString(s string) error {
 }
 
 type RuleAction struct {
-	// 转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。
+	// <p>转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。</p>
 	Order *int64 `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 转发动作类型。取值：
-	// TargetGroup：转发至目标组。
-	// Redirect：重定向。
-	// FixedResponse：返回固定内容。
-	// Rewrite：重写。
-	// InsertHeader：写入HTTP Header。
-	// RemoveHeader：删除HTTP Header。
-	// 转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。
+	// <p>转发动作类型。转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。</p><p>枚举值：</p><ul><li>TargetGroup： 转发至目标组</li><li>Redirect： 重定向</li><li>FixedResponse： 返回固定内容</li><li>Rewrite： 重写</li><li>InsertHeader： 写入HTTP Header</li><li>RemoveHeader： 删除HTTP Header</li><li>Cors： 跨域</li></ul>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 固定响应内容配置。
+	// <p>固定响应内容配置。</p>
 	FixedResponseConfig *FixedResponseInfo `json:"FixedResponseConfig,omitnil,omitempty" name:"FixedResponseConfig"`
 
-	// 插入HTTP Header配置。
+	// <p>插入HTTP Header配置。</p>
 	InsertHeaderConfig *InsertHTTPHeaderInfo `json:"InsertHeaderConfig,omitnil,omitempty" name:"InsertHeaderConfig"`
 
-	// 重定向配置。除HttpCode外，其他配置不能都使用默认值。
+	// <p>重定向配置。除HttpCode外，其他配置不能都使用默认值。</p>
 	RedirectConfig *HTTPRedirectInfo `json:"RedirectConfig,omitnil,omitempty" name:"RedirectConfig"`
 
-	// 删除HTTP Header配置。
+	// <p>删除HTTP Header配置。</p>
 	RemoveHeaderConfig *RemoveHTTPHeaderInfo `json:"RemoveHeaderConfig,omitnil,omitempty" name:"RemoveHeaderConfig"`
 
-	// 重写配置。
+	// <p>重写配置。</p>
 	RewriteConfig *HTTPRewriteInfo `json:"RewriteConfig,omitnil,omitempty" name:"RewriteConfig"`
 
-	// 转发目标组配置。
+	// <p>转发目标组配置。</p>
 	TargetGroupConfig *TargetGroupConfig `json:"TargetGroupConfig,omitnil,omitempty" name:"TargetGroupConfig"`
+
+	// <p>CORS跨域配置</p>
+	CorsConfig *CorsConfig `json:"CorsConfig,omitnil,omitempty" name:"CorsConfig"`
 }
 
 type RuleCondition struct {

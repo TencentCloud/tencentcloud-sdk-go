@@ -187,6 +187,16 @@ type AgentBucketStorageSource struct {
 	AccessDomain *string `json:"AccessDomain,omitnil,omitempty" name:"AccessDomain"`
 }
 
+type AgentCbsSource struct {
+	// <p>AgentCbs 数据盘容量</p>
+	Capacity *string `json:"Capacity,omitnil,omitempty" name:"Capacity"`
+}
+
+type AgentCbsSpec struct {
+	// <p>AgentCBS 数据盘容量。</p><p>参数格式：无前导零的正整数加 Gi 后缀。</p><p>入参限制：容量须符合支持的容量档位；新建模板时不得超过账号在当前地域的生效上限。</p>
+	Capacity *string `json:"Capacity,omitnil,omitempty" name:"Capacity"`
+}
+
 // Predefined struct for user
 type AppendEventRequestParams struct {
 	// <p>会话所属空间 ID。</p>
@@ -441,6 +451,26 @@ type Capabilities struct {
 
 	// <p>要移除的capabilities</p><p>取值参考：[&quot;ALL&quot;]</p>
 	Drop []*string `json:"Drop,omitnil,omitempty" name:"Drop"`
+}
+
+type CfsSource struct {
+	// CFS 文件系统 ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
+
+	// 已固化的 CFS 路径，不包含模板变量
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+}
+
+type CfsSpec struct {
+	// <p>CFS 或 Agent CFS 文件系统 ID。</p><p>参数格式：以 cfs- 开头。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
+
+	// <p>CFS 文件系统内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PathPattern *string `json:"PathPattern,omitnil,omitempty" name:"PathPattern"`
 }
 
 type CfsStorageSource struct {
@@ -831,6 +861,34 @@ type ComputerConfiguration struct {
 
 	// <p>配置内置 OSWorld</p>
 	OSWorldConfiguration *OSWorldConfiguration `json:"OSWorldConfiguration,omitnil,omitempty" name:"OSWorldConfiguration"`
+}
+
+type CosSource struct {
+	// COS 访问 Endpoint
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Endpoint *string `json:"Endpoint,omitnil,omitempty" name:"Endpoint"`
+
+	// COS Bucket 名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BucketName *string `json:"BucketName,omitnil,omitempty" name:"BucketName"`
+
+	// 已固化的 COS Bucket 路径，不包含模板变量
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BucketPath *string `json:"BucketPath,omitnil,omitempty" name:"BucketPath"`
+}
+
+type CosSpec struct {
+	// <p>COS 访问域名。</p><p>填写 default 时，系统生成默认访问域名。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Endpoint *string `json:"Endpoint,omitnil,omitempty" name:"Endpoint"`
+
+	// <p>COS 存储桶名称。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BucketName *string `json:"BucketName,omitnil,omitempty" name:"BucketName"`
+
+	// <p>COS 存储桶内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BucketPathPattern *string `json:"BucketPathPattern,omitnil,omitempty" name:"BucketPathPattern"`
 }
 
 type CosStorageSource struct {
@@ -1803,6 +1861,219 @@ func (r *CreateSessionSpaceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type CreateVolumeRequestParams struct {
+	// <p>数据卷名称</p>
+	VolumeName *string `json:"VolumeName,omitnil,omitempty" name:"VolumeName"`
+
+	// <p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
+	AccessMode *string `json:"AccessMode,omitnil,omitempty" name:"AccessMode"`
+
+	// <p>存储类型，例如 Cos、Cfs、AgentBucket；StorageSpec 或 Storage 中对应类型的字段必须与该值一致；Volume 必填，模板派生 Volume 从 VolumeTemplate 继承</p><p>枚举值：</p><ul><li>Cos： 使用 Cos 作为 Volume 存储后端</li><li>Cfs： 使用 Cfs 作为存储后端</li></ul>
+	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>Volume 的真实存储信息</p>
+	Storage *Storage `json:"Storage,omitnil,omitempty" name:"Storage"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>幂等 Token，最长 64 字符</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+
+	// <p>访问底层存储使用的角色 ARN （暂未使用，目前使用沙箱工具的角色ARN）</p>
+	StorageRoleArn *string `json:"StorageRoleArn,omitnil,omitempty" name:"StorageRoleArn"`
+}
+
+type CreateVolumeRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>数据卷名称</p>
+	VolumeName *string `json:"VolumeName,omitnil,omitempty" name:"VolumeName"`
+
+	// <p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
+	AccessMode *string `json:"AccessMode,omitnil,omitempty" name:"AccessMode"`
+
+	// <p>存储类型，例如 Cos、Cfs、AgentBucket；StorageSpec 或 Storage 中对应类型的字段必须与该值一致；Volume 必填，模板派生 Volume 从 VolumeTemplate 继承</p><p>枚举值：</p><ul><li>Cos： 使用 Cos 作为 Volume 存储后端</li><li>Cfs： 使用 Cfs 作为存储后端</li></ul>
+	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>Volume 的真实存储信息</p>
+	Storage *Storage `json:"Storage,omitnil,omitempty" name:"Storage"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>幂等 Token，最长 64 字符</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+
+	// <p>访问底层存储使用的角色 ARN （暂未使用，目前使用沙箱工具的角色ARN）</p>
+	StorageRoleArn *string `json:"StorageRoleArn,omitnil,omitempty" name:"StorageRoleArn"`
+}
+
+func (r *CreateVolumeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateVolumeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "VolumeName")
+	delete(f, "AccessMode")
+	delete(f, "StorageType")
+	delete(f, "Storage")
+	delete(f, "Tags")
+	delete(f, "ClientToken")
+	delete(f, "StorageRoleArn")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateVolumeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateVolumeResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateVolumeResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateVolumeResponseParams `json:"Response"`
+}
+
+func (r *CreateVolumeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateVolumeResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateVolumeTemplateRequestParams struct {
+	// <p>volume 模板名称</p>
+	VolumeTemplateName *string `json:"VolumeTemplateName,omitnil,omitempty" name:"VolumeTemplateName"`
+
+	// <p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
+	AccessMode *string `json:"AccessMode,omitnil,omitempty" name:"AccessMode"`
+
+	// <p>回收策略：Retain 或 Delete</p><p>枚举值：</p><ul><li>Retain： 派生出的 Volume 在被沙箱使用后会保留</li><li>Delete： 派生出的 Volume 在沙箱删除后会跟随删除</li></ul>
+	ReclaimPolicy *string `json:"ReclaimPolicy,omitnil,omitempty" name:"ReclaimPolicy"`
+
+	// <p>模板存储规格；内部类型字段与 StorageType 一致</p>
+	StorageSpec *StorageSpec `json:"StorageSpec,omitnil,omitempty" name:"StorageSpec"`
+
+	// <p>存储类型，例如 Cos、Cfs、AgentBucket、AgentCBS；StorageSpec 或 Storage 中对应类型的字段必须与该值一致</p>
+	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>派生 Volume 名称模板，可包含 ${reuse_key}</p>
+	VolumeNamePattern *string `json:"VolumeNamePattern,omitnil,omitempty" name:"VolumeNamePattern"`
+
+	// <p>预留容量字段，COS/CFS 不生效</p>
+	DefaultCapacity *string `json:"DefaultCapacity,omitnil,omitempty" name:"DefaultCapacity"`
+
+	// <p>访问底层存储使用的角色 ARN</p>
+	StorageRoleArn *string `json:"StorageRoleArn,omitnil,omitempty" name:"StorageRoleArn"`
+
+	// <p>资源标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>幂等 Token，最长 64 字符</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+type CreateVolumeTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>volume 模板名称</p>
+	VolumeTemplateName *string `json:"VolumeTemplateName,omitnil,omitempty" name:"VolumeTemplateName"`
+
+	// <p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
+	AccessMode *string `json:"AccessMode,omitnil,omitempty" name:"AccessMode"`
+
+	// <p>回收策略：Retain 或 Delete</p><p>枚举值：</p><ul><li>Retain： 派生出的 Volume 在被沙箱使用后会保留</li><li>Delete： 派生出的 Volume 在沙箱删除后会跟随删除</li></ul>
+	ReclaimPolicy *string `json:"ReclaimPolicy,omitnil,omitempty" name:"ReclaimPolicy"`
+
+	// <p>模板存储规格；内部类型字段与 StorageType 一致</p>
+	StorageSpec *StorageSpec `json:"StorageSpec,omitnil,omitempty" name:"StorageSpec"`
+
+	// <p>存储类型，例如 Cos、Cfs、AgentBucket、AgentCBS；StorageSpec 或 Storage 中对应类型的字段必须与该值一致</p>
+	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>派生 Volume 名称模板，可包含 ${reuse_key}</p>
+	VolumeNamePattern *string `json:"VolumeNamePattern,omitnil,omitempty" name:"VolumeNamePattern"`
+
+	// <p>预留容量字段，COS/CFS 不生效</p>
+	DefaultCapacity *string `json:"DefaultCapacity,omitnil,omitempty" name:"DefaultCapacity"`
+
+	// <p>访问底层存储使用的角色 ARN</p>
+	StorageRoleArn *string `json:"StorageRoleArn,omitnil,omitempty" name:"StorageRoleArn"`
+
+	// <p>资源标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>幂等 Token，最长 64 字符</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+func (r *CreateVolumeTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateVolumeTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "VolumeTemplateName")
+	delete(f, "AccessMode")
+	delete(f, "ReclaimPolicy")
+	delete(f, "StorageSpec")
+	delete(f, "StorageType")
+	delete(f, "VolumeNamePattern")
+	delete(f, "DefaultCapacity")
+	delete(f, "StorageRoleArn")
+	delete(f, "Tags")
+	delete(f, "ClientToken")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateVolumeTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateVolumeTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateVolumeTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateVolumeTemplateResponseParams `json:"Response"`
+}
+
+func (r *CreateVolumeTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateVolumeTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type CustomConfiguration struct {
 	// <p>镜像地址</p>
 	Image *string `json:"Image,omitnil,omitempty" name:"Image"`
@@ -2537,6 +2808,128 @@ func (r *DeleteSessionSpaceResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteSessionSpaceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteVolumeRequestParams struct {
+	// <p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
+	VolumeId *string `json:"VolumeId,omitnil,omitempty" name:"VolumeId"`
+
+	// <p>volume 名称</p><p> 和 VolumeId 二选一</p>
+	VolumeName *string `json:"VolumeName,omitnil,omitempty" name:"VolumeName"`
+}
+
+type DeleteVolumeRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
+	VolumeId *string `json:"VolumeId,omitnil,omitempty" name:"VolumeId"`
+
+	// <p>volume 名称</p><p> 和 VolumeId 二选一</p>
+	VolumeName *string `json:"VolumeName,omitnil,omitempty" name:"VolumeName"`
+}
+
+func (r *DeleteVolumeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteVolumeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "VolumeId")
+	delete(f, "VolumeName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteVolumeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteVolumeResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteVolumeResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteVolumeResponseParams `json:"Response"`
+}
+
+func (r *DeleteVolumeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteVolumeResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteVolumeTemplateRequestParams struct {
+	// <p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+	VolumeTemplateId *string `json:"VolumeTemplateId,omitnil,omitempty" name:"VolumeTemplateId"`
+
+	// <p>Template 名称 </p><p>和 VolumeTemplateId 二选一</p>
+	VolumeTemplateName *string `json:"VolumeTemplateName,omitnil,omitempty" name:"VolumeTemplateName"`
+}
+
+type DeleteVolumeTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+	VolumeTemplateId *string `json:"VolumeTemplateId,omitnil,omitempty" name:"VolumeTemplateId"`
+
+	// <p>Template 名称 </p><p>和 VolumeTemplateId 二选一</p>
+	VolumeTemplateName *string `json:"VolumeTemplateName,omitnil,omitempty" name:"VolumeTemplateName"`
+}
+
+func (r *DeleteVolumeTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteVolumeTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "VolumeTemplateId")
+	delete(f, "VolumeTemplateName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteVolumeTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteVolumeTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteVolumeTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteVolumeTemplateResponseParams `json:"Response"`
+}
+
+func (r *DeleteVolumeTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteVolumeTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -4798,6 +5191,182 @@ func (r *DescribeSessionsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type DescribeVolumeListRequestParams struct {
+	// <p>数据卷 ID 精确过滤列表。</p><p>参数格式：数据卷 ID 以 vol- 开头，请使用创建或查询接口返回的完整 ID。</p><p>入参限制：最多 100 个 ID，单个 ID 最长 64 个字符。</p><p>VolumeIds 非空时优先按 ID 查询，VolumeNames 不参与过滤；Filters 仍然生效。</p>
+	VolumeIds []*string `json:"VolumeIds,omitnil,omitempty" name:"VolumeIds"`
+
+	// <p>数据卷名称精确过滤列表，名称在当前账号内解析。</p><p>入参限制：最多 100 个名称，单个名称最长 128 个字符。</p><p>仅在 VolumeIds 为空时按名称查询；Filters 仍然生效。</p>
+	VolumeNames []*string `json:"VolumeNames,omitnil,omitempty" name:"VolumeNames"`
+
+	// <p>数据卷过滤条件。支持 volume-name（数据卷名称）、status（状态）、volume-template-id（来源存储模板 ID）、tag-key（标签键）、tag-value（标签值）及 tag:标签键（指定标签键的值）。</p><p>入参限制：最多 10 个过滤条件；每个条件的 Name 最长 64 个字符，Values 为 1～10 项，单项最长 256 个字符。status 支持 CREATING、ACTIVE、DELETING、DELETED、FAILED。</p><p>不同过滤名称之间为 AND；同名过滤条件的 Values 合并去重，值之间为 OR。标签过滤对独立数据卷使用自身标签，对模板派生数据卷使用模板标签。</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>分页偏移量，从 0 开始。</p><p>默认值：0</p><p>取值须为非负整数。</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>单次返回的数据卷数量上限。</p><p>取值范围：[1, 100]</p><p>默认值：20</p><p>未传入或传入 0 时按默认值 20 处理。</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeVolumeListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>数据卷 ID 精确过滤列表。</p><p>参数格式：数据卷 ID 以 vol- 开头，请使用创建或查询接口返回的完整 ID。</p><p>入参限制：最多 100 个 ID，单个 ID 最长 64 个字符。</p><p>VolumeIds 非空时优先按 ID 查询，VolumeNames 不参与过滤；Filters 仍然生效。</p>
+	VolumeIds []*string `json:"VolumeIds,omitnil,omitempty" name:"VolumeIds"`
+
+	// <p>数据卷名称精确过滤列表，名称在当前账号内解析。</p><p>入参限制：最多 100 个名称，单个名称最长 128 个字符。</p><p>仅在 VolumeIds 为空时按名称查询；Filters 仍然生效。</p>
+	VolumeNames []*string `json:"VolumeNames,omitnil,omitempty" name:"VolumeNames"`
+
+	// <p>数据卷过滤条件。支持 volume-name（数据卷名称）、status（状态）、volume-template-id（来源存储模板 ID）、tag-key（标签键）、tag-value（标签值）及 tag:标签键（指定标签键的值）。</p><p>入参限制：最多 10 个过滤条件；每个条件的 Name 最长 64 个字符，Values 为 1～10 项，单项最长 256 个字符。status 支持 CREATING、ACTIVE、DELETING、DELETED、FAILED。</p><p>不同过滤名称之间为 AND；同名过滤条件的 Values 合并去重，值之间为 OR。标签过滤对独立数据卷使用自身标签，对模板派生数据卷使用模板标签。</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>分页偏移量，从 0 开始。</p><p>默认值：0</p><p>取值须为非负整数。</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>单次返回的数据卷数量上限。</p><p>取值范围：[1, 100]</p><p>默认值：20</p><p>未传入或传入 0 时按默认值 20 处理。</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeVolumeListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeVolumeListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "VolumeIds")
+	delete(f, "VolumeNames")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeVolumeListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeVolumeListResponseParams struct {
+	// <p>当前分页中符合过滤条件且调用者有权限访问的数据卷列表。</p><p>按创建时间降序排列；创建时间相同时按数据卷 ID 降序排列。无匹配数据时返回空列表。</p>
+	VolumeSet []*Volume `json:"VolumeSet,omitnil,omitempty" name:"VolumeSet"`
+
+	// <p>符合过滤条件且调用者有权限访问的 Volume 总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeVolumeListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeVolumeListResponseParams `json:"Response"`
+}
+
+func (r *DescribeVolumeListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeVolumeListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeVolumeTemplateListRequestParams struct {
+	// <p>VolumeTemplate ID 精确过滤列表，单次最多 100 个，格式为 volt-xxxxxxxx</p>
+	VolumeTemplateIds []*string `json:"VolumeTemplateIds,omitnil,omitempty" name:"VolumeTemplateIds"`
+
+	// <p>VolumeTemplate 名称精确过滤列表</p>
+	VolumeTemplateNames []*string `json:"VolumeTemplateNames,omitnil,omitempty" name:"VolumeTemplateNames"`
+
+	// <p>通用过滤条件；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>分页偏移量，从 0 开始，默认值为 0</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>单次返回数量，默认值为 20，最大值为 100</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeVolumeTemplateListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>VolumeTemplate ID 精确过滤列表，单次最多 100 个，格式为 volt-xxxxxxxx</p>
+	VolumeTemplateIds []*string `json:"VolumeTemplateIds,omitnil,omitempty" name:"VolumeTemplateIds"`
+
+	// <p>VolumeTemplate 名称精确过滤列表</p>
+	VolumeTemplateNames []*string `json:"VolumeTemplateNames,omitnil,omitempty" name:"VolumeTemplateNames"`
+
+	// <p>通用过滤条件；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>分页偏移量，从 0 开始，默认值为 0</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>单次返回数量，默认值为 20，最大值为 100</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeVolumeTemplateListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeVolumeTemplateListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "VolumeTemplateIds")
+	delete(f, "VolumeTemplateNames")
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeVolumeTemplateListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeVolumeTemplateListResponseParams struct {
+	// <p>模板列表</p>
+	VolumeTemplateSet []*VolumeTemplate `json:"VolumeTemplateSet,omitnil,omitempty" name:"VolumeTemplateSet"`
+
+	// <p>符合过滤条件且调用者有权限访问的 VolumeTemplate 总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeVolumeTemplateListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeVolumeTemplateListResponseParams `json:"Response"`
+}
+
+func (r *DescribeVolumeTemplateListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeVolumeTemplateListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type EnvVar struct {
 	// 环境变量名
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
@@ -6451,6 +7020,19 @@ func (r *StopSandboxInstanceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type Storage struct {
+	// <p>真实 COS 存储来源</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Cos *CosSource `json:"Cos,omitnil,omitempty" name:"Cos"`
+
+	// <p>真实 CFS 存储来源</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Cfs *CfsSource `json:"Cfs,omitnil,omitempty" name:"Cfs"`
+
+	// <p>AgentCBS 配置</p>
+	AgentCbs *AgentCbsSource `json:"AgentCbs,omitnil,omitempty" name:"AgentCbs"`
+}
+
 type StorageMount struct {
 	// <p>存储挂载配置名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
@@ -6486,6 +7068,19 @@ type StorageSource struct {
 
 	// <p>AgentBucket 存储配置</p>
 	AgentBucket *AgentBucketStorageSource `json:"AgentBucket,omitnil,omitempty" name:"AgentBucket"`
+}
+
+type StorageSpec struct {
+	// <p>COS 模板存储规格。</p><p>入参限制：StorageType 为 Cos 时使用，与 Cfs、AgentCbs 互斥。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Cos *CosSpec `json:"Cos,omitnil,omitempty" name:"Cos"`
+
+	// <p>CFS 模板存储规格。</p><p>入参限制：StorageType 为 Cfs 时使用，与 Cos、AgentCbs 互斥。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Cfs *CfsSpec `json:"Cfs,omitnil,omitempty" name:"Cfs"`
+
+	// <p>AgentCBS 模板存储规格。</p><p>入参限制：StorageType 为 AgentCbs 时使用，与 Cos、Cfs 互斥。</p>
+	AgentCbs *AgentCbsSpec `json:"AgentCbs,omitnil,omitempty" name:"AgentCbs"`
 }
 
 // Predefined struct for user
@@ -7080,12 +7675,216 @@ func (r *UpdateSandboxToolResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type UpdateVolumeRequestParams struct {
+	// <p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
+	VolumeId *string `json:"VolumeId,omitnil,omitempty" name:"VolumeId"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>volume 名称</p><p> 和 VolumeId 二选一</p>
+	VolumeName *string `json:"VolumeName,omitnil,omitempty" name:"VolumeName"`
+}
+
+type UpdateVolumeRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
+	VolumeId *string `json:"VolumeId,omitnil,omitempty" name:"VolumeId"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>volume 名称</p><p> 和 VolumeId 二选一</p>
+	VolumeName *string `json:"VolumeName,omitnil,omitempty" name:"VolumeName"`
+}
+
+func (r *UpdateVolumeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateVolumeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "VolumeId")
+	delete(f, "Tags")
+	delete(f, "VolumeName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateVolumeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UpdateVolumeResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type UpdateVolumeResponse struct {
+	*tchttp.BaseResponse
+	Response *UpdateVolumeResponseParams `json:"Response"`
+}
+
+func (r *UpdateVolumeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateVolumeResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UpdateVolumeTemplateRequestParams struct {
+	// <p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+	VolumeTemplateId *string `json:"VolumeTemplateId,omitnil,omitempty" name:"VolumeTemplateId"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>默认容量</p>
+	DefaultCapacity *string `json:"DefaultCapacity,omitnil,omitempty" name:"DefaultCapacity"`
+
+	// <p>Template 名称</p><p>和VolumeTemplateId 二选一</p>
+	VolumeTemplateName *string `json:"VolumeTemplateName,omitnil,omitempty" name:"VolumeTemplateName"`
+}
+
+type UpdateVolumeTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+	VolumeTemplateId *string `json:"VolumeTemplateId,omitnil,omitempty" name:"VolumeTemplateId"`
+
+	// <p>标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>默认容量</p>
+	DefaultCapacity *string `json:"DefaultCapacity,omitnil,omitempty" name:"DefaultCapacity"`
+
+	// <p>Template 名称</p><p>和VolumeTemplateId 二选一</p>
+	VolumeTemplateName *string `json:"VolumeTemplateName,omitnil,omitempty" name:"VolumeTemplateName"`
+}
+
+func (r *UpdateVolumeTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateVolumeTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "VolumeTemplateId")
+	delete(f, "Tags")
+	delete(f, "DefaultCapacity")
+	delete(f, "VolumeTemplateName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateVolumeTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UpdateVolumeTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type UpdateVolumeTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *UpdateVolumeTemplateResponseParams `json:"Response"`
+}
+
+func (r *UpdateVolumeTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateVolumeTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type VPCConfig struct {
 	// <p>VPC子网ID列表</p>
 	SubnetIds []*string `json:"SubnetIds,omitnil,omitempty" name:"SubnetIds"`
 
 	// <p>安全组ID列表</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
+}
+
+type Volume struct {
+	// <p>数据卷唯一标识。</p><p>参数格式：以 vol- 开头，后接 UUID 字符串。</p><p>请使用接口返回的完整 ID。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VolumeId *string `json:"VolumeId,omitnil,omitempty" name:"VolumeId"`
+
+	// <p>Volume 名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VolumeName *string `json:"VolumeName,omitnil,omitempty" name:"VolumeName"`
+
+	// <p>数据卷访问模式。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一个数据卷同一时间仅允许一个沙箱实例读写挂载。</li><li>ReadWriteMany： 允许多个沙箱实例同时读写挂载同一个数据卷。</li><li>ReadOnlyMany： 允许多个沙箱实例同时只读挂载同一个数据卷。</li></ul><p>访问模式约束同一个数据卷的并发挂载能力。AgentCBS 数据卷使用 ReadWriteOnce。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AccessMode *string `json:"AccessMode,omitnil,omitempty" name:"AccessMode"`
+
+	// <p>数据卷回收策略。</p><p>枚举值：</p><ul><li>Retain： 沙箱实例停止后保留数据卷。</li><li>Delete： 沙箱实例停止后自动删除模板派生的 ReadWriteOnce 数据卷记录；不会删除 COS/CFS 底层数据。</li></ul><p>独立创建的数据卷使用 Retain；模板派生数据卷继承模板策略。ReadWriteMany 和 ReadOnlyMany 数据卷不会因单个实例停止而自动回收。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ReclaimPolicy *string `json:"ReclaimPolicy,omitnil,omitempty" name:"ReclaimPolicy"`
+
+	// <p>数据卷生命周期状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可供引用和挂载。</li><li>DELETING： 删除中。</li><li>DELETED： 已删除。</li><li>FAILED： 创建失败。</li></ul><p>该字段不区分已挂载和未挂载；ReadWriteOnce 数据卷的当前挂载实例见 MountedInstanceId。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>数据卷存储类型。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储，包含 AgentCFS。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Storage 中的对应成员与该值一致。AgentCFS 使用 Cfs 类型。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>真实存储信息；内部类型字段与 StorageType 一致</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Storage *Storage `json:"Storage,omitnil,omitempty" name:"Storage"`
+
+	// <p>派生数据卷的来源存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p><p>仅模板派生的数据卷返回；独立创建的数据卷不返回。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VolumeTemplateId *string `json:"VolumeTemplateId,omitnil,omitempty" name:"VolumeTemplateId"`
+
+	// <p>模板派生数据卷实际使用的复用键。</p><p>与来源模板共同标识派生卷的复用身份，独立创建的数据卷不返回。未显式指定复用键时，ReadWriteOnce 使用系统生成的唯一键，ReadWriteMany 和 ReadOnlyMany 使用 <code>__shared__</code>。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ReuseKey *string `json:"ReuseKey,omitnil,omitempty" name:"ReuseKey"`
+
+	// <p>AgentCBS 数据盘容量。</p><p>参数格式：正整数后接 Gi，不包含前导零。</p><p>仅 AgentCbs 类型使用该字段；COS/CFS 数据卷不返回。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Capacity *string `json:"Capacity,omitnil,omitempty" name:"Capacity"`
+
+	// <p>Standalone 自有标签；派生 Volume 投影模板标签</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>数据卷创建时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
+
+	// <p>数据卷更新时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
+
+	// <p>数据卷预留的存储访问角色 ARN。</p><p>当前仅保存并返回该配置，不作为数据卷存储凭证来源；实际凭证仍使用 SandboxTool.RoleArn。未配置时不返回。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageRoleArn *string `json:"StorageRoleArn,omitnil,omitempty" name:"StorageRoleArn"`
+
+	// <p>当前挂载该 ReadWriteOnce 数据卷的沙箱实例 ID。</p><p>未挂载或访问模式不是 ReadWriteOnce 时不返回。</p>
+	MountedInstanceId *string `json:"MountedInstanceId,omitnil,omitempty" name:"MountedInstanceId"`
 }
 
 type VolumeRef struct {
@@ -7096,6 +7895,60 @@ type VolumeRef struct {
 	// <p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	VolumeId *string `json:"VolumeId,omitnil,omitempty" name:"VolumeId"`
+}
+
+type VolumeTemplate struct {
+	// <p>存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VolumeTemplateId *string `json:"VolumeTemplateId,omitnil,omitempty" name:"VolumeTemplateId"`
+
+	// <p>存储模板名称。</p><p>参数格式：仅支持小写字母、数字、连字符（-）和下划线（_），且必须以小写字母或数字开头。</p><p>入参限制：长度为 1～128 个字符；同一账号内未删除的模板名称不可重复。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VolumeTemplateName *string `json:"VolumeTemplateName,omitnil,omitempty" name:"VolumeTemplateName"`
+
+	// <p>派生数据卷的访问模式。</p><p>入参限制：AgentCBS 仅支持 ReadWriteOnce。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一数据卷同一时间仅允许一个沙箱实例挂载，可读写。</li><li>ReadWriteMany： 支持多个沙箱实例读写。</li><li>ReadOnlyMany： 支持多个沙箱实例只读挂载。</li></ul>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AccessMode *string `json:"AccessMode,omitnil,omitempty" name:"AccessMode"`
+
+	// <p>派生数据卷的回收策略。</p><p>入参限制：AgentCBS 仅支持 Retain。</p><p>枚举值：</p><ul><li>Retain： 实例停止后保留数据卷。</li><li>Delete： 实例停止后回收其使用的派生 ReadWriteOnce 数据卷记录，不删除 COS/CFS 中的实际数据。</li></ul><p>ReadWriteMany 和 ReadOnlyMany 数据卷不随单个实例停止自动回收。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ReclaimPolicy *string `json:"ReclaimPolicy,omitnil,omitempty" name:"ReclaimPolicy"`
+
+	// <p>存储模板状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可用。</li><li>DELETING： 删除中。</li><li>FAILED： 创建失败。</li></ul>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>存储模板的存储规格。</p><p>入参限制：Cos、Cfs、AgentCbs 必须且只能设置一个，并与 StorageType 对应。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageSpec *StorageSpec `json:"StorageSpec,omitnil,omitempty" name:"StorageSpec"`
+
+	// <p>存储类型。</p><p>入参限制：StorageSpec 中对应类型的字段必须与本字段一致。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Agent CFS 同样使用 Cfs 类型。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>派生数据卷的名称模板。</p><p>参数格式：支持 ${reuse_key} 变量，不支持其他变量。新建模板的派生卷名称为“模板名称-替换复用键后的名称模板”。</p><p>入参限制：最长 256 个字符。新建存储模板时必须且只能包含一次 ${reuse_key}；最终派生的数据卷名称不得超过 128 个字符。</p><p>历史模板仍兼容原有命名规则。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VolumeNamePattern *string `json:"VolumeNamePattern,omitnil,omitempty" name:"VolumeNamePattern"`
+
+	// <p>AgentCBS 模板的兼容容量字段。</p><p>参数格式：AgentCBS 容量使用无前导零的正整数加 Gi 后缀。</p><p>入参限制：创建 AgentCBS 模板时应使用 StorageSpec.AgentCbs.Capacity；同时填写本字段时，两者必须一致。</p><p>更新时可通过本字段调整模板容量，仅影响此后新生成的数据卷，复用已有数据卷时容量不变。COS/CFS 不使用本字段限制容量。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DefaultCapacity *string `json:"DefaultCapacity,omitnil,omitempty" name:"DefaultCapacity"`
+
+	// <p>预留的存储访问角色 ARN。</p><p>入参限制：AgentCBS 不支持填写本字段。</p><p>当前不作为挂载鉴权角色的来源。COS 挂载使用沙箱工具的 RoleArn。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageRoleArn *string `json:"StorageRoleArn,omitnil,omitempty" name:"StorageRoleArn"`
+
+	// <p>存储模板的资源标签。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>存储模板创建时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
+
+	// <p>存储模板更新时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
 }
 
 type VolumeTemplateRef struct {

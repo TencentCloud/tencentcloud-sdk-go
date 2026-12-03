@@ -12769,27 +12769,41 @@ func NewModifyMediaStorageClassResponse() (response *ModifyMediaStorageClassResp
 //
 // 当媒体文件的存储类型为标准存储时，可以修改为以下类型：
 //
-// <li>低频存储</li>
+// - 低频存储
 //
-// <li>归档存储</li>
+// - 归档存储
 //
-// <li>深度归档存储</li>
+// - 深度归档存储
 //
 // 当媒体文件的当前存储类型为低频存储时，可以修改为以下类型：
 //
-// <li>标准存储</li>
+// - 标准存储
 //
-// <li>归档存储</li>
+// - 归档存储
 //
-// <li>深度归档存储</li>
+// - 深度归档存储
 //
 // 当媒体文件的当前存储类型为归档存储时，可以修改为以下类型：
 //
-// <li>标准存储</li>
+// - 标准存储
 //
 // 当媒体文件的当前存储类型为深度归档存储时，可以修改为以下类型：
 //
-// <li>标准存储</li>
+// - 标准存储
+//
+// 
+//
+// **配额说明：**自 2026 年 12 月 1 日起，存储类型转换将消耗相应的每日配额，超出配额将导致操作失败。每个 FileId 每次转换的配额消耗规则如下：
+//
+// 
+//
+// - 从标准存储或低频存储转换为归档存储或深度归档存储时，消耗 1 个类型转换配额。
+//
+// - 从归档存储或深度归档存储转换为标准存储或低频存储时，消耗 1 个类型转换配额和 1 个取回配额。
+//
+// 
+//
+// 默认每日类型转换配额和取回配额均为 30,000。如需提高配额，请[提交工单](https://console.cloud.tencent.com/workorder/category?from=doc_266)联系我们。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -12802,6 +12816,7 @@ func NewModifyMediaStorageClassResponse() (response *ModifyMediaStorageClassResp
 //  INVALIDPARAMETERVALUE_UNSUPPORTEDRESTORETIER = "InvalidParameterValue.UnsupportedRestoreTier"
 //  INVALIDPARAMETERVALUE_UNSUPPORTEDSTORAGECLASS = "InvalidParameterValue.UnsupportedStorageClass"
 //  INVALIDPARAMETERVALUE_UNSUPPORTEDTRANSITION = "InvalidParameterValue.UnsupportedTransition"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCENOTFOUND_FILENOTEXIST = "ResourceNotFound.FileNotExist"
@@ -12818,27 +12833,41 @@ func (c *Client) ModifyMediaStorageClass(request *ModifyMediaStorageClassRequest
 //
 // 当媒体文件的存储类型为标准存储时，可以修改为以下类型：
 //
-// <li>低频存储</li>
+// - 低频存储
 //
-// <li>归档存储</li>
+// - 归档存储
 //
-// <li>深度归档存储</li>
+// - 深度归档存储
 //
 // 当媒体文件的当前存储类型为低频存储时，可以修改为以下类型：
 //
-// <li>标准存储</li>
+// - 标准存储
 //
-// <li>归档存储</li>
+// - 归档存储
 //
-// <li>深度归档存储</li>
+// - 深度归档存储
 //
 // 当媒体文件的当前存储类型为归档存储时，可以修改为以下类型：
 //
-// <li>标准存储</li>
+// - 标准存储
 //
 // 当媒体文件的当前存储类型为深度归档存储时，可以修改为以下类型：
 //
-// <li>标准存储</li>
+// - 标准存储
+//
+// 
+//
+// **配额说明：**自 2026 年 12 月 1 日起，存储类型转换将消耗相应的每日配额，超出配额将导致操作失败。每个 FileId 每次转换的配额消耗规则如下：
+//
+// 
+//
+// - 从标准存储或低频存储转换为归档存储或深度归档存储时，消耗 1 个类型转换配额。
+//
+// - 从归档存储或深度归档存储转换为标准存储或低频存储时，消耗 1 个类型转换配额和 1 个取回配额。
+//
+// 
+//
+// 默认每日类型转换配额和取回配额均为 30,000。如需提高配额，请[提交工单](https://console.cloud.tencent.com/workorder/category?from=doc_266)联系我们。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -12851,6 +12880,7 @@ func (c *Client) ModifyMediaStorageClass(request *ModifyMediaStorageClassRequest
 //  INVALIDPARAMETERVALUE_UNSUPPORTEDRESTORETIER = "InvalidParameterValue.UnsupportedRestoreTier"
 //  INVALIDPARAMETERVALUE_UNSUPPORTEDSTORAGECLASS = "InvalidParameterValue.UnsupportedStorageClass"
 //  INVALIDPARAMETERVALUE_UNSUPPORTEDTRANSITION = "InvalidParameterValue.UnsupportedTransition"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCENOTFOUND_FILENOTEXIST = "ResourceNotFound.FileNotExist"
@@ -15221,6 +15251,10 @@ func NewRestoreMediaResponse() (response *RestoreMediaResponse) {
 // RestoreMedia
 // 当媒体文件的存储类型是归档存储或深度归档存储时，是不可访问的。如需访问，则需要调用本接口进行解冻，解冻后可访问的媒体文件是临时的，在有效期过后，则不可访问。
 //
+// 
+//
+// **配额说明：**自 2026 年 12 月 1 日起，文件解冻将消耗每日取回配额。每个 FileId 每次解冻消耗 1 个取回配额，超出每日配额将导致解冻失败。默认每日取回配额为 30,000。如需提高配额，请[提交工单](https://console.cloud.tencent.com/workorder/category?from=doc_266)联系我们。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
@@ -15232,6 +15266,7 @@ func NewRestoreMediaResponse() (response *RestoreMediaResponse) {
 //  INVALIDPARAMETERVALUE_RESTOREDAY = "InvalidParameterValue.RestoreDay"
 //  INVALIDPARAMETERVALUE_RESTORETIER = "InvalidParameterValue.RestoreTier"
 //  INVALIDPARAMETERVALUE_UNSUPPORTEDRESTORETIER = "InvalidParameterValue.UnsupportedRestoreTier"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCENOTFOUND_FILENOTEXIST = "ResourceNotFound.FileNotExist"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
@@ -15245,6 +15280,10 @@ func (c *Client) RestoreMedia(request *RestoreMediaRequest) (response *RestoreMe
 // RestoreMedia
 // 当媒体文件的存储类型是归档存储或深度归档存储时，是不可访问的。如需访问，则需要调用本接口进行解冻，解冻后可访问的媒体文件是临时的，在有效期过后，则不可访问。
 //
+// 
+//
+// **配额说明：**自 2026 年 12 月 1 日起，文件解冻将消耗每日取回配额。每个 FileId 每次解冻消耗 1 个取回配额，超出每日配额将导致解冻失败。默认每日取回配额为 30,000。如需提高配额，请[提交工单](https://console.cloud.tencent.com/workorder/category?from=doc_266)联系我们。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
@@ -15256,6 +15295,7 @@ func (c *Client) RestoreMedia(request *RestoreMediaRequest) (response *RestoreMe
 //  INVALIDPARAMETERVALUE_RESTOREDAY = "InvalidParameterValue.RestoreDay"
 //  INVALIDPARAMETERVALUE_RESTORETIER = "InvalidParameterValue.RestoreTier"
 //  INVALIDPARAMETERVALUE_UNSUPPORTEDRESTORETIER = "InvalidParameterValue.UnsupportedRestoreTier"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCENOTFOUND_FILENOTEXIST = "ResourceNotFound.FileNotExist"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"

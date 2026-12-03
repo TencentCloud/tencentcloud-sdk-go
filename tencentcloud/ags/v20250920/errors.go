@@ -242,6 +242,12 @@ const (
 	// 沙箱实例配额超限
 	LIMITEXCEEDED_SANDBOXINSTANCE = "LimitExceeded.SandboxInstance"
 
+	// 超出 Volume 创建配额
+	LIMITEXCEEDED_VOLUME = "LimitExceeded.Volume"
+
+	// 超过 Volume Template 创建配额
+	LIMITEXCEEDED_VOLUMETEMPLATE = "LimitExceeded.VolumeTemplate"
+
 	// 缺少参数错误。
 	MISSINGPARAMETER = "MissingParameter"
 

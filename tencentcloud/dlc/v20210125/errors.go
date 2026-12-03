@@ -980,6 +980,9 @@ const (
 	// 当前账号绑定的是独享（单租户）TCCatalog 实例，暂不支持提交 Spark 作业。
 	UNSUPPORTEDOPERATION_SINGLETENANTTCCCATALOG = "UnsupportedOperation.SingleTenantTccCatalog"
 
+	// AI资源组不支持自动拉起/自动挂起策略
+	UNSUPPORTEDOPERATION_STRATEGYNOTSUPPORTED = "UnsupportedOperation.StrategyNotSupported"
+
 	// 不支持当前数据连接类型，当前仅支持: DataLakeCatalog/Mysql/HiveCos/HiveHdfs/HiveCHdfs/PostgreSql/SqlServer/ClickHouse
 	UNSUPPORTEDOPERATION_UNSUPPORTEDDATASOURCECONNECTIONTYPE = "UnsupportedOperation.UnsupportedDatasourceConnectionType"
 

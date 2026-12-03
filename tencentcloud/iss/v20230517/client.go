@@ -1103,6 +1103,82 @@ func (c *Client) CallISAPIWithContext(ctx context.Context, request *CallISAPIReq
     return
 }
 
+func NewControlCloudRecordRequest() (request *ControlCloudRecordRequest) {
+    request = &ControlCloudRecordRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("iss", APIVersion, "ControlCloudRecord")
+    
+    
+    return
+}
+
+func NewControlCloudRecordResponse() (response *ControlCloudRecordResponse) {
+    response = &ControlCloudRecordResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ControlCloudRecord
+// 用于云端录像回放过程中的倍速、跳转、播放/暂停/停止等控制。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER_INVALIDBODYFORMAT = "InvalidParameter.InvalidBodyFormat"
+//  INVALIDPARAMETER_SCALEORPOSERROR = "InvalidParameter.ScaleOrPosError"
+//  INVALIDPARAMETERVALUE_INVALIDCHANNELID = "InvalidParameterValue.InvalidChannelId"
+//  INVALIDPARAMETERVALUE_INVALIDCONTROLACTION = "InvalidParameterValue.InvalidControlAction"
+//  INVALIDPARAMETERVALUE_INVALIDPOSITION = "InvalidParameterValue.InvalidPosition"
+//  INVALIDPARAMETERVALUE_INVALIDSESSION = "InvalidParameterValue.InvalidSession"
+//  INVALIDPARAMETERVALUE_UNSUPPORTEDSCALEPARAM = "InvalidParameterValue.UnSupportedScaleParam"
+//  MISSINGPARAMETER_MISSINGUSERINFO = "MissingParameter.MissingUserInfo"
+//  RESOURCENOTFOUND_RECORDNODATA = "ResourceNotFound.RecordNoData"
+//  RESOURCENOTFOUND_SESSIONNOTEXIST = "ResourceNotFound.SessionNotExist"
+//  RESOURCEUNAVAILABLE_RECORDREADFAILED = "ResourceUnavailable.RecordReadFailed"
+//  RESOURCEUNAVAILABLE_SESSIONTIMEOUT = "ResourceUnavailable.SessionTimeout"
+//  UNSUPPORTEDOPERATION_UNSUPPORTEDCODEC = "UnsupportedOperation.UnsupportedCodec"
+func (c *Client) ControlCloudRecord(request *ControlCloudRecordRequest) (response *ControlCloudRecordResponse, err error) {
+    return c.ControlCloudRecordWithContext(context.Background(), request)
+}
+
+// ControlCloudRecord
+// 用于云端录像回放过程中的倍速、跳转、播放/暂停/停止等控制。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER_INVALIDBODYFORMAT = "InvalidParameter.InvalidBodyFormat"
+//  INVALIDPARAMETER_SCALEORPOSERROR = "InvalidParameter.ScaleOrPosError"
+//  INVALIDPARAMETERVALUE_INVALIDCHANNELID = "InvalidParameterValue.InvalidChannelId"
+//  INVALIDPARAMETERVALUE_INVALIDCONTROLACTION = "InvalidParameterValue.InvalidControlAction"
+//  INVALIDPARAMETERVALUE_INVALIDPOSITION = "InvalidParameterValue.InvalidPosition"
+//  INVALIDPARAMETERVALUE_INVALIDSESSION = "InvalidParameterValue.InvalidSession"
+//  INVALIDPARAMETERVALUE_UNSUPPORTEDSCALEPARAM = "InvalidParameterValue.UnSupportedScaleParam"
+//  MISSINGPARAMETER_MISSINGUSERINFO = "MissingParameter.MissingUserInfo"
+//  RESOURCENOTFOUND_RECORDNODATA = "ResourceNotFound.RecordNoData"
+//  RESOURCENOTFOUND_SESSIONNOTEXIST = "ResourceNotFound.SessionNotExist"
+//  RESOURCEUNAVAILABLE_RECORDREADFAILED = "ResourceUnavailable.RecordReadFailed"
+//  RESOURCEUNAVAILABLE_SESSIONTIMEOUT = "ResourceUnavailable.SessionTimeout"
+//  UNSUPPORTEDOPERATION_UNSUPPORTEDCODEC = "UnsupportedOperation.UnsupportedCodec"
+func (c *Client) ControlCloudRecordWithContext(ctx context.Context, request *ControlCloudRecordRequest) (response *ControlCloudRecordResponse, err error) {
+    if request == nil {
+        request = NewControlCloudRecordRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "iss", APIVersion, "ControlCloudRecord")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ControlCloudRecord require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewControlCloudRecordResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewControlDevicePTZRequest() (request *ControlDevicePTZRequest) {
     request = &ControlDevicePTZRequest{
         BaseRequest: &tchttp.BaseRequest{},

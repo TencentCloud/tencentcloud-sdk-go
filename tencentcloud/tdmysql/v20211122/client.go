@@ -2948,21 +2948,7 @@ func NewModifyInstanceSSLStatusResponse() (response *ModifyInstanceSSLStatusResp
 // 本接口（ModifyInstanceSSLStatus）提供开关实例SSL的功能
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_APPLYVIPFAILED = "FailedOperation.ApplyVipFailed"
-//  FAILEDOPERATION_LOCKINSTANCEERROR = "FailedOperation.LockInstanceError"
-//  FAILEDOPERATION_WANSTATUSABNORMAL = "FailedOperation.WanStatusAbnormal"
-//  INTERNALERROR_CHECKVIPSTATUSFAILED = "InternalError.CheckVipStatusFailed"
-//  INTERNALERROR_DBOPERATIONFAILED = "InternalError.DbOperationFailed"
-//  INTERNALERROR_GETSUBNETFAILED = "InternalError.GetSubnetFailed"
-//  INTERNALERROR_GETVPCFAILED = "InternalError.GetVpcFailed"
-//  INTERNALERROR_VPCOPERATIONFAILED = "InternalError.VpcOperationFailed"
-//  INVALIDPARAMETER_INSTANCENOTFOUND = "InvalidParameter.InstanceNotFound"
-//  INVALIDPARAMETER_SUBNETUNAVAILABLE = "InvalidParameter.SubnetUnavailable"
-//  INVALIDPARAMETER_VIPNOTINSUBNET = "InvalidParameter.VipNotInSubnet"
-//  INVALIDPARAMETER_VIPUSED = "InvalidParameter.VipUsed"
-//  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
-//  RESOURCEUNAVAILABLE_INSTANCESTATUSABNORMAL = "ResourceUnavailable.InstanceStatusAbnormal"
-//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+//  FAILEDOPERATION_SSLNOTSUPPORTEDERROR = "FailedOperation.SSLNotSupportedError"
 func (c *Client) ModifyInstanceSSLStatus(request *ModifyInstanceSSLStatusRequest) (response *ModifyInstanceSSLStatusResponse, err error) {
     return c.ModifyInstanceSSLStatusWithContext(context.Background(), request)
 }
@@ -2971,21 +2957,7 @@ func (c *Client) ModifyInstanceSSLStatus(request *ModifyInstanceSSLStatusRequest
 // 本接口（ModifyInstanceSSLStatus）提供开关实例SSL的功能
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_APPLYVIPFAILED = "FailedOperation.ApplyVipFailed"
-//  FAILEDOPERATION_LOCKINSTANCEERROR = "FailedOperation.LockInstanceError"
-//  FAILEDOPERATION_WANSTATUSABNORMAL = "FailedOperation.WanStatusAbnormal"
-//  INTERNALERROR_CHECKVIPSTATUSFAILED = "InternalError.CheckVipStatusFailed"
-//  INTERNALERROR_DBOPERATIONFAILED = "InternalError.DbOperationFailed"
-//  INTERNALERROR_GETSUBNETFAILED = "InternalError.GetSubnetFailed"
-//  INTERNALERROR_GETVPCFAILED = "InternalError.GetVpcFailed"
-//  INTERNALERROR_VPCOPERATIONFAILED = "InternalError.VpcOperationFailed"
-//  INVALIDPARAMETER_INSTANCENOTFOUND = "InvalidParameter.InstanceNotFound"
-//  INVALIDPARAMETER_SUBNETUNAVAILABLE = "InvalidParameter.SubnetUnavailable"
-//  INVALIDPARAMETER_VIPNOTINSUBNET = "InvalidParameter.VipNotInSubnet"
-//  INVALIDPARAMETER_VIPUSED = "InvalidParameter.VipUsed"
-//  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
-//  RESOURCEUNAVAILABLE_INSTANCESTATUSABNORMAL = "ResourceUnavailable.InstanceStatusAbnormal"
-//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+//  FAILEDOPERATION_SSLNOTSUPPORTEDERROR = "FailedOperation.SSLNotSupportedError"
 func (c *Client) ModifyInstanceSSLStatusWithContext(ctx context.Context, request *ModifyInstanceSSLStatusRequest) (response *ModifyInstanceSSLStatusResponse, err error) {
     if request == nil {
         request = NewModifyInstanceSSLStatusRequest()

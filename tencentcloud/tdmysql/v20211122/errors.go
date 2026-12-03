@@ -122,6 +122,9 @@ const (
 	// 查询用户失败。
 	FAILEDOPERATION_QUERYUSERERROR = "FailedOperation.QueryUserError"
 
+	// 当前实例不支持调整SSL
+	FAILEDOPERATION_SSLNOTSUPPORTEDERROR = "FailedOperation.SSLNotSupportedError"
+
 	// FailedOperation.SetRuleLocationFailed
 	FAILEDOPERATION_SETRULELOCATIONFAILED = "FailedOperation.SetRuleLocationFailed"
 

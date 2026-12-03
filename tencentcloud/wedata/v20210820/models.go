@@ -28058,76 +28058,88 @@ type InstanceDownloadLogInfo struct {
 }
 
 type InstanceLifeCycleOpsDto struct {
-	// 任务id
+	// <p>任务id</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// 任务名
+	// <p>任务名</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TaskName *string `json:"TaskName,omitnil,omitempty" name:"TaskName"`
 
-	// 数据时间
+	// <p>数据时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CurRunDate *string `json:"CurRunDate,omitnil,omitempty" name:"CurRunDate"`
 
-	// 实例生命次数
+	// <p>实例生命次数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	LifeRound *int64 `json:"LifeRound,omitnil,omitempty" name:"LifeRound"`
 
-	// 运行类型 重跑/补录/周期/非周期
+	// <p>运行类型 重跑/补录/周期/非周期</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	RunType *string `json:"RunType,omitnil,omitempty" name:"RunType"`
 
-	// 重跑次数
+	// <p>重跑次数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Tries *int64 `json:"Tries,omitnil,omitempty" name:"Tries"`
 
-	// 实例生命周期
+	// <p>实例生命周期</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	InstanceLifeDetailDtoList []*InstanceLifeDetailDto `json:"InstanceLifeDetailDtoList,omitnil,omitempty" name:"InstanceLifeDetailDtoList"`
 
-	// Runner运行状态
+	// <p>Runner运行状态</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	RunnerState *string `json:"RunnerState,omitnil,omitempty" name:"RunnerState"`
 
-	// 错误码
+	// <p>错误码</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ErrorDesc *string `json:"ErrorDesc,omitnil,omitempty" name:"ErrorDesc"`
 
-	// 错误告警级别
+	// <p>错误告警级别</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ErrorCodeLevel *string `json:"ErrorCodeLevel,omitnil,omitempty" name:"ErrorCodeLevel"`
 
-	// 实例日志简略信息
+	// <p>实例日志简略信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	InstanceLogListOpsDto *InstanceLogInfo `json:"InstanceLogListOpsDto,omitnil,omitempty" name:"InstanceLogListOpsDto"`
 
-	// 实例状态
+	// <p>实例状态</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	InstanceState *string `json:"InstanceState,omitnil,omitempty" name:"InstanceState"`
 
-	// 调度运行方式, 0: 周期调度, 1: 空跑调度
+	// <p>调度运行方式, 0: 周期调度, 1: 空跑调度</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ScheduleRunType *uint64 `json:"ScheduleRunType,omitnil,omitempty" name:"ScheduleRunType"`
 
-	// 统一执行平台，下发执行Id
+	// <p>统一执行平台，下发执行Id</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ExecutionJobId *string `json:"ExecutionJobId,omitnil,omitempty" name:"ExecutionJobId"`
 
-	// 实例运行类型: 0: 普通运行, 1: 空跑运行
+	// <p>实例运行类型: 0: 普通运行, 1: 空跑运行</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	InstanceRunType *uint64 `json:"InstanceRunType,omitnil,omitempty" name:"InstanceRunType"`
 
-	// 实例当前总生命周期数
+	// <p>实例当前总生命周期数</p>
 	TotalLifeRound *int64 `json:"TotalLifeRound,omitnil,omitempty" name:"TotalLifeRound"`
 
-	// 任务类型
+	// <p>任务类型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TaskType *TaskTypeOpsDto `json:"TaskType,omitnil,omitempty" name:"TaskType"`
 
-	// 资源组id
+	// <p>资源组id</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ResourceGroup *string `json:"ResourceGroup,omitnil,omitempty" name:"ResourceGroup"`
+
+	// <p>Serverless 资源规格（CU）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ServerlessResourceSpec *string `json:"ServerlessResourceSpec,omitnil,omitempty" name:"ServerlessResourceSpec"`
+
+	// <p>Serverless 镜像 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ServerlessImageId *string `json:"ServerlessImageId,omitnil,omitempty" name:"ServerlessImageId"`
+
+	// <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ServerlessImageName *string `json:"ServerlessImageName,omitnil,omitempty" name:"ServerlessImageName"`
 }
 
 type InstanceLifeCycleVO struct {

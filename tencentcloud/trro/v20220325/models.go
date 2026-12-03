@@ -1759,20 +1759,20 @@ func (r *DescribeProjectInfoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeProjectListRequestParams struct {
-	// 每页返回的最大项目数量，不填默认为10
+	// <p>每页返回的最大项目数量，不填默认为10</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// 当前页码，不填默认为1（首页）
+	// <p>当前页码，不填默认为1（首页）</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 }
 
 type DescribeProjectListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 每页返回的最大项目数量，不填默认为10
+	// <p>每页返回的最大项目数量，不填默认为10</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// 当前页码，不填默认为1（首页）
+	// <p>当前页码，不填默认为1（首页）</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 }
 
@@ -1798,13 +1798,13 @@ func (r *DescribeProjectListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeProjectListResponseParams struct {
-	// 项目信息数组
+	// <p>项目信息数组</p>
 	Projects []*ProjectInfo `json:"Projects,omitnil,omitempty" name:"Projects"`
 
-	// 项目总数
+	// <p>项目总数</p>
 	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
 
-	// 本次返回的项目数
+	// <p>本次返回的项目数</p>
 	Num *int64 `json:"Num,omitnil,omitempty" name:"Num"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2515,38 +2515,38 @@ func (r *GetLicenseStatResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetLicensesRequestParams struct {
-	// 页码
+	// <p>页码</p>
 	PageNum *int64 `json:"PageNum,omitnil,omitempty" name:"PageNum"`
 
-	// 页面数量
+	// <p>页面数量</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// projectId
+	// <p>项目id</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// DeviceId
+	// <p>设备id</p>
 	DeviceId *string `json:"DeviceId,omitnil,omitempty" name:"DeviceId"`
 
-	// license状态：0:未绑定；1:已绑定；2:已停服；3:已退费
+	// <p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 type GetLicensesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 页码
+	// <p>页码</p>
 	PageNum *int64 `json:"PageNum,omitnil,omitempty" name:"PageNum"`
 
-	// 页面数量
+	// <p>页面数量</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// projectId
+	// <p>项目id</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// DeviceId
+	// <p>设备id</p>
 	DeviceId *string `json:"DeviceId,omitnil,omitempty" name:"DeviceId"`
 
-	// license状态：0:未绑定；1:已绑定；2:已停服；3:已退费
+	// <p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
@@ -2575,10 +2575,10 @@ func (r *GetLicensesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetLicensesResponseParams struct {
-	// license列表
+	// <p>license列表</p>
 	Licenses []*License `json:"Licenses,omitnil,omitempty" name:"Licenses"`
 
-	// license列表项数量
+	// <p>license列表项数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2603,32 +2603,32 @@ func (r *GetLicensesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetTotalDurationRequestParams struct {
-	// 开始时间
+	// <p>开始时间</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 结束时间
+	// <p>结束时间</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 项目id
+	// <p>项目id</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 设备id，不传查全部
+	// <p>设备id，不传查全部</p>
 	DeviceId *string `json:"DeviceId,omitnil,omitempty" name:"DeviceId"`
 }
 
 type GetTotalDurationRequest struct {
 	*tchttp.BaseRequest
 	
-	// 开始时间
+	// <p>开始时间</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 结束时间
+	// <p>结束时间</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 项目id
+	// <p>项目id</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 设备id，不传查全部
+	// <p>设备id，不传查全部</p>
 	DeviceId *string `json:"DeviceId,omitnil,omitempty" name:"DeviceId"`
 }
 
@@ -2656,46 +2656,46 @@ func (r *GetTotalDurationRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetTotalDurationResponseParams struct {
-	// 语音:min
+	// <p>语音:min</p>
 	Voice *int64 `json:"Voice,omitnil,omitempty" name:"Voice"`
 
-	// 标清:min
+	// <p>标清:min</p>
 	SD *int64 `json:"SD,omitnil,omitempty" name:"SD"`
 
-	// 高清:min
+	// <p>高清:min</p>
 	HD *int64 `json:"HD,omitnil,omitempty" name:"HD"`
 
-	// 超高清:min
+	// <p>超高清:min</p>
 	FHD *int64 `json:"FHD,omitnil,omitempty" name:"FHD"`
 
-	// 2k:min
+	// <p>2k:min</p>
 	TwoK *int64 `json:"TwoK,omitnil,omitempty" name:"TwoK"`
 
-	// 4k:min
+	// <p>4k:min</p>
 	FourK *int64 `json:"FourK,omitnil,omitempty" name:"FourK"`
 
-	// 在线时长:min 
+	// <p>在线时长:min</p>
 	Online *int64 `json:"Online,omitnil,omitempty" name:"Online"`
 
-	// 多网标清:min
+	// <p>多网标清:min</p>
 	MultiSD *int64 `json:"MultiSD,omitnil,omitempty" name:"MultiSD"`
 
-	// 多网高清:min
+	// <p>多网高清:min</p>
 	MultiHD *int64 `json:"MultiHD,omitnil,omitempty" name:"MultiHD"`
 
-	// 多网超高清:min
+	// <p>多网超高清:min</p>
 	MultiFHD *int64 `json:"MultiFHD,omitnil,omitempty" name:"MultiFHD"`
 
-	// 多网2k:min
+	// <p>多网2k:min</p>
 	MultiTwoK *int64 `json:"MultiTwoK,omitnil,omitempty" name:"MultiTwoK"`
 
-	// 多网4k:min
+	// <p>多网4k:min</p>
 	MultiFourK *int64 `json:"MultiFourK,omitnil,omitempty" name:"MultiFourK"`
 
-	// 多网在线时长:min 
+	// <p>多网在线时长:min</p>
 	MultiOnline *int64 `json:"MultiOnline,omitnil,omitempty" name:"MultiOnline"`
 
-	// 总抵扣时长:min 
+	// <p>总抵扣时长:min</p>
 	DeductDuration *int64 `json:"DeductDuration,omitnil,omitempty" name:"DeductDuration"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2921,38 +2921,38 @@ func (r *ModifyDeviceResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyPolicyRequestParams struct {
-	// 修改权限配置的项目ID
+	// <p>修改权限配置的项目ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 修改权限配置的远端设备ID
+	// <p>修改权限配置的远端设备ID</p>
 	RemoteDeviceId *string `json:"RemoteDeviceId,omitnil,omitempty" name:"RemoteDeviceId"`
 
-	// 权限修改涉及的现场设备ID数组
+	// <p>权限修改涉及的现场设备ID数组</p>
 	FieldDeviceIds []*string `json:"FieldDeviceIds,omitnil,omitempty" name:"FieldDeviceIds"`
 
-	// 修改的目标权限模式，black为黑名单，white为白名单
+	// <p>修改的目标权限模式，black为黑名单，white为白名单</p>
 	PolicyMode *string `json:"PolicyMode,omitnil,omitempty" name:"PolicyMode"`
 
-	// 修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联）
+	// <p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul>
 	ModifyMode *string `json:"ModifyMode,omitnil,omitempty" name:"ModifyMode"`
 }
 
 type ModifyPolicyRequest struct {
 	*tchttp.BaseRequest
 	
-	// 修改权限配置的项目ID
+	// <p>修改权限配置的项目ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 修改权限配置的远端设备ID
+	// <p>修改权限配置的远端设备ID</p>
 	RemoteDeviceId *string `json:"RemoteDeviceId,omitnil,omitempty" name:"RemoteDeviceId"`
 
-	// 权限修改涉及的现场设备ID数组
+	// <p>权限修改涉及的现场设备ID数组</p>
 	FieldDeviceIds []*string `json:"FieldDeviceIds,omitnil,omitempty" name:"FieldDeviceIds"`
 
-	// 修改的目标权限模式，black为黑名单，white为白名单
+	// <p>修改的目标权限模式，black为黑名单，white为白名单</p>
 	PolicyMode *string `json:"PolicyMode,omitnil,omitempty" name:"PolicyMode"`
 
-	// 修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联）
+	// <p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul>
 	ModifyMode *string `json:"ModifyMode,omitnil,omitempty" name:"ModifyMode"`
 }
 
@@ -2981,10 +2981,10 @@ func (r *ModifyPolicyRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyPolicyResponseParams struct {
-	// 添加关联失败的现场设备ID列表
+	// <p>添加关联失败的现场设备ID列表</p>
 	FailedInsertIds []*string `json:"FailedInsertIds,omitnil,omitempty" name:"FailedInsertIds"`
 
-	// 解除关联失败的现场设备ID列表
+	// <p>解除关联失败的现场设备ID列表</p>
 	FailedDeleteIds []*string `json:"FailedDeleteIds,omitnil,omitempty" name:"FailedDeleteIds"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3009,32 +3009,32 @@ func (r *ModifyPolicyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyProjectRequestParams struct {
-	// 目标修改项目的项目ID
+	// <p>项目ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 修改后的项目名称，不填则不修改
+	// <p>修改后的项目名称，不填则不修改</p>
 	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
 
-	// 修改后的项目描述，不填则不修改
+	// <p>修改后的项目描述，不填则不修改</p>
 	ProjectDescription *string `json:"ProjectDescription,omitnil,omitempty" name:"ProjectDescription"`
 
-	// 修改后的权限模式，black为黑名单，white为白名单,不填则不修改
+	// <p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p>
 	PolicyMode *string `json:"PolicyMode,omitnil,omitempty" name:"PolicyMode"`
 }
 
 type ModifyProjectRequest struct {
 	*tchttp.BaseRequest
 	
-	// 目标修改项目的项目ID
+	// <p>项目ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 修改后的项目名称，不填则不修改
+	// <p>修改后的项目名称，不填则不修改</p>
 	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
 
-	// 修改后的项目描述，不填则不修改
+	// <p>修改后的项目描述，不填则不修改</p>
 	ProjectDescription *string `json:"ProjectDescription,omitnil,omitempty" name:"ProjectDescription"`
 
-	// 修改后的权限模式，black为黑名单，white为白名单,不填则不修改
+	// <p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p>
 	PolicyMode *string `json:"PolicyMode,omitnil,omitempty" name:"PolicyMode"`
 }
 
