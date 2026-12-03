@@ -98,6 +98,9 @@ const (
 	// FailedOperation.GetSecurityGroupDetailFailed
 	FAILEDOPERATION_GETSECURITYGROUPDETAILFAILED = "FailedOperation.GetSecurityGroupDetailFailed"
 
+	// 实例暂时无法查询该信息，请稍后重试。
+	FAILEDOPERATION_HYBRIDQUERYUNAVAILABLEERROR = "FailedOperation.HybridQueryUnavailableError"
+
 	// 实例隔离失败。
 	FAILEDOPERATION_ISOLATEINSTANCEERROR = "FailedOperation.IsolateInstanceError"
 
@@ -116,6 +119,9 @@ const (
 	// oss修改参数错误。
 	FAILEDOPERATION_OSSMODIFYVARIABLESERROR = "FailedOperation.OssModifyVariablesError"
 
+	// 更新密码复杂度配置失败。
+	FAILEDOPERATION_PASSWORDCOMPLEXITYPERSISTERROR = "FailedOperation.PasswordComplexityPersistError"
+
 	// 查询数据库错误。
 	FAILEDOPERATION_QUERYDBERROR = "FailedOperation.QueryDBError"
 
@@ -133,6 +139,9 @@ const (
 
 	// 灾备参数错误
 	FAILEDOPERATION_STANDBYRELATIONPARAMERROR = "FailedOperation.StandbyRelationParamError"
+
+	// 查询 KMS 开通状态失败
+	FAILEDOPERATION_TDEKMSSERVICESTATUSUNAVAILABLEERROR = "FailedOperation.TDEKmsServiceStatusUnavailableError"
 
 	// table数量超出限制。
 	FAILEDOPERATION_TABLECOUNTLIMITERROR = "FailedOperation.TableCountLimitError"
@@ -205,6 +214,9 @@ const (
 
 	// 创建实例参数错误。
 	INVALIDPARAMETER_CREATEINSTANCEPARAMERROR = "InvalidParameter.CreateInstanceParamError"
+
+	// 获取网络信息错误
+	INVALIDPARAMETER_GETNETWORKINFOERROR = "InvalidParameter.GetNetworkInfoError"
 
 	// 备份策略参数不合法
 	INVALIDPARAMETER_ILLEGALBACKUPPOLICYPARAMSERR = "InvalidParameter.IllegalBackupPolicyParamsErr"
@@ -328,6 +340,21 @@ const (
 
 	// 备份数量已经超过配额，不能再创建备份。
 	OPERATIONDENIED_MANUALBACKUPSETQUOTAEXCEEDEDERR = "OperationDenied.ManualBackupSetQuotaExceededErr"
+
+	// 密码复杂度配置正在更新中，请稍后重试。
+	OPERATIONDENIED_PASSWORDCOMPLEXITYUPDATINGERROR = "OperationDenied.PasswordComplexityUpdatingError"
+
+	// 禁止删除系统内置账号
+	OPERATIONDENIED_SYSTEMACCOUNTDELETIONDENIEDERROR = "OperationDenied.SystemAccountDeletionDeniedError"
+
+	// KMS 欠费停服
+	OPERATIONDENIED_TDEKMSSERVICEARREARSERROR = "OperationDenied.TDEKmsServiceArrearsError"
+
+	// KMS 服务未开通
+	OPERATIONDENIED_TDEKMSSERVICENOTENABLEDERROR = "OperationDenied.TDEKmsServiceNotEnabledError"
+
+	// KMS 资源已释放
+	OPERATIONDENIED_TDEKMSSERVICERELEASEDERROR = "OperationDenied.TDEKmsServiceReleasedError"
 
 	// 实例资源找不到
 	RESOURCENOTFOUND_BIZRESOURCENOTFOUNDERROR = "ResourceNotFound.BizResourceNotFoundError"

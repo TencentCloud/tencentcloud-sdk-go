@@ -1,4 +1,4 @@
-# Release v1.3.226
+# Release v1.3.227
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -771,6 +771,21 @@
 
 ## 云防火墙(cfw) 版本：2019-09-04
 
+### 第 123 次发布
+
+发布时间：2026-12-04 01:19:51
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [EdgeIpInfo](https://cloud.tencent.com/document/api/1132/49071#EdgeIpInfo)
+
+	* 新增成员：EipChecked
+
+
 ### 第 122 次发布
 
 发布时间：2026-11-27 01:22:51
@@ -879,7 +894,68 @@
 
 
 
+## 云应用(cloudapp) 版本：2022-05-30
+
+### 第 10 次发布
+
+发布时间：2026-12-04 01:24:10
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [LicenseData](https://cloud.tencent.com/document/api/1689/108875#LicenseData)
+
+	* 新增成员：DosageType
+
+* [SaleParam](https://cloud.tencent.com/document/api/1689/108875#SaleParam)
+
+	* 新增成员：ParamUnit
+
+
+
+
 ## 云原生智能网关(cngw) 版本：2023-04-18
+
+### 第 17 次发布
+
+发布时间：2026-12-04 01:27:07
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [ApplyCloudNativeAPIGatewayLLMCache](https://cloud.tencent.com/document/api/1826/141823)
+* [CheckCloudNativeAPIGatewayAIQuotaConflict](https://cloud.tencent.com/document/api/1826/141818)
+* [CreateCloudNativeAPIGatewayAIQuota](https://cloud.tencent.com/document/api/1826/141817)
+* [DeleteCloudNativeAPIGatewayAIQuota](https://cloud.tencent.com/document/api/1826/141816)
+* [DeleteCloudNativeAPIGatewayLLMCache](https://cloud.tencent.com/document/api/1826/141822)
+* [DescribeAIGWConsumerGroupAIQuotaAllocation](https://cloud.tencent.com/document/api/1826/141815)
+* [DescribeAIGWConsumerGroupAIQuotaList](https://cloud.tencent.com/document/api/1826/141814)
+* [DescribeCloudNativeAPIGatewayLLMCache](https://cloud.tencent.com/document/api/1826/141821)
+* [DescribeCloudNativeAPIGatewayLLMCacheList](https://cloud.tencent.com/document/api/1826/141820)
+* [DescribeCloudNativeAPIGatewayLLMCacheOverview](https://cloud.tencent.com/document/api/1826/141819)
+* [ModifyCloudNativeAPIGatewayAIQuota](https://cloud.tencent.com/document/api/1826/141813)
+
+新增数据结构：
+
+* [AIGWCommonResult](https://cloud.tencent.com/document/api/1826/133161#AIGWCommonResult)
+* [AIGWConsumerGroupAIQuotaAllocationResult](https://cloud.tencent.com/document/api/1826/133161#AIGWConsumerGroupAIQuotaAllocationResult)
+* [AIGWConsumerGroupAIQuotaListResult](https://cloud.tencent.com/document/api/1826/133161#AIGWConsumerGroupAIQuotaListResult)
+* [AIGWESConfig](https://cloud.tencent.com/document/api/1826/133161#AIGWESConfig)
+* [AIGWExactCacheConfig](https://cloud.tencent.com/document/api/1826/133161#AIGWExactCacheConfig)
+* [AIGWLLMCacheConfig](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMCacheConfig)
+* [AIGWLLMCacheConfigList](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMCacheConfigList)
+* [AIGWLLMCacheConfigStatistics](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMCacheConfigStatistics)
+* [AIGWModifyAIQuotaResult](https://cloud.tencent.com/document/api/1826/133161#AIGWModifyAIQuotaResult)
+* [AIGWQuotaAlarmStatistics](https://cloud.tencent.com/document/api/1826/133161#AIGWQuotaAlarmStatistics)
+* [AIGWQuotaRelationListItem](https://cloud.tencent.com/document/api/1826/133161#AIGWQuotaRelationListItem)
+* [AIGWSemanticCacheConfig](https://cloud.tencent.com/document/api/1826/133161#AIGWSemanticCacheConfig)
+* [AIGWVDBConfig](https://cloud.tencent.com/document/api/1826/133161#AIGWVDBConfig)
 
 ### 第 16 次发布
 
@@ -897,6 +973,48 @@
 新增数据结构：
 
 * [AIGWLLMIPRestrictionResult](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMIPRestrictionResult)
+
+
+
+## 配置审计(config) 版本：2022-08-02
+
+### 第 15 次发布
+
+发布时间：2026-12-04 01:28:06
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeSystemCompliancePack](https://cloud.tencent.com/document/api/1579/129745)
+
+	* 新增出参：CompliancePackNameEn, DescriptionEn
+
+
+修改数据结构：
+
+* [CompliancePackRuleForManage](https://cloud.tencent.com/document/api/1579/101783#CompliancePackRuleForManage)
+
+	* 新增成员：DescriptionEn, RuleNameEn
+
+* [ConfigResource](https://cloud.tencent.com/document/api/1579/101783#ConfigResource)
+
+	* 新增成员：LinkUrl, ResourceTypeNameEn, ProductNameEn
+
+* [SystemCompliancePack](https://cloud.tencent.com/document/api/1579/101783#SystemCompliancePack)
+
+	* 新增成员：CompliancePackNameEn, DescriptionEn
+
+* [SystemConfigRule](https://cloud.tencent.com/document/api/1579/101783#SystemConfigRule)
+
+	* 新增成员：RuleNameEn, LabelEn, DescriptionEn
+
+* [UserConfigResource](https://cloud.tencent.com/document/api/1579/101783#UserConfigResource)
+
+	* 新增成员：ResourceTypeNameEn, ProductNameEn
+
 
 
 
@@ -1366,6 +1484,46 @@
 
 
 
+## 数据湖计算 DLC(dlc) 版本：2021-01-25
+
+### 第 191 次发布
+
+发布时间：2026-12-04 01:46:30
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateJob](https://cloud.tencent.com/document/api/1342/138819)
+
+	* 新增入参：JobSource, SourceExtra
+
+* [CreateJobDefinition](https://cloud.tencent.com/document/api/1342/138818)
+
+	* 新增入参：JobSource, SourceExtra
+
+* [CreateJobFromDefinition](https://cloud.tencent.com/document/api/1342/138817)
+
+	* 新增入参：JobSource, SourceExtra
+
+* [DescribeForbiddenTablePro](https://cloud.tencent.com/document/api/1342/88102)
+
+	* 新增出参：ForbiddenTableProperties
+
+* [ModifyJobDefinition](https://cloud.tencent.com/document/api/1342/138810)
+
+	* 新增入参：JobSource, SourceExtra
+
+
+修改数据结构：
+
+* [TableBaseInfo](https://cloud.tencent.com/document/api/1342/53778#TableBaseInfo)
+
+
+
+
 ## DNSPod(dnspod) 版本：2021-03-23
 
 ### 第 55 次发布
@@ -1401,6 +1559,25 @@
 
 	* 新增入参：Filters, Keyword
 
+
+
+
+## 英文作文批改(ecc) 版本：2018-12-13
+
+### 第 5 次发布
+
+发布时间：2026-12-04 01:53:43
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+<font color="#dd0000">**预下线接口**：</font>
+
+* CorrectMultiImage
+* DescribeTask
+* ECC
+* EHOCR
 
 
 
@@ -1536,6 +1713,25 @@
 
 ## 腾讯电子签企业版(ess) 版本：2020-11-11
 
+### 第 332 次发布
+
+发布时间：2026-12-04 01:57:33
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateSchemeUrl](https://cloud.tencent.com/document/api/1323/70359)
+
+	* 新增入参：SignConfig
+
+
+新增数据结构：
+
+* [SchemeUrlSignConfig](https://cloud.tencent.com/document/api/1323/70369#SchemeUrlSignConfig)
+
 ### 第 331 次发布
 
 发布时间：2026-12-03 01:57:34
@@ -1620,7 +1816,35 @@
 
 
 
+## 数学作业批改(hcm) 版本：2018-11-06
+
+### 第 10 次发布
+
+发布时间：2026-12-04 02:03:53
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+<font color="#dd0000">**预下线接口**：</font>
+
+* Evaluation
+
+
+
 ## iOA 零信任安全管理系统(ioa) 版本：2022-06-01
+
+### 第 51 次发布
+
+发布时间：2026-12-04 02:05:07
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DeleteBusinessResource](https://cloud.tencent.com/document/api/1092/141825)
 
 ### 第 50 次发布
 
@@ -2084,6 +2308,22 @@
 
 ## 文字识别(ocr) 版本：2018-11-19
 
+### 第 286 次发布
+
+发布时间：2026-12-04 02:25:28
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [QuestionAnswerAgent](https://cloud.tencent.com/document/api/866/141826)
+
+新增数据结构：
+
+* [QuestionConfig](https://cloud.tencent.com/document/api/866/33527#QuestionConfig)
+
 ### 第 285 次发布
 
 发布时间：2026-12-03 02:25:32
@@ -2213,6 +2453,32 @@
 
 
 ## 前端性能监控(rum) 版本：2021-06-22
+
+### 第 59 次发布
+
+发布时间：2026-12-04 02:31:11
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeTDEMDialExecutionDetail](https://cloud.tencent.com/document/api/1464/139928)
+
+	* 新增出参：Os
+
+
+修改数据结构：
+
+* [DialExecution](https://cloud.tencent.com/document/api/1464/61476#DialExecution)
+
+	* 新增成员：Os
+
+* [DialProbe](https://cloud.tencent.com/document/api/1464/61476#DialProbe)
+
+	* 新增成员：Status
+
 
 ### 第 58 次发布
 
@@ -2370,6 +2636,50 @@
 
 
 
+## TDSQL(tdmysql) 版本：2021-11-22
+
+### 第 21 次发布
+
+发布时间：2026-12-04 02:43:55
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribePasswordComplexity](https://cloud.tencent.com/document/api/1376/141828)
+* [ModifyPasswordComplexity](https://cloud.tencent.com/document/api/1376/141827)
+
+修改接口：
+
+* [CreateDBInstances](https://cloud.tencent.com/document/api/1376/132036)
+
+	* <font color="#dd0000">**修改入参**：</font>Zone
+
+* [DescribeDBInstanceDetail](https://cloud.tencent.com/document/api/1376/132035)
+
+	* 新增出参：OfflineTime, InstanceTotalDisk
+
+* [ExpandInstance](https://cloud.tencent.com/document/api/1376/132033)
+
+	* 新增入参：WaitSwitch
+
+* [ModifyDBInstance](https://cloud.tencent.com/document/api/1376/140650)
+
+	* 新增入参：WaitSwitch
+
+* [ModifyInstanceNetwork](https://cloud.tencent.com/document/api/1376/133013)
+
+	* 新增出参：FlowId
+
+* [UpgradeInstance](https://cloud.tencent.com/document/api/1376/132031)
+
+	* 新增入参：WaitSwitch
+
+
+
+
 ## 边缘安全加速平台(teo) 版本：2022-09-01
 
 ### 第 178 次发布
@@ -2520,6 +2830,28 @@
 
 
 ## TI-ONE 训练平台(tione) 版本：2021-11-11
+
+### 第 152 次发布
+
+发布时间：2026-12-04 02:48:09
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateTrainingTask](https://cloud.tencent.com/document/api/851/117377)
+
+	* 新增入参：SchedulePolicy
+
+
+修改数据结构：
+
+* [SchedulePolicy](https://cloud.tencent.com/document/api/851/75051#SchedulePolicy)
+
+	* 新增成员：BackOffLimit
+
 
 ### 第 151 次发布
 
@@ -3274,6 +3606,22 @@
 
 ## 数据开发治理平台 WeData(wedata) 版本：2021-08-20
 
+### 第 212 次发布
+
+发布时间：2026-12-04 03:07:56
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeTableMetasWithoutColumn](https://cloud.tencent.com/document/api/1267/141829)
+
+新增数据结构：
+
+* [TableMetaNoColumn](https://cloud.tencent.com/document/api/1267/76336#TableMetaNoColumn)
+
 ### 第 211 次发布
 
 发布时间：2026-12-03 03:07:37
@@ -3412,6 +3760,21 @@
 
 
 ## 元宝搜索(wsa) 版本：2025-05-08
+
+### 第 8 次发布
+
+发布时间：2026-12-04 03:13:34
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [SearchPro](https://cloud.tencent.com/document/api/1806/121811)
+
+	* 新增入参：NeedContent
+
 
 ### 第 7 次发布
 

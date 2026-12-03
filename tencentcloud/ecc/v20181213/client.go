@@ -65,6 +65,10 @@ func NewCorrectMultiImageResponse() (response *CorrectMultiImageResponse) {
 }
 
 // CorrectMultiImage
+// 产品规划
+//
+// 
+//
 // https://ecc.tencentcloudapi.com/?Action=CorrectMultiImage
 //
 // 多图像识别批改接口
@@ -103,6 +107,10 @@ func (c *Client) CorrectMultiImage(request *CorrectMultiImageRequest) (response 
 }
 
 // CorrectMultiImage
+// 产品规划
+//
+// 
+//
 // https://ecc.tencentcloudapi.com/?Action=CorrectMultiImage
 //
 // 多图像识别批改接口
@@ -173,6 +181,10 @@ func NewDescribeTaskResponse() (response *DescribeTaskResponse) {
 }
 
 // DescribeTask
+// 产品规划
+//
+// 
+//
 // 异步任务结果查询接口
 //
 // 可能返回的错误码:
@@ -207,6 +219,10 @@ func (c *Client) DescribeTask(request *DescribeTaskRequest) (response *DescribeT
 }
 
 // DescribeTask
+// 产品规划
+//
+// 
+//
 // 异步任务结果查询接口
 //
 // 可能返回的错误码:
@@ -273,6 +289,10 @@ func NewECCResponse() (response *ECCResponse) {
 }
 
 // ECC
+// 产品规划
+//
+// 
+//
 // 纯文本英语作文批改
 //
 // 可能返回的错误码:
@@ -286,6 +306,10 @@ func (c *Client) ECC(request *ECCRequest) (response *ECCResponse, err error) {
 }
 
 // ECC
+// 产品规划
+//
+// 
+//
 // 纯文本英语作文批改
 //
 // 可能返回的错误码:
@@ -331,6 +355,10 @@ func NewEHOCRResponse() (response *EHOCRResponse) {
 }
 
 // EHOCR
+// 产品规划
+//
+// 
+//
 // https://ecc.tencentcloudapi.com/?Action=EHOCR
 //
 // 图像识别批改接口
@@ -369,6 +397,10 @@ func (c *Client) EHOCR(request *EHOCRRequest) (response *EHOCRResponse, err erro
 }
 
 // EHOCR
+// 产品规划
+//
+// 
+//
 // https://ecc.tencentcloudapi.com/?Action=EHOCR
 //
 // 图像识别批改接口

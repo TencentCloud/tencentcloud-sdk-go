@@ -419,55 +419,56 @@ type ConnectorRefInput struct {
 
 // Predefined struct for user
 type CreateAgentRequestParams struct {
-	// Agent 名称
+	// <p>Agent 名称</p>
 	AgentName *string `json:"AgentName,omitnil,omitempty" name:"AgentName"`
 
-	// Agent 描述
+	// <p>Agent 描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 头像 URL
+	// <p>头像 URL</p>
 	AvatarUrl *string `json:"AvatarUrl,omitnil,omitempty" name:"AvatarUrl"`
 
-	// 模型标识
+	// <p>模型标识</p>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
-	// Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+	// <p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
 	Manifest *string `json:"Manifest,omitnil,omitempty" name:"Manifest"`
 
-	// 该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+	// <p>该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
 	ConnectorSet []*ConnectorRefInput `json:"ConnectorSet,omitnil,omitempty" name:"ConnectorSet"`
 
-	// 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
+	// <p>绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符</p>
 	AccountId *string `json:"AccountId,omitnil,omitempty" name:"AccountId"`
 
-
+	// <p>记忆开关</p>
 	MemoryEnabled *bool `json:"MemoryEnabled,omitnil,omitempty" name:"MemoryEnabled"`
 }
 
 type CreateAgentRequest struct {
 	*tchttp.BaseRequest
 	
-	// Agent 名称
+	// <p>Agent 名称</p>
 	AgentName *string `json:"AgentName,omitnil,omitempty" name:"AgentName"`
 
-	// Agent 描述
+	// <p>Agent 描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 头像 URL
+	// <p>头像 URL</p>
 	AvatarUrl *string `json:"AvatarUrl,omitnil,omitempty" name:"AvatarUrl"`
 
-	// 模型标识
+	// <p>模型标识</p>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
-	// Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+	// <p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
 	Manifest *string `json:"Manifest,omitnil,omitempty" name:"Manifest"`
 
-	// 该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+	// <p>该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
 	ConnectorSet []*ConnectorRefInput `json:"ConnectorSet,omitnil,omitempty" name:"ConnectorSet"`
 
-	// 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
+	// <p>绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符</p>
 	AccountId *string `json:"AccountId,omitnil,omitempty" name:"AccountId"`
 
+	// <p>记忆开关</p>
 	MemoryEnabled *bool `json:"MemoryEnabled,omitnil,omitempty" name:"MemoryEnabled"`
 }
 
@@ -499,34 +500,34 @@ func (r *CreateAgentRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAgentResponseParams struct {
-	// Agent 业务 ID
+	// <p>Agent 业务 ID</p>
 	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
 
-	// Agent 名称
+	// <p>Agent 名称</p>
 	AgentName *string `json:"AgentName,omitnil,omitempty" name:"AgentName"`
 
-	// Agent 描述
+	// <p>Agent 描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 头像 URL
+	// <p>头像 URL</p>
 	AvatarUrl *string `json:"AvatarUrl,omitnil,omitempty" name:"AvatarUrl"`
 
-	// 是否调试 Agent
+	// <p>是否调试 Agent</p>
 	IsDebug *bool `json:"IsDebug,omitnil,omitempty" name:"IsDebug"`
 
-	// 创建时间（RFC3339）
+	// <p>创建时间（RFC3339）</p>
 	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
-	// 更新时间（RFC3339）
+	// <p>更新时间（RFC3339）</p>
 	ModifiedTime *string `json:"ModifiedTime,omitnil,omitempty" name:"ModifiedTime"`
 
-	// 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+	// <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
 	RoutingSet []*RoutingItem `json:"RoutingSet,omitnil,omitempty" name:"RoutingSet"`
 
-	// A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+	// <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
 	A2AConfig *A2AConfig `json:"A2AConfig,omitnil,omitempty" name:"A2AConfig"`
 
-	// 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+	// <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
 	AccountId *string `json:"AccountId,omitnil,omitempty" name:"AccountId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3521,50 +3522,50 @@ func (r *ModifyAgentRoutingResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAgentVersionRequestParams struct {
-	// Agent 业务 ID
+	// <p>Agent 业务 ID</p>
 	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
 
-	// 版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）
+	// <p>版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）
+	// <p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p>
 	Manifest *string `json:"Manifest,omitnil,omitempty" name:"Manifest"`
 
-	// 模型标识（可选）
+	// <p>模型标识（可选）</p>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
-	// 版本变更说明（可选）
+	// <p>版本变更说明（可选）</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。
+	// <p>沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。</p>
 	SandboxTemplateId *string `json:"SandboxTemplateId,omitnil,omitempty" name:"SandboxTemplateId"`
 
-	// 该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）
+	// <p>该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）</p>
 	ConnectorSet []*ConnectorRefInput `json:"ConnectorSet,omitnil,omitempty" name:"ConnectorSet"`
 }
 
 type ModifyAgentVersionRequest struct {
 	*tchttp.BaseRequest
 	
-	// Agent 业务 ID
+	// <p>Agent 业务 ID</p>
 	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
 
-	// 版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）
+	// <p>版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）
+	// <p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p>
 	Manifest *string `json:"Manifest,omitnil,omitempty" name:"Manifest"`
 
-	// 模型标识（可选）
+	// <p>模型标识（可选）</p>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
-	// 版本变更说明（可选）
+	// <p>版本变更说明（可选）</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。
+	// <p>沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。</p>
 	SandboxTemplateId *string `json:"SandboxTemplateId,omitnil,omitempty" name:"SandboxTemplateId"`
 
-	// 该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）
+	// <p>该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）</p>
 	ConnectorSet []*ConnectorRefInput `json:"ConnectorSet,omitnil,omitempty" name:"ConnectorSet"`
 }
 
@@ -3595,37 +3596,37 @@ func (r *ModifyAgentVersionRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAgentVersionResponseParams struct {
-	// 版本 ID
+	// <p>版本 ID</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// Agent 业务 ID
+	// <p>Agent 业务 ID</p>
 	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
 
-	// 版本名称
+	// <p>版本名称</p>
 	VersionName *string `json:"VersionName,omitnil,omitempty" name:"VersionName"`
 
-	// 版本类型：DEFAULT / TEST / PROD
+	// <p>版本类型：DEFAULT / TEST / PROD</p>
 	VersionType *string `json:"VersionType,omitnil,omitempty" name:"VersionType"`
 
-	// 版本变更说明
+	// <p>版本变更说明</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 模型标识
+	// <p>模型标识</p>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
-	// Manifest v2.0 精简 manifest 原文（JSON 字符串）
+	// <p>Manifest v2.0 精简 manifest 原文（JSON 字符串）</p>
 	Manifest *string `json:"Manifest,omitnil,omitempty" name:"Manifest"`
 
-	// 版本状态：DRAFT / ENABLED / DISABLED
+	// <p>版本状态：DRAFT / ENABLED / DISABLED</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
-	// 更新时间
+	// <p>更新时间</p>
 	ModifiedTime *string `json:"ModifiedTime,omitnil,omitempty" name:"ModifiedTime"`
 
-	// 绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。
+	// <p>绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。</p>
 	SandboxTemplateId *string `json:"SandboxTemplateId,omitnil,omitempty" name:"SandboxTemplateId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

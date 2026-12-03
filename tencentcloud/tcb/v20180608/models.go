@@ -88,7 +88,7 @@ type AIModelStatus struct {
 }
 
 type AccessSourceSetting struct {
-	// <p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li><li>WOA： 办公网请求</li></ul>
+	// <p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li></ul>
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
 	// <p>来源请求状态</p><p>枚举值：</p><ul><li>OPEN： 放通</li><li>CLOSE： 拦截</li></ul>

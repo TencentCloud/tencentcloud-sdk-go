@@ -21554,6 +21554,89 @@ func (r *DescribeTableMetasResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeTableMetasWithoutColumnRequestParams struct {
+	// <p>分页页码</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>分页大小</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>过滤字段:dbName-数据库名称bizCatalogIds-资产目录IDDataLayerUuid-数仓分层IDownerAccount-负责人IDassetStatus-资产状态：1-已上架 0-未上架assetLevel-资产等级：40-核心30-重要 20-一般 10-临时 msTypes-数据源类型：例如TENCENT_MYSQL-腾讯云MySQL，数据源类型ID可参考[  {    &quot;DisplayName&quot;: &quot;TCHouse-P&quot;,    &quot;Id&quot;: &quot;TCHOUSE_P&quot;  },  {    &quot;DisplayName&quot;: &quot;Iceberg&quot;,    &quot;Id&quot;: &quot;ICEBERG&quot;  },  {    &quot;DisplayName&quot;: &quot;Hive&quot;,    &quot;Id&quot;: &quot;HIVE&quot;  },  {    &quot;DisplayName&quot;: &quot;HBase&quot;,    &quot;Id&quot;: &quot;HBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;DLC&quot;,    &quot;Id&quot;: &quot;DLC&quot;  },  {    &quot;DisplayName&quot;: &quot;腾讯云MySQL&quot;,    &quot;Id&quot;: &quot;TENCENT_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-D&quot;,    &quot;Id&quot;: &quot;TCHOUSE_D&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-C&quot;,    &quot;Id&quot;: &quot;TCHOUSE_C&quot;  },  {    &quot;DisplayName&quot;: &quot;EMR StarRocks&quot;,    &quot;Id&quot;: &quot;EMR_STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;Doris&quot;,    &quot;Id&quot;: &quot;DORIS&quot;  },  {    &quot;DisplayName&quot;: &quot;MySQL&quot;,    &quot;Id&quot;: &quot;MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;Oracle&quot;,    &quot;Id&quot;: &quot;ORACLE&quot;  },  {    &quot;DisplayName&quot;: &quot;PostgreSQL&quot;,    &quot;Id&quot;: &quot;POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;SQL Server&quot;,    &quot;Id&quot;: &quot;SQLSERVER&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL PostgreSQL&quot;,    &quot;Id&quot;: &quot;TDSQL_POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;Greenplum&quot;,    &quot;Id&quot;: &quot;GREENPLUM&quot;  },  {    &quot;DisplayName&quot;: &quot;StarRocks&quot;,    &quot;Id&quot;: &quot;STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;ClickHouse&quot;,    &quot;Id&quot;: &quot;CLICKHOUSE&quot;  },  {    &quot;DisplayName&quot;: &quot;INFLUXDB&quot;,    &quot;Id&quot;: &quot;INFLUXDB&quot;  },  {    &quot;DisplayName&quot;: &quot;达梦DM&quot;,    &quot;Id&quot;: &quot;DM&quot;  },  {    &quot;DisplayName&quot;: &quot;OceanBase&quot;,    &quot;Id&quot;: &quot;OCEANBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL MySQL&quot;,    &quot;Id&quot;: &quot;TDSQL_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;GaussDB&quot;,    &quot;Id&quot;: &quot;GAUSSDB&quot;  }]projectIds-归属项目IDkeyword-关键字，支持表名/表中文名/数据库名</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>排序字段</p>
+	OrderFields []*OrderField `json:"OrderFields,omitnil,omitempty" name:"OrderFields"`
+}
+
+type DescribeTableMetasWithoutColumnRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>分页页码</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>分页大小</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>过滤字段:dbName-数据库名称bizCatalogIds-资产目录IDDataLayerUuid-数仓分层IDownerAccount-负责人IDassetStatus-资产状态：1-已上架 0-未上架assetLevel-资产等级：40-核心30-重要 20-一般 10-临时 msTypes-数据源类型：例如TENCENT_MYSQL-腾讯云MySQL，数据源类型ID可参考[  {    &quot;DisplayName&quot;: &quot;TCHouse-P&quot;,    &quot;Id&quot;: &quot;TCHOUSE_P&quot;  },  {    &quot;DisplayName&quot;: &quot;Iceberg&quot;,    &quot;Id&quot;: &quot;ICEBERG&quot;  },  {    &quot;DisplayName&quot;: &quot;Hive&quot;,    &quot;Id&quot;: &quot;HIVE&quot;  },  {    &quot;DisplayName&quot;: &quot;HBase&quot;,    &quot;Id&quot;: &quot;HBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;DLC&quot;,    &quot;Id&quot;: &quot;DLC&quot;  },  {    &quot;DisplayName&quot;: &quot;腾讯云MySQL&quot;,    &quot;Id&quot;: &quot;TENCENT_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-D&quot;,    &quot;Id&quot;: &quot;TCHOUSE_D&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-C&quot;,    &quot;Id&quot;: &quot;TCHOUSE_C&quot;  },  {    &quot;DisplayName&quot;: &quot;EMR StarRocks&quot;,    &quot;Id&quot;: &quot;EMR_STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;Doris&quot;,    &quot;Id&quot;: &quot;DORIS&quot;  },  {    &quot;DisplayName&quot;: &quot;MySQL&quot;,    &quot;Id&quot;: &quot;MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;Oracle&quot;,    &quot;Id&quot;: &quot;ORACLE&quot;  },  {    &quot;DisplayName&quot;: &quot;PostgreSQL&quot;,    &quot;Id&quot;: &quot;POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;SQL Server&quot;,    &quot;Id&quot;: &quot;SQLSERVER&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL PostgreSQL&quot;,    &quot;Id&quot;: &quot;TDSQL_POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;Greenplum&quot;,    &quot;Id&quot;: &quot;GREENPLUM&quot;  },  {    &quot;DisplayName&quot;: &quot;StarRocks&quot;,    &quot;Id&quot;: &quot;STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;ClickHouse&quot;,    &quot;Id&quot;: &quot;CLICKHOUSE&quot;  },  {    &quot;DisplayName&quot;: &quot;INFLUXDB&quot;,    &quot;Id&quot;: &quot;INFLUXDB&quot;  },  {    &quot;DisplayName&quot;: &quot;达梦DM&quot;,    &quot;Id&quot;: &quot;DM&quot;  },  {    &quot;DisplayName&quot;: &quot;OceanBase&quot;,    &quot;Id&quot;: &quot;OCEANBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL MySQL&quot;,    &quot;Id&quot;: &quot;TDSQL_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;GaussDB&quot;,    &quot;Id&quot;: &quot;GAUSSDB&quot;  }]projectIds-归属项目IDkeyword-关键字，支持表名/表中文名/数据库名</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>排序字段</p>
+	OrderFields []*OrderField `json:"OrderFields,omitnil,omitempty" name:"OrderFields"`
+}
+
+func (r *DescribeTableMetasWithoutColumnRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTableMetasWithoutColumnRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "PageNumber")
+	delete(f, "PageSize")
+	delete(f, "Filters")
+	delete(f, "OrderFields")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeTableMetasWithoutColumnRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTableMetasWithoutColumnResponseParams struct {
+	// <p>表元数据</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableMetas []*TableMetaNoColumn `json:"TableMetas,omitnil,omitempty" name:"TableMetas"`
+
+	// <p>总条数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeTableMetasWithoutColumnResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeTableMetasWithoutColumnResponseParams `json:"Response"`
+}
+
+func (r *DescribeTableMetasWithoutColumnResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTableMetasWithoutColumnResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeTablePartitionsRequestParams struct {
 	// 表ID
 	TableId *string `json:"TableId,omitnil,omitempty" name:"TableId"`
@@ -26027,10 +26110,10 @@ type FieldConfig struct {
 }
 
 type Filter struct {
-	// 过滤字段名称
+	// <p>过滤字段名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 过滤值列表
+	// <p>过滤值列表</p>
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
@@ -27541,23 +27624,23 @@ func (r *GetTaskInstanceResponse) FromJsonString(s string) error {
 }
 
 type GovDatasourceInfo struct {
-	// 数据源id
+	// <p>数据源id</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DatasourceId *string `json:"DatasourceId,omitnil,omitempty" name:"DatasourceId"`
 
-	// 数据源名称
+	// <p>数据源名称</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DatasourceName *string `json:"DatasourceName,omitnil,omitempty" name:"DatasourceName"`
 
-	// 数据源集群ID
+	// <p>数据源集群ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DatasourceClusterId *string `json:"DatasourceClusterId,omitnil,omitempty" name:"DatasourceClusterId"`
 
-	// 数据源urn
+	// <p>数据源urn</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DatasourceUrn *string `json:"DatasourceUrn,omitnil,omitempty" name:"DatasourceUrn"`
 
-	// 数据源环境
+	// <p>数据源环境</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DatasourceEnv *string `json:"DatasourceEnv,omitnil,omitempty" name:"DatasourceEnv"`
 }
@@ -40766,19 +40849,19 @@ type TableConfig struct {
 }
 
 type TableHeat struct {
-	// 表ID
+	// <p>表ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TableId *string `json:"TableId,omitnil,omitempty" name:"TableId"`
 
-	// 统计日期
+	// <p>统计日期</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DayTime *string `json:"DayTime,omitnil,omitempty" name:"DayTime"`
 
-	// 表热度
+	// <p>表热度</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Heat *float64 `json:"Heat,omitnil,omitempty" name:"Heat"`
 
-	// 表热度最大值
+	// <p>表热度最大值</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MaxHeat *float64 `json:"MaxHeat,omitnil,omitempty" name:"MaxHeat"`
 }
@@ -41359,12 +41442,338 @@ type TableMeta struct {
 	ProjectStatus *int64 `json:"ProjectStatus,omitnil,omitempty" name:"ProjectStatus"`
 }
 
+type TableMetaNoColumn struct {
+	// <p>表的全局唯一ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableId *string `json:"TableId,omitnil,omitempty" name:"TableId"`
+
+	// <p>表名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableName *string `json:"TableName,omitnil,omitempty" name:"TableName"`
+
+	// <p>责任人</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableOwnerName *string `json:"TableOwnerName,omitnil,omitempty" name:"TableOwnerName"`
+
+	// <p>数据源全局唯一ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasourceId *int64 `json:"DatasourceId,omitnil,omitempty" name:"DatasourceId"`
+
+	// <p>所属集群名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ClusterName *string `json:"ClusterName,omitnil,omitempty" name:"ClusterName"`
+
+	// <p>数据源名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasourceName *string `json:"DatasourceName,omitnil,omitempty" name:"DatasourceName"`
+
+	// <p>数据库名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseName *string `json:"DatabaseName,omitnil,omitempty" name:"DatabaseName"`
+
+	// <p>表路径</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TablePath *string `json:"TablePath,omitnil,omitempty" name:"TablePath"`
+
+	// <p>表中文名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableNameCn *string `json:"TableNameCn,omitnil,omitempty" name:"TableNameCn"`
+
+	// <p>元数据租户ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetastoreId *int64 `json:"MetastoreId,omitnil,omitempty" name:"MetastoreId"`
+
+	// <p>技术类型，可用值:HIVE,MYSQL,KAFKA, HBASE</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetastoreType *string `json:"MetastoreType,omitnil,omitempty" name:"MetastoreType"`
+
+	// <p>表描述</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>列分隔符</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColumnSeparator *string `json:"ColumnSeparator,omitnil,omitempty" name:"ColumnSeparator"`
+
+	// <p>存储格式</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageFormat *string `json:"StorageFormat,omitnil,omitempty" name:"StorageFormat"`
+
+	// <p>存储量，字节数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageSize *int64 `json:"StorageSize,omitnil,omitempty" name:"StorageSize"`
+
+	// <p>表类型，如hive MANAGED_TABLE;EXTERNAL_TABLE</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableType *string `json:"TableType,omitnil,omitempty" name:"TableType"`
+
+	// <p>创建时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>最近数据变更时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
+
+	// <p>最近DDL变更时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DdlModifyTime *string `json:"DdlModifyTime,omitnil,omitempty" name:"DdlModifyTime"`
+
+	// <p>数据最后访问时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LastAccessTime *string `json:"LastAccessTime,omitnil,omitempty" name:"LastAccessTime"`
+
+	// <p>所属项目英文名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
+
+	// <p>所属数据目录id（可能多个）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BizCatalogIds []*string `json:"BizCatalogIds,omitnil,omitempty" name:"BizCatalogIds"`
+
+	// <p>所属数据目录（可能多个）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BizCatalogNames []*string `json:"BizCatalogNames,omitnil,omitempty" name:"BizCatalogNames"`
+
+	// <p>true已收藏/false表示未收藏状态</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HasFavorite *bool `json:"HasFavorite,omitnil,omitempty" name:"HasFavorite"`
+
+	// <p>存储量，已转为适合的单位展示</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageSizeWithUnit *string `json:"StorageSizeWithUnit,omitnil,omitempty" name:"StorageSizeWithUnit"`
+
+	// <p>数据源引擎的实例ID：如EMR集群实例ID/数据源实例ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>数据来源技术类型：HIVE/MYSQL/HBASE/KAFKA等</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TechnologyType *string `json:"TechnologyType,omitnil,omitempty" name:"TechnologyType"`
+
+	// <p>表英文名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableNameEn *string `json:"TableNameEn,omitnil,omitempty" name:"TableNameEn"`
+
+	// <p>项目Id</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Kafka Topic 分区数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Partitions *string `json:"Partitions,omitnil,omitempty" name:"Partitions"`
+
+	// <p>Kafka Topic 副本数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ReplicationFactor *string `json:"ReplicationFactor,omitnil,omitempty" name:"ReplicationFactor"`
+
+	// <p>所属项目英中文名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectDisplayName *string `json:"ProjectDisplayName,omitnil,omitempty" name:"ProjectDisplayName"`
+
+	// <p>数据最后修改时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataModifyTime *string `json:"DataModifyTime,omitnil,omitempty" name:"DataModifyTime"`
+
+	// <p>集群ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>当前用户是否有管理员权限</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HasAdminAuthority *bool `json:"HasAdminAuthority,omitnil,omitempty" name:"HasAdminAuthority"`
+
+	// <p>数据源展示名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatasourceDisplayName *string `json:"DatasourceDisplayName,omitnil,omitempty" name:"DatasourceDisplayName"`
+
+	// <p>数据库ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>租户下对表的收藏总次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FavoriteCount *int64 `json:"FavoriteCount,omitnil,omitempty" name:"FavoriteCount"`
+
+	// <p>租户下对表的点赞总次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LikeCount *int64 `json:"LikeCount,omitnil,omitempty" name:"LikeCount"`
+
+	// <p>true已点赞/false表示未点赞状态</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HasLike *bool `json:"HasLike,omitnil,omitempty" name:"HasLike"`
+
+	// <p>表的资产评分</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TablePropertyScore *TablePropertyScore `json:"TablePropertyScore,omitnil,omitempty" name:"TablePropertyScore"`
+
+	// <p>表的热度值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableHeat *TableHeat `json:"TableHeat,omitnil,omitempty" name:"TableHeat"`
+
+	// <p>数据源ownerProjectId</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OwnerProjectId *string `json:"OwnerProjectId,omitnil,omitempty" name:"OwnerProjectId"`
+
+	// <p>表负责人ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableOwnerId *string `json:"TableOwnerId,omitnil,omitempty" name:"TableOwnerId"`
+
+	// <p>系统源-CLUSTER, DB-自定义源</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataSourceCategory *string `json:"DataSourceCategory,omitnil,omitempty" name:"DataSourceCategory"`
+
+	// <p>表采集类型<br>TABLE, VIEW, MANAGED_TABLE(Hive管理表), EXTERNAL_TABLE(Hive外部表), VIRTUAL_VIEW(虚拟视图), MATERIALIZED_VIEW(物化视图), LATERAL_VIEW, INDEX_TABLE(索引表), END_SELECT(查询结构), INSTANCE(中间临时表类型(数据血缘)), CDW(CDW表类型)</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetaCrawlType *string `json:"MetaCrawlType,omitnil,omitempty" name:"MetaCrawlType"`
+
+	// <p>是否视图</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IsView *bool `json:"IsView,omitnil,omitempty" name:"IsView"`
+
+	// <p>存储位置</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Location *string `json:"Location,omitnil,omitempty" name:"Location"`
+
+	// <p>生命周期</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LifeCycleTime *int64 `json:"LifeCycleTime,omitnil,omitempty" name:"LifeCycleTime"`
+
+	// <p>判断是否是分区表1 是 0否</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IsPartitionTable *int64 `json:"IsPartitionTable,omitnil,omitempty" name:"IsPartitionTable"`
+
+	// <p>分区字段 key</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PartitionColumns []*string `json:"PartitionColumns,omitnil,omitempty" name:"PartitionColumns"`
+
+	// <p>分区时间格式：yyyy-MM-dd</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DateFormat *string `json:"DateFormat,omitnil,omitempty" name:"DateFormat"`
+
+	// <p>生命周期-分区保留天数【分区保留策略时有效】</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PartitionExpireDays *int64 `json:"PartitionExpireDays,omitnil,omitempty" name:"PartitionExpireDays"`
+
+	// <p>表附属信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TableProperties []*TableMetaProperty `json:"TableProperties,omitnil,omitempty" name:"TableProperties"`
+
+	// <p>环境，取值 prod或者 dev</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Environment *string `json:"Environment,omitnil,omitempty" name:"Environment"`
+
+	// <p>数据库模式</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Schema *string `json:"Schema,omitnil,omitempty" name:"Schema"`
+
+	// <p>关联数据眼信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CollectDatasourceList []*GovDatasourceInfo `json:"CollectDatasourceList,omitnil,omitempty" name:"CollectDatasourceList"`
+
+	// <p>采集任务id</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CollectJobId *string `json:"CollectJobId,omitnil,omitempty" name:"CollectJobId"`
+
+	// <p>采集任务名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CollectJobName *string `json:"CollectJobName,omitnil,omitempty" name:"CollectJobName"`
+
+	// <p>数据源urn</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Urn *string `json:"Urn,omitnil,omitempty" name:"Urn"`
+
+	// <p>是否有修改业务权限</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HasBizPermission *bool `json:"HasBizPermission,omitnil,omitempty" name:"HasBizPermission"`
+
+	// <p>引擎侧创建人</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OwnerByEngine *string `json:"OwnerByEngine,omitnil,omitempty" name:"OwnerByEngine"`
+
+	// <p>用户无映射账户，请先完成账户映射后再来申请。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorTips *string `json:"ErrorTips,omitnil,omitempty" name:"ErrorTips"`
+
+	// <p>是否支持select or ddl</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IfSupportCreateAndDDL *CreateAndDDLSupport `json:"IfSupportCreateAndDDL,omitnil,omitempty" name:"IfSupportCreateAndDDL"`
+
+	// <p>资产来源 历史默认值都是CRAWLER</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataFromType *string `json:"DataFromType,omitnil,omitempty" name:"DataFromType"`
+
+	// <p>引擎侧责任人</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EngineOwner *string `json:"EngineOwner,omitnil,omitempty" name:"EngineOwner"`
+
+	// <p>数据分层UUID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataLayerUuid *string `json:"DataLayerUuid,omitnil,omitempty" name:"DataLayerUuid"`
+
+	// <p>数据分层名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataLayerName *string `json:"DataLayerName,omitnil,omitempty" name:"DataLayerName"`
+
+	// <p>字段数量</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ColumnCount *int64 `json:"ColumnCount,omitnil,omitempty" name:"ColumnCount"`
+
+	// <p>权限标记</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TablePermissionFlag *bool `json:"TablePermissionFlag,omitnil,omitempty" name:"TablePermissionFlag"`
+
+	// <p>资产状态</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AssetStatus *int64 `json:"AssetStatus,omitnil,omitempty" name:"AssetStatus"`
+
+	// <p>资产等级</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AssetLevel *int64 `json:"AssetLevel,omitnil,omitempty" name:"AssetLevel"`
+
+	// <p>资产code</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AssetCode *string `json:"AssetCode,omitnil,omitempty" name:"AssetCode"`
+
+	// <p>审批状态</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AssetAuditStatus *string `json:"AssetAuditStatus,omitnil,omitempty" name:"AssetAuditStatus"`
+
+	// <p>发布时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublishedTime *string `json:"PublishedTime,omitnil,omitempty" name:"PublishedTime"`
+
+	// <p>标签列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TagInfoList []*LabelTag `json:"TagInfoList,omitnil,omitempty" name:"TagInfoList"`
+
+	// <p>标签值选择列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LabelValueSelections []*LabelValueSelection `json:"LabelValueSelections,omitnil,omitempty" name:"LabelValueSelections"`
+
+	// <p>命名空间 - 对应TC-Catalog</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
+
+	// <p>Catalog来源</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetaFrom *string `json:"MetaFrom,omitnil,omitempty" name:"MetaFrom"`
+
+	// <p>引擎侧创建者</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EngineCreator *string `json:"EngineCreator,omitnil,omitempty" name:"EngineCreator"`
+
+	// <p>项目状态：0：禁用，1：启用，-3:禁用中，2：启用中</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectStatus *int64 `json:"ProjectStatus,omitnil,omitempty" name:"ProjectStatus"`
+}
+
 type TableMetaProperty struct {
-	// 属性的key
+	// <p>属性的key</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
-	// 属性的值
+	// <p>属性的值</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 }
@@ -41415,28 +41824,28 @@ type TablePartition struct {
 }
 
 type TablePropertyScore struct {
-	// 表ID
+	// <p>表ID</p>
 	TableId *string `json:"TableId,omitnil,omitempty" name:"TableId"`
 
-	// 统计日期
+	// <p>统计日期</p>
 	DayTime *string `json:"DayTime,omitnil,omitempty" name:"DayTime"`
 
-	// 表完整性评分
+	// <p>表完整性评分</p>
 	Integrity *float64 `json:"Integrity,omitnil,omitempty" name:"Integrity"`
 
-	// 表保障性评分
+	// <p>表保障性评分</p>
 	Safety *float64 `json:"Safety,omitnil,omitempty" name:"Safety"`
 
-	// 表及时性评分
+	// <p>表及时性评分</p>
 	Timeliness *float64 `json:"Timeliness,omitnil,omitempty" name:"Timeliness"`
 
-	// 表稳定性评分
+	// <p>表稳定性评分</p>
 	Stability *float64 `json:"Stability,omitnil,omitempty" name:"Stability"`
 
-	// 表规范性评分
+	// <p>表规范性评分</p>
 	Normative *float64 `json:"Normative,omitnil,omitempty" name:"Normative"`
 
-	// 资产评分平均分
+	// <p>资产评分平均分</p>
 	Average *float64 `json:"Average,omitnil,omitempty" name:"Average"`
 }
 

@@ -254,6 +254,9 @@ type LicenseData struct {
 
 	// <p>License 前端展示信息。key、value 形式，比如可传入，颁发机构：XXXX 有限公司</p>
 	Metadata []*DisplayMetadata `json:"Metadata,omitnil,omitempty" name:"Metadata"`
+
+	// <p>用量类型</p>
+	DosageType *string `json:"DosageType,omitnil,omitempty" name:"DosageType"`
 }
 
 type PartnerLicenseData struct {
@@ -265,39 +268,42 @@ type PartnerLicenseData struct {
 }
 
 type SaleParam struct {
-	// 售卖参数标识
+	// <p>售卖参数标识</p>
 	ParamKey *string `json:"ParamKey,omitnil,omitempty" name:"ParamKey"`
 
-	// 售卖参数的展示名称
+	// <p>售卖参数的展示名称</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ParamKeyName *string `json:"ParamKeyName,omitnil,omitempty" name:"ParamKeyName"`
 
-	// 参数 Id
+	// <p>参数 Id</p>
 	ParamId *string `json:"ParamId,omitnil,omitempty" name:"ParamId"`
 
-	// 参数值 Id
+	// <p>参数值 Id</p>
 	ParamValueId *string `json:"ParamValueId,omitnil,omitempty" name:"ParamValueId"`
 
-	// 售卖参数值，当ParamType=Quant时，该值有可能为Null
+	// <p>售卖参数值，当ParamType=Quant时，该值有可能为Null</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ParamValue *string `json:"ParamValue,omitnil,omitempty" name:"ParamValue"`
 
-	// 售卖参数值的展示名称
+	// <p>售卖参数值的展示名称</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ParamValueName *string `json:"ParamValueName,omitnil,omitempty" name:"ParamValueName"`
 
-	// 售卖参数的类型，目前支持枚举类Enum/数量类Quant
+	// <p>售卖参数的类型，目前支持枚举类Enum/数量类Quant</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ParamType *string `json:"ParamType,omitnil,omitempty" name:"ParamType"`
 
-	// 模块ID
+	// <p>模块ID</p>
 	ModuleId *string `json:"ModuleId,omitnil,omitempty" name:"ModuleId"`
 
-	// 模块key
+	// <p>模块key</p>
 	ModuleKey *string `json:"ModuleKey,omitnil,omitempty" name:"ModuleKey"`
 
-	// 模块名称
+	// <p>模块名称</p>
 	ModuleName *string `json:"ModuleName,omitnil,omitempty" name:"ModuleName"`
+
+	// <p>规格单位</p>
+	ParamUnit *string `json:"ParamUnit,omitnil,omitempty" name:"ParamUnit"`
 }
 
 // Predefined struct for user

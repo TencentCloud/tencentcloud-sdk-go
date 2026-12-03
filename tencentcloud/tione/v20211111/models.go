@@ -3959,6 +3959,9 @@ type CreateTrainingTaskRequestParams struct {
 	// <p>回调地址，用于创建/启动/停止训练任务的异步回调。回调格式&amp;内容详见：<a href="https://cloud.tencent.com/document/product/851/84292">[TI-ONE接口回调说明]</a></p>
 	CallbackUrl *string `json:"CallbackUrl,omitnil,omitempty" name:"CallbackUrl"`
 
+	// <p>配置调度策略</p>
+	SchedulePolicy *SchedulePolicy `json:"SchedulePolicy,omitnil,omitempty" name:"SchedulePolicy"`
+
 	// <p>编码后的任务启动命令，与StartCmdInfo同时配置时，仅当前参数生效</p>
 	EncodedStartCmdInfo *EncodedStartCmdInfo `json:"EncodedStartCmdInfo,omitnil,omitempty" name:"EncodedStartCmdInfo"`
 
@@ -4053,6 +4056,9 @@ type CreateTrainingTaskRequest struct {
 	// <p>回调地址，用于创建/启动/停止训练任务的异步回调。回调格式&amp;内容详见：<a href="https://cloud.tencent.com/document/product/851/84292">[TI-ONE接口回调说明]</a></p>
 	CallbackUrl *string `json:"CallbackUrl,omitnil,omitempty" name:"CallbackUrl"`
 
+	// <p>配置调度策略</p>
+	SchedulePolicy *SchedulePolicy `json:"SchedulePolicy,omitnil,omitempty" name:"SchedulePolicy"`
+
 	// <p>编码后的任务启动命令，与StartCmdInfo同时配置时，仅当前参数生效</p>
 	EncodedStartCmdInfo *EncodedStartCmdInfo `json:"EncodedStartCmdInfo,omitnil,omitempty" name:"EncodedStartCmdInfo"`
 
@@ -4110,6 +4116,7 @@ func (r *CreateTrainingTaskRequest) FromJsonString(s string) error {
 	delete(f, "Remark")
 	delete(f, "DataSource")
 	delete(f, "CallbackUrl")
+	delete(f, "SchedulePolicy")
 	delete(f, "EncodedStartCmdInfo")
 	delete(f, "CodeRepos")
 	delete(f, "ExposeNetworkConfig")
@@ -20959,6 +20966,10 @@ type SchedulePolicy struct {
 	// <p>任务优先级，取值 p0~p9，p0 最高、p9 最低</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PriorityClass *string `json:"PriorityClass,omitnil,omitempty" name:"PriorityClass"`
+
+	// <p>异常重启次数</p><p>取值范围：[0, 100]</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BackOffLimit *int64 `json:"BackOffLimit,omitnil,omitempty" name:"BackOffLimit"`
 }
 
 type ScheduledAction struct {

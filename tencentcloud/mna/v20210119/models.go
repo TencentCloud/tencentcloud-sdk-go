@@ -236,7 +236,7 @@ type AddCustomerGatewayClusterRequestParams struct {
 	// <p>部署大区标识。最大 32 字符。例如 CN 表示中国大陆。</p>
 	BigArea *string `json:"BigArea,omitnil,omitempty" name:"BigArea"`
 
-	// <p>地域标识。最大 32 字符。例如 ap-guangzhou。</p>
+	// <p>地域标识。最大 32 字符，例如 ap-guangzhou，具体取值可联系产品同学获取。</p>
 	RegionId *string `json:"RegionId,omitnil,omitempty" name:"RegionId"`
 }
 
@@ -249,7 +249,7 @@ type AddCustomerGatewayClusterRequest struct {
 	// <p>部署大区标识。最大 32 字符。例如 CN 表示中国大陆。</p>
 	BigArea *string `json:"BigArea,omitnil,omitempty" name:"BigArea"`
 
-	// <p>地域标识。最大 32 字符。例如 ap-guangzhou。</p>
+	// <p>地域标识。最大 32 字符，例如 ap-guangzhou，具体取值可联系产品同学获取。</p>
 	RegionId *string `json:"RegionId,omitnil,omitempty" name:"RegionId"`
 }
 
@@ -301,80 +301,62 @@ func (r *AddCustomerGatewayClusterResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type AddDeviceRequestParams struct {
-	// 新建设备的名称
+	// <p>新建设备的名称</p>
 	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
 
-	// 新建设备的备注
+	// <p>新建设备的备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成
+	// <p>新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成</p>
 	DataKey *string `json:"DataKey,omitnil,omitempty" name:"DataKey"`
 
-	// 是否设置预置密钥。
-	// true：设置预置密钥；
-	// false：不设置预置密钥。
+	// <p>是否设置预置密钥。<br>true：设置预置密钥；<br>false：不设置预置密钥。</p>
 	Encrypted *bool `json:"Encrypted,omitnil,omitempty" name:"Encrypted"`
 
-	// 接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。
-	// 具体含义：
-	// 公有云网关：即该设备只能接入公有云网关（就近接入）
-	// 自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）
-	// 公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）
+	// <p>接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。<br>具体含义：<br>公有云网关：即该设备只能接入公有云网关（就近接入）<br>自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）<br>公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）</p>
 	AccessScope *int64 `json:"AccessScope,omitnil,omitempty" name:"AccessScope"`
 
-	// license付费方式： 
-	// 0，月度授权 
-	// 1，永久授权 
-	// 若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用
+	// <p>license付费方式：<br>0，月度授权<br>1，永久授权<br>若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用</p>
 	LicensePayMode *int64 `json:"LicensePayMode,omitnil,omitempty" name:"LicensePayMode"`
 
-	// 设备分组名称，非必选，预留参数，需要分组时传入GroupId
+	// <p>设备分组名称，非必选，预留参数，需要分组时传入GroupId</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 设备分组ID，非必选，如果不填写则默认设备无分组
+	// <p>设备分组ID，非必选，如果不填写则默认设备无分组</p>
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 
-	// 设备无流量包处理方式，0: 按量付费，1: 截断加速
+	// <p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>
 	FlowTrunc *int64 `json:"FlowTrunc,omitnil,omitempty" name:"FlowTrunc"`
 }
 
 type AddDeviceRequest struct {
 	*tchttp.BaseRequest
 	
-	// 新建设备的名称
+	// <p>新建设备的名称</p>
 	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
 
-	// 新建设备的备注
+	// <p>新建设备的备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成
+	// <p>新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成</p>
 	DataKey *string `json:"DataKey,omitnil,omitempty" name:"DataKey"`
 
-	// 是否设置预置密钥。
-	// true：设置预置密钥；
-	// false：不设置预置密钥。
+	// <p>是否设置预置密钥。<br>true：设置预置密钥；<br>false：不设置预置密钥。</p>
 	Encrypted *bool `json:"Encrypted,omitnil,omitempty" name:"Encrypted"`
 
-	// 接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。
-	// 具体含义：
-	// 公有云网关：即该设备只能接入公有云网关（就近接入）
-	// 自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）
-	// 公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）
+	// <p>接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。<br>具体含义：<br>公有云网关：即该设备只能接入公有云网关（就近接入）<br>自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）<br>公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）</p>
 	AccessScope *int64 `json:"AccessScope,omitnil,omitempty" name:"AccessScope"`
 
-	// license付费方式： 
-	// 0，月度授权 
-	// 1，永久授权 
-	// 若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用
+	// <p>license付费方式：<br>0，月度授权<br>1，永久授权<br>若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用</p>
 	LicensePayMode *int64 `json:"LicensePayMode,omitnil,omitempty" name:"LicensePayMode"`
 
-	// 设备分组名称，非必选，预留参数，需要分组时传入GroupId
+	// <p>设备分组名称，非必选，预留参数，需要分组时传入GroupId</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 设备分组ID，非必选，如果不填写则默认设备无分组
+	// <p>设备分组ID，非必选，如果不填写则默认设备无分组</p>
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 
-	// 设备无流量包处理方式，0: 按量付费，1: 截断加速
+	// <p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>
 	FlowTrunc *int64 `json:"FlowTrunc,omitnil,omitempty" name:"FlowTrunc"`
 }
 
@@ -407,13 +389,13 @@ func (r *AddDeviceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type AddDeviceResponseParams struct {
-	// 经过加密算法加密后的base64格式密钥
+	// <p>经过加密算法加密后的base64格式密钥</p>
 	DataKey *string `json:"DataKey,omitnil,omitempty" name:"DataKey"`
 
-	// 设备ID
+	// <p>设备ID</p>
 	DeviceId *string `json:"DeviceId,omitnil,omitempty" name:"DeviceId"`
 
-	// 签名字符串
+	// <p>签名字符串</p>
 	Signature *string `json:"Signature,omitnil,omitempty" name:"Signature"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -653,38 +635,38 @@ func (r *AddHardwareResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type AddL3ConnRequestParams struct {
-	// 设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+	// <p>设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
 	Cidr1 *string `json:"Cidr1,omitnil,omitempty" name:"Cidr1"`
 
-	// 设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+	// <p>设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
 	Cidr2 *string `json:"Cidr2,omitnil,omitempty" name:"Cidr2"`
 
-	// CIDR1对应的设备ID
+	// <p>CIDR1对应的设备ID</p>
 	DeviceId1 *string `json:"DeviceId1,omitnil,omitempty" name:"DeviceId1"`
 
-	// CIDR2对应的设备ID
+	// <p>CIDR2对应的设备ID</p>
 	DeviceId2 *string `json:"DeviceId2,omitnil,omitempty" name:"DeviceId2"`
 
-	// 规则描述
+	// <p>规则描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
 type AddL3ConnRequest struct {
 	*tchttp.BaseRequest
 	
-	// 设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+	// <p>设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
 	Cidr1 *string `json:"Cidr1,omitnil,omitempty" name:"Cidr1"`
 
-	// 设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+	// <p>设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
 	Cidr2 *string `json:"Cidr2,omitnil,omitempty" name:"Cidr2"`
 
-	// CIDR1对应的设备ID
+	// <p>CIDR1对应的设备ID</p>
 	DeviceId1 *string `json:"DeviceId1,omitnil,omitempty" name:"DeviceId1"`
 
-	// CIDR2对应的设备ID
+	// <p>CIDR2对应的设备ID</p>
 	DeviceId2 *string `json:"DeviceId2,omitnil,omitempty" name:"DeviceId2"`
 
-	// 规则描述
+	// <p>规则描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
@@ -713,7 +695,7 @@ func (r *AddL3ConnRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type AddL3ConnResponseParams struct {
-	// 互通规则ID
+	// <p>互通规则ID</p>
 	L3ConnId *string `json:"L3ConnId,omitnil,omitempty" name:"L3ConnId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1245,22 +1227,22 @@ func (r *DescribeAccessRegionsResponse) FromJsonString(s string) error {
 }
 
 type DestIpInfo struct {
-	// 时间：s
+	// <p>时间：s</p>
 	Time *string `json:"Time,omitnil,omitempty" name:"Time"`
 
-	// 网关IP
+	// <p>网关IP</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	GatewayIp *string `json:"GatewayIp,omitnil,omitempty" name:"GatewayIp"`
 
-	// 网关地址
+	// <p>网关地址</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	GatewaySite *string `json:"GatewaySite,omitnil,omitempty" name:"GatewaySite"`
 
-	// 目标IP数量
+	// <p>目标IP数量</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IpCount *int64 `json:"IpCount,omitnil,omitempty" name:"IpCount"`
 
-	// 目标IP列表
+	// <p>目标IP列表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IpList []*string `json:"IpList,omitnil,omitempty" name:"IpList"`
 }
@@ -1316,77 +1298,63 @@ type DeviceBaseInfo struct {
 }
 
 type DeviceDetails struct {
-	// 设备基本信息
+	// <p>设备基本信息</p>
 	DeviceBaseInfo *DeviceBaseInfo `json:"DeviceBaseInfo,omitnil,omitempty" name:"DeviceBaseInfo"`
 
-	// 设备网络信息
+	// <p>设备网络信息</p>
 	DeviceNetInfo []*DeviceNetInfo `json:"DeviceNetInfo,omitnil,omitempty" name:"DeviceNetInfo"`
 
-	// 聚合服务器地址
+	// <p>聚合服务器地址</p>
 	GatewaySite *string `json:"GatewaySite,omitnil,omitempty" name:"GatewaySite"`
 
-	// 业务下行速率
+	// <p>业务下行速率</p><p>单位：bps</p>
 	BusinessDownRate *float64 `json:"BusinessDownRate,omitnil,omitempty" name:"BusinessDownRate"`
 
-	// 业务上行速率
+	// <p>业务上行速率</p><p>单位：bps</p>
 	BusinessUpRate *float64 `json:"BusinessUpRate,omitnil,omitempty" name:"BusinessUpRate"`
 }
 
 type DeviceNetInfo struct {
-	// 网络类型：
-	// 0:数据
-	// 1:Wi-Fi
-	// 2:有线
+	// <p>网络类型：<br>0:数据<br>1:Wi-Fi<br>2:有线</p>
 	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 启用/禁用
+	// <p>启用/禁用</p>
 	DataEnable *bool `json:"DataEnable,omitnil,omitempty" name:"DataEnable"`
 
-	// 上行限速
+	// <p>上行限速，单位bps</p>
 	UploadLimit *string `json:"UploadLimit,omitnil,omitempty" name:"UploadLimit"`
 
-	// 下行限速
+	// <p>下行限速，单位bps</p>
 	DownloadLimit *string `json:"DownloadLimit,omitnil,omitempty" name:"DownloadLimit"`
 
-	// 接收实时速率
+	// <p>接收实时速率</p><p>单位：bps</p>
 	DataRx *uint64 `json:"DataRx,omitnil,omitempty" name:"DataRx"`
 
-	// 发送实时速率
+	// <p>发送实时速率</p><p>单位：bps</p>
 	DataTx *uint64 `json:"DataTx,omitnil,omitempty" name:"DataTx"`
 
-	// 运营商类型：
-	// 1: 中国移动；
-	// 2: 中国电信; 
-	// 3: 中国联通
+	// <p>运营商类型：<br>1: 中国移动；<br>2: 中国电信;<br>3: 中国联通</p>
 	Vendor *int64 `json:"Vendor,omitnil,omitempty" name:"Vendor"`
 
-	// 连接状态：
-	// 0:无连接
-	// 1:连接中
-	// 2:已连接
+	// <p>连接状态：<br>0:无连接<br>1:连接中<br>2:已连接</p>
 	State *int64 `json:"State,omitnil,omitempty" name:"State"`
 
-	// 公网IP
+	// <p>公网IP</p>
 	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
 
-	// 信号强度/单位：dbm
+	// <p>信号强度/单位：dbm</p>
 	SignalStrength *int64 `json:"SignalStrength,omitnil,omitempty" name:"SignalStrength"`
 
-	// 数据网络类型：
-	// -1 ：无效值   
-	// 2：2G 
-	// 3：3G 
-	// 4：4G 
-	// 5：5G
+	// <p>数据网络类型：<br>-1 ：无效值<br>2：2G<br>3：3G<br>4：4G<br>5：5G</p>
 	Rat *int64 `json:"Rat,omitnil,omitempty" name:"Rat"`
 
-	// 网卡名
+	// <p>网卡名</p>
 	NetInfoName *string `json:"NetInfoName,omitnil,omitempty" name:"NetInfoName"`
 
-	// 下行实时速率（浮点数类型代替上一版本DataRx的整型）
+	// <p>下行实时速率（浮点数类型代替上一版本DataRx的整型）</p><p>单位：bps</p>
 	DownRate *float64 `json:"DownRate,omitnil,omitempty" name:"DownRate"`
 
-	// 上行实时速率（浮点数类型代替上一版本TxRate的整型）
+	// <p>上行实时速率（浮点数类型代替上一版本TxRate的整型）</p><p>单位：bps</p>
 	UpRate *float64 `json:"UpRate,omitnil,omitempty" name:"UpRate"`
 }
 
@@ -2848,36 +2816,32 @@ func (r *GetGatewayListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetGroupDetailRequestParams struct {
-	// 分组ID
+	// <p>分组ID</p>
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 
-	// 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-	// 示例值：1
+	// <p>每页显示记录数。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-	// 示例值：10
+	// <p>页码。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 
-	// 搜索关键字
+	// <p>搜索关键字</p>
 	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
 }
 
 type GetGroupDetailRequest struct {
 	*tchttp.BaseRequest
 	
-	// 分组ID
+	// <p>分组ID</p>
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 
-	// 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-	// 示例值：1
+	// <p>每页显示记录数。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-	// 示例值：10
+	// <p>页码。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 
-	// 搜索关键字
+	// <p>搜索关键字</p>
 	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
 }
 
@@ -2905,16 +2869,16 @@ func (r *GetGroupDetailRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetGroupDetailResponseParams struct {
-	// 分组基本信息
+	// <p>分组基本信息</p>
 	GroupInfo *GroupInfo `json:"GroupInfo,omitnil,omitempty" name:"GroupInfo"`
 
-	// 分组中设备列表
+	// <p>分组中设备列表</p>
 	DeviceInfos []*DeviceBaseInfo `json:"DeviceInfos,omitnil,omitempty" name:"DeviceInfos"`
 
-	// 设备总记录条数
+	// <p>设备总记录条数</p>
 	Length *int64 `json:"Length,omitnil,omitempty" name:"Length"`
 
-	// 总页数
+	// <p>总页数</p>
 	TotalPage *int64 `json:"TotalPage,omitnil,omitempty" name:"TotalPage"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3020,20 +2984,20 @@ func (r *GetGroupListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetHardwareInfoRequestParams struct {
-	// 厂商名称
+	// <p>厂商名称</p>
 	Vendor *string `json:"Vendor,omitnil,omitempty" name:"Vendor"`
 
-	// 设备SN序列号
+	// <p>设备SN序列号</p>
 	SN *string `json:"SN,omitnil,omitempty" name:"SN"`
 }
 
 type GetHardwareInfoRequest struct {
 	*tchttp.BaseRequest
 	
-	// 厂商名称
+	// <p>厂商名称</p>
 	Vendor *string `json:"Vendor,omitnil,omitempty" name:"Vendor"`
 
-	// 设备SN序列号
+	// <p>设备SN序列号</p>
 	SN *string `json:"SN,omitnil,omitempty" name:"SN"`
 }
 
@@ -3059,19 +3023,16 @@ func (r *GetHardwareInfoRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetHardwareInfoResponseParams struct {
-	// license授权有效期 
-	// 0：月度授权 
-	// 1：永久授权 
-	// -1：未知
+	// <p>license授权有效期<br>0：月度授权<br>1：永久授权<br>-1：未知</p>
 	LicensePayMode *int64 `json:"LicensePayMode,omitnil,omitempty" name:"LicensePayMode"`
 
-	// 付费方 0：客户付费 1：厂商付费
+	// <p>付费方 0：客户付费 1：厂商付费</p>
 	Payer *int64 `json:"Payer,omitnil,omitempty" name:"Payer"`
 
-	// 硬件序列号
+	// <p>硬件序列号</p>
 	SN *string `json:"SN,omitnil,omitempty" name:"SN"`
 
-	// 厂商名称
+	// <p>厂商名称</p>
 	Vendor *string `json:"Vendor,omitnil,omitempty" name:"Vendor"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3173,26 +3134,26 @@ func (r *GetHardwareListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetL3ConnListRequestParams struct {
-	// 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+	// <p>每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// 当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+	// <p>当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 
-	// 搜索分组的DeviceId，为空时匹配所有分组
+	// <p>搜索分组的DeviceId，为空时匹配所有分组</p>
 	DeviceId *string `json:"DeviceId,omitnil,omitempty" name:"DeviceId"`
 }
 
 type GetL3ConnListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+	// <p>每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// 当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+	// <p>当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 
-	// 搜索分组的DeviceId，为空时匹配所有分组
+	// <p>搜索分组的DeviceId，为空时匹配所有分组</p>
 	DeviceId *string `json:"DeviceId,omitnil,omitempty" name:"DeviceId"`
 }
 
@@ -3219,13 +3180,13 @@ func (r *GetL3ConnListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetL3ConnListResponseParams struct {
-	// 互通规则列表
+	// <p>互通规则列表</p>
 	L3ConnList []*L3ConnInfo `json:"L3ConnList,omitnil,omitempty" name:"L3ConnList"`
 
-	// 设备总记录条数
+	// <p>互通规则总条数</p>
 	Length *int64 `json:"Length,omitnil,omitempty" name:"Length"`
 
-	// 总页数
+	// <p>总页数</p>
 	TotalPage *int64 `json:"TotalPage,omitnil,omitempty" name:"TotalPage"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3250,32 +3211,32 @@ func (r *GetL3ConnListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetMonitorDataByNameRequestParams struct {
-	// 设备名称
+	// <p>设备名称</p>
 	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
 
-	// 开始时间
+	// <p>开始时间</p>
 	BeginTime *int64 `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 结束时间
+	// <p>结束时间</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 网关类型。0：公有云网关；1：自有网关。不传默认为0。
+	// <p>网关类型。0：公有云网关；1：自有网关。不传默认为0。</p>
 	GatewayType *int64 `json:"GatewayType,omitnil,omitempty" name:"GatewayType"`
 }
 
 type GetMonitorDataByNameRequest struct {
 	*tchttp.BaseRequest
 	
-	// 设备名称
+	// <p>设备名称</p>
 	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
 
-	// 开始时间
+	// <p>开始时间</p>
 	BeginTime *int64 `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 结束时间
+	// <p>结束时间</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 网关类型。0：公有云网关；1：自有网关。不传默认为0。
+	// <p>网关类型。0：公有云网关；1：自有网关。不传默认为0。</p>
 	GatewayType *int64 `json:"GatewayType,omitnil,omitempty" name:"GatewayType"`
 }
 
@@ -3303,7 +3264,7 @@ func (r *GetMonitorDataByNameRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetMonitorDataByNameResponseParams struct {
-	// 文件下载链接
+	// <p>文件下载链接</p>
 	FilePath *string `json:"FilePath,omitnil,omitempty" name:"FilePath"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3331,10 +3292,10 @@ type GetMultiFlowStatisticRequestParams struct {
 	// <p>设备id列表，单次最多请求10个设备</p>
 	DeviceIds []*string `json:"DeviceIds,omitnil,omitempty" name:"DeviceIds"`
 
-	// <p>1659514436</p>
+	// <p>开始时间</p>
 	BeginTime *int64 `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// <p>1659515000</p>
+	// <p>结束时间</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// <p>统计流量类型（1：上行流量，2：下行流量， 3: 上下行总和）</p>
@@ -3356,10 +3317,10 @@ type GetMultiFlowStatisticRequest struct {
 	// <p>设备id列表，单次最多请求10个设备</p>
 	DeviceIds []*string `json:"DeviceIds,omitnil,omitempty" name:"DeviceIds"`
 
-	// <p>1659514436</p>
+	// <p>开始时间</p>
 	BeginTime *int64 `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// <p>1659515000</p>
+	// <p>结束时间</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// <p>统计流量类型（1：上行流量，2：下行流量， 3: 上下行总和）</p>
@@ -3795,7 +3756,7 @@ type GetStatisticDataRequestParams struct {
 	// <p>设备ID列表，最多10个设备，下载多个设备流量和时使用，此时DeviceId可传&quot;-1&quot;</p>
 	DeviceList []*string `json:"DeviceList,omitnil,omitempty" name:"DeviceList"`
 
-	// <p>设备分组ID，若不指定分组则不传，按分组下载数据时使用</p>
+	// <p>设备分组ID，可通过查询分组列表接口获取或在控制台分组页查看。若不指定分组则不传，按分组下载数据时使用</p>
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 }
 
@@ -3823,7 +3784,7 @@ type GetStatisticDataRequest struct {
 	// <p>设备ID列表，最多10个设备，下载多个设备流量和时使用，此时DeviceId可传&quot;-1&quot;</p>
 	DeviceList []*string `json:"DeviceList,omitnil,omitempty" name:"DeviceList"`
 
-	// <p>设备分组ID，若不指定分组则不传，按分组下载数据时使用</p>
+	// <p>设备分组ID，可通过查询分组列表接口获取或在控制台分组页查看。若不指定分组则不传，按分组下载数据时使用</p>
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 }
 
@@ -4415,78 +4376,50 @@ type NetDetails struct {
 
 // Predefined struct for user
 type OrderFlowPackageRequestParams struct {
-	// 流量包规格类型。可取值如下：
-	// DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、
-	// DEVICE_3_FLOW_100G、
-	// DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
-	// 档位也影响流量包可绑定的设备数量上限：
-	// 20G：最多绑定1个设备
-	// 50G：最多绑定2个设备
-	// 100G：最多绑定3个设备
-	// 500G：最多绑定5个设备
+	// <p>流量包规格类型。可取值如下：<br>DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、<br>DEVICE_3_FLOW_100G、<br>DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。<br>档位也影响流量包可绑定的设备数量上限：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
 	PackageType *string `json:"PackageType,omitnil,omitempty" name:"PackageType"`
 
-	// 流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：
-	// 20G：最多绑定1个设备
-	// 50G：最多绑定2个设备
-	// 100G：最多绑定3个设备
-	// 500G：最多绑定5个设备
+	// <p>流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
 	DeviceList []*string `json:"DeviceList,omitnil,omitempty" name:"DeviceList"`
 
-	// 是否自动续费，该选项和流量截断冲突，只能开启一个
+	// <p>是否自动续费，该选项和流量截断冲突，只能开启一个</p>
 	AutoRenewFlag *bool `json:"AutoRenewFlag,omitnil,omitempty" name:"AutoRenewFlag"`
 
-	// 区域标识，0：中国境内，1：中国境外
+	// <p>区域标识，0：中国境内，1：中国境外</p>
 	PackageRegion *int64 `json:"PackageRegion,omitnil,omitempty" name:"PackageRegion"`
 
-	// 是否开启流量截断功能，该选项和自动续费冲突
+	// <p>是否开启流量截断功能，该选项和自动续费冲突</p>
 	FlowTruncFlag *bool `json:"FlowTruncFlag,omitnil,omitempty" name:"FlowTruncFlag"`
 
-	// 是否自动选择代金券，默认false。
-	// 有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。
+	// <p>是否自动选择代金券，默认false。<br>有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。</p>
 	AutoVoucher *bool `json:"AutoVoucher,omitnil,omitempty" name:"AutoVoucher"`
 
-	// 指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。
-	// 注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券
+	// <p>指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。<br>注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券</p>
 	VoucherIds []*string `json:"VoucherIds,omitnil,omitempty" name:"VoucherIds"`
 }
 
 type OrderFlowPackageRequest struct {
 	*tchttp.BaseRequest
 	
-	// 流量包规格类型。可取值如下：
-	// DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、
-	// DEVICE_3_FLOW_100G、
-	// DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
-	// 档位也影响流量包可绑定的设备数量上限：
-	// 20G：最多绑定1个设备
-	// 50G：最多绑定2个设备
-	// 100G：最多绑定3个设备
-	// 500G：最多绑定5个设备
+	// <p>流量包规格类型。可取值如下：<br>DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、<br>DEVICE_3_FLOW_100G、<br>DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。<br>档位也影响流量包可绑定的设备数量上限：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
 	PackageType *string `json:"PackageType,omitnil,omitempty" name:"PackageType"`
 
-	// 流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：
-	// 20G：最多绑定1个设备
-	// 50G：最多绑定2个设备
-	// 100G：最多绑定3个设备
-	// 500G：最多绑定5个设备
+	// <p>流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
 	DeviceList []*string `json:"DeviceList,omitnil,omitempty" name:"DeviceList"`
 
-	// 是否自动续费，该选项和流量截断冲突，只能开启一个
+	// <p>是否自动续费，该选项和流量截断冲突，只能开启一个</p>
 	AutoRenewFlag *bool `json:"AutoRenewFlag,omitnil,omitempty" name:"AutoRenewFlag"`
 
-	// 区域标识，0：中国境内，1：中国境外
+	// <p>区域标识，0：中国境内，1：中国境外</p>
 	PackageRegion *int64 `json:"PackageRegion,omitnil,omitempty" name:"PackageRegion"`
 
-	// 是否开启流量截断功能，该选项和自动续费冲突
+	// <p>是否开启流量截断功能，该选项和自动续费冲突</p>
 	FlowTruncFlag *bool `json:"FlowTruncFlag,omitnil,omitempty" name:"FlowTruncFlag"`
 
-	// 是否自动选择代金券，默认false。
-	// 有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。
+	// <p>是否自动选择代金券，默认false。<br>有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。</p>
 	AutoVoucher *bool `json:"AutoVoucher,omitnil,omitempty" name:"AutoVoucher"`
 
-	// 指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。
-	// 注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券
+	// <p>指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。<br>注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券</p>
 	VoucherIds []*string `json:"VoucherIds,omitnil,omitempty" name:"VoucherIds"`
 }
 
@@ -4517,7 +4450,7 @@ func (r *OrderFlowPackageRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type OrderFlowPackageResponseParams struct {
-	// 流量包的唯一资源ID
+	// <p>流量包的唯一资源ID</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -4740,26 +4673,26 @@ func (r *ReportOrderResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type SetNotifyUrlRequestParams struct {
-	// 告警通知回调url
+	// <p>告警通知回调url</p>
 	NotifyUrl *string `json:"NotifyUrl,omitnil,omitempty" name:"NotifyUrl"`
 
-	// 告警通知回调key
+	// <p>告警通知回调key</p>
 	CallbackKey *string `json:"CallbackKey,omitnil,omitempty" name:"CallbackKey"`
 
-	// 流量包的告警阈值
+	// <p>流量包的告警阈值，设置阈值时则Url和Key不能为空</p><p>单位：%</p>
 	AlarmValue *int64 `json:"AlarmValue,omitnil,omitempty" name:"AlarmValue"`
 }
 
 type SetNotifyUrlRequest struct {
 	*tchttp.BaseRequest
 	
-	// 告警通知回调url
+	// <p>告警通知回调url</p>
 	NotifyUrl *string `json:"NotifyUrl,omitnil,omitempty" name:"NotifyUrl"`
 
-	// 告警通知回调key
+	// <p>告警通知回调key</p>
 	CallbackKey *string `json:"CallbackKey,omitnil,omitempty" name:"CallbackKey"`
 
-	// 流量包的告警阈值
+	// <p>流量包的告警阈值，设置阈值时则Url和Key不能为空</p><p>单位：%</p>
 	AlarmValue *int64 `json:"AlarmValue,omitnil,omitempty" name:"AlarmValue"`
 }
 
@@ -4807,13 +4740,13 @@ func (r *SetNotifyUrlResponse) FromJsonString(s string) error {
 }
 
 type SlotNetInfo struct {
-	// 网卡名
+	// <p>网卡名</p>
 	NetInfoName *string `json:"NetInfoName,omitnil,omitempty" name:"NetInfoName"`
 
-	// 公网IP
+	// <p>公网IP</p>
 	PublicIP *string `json:"PublicIP,omitnil,omitempty" name:"PublicIP"`
 
-	// 指标数据（bps/ms/%）
+	// <p>指标数据</p>
 	Current *float64 `json:"Current,omitnil,omitempty" name:"Current"`
 }
 

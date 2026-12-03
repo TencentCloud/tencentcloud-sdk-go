@@ -11023,95 +11023,80 @@ type DnsVpcSwitch struct {
 }
 
 type EdgeIpInfo struct {
-	// 公网IP
+	// <p>公网IP</p>
 	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
 
-	// 公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP
+	// <p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
 	PublicIpType *int64 `json:"PublicIpType,omitnil,omitempty" name:"PublicIpType"`
 
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 实例名
+	// <p>实例名</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// 内网IP
+	// <p>内网IP</p>
 	IntranetIp *string `json:"IntranetIp,omitnil,omitempty" name:"IntranetIp"`
 
-	// 资产类型
+	// <p>资产类型</p>
 	AssetType *string `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 
-	// 地域
+	// <p>地域</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// 风险端口数
+	// <p>风险端口数</p>
 	PortRiskCount *int64 `json:"PortRiskCount,omitnil,omitempty" name:"PortRiskCount"`
 
-	// 最近扫描时间
+	// <p>最近扫描时间</p>
 	LastScanTime *string `json:"LastScanTime,omitnil,omitempty" name:"LastScanTime"`
 
-	// 是否为region eip
-	// 0 不为region eip，不能选择串行
-	// 1 为region eip 可以选择串行
+	// <p>是否为region eip<br>0 不为region eip，不能选择串行<br>1 为region eip 可以选择串行</p>
 	IsRegionEip *int64 `json:"IsRegionEip,omitnil,omitempty" name:"IsRegionEip"`
 
-	// EIP 所关联的VPC
+	// <p>EIP 所关联的VPC</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 0: 该地域暂未支持串行
-	// 1: 该用户未在该地域配置串行带宽
-	// 2: 该用户已在该地域配置串行带宽，可以开启串行开关
-	// 3. 该地域可以支持串行，但是未部署公共集群
+	// <p>0: 该地域暂未支持串行<br>1: 该用户未在该地域配置串行带宽<br>2: 该用户已在该地域配置串行带宽，可以开启串行开关</p><ol start="3"><li>该地域可以支持串行，但是未部署公共集群</li></ol>
 	IsSerialRegion *int64 `json:"IsSerialRegion,omitnil,omitempty" name:"IsSerialRegion"`
 
-	// 0: 不是公网CLB 可以开启串行开关
-	// 1: 是公网CLB 不可以开启串行开关
+	// <p>0: 不是公网CLB 可以开启串行开关<br>1: 是公网CLB 不可以开启串行开关</p>
 	IsPublicClb *int64 `json:"IsPublicClb,omitnil,omitempty" name:"IsPublicClb"`
 
-	// 0: 开启开关时提示要创建私有连接。
-	// 1: 关闭该开关时提示删除私有连接。
-	// 如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。
+	// <p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
 	EndpointBindEipNum *int64 `json:"EndpointBindEipNum,omitnil,omitempty" name:"EndpointBindEipNum"`
 
-	// 扫描深度
+	// <p>扫描深度</p>
 	ScanMode *string `json:"ScanMode,omitnil,omitempty" name:"ScanMode"`
 
-	// 扫描状态
+	// <p>扫描状态</p>
 	ScanStatus *int64 `json:"ScanStatus,omitnil,omitempty" name:"ScanStatus"`
 
-	// 开关状态
-	// 0 : 关闭
-	// 1 : 开启
-	// 2 : 开启中
-	// 3 : 关闭中
-	// 4 : 异常
+	// <p>开关状态<br>0 : 关闭<br>1 : 开启<br>2 : 开启中<br>3 : 关闭中<br>4 : 异常</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 私有连接ID
+	// <p>私有连接ID</p>
 	EndpointId *string `json:"EndpointId,omitnil,omitempty" name:"EndpointId"`
 
-	// 私有连接IP
+	// <p>私有连接IP</p>
 	EndpointIp *string `json:"EndpointIp,omitnil,omitempty" name:"EndpointIp"`
 
-	// 0 : 旁路
-	// 1 : 串行
-	// 2 : 正在模式切换
+	// <p>0 : 旁路<br>1 : 串行<br>2 : 正在模式切换</p>
 	SwitchMode *uint64 `json:"SwitchMode,omitnil,omitempty" name:"SwitchMode"`
 
-	// 开关权重
+	// <p>开关权重</p>
 	SwitchWeight *int64 `json:"SwitchWeight,omitnil,omitempty" name:"SwitchWeight"`
 
-	// 域名化CLB的域名
+	// <p>域名化CLB的域名</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// IP超量状态
+	// <p>IP超量状态</p>
 	OverUsedStatus *int64 `json:"OverUsedStatus,omitnil,omitempty" name:"OverUsedStatus"`
 
-	// 0 都不支持
-	// 1 支持旁路
-	// 2 支持串行
-	// 3 旁路串行都支持
+	// <p>0 都不支持<br>1 支持旁路<br>2 支持串行<br>3 旁路串行都支持</p>
 	SwitchSupportType *int64 `json:"SwitchSupportType,omitnil,omitempty" name:"SwitchSupportType"`
+
+	// <p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
+	EipChecked *int64 `json:"EipChecked,omitnil,omitempty" name:"EipChecked"`
 }
 
 type EdgeIpInfoSimple struct {

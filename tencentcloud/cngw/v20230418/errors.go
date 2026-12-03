@@ -179,6 +179,12 @@ const (
 	// InvalidParameterValue.QueryError
 	INVALIDPARAMETERVALUE_QUERYERROR = "InvalidParameterValue.QueryError"
 
+	// 额度校验错误码，提示用户修改的目标额度低于当前已使用额度
+	INVALIDPARAMETERVALUE_QUOTALIMITBELOWUSED = "InvalidParameterValue.QuotaLimitBelowUsed"
+
+	// 周期防呆错误码，提示用户新建或修改的周期额度与其他周期维度的额度存在冲突，存在短周期额度高于长周期额度的问题
+	INVALIDPARAMETERVALUE_QUOTAPERIODCONFLICT = "InvalidParameterValue.QuotaPeriodConflict"
+
 	// InvalidParameterValue.Region
 	INVALIDPARAMETERVALUE_REGION = "InvalidParameterValue.Region"
 

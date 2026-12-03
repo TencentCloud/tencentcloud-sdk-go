@@ -19232,14 +19232,10 @@ type DrmStreamingsInfoForUpdate struct {
 }
 
 type DynamicRangeInfo struct {
-	// 画面动态范围信息。可取值：
-	// <li>SDR：Standard Dynamic Range 标准动态范围；</li>
-	// <li>HDR：High Dynamic Range 高动态范围。</li>
+	// <p>画面动态范围信息。</p><p>枚举值：</p><ul><li>SDR： Standard Dynamic Range 标准动态范围</li><li>HDR： High Dynamic Range 高动态范围</li><li>Unknown： 无法判定视频的动态范围，例如未探测到可识别的 HDR/SDR 属性或探测失败</li></ul>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：
-	// <li>hdr10：表示 hdr10 标准；</li>
-	// <li>hlg：表示 hlg 标准。</li>
+	// <p>高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：</p><li>hdr10：表示 hdr10 标准；</li><li>hlg：表示 hlg 标准。</li>
 	HDRType *string `json:"HDRType,omitnil,omitempty" name:"HDRType"`
 }
 

@@ -7436,6 +7436,153 @@ func (r *QueryEnterpriseBasicInfoResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type QuestionAnswerAgentRequestParams struct {
+	// <p>图片的 Base64 值，不包含 data: 前缀，解码后不超过 20MB。支持 PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、HEIF、TIFF 格式。ImageBase64 与 ImageUrl 至少需传入其一，都传入时以 ImageBase64 为准。</p>
+	ImageBase64 *string `json:"ImageBase64,omitnil,omitempty" name:"ImageBase64"`
+
+	// <p>图片的 URL 地址，最大长度 2048 字符，图片下载时间不超过 3 秒。支持格式同 ImageBase64。建议图片存储于腾讯云，可保障更高的下载速度和稳定性。</p>
+	ImageUrl *string `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
+
+	// <p>是否开启切边增强（含弯曲矫正与方向矫正）。默认为 true。关闭时不返回 ImagePreprocess 事件；开启后增强失败会自动使用原图继续处理，不影响结果返回。</p>
+	EnableCropEnhance *bool `json:"EnableCropEnhance,omitnil,omitempty" name:"EnableCropEnhance"`
+
+	// <p>是否补齐题干与作答应答原文。默认为 false。开启后会在 Complete 事件中补齐 Question 与 Answer 的文本内容，并额外返回 Struct 阶段的 Progress 事件，处理耗时相应增加。</p>
+	EnableQuestionText *bool `json:"EnableQuestionText,omitnil,omitempty" name:"EnableQuestionText"`
+
+	// <p>题目信息输出配置。当前版本暂不生效，可省略。</p>
+	QuestionConfigMap *QuestionConfig `json:"QuestionConfigMap,omitnil,omitempty" name:"QuestionConfigMap"`
+}
+
+type QuestionAnswerAgentRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>图片的 Base64 值，不包含 data: 前缀，解码后不超过 20MB。支持 PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、HEIF、TIFF 格式。ImageBase64 与 ImageUrl 至少需传入其一，都传入时以 ImageBase64 为准。</p>
+	ImageBase64 *string `json:"ImageBase64,omitnil,omitempty" name:"ImageBase64"`
+
+	// <p>图片的 URL 地址，最大长度 2048 字符，图片下载时间不超过 3 秒。支持格式同 ImageBase64。建议图片存储于腾讯云，可保障更高的下载速度和稳定性。</p>
+	ImageUrl *string `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
+
+	// <p>是否开启切边增强（含弯曲矫正与方向矫正）。默认为 true。关闭时不返回 ImagePreprocess 事件；开启后增强失败会自动使用原图继续处理，不影响结果返回。</p>
+	EnableCropEnhance *bool `json:"EnableCropEnhance,omitnil,omitempty" name:"EnableCropEnhance"`
+
+	// <p>是否补齐题干与作答应答原文。默认为 false。开启后会在 Complete 事件中补齐 Question 与 Answer 的文本内容，并额外返回 Struct 阶段的 Progress 事件，处理耗时相应增加。</p>
+	EnableQuestionText *bool `json:"EnableQuestionText,omitnil,omitempty" name:"EnableQuestionText"`
+
+	// <p>题目信息输出配置。当前版本暂不生效，可省略。</p>
+	QuestionConfigMap *QuestionConfig `json:"QuestionConfigMap,omitnil,omitempty" name:"QuestionConfigMap"`
+}
+
+func (r *QuestionAnswerAgentRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *QuestionAnswerAgentRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ImageBase64")
+	delete(f, "ImageUrl")
+	delete(f, "EnableCropEnhance")
+	delete(f, "EnableQuestionText")
+	delete(f, "QuestionConfigMap")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "QuestionAnswerAgentRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type QuestionAnswerAgentResponseParams struct {
+	// <p>事件类型</p><p>枚举值：</p><ul><li>Progress： 处理</li><li>ImagePreprocess： 图像切边增强</li><li>QuestionMarking： 试题批改</li></ul>
+	EventType *string `json:"EventType,omitnil,omitempty" name:"EventType"`
+
+	// <p>从 0 递增，用于判断丢帧 / 乱序</p><p>枚举值：</p><ul><li>1： 事件处理顺序1</li><li>2： 事件处理顺序2</li></ul>
+	EventIndex *string `json:"EventIndex,omitnil,omitempty" name:"EventIndex"`
+
+	// <p>标记当前处理的子阶段</p><p>枚举值：</p><ul><li>ImagePreprocess： 图像切题增强</li><li>Grading： 试题批改</li></ul>
+	Stage *string `json:"Stage,omitnil,omitempty" name:"Stage"`
+
+	// <p>任务状态</p><p>枚举值：</p><ul><li>Start： 开始</li><li>Complete： 完成</li><li>End： 结束</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>耗时(ms)</p><p>枚举值：</p><ul><li>852： 耗时852ms</li></ul>
+	DurationMs *string `json:"DurationMs,omitnil,omitempty" name:"DurationMs"`
+
+	// <p>图片/PDF的 Url 地址。</p><p>枚举值：</p><ul><li>https://ocr-demo-1254418846.cos.ap-guangzhou.myqcloud.com/general/GeneralAccurateOCR/GeneralAccurateOCR1.jpg： 图片/PDF的 Url 地址</li></ul>
+	ImageUrl *string `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
+
+	// <p>方法名称</p><p>枚举值：</p><ul><li>CropEnhance： 图像切边增强</li></ul>
+	Method *string `json:"Method,omitnil,omitempty" name:"Method"`
+
+	// <p>预处理后图片宽度</p>
+	Width *string `json:"Width,omitnil,omitempty" name:"Width"`
+
+	// <p>预处理后图片高度</p>
+	Height *string `json:"Height,omitnil,omitempty" name:"Height"`
+
+	// <p>输入图片宽度</p>
+	OrgWidth *string `json:"OrgWidth,omitnil,omitempty" name:"OrgWidth"`
+
+	// <p>输入图片高度</p>
+	OrgHeight *string `json:"OrgHeight,omitnil,omitempty" name:"OrgHeight"`
+
+	// <p>旋转角度</p>
+	Angle *string `json:"Angle,omitnil,omitempty" name:"Angle"`
+
+	// <p>是否成功执行</p><p>枚举值：</p><ul><li>true： 成功</li></ul>
+	Succeeded *string `json:"Succeeded,omitnil,omitempty" name:"Succeeded"`
+
+	// <p>切题详情</p>
+	QuestionInfo *QuestionInfo `json:"QuestionInfo,omitnil,omitempty" name:"QuestionInfo"`
+
+	// <p>时间戳（毫秒，UTC）</p><p>枚举值：</p><ul><li>1796283137005： 北京时间（UTC+8）：<strong>2026‑11‑02 11:32:17</strong></li></ul>
+	Timestamp *string `json:"Timestamp,omitnil,omitempty" name:"Timestamp"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header "X-TC-RequestId" 中。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type QuestionAnswerAgentResponse struct {
+	tchttp.BaseSSEResponse `json:"-"`
+	Response *QuestionAnswerAgentResponseParams `json:"Response"`
+}
+
+func (r *QuestionAnswerAgentResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *QuestionAnswerAgentResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type QuestionConfig struct {
+	// 是否输出每道题的知识点。默认为 false。
+	KnowledgePoints *bool `json:"KnowledgePoints,omitnil,omitempty" name:"KnowledgePoints"`
+
+	// 是否输出每道题的正确答案。默认为 false。
+	TrueAnswer *bool `json:"TrueAnswer,omitnil,omitempty" name:"TrueAnswer"`
+
+	// 是否启用步骤级批改。默认为 false。
+	StepCorrection *bool `json:"StepCorrection,omitnil,omitempty" name:"StepCorrection"`
+
+	// 是否输出子题题干与子题插图坐标。默认为 false。
+	OutputSubQuestionsAndCoords *bool `json:"OutputSubQuestionsAndCoords,omitnil,omitempty" name:"OutputSubQuestionsAndCoords"`
+
+	// 是否关闭答案解析输出。默认为 false。
+	DisableAnswerAnalysis *bool `json:"DisableAnswerAnalysis,omitnil,omitempty" name:"DisableAnswerAnalysis"`
+
+	// 是否启用坐标精调。默认为 false。
+	UseCoordAssist *bool `json:"UseCoordAssist,omitnil,omitempty" name:"UseCoordAssist"`
+}
+
 type QuestionInfo struct {
 	// <p>旋转角度</p>
 	Angle *float64 `json:"Angle,omitnil,omitempty" name:"Angle"`

@@ -1068,38 +1068,38 @@ type Asset struct {
 
 // Predefined struct for user
 type AssignMangedTablePropertiesRequestParams struct {
-	// 表基本信息
+	// <p>表基本信息</p>
 	TableBaseInfo *TableBaseInfo `json:"TableBaseInfo,omitnil,omitempty" name:"TableBaseInfo"`
 
-	// 表字段信息
+	// <p>表字段信息</p>
 	Columns []*TColumn `json:"Columns,omitnil,omitempty" name:"Columns"`
 
-	// 表分区信息
+	// <p>表分区信息</p>
 	Partitions []*TPartition `json:"Partitions,omitnil,omitempty" name:"Partitions"`
 
-	// 表属性信息
+	// <p>表属性信息</p>
 	Properties []*Property `json:"Properties,omitnil,omitempty" name:"Properties"`
 
-	// V2 upsert表 upsert键
+	// <p>V2 upsert表 upsert键</p>
 	UpsertKeys []*string `json:"UpsertKeys,omitnil,omitempty" name:"UpsertKeys"`
 }
 
 type AssignMangedTablePropertiesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 表基本信息
+	// <p>表基本信息</p>
 	TableBaseInfo *TableBaseInfo `json:"TableBaseInfo,omitnil,omitempty" name:"TableBaseInfo"`
 
-	// 表字段信息
+	// <p>表字段信息</p>
 	Columns []*TColumn `json:"Columns,omitnil,omitempty" name:"Columns"`
 
-	// 表分区信息
+	// <p>表分区信息</p>
 	Partitions []*TPartition `json:"Partitions,omitnil,omitempty" name:"Partitions"`
 
-	// 表属性信息
+	// <p>表属性信息</p>
 	Properties []*Property `json:"Properties,omitnil,omitempty" name:"Properties"`
 
-	// V2 upsert表 upsert键
+	// <p>V2 upsert表 upsert键</p>
 	UpsertKeys []*string `json:"UpsertKeys,omitnil,omitempty" name:"UpsertKeys"`
 }
 
@@ -1128,7 +1128,7 @@ func (r *AssignMangedTablePropertiesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type AssignMangedTablePropertiesResponseParams struct {
-	// 分配的原生表表属性
+	// <p>分配的原生表表属性</p>
 	Properties []*Property `json:"Properties,omitnil,omitempty" name:"Properties"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -5774,6 +5774,12 @@ type CreateJobDefinitionRequestParams struct {
 
 	// <p>计算仓库 ID。RunMode=WAREHOUSE 时必填（仓库需可启动）；RunMode=JOB 时禁止传。</p>
 	WarehouseId *string `json:"WarehouseId,omitnil,omitempty" name:"WarehouseId"`
+
+	// <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+	JobSource *string `json:"JobSource,omitnil,omitempty" name:"JobSource"`
+
+	// <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+	SourceExtra *string `json:"SourceExtra,omitnil,omitempty" name:"SourceExtra"`
 }
 
 type CreateJobDefinitionRequest struct {
@@ -5817,6 +5823,12 @@ type CreateJobDefinitionRequest struct {
 
 	// <p>计算仓库 ID。RunMode=WAREHOUSE 时必填（仓库需可启动）；RunMode=JOB 时禁止传。</p>
 	WarehouseId *string `json:"WarehouseId,omitnil,omitempty" name:"WarehouseId"`
+
+	// <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+	JobSource *string `json:"JobSource,omitnil,omitempty" name:"JobSource"`
+
+	// <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+	SourceExtra *string `json:"SourceExtra,omitnil,omitempty" name:"SourceExtra"`
 }
 
 func (r *CreateJobDefinitionRequest) ToJsonString() string {
@@ -5844,6 +5856,8 @@ func (r *CreateJobDefinitionRequest) FromJsonString(s string) error {
 	delete(f, "EnvVars")
 	delete(f, "RunMode")
 	delete(f, "WarehouseId")
+	delete(f, "JobSource")
+	delete(f, "SourceExtra")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateJobDefinitionRequest has unknown keys!", "")
 	}
@@ -5879,6 +5893,12 @@ func (r *CreateJobDefinitionResponse) FromJsonString(s string) error {
 type CreateJobFromDefinitionRequestParams struct {
 	// <p>作业定义 ID（由 CreateJobDefinition 返回）。必填。</p>
 	JobDefinitionId *string `json:"JobDefinitionId,omitnil,omitempty" name:"JobDefinitionId"`
+
+	// <p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p>
+	JobSource *string `json:"JobSource,omitnil,omitempty" name:"JobSource"`
+
+	// <p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p>
+	SourceExtra *string `json:"SourceExtra,omitnil,omitempty" name:"SourceExtra"`
 }
 
 type CreateJobFromDefinitionRequest struct {
@@ -5886,6 +5906,12 @@ type CreateJobFromDefinitionRequest struct {
 	
 	// <p>作业定义 ID（由 CreateJobDefinition 返回）。必填。</p>
 	JobDefinitionId *string `json:"JobDefinitionId,omitnil,omitempty" name:"JobDefinitionId"`
+
+	// <p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p>
+	JobSource *string `json:"JobSource,omitnil,omitempty" name:"JobSource"`
+
+	// <p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p>
+	SourceExtra *string `json:"SourceExtra,omitnil,omitempty" name:"SourceExtra"`
 }
 
 func (r *CreateJobFromDefinitionRequest) ToJsonString() string {
@@ -5901,6 +5927,8 @@ func (r *CreateJobFromDefinitionRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "JobDefinitionId")
+	delete(f, "JobSource")
+	delete(f, "SourceExtra")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateJobFromDefinitionRequest has unknown keys!", "")
 	}
@@ -5951,6 +5979,12 @@ type CreateJobRequestParams struct {
 
 	// <p>工作流内部执行标识（长度 ≤64），同一 FlowId 下每次提交须唯一（如自增序号/UUID）。用于重复提交防重：同一账号下命中未删除的同 (FlowId, ExecutionId) 作业时返回 FailedOperation.FlowExecutionConflict。FlowId 非空时必填（SPARK_SQL 因 FlowId 必填而必填）。</p>
 	ExecutionId *string `json:"ExecutionId,omitnil,omitempty" name:"ExecutionId"`
+
+	// <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+	JobSource *string `json:"JobSource,omitnil,omitempty" name:"JobSource"`
+
+	// <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+	SourceExtra *string `json:"SourceExtra,omitnil,omitempty" name:"SourceExtra"`
 
 	// <p>运行模式，必填。WAREHOUSE / JOB.</p>
 	RunMode *string `json:"RunMode,omitnil,omitempty" name:"RunMode"`
@@ -6007,6 +6041,12 @@ type CreateJobRequest struct {
 	// <p>工作流内部执行标识（长度 ≤64），同一 FlowId 下每次提交须唯一（如自增序号/UUID）。用于重复提交防重：同一账号下命中未删除的同 (FlowId, ExecutionId) 作业时返回 FailedOperation.FlowExecutionConflict。FlowId 非空时必填（SPARK_SQL 因 FlowId 必填而必填）。</p>
 	ExecutionId *string `json:"ExecutionId,omitnil,omitempty" name:"ExecutionId"`
 
+	// <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+	JobSource *string `json:"JobSource,omitnil,omitempty" name:"JobSource"`
+
+	// <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+	SourceExtra *string `json:"SourceExtra,omitnil,omitempty" name:"SourceExtra"`
+
 	// <p>运行模式，必填。WAREHOUSE / JOB.</p>
 	RunMode *string `json:"RunMode,omitnil,omitempty" name:"RunMode"`
 
@@ -6059,6 +6099,8 @@ func (r *CreateJobRequest) FromJsonString(s string) error {
 	delete(f, "MinorType")
 	delete(f, "FlowId")
 	delete(f, "ExecutionId")
+	delete(f, "JobSource")
+	delete(f, "SourceExtra")
 	delete(f, "RunMode")
 	delete(f, "WarehouseId")
 	delete(f, "RuntimeCode")
@@ -10852,10 +10894,10 @@ type DataFormat struct {
 }
 
 type DataGovernPolicy struct {
-	// 治理规则类型，Customize: 自定义；Intelligence: 智能治理
+	// <p>治理规则类型，Customize: 自定义；Intelligence: 智能治理</p>
 	RuleType *string `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
-	// 治理引擎
+	// <p>治理引擎</p>
 	GovernEngine *string `json:"GovernEngine,omitnil,omitempty" name:"GovernEngine"`
 }
 
@@ -16195,6 +16237,9 @@ func (r *DescribeForbiddenTableProRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeForbiddenTableProResponseParams struct {
+	// <p>被禁用的表属性列表，该列表的属性不可进行增删改操作</p>
+	ForbiddenTableProperties []*string `json:"ForbiddenTableProperties,omitnil,omitempty" name:"ForbiddenTableProperties"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -23788,38 +23833,38 @@ type GatewayInfo struct {
 
 // Predefined struct for user
 type GenerateCreateMangedTableSqlRequestParams struct {
-	// 表基本信息
+	// <p>表基本信息</p>
 	TableBaseInfo *TableBaseInfo `json:"TableBaseInfo,omitnil,omitempty" name:"TableBaseInfo"`
 
-	// 表字段信息
+	// <p>表字段信息</p>
 	Columns []*TColumn `json:"Columns,omitnil,omitempty" name:"Columns"`
 
-	// 表分区信息
+	// <p>表分区信息</p>
 	Partitions []*TPartition `json:"Partitions,omitnil,omitempty" name:"Partitions"`
 
-	// 表属性信息
+	// <p>表属性信息</p>
 	Properties []*Property `json:"Properties,omitnil,omitempty" name:"Properties"`
 
-	// V2 upsert表 upsert键
+	// <p>V2 upsert表 upsert键</p>
 	UpsertKeys []*string `json:"UpsertKeys,omitnil,omitempty" name:"UpsertKeys"`
 }
 
 type GenerateCreateMangedTableSqlRequest struct {
 	*tchttp.BaseRequest
 	
-	// 表基本信息
+	// <p>表基本信息</p>
 	TableBaseInfo *TableBaseInfo `json:"TableBaseInfo,omitnil,omitempty" name:"TableBaseInfo"`
 
-	// 表字段信息
+	// <p>表字段信息</p>
 	Columns []*TColumn `json:"Columns,omitnil,omitempty" name:"Columns"`
 
-	// 表分区信息
+	// <p>表分区信息</p>
 	Partitions []*TPartition `json:"Partitions,omitnil,omitempty" name:"Partitions"`
 
-	// 表属性信息
+	// <p>表属性信息</p>
 	Properties []*Property `json:"Properties,omitnil,omitempty" name:"Properties"`
 
-	// V2 upsert表 upsert键
+	// <p>V2 upsert表 upsert键</p>
 	UpsertKeys []*string `json:"UpsertKeys,omitnil,omitempty" name:"UpsertKeys"`
 }
 
@@ -23848,7 +23893,7 @@ func (r *GenerateCreateMangedTableSqlRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GenerateCreateMangedTableSqlResponseParams struct {
-	// 创建托管存储内表sql语句描述
+	// <p>创建托管存储内表sql语句描述</p>
 	Execution *Execution `json:"Execution,omitnil,omitempty" name:"Execution"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -23873,38 +23918,38 @@ func (r *GenerateCreateMangedTableSqlResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GenerateInternalTableRequestParams struct {
-	// 表基本信息
+	// <p>表基本信息</p>
 	TableBaseInfo *TableBaseInfo `json:"TableBaseInfo,omitnil,omitempty" name:"TableBaseInfo"`
 
-	// 字段信息
+	// <p>字段信息</p>
 	Columns []*TColumn `json:"Columns,omitnil,omitempty" name:"Columns"`
 
-	// 分区信息
+	// <p>分区信息</p>
 	Partitions []*TPartition `json:"Partitions,omitnil,omitempty" name:"Partitions"`
 
-	// 属性
+	// <p>属性</p>
 	Properties []*Property `json:"Properties,omitnil,omitempty" name:"Properties"`
 
-	// V2 upsert表 upsert键
+	// <p>V2 upsert表 upsert键</p>
 	UpsertKeys []*string `json:"UpsertKeys,omitnil,omitempty" name:"UpsertKeys"`
 }
 
 type GenerateInternalTableRequest struct {
 	*tchttp.BaseRequest
 	
-	// 表基本信息
+	// <p>表基本信息</p>
 	TableBaseInfo *TableBaseInfo `json:"TableBaseInfo,omitnil,omitempty" name:"TableBaseInfo"`
 
-	// 字段信息
+	// <p>字段信息</p>
 	Columns []*TColumn `json:"Columns,omitnil,omitempty" name:"Columns"`
 
-	// 分区信息
+	// <p>分区信息</p>
 	Partitions []*TPartition `json:"Partitions,omitnil,omitempty" name:"Partitions"`
 
-	// 属性
+	// <p>属性</p>
 	Properties []*Property `json:"Properties,omitnil,omitempty" name:"Properties"`
 
-	// V2 upsert表 upsert键
+	// <p>V2 upsert表 upsert键</p>
 	UpsertKeys []*string `json:"UpsertKeys,omitnil,omitempty" name:"UpsertKeys"`
 }
 
@@ -23933,10 +23978,10 @@ func (r *GenerateInternalTableRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GenerateInternalTableResponseParams struct {
-	// 返回sql
+	// <p>返回sql</p>
 	Execution *Execution `json:"Execution,omitnil,omitempty" name:"Execution"`
 
-	// 是否tciceberg
+	// <p>是否tciceberg</p>
 	IsTIcebergSql *bool `json:"IsTIcebergSql,omitnil,omitempty" name:"IsTIcebergSql"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -32647,6 +32692,12 @@ type ModifyJobDefinitionRequestParams struct {
 
 	// <p>计算仓库 ID。仅目标 RunMode=WAREHOUSE 时可传（必填）；未传 RunMode 或目标为 JOB 时禁止传。</p>
 	WarehouseId *string `json:"WarehouseId,omitnil,omitempty" name:"WarehouseId"`
+
+	// <p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p>
+	JobSource *string `json:"JobSource,omitnil,omitempty" name:"JobSource"`
+
+	// <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+	SourceExtra *string `json:"SourceExtra,omitnil,omitempty" name:"SourceExtra"`
 }
 
 type ModifyJobDefinitionRequest struct {
@@ -32693,6 +32744,12 @@ type ModifyJobDefinitionRequest struct {
 
 	// <p>计算仓库 ID。仅目标 RunMode=WAREHOUSE 时可传（必填）；未传 RunMode 或目标为 JOB 时禁止传。</p>
 	WarehouseId *string `json:"WarehouseId,omitnil,omitempty" name:"WarehouseId"`
+
+	// <p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p>
+	JobSource *string `json:"JobSource,omitnil,omitempty" name:"JobSource"`
+
+	// <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+	SourceExtra *string `json:"SourceExtra,omitnil,omitempty" name:"SourceExtra"`
 }
 
 func (r *ModifyJobDefinitionRequest) ToJsonString() string {
@@ -32721,6 +32778,8 @@ func (r *ModifyJobDefinitionRequest) FromJsonString(s string) error {
 	delete(f, "EnvVars")
 	delete(f, "RunMode")
 	delete(f, "WarehouseId")
+	delete(f, "JobSource")
+	delete(f, "SourceExtra")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyJobDefinitionRequest has unknown keys!", "")
 	}
@@ -36198,7 +36257,7 @@ func (r *RerunBenchmarkTaskResponse) FromJsonString(s string) error {
 }
 
 type ResourceConf struct {
-	// 当为TCLake优化资源时，优化任务的并行度
+	// <p>当为TCLake优化资源时，优化任务的并行度</p>
 	Parallelism *int64 `json:"Parallelism,omitnil,omitempty" name:"Parallelism"`
 }
 
@@ -39898,6 +39957,8 @@ type TableBaseInfo struct {
 
 	// 智能数据治理配置项
 	// 注意：此字段可能返回 null，表示取不到有效值。
+	//
+	// Deprecated: SmartPolicy is deprecated.
 	SmartPolicy *SmartPolicy `json:"SmartPolicy,omitnil,omitempty" name:"SmartPolicy"`
 
 	// T-ICEBERG表的主键
@@ -39931,46 +39992,46 @@ type TableInfo struct {
 }
 
 type TableResponseInfo struct {
-	// 数据表基本信息。
+	// <p>数据表基本信息。</p>
 	TableBaseInfo *TableBaseInfo `json:"TableBaseInfo,omitnil,omitempty" name:"TableBaseInfo"`
 
-	// 数据表列信息。
+	// <p>数据表列信息。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Columns []*Column `json:"Columns,omitnil,omitempty" name:"Columns"`
 
-	// 数据表分块信息。
+	// <p>数据表分块信息。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Partitions []*Partition `json:"Partitions,omitnil,omitempty" name:"Partitions"`
 
-	// 数据存储路径。
+	// <p>数据存储路径。</p>
 	Location *string `json:"Location,omitnil,omitempty" name:"Location"`
 
-	// 数据表属性信息。
+	// <p>数据表属性信息。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Properties []*Property `json:"Properties,omitnil,omitempty" name:"Properties"`
 
-	// 数据表更新时间, 单位: ms。
+	// <p>数据表更新时间, 单位: ms。</p>
 	ModifiedTime *string `json:"ModifiedTime,omitnil,omitempty" name:"ModifiedTime"`
 
-	// 数据表创建时间,单位: ms。
+	// <p>数据表创建时间,单位: ms。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 数据格式。
+	// <p>数据格式。</p>
 	InputFormat *string `json:"InputFormat,omitnil,omitempty" name:"InputFormat"`
 
-	// 数据表存储大小（单位：Byte）
+	// <p>数据表存储大小（单位：Byte）</p>
 	StorageSize *int64 `json:"StorageSize,omitnil,omitempty" name:"StorageSize"`
 
-	// 数据表行数
+	// <p>数据表行数</p>
 	RecordCount *int64 `json:"RecordCount,omitnil,omitempty" name:"RecordCount"`
 
-	// xxxx
+	// <p>xxxx</p>
 	MapMaterializedViewName *string `json:"MapMaterializedViewName,omitnil,omitempty" name:"MapMaterializedViewName"`
 
-	// 访问热点
+	// <p>访问热点</p>
 	HeatValue *int64 `json:"HeatValue,omitnil,omitempty" name:"HeatValue"`
 
-	// InputFormat的缩写
+	// <p>InputFormat的缩写</p>
 	InputFormatShort *string `json:"InputFormatShort,omitnil,omitempty" name:"InputFormatShort"`
 }
 

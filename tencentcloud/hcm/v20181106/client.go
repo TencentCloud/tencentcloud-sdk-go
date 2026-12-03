@@ -65,6 +65,10 @@ func NewEvaluationResponse() (response *EvaluationResponse) {
 }
 
 // Evaluation
+// 产品规划
+//
+// 
+//
 // 速算题目批改接口，根据用户上传的图片或图片的URL识别图片中的数学算式，进而给出算式的正确性评估。
 //
 // 可能返回的错误码:
@@ -88,6 +92,10 @@ func (c *Client) Evaluation(request *EvaluationRequest) (response *EvaluationRes
 }
 
 // Evaluation
+// 产品规划
+//
+// 
+//
 // 速算题目批改接口，根据用户上传的图片或图片的URL识别图片中的数学算式，进而给出算式的正确性评估。
 //
 // 可能返回的错误码:

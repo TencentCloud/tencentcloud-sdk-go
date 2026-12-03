@@ -2088,6 +2088,12 @@ type DescribeDBInstanceDetailResponseParams struct {
 	// <p>字符集的排序规则</p>
 	Collation *string `json:"Collation,omitnil,omitempty" name:"Collation"`
 
+	// <p>过期时间</p>
+	OfflineTime *string `json:"OfflineTime,omitnil,omitempty" name:"OfflineTime"`
+
+	// <p>全部 hybrid 节点磁盘购买规格之和，单位 GB；等于 Disk × StorageNodeNum</p><p>单位：GB</p>
+	InstanceTotalDisk *int64 `json:"InstanceTotalDisk,omitnil,omitempty" name:"InstanceTotalDisk"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -3459,6 +3465,78 @@ func (r *DescribeMaintenanceWindowResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribePasswordComplexityRequestParams struct {
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribePasswordComplexityRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribePasswordComplexityRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePasswordComplexityRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePasswordComplexityRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePasswordComplexityResponseParams struct {
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>是否开启密码复杂度</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>大写和小写字符的最小长度</p>
+	MixedCaseCount *uint64 `json:"MixedCaseCount,omitnil,omitempty" name:"MixedCaseCount"`
+
+	// <p>数字字符的最小长度</p>
+	NumberCount *uint64 `json:"NumberCount,omitnil,omitempty" name:"NumberCount"`
+
+	// <p>特殊字符的最小长度</p>
+	SpecialCharCount *uint64 `json:"SpecialCharCount,omitnil,omitempty" name:"SpecialCharCount"`
+
+	// <p>密码的最小长度</p>
+	Length *uint64 `json:"Length,omitnil,omitempty" name:"Length"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePasswordComplexityResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePasswordComplexityResponseParams `json:"Response"`
+}
+
+func (r *DescribePasswordComplexityResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePasswordComplexityResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeSaleInfoRequestParams struct {
 	// <p>灾备主实例地域</p>
 	SrcRegion *string `json:"SrcRegion,omitnil,omitempty" name:"SrcRegion"`
@@ -4089,6 +4167,9 @@ type ExpandInstanceRequestParams struct {
 
 	// <p>全能型副本数，取值范围包括1-3</p>
 	FullReplications *int64 `json:"FullReplications,omitnil,omitempty" name:"FullReplications"`
+
+	// <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+	WaitSwitch *int64 `json:"WaitSwitch,omitnil,omitempty" name:"WaitSwitch"`
 }
 
 type ExpandInstanceRequest struct {
@@ -4111,6 +4192,9 @@ type ExpandInstanceRequest struct {
 
 	// <p>全能型副本数，取值范围包括1-3</p>
 	FullReplications *int64 `json:"FullReplications,omitnil,omitempty" name:"FullReplications"`
+
+	// <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+	WaitSwitch *int64 `json:"WaitSwitch,omitnil,omitempty" name:"WaitSwitch"`
 }
 
 func (r *ExpandInstanceRequest) ToJsonString() string {
@@ -4131,6 +4215,7 @@ func (r *ExpandInstanceRequest) FromJsonString(s string) error {
 	delete(f, "AZMode")
 	delete(f, "PrimaryAZ")
 	delete(f, "FullReplications")
+	delete(f, "WaitSwitch")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ExpandInstanceRequest has unknown keys!", "")
 	}
@@ -4814,6 +4899,9 @@ type ModifyDBInstanceRequestParams struct {
 
 	// <p>全功能型副本数，取值范围1-3</p>
 	FullReplications *int64 `json:"FullReplications,omitnil,omitempty" name:"FullReplications"`
+
+	// <p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p>
+	WaitSwitch *int64 `json:"WaitSwitch,omitnil,omitempty" name:"WaitSwitch"`
 }
 
 type ModifyDBInstanceRequest struct {
@@ -4854,6 +4942,9 @@ type ModifyDBInstanceRequest struct {
 
 	// <p>全功能型副本数，取值范围1-3</p>
 	FullReplications *int64 `json:"FullReplications,omitnil,omitempty" name:"FullReplications"`
+
+	// <p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p>
+	WaitSwitch *int64 `json:"WaitSwitch,omitnil,omitempty" name:"WaitSwitch"`
 }
 
 func (r *ModifyDBInstanceRequest) ToJsonString() string {
@@ -4880,6 +4971,7 @@ func (r *ModifyDBInstanceRequest) FromJsonString(s string) error {
 	delete(f, "AZMode")
 	delete(f, "PrimaryAZ")
 	delete(f, "FullReplications")
+	delete(f, "WaitSwitch")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyDBInstanceRequest has unknown keys!", "")
 	}
@@ -5385,38 +5477,38 @@ func (r *ModifyInstanceNameResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyInstanceNetworkRequestParams struct {
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 希望转到的VPC网络的VpcId
+	// <p>希望转到的VPC网络的VpcId</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 希望转到的VPC网络的子网ID
+	// <p>希望转到的VPC网络的子网ID</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。
+	// <p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p>
 	VipReleaseDelay *uint64 `json:"VipReleaseDelay,omitnil,omitempty" name:"VipReleaseDelay"`
 
-	// 指定vip变更，不填表示随机vip
+	// <p>指定vip变更，不填表示随机vip</p>
 	Vip *string `json:"Vip,omitnil,omitempty" name:"Vip"`
 }
 
 type ModifyInstanceNetworkRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 希望转到的VPC网络的VpcId
+	// <p>希望转到的VPC网络的VpcId</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 希望转到的VPC网络的子网ID
+	// <p>希望转到的VPC网络的子网ID</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。
+	// <p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p>
 	VipReleaseDelay *uint64 `json:"VipReleaseDelay,omitnil,omitempty" name:"VipReleaseDelay"`
 
-	// 指定vip变更，不填表示随机vip
+	// <p>指定vip变更，不填表示随机vip</p>
 	Vip *string `json:"Vip,omitnil,omitempty" name:"Vip"`
 }
 
@@ -5445,6 +5537,9 @@ func (r *ModifyInstanceNetworkRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyInstanceNetworkResponseParams struct {
+	// <p>异步任务id</p>
+	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -5615,6 +5710,98 @@ func (r *ModifyMaintenanceWindowResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyMaintenanceWindowResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPasswordComplexityRequestParams struct {
+	// <p>实例名</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>是否开启密码复杂度</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>大写和小写字符最小个数</p><p>取值范围：[1, 16]</p>
+	MixedCaseCount *uint64 `json:"MixedCaseCount,omitnil,omitempty" name:"MixedCaseCount"`
+
+	// <p>数字字符最小长度</p><p>取值范围：[1, 16]</p>
+	NumberCount *uint64 `json:"NumberCount,omitnil,omitempty" name:"NumberCount"`
+
+	// <p>特殊字符最小长度</p><p>取值范围：[1, 16]</p>
+	SpecialCharCount *uint64 `json:"SpecialCharCount,omitnil,omitempty" name:"SpecialCharCount"`
+
+	// <p>密码最小长度</p><p>取值范围：[8, 64]</p>
+	Length *uint64 `json:"Length,omitnil,omitempty" name:"Length"`
+}
+
+type ModifyPasswordComplexityRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>实例名</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>是否开启密码复杂度</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>大写和小写字符最小个数</p><p>取值范围：[1, 16]</p>
+	MixedCaseCount *uint64 `json:"MixedCaseCount,omitnil,omitempty" name:"MixedCaseCount"`
+
+	// <p>数字字符最小长度</p><p>取值范围：[1, 16]</p>
+	NumberCount *uint64 `json:"NumberCount,omitnil,omitempty" name:"NumberCount"`
+
+	// <p>特殊字符最小长度</p><p>取值范围：[1, 16]</p>
+	SpecialCharCount *uint64 `json:"SpecialCharCount,omitnil,omitempty" name:"SpecialCharCount"`
+
+	// <p>密码最小长度</p><p>取值范围：[8, 64]</p>
+	Length *uint64 `json:"Length,omitnil,omitempty" name:"Length"`
+}
+
+func (r *ModifyPasswordComplexityRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPasswordComplexityRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "InstanceId")
+	delete(f, "Enable")
+	delete(f, "MixedCaseCount")
+	delete(f, "NumberCount")
+	delete(f, "SpecialCharCount")
+	delete(f, "Length")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyPasswordComplexityRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPasswordComplexityResponseParams struct {
+	// <p>任务id</p>
+	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyPasswordComplexityResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyPasswordComplexityResponseParams `json:"Response"`
+}
+
+func (r *ModifyPasswordComplexityResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPasswordComplexityResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -6288,6 +6475,9 @@ type UpgradeInstanceRequestParams struct {
 
 	// <p>磁盘类型，需要修改磁盘类型时传</p>
 	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+	WaitSwitch *int64 `json:"WaitSwitch,omitnil,omitempty" name:"WaitSwitch"`
 }
 
 type UpgradeInstanceRequest struct {
@@ -6310,6 +6500,9 @@ type UpgradeInstanceRequest struct {
 
 	// <p>磁盘类型，需要修改磁盘类型时传</p>
 	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+	WaitSwitch *int64 `json:"WaitSwitch,omitnil,omitempty" name:"WaitSwitch"`
 }
 
 func (r *UpgradeInstanceRequest) ToJsonString() string {
@@ -6330,6 +6523,7 @@ func (r *UpgradeInstanceRequest) FromJsonString(s string) error {
 	delete(f, "StorageNodeCpu")
 	delete(f, "StorageNodeMem")
 	delete(f, "StorageType")
+	delete(f, "WaitSwitch")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpgradeInstanceRequest has unknown keys!", "")
 	}

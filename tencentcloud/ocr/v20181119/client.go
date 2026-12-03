@@ -4525,6 +4525,94 @@ func (c *Client) QueryEnterpriseBasicInfoWithContext(ctx context.Context, reques
     return
 }
 
+func NewQuestionAnswerAgentRequest() (request *QuestionAnswerAgentRequest) {
+    request = &QuestionAnswerAgentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ocr", APIVersion, "QuestionAnswerAgent")
+    
+    
+    return
+}
+
+func NewQuestionAnswerAgentResponse() (response *QuestionAnswerAgentResponse) {
+    response = &QuestionAnswerAgentResponse{} 
+    return
+
+}
+
+// QuestionAnswerAgent
+// 拍照答疑Agent。
+//
+// 
+//
+// 对拍摄的题目图片进行切边增强、切题与逐题批改，以流式方式实时返回题目布局、每道题的批改结论、正确答案与解析，适用于 AI 助手、教育类应用、智能硬件等拍题答疑场景。
+//
+// 
+//
+// 返回说明：
+//
+// - 响应以 text/event-stream 格式流式返回。每个事件为一行“data: ”后接一个 JSON 对象，事件之间以空行分隔，流结束时返回“data: [DONE]”。
+//
+// - 每个事件均包含 EventType、EventIndex、RequestId、Timestamp 公共字段，其余字段按事件类型返回，详见各出参说明。
+//
+// - GradingItem 事件的到达顺序不保证与题目顺序一致，请按 Index 写入对应位置。
+//
+// - 以 Complete 事件中的 QuestionInfo 为最终结果，其中题目会覆盖 GradingItem 事件中 Index 相同的题目。
+//
+// - 图片中未检测到题目时返回 Error 事件，Code 为 FailedOperation.QuestionNotFound。
+//
+// - 发生不可恢复错误时返回 Error 事件；参数错误等在返回任何事件前发现的错误，按标准错误格式返回。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_UNKNOWERROR = "FailedOperation.UnKnowError"
+func (c *Client) QuestionAnswerAgent(request *QuestionAnswerAgentRequest) (response *QuestionAnswerAgentResponse, err error) {
+    return c.QuestionAnswerAgentWithContext(context.Background(), request)
+}
+
+// QuestionAnswerAgent
+// 拍照答疑Agent。
+//
+// 
+//
+// 对拍摄的题目图片进行切边增强、切题与逐题批改，以流式方式实时返回题目布局、每道题的批改结论、正确答案与解析，适用于 AI 助手、教育类应用、智能硬件等拍题答疑场景。
+//
+// 
+//
+// 返回说明：
+//
+// - 响应以 text/event-stream 格式流式返回。每个事件为一行“data: ”后接一个 JSON 对象，事件之间以空行分隔，流结束时返回“data: [DONE]”。
+//
+// - 每个事件均包含 EventType、EventIndex、RequestId、Timestamp 公共字段，其余字段按事件类型返回，详见各出参说明。
+//
+// - GradingItem 事件的到达顺序不保证与题目顺序一致，请按 Index 写入对应位置。
+//
+// - 以 Complete 事件中的 QuestionInfo 为最终结果，其中题目会覆盖 GradingItem 事件中 Index 相同的题目。
+//
+// - 图片中未检测到题目时返回 Error 事件，Code 为 FailedOperation.QuestionNotFound。
+//
+// - 发生不可恢复错误时返回 Error 事件；参数错误等在返回任何事件前发现的错误，按标准错误格式返回。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_UNKNOWERROR = "FailedOperation.UnKnowError"
+func (c *Client) QuestionAnswerAgentWithContext(ctx context.Context, request *QuestionAnswerAgentRequest) (response *QuestionAnswerAgentResponse, err error) {
+    if request == nil {
+        request = NewQuestionAnswerAgentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ocr", APIVersion, "QuestionAnswerAgent")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("QuestionAnswerAgent require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewQuestionAnswerAgentResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewQuestionOCRRequest() (request *QuestionOCRRequest) {
     request = &QuestionOCRRequest{
         BaseRequest: &tchttp.BaseRequest{},

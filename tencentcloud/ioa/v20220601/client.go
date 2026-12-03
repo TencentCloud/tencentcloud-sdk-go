@@ -741,6 +741,62 @@ func (c *Client) DeleteAccountGroupResourcesWithContext(ctx context.Context, req
     return
 }
 
+func NewDeleteBusinessResourceRequest() (request *DeleteBusinessResourceRequest) {
+    request = &DeleteBusinessResourceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ioa", APIVersion, "DeleteBusinessResource")
+    
+    
+    return
+}
+
+func NewDeleteBusinessResourceResponse() (response *DeleteBusinessResourceResponse) {
+    response = &DeleteBusinessResourceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteBusinessResource
+// 删除对应的业务资源，会进行权限校验,私有化调用path为：capi/GatewayResource/DeleteBusinessResource
+//
+// 可能返回的错误码:
+//  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
+//  INVALIDPARAMETER_REQUESTPARAM = "InvalidParameter.RequestParam"
+//  RESOURCENOTFOUND_NORESOURCEDATA = "ResourceNotFound.NoResourceData"
+//  UNAUTHORIZEDOPERATION_NORESOURCEPERMISSIONS = "UnauthorizedOperation.NoResourcePermissions"
+func (c *Client) DeleteBusinessResource(request *DeleteBusinessResourceRequest) (response *DeleteBusinessResourceResponse, err error) {
+    return c.DeleteBusinessResourceWithContext(context.Background(), request)
+}
+
+// DeleteBusinessResource
+// 删除对应的业务资源，会进行权限校验,私有化调用path为：capi/GatewayResource/DeleteBusinessResource
+//
+// 可能返回的错误码:
+//  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
+//  INVALIDPARAMETER_REQUESTPARAM = "InvalidParameter.RequestParam"
+//  RESOURCENOTFOUND_NORESOURCEDATA = "ResourceNotFound.NoResourceData"
+//  UNAUTHORIZEDOPERATION_NORESOURCEPERMISSIONS = "UnauthorizedOperation.NoResourcePermissions"
+func (c *Client) DeleteBusinessResourceWithContext(ctx context.Context, request *DeleteBusinessResourceRequest) (response *DeleteBusinessResourceResponse, err error) {
+    if request == nil {
+        request = NewDeleteBusinessResourceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ioa", APIVersion, "DeleteBusinessResource")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteBusinessResource require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteBusinessResourceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteDeliveryServerRequest() (request *DeleteDeliveryServerRequest) {
     request = &DeleteDeliveryServerRequest{
         BaseRequest: &tchttp.BaseRequest{},

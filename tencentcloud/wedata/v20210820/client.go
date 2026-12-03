@@ -10379,6 +10379,56 @@ func (c *Client) DescribeTableMetasWithContext(ctx context.Context, request *Des
     return
 }
 
+func NewDescribeTableMetasWithoutColumnRequest() (request *DescribeTableMetasWithoutColumnRequest) {
+    request = &DescribeTableMetasWithoutColumnRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("wedata", APIVersion, "DescribeTableMetasWithoutColumn")
+    
+    
+    return
+}
+
+func NewDescribeTableMetasWithoutColumnResponse() (response *DescribeTableMetasWithoutColumnResponse) {
+    response = &DescribeTableMetasWithoutColumnResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeTableMetasWithoutColumn
+// 获取不带字段信息的表元数据list
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeTableMetasWithoutColumn(request *DescribeTableMetasWithoutColumnRequest) (response *DescribeTableMetasWithoutColumnResponse, err error) {
+    return c.DescribeTableMetasWithoutColumnWithContext(context.Background(), request)
+}
+
+// DescribeTableMetasWithoutColumn
+// 获取不带字段信息的表元数据list
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribeTableMetasWithoutColumnWithContext(ctx context.Context, request *DescribeTableMetasWithoutColumnRequest) (response *DescribeTableMetasWithoutColumnResponse, err error) {
+    if request == nil {
+        request = NewDescribeTableMetasWithoutColumnRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "wedata", APIVersion, "DescribeTableMetasWithoutColumn")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeTableMetasWithoutColumn require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeTableMetasWithoutColumnResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeTablePartitionsRequest() (request *DescribeTablePartitionsRequest) {
     request = &DescribeTablePartitionsRequest{
         BaseRequest: &tchttp.BaseRequest{},

@@ -263,6 +263,7 @@ func NewCreateDBInstancesResponse() (response *CreateDBInstancesResponse) {
 //  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
 //  FAILEDOPERATION_CREATEFLOWERROR = "FailedOperation.CreateFlowError"
 //  FAILEDOPERATION_DBCREATEINSTANCEERROR = "FailedOperation.DBCreateInstanceError"
+//  FAILEDOPERATION_TDEKMSSERVICESTATUSUNAVAILABLEERROR = "FailedOperation.TDEKmsServiceStatusUnavailableError"
 //  INVALIDPARAMETER_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameter.PasswordComplexityParamError"
 //  INVALIDPARAMETERVALUE_CHECKDISKERROR = "InvalidParameterValue.CheckDiskError"
 //  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
@@ -276,6 +277,9 @@ func NewCreateDBInstancesResponse() (response *CreateDBInstancesResponse) {
 //  LIMITEXCEEDED_OUTOFINSTANCECNTLIMITERROR = "LimitExceeded.OutOfInstanceCntLimitError"
 //  LIMITEXCEEDED_OUTOFNODEREPLICASLIMITERROR = "LimitExceeded.OutOfNodeReplicasLimitError"
 //  LIMITEXCEEDED_OUTOFSPECLIMITERROR = "LimitExceeded.OutOfSpecLimitError"
+//  OPERATIONDENIED_TDEKMSSERVICEARREARSERROR = "OperationDenied.TDEKmsServiceArrearsError"
+//  OPERATIONDENIED_TDEKMSSERVICENOTENABLEDERROR = "OperationDenied.TDEKmsServiceNotEnabledError"
+//  OPERATIONDENIED_TDEKMSSERVICERELEASEDERROR = "OperationDenied.TDEKmsServiceReleasedError"
 func (c *Client) CreateDBInstances(request *CreateDBInstancesRequest) (response *CreateDBInstancesResponse, err error) {
     return c.CreateDBInstancesWithContext(context.Background(), request)
 }
@@ -291,6 +295,7 @@ func (c *Client) CreateDBInstances(request *CreateDBInstancesRequest) (response 
 //  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
 //  FAILEDOPERATION_CREATEFLOWERROR = "FailedOperation.CreateFlowError"
 //  FAILEDOPERATION_DBCREATEINSTANCEERROR = "FailedOperation.DBCreateInstanceError"
+//  FAILEDOPERATION_TDEKMSSERVICESTATUSUNAVAILABLEERROR = "FailedOperation.TDEKmsServiceStatusUnavailableError"
 //  INVALIDPARAMETER_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameter.PasswordComplexityParamError"
 //  INVALIDPARAMETERVALUE_CHECKDISKERROR = "InvalidParameterValue.CheckDiskError"
 //  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
@@ -304,6 +309,9 @@ func (c *Client) CreateDBInstances(request *CreateDBInstancesRequest) (response 
 //  LIMITEXCEEDED_OUTOFINSTANCECNTLIMITERROR = "LimitExceeded.OutOfInstanceCntLimitError"
 //  LIMITEXCEEDED_OUTOFNODEREPLICASLIMITERROR = "LimitExceeded.OutOfNodeReplicasLimitError"
 //  LIMITEXCEEDED_OUTOFSPECLIMITERROR = "LimitExceeded.OutOfSpecLimitError"
+//  OPERATIONDENIED_TDEKMSSERVICEARREARSERROR = "OperationDenied.TDEKmsServiceArrearsError"
+//  OPERATIONDENIED_TDEKMSSERVICENOTENABLEDERROR = "OperationDenied.TDEKmsServiceNotEnabledError"
+//  OPERATIONDENIED_TDEKMSSERVICERELEASEDERROR = "OperationDenied.TDEKmsServiceReleasedError"
 func (c *Client) CreateDBInstancesWithContext(ctx context.Context, request *CreateDBInstancesRequest) (response *CreateDBInstancesResponse, err error) {
     if request == nil {
         request = NewCreateDBInstancesRequest()
@@ -570,11 +578,7 @@ func NewDeleteUsersResponse() (response *DeleteUsersResponse) {
 // 本接口（DeleteUsers）用于批量删除用户
 //
 // 可能返回的错误码:
-//  INTERNALERROR_DATABASEACCESSERROR = "InternalError.DatabaseAccessError"
-//  INTERNALERROR_ROUTERNOTFOUND = "InternalError.RouterNotFound"
-//  OPERATIONDENIED = "OperationDenied"
-//  OPERATIONDENIED_DELETERUNNINGBACKUPTASKERR = "OperationDenied.DeleteRunningBackupTaskErr"
-//  RESOURCENOTFOUND_BIZRESOURCENOTFOUNDERROR = "ResourceNotFound.BizResourceNotFoundError"
+//  OPERATIONDENIED_SYSTEMACCOUNTDELETIONDENIEDERROR = "OperationDenied.SystemAccountDeletionDeniedError"
 func (c *Client) DeleteUsers(request *DeleteUsersRequest) (response *DeleteUsersResponse, err error) {
     return c.DeleteUsersWithContext(context.Background(), request)
 }
@@ -583,11 +587,7 @@ func (c *Client) DeleteUsers(request *DeleteUsersRequest) (response *DeleteUsers
 // 本接口（DeleteUsers）用于批量删除用户
 //
 // 可能返回的错误码:
-//  INTERNALERROR_DATABASEACCESSERROR = "InternalError.DatabaseAccessError"
-//  INTERNALERROR_ROUTERNOTFOUND = "InternalError.RouterNotFound"
-//  OPERATIONDENIED = "OperationDenied"
-//  OPERATIONDENIED_DELETERUNNINGBACKUPTASKERR = "OperationDenied.DeleteRunningBackupTaskErr"
-//  RESOURCENOTFOUND_BIZRESOURCENOTFOUNDERROR = "ResourceNotFound.BizResourceNotFoundError"
+//  OPERATIONDENIED_SYSTEMACCOUNTDELETIONDENIEDERROR = "OperationDenied.SystemAccountDeletionDeniedError"
 func (c *Client) DeleteUsersWithContext(ctx context.Context, request *DeleteUsersRequest) (response *DeleteUsersResponse, err error) {
     if request == nil {
         request = NewDeleteUsersRequest()
@@ -628,11 +628,7 @@ func NewDescribeDBCharsetsResponse() (response *DescribeDBCharsetsResponse) {
 // 本接口（DescribeDBCharsets）提供查询支持字符集功能
 //
 // 可能返回的错误码:
-//  INTERNALERROR_DATABASEACCESSERROR = "InternalError.DatabaseAccessError"
-//  INTERNALERROR_ROUTERNOTFOUND = "InternalError.RouterNotFound"
-//  OPERATIONDENIED = "OperationDenied"
-//  OPERATIONDENIED_DELETERUNNINGBACKUPTASKERR = "OperationDenied.DeleteRunningBackupTaskErr"
-//  RESOURCENOTFOUND_BIZRESOURCENOTFOUNDERROR = "ResourceNotFound.BizResourceNotFoundError"
+//  OPERATIONDENIED_SYSTEMACCOUNTDELETIONDENIEDERROR = "OperationDenied.SystemAccountDeletionDeniedError"
 func (c *Client) DescribeDBCharsets(request *DescribeDBCharsetsRequest) (response *DescribeDBCharsetsResponse, err error) {
     return c.DescribeDBCharsetsWithContext(context.Background(), request)
 }
@@ -641,11 +637,7 @@ func (c *Client) DescribeDBCharsets(request *DescribeDBCharsetsRequest) (respons
 // 本接口（DescribeDBCharsets）提供查询支持字符集功能
 //
 // 可能返回的错误码:
-//  INTERNALERROR_DATABASEACCESSERROR = "InternalError.DatabaseAccessError"
-//  INTERNALERROR_ROUTERNOTFOUND = "InternalError.RouterNotFound"
-//  OPERATIONDENIED = "OperationDenied"
-//  OPERATIONDENIED_DELETERUNNINGBACKUPTASKERR = "OperationDenied.DeleteRunningBackupTaskErr"
-//  RESOURCENOTFOUND_BIZRESOURCENOTFOUNDERROR = "ResourceNotFound.BizResourceNotFoundError"
+//  OPERATIONDENIED_SYSTEMACCOUNTDELETIONDENIEDERROR = "OperationDenied.SystemAccountDeletionDeniedError"
 func (c *Client) DescribeDBCharsetsWithContext(ctx context.Context, request *DescribeDBCharsetsRequest) (response *DescribeDBCharsetsResponse, err error) {
     if request == nil {
         request = NewDescribeDBCharsetsRequest()
@@ -686,11 +678,7 @@ func NewDescribeDBEnginesResponse() (response *DescribeDBEnginesResponse) {
 // 本接口（DescribeDBEngines）用于获取DB引擎版本列表
 //
 // 可能返回的错误码:
-//  INTERNALERROR_DATABASEACCESSERROR = "InternalError.DatabaseAccessError"
-//  INTERNALERROR_ROUTERNOTFOUND = "InternalError.RouterNotFound"
-//  OPERATIONDENIED = "OperationDenied"
-//  OPERATIONDENIED_DELETERUNNINGBACKUPTASKERR = "OperationDenied.DeleteRunningBackupTaskErr"
-//  RESOURCENOTFOUND_BIZRESOURCENOTFOUNDERROR = "ResourceNotFound.BizResourceNotFoundError"
+//  OPERATIONDENIED_SYSTEMACCOUNTDELETIONDENIEDERROR = "OperationDenied.SystemAccountDeletionDeniedError"
 func (c *Client) DescribeDBEngines(request *DescribeDBEnginesRequest) (response *DescribeDBEnginesResponse, err error) {
     return c.DescribeDBEnginesWithContext(context.Background(), request)
 }
@@ -699,11 +687,7 @@ func (c *Client) DescribeDBEngines(request *DescribeDBEnginesRequest) (response 
 // 本接口（DescribeDBEngines）用于获取DB引擎版本列表
 //
 // 可能返回的错误码:
-//  INTERNALERROR_DATABASEACCESSERROR = "InternalError.DatabaseAccessError"
-//  INTERNALERROR_ROUTERNOTFOUND = "InternalError.RouterNotFound"
-//  OPERATIONDENIED = "OperationDenied"
-//  OPERATIONDENIED_DELETERUNNINGBACKUPTASKERR = "OperationDenied.DeleteRunningBackupTaskErr"
-//  RESOURCENOTFOUND_BIZRESOURCENOTFOUNDERROR = "ResourceNotFound.BizResourceNotFoundError"
+//  OPERATIONDENIED_SYSTEMACCOUNTDELETIONDENIEDERROR = "OperationDenied.SystemAccountDeletionDeniedError"
 func (c *Client) DescribeDBEnginesWithContext(ctx context.Context, request *DescribeDBEnginesRequest) (response *DescribeDBEnginesResponse, err error) {
     if request == nil {
         request = NewDescribeDBEnginesRequest()
@@ -1741,6 +1725,64 @@ func (c *Client) DescribeMaintenanceWindowWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewDescribeMaintenanceWindowResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePasswordComplexityRequest() (request *DescribePasswordComplexityRequest) {
+    request = &DescribePasswordComplexityRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tdmysql", APIVersion, "DescribePasswordComplexity")
+    
+    
+    return
+}
+
+func NewDescribePasswordComplexityResponse() (response *DescribePasswordComplexityResponse) {
+    response = &DescribePasswordComplexityResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePasswordComplexity
+// 查询实例的密码复杂度
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
+//  FAILEDOPERATION_DBQUERYINSTANCEERROR = "FailedOperation.DBQueryInstanceError"
+//  FAILEDOPERATION_HYBRIDQUERYUNAVAILABLEERROR = "FailedOperation.HybridQueryUnavailableError"
+//  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
+//  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
+func (c *Client) DescribePasswordComplexity(request *DescribePasswordComplexityRequest) (response *DescribePasswordComplexityResponse, err error) {
+    return c.DescribePasswordComplexityWithContext(context.Background(), request)
+}
+
+// DescribePasswordComplexity
+// 查询实例的密码复杂度
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
+//  FAILEDOPERATION_DBQUERYINSTANCEERROR = "FailedOperation.DBQueryInstanceError"
+//  FAILEDOPERATION_HYBRIDQUERYUNAVAILABLEERROR = "FailedOperation.HybridQueryUnavailableError"
+//  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
+//  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
+func (c *Client) DescribePasswordComplexityWithContext(ctx context.Context, request *DescribePasswordComplexityRequest) (response *DescribePasswordComplexityResponse, err error) {
+    if request == nil {
+        request = NewDescribePasswordComplexityRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tdmysql", APIVersion, "DescribePasswordComplexity")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePasswordComplexity require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePasswordComplexityResponse()
     err = c.Send(request, response)
     return
 }
@@ -2878,6 +2920,7 @@ func NewModifyInstanceNetworkResponse() (response *ModifyInstanceNetworkResponse
 //  INTERNALERROR_GETSUBNETFAILED = "InternalError.GetSubnetFailed"
 //  INTERNALERROR_GETVPCFAILED = "InternalError.GetVpcFailed"
 //  INTERNALERROR_VPCOPERATIONFAILED = "InternalError.VpcOperationFailed"
+//  INVALIDPARAMETER_GETNETWORKINFOERROR = "InvalidParameter.GetNetworkInfoError"
 //  INVALIDPARAMETER_INSTANCENOTFOUND = "InvalidParameter.InstanceNotFound"
 //  INVALIDPARAMETER_SUBNETUNAVAILABLE = "InvalidParameter.SubnetUnavailable"
 //  INVALIDPARAMETER_VIPNOTINSUBNET = "InvalidParameter.VipNotInSubnet"
@@ -2901,6 +2944,7 @@ func (c *Client) ModifyInstanceNetwork(request *ModifyInstanceNetworkRequest) (r
 //  INTERNALERROR_GETSUBNETFAILED = "InternalError.GetSubnetFailed"
 //  INTERNALERROR_GETVPCFAILED = "InternalError.GetVpcFailed"
 //  INTERNALERROR_VPCOPERATIONFAILED = "InternalError.VpcOperationFailed"
+//  INVALIDPARAMETER_GETNETWORKINFOERROR = "InvalidParameter.GetNetworkInfoError"
 //  INVALIDPARAMETER_INSTANCENOTFOUND = "InvalidParameter.InstanceNotFound"
 //  INVALIDPARAMETER_SUBNETUNAVAILABLE = "InvalidParameter.SubnetUnavailable"
 //  INVALIDPARAMETER_VIPNOTINSUBNET = "InvalidParameter.VipNotInSubnet"
@@ -3027,6 +3071,72 @@ func (c *Client) ModifyMaintenanceWindowWithContext(ctx context.Context, request
     request.SetContext(ctx)
     
     response = NewModifyMaintenanceWindowResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyPasswordComplexityRequest() (request *ModifyPasswordComplexityRequest) {
+    request = &ModifyPasswordComplexityRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tdmysql", APIVersion, "ModifyPasswordComplexity")
+    
+    
+    return
+}
+
+func NewModifyPasswordComplexityResponse() (response *ModifyPasswordComplexityResponse) {
+    response = &ModifyPasswordComplexityResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyPasswordComplexity
+// 修改密码复杂度
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
+//  FAILEDOPERATION_DBQUERYINSTANCEERROR = "FailedOperation.DBQueryInstanceError"
+//  FAILEDOPERATION_DBUPDATEINSTANCEERROR = "FailedOperation.DBUpdateInstanceError"
+//  FAILEDOPERATION_HYBRIDQUERYUNAVAILABLEERROR = "FailedOperation.HybridQueryUnavailableError"
+//  FAILEDOPERATION_PASSWORDCOMPLEXITYPERSISTERROR = "FailedOperation.PasswordComplexityPersistError"
+//  INVALIDPARAMETER_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameter.PasswordComplexityParamError"
+//  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
+//  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
+//  OPERATIONDENIED_PASSWORDCOMPLEXITYUPDATINGERROR = "OperationDenied.PasswordComplexityUpdatingError"
+func (c *Client) ModifyPasswordComplexity(request *ModifyPasswordComplexityRequest) (response *ModifyPasswordComplexityResponse, err error) {
+    return c.ModifyPasswordComplexityWithContext(context.Background(), request)
+}
+
+// ModifyPasswordComplexity
+// 修改密码复杂度
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
+//  FAILEDOPERATION_DBQUERYINSTANCEERROR = "FailedOperation.DBQueryInstanceError"
+//  FAILEDOPERATION_DBUPDATEINSTANCEERROR = "FailedOperation.DBUpdateInstanceError"
+//  FAILEDOPERATION_HYBRIDQUERYUNAVAILABLEERROR = "FailedOperation.HybridQueryUnavailableError"
+//  FAILEDOPERATION_PASSWORDCOMPLEXITYPERSISTERROR = "FailedOperation.PasswordComplexityPersistError"
+//  INVALIDPARAMETER_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameter.PasswordComplexityParamError"
+//  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
+//  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
+//  OPERATIONDENIED_PASSWORDCOMPLEXITYUPDATINGERROR = "OperationDenied.PasswordComplexityUpdatingError"
+func (c *Client) ModifyPasswordComplexityWithContext(ctx context.Context, request *ModifyPasswordComplexityRequest) (response *ModifyPasswordComplexityResponse, err error) {
+    if request == nil {
+        request = NewModifyPasswordComplexityRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tdmysql", APIVersion, "ModifyPasswordComplexity")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyPasswordComplexity require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyPasswordComplexityResponse()
     err = c.Send(request, response)
     return
 }

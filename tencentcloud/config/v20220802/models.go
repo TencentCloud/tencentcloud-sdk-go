@@ -1017,6 +1017,12 @@ type CompliancePackRuleForManage struct {
 
 	// <p>资源类型</p>
 	ResourceTypes []*string `json:"ResourceTypes,omitnil,omitempty" name:"ResourceTypes"`
+
+	// <p>描述英文字段</p>
+	DescriptionEn *string `json:"DescriptionEn,omitnil,omitempty" name:"DescriptionEn"`
+
+	// <p>规则名称英文字段</p>
+	RuleNameEn *string `json:"RuleNameEn,omitnil,omitempty" name:"RuleNameEn"`
 }
 
 type CompliancePackRules struct {
@@ -1064,21 +1070,30 @@ type ConfigCompliancePack struct {
 }
 
 type ConfigResource struct {
-	// 产品
+	// <p>产品</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
 
-	// 产品名
+	// <p>产品名</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ProductName *string `json:"ProductName,omitnil,omitempty" name:"ProductName"`
 
-	// 资源类型
+	// <p>资源类型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// 资源类型名
+	// <p>资源类型名</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ResourceTypeName *string `json:"ResourceTypeName,omitnil,omitempty" name:"ResourceTypeName"`
+
+	// <p>跳转链接</p>
+	LinkUrl *string `json:"LinkUrl,omitnil,omitempty" name:"LinkUrl"`
+
+	// <p>资源类型英文字段</p>
+	ResourceTypeNameEn *string `json:"ResourceTypeNameEn,omitnil,omitempty" name:"ResourceTypeNameEn"`
+
+	// <p>产品名称英文字段</p>
+	ProductNameEn *string `json:"ProductNameEn,omitnil,omitempty" name:"ProductNameEn"`
 }
 
 type ConfigRule struct {
@@ -2631,6 +2646,12 @@ type DescribeSystemCompliancePackResponseParams struct {
 
 	// <p>合规包规则列表</p>
 	ConfigRules []*CompliancePackRuleForManage `json:"ConfigRules,omitnil,omitempty" name:"ConfigRules"`
+
+	// <p>合规包名称英文字段</p>
+	CompliancePackNameEn *string `json:"CompliancePackNameEn,omitnil,omitempty" name:"CompliancePackNameEn"`
+
+	// <p>描述英文字段</p>
+	DescriptionEn *string `json:"DescriptionEn,omitnil,omitempty" name:"DescriptionEn"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -4944,24 +4965,29 @@ func (r *StartRemediationResponse) FromJsonString(s string) error {
 }
 
 type SystemCompliancePack struct {
-	// 合规包ID
+	// <p>合规包ID</p>
 	CompliancePackId *string `json:"CompliancePackId,omitnil,omitempty" name:"CompliancePackId"`
 
-	// 名称
+	// <p>名称</p>
 	CompliancePackName *string `json:"CompliancePackName,omitnil,omitempty" name:"CompliancePackName"`
 
-	// 描述
+	// <p>描述</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 合规包风险等级1：高风险。
-	// 2：中风险。
-	// 3：低风险。
+	// <p>合规包风险等级1：高风险。<br>2：中风险。<br>3：低风险。</p>
 	RiskLevel *uint64 `json:"RiskLevel,omitnil,omitempty" name:"RiskLevel"`
 
-	// 合规包规则信息
+	// <p>合规包规则信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ConfigRules []*CompliancePackRuleForManage `json:"ConfigRules,omitnil,omitempty" name:"ConfigRules"`
+
+	// <p>合规包英文字段</p>
+	CompliancePackNameEn *string `json:"CompliancePackNameEn,omitnil,omitempty" name:"CompliancePackNameEn"`
+
+	// <p>描述英文字段</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DescriptionEn *string `json:"DescriptionEn,omitnil,omitempty" name:"DescriptionEn"`
 }
 
 type SystemConfigRule struct {
@@ -5019,6 +5045,15 @@ type SystemConfigRule struct {
 
 	// <p>规则类型</p>
 	IdentifierType *string `json:"IdentifierType,omitnil,omitempty" name:"IdentifierType"`
+
+	// <p>规则名称英文字段</p>
+	RuleNameEn *string `json:"RuleNameEn,omitnil,omitempty" name:"RuleNameEn"`
+
+	// <p>标签英文字段</p>
+	LabelEn []*string `json:"LabelEn,omitnil,omitempty" name:"LabelEn"`
+
+	// <p>描述英文字段</p>
+	DescriptionEn *string `json:"DescriptionEn,omitnil,omitempty" name:"DescriptionEn"`
 }
 
 type Tag struct {
@@ -6105,23 +6140,29 @@ func (r *UpdateRemediationResponse) FromJsonString(s string) error {
 }
 
 type UserConfigResource struct {
-	// 产品
+	// <p>产品</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
 
-	// 产品名
+	// <p>产品名</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ProductName *string `json:"ProductName,omitnil,omitempty" name:"ProductName"`
 
-	// 资源类型
+	// <p>资源类型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// 资源类型名
+	// <p>资源类型名</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ResourceTypeName *string `json:"ResourceTypeName,omitnil,omitempty" name:"ResourceTypeName"`
 
-	// 更新时间
+	// <p>更新时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>资源类型英文字段</p>
+	ResourceTypeNameEn *string `json:"ResourceTypeNameEn,omitnil,omitempty" name:"ResourceTypeNameEn"`
+
+	// <p>产品名称英文字段</p>
+	ProductNameEn *string `json:"ProductNameEn,omitnil,omitempty" name:"ProductNameEn"`
 }

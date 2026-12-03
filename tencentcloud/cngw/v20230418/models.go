@@ -92,6 +92,33 @@ type AIGWChangeSummary struct {
 	Compatible *uint64 `json:"Compatible,omitnil,omitempty" name:"Compatible"`
 }
 
+type AIGWCommonResult struct {
+	// <p>是否成功</p>
+	Success *bool `json:"Success,omitnil,omitempty" name:"Success"`
+}
+
+type AIGWConsumerGroupAIQuotaAllocationResult struct {
+	// <p>下级分支有效组织配额及本组全部直属成员的已启用配额配置合计。自定义和同步组织均不按 IsPrimary 筛选；按各分支第一层有效预算边界累计，中间节点无有效配额时继续向下展开，同一资源规则只计一次。不包含本组自身规则，不是实际用量。</p>
+	AllocatedQuota *int64 `json:"AllocatedQuota,omitnil,omitempty" name:"AllocatedQuota"`
+
+	// <p>建议可配置总限额。自定义和同步组织均按全部父路径寻找同类型、同周期的最近有效配额祖先，扣除各祖先其他分支和直属成员的有效分配后，取各路径建议值的最小值。排除当前子树原占用，仍能从其他分支到达的共享资源继续计入并去重。所有父路径均无有效祖先配额时省略，表示无上级限额约束；0 表示建议空间耗尽。不是可追加量，不作为保存校验。</p>
+	SuggestedQuotaLimit *int64 `json:"SuggestedQuotaLimit,omitnil,omitempty" name:"SuggestedQuotaLimit"`
+}
+
+type AIGWConsumerGroupAIQuotaListResult struct {
+	// <p>筛选后、分页前的规则总数。</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>分页配额明细，空结果为 []。</p>
+	DataList []*AIGWQuotaRelationListItem `json:"DataList,omitnil,omitempty" name:"DataList"`
+
+	// <p>关系范围及 QuotaType / PeriodUnit 筛选后的告警统计，不受 AlarmLevels 或分页影响。</p>
+	AlarmStatistics *AIGWQuotaAlarmStatistics `json:"AlarmStatistics,omitnil,omitempty" name:"AlarmStatistics"`
+
+	// <p>当前组织目录版本的不透明摘要，仅用于诊断，不是保存参数或并发锁。</p>
+	OrganizationRevision *string `json:"OrganizationRevision,omitnil,omitempty" name:"OrganizationRevision"`
+}
+
 type AIGWConsumerGroupBrief struct {
 	// <p>消费者组名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
@@ -151,6 +178,49 @@ type AIGWCustomHeaderCredentialConfig struct {
 
 	// <p>Header值</p>
 	HeaderValue *string `json:"HeaderValue,omitnil,omitempty" name:"HeaderValue"`
+}
+
+type AIGWESConfig struct {
+	// <p>ip地址</p>
+	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>端口</p>
+	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// <p>ES用户名</p>
+	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
+
+	// <p>ES密码</p>
+	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
+
+	// <p>ES推理模型Id</p>
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+
+	// <p>ES 配置ID</p>
+	ESConfigId *string `json:"ESConfigId,omitnil,omitempty" name:"ESConfigId"`
+
+	// <p>ES 配置名称</p>
+	ESConfigName *string `json:"ESConfigName,omitnil,omitempty" name:"ESConfigName"`
+}
+
+type AIGWExactCacheConfig struct {
+	// <p>开启精确缓存</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>缓存超时时间</p>
+	TTL *int64 `json:"TTL,omitnil,omitempty" name:"TTL"`
+
+	// <p>缓存策略</p>
+	CacheKeyStrategy *string `json:"CacheKeyStrategy,omitnil,omitempty" name:"CacheKeyStrategy"`
+
+	// <p>缓存维度</p><p>枚举值：</p><ul><li>OnlyMessage： 仅消息</li><li>MessageWithTool： 消息和工具</li></ul>
+	CacheKeyDimension *string `json:"CacheKeyDimension,omitnil,omitempty" name:"CacheKeyDimension"`
+
+	// <p>最大对话深度</p>
+	MaxChainDepth *int64 `json:"MaxChainDepth,omitnil,omitempty" name:"MaxChainDepth"`
+
+	// <p>redis配置</p>
+	RedisConfig *AIGWRedisConfig `json:"RedisConfig,omitnil,omitempty" name:"RedisConfig"`
 }
 
 type AIGWFallbackServiceItem struct {
@@ -344,6 +414,72 @@ type AIGWKVMatch struct {
 
 	// <p>操作类型</p>
 	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
+}
+
+type AIGWLLMCacheConfig struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>资源名称</p>
+	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
+
+	// <p>是否启用</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>精确缓存配置</p>
+	ExactCache *AIGWExactCacheConfig `json:"ExactCache,omitnil,omitempty" name:"ExactCache"`
+
+	// <p>语义缓存配置</p>
+	SemanticCache *AIGWSemanticCacheConfig `json:"SemanticCache,omitnil,omitempty" name:"SemanticCache"`
+
+	// <p>开启缓存隔离</p>
+	EnableCacheIsolation *bool `json:"EnableCacheIsolation,omitnil,omitempty" name:"EnableCacheIsolation"`
+
+	// <p>缓存隔离维度</p>
+	CacheIsolationDimension *string `json:"CacheIsolationDimension,omitnil,omitempty" name:"CacheIsolationDimension"`
+
+	// <p>仅缓存成功请求</p>
+	CacheOnlySuccess *bool `json:"CacheOnlySuccess,omitnil,omitempty" name:"CacheOnlySuccess"`
+
+	// <p>缓存header标识</p>
+	CacheHeaderIndicator *bool `json:"CacheHeaderIndicator,omitnil,omitempty" name:"CacheHeaderIndicator"`
+
+	// <p>缓存类型列表</p>
+	CacheTypes []*string `json:"CacheTypes,omitnil,omitempty" name:"CacheTypes"`
+
+	// <p>创建时间</p><p>参数格式：yyyy-MM-dd HH-mm-ss</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>修改时间</p><p>参数格式：yyyy-MM-dd HH-mm-ss</p>
+	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
+}
+
+type AIGWLLMCacheConfigList struct {
+	// <p>数据列表</p>
+	DataList []*AIGWLLMCacheConfig `json:"DataList,omitnil,omitempty" name:"DataList"`
+
+	// <p>总数</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+}
+
+type AIGWLLMCacheConfigStatistics struct {
+	// <p>启用的总数</p>
+	EnabledCount *int64 `json:"EnabledCount,omitnil,omitempty" name:"EnabledCount"`
+
+	// <p>精确缓存数量</p>
+	ExactCacheCount *int64 `json:"ExactCacheCount,omitnil,omitempty" name:"ExactCacheCount"`
+
+	// <p>语义缓存数量</p>
+	SemanticCacheCount *int64 `json:"SemanticCacheCount,omitnil,omitempty" name:"SemanticCacheCount"`
+
+	// <p>缓存配置总数</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 }
 
 type AIGWLLMHealthCheckSetting struct {
@@ -924,6 +1060,14 @@ type AIGWModelScope struct {
 	MagRefs []*string `json:"MagRefs,omitnil,omitempty" name:"MagRefs"`
 }
 
+type AIGWModifyAIQuotaResult struct {
+	// <p>修改是否成功</p><p>枚举值：</p><ul><li>true： 修改成功</li><li>false： 修改失败</li></ul>
+	Success *bool `json:"Success,omitnil,omitempty" name:"Success"`
+
+	// <p>Source字段是否发生修改</p><p>枚举值：</p><ul><li>true： Source字段发生修改</li><li>false： Source字段未发生修改</li></ul><p>ConsumerGroup 规则始终返回 false。</p>
+	SourceChanged *bool `json:"SourceChanged,omitnil,omitempty" name:"SourceChanged"`
+}
+
 type AIGWOAuthAuthPluginConfig struct {
 	// <p>取token的头部名称</p>
 	HeaderNames []*string `json:"HeaderNames,omitnil,omitempty" name:"HeaderNames"`
@@ -1092,6 +1236,20 @@ type AIGWQuota struct {
 	SecretKeyCount *int64 `json:"SecretKeyCount,omitnil,omitempty" name:"SecretKeyCount"`
 }
 
+type AIGWQuotaAlarmStatistics struct {
+	// <p>超限个数</p>
+	ExceededCount *int64 `json:"ExceededCount,omitnil,omitempty" name:"ExceededCount"`
+
+	// <p>临近限制个数</p>
+	NearLimitCount *int64 `json:"NearLimitCount,omitnil,omitempty" name:"NearLimitCount"`
+
+	// <p>预警个数</p>
+	WarningCount *int64 `json:"WarningCount,omitnil,omitempty" name:"WarningCount"`
+
+	// <p>预警总数</p>
+	TotalAlarmCount *int64 `json:"TotalAlarmCount,omitnil,omitempty" name:"TotalAlarmCount"`
+}
+
 type AIGWQuotaDetail struct {
 	// <p>id</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
@@ -1171,6 +1329,75 @@ type AIGWQuotaList struct {
 	DataList []*AIGWQuota `json:"DataList,omitnil,omitempty" name:"DataList"`
 }
 
+type AIGWQuotaRelationListItem struct {
+	// <p>Id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>资源类型：Consumer（消费者）或 ConsumerGroup（消费者组 / 组织节点）。</p>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源 ID。Consumer 传消费者 ID；ConsumerGroup 传组织视图中的消费者组 UUID，与 ConsumerGroupId 相同，不使用旧 cg-* ID、组织外部 ID或 Kong 内部消费者组 UUID。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>资源名字</p><p>如消费者名字</p>
+	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
+
+	// <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： 总 token</li><li>Cost： 成本</li></ul>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// <p>配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。</p>
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+
+	// <p>配额</p>
+	QuotaLimit *uint64 `json:"QuotaLimit,omitnil,omitempty" name:"QuotaLimit"`
+
+	// <p>启用</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
+
+	// <p>规则来源：Manual（手动）、Default（消费者默认规则）、DefaultPolicy（默认策略模板）。ConsumerGroup 本期仅支持 Manual。</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// <p>超限行为：Consumer 支持 Reject（拒绝请求）或 AllowOverage（允许超支）；ConsumerGroup 仅支持 Reject。</p>
+	ExceedAction *string `json:"ExceedAction,omitnil,omitempty" name:"ExceedAction"`
+
+	// <p>缓存是否计入限额</p><p>枚举值：</p><ul><li>Full： 全量计入</li><li>Exclude： 不计入网关缓存命中部分</li></ul>
+	CacheHitStat *string `json:"CacheHitStat,omitnil,omitempty" name:"CacheHitStat"`
+
+	// <p>消费者组完整层级路径。仅 ResourceType=ConsumerGroup 返回，未知时为空字符串；Consumer 行省略。</p>
+	ConsumerGroupPath *string `json:"ConsumerGroupPath,omitnil,omitempty" name:"ConsumerGroupPath"`
+
+	// <p>消费者组是否有效。仅 ResourceType=ConsumerGroup 返回；组不存在或非 active 时为 false。与配额规则 Enabled 区分，字段省略与 false 含义不同。</p>
+	ConsumerGroupActive *bool `json:"ConsumerGroupActive,omitnil,omitempty" name:"ConsumerGroupActive"`
+
+	// <p>兼容用量字段。Cost 为向下取整的整数元；TotalToken 单位为 token；RequestCount 单位为次。精确显示优先使用 UsedExact。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+	Used *int64 `json:"Used,omitnil,omitempty" name:"Used"`
+
+	// <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，前端无需再次换算。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UsedExact *float64 `json:"UsedExact,omitnil,omitempty" name:"UsedExact"`
+
+	// <p>使用率</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+	UsageRate *float64 `json:"UsageRate,omitnil,omitempty" name:"UsageRate"`
+
+	// <p>预警级别</p><p>枚举值：</p><ul><li>Normal： 正常</li><li>Warning： 预警</li><li>NearLimit： 临近超限</li><li>Exceeded： 超限</li></ul> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+	AlarmLevel *string `json:"AlarmLevel,omitnil,omitempty" name:"AlarmLevel"`
+
+	// <p>关联消费者密钥数量。ConsumerGroup 规则固定为 0。</p>
+	SecretKeyCount *int64 `json:"SecretKeyCount,omitnil,omitempty" name:"SecretKeyCount"`
+
+	// <p>规则所属资源与当前组的关系：Self、Ancestor、Descendant、DirectConsumer。</p>
+	RelationType *string `json:"RelationType,omitnil,omitempty" name:"RelationType"`
+
+	// <p>确定性组织路径中的目录层级，不是相对当前组的距离。直属消费者取当前组层级。</p>
+	Depth *int64 `json:"Depth,omitnil,omitempty" name:"Depth"`
+}
+
 type AIGWQuotaSubItem struct {
 	// <p>子资源 ID（如：模型服务 ID）</p>
 	SubResourceId *string `json:"SubResourceId,omitnil,omitempty" name:"SubResourceId"`
@@ -1210,6 +1437,29 @@ type AIGWRerankMaxDocumentsConfig struct {
 type AIGWRouteModelServiceConfig struct {
 	// <p>模型服务名字</p>
 	ModelServiceName *string `json:"ModelServiceName,omitnil,omitempty" name:"ModelServiceName"`
+}
+
+type AIGWSemanticCacheConfig struct {
+	// <p>开启语义缓存</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>语义相似度</p>
+	SimilarityThreshold *float64 `json:"SimilarityThreshold,omitnil,omitempty" name:"SimilarityThreshold"`
+
+	// <p>最大token距离</p>
+	MaxTokenDistance *int64 `json:"MaxTokenDistance,omitnil,omitempty" name:"MaxTokenDistance"`
+
+	// <p>缓存超时时间</p><p>单位：秒</p>
+	TTL *int64 `json:"TTL,omitnil,omitempty" name:"TTL"`
+
+	// <p>vdb 配置</p>
+	VDBConfig *AIGWVDBConfig `json:"VDBConfig,omitnil,omitempty" name:"VDBConfig"`
+
+	// <p>语义缓存配置类型</p><p>枚举值：</p><ul><li>ES： ES</li><li>VDB： VDB</li></ul>
+	VectorStoreType *string `json:"VectorStoreType,omitnil,omitempty" name:"VectorStoreType"`
+
+	// <p>ES 配置信息</p>
+	ESConfig *AIGWESConfig `json:"ESConfig,omitnil,omitempty" name:"ESConfig"`
 }
 
 type AIGWSensitiveWordRoute struct {
@@ -1307,6 +1557,29 @@ type AIGWUpstreamTLSConfig struct {
 
 	// <p>信任的 CA 证书 ID 列表</p>
 	UpstreamCACertIds []*string `json:"UpstreamCACertIds,omitnil,omitempty" name:"UpstreamCACertIds"`
+}
+
+type AIGWVDBConfig struct {
+	// <p>请求地址</p>
+	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>API key</p>
+	ApiKey *string `json:"ApiKey,omitnil,omitempty" name:"ApiKey"`
+
+	// <p>vdb 数据库</p>
+	Database *string `json:"Database,omitnil,omitempty" name:"Database"`
+
+	// <p>vdb 账号</p>
+	Account *string `json:"Account,omitnil,omitempty" name:"Account"`
+
+	// <p>向量数据库类型</p><p>枚举值：</p><ul><li>ExternalVDB： 固定为外部VDB集群</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>VDB 引用ID</p>
+	VDBConfigId *string `json:"VDBConfigId,omitnil,omitempty" name:"VDBConfigId"`
+
+	// <p>VDB 引用配置名称</p>
+	VDBConfigName *string `json:"VDBConfigName,omitnil,omitempty" name:"VDBConfigName"`
 }
 
 // Predefined struct for user
@@ -1452,6 +1725,126 @@ func (r *AddCloudNativeAPIGatewayConsumerInGroupResponse) ToJsonString() string 
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *AddCloudNativeAPIGatewayConsumerInGroupResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ApplyCloudNativeAPIGatewayLLMCacheRequestParams struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>是否开启</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>精确缓存配置</p>
+	ExactCache *AIGWExactCacheConfig `json:"ExactCache,omitnil,omitempty" name:"ExactCache"`
+
+	// <p>语义缓存配置</p>
+	SemanticCache *AIGWSemanticCacheConfig `json:"SemanticCache,omitnil,omitempty" name:"SemanticCache"`
+
+	// <p>是否开启缓存隔离</p>
+	EnableCacheIsolation *bool `json:"EnableCacheIsolation,omitnil,omitempty" name:"EnableCacheIsolation"`
+
+	// <p>缓存隔离维度</p><p>枚举值：</p><ul><li>Consumer：按消费者隔离</li><li>ConsumerGroup：按消费者组隔离</li></ul>
+	CacheIsolationDimension *string `json:"CacheIsolationDimension,omitnil,omitempty" name:"CacheIsolationDimension"`
+
+	// <p>只缓存成功的请求</p>
+	CacheOnlySuccess *bool `json:"CacheOnlySuccess,omitnil,omitempty" name:"CacheOnlySuccess"`
+
+	// <p>缓存请求头</p>
+	CacheHeaderIndicator *bool `json:"CacheHeaderIndicator,omitnil,omitempty" name:"CacheHeaderIndicator"`
+}
+
+type ApplyCloudNativeAPIGatewayLLMCacheRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>是否开启</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>精确缓存配置</p>
+	ExactCache *AIGWExactCacheConfig `json:"ExactCache,omitnil,omitempty" name:"ExactCache"`
+
+	// <p>语义缓存配置</p>
+	SemanticCache *AIGWSemanticCacheConfig `json:"SemanticCache,omitnil,omitempty" name:"SemanticCache"`
+
+	// <p>是否开启缓存隔离</p>
+	EnableCacheIsolation *bool `json:"EnableCacheIsolation,omitnil,omitempty" name:"EnableCacheIsolation"`
+
+	// <p>缓存隔离维度</p><p>枚举值：</p><ul><li>Consumer：按消费者隔离</li><li>ConsumerGroup：按消费者组隔离</li></ul>
+	CacheIsolationDimension *string `json:"CacheIsolationDimension,omitnil,omitempty" name:"CacheIsolationDimension"`
+
+	// <p>只缓存成功的请求</p>
+	CacheOnlySuccess *bool `json:"CacheOnlySuccess,omitnil,omitempty" name:"CacheOnlySuccess"`
+
+	// <p>缓存请求头</p>
+	CacheHeaderIndicator *bool `json:"CacheHeaderIndicator,omitnil,omitempty" name:"CacheHeaderIndicator"`
+}
+
+func (r *ApplyCloudNativeAPIGatewayLLMCacheRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ApplyCloudNativeAPIGatewayLLMCacheRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ResourceType")
+	delete(f, "ResourceId")
+	delete(f, "Enable")
+	delete(f, "ExactCache")
+	delete(f, "SemanticCache")
+	delete(f, "EnableCacheIsolation")
+	delete(f, "CacheIsolationDimension")
+	delete(f, "CacheOnlySuccess")
+	delete(f, "CacheHeaderIndicator")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ApplyCloudNativeAPIGatewayLLMCacheRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ApplyCloudNativeAPIGatewayLLMCacheResponseParams struct {
+	// <p>是否创建成功</p>
+	Result *AIGWCommonResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ApplyCloudNativeAPIGatewayLLMCacheResponse struct {
+	*tchttp.BaseResponse
+	Response *ApplyCloudNativeAPIGatewayLLMCacheResponseParams `json:"Response"`
+}
+
+func (r *ApplyCloudNativeAPIGatewayLLMCacheResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ApplyCloudNativeAPIGatewayLLMCacheResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -1688,10 +2081,10 @@ type CNAPIGwConsumerGroup struct {
 }
 
 type CNAPIGwCreateCommonResult struct {
-	// 对应的id 值
+	// <p>对应的id 值</p>
 	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 是否成功
+	// <p>是否成功</p>
 	Success *bool `json:"Success,omitnil,omitempty" name:"Success"`
 }
 
@@ -1975,6 +2368,91 @@ type CNAPIGwSecretKeyList struct {
 
 	// 总数
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+}
+
+// Predefined struct for user
+type CheckCloudNativeAPIGatewayAIQuotaConflictRequestParams struct {
+	// <p>实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>Consumer： 消费者</li><li>ConsumerGroup： 消费者组 / 组织节点</li><li>ModelService： 模型服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： 总token</li><li>Cost： 成本</li></ul>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// 配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+
+	// <p>资源 ID。Consumer 传消费者 ID；ResourceType=ConsumerGroup 时填写组织节点 UUID。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+}
+
+type CheckCloudNativeAPIGatewayAIQuotaConflictRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>Consumer： 消费者</li><li>ConsumerGroup： 消费者组 / 组织节点</li><li>ModelService： 模型服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： 总token</li><li>Cost： 成本</li></ul>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// 配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+
+	// <p>资源 ID。Consumer 传消费者 ID；ResourceType=ConsumerGroup 时填写组织节点 UUID。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+}
+
+func (r *CheckCloudNativeAPIGatewayAIQuotaConflictRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CheckCloudNativeAPIGatewayAIQuotaConflictRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ResourceType")
+	delete(f, "QuotaType")
+	delete(f, "PeriodUnit")
+	delete(f, "ResourceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CheckCloudNativeAPIGatewayAIQuotaConflictRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CheckCloudNativeAPIGatewayAIQuotaConflictResponseParams struct {
+	// <p>是否冲突</p>
+	Result *bool `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CheckCloudNativeAPIGatewayAIQuotaConflictResponse struct {
+	*tchttp.BaseResponse
+	Response *CheckCloudNativeAPIGatewayAIQuotaConflictResponseParams `json:"Response"`
+}
+
+func (r *CheckCloudNativeAPIGatewayAIQuotaConflictResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CheckCloudNativeAPIGatewayAIQuotaConflictResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -2668,6 +3146,154 @@ type CreateAIGWCustomGuardrailPolicyResult struct {
 
 	// <p>同步状态：pending 待同步，synced 已完成本次配置同步，partial 部分失败，failed 失败。需结合 FailedResources/SyncError；synced 不等于已完成所有数据面实例的业务端到端验证。</p>
 	SyncStatus *string `json:"SyncStatus,omitnil,omitempty" name:"SyncStatus"`
+}
+
+// Predefined struct for user
+type CreateCloudNativeAPIGatewayAIQuotaRequestParams struct {
+	// <p>网关实例 id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>Consumer： 消费者</li><li>ConsumerGroup： 消费者组 / 组织节点</li><li>ModelService： 模型服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： token总数</li><li>Cost： 成本</li></ul>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// <p>配额周期</p><p>枚举值：</p><ul><li>Day： 天</li><li>Week： 周</li><li>Month： 月</li><li>Year： 年</li></ul>
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+
+	// <p>消费者 ID。ResourceType=ConsumerGroup 时填写组织节点 UUID。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>启动</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>配额</p>
+	QuotaLimit *uint64 `json:"QuotaLimit,omitnil,omitempty" name:"QuotaLimit"`
+
+	// <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul><p>Scope=Specified场景，强制为Reject</p>
+	ExceedAction *string `json:"ExceedAction,omitnil,omitempty" name:"ExceedAction"`
+
+	// <p>缓存是否计入</p>
+	CacheHitStat *string `json:"CacheHitStat,omitnil,omitempty" name:"CacheHitStat"`
+
+	// <p>Consumer粒度下某配额资源的子资源范围</p><p>枚举值：</p><ul><li>All： 某配额资源的全部子资源</li><li>Specified： 某配额资源的指定子资源</li></ul><p>Scope 切换时必传（All / Specified）；不传表示不切换</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>Consumer粒度下的配额资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>
+	SubResourceType *string `json:"SubResourceType,omitnil,omitempty" name:"SubResourceType"`
+
+	// <p>Consumer粒度下的配额资源的子资源信息列表</p>
+	SubResources []*AIGWQuotaSubItem `json:"SubResources,omitnil,omitempty" name:"SubResources"`
+
+	// <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>
+	SetExceedPercentage *bool `json:"SetExceedPercentage,omitnil,omitempty" name:"SetExceedPercentage"`
+
+	// <p>超量百分比，仅 Consumer 开启 SetExceedPercentage 时设置，范围 1～100；ConsumerGroup 不支持超量百分比。</p>
+	ExceedPercentage *uint64 `json:"ExceedPercentage,omitnil,omitempty" name:"ExceedPercentage"`
+}
+
+type CreateCloudNativeAPIGatewayAIQuotaRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例 id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>Consumer： 消费者</li><li>ConsumerGroup： 消费者组 / 组织节点</li><li>ModelService： 模型服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： token总数</li><li>Cost： 成本</li></ul>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// <p>配额周期</p><p>枚举值：</p><ul><li>Day： 天</li><li>Week： 周</li><li>Month： 月</li><li>Year： 年</li></ul>
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+
+	// <p>消费者 ID。ResourceType=ConsumerGroup 时填写组织节点 UUID。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>启动</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>配额</p>
+	QuotaLimit *uint64 `json:"QuotaLimit,omitnil,omitempty" name:"QuotaLimit"`
+
+	// <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul><p>Scope=Specified场景，强制为Reject</p>
+	ExceedAction *string `json:"ExceedAction,omitnil,omitempty" name:"ExceedAction"`
+
+	// <p>缓存是否计入</p>
+	CacheHitStat *string `json:"CacheHitStat,omitnil,omitempty" name:"CacheHitStat"`
+
+	// <p>Consumer粒度下某配额资源的子资源范围</p><p>枚举值：</p><ul><li>All： 某配额资源的全部子资源</li><li>Specified： 某配额资源的指定子资源</li></ul><p>Scope 切换时必传（All / Specified）；不传表示不切换</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>Consumer粒度下的配额资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>
+	SubResourceType *string `json:"SubResourceType,omitnil,omitempty" name:"SubResourceType"`
+
+	// <p>Consumer粒度下的配额资源的子资源信息列表</p>
+	SubResources []*AIGWQuotaSubItem `json:"SubResources,omitnil,omitempty" name:"SubResources"`
+
+	// <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>
+	SetExceedPercentage *bool `json:"SetExceedPercentage,omitnil,omitempty" name:"SetExceedPercentage"`
+
+	// <p>超量百分比，仅 Consumer 开启 SetExceedPercentage 时设置，范围 1～100；ConsumerGroup 不支持超量百分比。</p>
+	ExceedPercentage *uint64 `json:"ExceedPercentage,omitnil,omitempty" name:"ExceedPercentage"`
+}
+
+func (r *CreateCloudNativeAPIGatewayAIQuotaRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayAIQuotaRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ResourceType")
+	delete(f, "QuotaType")
+	delete(f, "PeriodUnit")
+	delete(f, "ResourceId")
+	delete(f, "Enabled")
+	delete(f, "QuotaLimit")
+	delete(f, "ExceedAction")
+	delete(f, "CacheHitStat")
+	delete(f, "Scope")
+	delete(f, "SubResourceType")
+	delete(f, "SubResources")
+	delete(f, "SetExceedPercentage")
+	delete(f, "ExceedPercentage")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCloudNativeAPIGatewayAIQuotaRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCloudNativeAPIGatewayAIQuotaResponseParams struct {
+	// <p>创建结果</p>
+	Result *CNAPIGwCreateCommonResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateCloudNativeAPIGatewayAIQuotaResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateCloudNativeAPIGatewayAIQuotaResponseParams `json:"Response"`
+}
+
+func (r *CreateCloudNativeAPIGatewayAIQuotaResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayAIQuotaResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -4830,6 +5456,67 @@ type DeleteAIGWCustomGuardrailPolicyResult struct {
 }
 
 // Predefined struct for user
+type DeleteCloudNativeAPIGatewayAIQuotaRequestParams struct {
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>配额id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+type DeleteCloudNativeAPIGatewayAIQuotaRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>配额id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayAIQuotaRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayAIQuotaRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Id")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCloudNativeAPIGatewayAIQuotaRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudNativeAPIGatewayAIQuotaResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteCloudNativeAPIGatewayAIQuotaResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteCloudNativeAPIGatewayAIQuotaResponseParams `json:"Response"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayAIQuotaResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayAIQuotaResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteCloudNativeAPIGatewayAIServiceSourceRequestParams struct {
 	// <p>实例 ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -5098,6 +5785,74 @@ func (r *DeleteCloudNativeAPIGatewayIPRestrictionResponse) ToJsonString() string
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteCloudNativeAPIGatewayIPRestrictionResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudNativeAPIGatewayLLMCacheRequestParams struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+}
+
+type DeleteCloudNativeAPIGatewayLLMCacheRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayLLMCacheRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayLLMCacheRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ResourceType")
+	delete(f, "ResourceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCloudNativeAPIGatewayLLMCacheRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudNativeAPIGatewayLLMCacheResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteCloudNativeAPIGatewayLLMCacheResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteCloudNativeAPIGatewayLLMCacheResponseParams `json:"Response"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayLLMCacheResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayLLMCacheResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -5562,6 +6317,190 @@ func (r *DeleteCloudNativeAPIGatewaySecretKeyResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteCloudNativeAPIGatewaySecretKeyResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIGWConsumerGroupAIQuotaAllocationRequestParams struct {
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>当前消费者组的组织 UUID，与 ResourceType=ConsumerGroup 配额的 ResourceId 相同。</p>
+	ConsumerGroupId *string `json:"ConsumerGroupId,omitnil,omitempty" name:"ConsumerGroupId"`
+
+	// <p>配额类型：RequestCount、TotalToken、Cost。</p>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// <p>配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。</p>
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+}
+
+type DescribeAIGWConsumerGroupAIQuotaAllocationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>当前消费者组的组织 UUID，与 ResourceType=ConsumerGroup 配额的 ResourceId 相同。</p>
+	ConsumerGroupId *string `json:"ConsumerGroupId,omitnil,omitempty" name:"ConsumerGroupId"`
+
+	// <p>配额类型：RequestCount、TotalToken、Cost。</p>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// <p>配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。</p>
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+}
+
+func (r *DescribeAIGWConsumerGroupAIQuotaAllocationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWConsumerGroupAIQuotaAllocationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ConsumerGroupId")
+	delete(f, "QuotaType")
+	delete(f, "PeriodUnit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAIGWConsumerGroupAIQuotaAllocationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIGWConsumerGroupAIQuotaAllocationResponseParams struct {
+	// <p>查询消费者组配额分配建议结果</p>
+	Result *AIGWConsumerGroupAIQuotaAllocationResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAIGWConsumerGroupAIQuotaAllocationResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAIGWConsumerGroupAIQuotaAllocationResponseParams `json:"Response"`
+}
+
+func (r *DescribeAIGWConsumerGroupAIQuotaAllocationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWConsumerGroupAIQuotaAllocationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIGWConsumerGroupAIQuotaListRequestParams struct {
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>当前消费者组的组织 UUID，与 ResourceType=ConsumerGroup 配额的 ResourceId 相同。</p>
+	ConsumerGroupId *string `json:"ConsumerGroupId,omitnil,omitempty" name:"ConsumerGroupId"`
+
+	// <p>关系范围。CurrentAndAncestors：当前组及沿全部父边可达的祖先；DescendantsAndDirectConsumers：沿全部子边可达的所有后代组，以及本组存在且未软删除的全部直属消费者，不含后代组成员。自定义和同步组织均不按 IsPrimary 筛选，重复资源按类型和 UUID 去重。</p>
+	RelationType *string `json:"RelationType,omitnil,omitempty" name:"RelationType"`
+
+	// <p>每页规则数，必填，范围 1～100。</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>可选，RequestCount、TotalToken、Cost；省略查询全部类型。</p>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// <p>配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。 可选，省略查询全部周期。</p>
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+
+	// <p>告警等级过滤，可选 Normal、Warning、NearLimit、Exceeded，最多 4 项。仅过滤列表，不影响全范围 AlarmStatistics。</p>
+	AlarmLevels []*string `json:"AlarmLevels,omitnil,omitempty" name:"AlarmLevels"`
+
+	// <p>分页偏移量，可选，默认 0，不能小于 0。</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+type DescribeAIGWConsumerGroupAIQuotaListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>当前消费者组的组织 UUID，与 ResourceType=ConsumerGroup 配额的 ResourceId 相同。</p>
+	ConsumerGroupId *string `json:"ConsumerGroupId,omitnil,omitempty" name:"ConsumerGroupId"`
+
+	// <p>关系范围。CurrentAndAncestors：当前组及沿全部父边可达的祖先；DescendantsAndDirectConsumers：沿全部子边可达的所有后代组，以及本组存在且未软删除的全部直属消费者，不含后代组成员。自定义和同步组织均不按 IsPrimary 筛选，重复资源按类型和 UUID 去重。</p>
+	RelationType *string `json:"RelationType,omitnil,omitempty" name:"RelationType"`
+
+	// <p>每页规则数，必填，范围 1～100。</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>可选，RequestCount、TotalToken、Cost；省略查询全部类型。</p>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// <p>配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。 可选，省略查询全部周期。</p>
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+
+	// <p>告警等级过滤，可选 Normal、Warning、NearLimit、Exceeded，最多 4 项。仅过滤列表，不影响全范围 AlarmStatistics。</p>
+	AlarmLevels []*string `json:"AlarmLevels,omitnil,omitempty" name:"AlarmLevels"`
+
+	// <p>分页偏移量，可选，默认 0，不能小于 0。</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+func (r *DescribeAIGWConsumerGroupAIQuotaListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWConsumerGroupAIQuotaListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ConsumerGroupId")
+	delete(f, "RelationType")
+	delete(f, "Limit")
+	delete(f, "QuotaType")
+	delete(f, "PeriodUnit")
+	delete(f, "AlarmLevels")
+	delete(f, "Offset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAIGWConsumerGroupAIQuotaListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIGWConsumerGroupAIQuotaListResponseParams struct {
+	// <p>查询消费者组关联配额列表结果</p>
+	Result *AIGWConsumerGroupAIQuotaListResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAIGWConsumerGroupAIQuotaListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAIGWConsumerGroupAIQuotaListResponseParams `json:"Response"`
+}
+
+func (r *DescribeAIGWConsumerGroupAIQuotaListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWConsumerGroupAIQuotaListResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -6641,6 +7580,205 @@ func (r *DescribeCloudNativeAPIGatewayIPRestrictionResponse) ToJsonString() stri
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCloudNativeAPIGatewayIPRestrictionResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayLLMCacheListRequestParams struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>分页偏移量</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>分页大小</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeCloudNativeAPIGatewayLLMCacheListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>分页偏移量</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>分页大小</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayLLMCacheListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayLLMCacheListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayLLMCacheListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayLLMCacheListResponseParams struct {
+	// <p>请求结果</p>
+	Result *AIGWLLMCacheConfigList `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayLLMCacheListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayLLMCacheListResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayLLMCacheListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayLLMCacheListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayLLMCacheOverviewRequestParams struct {
+	// <p>网关实例</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+}
+
+type DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayLLMCacheOverviewResponseParams struct {
+	// <p>AI缓存配置汇总信息</p>
+	Result *AIGWLLMCacheConfigStatistics `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayLLMCacheOverviewResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayLLMCacheRequestParams struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+}
+
+type DescribeCloudNativeAPIGatewayLLMCacheRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayLLMCacheRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayLLMCacheRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ResourceType")
+	delete(f, "ResourceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayLLMCacheRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayLLMCacheResponseParams struct {
+	// <p>AI缓存配置</p>
+	Result *AIGWLLMCacheConfig `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayLLMCacheResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayLLMCacheResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayLLMCacheResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayLLMCacheResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -8874,7 +10012,7 @@ type ModifyAIGWLLMModelAPIIPRestrictionRequestParams struct {
 	// <p>模型 API ID</p>
 	ModelAPIId *string `json:"ModelAPIId,omitnil,omitempty" name:"ModelAPIId"`
 
-	// <p>是否启用 IP 黑白名单</p>
+	// <p>是否启用 IP 黑白名单。省略时默认启用；传 false 表示关闭。启用时须同时传入 RestrictionType 和 AddressList。</p>
 	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
 
 	// <p>限制类型</p><p>枚举值：</p><ul><li>whiteList： 白名单</li><li>blackList： 黑名单</li></ul>
@@ -8893,7 +10031,7 @@ type ModifyAIGWLLMModelAPIIPRestrictionRequest struct {
 	// <p>模型 API ID</p>
 	ModelAPIId *string `json:"ModelAPIId,omitnil,omitempty" name:"ModelAPIId"`
 
-	// <p>是否启用 IP 黑白名单</p>
+	// <p>是否启用 IP 黑白名单。省略时默认启用；传 false 表示关闭。启用时须同时传入 RestrictionType 和 AddressList。</p>
 	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
 
 	// <p>限制类型</p><p>枚举值：</p><ul><li>whiteList： 白名单</li><li>blackList： 黑名单</li></ul>
@@ -8948,6 +10086,147 @@ func (r *ModifyAIGWLLMModelAPIIPRestrictionResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyAIGWLLMModelAPIIPRestrictionResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCloudNativeAPIGatewayAIQuotaRequestParams struct {
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>配额id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： token 数</li><li>Cost： 成本</li></ul>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// <p>配额周期单位</p><p>枚举值：</p><ul><li>Day： 天</li><li>Week： 周</li><li>Month： 月</li></ul>
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+
+	// <p>配额</p>
+	QuotaLimit *uint64 `json:"QuotaLimit,omitnil,omitempty" name:"QuotaLimit"`
+
+	// <p>启用</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>
+	ExceedAction *string `json:"ExceedAction,omitnil,omitempty" name:"ExceedAction"`
+
+	// <p>缓存是否计入</p>
+	CacheHitStat *string `json:"CacheHitStat,omitnil,omitempty" name:"CacheHitStat"`
+
+	// <p>某资源的子资源范围</p><p>枚举值：</p><ul><li>All： 某资源的全部子资源</li><li>Specified： 某资源的指定子资源</li></ul><p>默认值：All</p><p>Scope 切换时必传（All / Specified）；不传表示不切换</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>资源名称</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul>
+	SubResourceType *string `json:"SubResourceType,omitnil,omitempty" name:"SubResourceType"`
+
+	// <p>子资源信息</p>
+	SubResources []*AIGWQuotaSubItem `json:"SubResources,omitnil,omitempty" name:"SubResources"`
+
+	// <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>
+	SetExceedPercentage *bool `json:"SetExceedPercentage,omitnil,omitempty" name:"SetExceedPercentage"`
+
+	// <p>超量百分比，仅 Consumer 开启 SetExceedPercentage 时设置，范围 1～100；ConsumerGroup 不支持超量百分比。</p>
+	ExceedPercentage *uint64 `json:"ExceedPercentage,omitnil,omitempty" name:"ExceedPercentage"`
+}
+
+type ModifyCloudNativeAPIGatewayAIQuotaRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>配额id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： token 数</li><li>Cost： 成本</li></ul>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// <p>配额周期单位</p><p>枚举值：</p><ul><li>Day： 天</li><li>Week： 周</li><li>Month： 月</li></ul>
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+
+	// <p>配额</p>
+	QuotaLimit *uint64 `json:"QuotaLimit,omitnil,omitempty" name:"QuotaLimit"`
+
+	// <p>启用</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>
+	ExceedAction *string `json:"ExceedAction,omitnil,omitempty" name:"ExceedAction"`
+
+	// <p>缓存是否计入</p>
+	CacheHitStat *string `json:"CacheHitStat,omitnil,omitempty" name:"CacheHitStat"`
+
+	// <p>某资源的子资源范围</p><p>枚举值：</p><ul><li>All： 某资源的全部子资源</li><li>Specified： 某资源的指定子资源</li></ul><p>默认值：All</p><p>Scope 切换时必传（All / Specified）；不传表示不切换</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>资源名称</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul>
+	SubResourceType *string `json:"SubResourceType,omitnil,omitempty" name:"SubResourceType"`
+
+	// <p>子资源信息</p>
+	SubResources []*AIGWQuotaSubItem `json:"SubResources,omitnil,omitempty" name:"SubResources"`
+
+	// <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>
+	SetExceedPercentage *bool `json:"SetExceedPercentage,omitnil,omitempty" name:"SetExceedPercentage"`
+
+	// <p>超量百分比，仅 Consumer 开启 SetExceedPercentage 时设置，范围 1～100；ConsumerGroup 不支持超量百分比。</p>
+	ExceedPercentage *uint64 `json:"ExceedPercentage,omitnil,omitempty" name:"ExceedPercentage"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayAIQuotaRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayAIQuotaRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Id")
+	delete(f, "QuotaType")
+	delete(f, "PeriodUnit")
+	delete(f, "QuotaLimit")
+	delete(f, "Enabled")
+	delete(f, "ExceedAction")
+	delete(f, "CacheHitStat")
+	delete(f, "Scope")
+	delete(f, "SubResourceType")
+	delete(f, "SubResources")
+	delete(f, "SetExceedPercentage")
+	delete(f, "ExceedPercentage")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCloudNativeAPIGatewayAIQuotaRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCloudNativeAPIGatewayAIQuotaResponseParams struct {
+	// <p>修改配额响应结果</p>
+	Result *AIGWModifyAIQuotaResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyCloudNativeAPIGatewayAIQuotaResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyCloudNativeAPIGatewayAIQuotaResponseParams `json:"Response"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayAIQuotaResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayAIQuotaResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
