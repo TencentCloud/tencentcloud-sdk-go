@@ -32718,6 +32718,9 @@ type SearchMediaBySemanticsRequestParams struct {
 	// <p>文件类型。匹配集合中的任意元素： <li>Video: 视频文件</li> <li>Audio: 音频文件</li> <li>Image: 图片文件</li></p>
 	Categories []*string `json:"Categories,omitnil,omitempty" name:"Categories"`
 
+	// <p>分类 ID 集合，匹配集合指定 ID 的分类及其所有子类。</p><li>数组长度限制：10。</li>
+	ClassIds []*int64 `json:"ClassIds,omitnil,omitempty" name:"ClassIds"`
+
 	// <p>标签集合，匹配集合中任意元素。</p><p>入参限制：单个标签长度限制：32个字符。数组长度限制：16。</p>
 	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 
@@ -32752,6 +32755,9 @@ type SearchMediaBySemanticsRequest struct {
 	// <p>文件类型。匹配集合中的任意元素： <li>Video: 视频文件</li> <li>Audio: 音频文件</li> <li>Image: 图片文件</li></p>
 	Categories []*string `json:"Categories,omitnil,omitempty" name:"Categories"`
 
+	// <p>分类 ID 集合，匹配集合指定 ID 的分类及其所有子类。</p><li>数组长度限制：10。</li>
+	ClassIds []*int64 `json:"ClassIds,omitnil,omitempty" name:"ClassIds"`
+
 	// <p>标签集合，匹配集合中任意元素。</p><p>入参限制：单个标签长度限制：32个字符。数组长度限制：16。</p>
 	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 
@@ -32781,6 +32787,7 @@ func (r *SearchMediaBySemanticsRequest) FromJsonString(s string) error {
 	delete(f, "KnowledgeBaseId")
 	delete(f, "Limit")
 	delete(f, "Categories")
+	delete(f, "ClassIds")
 	delete(f, "Tags")
 	delete(f, "Persons")
 	delete(f, "TaskTypes")

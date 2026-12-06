@@ -19780,7 +19780,7 @@ type FailOverOption struct {
 }
 
 type File3D struct {
-	// <p>文件类型，OBJ / GLB / FBX / STL / USDZ</p><p>枚举值：</p><ul><li>OBJ： 3D 通用交换格式</li><li>GLB： glTF 2.0 二进制（&quot;3D 界的 JPEG&quot;）</li><li>FBX： Autodesk 影视/游戏工业标准</li><li>STL： 3D 打印/CAD 三角面片</li><li>USDZ： Pixar/Apple 打包场景描述</li></ul>
+	// <p>文件类型，OBJ / OBJ_ZIP / GLB / FBX / STL / USDZ / TEXTURE / PBR_* / MTL</p><p>枚举值：</p><ul><li>OBJ： 3D 通用交换格式</li><li>OBJ_ZIP： OBJ 打包 ZIP（内含 obj、mtl 与贴图）</li><li>GLB： glTF 2.0 二进制（&quot;3D 界的 JPEG&quot;）</li><li>FBX： Autodesk 影视/游戏工业标准</li><li>STL： 3D 打印/CAD 三角面片</li><li>USDZ： Pixar/Apple 打包场景描述</li><li>TEXTURE： 纹理贴图</li><li>PBR_BASE： PBR 基础色贴图</li><li>PBR_METALLIC： PBR 金属度贴图</li><li>PBR_ROUGHNESS： PBR 粗糙度贴图</li><li>PBR_NORMAL： PBR 法线贴图</li><li>PBR_RMA： PBR RMA 贴图（AddRma=true 时返回）</li><li>MTL： OBJ 配套材质文件</li></ul>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
 	// <p>文件下载 URL（临时签名，TTL 一般 24h）</p>
@@ -30060,7 +30060,7 @@ type StreamUrlDetail struct {
 
 // Predefined struct for user
 type SubmitHunyuan3DTaskRequestParams struct {
-	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
+	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
 	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
 
 	// <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
@@ -30081,7 +30081,7 @@ type SubmitHunyuan3DTaskRequestParams struct {
 	// <p>是否输出 PBR 材质</p><p>默认值：false</p>
 	EnablePBR *bool `json:"EnablePBR,omitnil,omitempty" name:"EnablePBR"`
 
-	// <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效</p><p>取值范围：[3000, 1500000]</p><p>默认值：500000</p>
+	// <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p>
 	FaceCount *uint64 `json:"FaceCount,omitnil,omitempty" name:"FaceCount"`
 
 	// <p>是否保留 UV 展开</p><p>默认值：false</p>
@@ -30095,6 +30095,30 @@ type SubmitHunyuan3DTaskRequestParams struct {
 
 	// <p>风格控制词</p>
 	Style *string `json:"Style,omitnil,omitempty" name:"Style"`
+
+	// <p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p>
+	FaceStrictMode *bool `json:"FaceStrictMode,omitnil,omitempty" name:"FaceStrictMode"`
+
+	// <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+	SeamLess *bool `json:"SeamLess,omitnil,omitempty" name:"SeamLess"`
+
+	// <p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p>
+	TexRes *string `json:"TexRes,omitnil,omitempty" name:"TexRes"`
+
+	// <p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p>
+	TexFmt *string `json:"TexFmt,omitnil,omitempty" name:"TexFmt"`
+
+	// <p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+	BakeLighting *bool `json:"BakeLighting,omitnil,omitempty" name:"BakeLighting"`
+
+	// <p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p>
+	AoStrength *float64 `json:"AoStrength,omitnil,omitempty" name:"AoStrength"`
+
+	// <p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p>
+	AddRma *bool `json:"AddRma,omitnil,omitempty" name:"AddRma"`
+
+	// <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p>
+	Footnote *string `json:"Footnote,omitnil,omitempty" name:"Footnote"`
 
 	// <p>客户自己申请创建的COS存储桶</p>
 	StoreCosParam *AigcStoreCosParam `json:"StoreCosParam,omitnil,omitempty" name:"StoreCosParam"`
@@ -30103,7 +30127,7 @@ type SubmitHunyuan3DTaskRequestParams struct {
 type SubmitHunyuan3DTaskRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
+	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
 	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
 
 	// <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
@@ -30124,7 +30148,7 @@ type SubmitHunyuan3DTaskRequest struct {
 	// <p>是否输出 PBR 材质</p><p>默认值：false</p>
 	EnablePBR *bool `json:"EnablePBR,omitnil,omitempty" name:"EnablePBR"`
 
-	// <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效</p><p>取值范围：[3000, 1500000]</p><p>默认值：500000</p>
+	// <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p>
 	FaceCount *uint64 `json:"FaceCount,omitnil,omitempty" name:"FaceCount"`
 
 	// <p>是否保留 UV 展开</p><p>默认值：false</p>
@@ -30138,6 +30162,30 @@ type SubmitHunyuan3DTaskRequest struct {
 
 	// <p>风格控制词</p>
 	Style *string `json:"Style,omitnil,omitempty" name:"Style"`
+
+	// <p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p>
+	FaceStrictMode *bool `json:"FaceStrictMode,omitnil,omitempty" name:"FaceStrictMode"`
+
+	// <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+	SeamLess *bool `json:"SeamLess,omitnil,omitempty" name:"SeamLess"`
+
+	// <p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p>
+	TexRes *string `json:"TexRes,omitnil,omitempty" name:"TexRes"`
+
+	// <p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p>
+	TexFmt *string `json:"TexFmt,omitnil,omitempty" name:"TexFmt"`
+
+	// <p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+	BakeLighting *bool `json:"BakeLighting,omitnil,omitempty" name:"BakeLighting"`
+
+	// <p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p>
+	AoStrength *float64 `json:"AoStrength,omitnil,omitempty" name:"AoStrength"`
+
+	// <p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p>
+	AddRma *bool `json:"AddRma,omitnil,omitempty" name:"AddRma"`
+
+	// <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p>
+	Footnote *string `json:"Footnote,omitnil,omitempty" name:"Footnote"`
 
 	// <p>客户自己申请创建的COS存储桶</p>
 	StoreCosParam *AigcStoreCosParam `json:"StoreCosParam,omitnil,omitempty" name:"StoreCosParam"`
@@ -30167,6 +30215,14 @@ func (r *SubmitHunyuan3DTaskRequest) FromJsonString(s string) error {
 	delete(f, "ResultFormat")
 	delete(f, "Seed")
 	delete(f, "Style")
+	delete(f, "FaceStrictMode")
+	delete(f, "SeamLess")
+	delete(f, "TexRes")
+	delete(f, "TexFmt")
+	delete(f, "BakeLighting")
+	delete(f, "AoStrength")
+	delete(f, "AddRma")
+	delete(f, "Footnote")
 	delete(f, "StoreCosParam")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SubmitHunyuan3DTaskRequest has unknown keys!", "")

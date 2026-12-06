@@ -10144,7 +10144,7 @@ type ModifyEnvAccessControlRequestParams struct {
 	// <p>环境id</p>
 	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
 
-	// <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关<br>SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单<br>SourceType = WOA 时，通过配置 WOAAuth，开启/关闭鉴权校验，开启鉴权时，AuthToken 字段为填</p>
+	// <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
 	Sources []*AccessSourceSetting `json:"Sources,omitnil,omitempty" name:"Sources"`
 }
 
@@ -10154,7 +10154,7 @@ type ModifyEnvAccessControlRequest struct {
 	// <p>环境id</p>
 	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
 
-	// <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关<br>SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单<br>SourceType = WOA 时，通过配置 WOAAuth，开启/关闭鉴权校验，开启鉴权时，AuthToken 字段为填</p>
+	// <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
 	Sources []*AccessSourceSetting `json:"Sources,omitnil,omitempty" name:"Sources"`
 }
 
@@ -10183,7 +10183,7 @@ type ModifyEnvAccessControlResponseParams struct {
 	// <p>本次请求影响的权限数量</p>
 	AffectedRows *int64 `json:"AffectedRows,omitnil,omitempty" name:"AffectedRows"`
 
-	// <p>修改之后，当前的生效的配置</p><p>SourceType = PUBLIC 表示公网链路访问配置<br>SourceType = VPC 表示 VPC 链路访问配置<br>SourceType = WOA 表示办公网链路访问配置</p>
+	// <p>修改之后，当前的生效的配置</p><p>SourceType = PUBLIC 表示公网链路访问配置 SourceType = VPC 表示 VPC 链路访问配置</p>
 	Current []*AccessSourceSetting `json:"Current,omitnil,omitempty" name:"Current"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

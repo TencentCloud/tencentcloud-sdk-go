@@ -9871,43 +9871,46 @@ type ReplicationLog struct {
 }
 
 type ReplicationPolicyInfo struct {
-	// 策略ID
+	// <p>策略ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 策略名字
+	// <p>策略名字</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 策略描述信息
+	// <p>策略描述信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 策略过滤条件
+	// <p>策略过滤条件</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Filters []*PolicyFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 是否覆盖对端同名镜像
+	// <p>是否覆盖对端同名镜像</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Override *bool `json:"Override,omitnil,omitempty" name:"Override"`
 
-	// 是否开启
+	// <p>是否删除对端同名镜像</p>
+	Deletion *bool `json:"Deletion,omitnil,omitempty" name:"Deletion"`
+
+	// <p>是否开启</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 
-	// 源信息
+	// <p>源信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SrcResource *string `json:"SrcResource,omitnil,omitempty" name:"SrcResource"`
 
-	// 目的资源
+	// <p>目的资源</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DestResource *string `json:"DestResource,omitnil,omitempty" name:"DestResource"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CreationTime *string `json:"CreationTime,omitnil,omitempty" name:"CreationTime"`
 
-	// 更新时间
+	// <p>更新时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }

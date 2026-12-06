@@ -3909,11 +3909,17 @@ func NewCreatePartitionQueueResponse() (response *CreatePartitionQueueResponse) 
 }
 
 // CreatePartitionQueue
-// 新增资源队列：在指定分区下创建一个新的资源队列，支持设置队列编码、别名、描述、资源规格列表和队列类型。
+// 新增资源队列：在指定分区下创建一个新的资源队列，支持设置队列编码、别名、描述、资源规格列表、队列类型，以及创建同时开通混合弹性（HybridElasticEnabled + MaxElasticCu，仅独占型单标准 CU 计费项队列可用）。
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_MISSINGREQUIREDFIELD = "InvalidParameter.MissingRequiredField"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICCUSTEPMISMATCH = "InvalidParameterValue.HybridElasticCuStepMismatch"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICMAXCUEXCEEDED = "InvalidParameterValue.HybridElasticMaxCuExceeded"
+//  INVALIDPARAMETERVALUE_HYBRIDQUEUEBILLINGITEMNOTSUPPORTED = "InvalidParameterValue.HybridQueueBillingItemNotSupported"
+//  INVALIDPARAMETERVALUE_HYBRIDQUEUENOTEXCLUSIVE = "InvalidParameterValue.HybridQueueNotExclusive"
 //  INVALIDPARAMETERVALUE_QUEUENAME = "InvalidParameterValue.QueueName"
 //  INVALIDPARAMETERVALUE_QUOTAEXCEEDED = "InvalidParameterValue.QuotaExceeded"
+//  OPERATIONDENIED_HYBRIDBILLINGNOTENABLED = "OperationDenied.HybridBillingNotEnabled"
 //  OPERATIONDENIED_PARTITIONNOTREADY = "OperationDenied.PartitionNotReady"
 //  OPERATIONDENIED_POSTPAYQUEUECREATEFORBIDDEN = "OperationDenied.PostpayQueueCreateForbidden"
 //  RESOURCEINUSE_QUEUENAME = "ResourceInUse.QueueName"
@@ -3923,11 +3929,17 @@ func (c *Client) CreatePartitionQueue(request *CreatePartitionQueueRequest) (res
 }
 
 // CreatePartitionQueue
-// 新增资源队列：在指定分区下创建一个新的资源队列，支持设置队列编码、别名、描述、资源规格列表和队列类型。
+// 新增资源队列：在指定分区下创建一个新的资源队列，支持设置队列编码、别名、描述、资源规格列表、队列类型，以及创建同时开通混合弹性（HybridElasticEnabled + MaxElasticCu，仅独占型单标准 CU 计费项队列可用）。
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_MISSINGREQUIREDFIELD = "InvalidParameter.MissingRequiredField"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICCUSTEPMISMATCH = "InvalidParameterValue.HybridElasticCuStepMismatch"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICMAXCUEXCEEDED = "InvalidParameterValue.HybridElasticMaxCuExceeded"
+//  INVALIDPARAMETERVALUE_HYBRIDQUEUEBILLINGITEMNOTSUPPORTED = "InvalidParameterValue.HybridQueueBillingItemNotSupported"
+//  INVALIDPARAMETERVALUE_HYBRIDQUEUENOTEXCLUSIVE = "InvalidParameterValue.HybridQueueNotExclusive"
 //  INVALIDPARAMETERVALUE_QUEUENAME = "InvalidParameterValue.QueueName"
 //  INVALIDPARAMETERVALUE_QUOTAEXCEEDED = "InvalidParameterValue.QuotaExceeded"
+//  OPERATIONDENIED_HYBRIDBILLINGNOTENABLED = "OperationDenied.HybridBillingNotEnabled"
 //  OPERATIONDENIED_PARTITIONNOTREADY = "OperationDenied.PartitionNotReady"
 //  OPERATIONDENIED_POSTPAYQUEUECREATEFORBIDDEN = "OperationDenied.PostpayQueueCreateForbidden"
 //  RESOURCEINUSE_QUEUENAME = "ResourceInUse.QueueName"
@@ -6586,7 +6598,11 @@ func NewDeletePartitionQueueResponse() (response *DeletePartitionQueueResponse) 
 // 可能返回的错误码:
 //  INVALIDPARAMETERVALUE_QUEUEIDMISMATCH = "InvalidParameterValue.QueueIdMismatch"
 //  OPERATIONDENIED_DEFAULTQUEUEDELETEFORBIDDEN = "OperationDenied.DefaultQueueDeleteForbidden"
+//  OPERATIONDENIED_HYBRIDELASTICQUEUEDELETEFORBIDDEN = "OperationDenied.HybridElasticQueueDeleteForbidden"
+//  OPERATIONDENIED_HYBRIDELASTICSCALEINFLIGHT = "OperationDenied.HybridElasticScaleInFlight"
 //  OPERATIONDENIED_PARTITIONNOTREADY = "OperationDenied.PartitionNotReady"
+//  OPERATIONDENIED_QUEUEHASRUNNINGJOBS = "OperationDenied.QueueHasRunningJobs"
+//  OPERATIONDENIED_QUEUEUSAGEUNAVAILABLE = "OperationDenied.QueueUsageUnavailable"
 //  RESOURCENOTFOUND_PARTITION = "ResourceNotFound.Partition"
 //  RESOURCENOTFOUND_PARTITIONQUEUE = "ResourceNotFound.PartitionQueue"
 func (c *Client) DeletePartitionQueue(request *DeletePartitionQueueRequest) (response *DeletePartitionQueueResponse, err error) {
@@ -6599,7 +6615,11 @@ func (c *Client) DeletePartitionQueue(request *DeletePartitionQueueRequest) (res
 // 可能返回的错误码:
 //  INVALIDPARAMETERVALUE_QUEUEIDMISMATCH = "InvalidParameterValue.QueueIdMismatch"
 //  OPERATIONDENIED_DEFAULTQUEUEDELETEFORBIDDEN = "OperationDenied.DefaultQueueDeleteForbidden"
+//  OPERATIONDENIED_HYBRIDELASTICQUEUEDELETEFORBIDDEN = "OperationDenied.HybridElasticQueueDeleteForbidden"
+//  OPERATIONDENIED_HYBRIDELASTICSCALEINFLIGHT = "OperationDenied.HybridElasticScaleInFlight"
 //  OPERATIONDENIED_PARTITIONNOTREADY = "OperationDenied.PartitionNotReady"
+//  OPERATIONDENIED_QUEUEHASRUNNINGJOBS = "OperationDenied.QueueHasRunningJobs"
+//  OPERATIONDENIED_QUEUEUSAGEUNAVAILABLE = "OperationDenied.QueueUsageUnavailable"
 //  RESOURCENOTFOUND_PARTITION = "ResourceNotFound.Partition"
 //  RESOURCENOTFOUND_PARTITIONQUEUE = "ResourceNotFound.PartitionQueue"
 func (c *Client) DeletePartitionQueueWithContext(ctx context.Context, request *DeletePartitionQueueRequest) (response *DeletePartitionQueueResponse, err error) {
@@ -6644,7 +6664,11 @@ func NewDeleteRayClusterResponse() (response *DeleteRayClusterResponse) {
 // 可能返回的错误码:
 //  INVALIDPARAMETERVALUE_QUEUEIDMISMATCH = "InvalidParameterValue.QueueIdMismatch"
 //  OPERATIONDENIED_DEFAULTQUEUEDELETEFORBIDDEN = "OperationDenied.DefaultQueueDeleteForbidden"
+//  OPERATIONDENIED_HYBRIDELASTICQUEUEDELETEFORBIDDEN = "OperationDenied.HybridElasticQueueDeleteForbidden"
+//  OPERATIONDENIED_HYBRIDELASTICSCALEINFLIGHT = "OperationDenied.HybridElasticScaleInFlight"
 //  OPERATIONDENIED_PARTITIONNOTREADY = "OperationDenied.PartitionNotReady"
+//  OPERATIONDENIED_QUEUEHASRUNNINGJOBS = "OperationDenied.QueueHasRunningJobs"
+//  OPERATIONDENIED_QUEUEUSAGEUNAVAILABLE = "OperationDenied.QueueUsageUnavailable"
 //  RESOURCENOTFOUND_PARTITION = "ResourceNotFound.Partition"
 //  RESOURCENOTFOUND_PARTITIONQUEUE = "ResourceNotFound.PartitionQueue"
 func (c *Client) DeleteRayCluster(request *DeleteRayClusterRequest) (response *DeleteRayClusterResponse, err error) {
@@ -6657,7 +6681,11 @@ func (c *Client) DeleteRayCluster(request *DeleteRayClusterRequest) (response *D
 // 可能返回的错误码:
 //  INVALIDPARAMETERVALUE_QUEUEIDMISMATCH = "InvalidParameterValue.QueueIdMismatch"
 //  OPERATIONDENIED_DEFAULTQUEUEDELETEFORBIDDEN = "OperationDenied.DefaultQueueDeleteForbidden"
+//  OPERATIONDENIED_HYBRIDELASTICQUEUEDELETEFORBIDDEN = "OperationDenied.HybridElasticQueueDeleteForbidden"
+//  OPERATIONDENIED_HYBRIDELASTICSCALEINFLIGHT = "OperationDenied.HybridElasticScaleInFlight"
 //  OPERATIONDENIED_PARTITIONNOTREADY = "OperationDenied.PartitionNotReady"
+//  OPERATIONDENIED_QUEUEHASRUNNINGJOBS = "OperationDenied.QueueHasRunningJobs"
+//  OPERATIONDENIED_QUEUEUSAGEUNAVAILABLE = "OperationDenied.QueueUsageUnavailable"
 //  RESOURCENOTFOUND_PARTITION = "ResourceNotFound.Partition"
 //  RESOURCENOTFOUND_PARTITIONQUEUE = "ResourceNotFound.PartitionQueue"
 func (c *Client) DeleteRayClusterWithContext(ctx context.Context, request *DeleteRayClusterRequest) (response *DeleteRayClusterResponse, err error) {
@@ -11170,6 +11198,7 @@ func NewDescribePartitionQueuesResponse() (response *DescribePartitionQueuesResp
 // 查询指定分区的所有队列列表
 //
 // 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
 //  RESOURCENOTFOUND_PARTITION = "ResourceNotFound.Partition"
 //  UNAUTHORIZEDOPERATION_PARTITIONACCESSDENIED = "UnauthorizedOperation.PartitionAccessDenied"
 func (c *Client) DescribePartitionQueues(request *DescribePartitionQueuesRequest) (response *DescribePartitionQueuesResponse, err error) {
@@ -11180,6 +11209,7 @@ func (c *Client) DescribePartitionQueues(request *DescribePartitionQueuesRequest
 // 查询指定分区的所有队列列表
 //
 // 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
 //  RESOURCENOTFOUND_PARTITION = "ResourceNotFound.Partition"
 //  UNAUTHORIZEDOPERATION_PARTITIONACCESSDENIED = "UnauthorizedOperation.PartitionAccessDenied"
 func (c *Client) DescribePartitionQueuesWithContext(ctx context.Context, request *DescribePartitionQueuesRequest) (response *DescribePartitionQueuesResponse, err error) {
@@ -18799,11 +18829,22 @@ func NewModifyPartitionQueueResponse() (response *ModifyPartitionQueueResponse) 
 }
 
 // ModifyPartitionQueue
-// 编辑资源队列：根据队列ID修改指定资源队列的别名（显示名）、描述、资源规格列表和队列类型等信息。队列编码（QueueName）不可变，仅作为一致性校验键。
+// 编辑资源队列：根据队列ID修改指定资源队列的别名（显示名）、描述、资源规格列表、队列类型以及混合弹性（HybridElasticEnabled 开关与 MaxElasticCu 上限）等信息。队列编码（QueueName）可选：传入时作为与 Id 的一致性校验键（不可变、不参与更新）；携带混合弹性参数时必传。混合弹性开关操作为纯弹性请求（不得与配额/展示字段同传）：true 开通、false 关闭（停止扩容信号，弹性量自然回落）。
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_MISSINGREQUIREDFIELD = "InvalidParameter.MissingRequiredField"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICCUSTEPMISMATCH = "InvalidParameterValue.HybridElasticCuStepMismatch"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICMAXCUEXCEEDED = "InvalidParameterValue.HybridElasticMaxCuExceeded"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICPARAMCONFLICT = "InvalidParameterValue.HybridElasticParamConflict"
+//  INVALIDPARAMETERVALUE_HYBRIDQUEUENOTEXCLUSIVE = "InvalidParameterValue.HybridQueueNotExclusive"
 //  INVALIDPARAMETERVALUE_QUEUEIDMISMATCH = "InvalidParameterValue.QueueIdMismatch"
+//  INVALIDPARAMETERVALUE_QUEUENAMEREQUIREDFORHYBRIDELASTIC = "InvalidParameterValue.QueueNameRequiredForHybridElastic"
 //  INVALIDPARAMETERVALUE_QUOTAEXCEEDED = "InvalidParameterValue.QuotaExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_HYBRIDELASTICNOTENABLEDQUEUE = "OperationDenied.HybridElasticNotEnabledQueue"
+//  OPERATIONDENIED_HYBRIDELASTICQUEUEPENDING = "OperationDenied.HybridElasticQueuePending"
+//  OPERATIONDENIED_HYBRIDELASTICQUEUETYPECHANGEFORBIDDEN = "OperationDenied.HybridElasticQueueTypeChangeForbidden"
 //  OPERATIONDENIED_PARTITIONNOTREADY = "OperationDenied.PartitionNotReady"
 //  RESOURCENOTFOUND_PARTITION = "ResourceNotFound.Partition"
 //  RESOURCENOTFOUND_PARTITIONQUEUE = "ResourceNotFound.PartitionQueue"
@@ -18812,11 +18853,22 @@ func (c *Client) ModifyPartitionQueue(request *ModifyPartitionQueueRequest) (res
 }
 
 // ModifyPartitionQueue
-// 编辑资源队列：根据队列ID修改指定资源队列的别名（显示名）、描述、资源规格列表和队列类型等信息。队列编码（QueueName）不可变，仅作为一致性校验键。
+// 编辑资源队列：根据队列ID修改指定资源队列的别名（显示名）、描述、资源规格列表、队列类型以及混合弹性（HybridElasticEnabled 开关与 MaxElasticCu 上限）等信息。队列编码（QueueName）可选：传入时作为与 Id 的一致性校验键（不可变、不参与更新）；携带混合弹性参数时必传。混合弹性开关操作为纯弹性请求（不得与配额/展示字段同传）：true 开通、false 关闭（停止扩容信号，弹性量自然回落）。
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_MISSINGREQUIREDFIELD = "InvalidParameter.MissingRequiredField"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICCUSTEPMISMATCH = "InvalidParameterValue.HybridElasticCuStepMismatch"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICMAXCUEXCEEDED = "InvalidParameterValue.HybridElasticMaxCuExceeded"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICPARAMCONFLICT = "InvalidParameterValue.HybridElasticParamConflict"
+//  INVALIDPARAMETERVALUE_HYBRIDQUEUENOTEXCLUSIVE = "InvalidParameterValue.HybridQueueNotExclusive"
 //  INVALIDPARAMETERVALUE_QUEUEIDMISMATCH = "InvalidParameterValue.QueueIdMismatch"
+//  INVALIDPARAMETERVALUE_QUEUENAMEREQUIREDFORHYBRIDELASTIC = "InvalidParameterValue.QueueNameRequiredForHybridElastic"
 //  INVALIDPARAMETERVALUE_QUOTAEXCEEDED = "InvalidParameterValue.QuotaExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_HYBRIDELASTICNOTENABLEDQUEUE = "OperationDenied.HybridElasticNotEnabledQueue"
+//  OPERATIONDENIED_HYBRIDELASTICQUEUEPENDING = "OperationDenied.HybridElasticQueuePending"
+//  OPERATIONDENIED_HYBRIDELASTICQUEUETYPECHANGEFORBIDDEN = "OperationDenied.HybridElasticQueueTypeChangeForbidden"
 //  OPERATIONDENIED_PARTITIONNOTREADY = "OperationDenied.PartitionNotReady"
 //  RESOURCENOTFOUND_PARTITION = "ResourceNotFound.Partition"
 //  RESOURCENOTFOUND_PARTITIONQUEUE = "ResourceNotFound.PartitionQueue"

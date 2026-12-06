@@ -511,31 +511,35 @@ type BackupInstance struct {
 }
 
 type BackupPlan struct {
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 备份策略ID
+	// <p>备份策略ID</p>
 	AutoBackupPolicyId *string `json:"AutoBackupPolicyId,omitnil,omitempty" name:"AutoBackupPolicyId"`
 
-	// 修改时间
+	// <p>修改时间</p>
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// APP ID
+	// <p>APP ID。<b>仅运营端查询（AppId=1）时返回</b>；普通租户查询的响应中不包含该字段。</p>
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// 备份数量
+	// <p>备份数量</p>
 	BackupCount *uint64 `json:"BackupCount,omitnil,omitempty" name:"BackupCount"`
 
-	// 上次执行时间
+	// <p>上次执行时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	LastTriggerTime *string `json:"LastTriggerTime,omitnil,omitempty" name:"LastTriggerTime"`
 
-	// 上次执行错误信息，如果为空表示上次执行成功。
+	// <p>上次执行错误信息，如果为空表示上次执行成功。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	LastTriggerError *string `json:"LastTriggerError,omitnil,omitempty" name:"LastTriggerError"`
+
+	// <p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LatestBackupState *string `json:"LatestBackupState,omitnil,omitempty" name:"LatestBackupState"`
 }
 
 type BackupPolicyOverview struct {
@@ -6710,9 +6714,13 @@ type PlanInfo struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EnableObjectTags *bool `json:"EnableObjectTags,omitnil,omitempty" name:"EnableObjectTags"`
 
-	// <p>产品存储类型。CFS 资源返回文件系统存储类型；非 CFS 资源无存储类型，返回资源类型标识。</p><p>枚举值：</p><ul><li>SD： 文件系统通用标准型存储</li><li>HP： 文件系统通用性能性存储</li><li>TB： 文件系统Turbo标准型存储</li><li>TP： 文件系统Turbo性能型存储</li><li>THP： 文件系统Turbo吞吐型存储</li><li>CVM_AGENT： CVM 资源（非 CFS 资源时返回）</li><li>COS_AGENT： COS 资源（非 CFS 资源时返回）</li></ul>
+	// <p>产品存储类型</p><p>枚举值：</p><ul><li>SD： 文件系统通用标准型存储</li><li>HP： 文件系统通用性能性存储</li><li>TB： 文件系统Turbo标准型存储</li><li>TP： 文件系统Turbo性能型存储</li><li>THP： 文件系统Turbo吞吐型存储</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ProductType *string `json:"ProductType,omitnil,omitempty" name:"ProductType"`
+
+	// <p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LatestBackupState *string `json:"LatestBackupState,omitnil,omitempty" name:"LatestBackupState"`
 }
 
 type Policy struct {

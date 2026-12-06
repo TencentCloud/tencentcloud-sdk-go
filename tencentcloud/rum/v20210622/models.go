@@ -14817,6 +14817,9 @@ type DescribeTDEMBusinessSystemsRequestParams struct {
 
 	// <p>演示模式开关</p>
 	DemoMode *bool `json:"DemoMode,omitnil,omitempty" name:"DemoMode"`
+
+	// <p>搜索关键词</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 }
 
 type DescribeTDEMBusinessSystemsRequest struct {
@@ -14830,6 +14833,9 @@ type DescribeTDEMBusinessSystemsRequest struct {
 
 	// <p>演示模式开关</p>
 	DemoMode *bool `json:"DemoMode,omitnil,omitempty" name:"DemoMode"`
+
+	// <p>搜索关键词</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 }
 
 func (r *DescribeTDEMBusinessSystemsRequest) ToJsonString() string {
@@ -14847,6 +14853,7 @@ func (r *DescribeTDEMBusinessSystemsRequest) FromJsonString(s string) error {
 	delete(f, "Offset")
 	delete(f, "Limit")
 	delete(f, "DemoMode")
+	delete(f, "Keyword")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeTDEMBusinessSystemsRequest has unknown keys!", "")
 	}
@@ -17265,6 +17272,9 @@ type DescribeTDEMMetricSummaryResponseParams struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Results []*MetricSummaryBatchItem `json:"Results,omitnil,omitempty" name:"Results"`
 
+	// <p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+	MaybeUncollected *bool `json:"MaybeUncollected,omitnil,omitempty" name:"MaybeUncollected"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -17406,6 +17416,9 @@ type DescribeTDEMMetricTrendResponseParams struct {
 	// <p>批量结果，Queries 非空时返回</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Results []*MetricTrendBatchItem `json:"Results,omitnil,omitempty" name:"Results"`
+
+	// <p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+	MaybeUncollected *bool `json:"MaybeUncollected,omitnil,omitempty" name:"MaybeUncollected"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`

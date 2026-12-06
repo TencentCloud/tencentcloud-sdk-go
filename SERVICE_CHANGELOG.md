@@ -1,4 +1,4 @@
-# Release v1.3.227
+# Release v1.3.228
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -479,6 +479,29 @@
 
 
 
+## 灾备中心(bdrc) 版本：2026-03-30
+
+### 第 8 次发布
+
+发布时间：2026-12-07 01:11:30
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [BackupPlan](https://cloud.tencent.com/document/api/1824/136824#BackupPlan)
+
+	* 新增成员：LatestBackupState
+
+* [PlanInfo](https://cloud.tencent.com/document/api/1824/136824#PlanInfo)
+
+	* 新增成员：LatestBackupState
+
+
+
+
 ## 运维安全中心（堡垒机）(bh) 版本：2023-04-18
 
 ### 第 42 次发布
@@ -804,6 +827,27 @@
 
 
 ## 负载均衡(clb) 版本：2018-03-17
+
+### 第 179 次发布
+
+发布时间：2026-12-07 01:27:10
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ModifyModelRouterAttributes](https://cloud.tencent.com/document/api/214/133203)
+
+	* 新增入参：RealtimeConfig, QoSConfig
+
+
+新增数据结构：
+
+* [ModelWatermarks](https://cloud.tencent.com/document/api/214/30694#ModelWatermarks)
+* [QoSConfig](https://cloud.tencent.com/document/api/214/30694#QoSConfig)
+* [Watermarks](https://cloud.tencent.com/document/api/214/30694#Watermarks)
 
 ### 第 178 次发布
 
@@ -1486,6 +1530,36 @@
 
 ## 数据湖计算 DLC(dlc) 版本：2021-01-25
 
+### 第 192 次发布
+
+发布时间：2026-12-07 01:54:45
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreatePartitionQueue](https://cloud.tencent.com/document/api/1342/135517)
+
+	* 新增入参：HybridElasticEnabled, MaxElasticCu
+
+* [ModifyPartitionQueue](https://cloud.tencent.com/document/api/1342/135507)
+
+	* 新增入参：MaxElasticCu, HybridElasticEnabled
+
+
+修改数据结构：
+
+* [PartitionInfo](https://cloud.tencent.com/document/api/1342/53778#PartitionInfo)
+
+	* 新增成员：IsolatedTime
+
+* [QueueInfo](https://cloud.tencent.com/document/api/1342/53778#QueueInfo)
+
+	* 新增成员：HybridElasticStatus, MaxElasticCu
+
+
 ### 第 191 次发布
 
 发布时间：2026-12-04 01:46:30
@@ -1979,6 +2053,25 @@
 
 
 
+## 轻量应用服务器(lighthouse) 版本：2020-03-24
+
+### 第 83 次发布
+
+发布时间：2026-12-07 02:25:47
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ResetInstancesPassword](https://cloud.tencent.com/document/api/1207/55546)
+
+	* 新增入参：Username
+
+
+
+
 ## 云直播CSS(live) 版本：2018-08-01
 
 ### 第 199 次发布
@@ -2205,6 +2298,21 @@
 
 
 ## 媒体处理(mps) 版本：2019-06-12
+
+### 第 264 次发布
+
+发布时间：2026-12-07 02:35:32
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/862/137208)
+
+	* 新增入参：FaceStrictMode, SeamLess, TexRes, TexFmt, BakeLighting, AoStrength, AddRma, Footnote
+
 
 ### 第 263 次发布
 
@@ -2454,6 +2562,29 @@
 
 ## 前端性能监控(rum) 版本：2021-06-22
 
+### 第 60 次发布
+
+发布时间：2026-12-07 02:47:00
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeTDEMBusinessSystems](https://cloud.tencent.com/document/api/1464/139634)
+
+	* 新增入参：Keyword
+
+* [DescribeTDEMMetricSummary](https://cloud.tencent.com/document/api/1464/139661)
+
+	* 新增出参：MaybeUncollected
+
+* [DescribeTDEMMetricTrend](https://cloud.tencent.com/document/api/1464/139660)
+
+	* 新增出参：MaybeUncollected
+
+
 ### 第 59 次发布
 
 发布时间：2026-12-04 02:31:11
@@ -2633,6 +2764,25 @@
 新增接口：
 
 * [DescribeStableIPTask](https://cloud.tencent.com/document/api/1243/141279)
+
+
+
+## 容器镜像服务(tcr) 版本：2019-09-24
+
+### 第 84 次发布
+
+发布时间：2026-12-07 02:56:19
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [ReplicationPolicyInfo](https://cloud.tencent.com/document/api/1141/41603#ReplicationPolicyInfo)
+
+	* 新增成员：Deletion
+
 
 
 
@@ -3193,6 +3343,21 @@
 
 ## TokenHub(tokenhub) 版本：2026-03-22
 
+### 第 31 次发布
+
+发布时间：2026-12-07 03:11:04
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [UsageDetailItem](https://cloud.tencent.com/document/api/1823/132279#UsageDetailItem)
+
+	* 新增成员：Protocol, SessionId, CacheWrite5mQuota, CacheWrite1hQuota, CacheWrite5mToken, CacheWrite1hToken
+
+
 ### 第 30 次发布
 
 发布时间：2026-12-01 03:06:00
@@ -3455,6 +3620,21 @@
 
 
 ## 云点播(vod) 版本：2018-07-17
+
+### 第 300 次发布
+
+发布时间：2026-12-07 03:18:52
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [SearchMediaBySemantics](https://cloud.tencent.com/document/api/266/126287)
+
+	* 新增入参：ClassIds
+
 
 ### 第 299 次发布
 

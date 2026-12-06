@@ -128,6 +128,15 @@ const (
 	// 监听器协议检查失败，比如相关协议不支持对应操作。
 	INVALIDPARAMETER_PROTOCOLCHECKFAILED = "InvalidParameter.ProtocolCheckFailed"
 
+	// QoS 配置无效，请检查QoS 配置是否符合配置要求。
+	INVALIDPARAMETER_QOSCONFIG = "InvalidParameter.QosConfig"
+
+	// 当前输入的模型名称不是当前指定实例已关联的生文模型的对外名称。
+	INVALIDPARAMETER_QOSMODEL = "InvalidParameter.QosModel"
+
+	// 优先级配置不满足配置规范，必须是整数 0、1 或 2。
+	INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
+
 	// 地域无效。
 	INVALIDPARAMETER_REGIONNOTFOUND = "InvalidParameter.RegionNotFound"
 
@@ -223,6 +232,9 @@ const (
 
 	// 模型路由资源包当前状态不支持退款，仅 status=0 的资源包可执行退款。
 	UNSUPPORTEDOPERATION_MODELROUTERRESOURCEPACKAGESTATUSNOTREFUNDABLE = "UnsupportedOperation.ModelRouterResourcePackageStatusNotRefundable"
+
+	// QoS 配置仅支持生文模型。
+	UNSUPPORTEDOPERATION_QOSNOTSUPPORTED = "UnsupportedOperation.QosNotSupported"
 
 	// 当前byok实例（serviceprovider）的状态不支持该操作。
 	UNSUPPORTEDOPERATION_SERVICEPROVIDERSTATUS = "UnsupportedOperation.ServiceProviderStatus"

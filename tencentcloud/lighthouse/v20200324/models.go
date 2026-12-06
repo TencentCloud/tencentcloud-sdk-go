@@ -9480,27 +9480,35 @@ func (r *ResetInstanceResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ResetInstancesPasswordRequestParams struct {
-	// 实例 ID 列表。每次请求批量实例的上限为 100。可通过 <a href="https://cloud.tencent.com/document/product/1207/47573">DescribeInstances</a> 接口返回值中的 InstanceId 获取。
+	// <p>实例 ID 列表。每次请求批量实例的上限为 100。可通过 <a href="https://cloud.tencent.com/document/product/1207/47573">DescribeInstances</a> 接口返回值中的 InstanceId 获取。</p>
 	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
 
-	// 实例登录密码。不同操作系统类型密码复杂度限制不一样，具体如下：</br> `LINUX_UNIX` 实例密码必须 8-30 位，推荐使用 12 位以上密码，不能以“/”开头，至少包含以下字符中的三种不同字符，字符种类：</br> <li>小写字母：[a-z]</br></li> <li>大写字母：[A-Z]</br></li> <li>数字：0-9</br></li> <li>特殊字符： ()\`\~!@#$%^&\*-+=\_|{}[]:;' <>,.?/</li></br> `WINDOWS` 实例密码必须 12-30 位，不能以“/”开头且不包括用户名，至少包含以下字符中的三种不同字符</br> <li>小写字母：[a-z]</br></li> <li>大写字母：[A-Z]</br></li> <li>数字： 0-9</br></li> <li>特殊字符：()\`~!@#$%^&\*-+=\_|{}[]:;' <>,.?/</br></li> <li>如果实例即包含 `LINUX_UNIX` 实例又包含 `WINDOWS` 实例，则密码复杂度限制按照 `WINDOWS` 实例的限制。</li>
+	// <p>实例登录密码。不同操作系统类型密码复杂度限制不一样，具体如下：<br> <code>LINUX_UNIX</code> 实例密码必须 8-30 位，推荐使用 12 位以上密码，不能以“/”开头，至少包含以下字符中的三种不同字符，字符种类：<br> <li>小写字母：[a-z]<br></li> <li>大写字母：[A-Z]<br></li> <li>数字：0-9<br></li> <li>特殊字符： ()`~!@#$%^&amp;*-+=_|{}[]:;&#39; &lt;&gt;,.?/</li><br> <code>WINDOWS</code> 实例密码必须 12-30 位，不能以“/”开头且不包括用户名，至少包含以下字符中的三种不同字符<br> <li>小写字母：[a-z]<br></li> <li>大写字母：[A-Z]<br></li> <li>数字： 0-9<br></li> <li>特殊字符：()`~!@#$%^&amp;*-+=_|{}[]:;&#39; &lt;&gt;,.?/<br></li> <li>如果实例即包含 <code>LINUX_UNIX</code> 实例又包含 <code>WINDOWS</code> 实例，则密码复杂度限制按照 <code>WINDOWS</code> 实例的限制。</li></p>
 	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
 
-	// 待重置密码的实例操作系统用户名。不得超过 64 个字符。
+	// <p>待重置密码的实例操作系统用户名。不得超过 64 个字符。</p>
+	//
+	// Deprecated: UserName is deprecated.
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
+
+	// <p>待重置密码的实例操作系统用户名。不得超过 64 个字符。</p>
+	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
 }
 
 type ResetInstancesPasswordRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例 ID 列表。每次请求批量实例的上限为 100。可通过 <a href="https://cloud.tencent.com/document/product/1207/47573">DescribeInstances</a> 接口返回值中的 InstanceId 获取。
+	// <p>实例 ID 列表。每次请求批量实例的上限为 100。可通过 <a href="https://cloud.tencent.com/document/product/1207/47573">DescribeInstances</a> 接口返回值中的 InstanceId 获取。</p>
 	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
 
-	// 实例登录密码。不同操作系统类型密码复杂度限制不一样，具体如下：</br> `LINUX_UNIX` 实例密码必须 8-30 位，推荐使用 12 位以上密码，不能以“/”开头，至少包含以下字符中的三种不同字符，字符种类：</br> <li>小写字母：[a-z]</br></li> <li>大写字母：[A-Z]</br></li> <li>数字：0-9</br></li> <li>特殊字符： ()\`\~!@#$%^&\*-+=\_|{}[]:;' <>,.?/</li></br> `WINDOWS` 实例密码必须 12-30 位，不能以“/”开头且不包括用户名，至少包含以下字符中的三种不同字符</br> <li>小写字母：[a-z]</br></li> <li>大写字母：[A-Z]</br></li> <li>数字： 0-9</br></li> <li>特殊字符：()\`~!@#$%^&\*-+=\_|{}[]:;' <>,.?/</br></li> <li>如果实例即包含 `LINUX_UNIX` 实例又包含 `WINDOWS` 实例，则密码复杂度限制按照 `WINDOWS` 实例的限制。</li>
+	// <p>实例登录密码。不同操作系统类型密码复杂度限制不一样，具体如下：<br> <code>LINUX_UNIX</code> 实例密码必须 8-30 位，推荐使用 12 位以上密码，不能以“/”开头，至少包含以下字符中的三种不同字符，字符种类：<br> <li>小写字母：[a-z]<br></li> <li>大写字母：[A-Z]<br></li> <li>数字：0-9<br></li> <li>特殊字符： ()`~!@#$%^&amp;*-+=_|{}[]:;&#39; &lt;&gt;,.?/</li><br> <code>WINDOWS</code> 实例密码必须 12-30 位，不能以“/”开头且不包括用户名，至少包含以下字符中的三种不同字符<br> <li>小写字母：[a-z]<br></li> <li>大写字母：[A-Z]<br></li> <li>数字： 0-9<br></li> <li>特殊字符：()`~!@#$%^&amp;*-+=_|{}[]:;&#39; &lt;&gt;,.?/<br></li> <li>如果实例即包含 <code>LINUX_UNIX</code> 实例又包含 <code>WINDOWS</code> 实例，则密码复杂度限制按照 <code>WINDOWS</code> 实例的限制。</li></p>
 	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
 
-	// 待重置密码的实例操作系统用户名。不得超过 64 个字符。
+	// <p>待重置密码的实例操作系统用户名。不得超过 64 个字符。</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
+
+	// <p>待重置密码的实例操作系统用户名。不得超过 64 个字符。</p>
+	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
 }
 
 func (r *ResetInstancesPasswordRequest) ToJsonString() string {
@@ -9518,6 +9526,7 @@ func (r *ResetInstancesPasswordRequest) FromJsonString(s string) error {
 	delete(f, "InstanceIds")
 	delete(f, "Password")
 	delete(f, "UserName")
+	delete(f, "Username")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ResetInstancesPasswordRequest has unknown keys!", "")
 	}

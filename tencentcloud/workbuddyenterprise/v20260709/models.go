@@ -380,7 +380,7 @@ type ConnectorInfo struct {
 	// <p>归属企业 ID</p>
 	EnterpriseId *string `json:"EnterpriseId,omitnil,omitempty" name:"EnterpriseId"`
 
-	// <p>连接器类型：MCP_SERVER / A2A / API_SERVICE</p>
+	// <p>连接器类型：MCP_SERVER / A2A / API_SERVICE / CUSTOM</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
 	// <p>上游服务地址</p>

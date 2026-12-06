@@ -3826,55 +3826,65 @@ func (r *UpgradeTokenPlanTeamOrderResponse) FromJsonString(s string) error {
 }
 
 type UsageDetailItem struct {
-	// 主账号 UIN。
+	// <p>主账号 UIN。</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// 模型名称。
+	// <p>模型名称。</p>
 	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
-	// APIKey ID。
+	// <p>APIKey ID。</p>
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// APIKey 名称。
+	// <p>APIKey 名称。</p>
 	ApiKeyName *string `json:"ApiKeyName,omitnil,omitempty" name:"ApiKeyName"`
 
-	// 请求 ID。
+	// <p>请求 ID。</p>
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 
-	// 请求时间（RFC3339 格式）。
+	// <p>请求时间（RFC3339 格式）。</p>
 	RequestTime *string `json:"RequestTime,omitnil,omitempty" name:"RequestTime"`
 
-	// 输入 token 数。
+	// <p>输入 token 数。</p>
 	InputToken *int64 `json:"InputToken,omitnil,omitempty" name:"InputToken"`
 
-	// 缓存 token 数。
+	// <p>缓存 token 数。</p>
 	CacheToken *int64 `json:"CacheToken,omitnil,omitempty" name:"CacheToken"`
 
-	// 输出 token 数。
+	// <p>输出 token 数。</p>
 	OutputToken *int64 `json:"OutputToken,omitnil,omitempty" name:"OutputToken"`
 
-	// 总 token 数。
+	// <p>总 token 数。</p>
 	TotalToken *int64 `json:"TotalToken,omitnil,omitempty" name:"TotalToken"`
 
-	// 未命中缓存输入消耗额度。单位说明如下：
-	// - 套餐类型为专业套餐（enterprise），单位取值为积分；
-	// - 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+	// <p>未命中缓存输入消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
 	InputQuota *string `json:"InputQuota,omitnil,omitempty" name:"InputQuota"`
 
-	// 缓存消耗额度。单位说明如下：
-	// - 套餐类型为专业套餐（enterprise），单位取值为积分；
-	// - 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+	// <p>缓存消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
 	CacheQuota *string `json:"CacheQuota,omitnil,omitempty" name:"CacheQuota"`
 
-	// 输出消耗额度。单位说明如下：
-	// - 套餐类型为专业套餐（enterprise），单位取值为积分；
-	// - 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+	// <p>输出消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
 	OutputQuota *string `json:"OutputQuota,omitnil,omitempty" name:"OutputQuota"`
 
-	// 总消耗额度。单位说明如下：
-	// - 套餐类型为专业套餐（enterprise），单位取值为积分；
-	// - 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+	// <p>总消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
 	TotalQuota *string `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
+
+	// <p>协议类型，如 /plan/v3/chat/completions</p>
+	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
+
+	// <p>客户端会话标识（X-Session-ID 原值，≤256 字节）</p>
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// <p>写缓存（5 分钟 TTL）积分</p>
+	CacheWrite5mQuota *string `json:"CacheWrite5mQuota,omitnil,omitempty" name:"CacheWrite5mQuota"`
+
+	// <p>写缓存（1 小时 TTL）积分</p>
+	CacheWrite1hQuota *string `json:"CacheWrite1hQuota,omitnil,omitempty" name:"CacheWrite1hQuota"`
+
+	// <p>写缓存（5 分钟 TTL）token 数。</p>
+	CacheWrite5mToken *int64 `json:"CacheWrite5mToken,omitnil,omitempty" name:"CacheWrite5mToken"`
+
+	// <p>写缓存（1 小时 TTL）token 数。</p>
+	CacheWrite1hToken *int64 `json:"CacheWrite1hToken,omitnil,omitempty" name:"CacheWrite1hToken"`
 }
 
 type UsageRankItem struct {

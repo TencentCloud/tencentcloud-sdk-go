@@ -3105,6 +3105,7 @@ func NewModifyPasswordComplexityResponse() (response *ModifyPasswordComplexityRe
 //  FAILEDOPERATION_PASSWORDCOMPLEXITYPERSISTERROR = "FailedOperation.PasswordComplexityPersistError"
 //  INVALIDPARAMETER_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameter.PasswordComplexityParamError"
 //  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
+//  INVALIDPARAMETERVALUE_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameterValue.PasswordComplexityParamError"
 //  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
 //  OPERATIONDENIED_PASSWORDCOMPLEXITYUPDATINGERROR = "OperationDenied.PasswordComplexityUpdatingError"
 func (c *Client) ModifyPasswordComplexity(request *ModifyPasswordComplexityRequest) (response *ModifyPasswordComplexityResponse, err error) {
@@ -3122,6 +3123,7 @@ func (c *Client) ModifyPasswordComplexity(request *ModifyPasswordComplexityReque
 //  FAILEDOPERATION_PASSWORDCOMPLEXITYPERSISTERROR = "FailedOperation.PasswordComplexityPersistError"
 //  INVALIDPARAMETER_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameter.PasswordComplexityParamError"
 //  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
+//  INVALIDPARAMETERVALUE_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameterValue.PasswordComplexityParamError"
 //  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
 //  OPERATIONDENIED_PASSWORDCOMPLEXITYUPDATINGERROR = "OperationDenied.PasswordComplexityUpdatingError"
 func (c *Client) ModifyPasswordComplexityWithContext(ctx context.Context, request *ModifyPasswordComplexityRequest) (response *ModifyPasswordComplexityResponse, err error) {

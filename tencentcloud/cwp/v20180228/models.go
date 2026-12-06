@@ -13870,52 +13870,38 @@ func (r *DescribeBaselineHostTopResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBaselineItemDetectListRequestParams struct {
-	// <li>HostId - string - 是否必填：否 - 主机Id</li>
-	// <li>RuleId - int64 - 是否必填：否 - 规则Id</li>
-	// <li>PolicyId - int64 - 是否必填：否 - 规则Id</li>
-	// <li>ItemName - string - 是否必填：否 - 项名称</li>
-	// <li>DetectStatus - int - 是否必填：否 - 检测状态</li>
-	// <li>Level - int - 是否必填：否 - 风险等级</li>
-	// <li>StartTime - string - 是否必填：否 - 开始时间</li>
-	// <li>EndTime - string - 是否必填：否 - 结束时间</li>
+	// <li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 限制条数,默认10,最大100
+	// <p>限制条数,默认10,最大100</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量,默认0
+	// <p>偏移量,默认0</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序方式: [ASC:升序|DESC:降序]
+	// <p>排序方式: [ASC:升序|DESC:降序]</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 可选排序列: [HostCount|FirstTime|LastTime]
+	// <p>可选排序列: [HostCount|FirstTime|LastTime]</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
 type DescribeBaselineItemDetectListRequest struct {
 	*tchttp.BaseRequest
 	
-	// <li>HostId - string - 是否必填：否 - 主机Id</li>
-	// <li>RuleId - int64 - 是否必填：否 - 规则Id</li>
-	// <li>PolicyId - int64 - 是否必填：否 - 规则Id</li>
-	// <li>ItemName - string - 是否必填：否 - 项名称</li>
-	// <li>DetectStatus - int - 是否必填：否 - 检测状态</li>
-	// <li>Level - int - 是否必填：否 - 风险等级</li>
-	// <li>StartTime - string - 是否必填：否 - 开始时间</li>
-	// <li>EndTime - string - 是否必填：否 - 结束时间</li>
+	// <li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 限制条数,默认10,最大100
+	// <p>限制条数,默认10,最大100</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量,默认0
+	// <p>偏移量,默认0</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序方式: [ASC:升序|DESC:降序]
+	// <p>排序方式: [ASC:升序|DESC:降序]</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 可选排序列: [HostCount|FirstTime|LastTime]
+	// <p>可选排序列: [HostCount|FirstTime|LastTime]</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -13944,10 +13930,10 @@ func (r *DescribeBaselineItemDetectListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBaselineItemDetectListResponseParams struct {
-	// 总数
+	// <p>总数</p>
 	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
 
-	// 无
+	// <p>无</p>
 	List []*BaselineItemDetect `json:"List,omitnil,omitempty" name:"List"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -23208,56 +23194,50 @@ func (r *DescribeRansomDefenseBackupListResponse) FromJsonString(s string) error
 
 // Predefined struct for user
 type DescribeRansomDefenseEventsListRequestParams struct {
-	// 分页参数 最大100条
+	// <p>分页参数 最大100条</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 分页参数
+	// <p>分页参数</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 过滤条件。
-	// <li>HostName- string- 主机名称</li>
-	// <li>Status - Uint64 - 0待处理，1已处理，2已信任</li>
-	// <li>HostIp- String - 主机ip</li>
+	// <p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 排序方法 ASC DESC
+	// <p>排序方法 ASC DESC</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段支持CreateTime
+	// <p>排序字段支持CreateTime</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 
-	// 事件创建起始时间
+	// <p>事件创建起始时间</p>
 	CreateBeginTime *string `json:"CreateBeginTime,omitnil,omitempty" name:"CreateBeginTime"`
 
-	// 事件创建结束时间
+	// <p>事件创建结束时间</p>
 	CreateEndTime *string `json:"CreateEndTime,omitnil,omitempty" name:"CreateEndTime"`
 }
 
 type DescribeRansomDefenseEventsListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 分页参数 最大100条
+	// <p>分页参数 最大100条</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 分页参数
+	// <p>分页参数</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 过滤条件。
-	// <li>HostName- string- 主机名称</li>
-	// <li>Status - Uint64 - 0待处理，1已处理，2已信任</li>
-	// <li>HostIp- String - 主机ip</li>
+	// <p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 排序方法 ASC DESC
+	// <p>排序方法 ASC DESC</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段支持CreateTime
+	// <p>排序字段支持CreateTime</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 
-	// 事件创建起始时间
+	// <p>事件创建起始时间</p>
 	CreateBeginTime *string `json:"CreateBeginTime,omitnil,omitempty" name:"CreateBeginTime"`
 
-	// 事件创建结束时间
+	// <p>事件创建结束时间</p>
 	CreateEndTime *string `json:"CreateEndTime,omitnil,omitempty" name:"CreateEndTime"`
 }
 
@@ -23288,10 +23268,10 @@ func (r *DescribeRansomDefenseEventsListRequest) FromJsonString(s string) error 
 
 // Predefined struct for user
 type DescribeRansomDefenseEventsListResponseParams struct {
-	// 事件列表
+	// <p>事件列表</p>
 	List []*RansomDefenseEvent `json:"List,omitnil,omitempty" name:"List"`
 
-	// 分页查询记录总数
+	// <p>分页查询记录总数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -44764,70 +44744,70 @@ type RansomDefenseBackup struct {
 }
 
 type RansomDefenseEvent struct {
-	// 事件id
+	// <p>事件id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 主机uuid
+	// <p>主机uuid</p>
 	Uuid *string `json:"Uuid,omitnil,omitempty" name:"Uuid"`
 
-	// cvm uuid
+	// <p>cvm uuid</p>
 	Quuid *string `json:"Quuid,omitnil,omitempty" name:"Quuid"`
 
-	// 主机名称
+	// <p>主机名称</p>
 	HostName *string `json:"HostName,omitnil,omitempty" name:"HostName"`
 
-	// 事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份
+	// <p>事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 被篡改文件路径
+	// <p>被篡改文件路径</p>
 	BaitFilePath *string `json:"BaitFilePath,omitnil,omitempty" name:"BaitFilePath"`
 
-	// 恶意文件路径
+	// <p>恶意文件路径</p>
 	FilePath *string `json:"FilePath,omitnil,omitempty" name:"FilePath"`
 
-	// 恶意进程id
+	// <p>恶意进程id</p>
 	Pid *uint64 `json:"Pid,omitnil,omitempty" name:"Pid"`
 
-	// 恶意进程参数
+	// <p>恶意进程参数</p>
 	PidParam *string `json:"PidParam,omitnil,omitempty" name:"PidParam"`
 
-	// 恶意文件大小
+	// <p>恶意文件大小</p>
 	FileSize *uint64 `json:"FileSize,omitnil,omitempty" name:"FileSize"`
 
-	// 恶意文件md5
+	// <p>恶意文件md5</p>
 	FileMd5 *string `json:"FileMd5,omitnil,omitempty" name:"FileMd5"`
 
-	// 事件类型：0加密勒索，1文件篡改
+	// <p>事件类型：0加密勒索，1文件篡改</p>
 	Type *uint64 `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 事件发送时间
+	// <p>事件发送时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// cvm 实例id
+	// <p>cvm 实例id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 事件修改事件
+	// <p>事件修改事件</p>
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// 策略id
+	// <p>策略id</p>
 	StrategyId *uint64 `json:"StrategyId,omitnil,omitempty" name:"StrategyId"`
 
-	// 策略名称
+	// <p>策略名称</p>
 	StrategyName *string `json:"StrategyName,omitnil,omitempty" name:"StrategyName"`
 
-	// 主机外网ip
+	// <p>主机外网ip</p>
 	HostIp *string `json:"HostIp,omitnil,omitempty" name:"HostIp"`
 
-	// 主机内网ip
+	// <p>主机内网ip</p>
 	WanIp *string `json:"WanIp,omitnil,omitempty" name:"WanIp"`
 
-	// 进程树 base64 json
+	// <p>进程树 base64 json</p>
 	PsTree *string `json:"PsTree,omitnil,omitempty" name:"PsTree"`
 
-	// 进程启动时间
+	// <p>进程启动时间</p>
 	ProcessStartTime *string `json:"ProcessStartTime,omitnil,omitempty" name:"ProcessStartTime"`
 
-	// 主机拥有快照备份数
+	// <p>主机拥有快照备份数</p>
 	SnapshotNum *uint64 `json:"SnapshotNum,omitnil,omitempty" name:"SnapshotNum"`
 }
 

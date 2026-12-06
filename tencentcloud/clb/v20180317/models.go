@@ -12006,6 +12006,14 @@ type ModelTestResult struct {
 	TestConnectionRequest *TestConnectionRequestInfo `json:"TestConnectionRequest,omitnil,omitempty" name:"TestConnectionRequest"`
 }
 
+type ModelWatermarks struct {
+	// <p>BYOK模型的对外名称</p><p>BYOK模型的对外名称也即用户请求访问的模型名称。仅支持生文模型。</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>指定名称的BYOK模型的各优先级水位配置</p><p>需满足0 &lt; W(2) ≤ W(1) ≤ W(0) ≤ 100，即更高优先级的水位配置必须大于等于低一级优先级的水位配置。</p>
+	Watermarks []*Watermarks `json:"Watermarks,omitnil,omitempty" name:"Watermarks"`
+}
+
 // Predefined struct for user
 type ModifyBlockIPListRequestParams struct {
 	// 负载均衡实例ID
@@ -13531,7 +13539,7 @@ type ModifyModelRouterAttributesRequestParams struct {
 	// <p>带宽</p><p>取值范围：[1, 2048]</p><p>单位：Mbps</p>
 	Bandwidth *uint64 `json:"Bandwidth,omitnil,omitempty" name:"Bandwidth"`
 
-	// <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>
+	// <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul>
 	Capability *string `json:"Capability,omitnil,omitempty" name:"Capability"`
 
 	// <p>Embedding 调度配置</p><p>传入该参数时，必须传Capability为embedding</p>
@@ -13557,6 +13565,12 @@ type ModifyModelRouterAttributesRequestParams struct {
 
 	// <p>监听端口</p><p>取值范围：[1, 65535]</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// <p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p>
+	RealtimeConfig *RealtimeConfig `json:"RealtimeConfig,omitnil,omitempty" name:"RealtimeConfig"`
+
+	// <p>QoS配置</p>
+	QoSConfig *QoSConfig `json:"QoSConfig,omitnil,omitempty" name:"QoSConfig"`
 }
 
 type ModifyModelRouterAttributesRequest struct {
@@ -13580,7 +13594,7 @@ type ModifyModelRouterAttributesRequest struct {
 	// <p>带宽</p><p>取值范围：[1, 2048]</p><p>单位：Mbps</p>
 	Bandwidth *uint64 `json:"Bandwidth,omitnil,omitempty" name:"Bandwidth"`
 
-	// <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>
+	// <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul>
 	Capability *string `json:"Capability,omitnil,omitempty" name:"Capability"`
 
 	// <p>Embedding 调度配置</p><p>传入该参数时，必须传Capability为embedding</p>
@@ -13606,6 +13620,12 @@ type ModifyModelRouterAttributesRequest struct {
 
 	// <p>监听端口</p><p>取值范围：[1, 65535]</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// <p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p>
+	RealtimeConfig *RealtimeConfig `json:"RealtimeConfig,omitnil,omitempty" name:"RealtimeConfig"`
+
+	// <p>QoS配置</p>
+	QoSConfig *QoSConfig `json:"QoSConfig,omitnil,omitempty" name:"QoSConfig"`
 }
 
 func (r *ModifyModelRouterAttributesRequest) ToJsonString() string {
@@ -13635,6 +13655,8 @@ func (r *ModifyModelRouterAttributesRequest) FromJsonString(s string) error {
 	delete(f, "RedirectConfig")
 	delete(f, "Schema")
 	delete(f, "Port")
+	delete(f, "RealtimeConfig")
+	delete(f, "QoSConfig")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyModelRouterAttributesRequest has unknown keys!", "")
 	}
@@ -14591,6 +14613,17 @@ type ProviderTestConnectionErrorInfo struct {
 
 	// <p>探测请求错误信息</p>
 	OriginalMessage *string `json:"OriginalMessage,omitnil,omitempty" name:"OriginalMessage"`
+}
+
+type QoSConfig struct {
+	// <p>是否开启QoS功能</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>实例级别的业务默认优先级</p><p>取值范围：[0, 2]</p><p>默认值：0</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>
+	DefaultPriority *uint64 `json:"DefaultPriority,omitnil,omitempty" name:"DefaultPriority"`
+
+	// <p>实例绑定生文模型的各优先级水位配置</p>
+	ModelWatermarks []*ModelWatermarks `json:"ModelWatermarks,omitnil,omitempty" name:"ModelWatermarks"`
 }
 
 type Quota struct {
@@ -17089,6 +17122,14 @@ type VideoConfig struct {
 	// <p>同一模型请求重试次数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	NumRetries *uint64 `json:"NumRetries,omitnil,omitempty" name:"NumRetries"`
+}
+
+type Watermarks struct {
+	// <p>欲分流请求的优先级</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>
+	Priority *uint64 `json:"Priority,omitnil,omitempty" name:"Priority"`
+
+	// <p>BYOK模型的分流水位，单位为%（百分比）</p><p>取值范围：[0, 100]</p><p>欲分流的优先级请求到达后，请求的BYOK模型的水位到达此配置值时，将提前分流该优先级的请求至用户配置的Fallback链路上的其他模型。</p>
+	Watermark *float64 `json:"Watermark,omitnil,omitempty" name:"Watermark"`
 }
 
 type ZoneInfo struct {

@@ -551,6 +551,9 @@ const (
 	// 您当前仅允许查看100条结果数据，若需调整，请与我们联系
 	INVALIDPARAMETER_MAXRESULTONLYSUPPORTHUNDRED = "InvalidParameter.MaxResultOnlySupportHundred"
 
+	// 资源包不存在
+	INVALIDPARAMETER_MISSINGREQUIREDFIELD = "InvalidParameter.MissingRequiredField"
+
 	// 提交的SQL数量范围限制为1~50
 	INVALIDPARAMETER_NUMBEROFSQLEXCEEDSTHELIMIT = "InvalidParameter.NumberOfSQLExceedsTheLimit"
 
@@ -644,6 +647,21 @@ const (
 	// 机型步长不规范，cpu需要为32倍数
 	INVALIDPARAMETERVALUE_BILLINGITEMSTEP = "InvalidParameterValue.BillingItemStep"
 
+	// InvalidParameterValue.HybridElasticCuStepMismatch
+	INVALIDPARAMETERVALUE_HYBRIDELASTICCUSTEPMISMATCH = "InvalidParameterValue.HybridElasticCuStepMismatch"
+
+	// InvalidParameterValue.HybridElasticMaxCuExceeded
+	INVALIDPARAMETERVALUE_HYBRIDELASTICMAXCUEXCEEDED = "InvalidParameterValue.HybridElasticMaxCuExceeded"
+
+	// InvalidParameterValue.HybridElasticParamConflict
+	INVALIDPARAMETERVALUE_HYBRIDELASTICPARAMCONFLICT = "InvalidParameterValue.HybridElasticParamConflict"
+
+	// InvalidParameterValue.HybridQueueBillingItemNotSupported
+	INVALIDPARAMETERVALUE_HYBRIDQUEUEBILLINGITEMNOTSUPPORTED = "InvalidParameterValue.HybridQueueBillingItemNotSupported"
+
+	// InvalidParameterValue.HybridQueueNotExclusive
+	INVALIDPARAMETERVALUE_HYBRIDQUEUENOTEXCLUSIVE = "InvalidParameterValue.HybridQueueNotExclusive"
+
 	// 日志类型参数无效
 	INVALIDPARAMETERVALUE_LOGTYPE = "InvalidParameterValue.LogType"
 
@@ -661,6 +679,9 @@ const (
 
 	// 队列名称格式不合法
 	INVALIDPARAMETERVALUE_QUEUENAME = "InvalidParameterValue.QueueName"
+
+	// InvalidParameterValue.QueueNameRequiredForHybridElastic
+	INVALIDPARAMETERVALUE_QUEUENAMEREQUIREDFORHYBRIDELASTIC = "InvalidParameterValue.QueueNameRequiredForHybridElastic"
 
 	// 申请资源配额超过分区可用额度
 	INVALIDPARAMETERVALUE_QUOTAEXCEEDED = "InvalidParameterValue.QuotaExceeded"
@@ -680,11 +701,35 @@ const (
 	// 默认队列不允许删除
 	OPERATIONDENIED_DEFAULTQUEUEDELETEFORBIDDEN = "OperationDenied.DefaultQueueDeleteForbidden"
 
+	// OperationDenied.HybridBillingNotEnabled
+	OPERATIONDENIED_HYBRIDBILLINGNOTENABLED = "OperationDenied.HybridBillingNotEnabled"
+
+	// OperationDenied.HybridElasticNotEnabledQueue
+	OPERATIONDENIED_HYBRIDELASTICNOTENABLEDQUEUE = "OperationDenied.HybridElasticNotEnabledQueue"
+
+	// OperationDenied.HybridElasticQueueDeleteForbidden
+	OPERATIONDENIED_HYBRIDELASTICQUEUEDELETEFORBIDDEN = "OperationDenied.HybridElasticQueueDeleteForbidden"
+
+	// OperationDenied.HybridElasticQueuePending
+	OPERATIONDENIED_HYBRIDELASTICQUEUEPENDING = "OperationDenied.HybridElasticQueuePending"
+
+	// OperationDenied.HybridElasticQueueTypeChangeForbidden
+	OPERATIONDENIED_HYBRIDELASTICQUEUETYPECHANGEFORBIDDEN = "OperationDenied.HybridElasticQueueTypeChangeForbidden"
+
+	// OperationDenied.HybridElasticScaleInFlight
+	OPERATIONDENIED_HYBRIDELASTICSCALEINFLIGHT = "OperationDenied.HybridElasticScaleInFlight"
+
 	// 资源分区当前状态不允许该操作
 	OPERATIONDENIED_PARTITIONNOTREADY = "OperationDenied.PartitionNotReady"
 
 	// 按量计费 partition 仅允许 default 队列，禁止创建额外队列
 	OPERATIONDENIED_POSTPAYQUEUECREATEFORBIDDEN = "OperationDenied.PostpayQueueCreateForbidden"
+
+	// OperationDenied.QueueHasRunningJobs
+	OPERATIONDENIED_QUEUEHASRUNNINGJOBS = "OperationDenied.QueueHasRunningJobs"
+
+	// OperationDenied.QueueUsageUnavailable
+	OPERATIONDENIED_QUEUEUSAGEUNAVAILABLE = "OperationDenied.QueueUsageUnavailable"
 
 	// 服务未开通
 	OPERATIONDENIED_SERVICENOTACTIVATED = "OperationDenied.ServiceNotActivated"

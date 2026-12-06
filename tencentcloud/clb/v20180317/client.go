@@ -8692,10 +8692,14 @@ func NewModifyModelRouterAttributesResponse() (response *ModifyModelRouterAttrib
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_QOSCONFIG = "InvalidParameter.QosConfig"
+//  INVALIDPARAMETER_QOSMODEL = "InvalidParameter.QosModel"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
 //  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 //  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  UNSUPPORTEDOPERATION_QOSNOTSUPPORTED = "UnsupportedOperation.QosNotSupported"
 func (c *Client) ModifyModelRouterAttributes(request *ModifyModelRouterAttributesRequest) (response *ModifyModelRouterAttributesResponse, err error) {
     return c.ModifyModelRouterAttributesWithContext(context.Background(), request)
 }
@@ -8706,10 +8710,14 @@ func (c *Client) ModifyModelRouterAttributes(request *ModifyModelRouterAttribute
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_QOSCONFIG = "InvalidParameter.QosConfig"
+//  INVALIDPARAMETER_QOSMODEL = "InvalidParameter.QosModel"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
 //  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 //  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  UNSUPPORTEDOPERATION_QOSNOTSUPPORTED = "UnsupportedOperation.QosNotSupported"
 func (c *Client) ModifyModelRouterAttributesWithContext(ctx context.Context, request *ModifyModelRouterAttributesRequest) (response *ModifyModelRouterAttributesResponse, err error) {
     if request == nil {
         request = NewModifyModelRouterAttributesRequest()
