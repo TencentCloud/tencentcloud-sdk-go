@@ -1612,6 +1612,9 @@ type AlertInfo struct {
 
 	// 语句检索
 	LogSearch *string `json:"LogSearch,omitnil,omitempty" name:"LogSearch"`
+
+	// 告警名称英文（临时支持中国站英文版）
+	NameEn *string `json:"NameEn,omitnil,omitempty" name:"NameEn"`
 }
 
 type AssetBaseInfoResponse struct {
@@ -2291,22 +2294,22 @@ type AssetRiskItem struct {
 	// <p>更新时间</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// <p>风险状态</p>
+	// <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
 	RiskStatus *int64 `json:"RiskStatus,omitnil,omitempty" name:"RiskStatus"`
 
 	// <p>风险名称</p>
 	RiskTitle *string `json:"RiskTitle,omitnil,omitempty" name:"RiskTitle"`
 
-	// <p>检查类型</p>
+	// <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
 	CheckType *string `json:"CheckType,omitnil,omitempty" name:"CheckType"`
 
-	// <p>风险等级</p>
+	// <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
 	Severity *string `json:"Severity,omitnil,omitempty" name:"Severity"`
 
 	// <p>风险规则ID</p>
 	RiskRuleId *string `json:"RiskRuleId,omitnil,omitempty" name:"RiskRuleId"`
 
-	// <p>处置分类</p>
+	// <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>
 	Classify *string `json:"Classify,omitnil,omitempty" name:"Classify"`
 
 	// <p>等保合规</p>
@@ -5129,7 +5132,7 @@ func (r *CheckIsUltimateVersionResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CheckRiskRequestParams struct {
-	// 风险ID
+	// <p>风险ID</p>
 	RiskDetailId *uint64 `json:"RiskDetailId,omitnil,omitempty" name:"RiskDetailId"`
 
 	// <p>集团账号的成员id</p>
@@ -5139,7 +5142,7 @@ type CheckRiskRequestParams struct {
 type CheckRiskRequest struct {
 	*tchttp.BaseRequest
 	
-	// 风险ID
+	// <p>风险ID</p>
 	RiskDetailId *uint64 `json:"RiskDetailId,omitnil,omitempty" name:"RiskDetailId"`
 
 	// <p>集团账号的成员id</p>
@@ -5168,7 +5171,7 @@ func (r *CheckRiskRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CheckRiskResponseParams struct {
-	// 风险操作返回信息
+	// <p>风险操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -5198,10 +5201,10 @@ type CheckViewRiskItem struct {
 	// <p>风险名称</p>
 	RiskTitle *string `json:"RiskTitle,omitnil,omitempty" name:"RiskTitle"`
 
-	// <p>检查类型</p>
+	// <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
 	CheckType *string `json:"CheckType,omitnil,omitempty" name:"CheckType"`
 
-	// <p>风险等级</p>
+	// <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
 	Severity *string `json:"Severity,omitnil,omitempty" name:"Severity"`
 
 	// <p>存在1个风险项</p>
@@ -5216,7 +5219,7 @@ type CheckViewRiskItem struct {
 	// <p>云厂商</p>
 	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
 
-	// <p>风险状态</p>
+	// <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
 	RiskStatus *uint64 `json:"RiskStatus,omitnil,omitempty" name:"RiskStatus"`
 
 	// <p>受影响资产数量</p>
@@ -5231,7 +5234,7 @@ type CheckViewRiskItem struct {
 	// <p>事件类型</p>
 	EventType *string `json:"EventType,omitnil,omitempty" name:"EventType"`
 
-	// <p>处置分类</p>
+	// <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
 	Classify *string `json:"Classify,omitnil,omitempty" name:"Classify"`
 
 	// <p>cspm规范条款</p>
@@ -6014,7 +6017,7 @@ type ComplianceCheckItemsOverview struct {
 }
 
 type ComplianceCheckTypeItem struct {
-	// <p>检查类型</p>
+	// <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
 	CheckType *string `json:"CheckType,omitnil,omitempty" name:"CheckType"`
 
 	// <p>关联检查项数量</p>
@@ -16064,10 +16067,10 @@ type CustomAgentRunModePolicy struct {
 }
 
 type CustomRiskRuleDetailItem struct {
-	// 规则开启状态
+	// <p>规则开启状态</p><p>枚举值：</p><ul><li>enable： 已开启</li><li>disable： 已关闭</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 租户ID
+	// <p>租户ID</p>
 	AppID *uint64 `json:"AppID,omitnil,omitempty" name:"AppID"`
 }
 
@@ -16113,6 +16116,9 @@ type CustomRiskRuleItem struct {
 
 	// <p>规则默认开启状态</p>
 	EnableDefault *uint64 `json:"EnableDefault,omitnil,omitempty" name:"EnableDefault"`
+
+	// <p>规则是否支持自定义</p><p>枚举值：</p><ul><li>0： 不支持</li><li>1： 支持</li></ul>
+	SupportParams *uint64 `json:"SupportParams,omitnil,omitempty" name:"SupportParams"`
 }
 
 type CustomTag struct {
@@ -21735,32 +21741,32 @@ func (r *DescribeAgentRunPolicyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAlertListRequestParams struct {
-	// 标签搜索筛选
+	// <p>标签搜索筛选</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
 
-	// 集团账号的成员id
+	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
 	// 被调用的集团账号的成员id
 	OperatedMemberId []*string `json:"OperatedMemberId,omitnil,omitempty" name:"OperatedMemberId"`
 
-	// 0:默认全部 1:资产ID 2:域名
+	// <p>0:默认全部 1:资产ID 2:域名</p>
 	AssetType *int64 `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 }
 
 type DescribeAlertListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 标签搜索筛选
+	// <p>标签搜索筛选</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
 
-	// 集团账号的成员id
+	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
 	// 被调用的集团账号的成员id
 	OperatedMemberId []*string `json:"OperatedMemberId,omitnil,omitempty" name:"OperatedMemberId"`
 
-	// 0:默认全部 1:资产ID 2:域名
+	// <p>0:默认全部 1:资产ID 2:域名</p>
 	AssetType *int64 `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 }
 
@@ -21788,19 +21794,19 @@ func (r *DescribeAlertListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAlertListResponseParams struct {
-	// 全量告警列表
+	// <p>全量告警列表</p>
 	AlertList []*AlertInfo `json:"AlertList,omitnil,omitempty" name:"AlertList"`
 
-	// 告警大类数量
+	// <p>告警大类数量</p>
 	AlertTypeCount []*TagCount `json:"AlertTypeCount,omitnil,omitempty" name:"AlertTypeCount"`
 
-	// 告警总数
+	// <p>告警总数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 0：succeed 1：timeout
+	// <p>0：succeed 1：timeout</p>
 	ReturnCode *int64 `json:"ReturnCode,omitnil,omitempty" name:"ReturnCode"`
 
-	// 返回状态信息
+	// <p>返回状态信息</p>
 	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -22582,19 +22588,19 @@ type DescribeAssetRiskListRequestParams struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 过滤内容
+	// <p>过滤内容</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序类型
+	// <p>排序类型</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段
+	// <p>排序字段</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -22604,19 +22610,19 @@ type DescribeAssetRiskListRequest struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 过滤内容
+	// <p>过滤内容</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序类型
+	// <p>排序类型</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段
+	// <p>排序字段</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -22646,16 +22652,16 @@ func (r *DescribeAssetRiskListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAssetRiskListResponseParams struct {
-	// 资产视角下风险数量
+	// <p>资产视角下风险数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 资产视角下风险列表
+	// <p>资产视角下风险列表</p>
 	AssetRiskList []*AssetRiskItem `json:"AssetRiskList,omitnil,omitempty" name:"AssetRiskList"`
 
-	// 等保规范名称集合
+	// <p>等保规范名称集合</p>
 	StandardNameList []*StandardItem `json:"StandardNameList,omitnil,omitempty" name:"StandardNameList"`
 
-	// 资产类型集合
+	// <p>资产类型集合</p>
 	AssetTypeList []*AttributeOptionSet `json:"AssetTypeList,omitnil,omitempty" name:"AssetTypeList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -22680,7 +22686,7 @@ func (r *DescribeAssetRiskListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAssetSyncTaskStatusRequestParams struct {
-	// ["csip-xsjdjss"]
+	// <p>[&quot;csip-xsjdjss&quot;]</p>
 	TaskIDs []*string `json:"TaskIDs,omitnil,omitempty" name:"TaskIDs"`
 
 	// <p>集团账号的成员id</p>
@@ -22690,7 +22696,7 @@ type DescribeAssetSyncTaskStatusRequestParams struct {
 type DescribeAssetSyncTaskStatusRequest struct {
 	*tchttp.BaseRequest
 	
-	// ["csip-xsjdjss"]
+	// <p>[&quot;csip-xsjdjss&quot;]</p>
 	TaskIDs []*string `json:"TaskIDs,omitnil,omitempty" name:"TaskIDs"`
 
 	// <p>集团账号的成员id</p>
@@ -22719,7 +22725,7 @@ func (r *DescribeAssetSyncTaskStatusRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAssetSyncTaskStatusResponseParams struct {
-	// 资产同步任务状态
+	// <p>资产同步任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
 	TaskStatus *string `json:"TaskStatus,omitnil,omitempty" name:"TaskStatus"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -31353,19 +31359,19 @@ type DescribeConfigCheckRulesRequestParams struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 过滤内容
+	// <p>过滤内容</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序类型
+	// <p>排序类型</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段
+	// <p>排序字段</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -31375,19 +31381,19 @@ type DescribeConfigCheckRulesRequest struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 过滤内容
+	// <p>过滤内容</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序类型
+	// <p>排序类型</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段
+	// <p>排序字段</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -31417,22 +31423,22 @@ func (r *DescribeConfigCheckRulesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeConfigCheckRulesResponseParams struct {
-	// 风险规则数量
+	// <p>风险规则数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 风险规则列表
+	// <p>风险规则列表</p>
 	RuleList []*RiskRuleInfo `json:"RuleList,omitnil,omitempty" name:"RuleList"`
 
-	// 云厂商类型选项
+	// <p>云厂商类型选项</p>
 	ProviderList []*AttributeOptionSet `json:"ProviderList,omitnil,omitempty" name:"ProviderList"`
 
-	// 风险等级类型选项
+	// <p>风险等级类型选项</p>
 	RiskLevelList []*AttributeOptionSet `json:"RiskLevelList,omitnil,omitempty" name:"RiskLevelList"`
 
-	// 处置分类选项
+	// <p>处置分类选项</p>
 	DispositionTypeList []*AttributeOptionSet `json:"DispositionTypeList,omitnil,omitempty" name:"DispositionTypeList"`
 
-	// 检查类型选项
+	// <p>检查类型选项</p>
 	CheckTypeList []*AttributeOptionSet `json:"CheckTypeList,omitnil,omitempty" name:"CheckTypeList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -40726,10 +40732,10 @@ type DescribeExposeRisksRequestParams struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 边界资产ID
+	// <p>边界资产ID</p>
 	ExposureID *uint64 `json:"ExposureID,omitnil,omitempty" name:"ExposureID"`
 
-	// 过滤条件
+	// <p>过滤条件</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
@@ -40739,10 +40745,10 @@ type DescribeExposeRisksRequest struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 边界资产ID
+	// <p>边界资产ID</p>
 	ExposureID *uint64 `json:"ExposureID,omitnil,omitempty" name:"ExposureID"`
 
-	// 过滤条件
+	// <p>过滤条件</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
@@ -40769,7 +40775,7 @@ func (r *DescribeExposeRisksRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeExposeRisksResponseParams struct {
-	// 边界待处理风险列表
+	// <p>边界待处理风险列表</p>
 	ExposeRiskList []*ExposeRiskItem `json:"ExposeRiskList,omitnil,omitempty" name:"ExposeRiskList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -40794,14 +40800,14 @@ func (r *DescribeExposeRisksResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeExposeRulesRequestParams struct {
-	// 过滤项
+	// <p>过滤项</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
 type DescribeExposeRulesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 过滤项
+	// <p>过滤项</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
@@ -40826,7 +40832,7 @@ func (r *DescribeExposeRulesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeExposeRulesResponseParams struct {
-	// 边界规则列表
+	// <p>边界规则列表</p>
 	ExposeRuleList []*ExposeRuleItem `json:"ExposeRuleList,omitnil,omitempty" name:"ExposeRuleList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -41008,16 +41014,16 @@ func (r *DescribeExposureAutoTagRulesResponse) FromJsonString(s string) error {
 }
 
 type DescribeExposureStatisticsItem struct {
-	// 风险标题
+	// <p>风险标题</p>
 	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
 
-	// 风险等级
+	// <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
 	Severity *string `json:"Severity,omitnil,omitempty" name:"Severity"`
 
-	// 风险类型
+	// <p>风险类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
 	RuleType *string `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
-	// 关联风险数量
+	// <p>关联风险数量</p>
 	RiskCount *uint64 `json:"RiskCount,omitnil,omitempty" name:"RiskCount"`
 }
 
@@ -41101,19 +41107,19 @@ type DescribeExposuresRequestParams struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 过滤内容
+	// <p>过滤内容</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序类型
+	// <p>排序类型</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段
+	// <p>排序字段</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -41123,19 +41129,19 @@ type DescribeExposuresRequest struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 过滤内容
+	// <p>过滤内容</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序类型
+	// <p>排序类型</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段
+	// <p>排序字段</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -41165,10 +41171,10 @@ func (r *DescribeExposuresRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeExposuresResponseParams struct {
-	// 云边界分析资产数量
+	// <p>云边界分析资产数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 云边界分析资产列表
+	// <p>云边界分析资产列表</p>
 	ExposeList []*ExposesItem `json:"ExposeList,omitnil,omitempty" name:"ExposeList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -46778,32 +46784,32 @@ func (r *DescribePolicyHitDataResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribePortDetectListRequestParams struct {
-	// 边界分析ID
+	// <p>边界分析ID</p>
 	ExposureID *uint64 `json:"ExposureID,omitnil,omitempty" name:"ExposureID"`
 
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
 type DescribePortDetectListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 边界分析ID
+	// <p>边界分析ID</p>
 	ExposureID *uint64 `json:"ExposureID,omitnil,omitempty" name:"ExposureID"`
 
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
@@ -46831,10 +46837,10 @@ func (r *DescribePortDetectListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribePortDetectListResponseParams struct {
-	// 端口探测数量
+	// <p>端口探测数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 端口探测列表
+	// <p>端口探测列表</p>
 	PortDetectList []*PortDetectInfo `json:"PortDetectList,omitnil,omitempty" name:"PortDetectList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -48829,56 +48835,56 @@ func (r *DescribeRiskCenterWebsiteRiskListResponse) FromJsonString(s string) err
 
 // Predefined struct for user
 type DescribeRiskDetailListRequestParams struct {
-	// 风险规则ID
+	// <p>风险规则ID</p>
 	RiskRuleId *string `json:"RiskRuleId,omitnil,omitempty" name:"RiskRuleId"`
 
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 过滤内容
+	// <p>过滤内容</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序类型
+	// <p>排序类型</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段
+	// <p>排序字段</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type DescribeRiskDetailListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 风险规则ID
+	// <p>风险规则ID</p>
 	RiskRuleId *string `json:"RiskRuleId,omitnil,omitempty" name:"RiskRuleId"`
 
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 过滤内容
+	// <p>过滤内容</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序类型
+	// <p>排序类型</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段
+	// <p>排序字段</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
@@ -48910,10 +48916,10 @@ func (r *DescribeRiskDetailListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRiskDetailListResponseParams struct {
-	// 资产视角下风险详情数量
+	// <p>资产视角下风险详情数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 资产视角下风险详情列表
+	// <p>资产视角下风险详情列表</p>
 	AssetRiskDetailList []*RiskDetailItem `json:"AssetRiskDetailList,omitnil,omitempty" name:"AssetRiskDetailList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -49080,19 +49086,19 @@ type DescribeRiskRulesRequestParams struct {
 	// 集团账号的成员id
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 过滤内容
+	// <p>过滤内容</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序类型
+	// <p>排序类型</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段
+	// <p>排序字段</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -49102,19 +49108,19 @@ type DescribeRiskRulesRequest struct {
 	// 集团账号的成员id
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 过滤内容
+	// <p>过滤内容</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页大小
+	// <p>分页大小</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序类型
+	// <p>排序类型</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段
+	// <p>排序字段</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -49144,13 +49150,13 @@ func (r *DescribeRiskRulesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRiskRulesResponseParams struct {
-	// 风险规则数量
+	// <p>风险规则数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 风险规则列表
+	// <p>风险规则列表</p>
 	RiskRuleList []*RiskRuleItem `json:"RiskRuleList,omitnil,omitempty" name:"RiskRuleList"`
 
-	// 实例类型选项
+	// <p>实例类型选项</p>
 	InstanceTypeList []*AttributeOptionSet `json:"InstanceTypeList,omitnil,omitempty" name:"InstanceTypeList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -51580,36 +51586,26 @@ func (r *DescribeSkillScanPayInfoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSkillScanResultRequestParams struct {
-	// ZIP 文件的 SHA256 Hash
-	// 参数格式：sha256:<64位hex>
+	// <p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p>
 	ContentHash *string `json:"ContentHash,omitnil,omitempty" name:"ContentHash"`
 
-	// 指定引擎版本号
-	// 取值参考：由 CreateSkillScan 接口返回
+	// <p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p>
 	EngineVersion *int64 `json:"EngineVersion,omitnil,omitempty" name:"EngineVersion"`
 
-	// 报告签名地址有效期
-	// 单位：小时
-	// 默认值：8760（1年）
-	// 补充说明：对返回的 ReportURL 生效
+	// <p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>
 	ReportURLExpireHours *int64 `json:"ReportURLExpireHours,omitnil,omitempty" name:"ReportURLExpireHours"`
 }
 
 type DescribeSkillScanResultRequest struct {
 	*tchttp.BaseRequest
 	
-	// ZIP 文件的 SHA256 Hash
-	// 参数格式：sha256:<64位hex>
+	// <p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p>
 	ContentHash *string `json:"ContentHash,omitnil,omitempty" name:"ContentHash"`
 
-	// 指定引擎版本号
-	// 取值参考：由 CreateSkillScan 接口返回
+	// <p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p>
 	EngineVersion *int64 `json:"EngineVersion,omitnil,omitempty" name:"EngineVersion"`
 
-	// 报告签名地址有效期
-	// 单位：小时
-	// 默认值：8760（1年）
-	// 补充说明：对返回的 ReportURL 生效
+	// <p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>
 	ReportURLExpireHours *int64 `json:"ReportURLExpireHours,omitnil,omitempty" name:"ReportURLExpireHours"`
 }
 
@@ -51636,15 +51632,10 @@ func (r *DescribeSkillScanResultRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSkillScanResultResponseParams struct {
-	// 检测状态
-	// 枚举值：
-	// SUCCESS：检测完成，有结果
-	// SCANNING：检测进行中
-	// NOT_FOUND：无检测记录
-	// FAILED：检测失败
+	// <p>检测状态<br>枚举值：<br>SUCCESS：检测完成，有结果<br>SCANNING：检测进行中<br>NOT_FOUND：无检测记录<br>FAILED：检测失败</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash
+	// <p>检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash</p>
 	Data *SkillScanItem `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -58771,27 +58762,27 @@ type ExposeAssetTypeItem struct {
 }
 
 type ExposeRiskItem struct {
-	// 规则类型
+	// <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
 	RuleType *string `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
-	// 风险等级
+	// <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
 	Severity *string `json:"Severity,omitnil,omitempty" name:"Severity"`
 
-	// 规则名称
+	// <p>规则名称</p>
 	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
 }
 
 type ExposeRuleItem struct {
-	// 规则类型
+	// <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
 	RuleType *string `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
-	// 风险等级
+	// <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
 	Severity *string `json:"Severity,omitnil,omitempty" name:"Severity"`
 
-	// 规则名称
+	// <p>规则名称</p>
 	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
 
-	// 修复建议
+	// <p>修复建议</p>
 	FixAdvice *string `json:"FixAdvice,omitnil,omitempty" name:"FixAdvice"`
 }
 
@@ -58828,10 +58819,10 @@ type ExposesItem struct {
 	// <p>端口或者端口范围</p>
 	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// <p>开放</p>
+	// <p>开放</p><p>枚举值：</p><ul><li>close： 无法访问</li><li>open： 完全开放</li><li>acl： 受限访问</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>风险类型</p>
+	// <p>风险类型</p><p>枚举值：</p><ul><li>high_risk_port： 高危端口</li><li>no_standard_port： 非标端口</li><li>no_waf_protection： 未接入WAF防护</li><li>other： 其他</li></ul>
 	RiskType *string `json:"RiskType,omitnil,omitempty" name:"RiskType"`
 
 	// <p>acl类型</p>
@@ -58882,7 +58873,7 @@ type ExposesItem struct {
 	// <p>端口状态</p>
 	DisplayRiskType *string `json:"DisplayRiskType,omitnil,omitempty" name:"DisplayRiskType"`
 
-	// <p>扫描任务状态</p>
+	// <p>扫描任务状态</p><p>枚举值：</p><ul><li>running： 任务运行中</li><li>finish： 任务已完成</li><li>fail： 任务已失败</li><li>stop： 任务已停止</li><li>unknown： 未知</li></ul>
 	ScanTaskStatus *string `json:"ScanTaskStatus,omitnil,omitempty" name:"ScanTaskStatus"`
 
 	// <p>uuid</p>
@@ -58906,7 +58897,7 @@ type ExposesItem struct {
 	// <p>端口开放结果</p>
 	PortDetectResult *string `json:"PortDetectResult,omitnil,omitempty" name:"PortDetectResult"`
 
-	// <p>标签</p>
+	// <p>标签</p><p>枚举值：</p><ul><li>legit_business： 合理业务</li><li>to_governance： 需要治理</li><li>temporary_open： 临时开放</li></ul>
 	Tag *string `json:"Tag,omitnil,omitempty" name:"Tag"`
 
 	// <p>备注</p>
@@ -68693,7 +68684,7 @@ func (r *ModifyExposureAutoTagRuleRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyExposureAutoTagRuleResponseParams struct {
-	// <p>操作结果</p>
+	// <p>操作结果</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
 	// <p>当前是否有正在运行的打标任务</p>
@@ -68792,32 +68783,32 @@ func (r *ModifyExposureAutoTagRuleStatusResponse) FromJsonString(s string) error
 
 // Predefined struct for user
 type ModifyExposureTagRequestParams struct {
-	// 云边界分析ID集合
+	// <p>云边界分析ID集合</p>
 	ExposureIDs []*uint64 `json:"ExposureIDs,omitnil,omitempty" name:"ExposureIDs"`
 
-	// 标签
+	// <p>标签</p>
 	Tag *string `json:"Tag,omitnil,omitempty" name:"Tag"`
 
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 备注
+	// <p>备注</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 }
 
 type ModifyExposureTagRequest struct {
 	*tchttp.BaseRequest
 	
-	// 云边界分析ID集合
+	// <p>云边界分析ID集合</p>
 	ExposureIDs []*uint64 `json:"ExposureIDs,omitnil,omitempty" name:"ExposureIDs"`
 
-	// 标签
+	// <p>标签</p>
 	Tag *string `json:"Tag,omitnil,omitempty" name:"Tag"`
 
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// 备注
+	// <p>备注</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 }
 
@@ -68845,7 +68836,7 @@ func (r *ModifyExposureTagRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyExposureTagResponseParams struct {
-	// 更新标签操作返回信息
+	// <p>更新标签操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -71899,7 +71890,7 @@ func (r *ModifyRiskScanCronConfigRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyRiskScanCronConfigResponseParams struct {
-	// <p>操作返回</p>
+	// <p>操作返回</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -74486,19 +74477,19 @@ type Place struct {
 }
 
 type PortDetectInfo struct {
-	// 主机地址(ip或者域名)
+	// <p>主机地址(ip或者域名)</p>
 	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
 
-	// 端口
+	// <p>端口</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 协议
+	// <p>协议</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
-	// 状态
+	// <p>状态</p><p>枚举值：</p><ul><li>open： 开放</li><li>acl： 限制访问</li><li>close： 无法访问</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 最近发现时间
+	// <p>最近发现时间</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }
 
@@ -75275,7 +75266,7 @@ type RiskCronConfig struct {
 	// <p>周期计划</p>
 	PlanContent *string `json:"PlanContent,omitnil,omitempty" name:"PlanContent"`
 
-	// <p>周期扫描开启状态</p>
+	// <p>周期扫描开启状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 已开启</li><li>2： 已关闭</li></ul>
 	CronStatus *uint64 `json:"CronStatus,omitnil,omitempty" name:"CronStatus"`
 
 	// <p>新增规则是否自动加入扫描</p>
@@ -75295,7 +75286,7 @@ type RiskDetailItem struct {
 	// <p>更新时间</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// <p>风险状态</p>
+	// <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
 	RiskStatus *int64 `json:"RiskStatus,omitnil,omitempty" name:"RiskStatus"`
 
 	// <p>风险内容</p>
@@ -75325,7 +75316,7 @@ type RiskDetailItem struct {
 	// <p>风险规则ID</p>
 	RiskRuleId *string `json:"RiskRuleId,omitnil,omitempty" name:"RiskRuleId"`
 
-	// <p>风险验证状态</p>
+	// <p>风险验证状态</p><p>枚举值：</p><ul><li>completed： 已完成</li><li>failed： 已失败</li><li>running： 验证中</li></ul>
 	CheckStatus *string `json:"CheckStatus,omitnil,omitempty" name:"CheckStatus"`
 
 	// <p>用户AppID</p>
@@ -75339,57 +75330,57 @@ type RiskDetailItem struct {
 }
 
 type RiskRuleInfo struct {
-	// 风险检查项ID
+	// <p>风险检查项ID</p>
 	RuleID *string `json:"RuleID,omitnil,omitempty" name:"RuleID"`
 
-	// 云厂商名称
+	// <p>云厂商名称</p>
 	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
 
-	// 实例类型
+	// <p>实例类型</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 风险名称
+	// <p>风险名称</p>
 	RiskTitle *string `json:"RiskTitle,omitnil,omitempty" name:"RiskTitle"`
 
-	// 检查类型
+	// <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
 	CheckType *string `json:"CheckType,omitnil,omitempty" name:"CheckType"`
 
-	// 风险等级
+	// <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
 	RiskLevel *string `json:"RiskLevel,omitnil,omitempty" name:"RiskLevel"`
 
-	// 风险危害
+	// <p>风险危害</p>
 	RiskInfluence *string `json:"RiskInfluence,omitnil,omitempty" name:"RiskInfluence"`
 
-	// 风险修复指引报告链接
+	// <p>风险修复指引报告链接</p>
 	RiskFixAdvance *string `json:"RiskFixAdvance,omitnil,omitempty" name:"RiskFixAdvance"`
 
-	// 边界管控
+	// <p>边界管控</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
 	DispositionType *string `json:"DispositionType,omitnil,omitempty" name:"DispositionType"`
 }
 
 type RiskRuleItem struct {
-	// 风险检查项ID
+	// <p>风险检查项ID</p>
 	ItemId *string `json:"ItemId,omitnil,omitempty" name:"ItemId"`
 
-	// 云厂商名称
+	// <p>云厂商名称</p>
 	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
 
-	// 实例类型
+	// <p>实例类型</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 实例类型名称
+	// <p>实例类型名称</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// 风险名称
+	// <p>风险名称</p>
 	RiskTitle *string `json:"RiskTitle,omitnil,omitempty" name:"RiskTitle"`
 
-	// 检查类型
+	// <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 鉴权管控</li></ul>
 	CheckType *string `json:"CheckType,omitnil,omitempty" name:"CheckType"`
 
-	// 风险等级
+	// <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
 	Severity *string `json:"Severity,omitnil,omitempty" name:"Severity"`
 
-	// 风险危害
+	// <p>风险危害</p>
 	RiskInfluence *string `json:"RiskInfluence,omitnil,omitempty" name:"RiskInfluence"`
 }
 
@@ -76366,7 +76357,7 @@ type ScanTaskRecordItem struct {
 	// <p>任务ID</p>
 	TaskID *string `json:"TaskID,omitnil,omitempty" name:"TaskID"`
 
-	// <p>任务状态</p>
+	// <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务运行中</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>任务进度</p>
@@ -76381,7 +76372,7 @@ type ScanTaskRecordItem struct {
 	// <p>任务结束时间</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>任务来源</p>
+	// <p>任务来源</p><p>枚举值：</p><ul><li>cspm_cron： 周期检测任务</li><li>cspm_manual： 手动检测任务</li><li>cspm_increment_asset： 增量资产检测任务</li></ul>
 	TaskSource *string `json:"TaskSource,omitnil,omitempty" name:"TaskSource"`
 }
 
@@ -78202,17 +78193,23 @@ type TaskIdListKey struct {
 }
 
 type TaskInfo struct {
-	// 检测时间
+	// <p>检测时间</p>
 	ScanTime *string `json:"ScanTime,omitnil,omitempty" name:"ScanTime"`
 
-	// 任务ID
+	// <p>任务ID</p>
 	TaskID *string `json:"TaskID,omitnil,omitempty" name:"TaskID"`
 
-	// 任务状态
+	// <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 任务进度
+	// <p>任务进度</p>
 	Progress *uint64 `json:"Progress,omitnil,omitempty" name:"Progress"`
+
+	// <p>子任务总数量</p>
+	SubTaskTotal *uint64 `json:"SubTaskTotal,omitnil,omitempty" name:"SubTaskTotal"`
+
+	// <p>已完成的子任务数量</p>
+	SubTaskFinished *uint64 `json:"SubTaskFinished,omitnil,omitempty" name:"SubTaskFinished"`
 }
 
 type TaskLogInfo struct {

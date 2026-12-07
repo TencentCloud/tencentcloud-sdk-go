@@ -4869,6 +4869,70 @@ func (c *Client) DescribePlatformEnvUsageWithContext(ctx context.Context, reques
     return
 }
 
+func NewDescribePlatformHTTPServiceCachePurgeTaskRequest() (request *DescribePlatformHTTPServiceCachePurgeTaskRequest) {
+    request = &DescribePlatformHTTPServiceCachePurgeTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "DescribePlatformHTTPServiceCachePurgeTask")
+    
+    
+    return
+}
+
+func NewDescribePlatformHTTPServiceCachePurgeTaskResponse() (response *DescribePlatformHTTPServiceCachePurgeTaskResponse) {
+    response = &DescribePlatformHTTPServiceCachePurgeTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePlatformHTTPServiceCachePurgeTask
+// 本接口DescribePlatformHTTPServiceCachePurgeTask为只读查询，不修改任何缓存或平台资源，仅返回指定平台下域名缓存刷新任务的状态与时间等信息。通过PurgePlatformHTTPServiceCache清除域名缓存后，可通过此接口传入任务id可查询清除任务状态、时间、缓存类型等信息。也可通过此接口查询历史任务记录。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_THIRDSERVICEERROR = "FailedOperation.ThirdServiceError"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_DATABASE = "InternalError.Database"
+//  INTERNALERROR_TIMEOUT = "InternalError.Timeout"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_ENVID = "InvalidParameter.EnvId"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_HTTPSERVICEDOMAIN = "ResourceNotFound.HTTPServiceDomain"
+func (c *Client) DescribePlatformHTTPServiceCachePurgeTask(request *DescribePlatformHTTPServiceCachePurgeTaskRequest) (response *DescribePlatformHTTPServiceCachePurgeTaskResponse, err error) {
+    return c.DescribePlatformHTTPServiceCachePurgeTaskWithContext(context.Background(), request)
+}
+
+// DescribePlatformHTTPServiceCachePurgeTask
+// 本接口DescribePlatformHTTPServiceCachePurgeTask为只读查询，不修改任何缓存或平台资源，仅返回指定平台下域名缓存刷新任务的状态与时间等信息。通过PurgePlatformHTTPServiceCache清除域名缓存后，可通过此接口传入任务id可查询清除任务状态、时间、缓存类型等信息。也可通过此接口查询历史任务记录。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_THIRDSERVICEERROR = "FailedOperation.ThirdServiceError"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_DATABASE = "InternalError.Database"
+//  INTERNALERROR_TIMEOUT = "InternalError.Timeout"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_ENVID = "InvalidParameter.EnvId"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_HTTPSERVICEDOMAIN = "ResourceNotFound.HTTPServiceDomain"
+func (c *Client) DescribePlatformHTTPServiceCachePurgeTaskWithContext(ctx context.Context, request *DescribePlatformHTTPServiceCachePurgeTaskRequest) (response *DescribePlatformHTTPServiceCachePurgeTaskResponse, err error) {
+    if request == nil {
+        request = NewDescribePlatformHTTPServiceCachePurgeTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "DescribePlatformHTTPServiceCachePurgeTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePlatformHTTPServiceCachePurgeTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePlatformHTTPServiceCachePurgeTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribePlatformHTTPServiceRouteRequest() (request *DescribePlatformHTTPServiceRouteRequest) {
     request = &DescribePlatformHTTPServiceRouteRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -7619,6 +7683,62 @@ func (c *Client) PurgeHTTPServiceCacheWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewPurgeHTTPServiceCacheResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewPurgePlatformHTTPServiceCacheRequest() (request *PurgePlatformHTTPServiceCacheRequest) {
+    request = &PurgePlatformHTTPServiceCacheRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "PurgePlatformHTTPServiceCache")
+    
+    
+    return
+}
+
+func NewPurgePlatformHTTPServiceCacheResponse() (response *PurgePlatformHTTPServiceCacheResponse) {
+    response = &PurgePlatformHTTPServiceCacheResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// PurgePlatformHTTPServiceCache
+// 本接口PurgePlatformHTTPServiceCache为异步操作，清除指定平台下 HTTPService 域名的缓存，操作不可逆，仅影响指定 Domain 的缓存命中，不影响源站数据。用于清除HTTP访问服务域名缓存。支持刷新CDN和EO两种类型。清除缓存后会生成任务id，通过DescribePlatformHTTPServiceCachePurgeTask传入任务id可查询任务进度和详细信息。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_ENVID = "InvalidParameter.EnvId"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_HTTPSERVICEDOMAIN = "ResourceNotFound.HTTPServiceDomain"
+func (c *Client) PurgePlatformHTTPServiceCache(request *PurgePlatformHTTPServiceCacheRequest) (response *PurgePlatformHTTPServiceCacheResponse, err error) {
+    return c.PurgePlatformHTTPServiceCacheWithContext(context.Background(), request)
+}
+
+// PurgePlatformHTTPServiceCache
+// 本接口PurgePlatformHTTPServiceCache为异步操作，清除指定平台下 HTTPService 域名的缓存，操作不可逆，仅影响指定 Domain 的缓存命中，不影响源站数据。用于清除HTTP访问服务域名缓存。支持刷新CDN和EO两种类型。清除缓存后会生成任务id，通过DescribePlatformHTTPServiceCachePurgeTask传入任务id可查询任务进度和详细信息。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_ENVID = "InvalidParameter.EnvId"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_HTTPSERVICEDOMAIN = "ResourceNotFound.HTTPServiceDomain"
+func (c *Client) PurgePlatformHTTPServiceCacheWithContext(ctx context.Context, request *PurgePlatformHTTPServiceCacheRequest) (response *PurgePlatformHTTPServiceCacheResponse, err error) {
+    if request == nil {
+        request = NewPurgePlatformHTTPServiceCacheRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "PurgePlatformHTTPServiceCache")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("PurgePlatformHTTPServiceCache require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewPurgePlatformHTTPServiceCacheResponse()
     err = c.Send(request, response)
     return
 }

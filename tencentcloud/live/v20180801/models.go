@@ -2575,6 +2575,9 @@ type CreateAvatarEditingLiveRequestParams struct {
 
 	// <p>支持的编辑类型</p><p>枚举值：</p><ul><li>style_transfer： 整体风格迁移</li><li>virtual_tryon： 虚拟试穿</li><li>subject_replacement： 主体替换</li><li>background_replacement： 背景替换</li></ul><p>默认值：style_transfer</p>
 	EditingType *string `json:"EditingType,omitnil,omitempty" name:"EditingType"`
+
+	// <p>转推给cdn的url地址</p>
+	PublishCdnUrl *string `json:"PublishCdnUrl,omitnil,omitempty" name:"PublishCdnUrl"`
 }
 
 type CreateAvatarEditingLiveRequest struct {
@@ -2588,6 +2591,9 @@ type CreateAvatarEditingLiveRequest struct {
 
 	// <p>支持的编辑类型</p><p>枚举值：</p><ul><li>style_transfer： 整体风格迁移</li><li>virtual_tryon： 虚拟试穿</li><li>subject_replacement： 主体替换</li><li>background_replacement： 背景替换</li></ul><p>默认值：style_transfer</p>
 	EditingType *string `json:"EditingType,omitnil,omitempty" name:"EditingType"`
+
+	// <p>转推给cdn的url地址</p>
+	PublishCdnUrl *string `json:"PublishCdnUrl,omitnil,omitempty" name:"PublishCdnUrl"`
 }
 
 func (r *CreateAvatarEditingLiveRequest) ToJsonString() string {
@@ -2605,6 +2611,7 @@ func (r *CreateAvatarEditingLiveRequest) FromJsonString(s string) error {
 	delete(f, "ChannelId")
 	delete(f, "ImageUrl")
 	delete(f, "EditingType")
+	delete(f, "PublishCdnUrl")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAvatarEditingLiveRequest has unknown keys!", "")
 	}
@@ -2621,6 +2628,9 @@ type CreateAvatarEditingLiveResponseParams struct {
 
 	// <p>通道ID，这里是待编辑的直播流的源ID</p>
 	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>转推任务ID</p>
+	RelayTaskId *string `json:"RelayTaskId,omitnil,omitempty" name:"RelayTaskId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`

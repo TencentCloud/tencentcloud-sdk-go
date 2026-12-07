@@ -501,7 +501,7 @@ func NewCloneVoiceResponse() (response *CloneVoiceResponse) {
 }
 
 // CloneVoice
-// 同步接口，使用该接口从参考音频克隆一个音色
+// 同步接口，使用该接口从参考音频克隆音色。克隆/设计音色数量上限默认100
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
@@ -512,7 +512,7 @@ func (c *Client) CloneVoice(request *CloneVoiceRequest) (response *CloneVoiceRes
 }
 
 // CloneVoice
-// 同步接口，使用该接口从参考音频克隆一个音色
+// 同步接口，使用该接口从参考音频克隆音色。克隆/设计音色数量上限默认100
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
@@ -823,6 +823,60 @@ func (c *Client) CreateAgentRecordTaskWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewCreateAgentRecordTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateAgentWhiteModelTaskRequest() (request *CreateAgentWhiteModelTaskRequest) {
+    request = &CreateAgentWhiteModelTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("mps", APIVersion, "CreateAgentWhiteModelTask")
+    
+    
+    return
+}
+
+func NewCreateAgentWhiteModelTaskResponse() (response *CreateAgentWhiteModelTaskResponse) {
+    response = &CreateAgentWhiteModelTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateAgentWhiteModelTask
+// 调用该接口，用于创建Agent白模任务。任务和产物只保留 14 天，如需长期保留请及时下载保存。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) CreateAgentWhiteModelTask(request *CreateAgentWhiteModelTaskRequest) (response *CreateAgentWhiteModelTaskResponse, err error) {
+    return c.CreateAgentWhiteModelTaskWithContext(context.Background(), request)
+}
+
+// CreateAgentWhiteModelTask
+// 调用该接口，用于创建Agent白模任务。任务和产物只保留 14 天，如需长期保留请及时下载保存。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) CreateAgentWhiteModelTaskWithContext(ctx context.Context, request *CreateAgentWhiteModelTaskRequest) (response *CreateAgentWhiteModelTaskResponse, err error) {
+    if request == nil {
+        request = NewCreateAgentWhiteModelTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "mps", APIVersion, "CreateAgentWhiteModelTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateAgentWhiteModelTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateAgentWhiteModelTaskResponse()
     err = c.Send(request, response)
     return
 }
@@ -5713,6 +5767,60 @@ func (c *Client) DescribeAgentRecordTaskWithContext(ctx context.Context, request
     request.SetContext(ctx)
     
     response = NewDescribeAgentRecordTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAgentWhiteModelTaskRequest() (request *DescribeAgentWhiteModelTaskRequest) {
+    request = &DescribeAgentWhiteModelTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("mps", APIVersion, "DescribeAgentWhiteModelTask")
+    
+    
+    return
+}
+
+func NewDescribeAgentWhiteModelTaskResponse() (response *DescribeAgentWhiteModelTaskResponse) {
+    response = &DescribeAgentWhiteModelTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAgentWhiteModelTask
+// 调用该接口，用于查询Agent录制任务的进度以及获取生成结果。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeAgentWhiteModelTask(request *DescribeAgentWhiteModelTaskRequest) (response *DescribeAgentWhiteModelTaskResponse, err error) {
+    return c.DescribeAgentWhiteModelTaskWithContext(context.Background(), request)
+}
+
+// DescribeAgentWhiteModelTask
+// 调用该接口，用于查询Agent录制任务的进度以及获取生成结果。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeAgentWhiteModelTaskWithContext(ctx context.Context, request *DescribeAgentWhiteModelTaskRequest) (response *DescribeAgentWhiteModelTaskResponse, err error) {
+    if request == nil {
+        request = NewDescribeAgentWhiteModelTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "mps", APIVersion, "DescribeAgentWhiteModelTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAgentWhiteModelTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAgentWhiteModelTaskResponse()
     err = c.Send(request, response)
     return
 }
@@ -13143,68 +13251,6 @@ func (c *Client) ProcessMediaWithContext(ctx context.Context, request *ProcessMe
     return
 }
 
-func NewQueryHunyuan3DTaskRequest() (request *QueryHunyuan3DTaskRequest) {
-    request = &QueryHunyuan3DTaskRequest{
-        BaseRequest: &tchttp.BaseRequest{},
-    }
-    
-    request.Init().WithApiInfo("mps", APIVersion, "QueryHunyuan3DTask")
-    
-    
-    return
-}
-
-func NewQueryHunyuan3DTaskResponse() (response *QueryHunyuan3DTaskResponse) {
-    response = &QueryHunyuan3DTaskResponse{
-        BaseResponse: &tchttp.BaseResponse{},
-    } 
-    return
-
-}
-
-// QueryHunyuan3DTask
-// 查询混元3D任务对应的结果
-//
-// 可能返回的错误码:
-//  FAILEDOPERATION_GENERATERESOURCE = "FailedOperation.GenerateResource"
-//  FAILEDOPERATION_INVALIDMPSUSER = "FailedOperation.InvalidMpsUser"
-//  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
-//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
-//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
-func (c *Client) QueryHunyuan3DTask(request *QueryHunyuan3DTaskRequest) (response *QueryHunyuan3DTaskResponse, err error) {
-    return c.QueryHunyuan3DTaskWithContext(context.Background(), request)
-}
-
-// QueryHunyuan3DTask
-// 查询混元3D任务对应的结果
-//
-// 可能返回的错误码:
-//  FAILEDOPERATION_GENERATERESOURCE = "FailedOperation.GenerateResource"
-//  FAILEDOPERATION_INVALIDMPSUSER = "FailedOperation.InvalidMpsUser"
-//  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
-//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
-//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
-func (c *Client) QueryHunyuan3DTaskWithContext(ctx context.Context, request *QueryHunyuan3DTaskRequest) (response *QueryHunyuan3DTaskResponse, err error) {
-    if request == nil {
-        request = NewQueryHunyuan3DTaskRequest()
-    }
-    c.InitBaseRequest(&request.BaseRequest, "mps", APIVersion, "QueryHunyuan3DTask")
-    
-    if c.GetCredential() == nil {
-        return nil, errors.New("QueryHunyuan3DTask require credential")
-    }
-
-    request.SetContext(ctx)
-    
-    response = NewQueryHunyuan3DTaskResponse()
-    err = c.Send(request, response)
-    return
-}
-
 func NewQueryProjectRequest() (request *QueryProjectRequest) {
     request = &QueryProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -13665,56 +13711,6 @@ func (c *Client) StopStreamPackageLinearAssemblyChannelWithContext(ctx context.C
     return
 }
 
-func NewSubmitHunyuan3DTaskRequest() (request *SubmitHunyuan3DTaskRequest) {
-    request = &SubmitHunyuan3DTaskRequest{
-        BaseRequest: &tchttp.BaseRequest{},
-    }
-    
-    request.Init().WithApiInfo("mps", APIVersion, "SubmitHunyuan3DTask")
-    
-    
-    return
-}
-
-func NewSubmitHunyuan3DTaskResponse() (response *SubmitHunyuan3DTaskResponse) {
-    response = &SubmitHunyuan3DTaskResponse{
-        BaseResponse: &tchttp.BaseResponse{},
-    } 
-    return
-
-}
-
-// SubmitHunyuan3DTask
-// 提交创建混元3D的任务
-//
-// 可能返回的错误码:
-//  INVALIDPARAMETER_NOINPUTSPECIFIED = "InvalidParameter.NoInputSpecified"
-func (c *Client) SubmitHunyuan3DTask(request *SubmitHunyuan3DTaskRequest) (response *SubmitHunyuan3DTaskResponse, err error) {
-    return c.SubmitHunyuan3DTaskWithContext(context.Background(), request)
-}
-
-// SubmitHunyuan3DTask
-// 提交创建混元3D的任务
-//
-// 可能返回的错误码:
-//  INVALIDPARAMETER_NOINPUTSPECIFIED = "InvalidParameter.NoInputSpecified"
-func (c *Client) SubmitHunyuan3DTaskWithContext(ctx context.Context, request *SubmitHunyuan3DTaskRequest) (response *SubmitHunyuan3DTaskResponse, err error) {
-    if request == nil {
-        request = NewSubmitHunyuan3DTaskRequest()
-    }
-    c.InitBaseRequest(&request.BaseRequest, "mps", APIVersion, "SubmitHunyuan3DTask")
-    
-    if c.GetCredential() == nil {
-        return nil, errors.New("SubmitHunyuan3DTask require credential")
-    }
-
-    request.SetContext(ctx)
-    
-    response = NewSubmitHunyuan3DTaskResponse()
-    err = c.Send(request, response)
-    return
-}
-
 func NewSyncDubbingRequest() (request *SyncDubbingRequest) {
     request = &SyncDubbingRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -13738,7 +13734,11 @@ func NewSyncDubbingResponse() (response *SyncDubbingResponse) {
 // 同步接口，返回克隆音色ID或合成音频结果。克隆/设计音色数量上限默认100
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_NOINPUTSPECIFIED = "InvalidParameter.NoInputSpecified"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
+//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
+//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
+//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
 func (c *Client) SyncDubbing(request *SyncDubbingRequest) (response *SyncDubbingResponse, err error) {
     return c.SyncDubbingWithContext(context.Background(), request)
 }
@@ -13747,7 +13747,11 @@ func (c *Client) SyncDubbing(request *SyncDubbingRequest) (response *SyncDubbing
 // 同步接口，返回克隆音色ID或合成音频结果。克隆/设计音色数量上限默认100
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_NOINPUTSPECIFIED = "InvalidParameter.NoInputSpecified"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
+//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
+//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
+//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
 func (c *Client) SyncDubbingWithContext(ctx context.Context, request *SyncDubbingRequest) (response *SyncDubbingResponse, err error) {
     if request == nil {
         request = NewSyncDubbingRequest()
@@ -13788,7 +13792,11 @@ func NewTextToSpeechResponse() (response *TextToSpeechResponse) {
 // 同步语音合成，根据输入文本和指定音色生成语音
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_NOINPUTSPECIFIED = "InvalidParameter.NoInputSpecified"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
+//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
+//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
+//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
 func (c *Client) TextToSpeech(request *TextToSpeechRequest) (response *TextToSpeechResponse, err error) {
     return c.TextToSpeechWithContext(context.Background(), request)
 }
@@ -13797,7 +13805,11 @@ func (c *Client) TextToSpeech(request *TextToSpeechRequest) (response *TextToSpe
 // 同步语音合成，根据输入文本和指定音色生成语音
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_NOINPUTSPECIFIED = "InvalidParameter.NoInputSpecified"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
+//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
+//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
+//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
 func (c *Client) TextToSpeechWithContext(ctx context.Context, request *TextToSpeechRequest) (response *TextToSpeechResponse, err error) {
     if request == nil {
         request = NewTextToSpeechRequest()
@@ -13838,7 +13850,11 @@ func NewTextToSpeechAsyncResponse() (response *TextToSpeechAsyncResponse) {
 // 异步语音合成接口，支持长文本转语音
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_NOINPUTSPECIFIED = "InvalidParameter.NoInputSpecified"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
+//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
+//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
+//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
 func (c *Client) TextToSpeechAsync(request *TextToSpeechAsyncRequest) (response *TextToSpeechAsyncResponse, err error) {
     return c.TextToSpeechAsyncWithContext(context.Background(), request)
 }
@@ -13847,7 +13863,11 @@ func (c *Client) TextToSpeechAsync(request *TextToSpeechAsyncRequest) (response 
 // 异步语音合成接口，支持长文本转语音
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_NOINPUTSPECIFIED = "InvalidParameter.NoInputSpecified"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
+//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
+//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
+//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
 func (c *Client) TextToSpeechAsyncWithContext(ctx context.Context, request *TextToSpeechAsyncRequest) (response *TextToSpeechAsyncResponse, err error) {
     if request == nil {
         request = NewTextToSpeechAsyncRequest()

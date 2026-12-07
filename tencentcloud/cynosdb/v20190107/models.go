@@ -3830,6 +3830,9 @@ type CreateClustersRequestParams struct {
 	// <p>暂停后的归档处理时间</p><p>单位：时</p><p>默认值：12</p><p>仅当前集群主实例为SERVERLESS时，该参数生效</p>
 	AutoArchiveDelayHours *int64 `json:"AutoArchiveDelayHours,omitnil,omitempty" name:"AutoArchiveDelayHours"`
 
+	// <p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul>
+	StorageVersion *string `json:"StorageVersion,omitnil,omitempty" name:"StorageVersion"`
+
 	// <p>集群级别，可空。例如 P0, P1。（可忽略该字段）</p>
 	ClusterLevel *string `json:"ClusterLevel,omitnil,omitempty" name:"ClusterLevel"`
 
@@ -3984,6 +3987,9 @@ type CreateClustersRequest struct {
 	// <p>暂停后的归档处理时间</p><p>单位：时</p><p>默认值：12</p><p>仅当前集群主实例为SERVERLESS时，该参数生效</p>
 	AutoArchiveDelayHours *int64 `json:"AutoArchiveDelayHours,omitnil,omitempty" name:"AutoArchiveDelayHours"`
 
+	// <p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul>
+	StorageVersion *string `json:"StorageVersion,omitnil,omitempty" name:"StorageVersion"`
+
 	// <p>集群级别，可空。例如 P0, P1。（可忽略该字段）</p>
 	ClusterLevel *string `json:"ClusterLevel,omitnil,omitempty" name:"ClusterLevel"`
 
@@ -4057,6 +4063,7 @@ func (r *CreateClustersRequest) FromJsonString(s string) error {
 	delete(f, "ProxyConfig")
 	delete(f, "AutoArchive")
 	delete(f, "AutoArchiveDelayHours")
+	delete(f, "StorageVersion")
 	delete(f, "ClusterLevel")
 	delete(f, "CynosVersion")
 	delete(f, "SyncWay")

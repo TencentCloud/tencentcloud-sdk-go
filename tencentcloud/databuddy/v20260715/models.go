@@ -9977,8 +9977,11 @@ type ListSemanticModelsRequestParams struct {
 	// <p>模型ID列表，通过ListSemanticModels接口获取</p>
 	IdList []*string `json:"IdList,omitnil,omitempty" name:"IdList"`
 
-	// <p>关键词</p>
+	// <p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>
 	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
+
+	// <p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 
 	// <p>负责人列表</p>
 	OwnerList []*string `json:"OwnerList,omitnil,omitempty" name:"OwnerList"`
@@ -10018,6 +10021,9 @@ type ListSemanticModelsRequestParams struct {
 
 	// <p>业务域 ID 列表，按业务域筛选。传入后通过业务域关联的标签反查命中的语义模型 ID 集合，与入参的 IdList 取并集进行查询。业务域 ID 可通过 wedata 云 API 的 ListOntologyDomains 接口获取</p>
 	DomainIdList []*int64 `json:"DomainIdList,omitnil,omitempty" name:"DomainIdList"`
+
+	// <p>多字段排序参数列表，数组顺序即排序优先级，同一个 Name 不得重复。Name 当前仅支持 UpdateTime-按更新时间排序；Direction 取值：Asc-升序，Desc-降序。与 OrderByUpdateTime 同时传入时以 OrderBys 为准</p>
+	OrderBys []*OrderBy `json:"OrderBys,omitnil,omitempty" name:"OrderBys"`
 }
 
 type ListSemanticModelsRequest struct {
@@ -10029,8 +10035,11 @@ type ListSemanticModelsRequest struct {
 	// <p>模型ID列表，通过ListSemanticModels接口获取</p>
 	IdList []*string `json:"IdList,omitnil,omitempty" name:"IdList"`
 
-	// <p>关键词</p>
+	// <p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>
 	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
+
+	// <p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 
 	// <p>负责人列表</p>
 	OwnerList []*string `json:"OwnerList,omitnil,omitempty" name:"OwnerList"`
@@ -10070,6 +10079,9 @@ type ListSemanticModelsRequest struct {
 
 	// <p>业务域 ID 列表，按业务域筛选。传入后通过业务域关联的标签反查命中的语义模型 ID 集合，与入参的 IdList 取并集进行查询。业务域 ID 可通过 wedata 云 API 的 ListOntologyDomains 接口获取</p>
 	DomainIdList []*int64 `json:"DomainIdList,omitnil,omitempty" name:"DomainIdList"`
+
+	// <p>多字段排序参数列表，数组顺序即排序优先级，同一个 Name 不得重复。Name 当前仅支持 UpdateTime-按更新时间排序；Direction 取值：Asc-升序，Desc-降序。与 OrderByUpdateTime 同时传入时以 OrderBys 为准</p>
+	OrderBys []*OrderBy `json:"OrderBys,omitnil,omitempty" name:"OrderBys"`
 }
 
 func (r *ListSemanticModelsRequest) ToJsonString() string {
@@ -10087,6 +10099,7 @@ func (r *ListSemanticModelsRequest) FromJsonString(s string) error {
 	delete(f, "WorkspaceId")
 	delete(f, "IdList")
 	delete(f, "KeyWord")
+	delete(f, "Keyword")
 	delete(f, "OwnerList")
 	delete(f, "UpdateUserList")
 	delete(f, "StartUpdateTime")
@@ -10100,6 +10113,7 @@ func (r *ListSemanticModelsRequest) FromJsonString(s string) error {
 	delete(f, "CatalogSource")
 	delete(f, "OrphanOnly")
 	delete(f, "DomainIdList")
+	delete(f, "OrderBys")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ListSemanticModelsRequest has unknown keys!", "")
 	}
@@ -10159,6 +10173,10 @@ type ListSemanticModelsRsp struct {
 	// 满足查询条件的数据总页数
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TotalPageNumber *int64 `json:"TotalPageNumber,omitnil,omitempty" name:"TotalPageNumber"`
+
+	// 模型列表，与 Models 字段内容相同
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Items []*SemanticModelVO `json:"Items,omitnil,omitempty" name:"Items"`
 }
 
 // Predefined struct for user

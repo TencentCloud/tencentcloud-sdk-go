@@ -465,6 +465,23 @@ type ChcHostDeniedActions struct {
 	DenyActions []*string `json:"DenyActions,omitnil,omitempty" name:"DenyActions"`
 }
 
+type ChcImportResult struct {
+	// <p>服务器设备序列号</p>
+	SerialNumber *string `json:"SerialNumber,omitnil,omitempty" name:"SerialNumber"`
+
+	// <p>CHC 唯一标识</p><p>仅当成功导入后值不为空</p>
+	ChcId *string `json:"ChcId,omitnil,omitempty" name:"ChcId"`
+
+	// <p>服务器导入结果</p><p>枚举值：</p><ul><li>SUCCESS： 导入成功</li><li>FAILED： 导入失败</li><li>UNKNOWN： 未知异常，请联系技术支持</li></ul>
+	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// <p>导入错误码</p><p>枚举值：</p><ul><li>SN_NOT_FOUND_IN_CMDB： 该设备 SN 在 CMDB 中未找到，请确认设备已完成上架</li><li>INVALID_BUSINESS_MODULE： 该设备所属业务模块不正确，请确认设备已完成上架</li><li>SN_ALREADY_EXISTS： 该设备 SN 已导入，请勿重复操作</li></ul><p>仅当导入任务失败时值不为空；当 Result=UNKNOWN 时为空字符串</p>
+	ErrorCode *string `json:"ErrorCode,omitnil,omitempty" name:"ErrorCode"`
+
+	// <p>导入错误信息</p><p>与错误码一一对应，人工可读信息</p>
+	ErrorMsg *string `json:"ErrorMsg,omitnil,omitempty" name:"ErrorMsg"`
+}
+
 // Predefined struct for user
 type ConfigureChcAssistVpcRequestParams struct {
 	// <p>CHC物理服务器ID。</p>
@@ -2431,6 +2448,66 @@ func (r *DescribeChcHostsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeChcHostsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeChcImportTaskRequestParams struct {
+	// <p>ImportChcHosts 接口返回的 TaskId</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribeChcImportTaskRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>ImportChcHosts 接口返回的 TaskId</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribeChcImportTaskRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeChcImportTaskRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeChcImportTaskRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeChcImportTaskResponseParams struct {
+	// <p>导入任务状态</p><p>枚举值：</p><ul><li>RUNNING： 导入任务运行中</li><li>SUCCESS： 全部导入成功</li><li>FAILED： 全部导入失败</li><li>PARTIALLY_FAILED： 部分导入失败</li></ul>
+	TaskStatus *string `json:"TaskStatus,omitnil,omitempty" name:"TaskStatus"`
+
+	// <p>导入任务详情，SN 维度的结果。如果任务为 RUNNING 状态，此字段值为空数组 []</p>
+	TaskResultSet []*ChcImportResult `json:"TaskResultSet,omitnil,omitempty" name:"TaskResultSet"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeChcImportTaskResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeChcImportTaskResponseParams `json:"Response"`
+}
+
+func (r *DescribeChcImportTaskResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeChcImportTaskResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -5462,6 +5539,95 @@ type ImageQuota struct {
 
 	// 总配额
 	TotalQuota *uint64 `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
+}
+
+type ImportChcHost struct {
+	// <p>服务器设备序列号</p>
+	SerialNumber *string `json:"SerialNumber,omitnil,omitempty" name:"SerialNumber"`
+
+	// <p>服务器核心数</p>
+	Cpu *int64 `json:"Cpu,omitnil,omitempty" name:"Cpu"`
+
+	// <p>服务器内存大小</p><p>单位：GB</p>
+	Memory *int64 `json:"Memory,omitnil,omitempty" name:"Memory"`
+
+	// <p>服务器硬盘描述</p>
+	Disk *string `json:"Disk,omitnil,omitempty" name:"Disk"`
+
+	// <p>服务器网卡带宽</p><p>枚举值：</p><ul><li>1G： 1Gbps</li><li>10G： 10Gbps</li><li>25G： 25Gbps</li><li>50G： 50Gbps</li><li>100G： 100Gbps</li><li>200G： 200Gbps</li></ul>
+	NetworkCardBandwidth *string `json:"NetworkCardBandwidth,omitnil,omitempty" name:"NetworkCardBandwidth"`
+
+	// <p>服务器硬件架构</p><p>枚举值：</p><ul><li>X86： x86 架构</li><li>ARM： ARM 架构</li></ul>
+	Architecture *string `json:"Architecture,omitnil,omitempty" name:"Architecture"`
+
+	// <p>服务器启动模式</p><p>枚举值：</p><ul><li>LEGACY： Legacy BIOS 启动方式</li><li>UEFI： UEFI 启动方式</li></ul><p>如 BIOS 中修改了启动模式，请调用 ModifyChcAttribute 接口进行修改</p>
+	BootMode *string `json:"BootMode,omitnil,omitempty" name:"BootMode"`
+
+	// <p>服务器设备型号</p>
+	DeviceType *string `json:"DeviceType,omitnil,omitempty" name:"DeviceType"`
+
+	// <p>服务器带外账号</p><p>无带外时传空字符串</p>
+	BmcUser *string `json:"BmcUser,omitnil,omitempty" name:"BmcUser"`
+
+	// <p>服务器带外密码</p><p>无带外时传空字符串</p>
+	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
+}
+
+// Predefined struct for user
+type ImportChcHostsRequestParams struct {
+	// <p>待导入的服务器信息</p><p>批量导入最多 100 台设备</p>
+	ChcHosts []*ImportChcHost `json:"ChcHosts,omitnil,omitempty" name:"ChcHosts"`
+}
+
+type ImportChcHostsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>待导入的服务器信息</p><p>批量导入最多 100 台设备</p>
+	ChcHosts []*ImportChcHost `json:"ChcHosts,omitnil,omitempty" name:"ChcHosts"`
+}
+
+func (r *ImportChcHostsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ImportChcHostsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ChcHosts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ImportChcHostsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ImportChcHostsResponseParams struct {
+	// <p>导入任务 TaskId，可以通过 DescribeChcImportTask 接口查询导入结果</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ImportChcHostsResponse struct {
+	*tchttp.BaseResponse
+	Response *ImportChcHostsResponseParams `json:"Response"`
+}
+
+func (r *ImportChcHostsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ImportChcHostsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 type ImportImageDataDisk struct {

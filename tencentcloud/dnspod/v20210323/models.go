@@ -671,20 +671,20 @@ type CreateDomainBatchRecord struct {
 
 // Predefined struct for user
 type CreateDomainBatchRequestParams struct {
-	// 域名数组
+	// <p>域名数组</p>
 	DomainList []*string `json:"DomainList,omitnil,omitempty" name:"DomainList"`
 
-	// 每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。
+	// <p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p>
 	RecordValue *string `json:"RecordValue,omitnil,omitempty" name:"RecordValue"`
 }
 
 type CreateDomainBatchRequest struct {
 	*tchttp.BaseRequest
 	
-	// 域名数组
+	// <p>域名数组</p>
 	DomainList []*string `json:"DomainList,omitnil,omitempty" name:"DomainList"`
 
-	// 每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。
+	// <p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p>
 	RecordValue *string `json:"RecordValue,omitnil,omitempty" name:"RecordValue"`
 }
 
@@ -710,10 +710,10 @@ func (r *CreateDomainBatchRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateDomainBatchResponseParams struct {
-	// 批量添加域名信息
+	// <p>批量添加域名信息</p>
 	DetailList []*CreateDomainBatchDetail `json:"DetailList,omitnil,omitempty" name:"DetailList"`
 
-	// 批量任务的ID
+	// <p>批量任务的ID</p>
 	JobId *uint64 `json:"JobId,omitnil,omitempty" name:"JobId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1248,20 +1248,20 @@ type CreateRecordBatchRecord struct {
 
 // Predefined struct for user
 type CreateRecordBatchRequestParams struct {
-	// 域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+	// <p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
 	DomainIdList []*string `json:"DomainIdList,omitnil,omitempty" name:"DomainIdList"`
 
-	// 记录数组
+	// <p>记录数组</p>
 	RecordList []*AddRecordBatch `json:"RecordList,omitnil,omitempty" name:"RecordList"`
 }
 
 type CreateRecordBatchRequest struct {
 	*tchttp.BaseRequest
 	
-	// 域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+	// <p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
 	DomainIdList []*string `json:"DomainIdList,omitnil,omitempty" name:"DomainIdList"`
 
-	// 记录数组
+	// <p>记录数组</p>
 	RecordList []*AddRecordBatch `json:"RecordList,omitnil,omitempty" name:"RecordList"`
 }
 
@@ -1287,10 +1287,10 @@ func (r *CreateRecordBatchRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateRecordBatchResponseParams struct {
-	// 批量添加域名信息
+	// <p>批量添加域名信息</p>
 	DetailList []*CreateRecordBatchDetail `json:"DetailList,omitnil,omitempty" name:"DetailList"`
 
-	// 批量任务的ID
+	// <p>批量任务的ID</p>
 	JobId *uint64 `json:"JobId,omitnil,omitempty" name:"JobId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1398,19 +1398,19 @@ type CreateRecordRequestParams struct {
 	// <p>记录值，如 IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 
-	// <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
+	// <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
 	DomainId *uint64 `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 
 	// <p>主机记录，如 www，如果不传，默认为 @。</p>
 	SubDomain *string `json:"SubDomain,omitnil,omitempty" name:"SubDomain"`
 
-	// <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
+	// <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
 	RecordLineId *string `json:"RecordLineId,omitnil,omitempty" name:"RecordLineId"`
 
 	// <p>MX 优先级，当记录类型是 MX、HTTPS、SVCB 时必填，范围0-65535。</p><p>取值范围：[0, 65535]</p>
 	MX *uint64 `json:"MX,omitnil,omitempty" name:"MX"`
 
-	// <p>TTL，范围1-604800，不同套餐域名最小值不同。</p>
+	// <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
 	TTL *uint64 `json:"TTL,omitnil,omitempty" name:"TTL"`
 
 	// <p>权重信息，0到100的整数。0 表示关闭，不传该参数，表示不设置权重信息。</p>
@@ -1444,19 +1444,19 @@ type CreateRecordRequest struct {
 	// <p>记录值，如 IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 
-	// <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
+	// <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
 	DomainId *uint64 `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 
 	// <p>主机记录，如 www，如果不传，默认为 @。</p>
 	SubDomain *string `json:"SubDomain,omitnil,omitempty" name:"SubDomain"`
 
-	// <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
+	// <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
 	RecordLineId *string `json:"RecordLineId,omitnil,omitempty" name:"RecordLineId"`
 
 	// <p>MX 优先级，当记录类型是 MX、HTTPS、SVCB 时必填，范围0-65535。</p><p>取值范围：[0, 65535]</p>
 	MX *uint64 `json:"MX,omitnil,omitempty" name:"MX"`
 
-	// <p>TTL，范围1-604800，不同套餐域名最小值不同。</p>
+	// <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
 	TTL *uint64 `json:"TTL,omitnil,omitempty" name:"TTL"`
 
 	// <p>权重信息，0到100的整数。0 表示关闭，不传该参数，表示不设置权重信息。</p>
@@ -1765,68 +1765,68 @@ func (r *CreateSubdomainValidateTXTValueResponse) FromJsonString(s string) error
 
 // Predefined struct for user
 type CreateTXTRecordRequestParams struct {
-	// 域名
+	// <p>域名</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 记录线路
+	// <p>记录线路</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
 	RecordLine *string `json:"RecordLine,omitnil,omitempty" name:"RecordLine"`
 
-	// 记录值，如 IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。
+	// <p>记录值，如 TXT：v=spf1 a mx ~all，IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 
-	// 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。
+	// <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56172">DescribeDomainList</a></p>
 	DomainId *uint64 `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 
-	// 主机记录，如 www，如果不传，默认为 @。
+	// <p>主机记录，如 www，如果不传，默认为 @。</p>
 	SubDomain *string `json:"SubDomain,omitnil,omitempty" name:"SubDomain"`
 
-	// 线路的 ID，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。
+	// <p>线路的 ID，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
 	RecordLineId *string `json:"RecordLineId,omitnil,omitempty" name:"RecordLineId"`
 
-	// TTL，范围1-604800，不同套餐域名最小值不同。
+	// <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
 	TTL *uint64 `json:"TTL,omitnil,omitempty" name:"TTL"`
 
-	// 记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。
+	// <p>记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 记录分组 Id。
+	// <p>记录分组 Id。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/83225">DescribeRecordGroupList</a></p>
 	GroupId *uint64 `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 }
 
 type CreateTXTRecordRequest struct {
 	*tchttp.BaseRequest
 	
-	// 域名
+	// <p>域名</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 记录线路
+	// <p>记录线路</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
 	RecordLine *string `json:"RecordLine,omitnil,omitempty" name:"RecordLine"`
 
-	// 记录值，如 IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。
+	// <p>记录值，如 TXT：v=spf1 a mx ~all，IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 
-	// 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。
+	// <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56172">DescribeDomainList</a></p>
 	DomainId *uint64 `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 
-	// 主机记录，如 www，如果不传，默认为 @。
+	// <p>主机记录，如 www，如果不传，默认为 @。</p>
 	SubDomain *string `json:"SubDomain,omitnil,omitempty" name:"SubDomain"`
 
-	// 线路的 ID，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。
+	// <p>线路的 ID，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
 	RecordLineId *string `json:"RecordLineId,omitnil,omitempty" name:"RecordLineId"`
 
-	// TTL，范围1-604800，不同套餐域名最小值不同。
+	// <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
 	TTL *uint64 `json:"TTL,omitnil,omitempty" name:"TTL"`
 
-	// 记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。
+	// <p>记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 记录分组 Id。
+	// <p>记录分组 Id。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/83225">DescribeRecordGroupList</a></p>
 	GroupId *uint64 `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 }
 
@@ -1860,7 +1860,7 @@ func (r *CreateTXTRecordRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateTXTRecordResponseParams struct {
-	// 记录ID
+	// <p>记录ID</p>
 	RecordId *uint64 `json:"RecordId,omitnil,omitempty" name:"RecordId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2784,7 +2784,7 @@ type DescribeDomainAnalyticsRequestParams struct {
 	// <p>查询的结束时间，格式：YYYY-MM-DD</p>
 	EndDate *string `json:"EndDate,omitnil,omitempty" name:"EndDate"`
 
-	// <p>DATE:按天维度统计 HOUR:按小时维度统计</p>
+	// <p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p>
 	//
 	// Deprecated: DnsFormat is deprecated.
 	DnsFormat *string `json:"DnsFormat,omitnil,omitempty" name:"DnsFormat"`
@@ -2808,7 +2808,7 @@ type DescribeDomainAnalyticsRequest struct {
 	// <p>查询的结束时间，格式：YYYY-MM-DD</p>
 	EndDate *string `json:"EndDate,omitnil,omitempty" name:"EndDate"`
 
-	// <p>DATE:按天维度统计 HOUR:按小时维度统计</p>
+	// <p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p>
 	DnsFormat *string `json:"DnsFormat,omitnil,omitempty" name:"DnsFormat"`
 
 	// <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
@@ -2875,72 +2875,68 @@ func (r *DescribeDomainAnalyticsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDomainAndRecordListRequestParams struct {
-	// 搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。
+	// <p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p>
 	AllDomain *string `json:"AllDomain,omitnil,omitempty" name:"AllDomain"`
 
-	// 要搜索的域名列表。
+	// <p>要搜索的域名列表。</p>
 	DomainList []*string `json:"DomainList,omitnil,omitempty" name:"DomainList"`
 
-	// 要搜索的域名 ID 列表。
+	// <p>要搜索的域名 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
 	DomainIdList []*uint64 `json:"DomainIdList,omitnil,omitempty" name:"DomainIdList"`
 
-	// 要搜索的域名分组 ID 列表。
+	// <p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/80523">DescribeDomainGroupList</a></p>
 	GroupIdList []*uint64 `json:"GroupIdList,omitnil,omitempty" name:"GroupIdList"`
 
-	// 记录类型筛选
+	// <p>记录类型筛选</p>
 	RecordType *string `json:"RecordType,omitnil,omitempty" name:"RecordType"`
 
-	// 子域名筛选
+	// <p>子域名筛选</p>
 	SubKeyword *string `json:"SubKeyword,omitnil,omitempty" name:"SubKeyword"`
 
-	// 记录值筛选
+	// <p>记录值筛选</p>
 	ValueKeyword *string `json:"ValueKeyword,omitnil,omitempty" name:"ValueKeyword"`
 
-	// 线路筛选
+	// <p>线路筛选</p>
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
-	// 备注筛选
+	// <p>备注筛选</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 记录状态筛选
-	// 1：正常
-	// 0：暂停
+	// <p>记录状态筛选<br>1：正常<br>0：暂停</p>
 	Enabled *string `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 }
 
 type DescribeDomainAndRecordListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。
+	// <p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p>
 	AllDomain *string `json:"AllDomain,omitnil,omitempty" name:"AllDomain"`
 
-	// 要搜索的域名列表。
+	// <p>要搜索的域名列表。</p>
 	DomainList []*string `json:"DomainList,omitnil,omitempty" name:"DomainList"`
 
-	// 要搜索的域名 ID 列表。
+	// <p>要搜索的域名 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
 	DomainIdList []*uint64 `json:"DomainIdList,omitnil,omitempty" name:"DomainIdList"`
 
-	// 要搜索的域名分组 ID 列表。
+	// <p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/80523">DescribeDomainGroupList</a></p>
 	GroupIdList []*uint64 `json:"GroupIdList,omitnil,omitempty" name:"GroupIdList"`
 
-	// 记录类型筛选
+	// <p>记录类型筛选</p>
 	RecordType *string `json:"RecordType,omitnil,omitempty" name:"RecordType"`
 
-	// 子域名筛选
+	// <p>子域名筛选</p>
 	SubKeyword *string `json:"SubKeyword,omitnil,omitempty" name:"SubKeyword"`
 
-	// 记录值筛选
+	// <p>记录值筛选</p>
 	ValueKeyword *string `json:"ValueKeyword,omitnil,omitempty" name:"ValueKeyword"`
 
-	// 线路筛选
+	// <p>线路筛选</p>
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
-	// 备注筛选
+	// <p>备注筛选</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 记录状态筛选
-	// 1：正常
-	// 0：暂停
+	// <p>记录状态筛选<br>1：正常<br>0：暂停</p>
 	Enabled *string `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 }
 
@@ -2974,7 +2970,7 @@ func (r *DescribeDomainAndRecordListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDomainAndRecordListResponseParams struct {
-	// 域名列表
+	// <p>域名列表</p>
 	DetailList []*BatchSearchDomainInfo `json:"DetailList,omitnil,omitempty" name:"DetailList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -4552,32 +4548,32 @@ func (r *DescribeRecordFilterListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRecordGroupListRequestParams struct {
-	// 域名
+	// <p>域名</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+	// <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
 	DomainId *uint64 `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 
-	// 分页开始位置
+	// <p>分页开始位置</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 分页每页数
+	// <p>分页每页数</p><p>默认值：10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type DescribeRecordGroupListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 域名
+	// <p>域名</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+	// <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
 	DomainId *uint64 `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 
-	// 分页开始位置
+	// <p>分页开始位置</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 分页每页数
+	// <p>分页每页数</p><p>默认值：10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -4605,7 +4601,7 @@ func (r *DescribeRecordGroupListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRecordGroupListResponseParams struct {
-	// 分组列表
+	// <p>分组列表</p>
 	GroupList []*RecordGroupInfo `json:"GroupList,omitnil,omitempty" name:"GroupList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -5097,18 +5093,14 @@ func (r *DescribeRecordSnapshotRollbackResultResponse) FromJsonString(s string) 
 
 // Predefined struct for user
 type DescribeRecordTypeRequestParams struct {
-	// 域名等级。
-	// + 旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。
-	// + 新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。
+	// <p>域名等级。</p><ul><li>旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。</li><li>新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。</li></ul>
 	DomainGrade *string `json:"DomainGrade,omitnil,omitempty" name:"DomainGrade"`
 }
 
 type DescribeRecordTypeRequest struct {
 	*tchttp.BaseRequest
 	
-	// 域名等级。
-	// + 旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。
-	// + 新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。
+	// <p>域名等级。</p><ul><li>旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。</li><li>新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。</li></ul>
 	DomainGrade *string `json:"DomainGrade,omitnil,omitempty" name:"DomainGrade"`
 }
 
@@ -5133,7 +5125,7 @@ func (r *DescribeRecordTypeRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRecordTypeResponseParams struct {
-	// 记录类型列表
+	// <p>记录类型列表</p>
 	TypeList []*string `json:"TypeList,omitnil,omitempty" name:"TypeList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -7941,7 +7933,7 @@ type ModifyRecordRequestParams struct {
 	// <p>MX 优先级，当记录类型是 MX、HTTPS、SVCB 时必填，范围0-65535。</p><p>取值范围：[0, 65535]</p>
 	MX *uint64 `json:"MX,omitnil,omitempty" name:"MX"`
 
-	// <p>TTL，范围1-604800，不同等级域名最小值不同。</p>
+	// <p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p>
 	TTL *uint64 `json:"TTL,omitnil,omitempty" name:"TTL"`
 
 	// <p>权重信息，0到100的整数。0 表示关闭，不传该参数，表示不设置权重信息。</p>
@@ -7987,7 +7979,7 @@ type ModifyRecordRequest struct {
 	// <p>MX 优先级，当记录类型是 MX、HTTPS、SVCB 时必填，范围0-65535。</p><p>取值范围：[0, 65535]</p>
 	MX *uint64 `json:"MX,omitnil,omitempty" name:"MX"`
 
-	// <p>TTL，范围1-604800，不同等级域名最小值不同。</p>
+	// <p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p>
 	TTL *uint64 `json:"TTL,omitnil,omitempty" name:"TTL"`
 
 	// <p>权重信息，0到100的整数。0 表示关闭，不传该参数，表示不设置权重信息。</p>

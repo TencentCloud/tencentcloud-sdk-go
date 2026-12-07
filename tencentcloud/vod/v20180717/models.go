@@ -2414,7 +2414,7 @@ type AigcImageTaskInputFileInfo struct {
 	// <p>图片文件的媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
+	// <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。说明：1. 推荐使用小于7MB的图片；2. 图片格式的取值为：jpeg，jpg, png, webp。</p>
 	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
 
 	// <p>可访问的文件 Base64。当 Type 取值为 Base64 时，本参数有效。说明：</p><ol><li>所有文件的文件大小总和不能超过 7 MB，避免转为 Base64 后超出云 API 的 10 MB包大小上限；</li><li>图片格式应为：jpeg，jpg, png, webp；</li><li>不要有data:image/jpeg;base64,之类的前缀。</li></ol>
@@ -3977,6 +3977,176 @@ type ClipTask2017 struct {
 
 	// 视频剪辑输出的文件信息。
 	FileInfo *ClipFileInfo2017 `json:"FileInfo,omitnil,omitempty" name:"FileInfo"`
+}
+
+type CloneViralContent struct {
+	// <p>自定义提示词，对生成视频的要求。</p>
+	UserPrompt *string `json:"UserPrompt,omitnil,omitempty" name:"UserPrompt"`
+
+	// <p>生成视频的目标语言。</p><p>枚举值：</p><ul><li>zh： 中文。</li><li>en： 英文。</li><li>ja： 日文。</li><li>ko： 韩文。</li><li>es： 西班牙文。</li><li>pt： 葡萄牙文。</li><li>instrumental： 纯音乐无口播。</li></ul><p>默认值：不指定。</p>
+	Language *string `json:"Language,omitnil,omitempty" name:"Language"`
+
+	// <p>目标市场。</p><p>枚举值：</p><ul><li>north_america： 北美。</li><li>europe： 欧洲。</li><li>china： 中国。</li><li>japan： 日本。</li><li>korea： 韩国。</li><li>sea： 东南亚。</li><li>brazil： 巴西。</li></ul><p>默认值：不指定。</p>
+	Market *string `json:"Market,omitnil,omitempty" name:"Market"`
+
+	// <p>裂变程度。</p><p>枚举值：</p><ul><li>exact： 精准1:1复刻。</li><li>low： 低。</li><li>medium： 中等。</li><li>high： 高。</li></ul>
+	FissionLevel *string `json:"FissionLevel,omitnil,omitempty" name:"FissionLevel"`
+}
+
+type CloneViralInputFileInfo struct {
+	// <p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。</p>
+	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
+
+	// <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。</p>
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
+}
+
+type CloneViralOutputConfig struct {
+	// <p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+	StorageMode *string `json:"StorageMode,omitnil,omitempty" name:"StorageMode"`
+
+	// <p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+	MediaName *string `json:"MediaName,omitnil,omitempty" name:"MediaName"`
+
+	// <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+	ClassId *int64 `json:"ClassId,omitnil,omitempty" name:"ClassId"`
+
+	// <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
+
+	// <p>输出时长，必须为整数；0 表示跟随参考视频。</p><p>单位：秒。</p><p>未传或为 0 时跟随参考视频，非零时 flash 支持 4 至 15 秒、script+pro 支持 4 至 30 秒、motion+pro 支持 4 至 120 秒，且不能超过参考视频时长，负数、小数和超出当前模式档位范围的值均会报参数错误。</p>
+	Duration *float64 `json:"Duration,omitnil,omitempty" name:"Duration"`
+
+	// <p>分辨率。 </p><p>入参限制：支持 720P、1080P</p>
+	Resolution *string `json:"Resolution,omitnil,omitempty" name:"Resolution"`
+
+	// <p>宽高比。</p><p>入参限制：16:9、4:3、1:1、3:4、9:16、21:9、adaptive。adaptive 仅 pro 支持。为空时按参考视频方向选择。</p>
+	AspectRatio *string `json:"AspectRatio,omitnil,omitempty" name:"AspectRatio"`
+
+	// <p>模式。</p><p>枚举值：</p><ul><li>pro： 专业版</li><li>flash： 高级版</li></ul><p>默认值：flash</p>
+	ModelTier *string `json:"ModelTier,omitnil,omitempty" name:"ModelTier"`
+}
+
+type CloneViralPersona struct {
+	// <p>模特性别</p><p>枚举值：</p><ul><li>male： 男性。</li><li>female： 女性。</li><li>any： 任何性别。</li></ul>
+	Gender *string `json:"Gender,omitnil,omitempty" name:"Gender"`
+
+	// <p>年龄段。</p><p>枚举值：</p><ul><li>teenager： 少年。</li><li>youth： 青年。</li><li>middle_aged： 中年。</li><li>senior： 老年。</li></ul>
+	Age *string `json:"Age,omitnil,omitempty" name:"Age"`
+
+	// <p>外观特征。</p><p>枚举值：</p><ul><li>caucasian： 高加索。</li><li>asian： 亚裔。</li><li>latino： 拉丁。</li><li>african： 非裔。</li><li>middle_eastern： 中东。</li></ul>
+	Ethnicity *string `json:"Ethnicity,omitnil,omitempty" name:"Ethnicity"`
+
+	// <p>体型。</p><p>枚举值：</p><ul><li>slim： 苗条。</li><li>standard： 标准。</li><li>athletic： 运动型。</li><li>chubby： 圆润。</li></ul>
+	BodyType *string `json:"BodyType,omitnil,omitempty" name:"BodyType"`
+
+	// <p>人物图片文件信息。</p>
+	Images []*CloneViralInputFileInfo `json:"Images,omitnil,omitempty" name:"Images"`
+}
+
+type CloneViralProduct struct {
+	// <p>产品描述。</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>产品图的输入信息。</p>
+	Images []*CloneViralInputFileInfo `json:"Images,omitnil,omitempty" name:"Images"`
+}
+
+type CloneViralReference struct {
+	// <p>服饰套装参考图文件信息，多套按视频中的分段换装。</p>
+	Outfits []*CloneViralInputFileInfo `json:"Outfits,omitnil,omitempty" name:"Outfits"`
+
+	// <p>背景/场景参考图文件信息。</p>
+	Backgrounds []*CloneViralInputFileInfo `json:"Backgrounds,omitnil,omitempty" name:"Backgrounds"`
+}
+
+type CloneViralTask struct {
+	// <p>任务 ID。</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>任务状态，取值：<li>PROCESSING：处理中；</li><li>FINISH：已完成。</li></p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>错误码。源异常时返回非0错误码，返回0时请使用各个具体任务的 ErrCode。</p>
+	ErrCode *int64 `json:"ErrCode,omitnil,omitempty" name:"ErrCode"`
+
+	// <p>扩展错误码。</p>
+	ErrCodeExt *string `json:"ErrCodeExt,omitnil,omitempty" name:"ErrCodeExt"`
+
+	// <p>错误信息。</p>
+	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
+
+	// <p>任务进度，取值范围 [0-100] 。</p>
+	Progress *int64 `json:"Progress,omitnil,omitempty" name:"Progress"`
+
+	// <p>爆款复制任务输入信息。</p>
+	Input *CloneViralTaskInput `json:"Input,omitnil,omitempty" name:"Input"`
+
+	// <p>爆款复制任务输出信息。</p>
+	Output *CloneViralTaskOutput `json:"Output,omitnil,omitempty" name:"Output"`
+
+	// <p>来源上下文，用于透传用户请求信息，任务流状态变更回调将返回该字段值，最长 1000 个字符。</p>
+	SessionContext *string `json:"SessionContext,omitnil,omitempty" name:"SessionContext"`
+
+	// <p>用于去重的识别码，如果七天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+}
+
+type CloneViralTaskInput struct {
+	// <p>爆款复刻输入文件信息。</p>
+	FileInfos []*CloneViralInputFileInfo `json:"FileInfos,omitnil,omitempty" name:"FileInfos"`
+
+	// <p>生成模式。</p><p>枚举值：</p><ul><li>script： 脚本级爆款复刻。</li><li>motion： 动作级爆款复刻。</li></ul><p>默认值：script</p>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>产品信息。当生成模式 为 script 和 motion 时必填。</p>
+	Product *CloneViralProduct `json:"Product,omitnil,omitempty" name:"Product"`
+
+	// <p>内容/风格相关参数。</p>
+	Content *CloneViralContent `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// <p>模特形象相关参数。</p>
+	Persona *CloneViralPersona `json:"Persona,omitnil,omitempty" name:"Persona"`
+
+	// <p>其他参考素材（如背景、服装）。</p>
+	Reference *CloneViralReference `json:"Reference,omitnil,omitempty" name:"Reference"`
+
+	// <p>输出配置信息。</p>
+	OutputConfig *CloneViralOutputConfig `json:"OutputConfig,omitnil,omitempty" name:"OutputConfig"`
+}
+
+type CloneViralTaskOutput struct {
+	// <p>爆款复刻输出文件信息。</p>
+	FileInfos []*CloneViralTaskOutputFileInfo `json:"FileInfos,omitnil,omitempty" name:"FileInfos"`
+}
+
+type CloneViralTaskOutputFileInfo struct {
+	// <p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+	StorageMode *string `json:"StorageMode,omitnil,omitempty" name:"StorageMode"`
+
+	// <p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+	MediaName *string `json:"MediaName,omitnil,omitempty" name:"MediaName"`
+
+	// <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+	ClassId *int64 `json:"ClassId,omitnil,omitempty" name:"ClassId"`
+
+	// <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
+
+	// <p>文件类型，例如 mp4、flv 等。</p>
+	FileType *string `json:"FileType,omitnil,omitempty" name:"FileType"`
+
+	// <p>媒体文件 ID。当 StorageMode 为 Permanent 时有效。</p>
+	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
+
+	// <p>媒体文件播放地址。</p>
+	FileUrl *string `json:"FileUrl,omitnil,omitempty" name:"FileUrl"`
+
+	// <p>输出视频的元信息。</p>
+	MetaData *MediaMetaData `json:"MetaData,omitnil,omitempty" name:"MetaData"`
 }
 
 type CloneVoiceAsyncInput struct {
@@ -18278,6 +18448,9 @@ type DescribeTaskDetailResponseParams struct {
 	// <p>异步按语义搜索媒体任务，仅当TaskType为SearchMediaBySemanticsAsync，该字段有值。</p>
 	SearchMediaBySemanticsAsync *SearchMediaBySemanticsAsync `json:"SearchMediaBySemanticsAsync,omitnil,omitempty" name:"SearchMediaBySemanticsAsync"`
 
+	// <p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p>
+	CloneViralTask *CloneViralTask `json:"CloneViralTask,omitnil,omitempty" name:"CloneViralTask"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -19960,6 +20133,9 @@ type EventContent struct {
 
 	// <p>AIGC 混元 3D 任务信息，仅当 EventType 为 AigcHunyuan3DTaskComplete，该字段有值。</p>
 	AigcHunyuan3DCompleteEvent *AigcHunyuan3DTask `json:"AigcHunyuan3DCompleteEvent,omitnil,omitempty" name:"AigcHunyuan3DCompleteEvent"`
+
+	// <p>爆款复刻任务信息，仅当 EventType 为CloneViralComplete，该字段有值。</p>
+	CloneViralCompleteEvent *CloneViralTask `json:"CloneViralCompleteEvent,omitnil,omitempty" name:"CloneViralCompleteEvent"`
 }
 
 // Predefined struct for user
@@ -29948,6 +30124,9 @@ type PullUploadRequestParams struct {
 
 	// <p>媒体存储路径，以/开头。<br>只有<a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的子应用可以指定存储路径。</p>
 	MediaStoragePath *string `json:"MediaStoragePath,omitnil,omitempty" name:"MediaStoragePath"`
+
+	// <p>标签。</p>
+	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type PullUploadRequest struct {
@@ -29997,6 +30176,9 @@ type PullUploadRequest struct {
 
 	// <p>媒体存储路径，以/开头。<br>只有<a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的子应用可以指定存储路径。</p>
 	MediaStoragePath *string `json:"MediaStoragePath,omitnil,omitempty" name:"MediaStoragePath"`
+
+	// <p>标签。</p>
+	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 func (r *PullUploadRequest) ToJsonString() string {
@@ -30026,6 +30208,7 @@ func (r *PullUploadRequest) FromJsonString(s string) error {
 	delete(f, "ExtInfo")
 	delete(f, "SourceContext")
 	delete(f, "MediaStoragePath")
+	delete(f, "Tags")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "PullUploadRequest has unknown keys!", "")
 	}

@@ -1,4 +1,4 @@
-# Release v1.3.228
+# Release v1.3.229
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -828,6 +828,38 @@
 
 ## 负载均衡(clb) 版本：2018-03-17
 
+### 第 180 次发布
+
+发布时间：2026-12-08 01:38:17
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [RegenerateKeys](https://cloud.tencent.com/document/api/214/133202)
+
+	* 新增入参：OldKeyRetentionPeriod
+
+	* 新增出参：SkippedKeyIds
+
+
+新增数据结构：
+
+* [Credential](https://cloud.tencent.com/document/api/214/30694#Credential)
+
+修改数据结构：
+
+* [KeyInfo](https://cloud.tencent.com/document/api/214/30694#KeyInfo)
+
+	* 新增成员：Credentials, IsExternal, LastRotationTime, LastRotationResult, NextRotationTime
+
+* [RegeneratedKey](https://cloud.tencent.com/document/api/214/30694#RegeneratedKey)
+
+	* 新增成员：OldKeyExpireTime
+
+
 ### 第 179 次发布
 
 发布时间：2026-12-07 01:27:10
@@ -961,6 +993,30 @@
 
 
 
+## 日志服务(cls) 版本：2020-10-16
+
+### 第 189 次发布
+
+发布时间：2026-12-08 01:42:54
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateApiKey](https://cloud.tencent.com/document/api/614/141907)
+* [DeleteApiKey](https://cloud.tencent.com/document/api/614/141906)
+* [DescribeApiKey](https://cloud.tencent.com/document/api/614/141905)
+* [DescribeApiKeys](https://cloud.tencent.com/document/api/614/141904)
+* [ModifyApiKeyStatus](https://cloud.tencent.com/document/api/614/141903)
+
+新增数据结构：
+
+* [ApiKeyListItem](https://cloud.tencent.com/document/api/614/56471#ApiKeyListItem)
+
+
+
 ## 云原生智能网关(cngw) 版本：2023-04-18
 
 ### 第 17 次发布
@@ -1063,6 +1119,29 @@
 
 
 ## 云安全中心(csip) 版本：2022-11-21
+
+### 第 123 次发布
+
+发布时间：2026-12-08 01:52:04
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [AlertInfo](https://cloud.tencent.com/document/api/664/90825#AlertInfo)
+
+	* 新增成员：NameEn
+
+* [CustomRiskRuleItem](https://cloud.tencent.com/document/api/664/90825#CustomRiskRuleItem)
+
+	* 新增成员：SupportParams
+
+* [TaskInfo](https://cloud.tencent.com/document/api/664/90825#TaskInfo)
+
+	* 新增成员：SubTaskTotal, SubTaskFinished
+
 
 ### 第 122 次发布
 
@@ -1203,6 +1282,28 @@
 
 
 
+## 云服务器(cvm) 版本：2017-03-12
+
+### 第 176 次发布
+
+发布时间：2026-12-08 02:06:34
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeChcImportTask](https://cloud.tencent.com/document/api/213/141909)
+* [ImportChcHosts](https://cloud.tencent.com/document/api/213/141908)
+
+新增数据结构：
+
+* [ChcImportResult](https://cloud.tencent.com/document/api/213/15753#ChcImportResult)
+* [ImportChcHost](https://cloud.tencent.com/document/api/213/15753#ImportChcHost)
+
+
+
 ## 主机安全(cwp) 版本：2018-02-28
 
 ### 第 173 次发布
@@ -1227,6 +1328,21 @@
 
 
 ## TDSQL-C MySQL 版(cynosdb) 版本：2019-01-07
+
+### 第 207 次发布
+
+发布时间：2026-12-08 02:17:21
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateClusters](https://cloud.tencent.com/document/api/1003/48087)
+
+	* 新增入参：StorageVersion
+
 
 ### 第 206 次发布
 
@@ -1294,6 +1410,28 @@
 
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
+
+### 第 23 次发布
+
+发布时间：2026-12-08 02:22:20
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ListSemanticModels](https://cloud.tencent.com/document/api/1835/141627)
+
+	* 新增入参：Keyword, OrderBys
+
+
+修改数据结构：
+
+* [ListSemanticModelsRsp](https://cloud.tencent.com/document/api/1835/138006#ListSemanticModelsRsp)
+
+	* 新增成员：Items
+
 
 ### 第 22 次发布
 
@@ -1636,6 +1774,103 @@
 
 
 
+## 数据传输服务(dts) 版本：2021-12-06
+
+### 第 64 次发布
+
+发布时间：2026-12-08 02:43:59
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeMigrateAccountList](https://cloud.tencent.com/document/api/571/141910)
+
+修改接口：
+
+* [ConfigureSyncJob](https://cloud.tencent.com/document/api/571/82107)
+
+	* 新增入参：ReverseOptions, SyncTopology
+
+* [CreateMigrationService](https://cloud.tencent.com/document/api/571/82091)
+
+	* 新增入参：PurchaseMode, SrcShardCount
+
+	* <font color="#dd0000">**修改入参**：</font>InstanceClass
+
+* [CreateSubscribe](https://cloud.tencent.com/document/api/571/102950)
+
+	* 新增入参：PurchaseMode, SrcShardCount
+
+	* <font color="#dd0000">**修改入参**：</font>PayType
+
+* [CreateSyncJob](https://cloud.tencent.com/document/api/571/82105)
+
+	* 新增入参：SyncTopology, PurchaseMode, SrcShardCount
+
+	* <font color="#dd0000">**修改入参**：</font>PayMode
+
+* [DescribeCompareDiffItems](https://cloud.tencent.com/document/api/571/130618)
+
+	* 新增出参：FullCount, DownloadUrl
+
+* [DescribeMigrationDetail](https://cloud.tencent.com/document/api/571/82085)
+
+	* 新增出参：SrcShardCount, BilledShardCount, PurchaseMode, PendingPaymentExpireTime, HasUnpaidOrder
+
+* [DescribeSubscribeDetail](https://cloud.tencent.com/document/api/571/102944)
+
+	* 新增出参：SrcShardCount, BilledShardCount, NextBilledShardCount, NextBilledShardTime, PurchaseMode, PendingPaymentExpireTime, HasUnpaidOrder
+
+* [DescribeSyncCompareDiffItems](https://cloud.tencent.com/document/api/571/130619)
+
+	* 新增出参：DownloadUrl, FullCount
+
+
+新增数据结构：
+
+* [AccountOption](https://cloud.tencent.com/document/api/571/82108#AccountOption)
+* [SourceAccountItem](https://cloud.tencent.com/document/api/571/82108#SourceAccountItem)
+
+修改数据结构：
+
+* [CompareDetailInfo](https://cloud.tencent.com/document/api/571/82108#CompareDetailInfo)
+
+	* 新增成员：InFlight
+
+* [JobItem](https://cloud.tencent.com/document/api/571/82108#JobItem)
+
+	* 新增成员：SrcShardCount, BilledShardCount, PurchaseMode, PendingPaymentExpireTime, HasUnpaidOrder
+
+* [MigrateOption](https://cloud.tencent.com/document/api/571/82108#MigrateOption)
+
+	* 新增成员：AccountList
+
+* [SubscribeCheckStepTip](https://cloud.tencent.com/document/api/571/82108#SubscribeCheckStepTip)
+
+	* 新增成员：Code, Solution
+
+* [SubscribeInfo](https://cloud.tencent.com/document/api/571/82108#SubscribeInfo)
+
+	* 新增成员：SrcShardCount, BilledShardCount, NextBilledShardCount, NextBilledShardTime, PurchaseMode, PendingPaymentExpireTime, HasUnpaidOrder
+
+* [SyncDetailInfo](https://cloud.tencent.com/document/api/571/82108#SyncDetailInfo)
+
+	* 新增成员：CauseOfSwapDisable
+
+* [SyncJobInfo](https://cloud.tencent.com/document/api/571/82108#SyncJobInfo)
+
+	* 新增成员：SyncTopology, GroupId, GroupMembers, GroupMemberType, SrcShardCount, BilledShardCount, NextBilledShardCount, NextBilledShardTime, PurchaseMode, PendingPaymentExpireTime, HasUnpaidOrder
+
+
+
+
+## 数据传输服务(dts) 版本：2018-03-30
+
+
+
 ## 英文作文批改(ecc) 版本：2018-12-13
 
 ### 第 5 次发布
@@ -1890,6 +2125,22 @@
 
 
 
+## 高性能应用服务(hai) 版本：2023-08-12
+
+### 第 34 次发布
+
+发布时间：2026-12-08 03:07:47
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [RenewInferService](https://cloud.tencent.com/document/api/1721/141914)
+
+
+
 ## 数学作业批改(hcm) 版本：2018-11-06
 
 ### 第 10 次发布
@@ -2073,6 +2324,23 @@
 
 
 ## 云直播CSS(live) 版本：2018-08-01
+
+### 第 200 次发布
+
+发布时间：2026-12-08 03:33:55
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateAvatarEditingLive](https://cloud.tencent.com/document/api/267/140725)
+
+	* 新增入参：PublishCdnUrl
+
+	* 新增出参：RelayTaskId
+
 
 ### 第 199 次发布
 
@@ -2264,6 +2532,21 @@
 
 ## 腾讯云可观测平台(monitor) 版本：2023-06-16
 
+### 第 19 次发布
+
+发布时间：2026-12-08 03:48:21
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [AlarmNotifyHistory](https://cloud.tencent.com/document/api/248/115881#AlarmNotifyHistory)
+
+	* 新增成员：PolicyExists
+
+
 ### 第 18 次发布
 
 发布时间：2026-12-03 02:21:13
@@ -2299,6 +2582,34 @@
 
 ## 媒体处理(mps) 版本：2019-06-12
 
+### 第 265 次发布
+
+发布时间：2026-12-08 03:49:14
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateAgentWhiteModelTask](https://cloud.tencent.com/document/api/862/141916)
+* [DescribeAgentWhiteModelTask](https://cloud.tencent.com/document/api/862/141915)
+
+<font color="#dd0000">**删除接口**：</font>
+
+* QueryHunyuan3DTask
+* SubmitHunyuan3DTask
+
+新增数据结构：
+
+* [WhiteModelContent](https://cloud.tencent.com/document/api/862/37615#WhiteModelContent)
+* [WhiteModelUsage](https://cloud.tencent.com/document/api/862/37615#WhiteModelUsage)
+
+<font color="#dd0000">**删除数据结构**：</font>
+
+* File3D
+* ViewImage
+
 ### 第 264 次发布
 
 发布时间：2026-12-07 02:35:32
@@ -2309,7 +2620,7 @@
 
 修改接口：
 
-* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/862/137208)
+* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/#/#)
 
 	* 新增入参：FaceStrictMode, SeamLess, TexRes, TexFmt, BakeLighting, AoStrength, AddRma, Footnote
 
@@ -2347,7 +2658,7 @@
 
 	* 新增入参：TaskNotifyConfig
 
-* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/862/137208)
+* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/#/#)
 
 	* 新增入参：ModelVersion
 
@@ -2415,6 +2726,23 @@
 
 
 ## 文字识别(ocr) 版本：2018-11-19
+
+### 第 287 次发布
+
+发布时间：2026-12-08 03:57:30
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [VerifyBizLicenseEnterprise4](https://cloud.tencent.com/document/api/866/129072)
+
+	* 新增入参：EncryptedBody, Encryption
+
+	* <font color="#dd0000">**修改入参**：</font>CreditCode, EntName, LrName, IdNum
+
 
 ### 第 286 次发布
 
@@ -2562,6 +2890,32 @@
 
 ## 前端性能监控(rum) 版本：2021-06-22
 
+### 第 61 次发布
+
+发布时间：2026-12-08 04:11:21
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ModifyTDEMApplication](https://cloud.tencent.com/document/api/1464/139647)
+
+	* 新增入参：ApmBindings
+
+
+新增数据结构：
+
+* [TDEMApmBinding](https://cloud.tencent.com/document/api/1464/61476#TDEMApmBinding)
+
+修改数据结构：
+
+* [ApplicationItem](https://cloud.tencent.com/document/api/1464/61476#ApplicationItem)
+
+	* 新增成员：ApmBindings
+
+
 ### 第 60 次发布
 
 发布时间：2026-12-07 02:47:00
@@ -2657,7 +3011,141 @@
 
 
 
+## 凭据管理系统(ssm) 版本：2019-09-23
+
+### 第 22 次发布
+
+发布时间：2026-12-08 04:22:41
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateProductSecret](https://cloud.tencent.com/document/api/1140/58266)
+
+	* 新增入参：OwnerUin
+
+* [CreateSSHKeyPairSecret](https://cloud.tencent.com/document/api/1140/60331)
+
+	* 新增入参：OwnerUin
+
+* [CreateSecret](https://cloud.tencent.com/document/api/1140/40529)
+
+	* 新增入参：OwnerUin
+
+* [DeleteSecret](https://cloud.tencent.com/document/api/1140/40528)
+
+	* 新增入参：OwnerUin
+
+* [DeleteSecretVersion](https://cloud.tencent.com/document/api/1140/40527)
+
+	* 新增入参：OwnerUin
+
+* [DescribeAsyncRequestInfo](https://cloud.tencent.com/document/api/1140/58265)
+
+	* 新增入参：OwnerUin
+
+* [DescribeRotationDetail](https://cloud.tencent.com/document/api/1140/58264)
+
+	* 新增入参：OwnerUin
+
+* [DescribeRotationHistory](https://cloud.tencent.com/document/api/1140/58263)
+
+	* 新增入参：OwnerUin
+
+* [DescribeSecret](https://cloud.tencent.com/document/api/1140/40526)
+
+	* 新增入参：OwnerUin
+
+	* 新增出参：Owner
+
+* [DisableSecret](https://cloud.tencent.com/document/api/1140/40525)
+
+	* 新增入参：OwnerUin
+
+* [EnableSecret](https://cloud.tencent.com/document/api/1140/40524)
+
+	* 新增入参：OwnerUin
+
+* [GetSSHKeyPairValue](https://cloud.tencent.com/document/api/1140/60330)
+
+	* 新增入参：SecretOwnerAppId
+
+* [ListSecretVersionIds](https://cloud.tencent.com/document/api/1140/40520)
+
+	* 新增入参：OwnerUin
+
+* [ListSecrets](https://cloud.tencent.com/document/api/1140/40519)
+
+	* 新增入参：OwnerUinList
+
+* [PutSecretValue](https://cloud.tencent.com/document/api/1140/40518)
+
+	* 新增入参：OwnerUin
+
+* [RestoreSecret](https://cloud.tencent.com/document/api/1140/40517)
+
+	* 新增入参：OwnerUin
+
+* [RotateProductSecret](https://cloud.tencent.com/document/api/1140/58262)
+
+	* 新增入参：OwnerUin
+
+* [UpdateDescription](https://cloud.tencent.com/document/api/1140/40516)
+
+	* 新增入参：OwnerUin
+
+* [UpdateRotationStatus](https://cloud.tencent.com/document/api/1140/58261)
+
+	* 新增入参：OwnerUin
+
+* [UpdateSecret](https://cloud.tencent.com/document/api/1140/40515)
+
+	* 新增入参：OwnerUin
+
+
+新增数据结构：
+
+* [SecretAccount](https://cloud.tencent.com/document/api/1140/40530#SecretAccount)
+
+修改数据结构：
+
+* [SecretMetadata](https://cloud.tencent.com/document/api/1140/40530#SecretMetadata)
+
+	* 新增成员：Owner
+
+
+
+
 ## 云开发 CloudBase(tcb) 版本：2018-06-08
+
+### 第 185 次发布
+
+发布时间：2026-12-08 04:26:50
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribePlatformHTTPServiceCachePurgeTask](https://cloud.tencent.com/document/api/876/141918)
+* [PurgePlatformHTTPServiceCache](https://cloud.tencent.com/document/api/876/141917)
+
+新增数据结构：
+
+* [HTTPServiceSecurityRule](https://cloud.tencent.com/document/api/876/34822#HTTPServiceSecurityRule)
+* [HTTPServiceSecurityRuleCondition](https://cloud.tencent.com/document/api/876/34822#HTTPServiceSecurityRuleCondition)
+* [HTTPServiceSecuritySet](https://cloud.tencent.com/document/api/876/34822#HTTPServiceSecuritySet)
+
+修改数据结构：
+
+* [HTTPServiceExtension](https://cloud.tencent.com/document/api/876/34822#HTTPServiceExtension)
+
+	* 新增成员：Security
+
 
 ### 第 184 次发布
 
@@ -2768,6 +3256,21 @@
 
 
 ## 容器镜像服务(tcr) 版本：2019-09-24
+
+### 第 85 次发布
+
+发布时间：2026-12-08 04:30:38
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [ReplicationRule](https://cloud.tencent.com/document/api/1141/41603#ReplicationRule)
+
+	* 新增成员：Enabled
+
 
 ### 第 84 次发布
 
@@ -3455,6 +3958,32 @@
 
 
 
+## 实时互动-工业能源版(trro) 版本：2022-03-25
+
+### 第 17 次发布
+
+发布时间：2026-12-08 05:02:53
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeAnnotationJobs](https://cloud.tencent.com/document/api/1584/137344)
+
+	* 新增入参：JobIds
+
+
+修改数据结构：
+
+* [ProcessParams](https://cloud.tencent.com/document/api/1584/89828#ProcessParams)
+
+	* 新增成员：OutputList
+
+
+
+
 ## 实时音视频(trtc) 版本：2019-07-22
 
 ### 第 163 次发布
@@ -3615,11 +4144,77 @@
 
 
 
+## TSF-应用管理&Consul(tsf) 版本：2018-03-26
+
+### 第 148 次发布
+
+发布时间：2026-12-08 05:08:40
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [ObservabilityConfig](https://cloud.tencent.com/document/api/649/36099#ObservabilityConfig)
+
+修改数据结构：
+
+* [ContainerGroupDeploy](https://cloud.tencent.com/document/api/649/36099#ContainerGroupDeploy)
+
+	* 新增成员：MeshSidecarVersion, ContainerKind, CpClusterId, DeployDesc, ImagePullSecretList, K8sNamespaceName, ObservabilityConfig, Partition, PodManagementPolicyType, RepoNameFromDB, RestartPolicy, RunArg, RunCommand, ServiceGovernanceConfig, StaticIpEnabled, TagNameFromDB, TsfDefaultEnvs, UpdatedNum, VolumeInfoList, VolumeMountInfoList, LifeCycleHookList, PrivilegeContainerEnable
+
+* [ContainerGroupDetail](https://cloud.tencent.com/document/api/649/36099#ContainerGroupDetail)
+
+* [ImageRepository](https://cloud.tencent.com/document/api/649/36099#ImageRepository)
+
+
+
+
 ## 云点播(vod) 版本：2024-07-18
 
 
 
 ## 云点播(vod) 版本：2018-07-17
+
+### 第 301 次发布
+
+发布时间：2026-12-08 05:14:45
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeTaskDetail](https://cloud.tencent.com/document/api/266/33431)
+
+	* 新增出参：CloneViralTask
+
+* [PullUpload](https://cloud.tencent.com/document/api/266/35575)
+
+	* 新增入参：Tags
+
+
+新增数据结构：
+
+* [CloneViralContent](https://cloud.tencent.com/document/api/266/31773#CloneViralContent)
+* [CloneViralInputFileInfo](https://cloud.tencent.com/document/api/266/31773#CloneViralInputFileInfo)
+* [CloneViralOutputConfig](https://cloud.tencent.com/document/api/266/31773#CloneViralOutputConfig)
+* [CloneViralPersona](https://cloud.tencent.com/document/api/266/31773#CloneViralPersona)
+* [CloneViralProduct](https://cloud.tencent.com/document/api/266/31773#CloneViralProduct)
+* [CloneViralReference](https://cloud.tencent.com/document/api/266/31773#CloneViralReference)
+* [CloneViralTask](https://cloud.tencent.com/document/api/266/31773#CloneViralTask)
+* [CloneViralTaskInput](https://cloud.tencent.com/document/api/266/31773#CloneViralTaskInput)
+* [CloneViralTaskOutput](https://cloud.tencent.com/document/api/266/31773#CloneViralTaskOutput)
+* [CloneViralTaskOutputFileInfo](https://cloud.tencent.com/document/api/266/31773#CloneViralTaskOutputFileInfo)
+
+修改数据结构：
+
+* [EventContent](https://cloud.tencent.com/document/api/266/31773#EventContent)
+
+	* 新增成员：CloneViralCompleteEvent
+
 
 ### 第 300 次发布
 

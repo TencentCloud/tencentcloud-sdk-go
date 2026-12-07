@@ -9936,20 +9936,23 @@ type ReplicationRegistry struct {
 }
 
 type ReplicationRule struct {
-	// 同步规则名称
+	// <p>同步规则名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 目标命名空间
+	// <p>目标命名空间</p>
 	DestNamespace *string `json:"DestNamespace,omitnil,omitempty" name:"DestNamespace"`
 
-	// 是否覆盖
+	// <p>是否覆盖</p>
 	Override *bool `json:"Override,omitnil,omitempty" name:"Override"`
 
-	// 同步过滤条件
+	// <p>同步过滤条件</p>
 	Filters []*ReplicationFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 是否同步删除事件
+	// <p>是否同步删除事件</p>
 	Deletion *bool `json:"Deletion,omitnil,omitempty" name:"Deletion"`
+
+	// <p>是否开启配置</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 }
 
 type ReplicationTask struct {

@@ -69,6 +69,9 @@ type ApplicationItem struct {
 
 	// <p>该应用绑定的腾讯云 APM 实例 ID 列表。空数组表示未绑定。</p>
 	ApmInstanceIds []*string `json:"ApmInstanceIds,omitnil,omitempty" name:"ApmInstanceIds"`
+
+	// <p>绑定的apm实例列表</p>
+	ApmBindings []*TDEMApmBinding `json:"ApmBindings,omitnil,omitempty" name:"ApmBindings"`
 }
 
 type BusinessSystemItem struct {
@@ -20825,6 +20828,9 @@ type ModifyTDEMApplicationRequestParams struct {
 
 	// <p>APM 实例 ID 列表</p>
 	ApmInstanceIds []*string `json:"ApmInstanceIds,omitnil,omitempty" name:"ApmInstanceIds"`
+
+	// <p>apm实例绑定，传空数组则认为解绑</p>
+	ApmBindings []*TDEMApmBinding `json:"ApmBindings,omitnil,omitempty" name:"ApmBindings"`
 }
 
 type ModifyTDEMApplicationRequest struct {
@@ -20844,6 +20850,9 @@ type ModifyTDEMApplicationRequest struct {
 
 	// <p>APM 实例 ID 列表</p>
 	ApmInstanceIds []*string `json:"ApmInstanceIds,omitnil,omitempty" name:"ApmInstanceIds"`
+
+	// <p>apm实例绑定，传空数组则认为解绑</p>
+	ApmBindings []*TDEMApmBinding `json:"ApmBindings,omitnil,omitempty" name:"ApmBindings"`
 }
 
 func (r *ModifyTDEMApplicationRequest) ToJsonString() string {
@@ -20863,6 +20872,7 @@ func (r *ModifyTDEMApplicationRequest) FromJsonString(s string) error {
 	delete(f, "Desc")
 	delete(f, "ExcludeIgnoredErrors")
 	delete(f, "ApmInstanceIds")
+	delete(f, "ApmBindings")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyTDEMApplicationRequest has unknown keys!", "")
 	}
@@ -22407,6 +22417,23 @@ type SymbolicatedView struct {
 	// <p>翻译后堆栈帧</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Frames []*EventFrame `json:"Frames,omitnil,omitempty" name:"Frames"`
+}
+
+type TDEMApmBinding struct {
+	// <p>序号</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>apm实例所在的地域ID</p>
+	ApmRegionId *int64 `json:"ApmRegionId,omitnil,omitempty" name:"ApmRegionId"`
+
+	// <p>apm实例所在的地域</p>
+	ApmRegion *string `json:"ApmRegion,omitnil,omitempty" name:"ApmRegion"`
+
+	// <p>apm实例ID</p>
+	ApmInstanceId *string `json:"ApmInstanceId,omitnil,omitempty" name:"ApmInstanceId"`
+
+	// <p>apm实例名称</p>
+	ApmInstanceName *string `json:"ApmInstanceName,omitnil,omitempty" name:"ApmInstanceName"`
 }
 
 type TDEMSSEDimensionRow struct {

@@ -3907,7 +3907,7 @@ type ClipRangeInfo struct {
 }
 
 type CloneViralAIGC struct {
-	// <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 2-15, pro 为 4-30。</p>
+	// <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 4-15, pro 为 4-30。</p>
 	Duration *int64 `json:"Duration,omitnil,omitempty" name:"Duration"`
 
 	// <p>宽高比。可选 9:16、16:9、3:4、4:3、1:1、21:9、adaptive（自适应参考视频，flash 档不支持）。</p>
@@ -5278,6 +5278,84 @@ func (r *CreateAgentRecordTaskResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateAgentRecordTaskResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAgentWhiteModelTaskRequestParams struct {
+	// <p>模型档位</p><p>枚举值：</p><ul><li>PRO： 极致质量</li><li>FLASH： 均衡主力</li><li>LITE： 快速草稿</li></ul>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>输入内容片段（至少一项）</p>
+	Content []*WhiteModelContent `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// <p>续写所基于的前一个任务 ID；空表示新建。</p>
+	PreviousTaskId *string `json:"PreviousTaskId,omitnil,omitempty" name:"PreviousTaskId"`
+
+	// <p>画面宽高比，形如 &quot;16:9&quot;， “4:3”， “1:1”；可空。</p>
+	AspectRatio *string `json:"AspectRatio,omitnil,omitempty" name:"AspectRatio"`
+}
+
+type CreateAgentWhiteModelTaskRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>模型档位</p><p>枚举值：</p><ul><li>PRO： 极致质量</li><li>FLASH： 均衡主力</li><li>LITE： 快速草稿</li></ul>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>输入内容片段（至少一项）</p>
+	Content []*WhiteModelContent `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// <p>续写所基于的前一个任务 ID；空表示新建。</p>
+	PreviousTaskId *string `json:"PreviousTaskId,omitnil,omitempty" name:"PreviousTaskId"`
+
+	// <p>画面宽高比，形如 &quot;16:9&quot;， “4:3”， “1:1”；可空。</p>
+	AspectRatio *string `json:"AspectRatio,omitnil,omitempty" name:"AspectRatio"`
+}
+
+func (r *CreateAgentWhiteModelTaskRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAgentWhiteModelTaskRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Model")
+	delete(f, "Content")
+	delete(f, "PreviousTaskId")
+	delete(f, "AspectRatio")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAgentWhiteModelTaskRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAgentWhiteModelTaskResponseParams struct {
+	// <p>任务创建成功后，返回的任务ID。<br>调用查询接口，轮询获取任务进度及生成结果。</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateAgentWhiteModelTaskResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateAgentWhiteModelTaskResponseParams `json:"Response"`
+}
+
+func (r *CreateAgentWhiteModelTaskResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAgentWhiteModelTaskResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -11832,6 +11910,81 @@ func (r *DescribeAgentRecordTaskResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeAgentRecordTaskResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAgentWhiteModelTaskRequestParams struct {
+	// <p>创建Agent白模任务时，返回的任务ID。</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribeAgentWhiteModelTaskRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>创建Agent白模任务时，返回的任务ID。</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribeAgentWhiteModelTaskRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentWhiteModelTaskRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAgentWhiteModelTaskRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAgentWhiteModelTaskResponseParams struct {
+	// <p>任务当前状态。 </p><p>枚举值：</p><ul><li>processing： 执行中</li><li>success： 成功</li><li>failed： 失败</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>当任务状态为 FAILED 时，返回失败信息。</p>
+	ErrorMessage *string `json:"ErrorMessage,omitnil,omitempty" name:"ErrorMessage"`
+
+	// <p>视频产物的 URL 地址</p>
+	VideoUrl *string `json:"VideoUrl,omitnil,omitempty" name:"VideoUrl"`
+
+	// <p>Blender 工程产物的 URL 地址。</p>
+	BlenderUrl *string `json:"BlenderUrl,omitnil,omitempty" name:"BlenderUrl"`
+
+	// <p>简报产物的 URL 地址。</p>
+	BriefUrl *string `json:"BriefUrl,omitnil,omitempty" name:"BriefUrl"`
+
+	// <p>用量汇总；未记账时为空。</p>
+	Usage *WhiteModelUsage `json:"Usage,omitnil,omitempty" name:"Usage"`
+
+	// <p>渲染时长。</p><p>单位：秒</p>
+	RenderDuration *int64 `json:"RenderDuration,omitnil,omitempty" name:"RenderDuration"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAgentWhiteModelTaskResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAgentWhiteModelTaskResponseParams `json:"Response"`
+}
+
+func (r *DescribeAgentWhiteModelTaskResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentWhiteModelTaskResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -19779,17 +19932,6 @@ type FailOverOption struct {
 	FailOverType *string `json:"FailOverType,omitnil,omitempty" name:"FailOverType"`
 }
 
-type File3D struct {
-	// <p>文件类型，OBJ / OBJ_ZIP / GLB / FBX / STL / USDZ / TEXTURE / PBR_* / MTL</p><p>枚举值：</p><ul><li>OBJ： 3D 通用交换格式</li><li>OBJ_ZIP： OBJ 打包 ZIP（内含 obj、mtl 与贴图）</li><li>GLB： glTF 2.0 二进制（&quot;3D 界的 JPEG&quot;）</li><li>FBX： Autodesk 影视/游戏工业标准</li><li>STL： 3D 打印/CAD 三角面片</li><li>USDZ： Pixar/Apple 打包场景描述</li><li>TEXTURE： 纹理贴图</li><li>PBR_BASE： PBR 基础色贴图</li><li>PBR_METALLIC： PBR 金属度贴图</li><li>PBR_ROUGHNESS： PBR 粗糙度贴图</li><li>PBR_NORMAL： PBR 法线贴图</li><li>PBR_RMA： PBR RMA 贴图（AddRma=true 时返回）</li><li>MTL： OBJ 配套材质文件</li></ul>
-	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
-
-	// <p>文件下载 URL（临时签名，TTL 一般 24h）</p>
-	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
-
-	// <p>预览图 URL（若有）</p>
-	PreviewImageUrl *string `json:"PreviewImageUrl,omitnil,omitempty" name:"PreviewImageUrl"`
-}
-
 type FissionTaskInfo struct {
 	// <p>视频输出时长</p><p>取值范围：[4, 15]</p><p>单位：秒</p><p>默认值：15</p>
 	Duration *uint64 `json:"Duration,omitnil,omitempty" name:"Duration"`
@@ -27403,105 +27545,6 @@ type QualityControlTemplate struct {
 }
 
 // Predefined struct for user
-type QueryHunyuan3DTaskRequestParams struct {
-	// <p>任务ID</p>
-	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
-}
-
-type QueryHunyuan3DTaskRequest struct {
-	*tchttp.BaseRequest
-	
-	// <p>任务ID</p>
-	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
-}
-
-func (r *QueryHunyuan3DTaskRequest) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *QueryHunyuan3DTaskRequest) FromJsonString(s string) error {
-	f := make(map[string]interface{})
-	if err := json.Unmarshal([]byte(s), &f); err != nil {
-		return err
-	}
-	delete(f, "TaskId")
-	if len(f) > 0 {
-		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "QueryHunyuan3DTaskRequest has unknown keys!", "")
-	}
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
-type QueryHunyuan3DTaskResponseParams struct {
-	// <p>任务状态</p><p>枚举值：</p><ul><li>WAIT： 已排队，等待执行</li><li>RUN： 正在执行</li><li>DONE： 已成功完成，ResultFile3Ds 有值</li><li>FAIL： 已失败，ErrorCode / ErrorMessage 有值</li></ul>
-	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
-
-	// <p>进度百分比，0~100。未知时为 0；DONE 时应为 100；FAIL 时保留最后一次已知值</p>
-	Progress *uint64 `json:"Progress,omitnil,omitempty" name:"Progress"`
-
-	// <p>仅 Status=FAIL 时有值，字符串错误码（如 InternalError.ModelInference）</p>
-	ErrorCode *string `json:"ErrorCode,omitnil,omitempty" name:"ErrorCode"`
-
-	// <p>仅 Status=FAIL 时有值，详细文案</p>
-	ErrorMessage *string `json:"ErrorMessage,omitnil,omitempty" name:"ErrorMessage"`
-
-	// <p>仅 Status=DONE 时有值，产物文件列表</p>
-	ResultFile3Ds []*File3D `json:"ResultFile3Ds,omitnil,omitempty" name:"ResultFile3Ds"`
-
-	// <p>任务ID</p>
-	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
-
-	// <p>任务类型</p><p>枚举值：</p><ul><li>text_to_3d： 文生3D</li><li>image_to_3d： 图生3D</li><li>multiview_to_3d： 多视图生3D</li><li>mesh_to_texture： 网格生纹理</li><li>mesh_to_geometry： 网格生几何</li></ul>
-	TaskType *string `json:"TaskType,omitnil,omitempty" name:"TaskType"`
-
-	// <p>输入的Prompt</p>
-	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
-
-	// <p>图生3D场景下输入的图片URL</p>
-	RefImage *string `json:"RefImage,omitnil,omitempty" name:"RefImage"`
-
-	// <p>多图生3D场景下输入的图片信息</p>
-	MultiViewImages []*ViewImage `json:"MultiViewImages,omitnil,omitempty" name:"MultiViewImages"`
-
-	// <p>任务创建时间</p>
-	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
-
-	// <p>任务更新时间</p>
-	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
-
-	// <p>提交任务的目标面数</p>
-	FaceCount *uint64 `json:"FaceCount,omitnil,omitempty" name:"FaceCount"`
-
-	// <p>生成类型</p><p>枚举值：</p><ul><li>Normal： 生成完整 3D 资产（几何 + 纹理）</li><li>Geometry： 只生成几何体（无纹理，输出速度更快）</li><li>Texture： 只生成纹理（需要传 MeshUrl）</li></ul><p>默认值：Normal</p>
-	GenerateType *string `json:"GenerateType,omitnil,omitempty" name:"GenerateType"`
-
-	// <p>任务在队列中的位置，数值越小越靠前；</p>
-	QueuePosition *int64 `json:"QueuePosition,omitnil,omitempty" name:"QueuePosition"`
-
-	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
-}
-
-type QueryHunyuan3DTaskResponse struct {
-	*tchttp.BaseResponse
-	Response *QueryHunyuan3DTaskResponseParams `json:"Response"`
-}
-
-func (r *QueryHunyuan3DTaskResponse) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *QueryHunyuan3DTaskResponse) FromJsonString(s string) error {
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
 type QueryProjectRequestParams struct {
 	// <p>项目id</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
@@ -30058,203 +30101,6 @@ type StreamUrlDetail struct {
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
 
-// Predefined struct for user
-type SubmitHunyuan3DTaskRequestParams struct {
-	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
-	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
-
-	// <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
-	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
-
-	// <p>图生 3D 的图片 URL（http/https）</p>
-	ImageUrl *string `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
-
-	// <p>多视角图生 3D，至少 2 张，且必须包含 front 视角</p>
-	MultiViewImages []*ViewImage `json:"MultiViewImages,omitnil,omitempty" name:"MultiViewImages"`
-
-	// <p>生成类型</p><p>枚举值：</p><ul><li>Normal： 生成完整 3D 资产（几何 + 纹理）</li><li>Geometry： 只生成几何体（无纹理，输出速度更快）</li><li>Texture： 只生成纹理（需要传 MeshUrl）</li></ul><p>默认值：Normal</p>
-	GenerateType *string `json:"GenerateType,omitnil,omitempty" name:"GenerateType"`
-
-	// <p>已有 3D 模型的 URL（仅支持 .glb / .obj）。传了 MeshUrl → 强制 GenerateType=Texture（贴纹理场景）</p>
-	MeshUrl *string `json:"MeshUrl,omitnil,omitempty" name:"MeshUrl"`
-
-	// <p>是否输出 PBR 材质</p><p>默认值：false</p>
-	EnablePBR *bool `json:"EnablePBR,omitnil,omitempty" name:"EnablePBR"`
-
-	// <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p>
-	FaceCount *uint64 `json:"FaceCount,omitnil,omitempty" name:"FaceCount"`
-
-	// <p>是否保留 UV 展开</p><p>默认值：false</p>
-	KeepUV *bool `json:"KeepUV,omitnil,omitempty" name:"KeepUV"`
-
-	// <p>除默认返回的 obj + glb 外，附加输出的一种格式。当前仅支持 FBX</p>
-	ResultFormat *string `json:"ResultFormat,omitnil,omitempty" name:"ResultFormat"`
-
-	// <p>随机种子，同一 Seed 输入下结果可复现</p>
-	Seed *uint64 `json:"Seed,omitnil,omitempty" name:"Seed"`
-
-	// <p>风格控制词</p>
-	Style *string `json:"Style,omitnil,omitempty" name:"Style"`
-
-	// <p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p>
-	FaceStrictMode *bool `json:"FaceStrictMode,omitnil,omitempty" name:"FaceStrictMode"`
-
-	// <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
-	SeamLess *bool `json:"SeamLess,omitnil,omitempty" name:"SeamLess"`
-
-	// <p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p>
-	TexRes *string `json:"TexRes,omitnil,omitempty" name:"TexRes"`
-
-	// <p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p>
-	TexFmt *string `json:"TexFmt,omitnil,omitempty" name:"TexFmt"`
-
-	// <p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
-	BakeLighting *bool `json:"BakeLighting,omitnil,omitempty" name:"BakeLighting"`
-
-	// <p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p>
-	AoStrength *float64 `json:"AoStrength,omitnil,omitempty" name:"AoStrength"`
-
-	// <p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p>
-	AddRma *bool `json:"AddRma,omitnil,omitempty" name:"AddRma"`
-
-	// <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p>
-	Footnote *string `json:"Footnote,omitnil,omitempty" name:"Footnote"`
-
-	// <p>客户自己申请创建的COS存储桶</p>
-	StoreCosParam *AigcStoreCosParam `json:"StoreCosParam,omitnil,omitempty" name:"StoreCosParam"`
-}
-
-type SubmitHunyuan3DTaskRequest struct {
-	*tchttp.BaseRequest
-	
-	// <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
-	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
-
-	// <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
-	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
-
-	// <p>图生 3D 的图片 URL（http/https）</p>
-	ImageUrl *string `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
-
-	// <p>多视角图生 3D，至少 2 张，且必须包含 front 视角</p>
-	MultiViewImages []*ViewImage `json:"MultiViewImages,omitnil,omitempty" name:"MultiViewImages"`
-
-	// <p>生成类型</p><p>枚举值：</p><ul><li>Normal： 生成完整 3D 资产（几何 + 纹理）</li><li>Geometry： 只生成几何体（无纹理，输出速度更快）</li><li>Texture： 只生成纹理（需要传 MeshUrl）</li></ul><p>默认值：Normal</p>
-	GenerateType *string `json:"GenerateType,omitnil,omitempty" name:"GenerateType"`
-
-	// <p>已有 3D 模型的 URL（仅支持 .glb / .obj）。传了 MeshUrl → 强制 GenerateType=Texture（贴纹理场景）</p>
-	MeshUrl *string `json:"MeshUrl,omitnil,omitempty" name:"MeshUrl"`
-
-	// <p>是否输出 PBR 材质</p><p>默认值：false</p>
-	EnablePBR *bool `json:"EnablePBR,omitnil,omitempty" name:"EnablePBR"`
-
-	// <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p>
-	FaceCount *uint64 `json:"FaceCount,omitnil,omitempty" name:"FaceCount"`
-
-	// <p>是否保留 UV 展开</p><p>默认值：false</p>
-	KeepUV *bool `json:"KeepUV,omitnil,omitempty" name:"KeepUV"`
-
-	// <p>除默认返回的 obj + glb 外，附加输出的一种格式。当前仅支持 FBX</p>
-	ResultFormat *string `json:"ResultFormat,omitnil,omitempty" name:"ResultFormat"`
-
-	// <p>随机种子，同一 Seed 输入下结果可复现</p>
-	Seed *uint64 `json:"Seed,omitnil,omitempty" name:"Seed"`
-
-	// <p>风格控制词</p>
-	Style *string `json:"Style,omitnil,omitempty" name:"Style"`
-
-	// <p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p>
-	FaceStrictMode *bool `json:"FaceStrictMode,omitnil,omitempty" name:"FaceStrictMode"`
-
-	// <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
-	SeamLess *bool `json:"SeamLess,omitnil,omitempty" name:"SeamLess"`
-
-	// <p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p>
-	TexRes *string `json:"TexRes,omitnil,omitempty" name:"TexRes"`
-
-	// <p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p>
-	TexFmt *string `json:"TexFmt,omitnil,omitempty" name:"TexFmt"`
-
-	// <p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
-	BakeLighting *bool `json:"BakeLighting,omitnil,omitempty" name:"BakeLighting"`
-
-	// <p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p>
-	AoStrength *float64 `json:"AoStrength,omitnil,omitempty" name:"AoStrength"`
-
-	// <p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p>
-	AddRma *bool `json:"AddRma,omitnil,omitempty" name:"AddRma"`
-
-	// <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p>
-	Footnote *string `json:"Footnote,omitnil,omitempty" name:"Footnote"`
-
-	// <p>客户自己申请创建的COS存储桶</p>
-	StoreCosParam *AigcStoreCosParam `json:"StoreCosParam,omitnil,omitempty" name:"StoreCosParam"`
-}
-
-func (r *SubmitHunyuan3DTaskRequest) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *SubmitHunyuan3DTaskRequest) FromJsonString(s string) error {
-	f := make(map[string]interface{})
-	if err := json.Unmarshal([]byte(s), &f); err != nil {
-		return err
-	}
-	delete(f, "ModelVersion")
-	delete(f, "Prompt")
-	delete(f, "ImageUrl")
-	delete(f, "MultiViewImages")
-	delete(f, "GenerateType")
-	delete(f, "MeshUrl")
-	delete(f, "EnablePBR")
-	delete(f, "FaceCount")
-	delete(f, "KeepUV")
-	delete(f, "ResultFormat")
-	delete(f, "Seed")
-	delete(f, "Style")
-	delete(f, "FaceStrictMode")
-	delete(f, "SeamLess")
-	delete(f, "TexRes")
-	delete(f, "TexFmt")
-	delete(f, "BakeLighting")
-	delete(f, "AoStrength")
-	delete(f, "AddRma")
-	delete(f, "Footnote")
-	delete(f, "StoreCosParam")
-	if len(f) > 0 {
-		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SubmitHunyuan3DTaskRequest has unknown keys!", "")
-	}
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
-type SubmitHunyuan3DTaskResponseParams struct {
-	// <p>任务 ID</p>
-	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
-
-	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
-}
-
-type SubmitHunyuan3DTaskResponse struct {
-	*tchttp.BaseResponse
-	Response *SubmitHunyuan3DTaskResponseParams `json:"Response"`
-}
-
-func (r *SubmitHunyuan3DTaskResponse) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *SubmitHunyuan3DTaskResponse) FromJsonString(s string) error {
-	return json.Unmarshal([]byte(s), &r)
-}
-
 type SubtitleArea struct {
 	// <p>检测到的字幕区域</p>
 	Area *EraseArea `json:"Area,omitnil,omitempty" name:"Area"`
@@ -32729,16 +32575,6 @@ type VideoTemplateInfoForUpdate struct {
 	CompressType *string `json:"CompressType,omitnil,omitempty" name:"CompressType"`
 }
 
-type ViewImage struct {
-	// <p>视角类型</p><p>枚举值：</p><ul><li>front： 正视图 （必填）</li><li>back： 背视图</li><li>left： 左视图</li><li>right： 右视图</li><li>top： 顶视图</li><li>bottom： 底视图</li><li>left_front： 左前 45°</li><li>right_front： 右前 45°</li></ul><p>MultiViewImages 数组长度 ≥ 2 ; 必须包含 front 视角;  同一 ViewType 不允许重复; 每项必须提供 ViewImageUrl</p>
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	ViewType *string `json:"ViewType,omitnil,omitempty" name:"ViewType"`
-
-	// <p>图片 URL（http / https）</p>
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	ViewImageUrl *string `json:"ViewImageUrl,omitnil,omitempty" name:"ViewImageUrl"`
-}
-
 type VoiceInfo struct {
 	// <p>音色ID</p>
 	VoiceId *string `json:"VoiceId,omitnil,omitempty" name:"VoiceId"`
@@ -32913,6 +32749,34 @@ type WatermarkTemplate struct {
 	// <li>BottomLeft：表示坐标原点位于视频图像的左下角，水印原点为图片或文字的左下角；</li>
 	// <li>BottomRight：表示坐标原点位于视频图像的右下角，水印原点为图片或文字的右下角。</li>
 	CoordinateOrigin *string `json:"CoordinateOrigin,omitnil,omitempty" name:"CoordinateOrigin"`
+}
+
+type WhiteModelContent struct {
+	// <p>片段类型</p><p>枚举值：</p><ul><li>text： 提示词</li><li>image_url： 参考图片URL</li><li>blender_url： blender工程文件URL</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>文本内容（type=&quot;text&quot; 时必填）</p>
+	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
+
+	// <p>URL地址内容</p>
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
+}
+
+type WhiteModelUsage struct {
+	// <p>上下文输入累计</p>
+	InputTokens *int64 `json:"InputTokens,omitnil,omitempty" name:"InputTokens"`
+
+	// <p>原始输入里命中缓存的部分（input_tokens 的子集）</p>
+	CachedReadTokens *int64 `json:"CachedReadTokens,omitnil,omitempty" name:"CachedReadTokens"`
+
+	// <p>新写入缓存的部分（input_tokens 的子集）</p>
+	CacheWriteTokens *int64 `json:"CacheWriteTokens,omitnil,omitempty" name:"CacheWriteTokens"`
+
+	// <p>模型输出累计</p>
+	OutputTokens *int64 `json:"OutputTokens,omitnil,omitempty" name:"OutputTokens"`
+
+	// <p>总的上下文累计</p>
+	TotalTokens *int64 `json:"TotalTokens,omitnil,omitempty" name:"TotalTokens"`
 }
 
 // Predefined struct for user

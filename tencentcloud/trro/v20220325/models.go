@@ -988,6 +988,9 @@ type DescribeAnnotationJobsRequestParams struct {
 
 	// <p>按输入路径前缀过滤，不传不过滤</p>
 	InputPath *string `json:"InputPath,omitnil,omitempty" name:"InputPath"`
+
+	// <p>任务 ID 列表</p>
+	JobIds []*string `json:"JobIds,omitnil,omitempty" name:"JobIds"`
 }
 
 type DescribeAnnotationJobsRequest struct {
@@ -1004,6 +1007,9 @@ type DescribeAnnotationJobsRequest struct {
 
 	// <p>按输入路径前缀过滤，不传不过滤</p>
 	InputPath *string `json:"InputPath,omitnil,omitempty" name:"InputPath"`
+
+	// <p>任务 ID 列表</p>
+	JobIds []*string `json:"JobIds,omitnil,omitempty" name:"JobIds"`
 }
 
 func (r *DescribeAnnotationJobsRequest) ToJsonString() string {
@@ -1022,6 +1028,7 @@ func (r *DescribeAnnotationJobsRequest) FromJsonString(s string) error {
 	delete(f, "Limit")
 	delete(f, "Status")
 	delete(f, "InputPath")
+	delete(f, "JobIds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAnnotationJobsRequest has unknown keys!", "")
 	}
@@ -1108,7 +1115,7 @@ type DescribeAnnotationResultsResponseParams struct {
 	// <p>失败原因，成功为空</p>
 	ErrorMsg *string `json:"ErrorMsg,omitnil,omitempty" name:"ErrorMsg"`
 
-	// <p>标注结果 JSON 原文，非成功状态为空</p>
+	// <p>标注结果文件访问清单，非成功状态为空</p>
 	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
 
 	// <p>标注结果字节数</p>
@@ -3254,6 +3261,9 @@ type ProcessParams struct {
 
 	// <p>标注档位</p>
 	Edition *string `json:"Edition,omitnil,omitempty" name:"Edition"`
+
+	// <p>产出类型清单，取值由标注模式定义</p>
+	OutputList []*string `json:"OutputList,omitnil,omitempty" name:"OutputList"`
 
 	// <p>通用扩展参数，json格式字符串</p>
 	ExtraParams *string `json:"ExtraParams,omitnil,omitempty" name:"ExtraParams"`

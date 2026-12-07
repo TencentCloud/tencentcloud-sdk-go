@@ -1179,6 +1179,70 @@ func (c *Client) InquirePriceUpdateServiceConfigsWithContext(ctx context.Context
     return
 }
 
+func NewRenewInferServiceRequest() (request *RenewInferServiceRequest) {
+    request = &RenewInferServiceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("hai", APIVersion, "RenewInferService")
+    
+    
+    return
+}
+
+func NewRenewInferServiceResponse() (response *RenewInferServiceResponse) {
+    response = &RenewInferServiceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// RenewInferService
+// 续费包年包月推理服务(PREPAID 专用)。POSTPAID 服务调用返回 PostpaidByHourNotSupportRenew。
+//
+// 可能返回的错误码:
+//  INTERNALERROR_TRADEERROR = "InternalError.TradeError"
+//  INVALIDPARAMETERVALUE_INVALIDCLUSTERIDMALFORMED = "InvalidParameterValue.InvalidClusterIdMalformed"
+//  INVALIDPARAMETERVALUE_INVALIDSERVICEIDMALFORMED = "InvalidParameterValue.InvalidServiceIdMalformed"
+//  INVALIDPARAMETERVALUE_INVALIDTEMPLATEIDMALFORMED = "InvalidParameterValue.InvalidTemplateIdMalformed"
+//  INVALIDPARAMETERVALUE_SERVICEIDNOTFOUND = "InvalidParameterValue.ServiceIdNotFound"
+//  INVALIDPARAMETERVALUE_TEMPLATEIDNOTFOUND = "InvalidParameterValue.TemplateIdNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  UNSUPPORTEDOPERATION_POSTPAIDBYHOURNOTSUPPORTRENEW = "UnsupportedOperation.PostpaidByHourNotSupportRenew"
+func (c *Client) RenewInferService(request *RenewInferServiceRequest) (response *RenewInferServiceResponse, err error) {
+    return c.RenewInferServiceWithContext(context.Background(), request)
+}
+
+// RenewInferService
+// 续费包年包月推理服务(PREPAID 专用)。POSTPAID 服务调用返回 PostpaidByHourNotSupportRenew。
+//
+// 可能返回的错误码:
+//  INTERNALERROR_TRADEERROR = "InternalError.TradeError"
+//  INVALIDPARAMETERVALUE_INVALIDCLUSTERIDMALFORMED = "InvalidParameterValue.InvalidClusterIdMalformed"
+//  INVALIDPARAMETERVALUE_INVALIDSERVICEIDMALFORMED = "InvalidParameterValue.InvalidServiceIdMalformed"
+//  INVALIDPARAMETERVALUE_INVALIDTEMPLATEIDMALFORMED = "InvalidParameterValue.InvalidTemplateIdMalformed"
+//  INVALIDPARAMETERVALUE_SERVICEIDNOTFOUND = "InvalidParameterValue.ServiceIdNotFound"
+//  INVALIDPARAMETERVALUE_TEMPLATEIDNOTFOUND = "InvalidParameterValue.TemplateIdNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  UNSUPPORTEDOPERATION_POSTPAIDBYHOURNOTSUPPORTRENEW = "UnsupportedOperation.PostpaidByHourNotSupportRenew"
+func (c *Client) RenewInferServiceWithContext(ctx context.Context, request *RenewInferServiceRequest) (response *RenewInferServiceResponse, err error) {
+    if request == nil {
+        request = NewRenewInferServiceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "hai", APIVersion, "RenewInferService")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("RenewInferService require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewRenewInferServiceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewResetInstancesPasswordRequest() (request *ResetInstancesPasswordRequest) {
     request = &ResetInstancesPasswordRequest{
         BaseRequest: &tchttp.BaseRequest{},

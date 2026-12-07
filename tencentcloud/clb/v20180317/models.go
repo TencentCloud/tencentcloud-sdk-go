@@ -3843,6 +3843,17 @@ type CreatedKey struct {
 	KeyName *string `json:"KeyName,omitnil,omitempty" name:"KeyName"`
 }
 
+type Credential struct {
+	// <p>凭证类型</p><p>枚举值：</p><ul><li>Current： 当前凭证</li><li>Previous： 旧凭证，还在保留期内</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>凭证明文</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>Type 为 Current 时为空；Type 为 Previous 为旧凭证失效时间</p>
+	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
+}
+
 type CreditUsage struct {
 	// <p>Budget刷新周期。</p><p>枚举值：</p><ul><li>1d：按天刷新</li><li>7d：按周刷新</li><li>30d：按月刷新</li></ul><p>仅在 CreditUsageSet 数组元素中返回。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -10626,7 +10637,7 @@ type KeyInfo struct {
 	// <p>限速信息</p>
 	RateLimitConfig *RateLimitConfigForKey `json:"RateLimitConfig,omitnil,omitempty" name:"RateLimitConfig"`
 
-	// <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li></ul>
+	// <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li><li>Disabled： 禁用</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>标签</p>
@@ -10637,6 +10648,21 @@ type KeyInfo struct {
 
 	// <p>所属的用户组名称</p>
 	UserGroupName *string `json:"UserGroupName,omitnil,omitempty" name:"UserGroupName"`
+
+	// <p>Key信息</p>
+	Credentials []*Credential `json:"Credentials,omitnil,omitempty" name:"Credentials"`
+
+	// <p>是否为导入的Key，导入的Key不支持轮换</p>
+	IsExternal *bool `json:"IsExternal,omitnil,omitempty" name:"IsExternal"`
+
+	// <p>上次轮换时间</p>
+	LastRotationTime *string `json:"LastRotationTime,omitnil,omitempty" name:"LastRotationTime"`
+
+	// <p>上次轮换结果</p>
+	LastRotationResult *string `json:"LastRotationResult,omitnil,omitempty" name:"LastRotationResult"`
+
+	// <p>下次轮换时间</p>
+	NextRotationTime *string `json:"NextRotationTime,omitnil,omitempty" name:"NextRotationTime"`
 }
 
 type KeyItem struct {
@@ -14764,6 +14790,9 @@ type RegenerateKeysRequestParams struct {
 
 	// <p>Key的ID列表</p>
 	KeyIds []*string `json:"KeyIds,omitnil,omitempty" name:"KeyIds"`
+
+	// <p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p>
+	OldKeyRetentionPeriod *uint64 `json:"OldKeyRetentionPeriod,omitnil,omitempty" name:"OldKeyRetentionPeriod"`
 }
 
 type RegenerateKeysRequest struct {
@@ -14774,6 +14803,9 @@ type RegenerateKeysRequest struct {
 
 	// <p>Key的ID列表</p>
 	KeyIds []*string `json:"KeyIds,omitnil,omitempty" name:"KeyIds"`
+
+	// <p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p>
+	OldKeyRetentionPeriod *uint64 `json:"OldKeyRetentionPeriod,omitnil,omitempty" name:"OldKeyRetentionPeriod"`
 }
 
 func (r *RegenerateKeysRequest) ToJsonString() string {
@@ -14790,6 +14822,7 @@ func (r *RegenerateKeysRequest) FromJsonString(s string) error {
 	}
 	delete(f, "ModelRouterId")
 	delete(f, "KeyIds")
+	delete(f, "OldKeyRetentionPeriod")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RegenerateKeysRequest has unknown keys!", "")
 	}
@@ -14803,6 +14836,9 @@ type RegenerateKeysResponseParams struct {
 
 	// <p>重新生成后的Key的信息</p>
 	RegeneratedKeys []*RegeneratedKey `json:"RegeneratedKeys,omitnil,omitempty" name:"RegeneratedKeys"`
+
+	// <p>跳过的Key</p>
+	SkippedKeyIds []*string `json:"SkippedKeyIds,omitnil,omitempty" name:"SkippedKeyIds"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -14830,6 +14866,9 @@ type RegeneratedKey struct {
 
 	// <p>Key的ID</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
+
+	// <p>旧Key过期时间</p>
+	OldKeyExpireTime *string `json:"OldKeyExpireTime,omitnil,omitempty" name:"OldKeyExpireTime"`
 }
 
 // Predefined struct for user

@@ -1907,159 +1907,249 @@ type ContainerEvent struct {
 }
 
 type ContainerGroupDeploy struct {
-	// 部署组id
+	// <p>部署组id</p>
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 
-	// 分组名称
+	// <p>分组名称</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 实例总数
+	// <p>实例总数</p>
 	InstanceNum *int64 `json:"InstanceNum,omitnil,omitempty" name:"InstanceNum"`
 
-	// 已启动实例总数
+	// <p>已启动实例总数</p>
 	CurrentNum *int64 `json:"CurrentNum,omitnil,omitempty" name:"CurrentNum"`
 
-	// 镜像server
+	// <p>镜像server</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Server *string `json:"Server,omitnil,omitempty" name:"Server"`
 
-	// 镜像名，如/tsf/nginx
+	// <p>无</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
+	//
+	// Deprecated: Reponame is deprecated.
 	Reponame *string `json:"Reponame,omitnil,omitempty" name:"Reponame"`
 
-	// 镜像版本名称
+	// <p>镜像版本名称</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TagName *string `json:"TagName,omitnil,omitempty" name:"TagName"`
 
-	// 业务容器初始分配的 CPU 核数，对应 K8S request
+	// <p>业务容器初始分配的 CPU 核数，对应 K8S request</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CpuRequest *string `json:"CpuRequest,omitnil,omitempty" name:"CpuRequest"`
 
-	// 业务容器最大分配的 CPU 核数，对应 K8S limit
+	// <p>业务容器最大分配的 CPU 核数，对应 K8S limit</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CpuLimit *string `json:"CpuLimit,omitnil,omitempty" name:"CpuLimit"`
 
-	// 业务容器初始分配的内存 MiB 数，对应 K8S request
+	// <p>业务容器初始分配的内存 MiB 数，对应 K8S request</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MemRequest *string `json:"MemRequest,omitnil,omitempty" name:"MemRequest"`
 
-	// 业务容器最大分配的内存 MiB 数，对应 K8S limit
+	// <p>业务容器最大分配的内存 MiB 数，对应 K8S limit</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MemLimit *string `json:"MemLimit,omitnil,omitempty" name:"MemLimit"`
 
-	// 0:公网 1:集群内访问 2：NodePort
+	// <p>0:公网 1:集群内访问 2：NodePort</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AccessType *int64 `json:"AccessType,omitnil,omitempty" name:"AccessType"`
 
-	// 端口映射
+	// <p>端口映射</p>
 	ProtocolPorts []*ProtocolPort `json:"ProtocolPorts,omitnil,omitempty" name:"ProtocolPorts"`
 
-	// 更新方式：0:快速更新 1:滚动更新
+	// <p>更新方式：0:快速更新 1:滚动更新</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	UpdateType *int64 `json:"UpdateType,omitnil,omitempty" name:"UpdateType"`
 
-	// 更新间隔,单位秒
+	// <p>更新间隔,单位秒</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	UpdateIvl *int64 `json:"UpdateIvl,omitnil,omitempty" name:"UpdateIvl"`
 
-	// jvm参数
+	// <p>jvm参数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	JvmOpts *string `json:"JvmOpts,omitnil,omitempty" name:"JvmOpts"`
 
-	// 子网id
+	// <p>子网id</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// agent容器初始分配的 CPU 核数，对应 K8S request
+	// <p>agent容器初始分配的 CPU 核数，对应 K8S request</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AgentCpuRequest *string `json:"AgentCpuRequest,omitnil,omitempty" name:"AgentCpuRequest"`
 
-	// agent容器最大分配的 CPU 核数，对应 K8S limit
+	// <p>agent容器最大分配的 CPU 核数，对应 K8S limit</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AgentCpuLimit *string `json:"AgentCpuLimit,omitnil,omitempty" name:"AgentCpuLimit"`
 
-	// agent容器初始分配的内存 MiB 数，对应 K8S request
+	// <p>agent容器初始分配的内存 MiB 数，对应 K8S request</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AgentMemRequest *string `json:"AgentMemRequest,omitnil,omitempty" name:"AgentMemRequest"`
 
-	// agent容器最大分配的内存 MiB 数，对应 K8S limit
+	// <p>agent容器最大分配的内存 MiB 数，对应 K8S limit</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AgentMemLimit *string `json:"AgentMemLimit,omitnil,omitempty" name:"AgentMemLimit"`
 
-	// istioproxy容器初始分配的 CPU 核数，对应 K8S request
+	// <p>istioproxy容器初始分配的 CPU 核数，对应 K8S request</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IstioCpuRequest *string `json:"IstioCpuRequest,omitnil,omitempty" name:"IstioCpuRequest"`
 
-	// istioproxy容器最大分配的 CPU 核数，对应 K8S limit
+	// <p>istioproxy容器最大分配的 CPU 核数，对应 K8S limit</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IstioCpuLimit *string `json:"IstioCpuLimit,omitnil,omitempty" name:"IstioCpuLimit"`
 
-	// istioproxy容器初始分配的内存 MiB 数，对应 K8S request
+	// <p>istioproxy容器初始分配的内存 MiB 数，对应 K8S request</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IstioMemRequest *string `json:"IstioMemRequest,omitnil,omitempty" name:"IstioMemRequest"`
 
-	// istioproxy容器最大分配的内存 MiB 数，对应 K8S limit
+	// <p>istioproxy容器最大分配的内存 MiB 数，对应 K8S limit</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IstioMemLimit *string `json:"IstioMemLimit,omitnil,omitempty" name:"IstioMemLimit"`
 
-	// 部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。
+	// <p>部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Envs []*Env `json:"Envs,omitnil,omitempty" name:"Envs"`
 
-	// 健康检查配置信息，若不指定该参数，则默认不设置健康检查。
+	// <p>健康检查配置信息，若不指定该参数，则默认不设置健康检查。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	HealthCheckSettings *HealthCheckSettings `json:"HealthCheckSettings,omitnil,omitempty" name:"HealthCheckSettings"`
 
-	// 是否部署Agent容器
+	// <p>是否部署Agent容器</p>
 	DeployAgent *bool `json:"DeployAgent,omitnil,omitempty" name:"DeployAgent"`
 
-	// 部署组备注
+	// <p>部署组备注</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
 
-	// 是否创建 k8s service
+	// <p>是否创建 k8s service</p>
 	DisableService *bool `json:"DisableService,omitnil,omitempty" name:"DisableService"`
 
-	// service 是否为 headless 类型
+	// <p>service 是否为 headless 类型</p>
 	HeadlessService *bool `json:"HeadlessService,omitnil,omitempty" name:"HeadlessService"`
 
-	// TcrRepoInfo值
+	// <p>TcrRepoInfo值</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TcrRepoInfo *TcrRepoInfo `json:"TcrRepoInfo,omitnil,omitempty" name:"TcrRepoInfo"`
 
-	// 数据卷信息，数组结构
+	// <p>数据卷信息，数组结构</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	VolumeInfos []*VolumeInfo `json:"VolumeInfos,omitnil,omitempty" name:"VolumeInfos"`
 
-	// 数据卷挂载信息，list
+	// <p>数据卷挂载信息，list</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	VolumeMountInfos []*VolumeMountInfo `json:"VolumeMountInfos,omitnil,omitempty" name:"VolumeMountInfos"`
 
-	// KubeInjectEnable值
+	// <p>KubeInjectEnable值</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	KubeInjectEnable *bool `json:"KubeInjectEnable,omitnil,omitempty" name:"KubeInjectEnable"`
 
-	// 仓库类型 (person, tcr)
+	// <p>仓库类型 (person, tcr)</p>
 	RepoType *string `json:"RepoType,omitnil,omitempty" name:"RepoType"`
 
-	// 预热配置设置
+	// <p>预热配置设置</p>
 	WarmupSetting *WarmupSetting `json:"WarmupSetting,omitnil,omitempty" name:"WarmupSetting"`
 
-	// Envoy网关服务配置
+	// <p>Envoy网关服务配置</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	GatewayConfig *GatewayConfig `json:"GatewayConfig,omitnil,omitempty" name:"GatewayConfig"`
 
-	// 容器名称
+	// <p>容器名称</p>
 	ContainerName *string `json:"ContainerName,omitnil,omitempty" name:"ContainerName"`
 
-	// 附加容器列表
+	// <p>附加容器列表</p>
 	AdditionalContainerList []*GroupContainerInfo `json:"AdditionalContainerList,omitnil,omitempty" name:"AdditionalContainerList"`
 
-	// 内部容器列表
+	// <p>内部容器列表</p>
 	InternalContainerList []*GroupContainerInfo `json:"InternalContainerList,omitnil,omitempty" name:"InternalContainerList"`
 
-	// service列表
+	// <p>service列表</p>
 	ServiceSettingList []*ServiceSetting `json:"ServiceSettingList,omitnil,omitempty" name:"ServiceSettingList"`
+
+	// <p>mesh版本选择</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MeshSidecarVersion *string `json:"MeshSidecarVersion,omitnil,omitempty" name:"MeshSidecarVersion"`
+
+	// <p>工作负载类型</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ContainerKind *string `json:"ContainerKind,omitnil,omitempty" name:"ContainerKind"`
+
+	// <p>容器平台集群 ID；空则回落为 ClusterId</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CpClusterId *string `json:"CpClusterId,omitnil,omitempty" name:"CpClusterId"`
+
+	// <p>部署描述</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DeployDesc *string `json:"DeployDesc,omitnil,omitempty" name:"DeployDesc"`
+
+	// <p>镜像拉取 Secret 名称列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ImagePullSecretList []*string `json:"ImagePullSecretList,omitnil,omitempty" name:"ImagePullSecretList"`
+
+	// <p>实际使用的 K8s 命名空间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	K8sNamespaceName *string `json:"K8sNamespaceName,omitnil,omitempty" name:"K8sNamespaceName"`
+
+	// <p>可观测配置（agent 资源、业务日志配置等）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ObservabilityConfig *ObservabilityConfig `json:"ObservabilityConfig,omitnil,omitempty" name:"ObservabilityConfig"`
+
+	// <p>StatefulSet 滚动更新 partition</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Partition *int64 `json:"Partition,omitnil,omitempty" name:"Partition"`
+
+	// <p>StatefulSet Pod 管理策略</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PodManagementPolicyType *string `json:"PodManagementPolicyType,omitnil,omitempty" name:"PodManagementPolicyType"`
+
+	// <p>DB 中镜像仓库名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RepoNameFromDB *string `json:"RepoNameFromDB,omitnil,omitempty" name:"RepoNameFromDB"`
+
+	// <p>Pod 重启策略</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RestartPolicy *string `json:"RestartPolicy,omitnil,omitempty" name:"RestartPolicy"`
+
+	// <p>容器启动参数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RunArg *string `json:"RunArg,omitnil,omitempty" name:"RunArg"`
+
+	// <p>容器启动命令</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RunCommand *string `json:"RunCommand,omitnil,omitempty" name:"RunCommand"`
+
+	// <p>服务治理配置（开关、类型、Mesh/Istio 等）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ServiceGovernanceConfig *ServiceGovernanceConfig `json:"ServiceGovernanceConfig,omitnil,omitempty" name:"ServiceGovernanceConfig"`
+
+	// <p>是否开启静态 IP</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StaticIpEnabled *bool `json:"StaticIpEnabled,omitnil,omitempty" name:"StaticIpEnabled"`
+
+	// <p>DB 中镜像 tag</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TagNameFromDB *string `json:"TagNameFromDB,omitnil,omitempty" name:"TagNameFromDB"`
+
+	// <p>TSF 内置环境变量名列表（展示用）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TsfDefaultEnvs []*string `json:"TsfDefaultEnvs,omitnil,omitempty" name:"TsfDefaultEnvs"`
+
+	// <p>已更新实例数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdatedNum *int64 `json:"UpdatedNum,omitnil,omitempty" name:"UpdatedNum"`
+
+	// <p>数据卷定义列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VolumeInfoList []*VolumeInfo `json:"VolumeInfoList,omitnil,omitempty" name:"VolumeInfoList"`
+
+	// <p>数据卷挂载列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VolumeMountInfoList []*VolumeMountInfo `json:"VolumeMountInfoList,omitnil,omitempty" name:"VolumeMountInfoList"`
+
+	// <p>生命周期钩子</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LifeCycleHookList []*LifeCycleHook `json:"LifeCycleHookList,omitnil,omitempty" name:"LifeCycleHookList"`
+
+	// <p>是否特权容器</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PrivilegeContainerEnable *bool `json:"PrivilegeContainerEnable,omitnil,omitempty" name:"PrivilegeContainerEnable"`
 }
 
 type ContainerGroupDetail struct {
@@ -2085,6 +2175,8 @@ type ContainerGroupDetail struct {
 
 	// 镜像名，如/tsf/nginx
 	// 注意：此字段可能返回 null，表示取不到有效值。
+	//
+	// Deprecated: Reponame is deprecated.
 	Reponame *string `json:"Reponame,omitnil,omitempty" name:"Reponame"`
 
 	// 镜像版本名称
@@ -16870,9 +16962,13 @@ type HttpGetOption struct {
 
 type ImageRepository struct {
 	// 仓库名,含命名空间,如tsf/nginx
+	//
+	// Deprecated: Reponame is deprecated.
 	Reponame *string `json:"Reponame,omitnil,omitempty" name:"Reponame"`
 
 	// 仓库类型
+	//
+	// Deprecated: Repotype is deprecated.
 	Repotype *string `json:"Repotype,omitnil,omitempty" name:"Repotype"`
 
 	// 镜像版本数
@@ -19001,6 +19097,52 @@ type Namespace struct {
 
 	// KubeInjectEnable值
 	KubeInjectEnable *bool `json:"KubeInjectEnable,omitnil,omitempty" name:"KubeInjectEnable"`
+}
+
+type ObservabilityConfig struct {
+	// <p>业务日志配置 ID 列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BusinessLogConfigIdList []*string `json:"BusinessLogConfigIdList,omitnil,omitempty" name:"BusinessLogConfigIdList"`
+
+	// <p>业务日志投递配置 ID 列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BusinessLogDeliveryConfigIdList []*string `json:"BusinessLogDeliveryConfigIdList,omitnil,omitempty" name:"BusinessLogDeliveryConfigIdList"`
+
+	// <p>Agent 容器 CPU request</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AgentCpuRequest *string `json:"AgentCpuRequest,omitnil,omitempty" name:"AgentCpuRequest"`
+
+	// <p>Agent 容器 CPU limit</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AgentCpuLimit *string `json:"AgentCpuLimit,omitnil,omitempty" name:"AgentCpuLimit"`
+
+	// <p>Agent 容器内存 request</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AgentMemRequest *string `json:"AgentMemRequest,omitnil,omitempty" name:"AgentMemRequest"`
+
+	// <p>Agent 容器内存 limit</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AgentMemLimit *string `json:"AgentMemLimit,omitnil,omitempty" name:"AgentMemLimit"`
+
+	// <p>Agent 完整镜像地址（CDI/部署侧填充）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FullImagePath *string `json:"FullImagePath,omitnil,omitempty" name:"FullImagePath"`
+
+	// <p>Agent 容器名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ContainerName *string `json:"ContainerName,omitnil,omitempty" name:"ContainerName"`
+
+	// <p>Agent 全量环境变量（含平台内置）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AllEnvs []*Env `json:"AllEnvs,omitnil,omitempty" name:"AllEnvs"`
+
+	// <p>Agent 全量挂载</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AllVolumeMountInfos []*VolumeMountInfo `json:"AllVolumeMountInfos,omitnil,omitempty" name:"AllVolumeMountInfos"`
+
+	// <p>是否开启可观测</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EnableTelemetry *bool `json:"EnableTelemetry,omitnil,omitempty" name:"EnableTelemetry"`
 }
 
 // Predefined struct for user

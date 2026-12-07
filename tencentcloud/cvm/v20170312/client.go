@@ -2083,6 +2083,84 @@ func (c *Client) DescribeChcHostsWithContext(ctx context.Context, request *Descr
     return
 }
 
+func NewDescribeChcImportTaskRequest() (request *DescribeChcImportTaskRequest) {
+    request = &DescribeChcImportTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cvm", APIVersion, "DescribeChcImportTask")
+    
+    
+    return
+}
+
+func NewDescribeChcImportTaskResponse() (response *DescribeChcImportTaskResponse) {
+    response = &DescribeChcImportTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeChcImportTask
+// 本接口 (DescribeChcImportTask) 用于查询 CHC 物理服务器导入任务的执行结果。
+//
+// 
+//
+// - 调用 ImportChcHosts 后，可通过本接口轮询任务状态及每台设备的导入详情。
+//
+// - 任务状态包括：RUNNING（执行中）、SUCCESS（全部成功）、FAILED（全部失败）、PARTIALLY_FAILED（部分失败）。
+//
+// - 任务执行中时，TaskResultSet 为空数组；任务结束后，返回每台设备 SN 粒度的导入结果。
+//
+// - 导入成功的设备会返回分配的 CHC 物理服务器 ID（如 chc-xxxxxxxx）。
+//
+// - 导入失败的设备会返回错误码（ErrorCode）和错误描述（ErrorMsg），便于定位具体原因（如 SN 重复、SN 在 CMDB 中不存在等）。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_TASKIDNOTFOUND = "InvalidParameter.TaskIdNotFound"
+//  INVALIDPARAMETERVALUE_INCORRECTFORMAT = "InvalidParameterValue.IncorrectFormat"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeChcImportTask(request *DescribeChcImportTaskRequest) (response *DescribeChcImportTaskResponse, err error) {
+    return c.DescribeChcImportTaskWithContext(context.Background(), request)
+}
+
+// DescribeChcImportTask
+// 本接口 (DescribeChcImportTask) 用于查询 CHC 物理服务器导入任务的执行结果。
+//
+// 
+//
+// - 调用 ImportChcHosts 后，可通过本接口轮询任务状态及每台设备的导入详情。
+//
+// - 任务状态包括：RUNNING（执行中）、SUCCESS（全部成功）、FAILED（全部失败）、PARTIALLY_FAILED（部分失败）。
+//
+// - 任务执行中时，TaskResultSet 为空数组；任务结束后，返回每台设备 SN 粒度的导入结果。
+//
+// - 导入成功的设备会返回分配的 CHC 物理服务器 ID（如 chc-xxxxxxxx）。
+//
+// - 导入失败的设备会返回错误码（ErrorCode）和错误描述（ErrorMsg），便于定位具体原因（如 SN 重复、SN 在 CMDB 中不存在等）。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_TASKIDNOTFOUND = "InvalidParameter.TaskIdNotFound"
+//  INVALIDPARAMETERVALUE_INCORRECTFORMAT = "InvalidParameterValue.IncorrectFormat"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeChcImportTaskWithContext(ctx context.Context, request *DescribeChcImportTaskRequest) (response *DescribeChcImportTaskResponse, err error) {
+    if request == nil {
+        request = NewDescribeChcImportTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cvm", APIVersion, "DescribeChcImportTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeChcImportTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeChcImportTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeDisasterRecoverGroupQuotaRequest() (request *DescribeDisasterRecoverGroupQuotaRequest) {
     request = &DescribeDisasterRecoverGroupQuotaRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2106,19 +2184,8 @@ func NewDescribeDisasterRecoverGroupQuotaResponse() (response *DescribeDisasterR
 // 本接口 (DescribeDisasterRecoverGroupQuota)用于查询[分散置放群组](https://cloud.tencent.com/document/product/213/15486)配额。
 //
 // 可能返回的错误码:
-//  ACCOUNTQUALIFICATIONRESTRICTIONS = "AccountQualificationRestrictions"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDFILTERVALUE_LIMITEXCEEDED = "InvalidFilterValue.LimitExceeded"
-//  INVALIDPARAMETER_ATMOSTONE = "InvalidParameter.AtMostOne"
-//  INVALIDPARAMETERVALUE_CHCHOSTSNOTFOUND = "InvalidParameterValue.ChcHostsNotFound"
+//  INVALIDPARAMETER_TASKIDNOTFOUND = "InvalidParameter.TaskIdNotFound"
 //  INVALIDPARAMETERVALUE_INCORRECTFORMAT = "InvalidParameterValue.IncorrectFormat"
-//  INVALIDPARAMETERVALUE_NOTEMPTY = "InvalidParameterValue.NotEmpty"
-//  INVALIDPARAMETERVALUE_RANGE = "InvalidParameterValue.Range"
-//  INVALIDPARAMETERVALUE_SUBNETIDMALFORMED = "InvalidParameterValue.SubnetIdMalformed"
-//  INVALIDPARAMETERVALUE_VPCIDMALFORMED = "InvalidParameterValue.VpcIdMalformed"
-//  INVALIDPARAMETERVALUELIMIT = "InvalidParameterValueLimit"
-//  INVALIDPARAMETERVALUEOFFSET = "InvalidParameterValueOffset"
-//  INVALIDZONE_MISMATCHREGION = "InvalidZone.MismatchRegion"
 //  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeDisasterRecoverGroupQuota(request *DescribeDisasterRecoverGroupQuotaRequest) (response *DescribeDisasterRecoverGroupQuotaResponse, err error) {
     return c.DescribeDisasterRecoverGroupQuotaWithContext(context.Background(), request)
@@ -2128,19 +2195,8 @@ func (c *Client) DescribeDisasterRecoverGroupQuota(request *DescribeDisasterReco
 // 本接口 (DescribeDisasterRecoverGroupQuota)用于查询[分散置放群组](https://cloud.tencent.com/document/product/213/15486)配额。
 //
 // 可能返回的错误码:
-//  ACCOUNTQUALIFICATIONRESTRICTIONS = "AccountQualificationRestrictions"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDFILTERVALUE_LIMITEXCEEDED = "InvalidFilterValue.LimitExceeded"
-//  INVALIDPARAMETER_ATMOSTONE = "InvalidParameter.AtMostOne"
-//  INVALIDPARAMETERVALUE_CHCHOSTSNOTFOUND = "InvalidParameterValue.ChcHostsNotFound"
+//  INVALIDPARAMETER_TASKIDNOTFOUND = "InvalidParameter.TaskIdNotFound"
 //  INVALIDPARAMETERVALUE_INCORRECTFORMAT = "InvalidParameterValue.IncorrectFormat"
-//  INVALIDPARAMETERVALUE_NOTEMPTY = "InvalidParameterValue.NotEmpty"
-//  INVALIDPARAMETERVALUE_RANGE = "InvalidParameterValue.Range"
-//  INVALIDPARAMETERVALUE_SUBNETIDMALFORMED = "InvalidParameterValue.SubnetIdMalformed"
-//  INVALIDPARAMETERVALUE_VPCIDMALFORMED = "InvalidParameterValue.VpcIdMalformed"
-//  INVALIDPARAMETERVALUELIMIT = "InvalidParameterValueLimit"
-//  INVALIDPARAMETERVALUEOFFSET = "InvalidParameterValueOffset"
-//  INVALIDZONE_MISMATCHREGION = "InvalidZone.MismatchRegion"
 //  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeDisasterRecoverGroupQuotaWithContext(ctx context.Context, request *DescribeDisasterRecoverGroupQuotaRequest) (response *DescribeDisasterRecoverGroupQuotaResponse, err error) {
     if request == nil {
@@ -4689,6 +4745,92 @@ func (c *Client) ExportImagesWithContext(ctx context.Context, request *ExportIma
     request.SetContext(ctx)
     
     response = NewExportImagesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewImportChcHostsRequest() (request *ImportChcHostsRequest) {
+    request = &ImportChcHostsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cvm", APIVersion, "ImportChcHosts")
+    
+    
+    return
+}
+
+func NewImportChcHostsResponse() (response *ImportChcHostsResponse) {
+    response = &ImportChcHostsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ImportChcHosts
+// 本接口 (ImportChcHosts) 用于批量导入 CHC 物理服务器。
+//
+// 
+//
+// - 客户机架上架完成后，可通过本接口将设备信息批量导入到 CHC 平台。
+//
+// - 导入为异步流程，调用成功后返回任务 ID，可通过 DescribeChcImportTask 接口轮询每台设备的导入结果。
+//
+// - 单次请求最多导入 100 台设备，超过请分批提交。
+//
+// - 需传入每台设备的序列号（SN）、CPU 核数、内存大小、磁盘规格、网卡带宽、硬件架构、启动模式、机型名称、BMC 账号及密码。
+//
+// - 网卡带宽支持 1G、10G、25G、50G、100G、200G；架构支持 X86 和 ARM；启动模式支持 LEGACY（Legacy BIOS）和 UEFI。
+//
+// - 若设备无带外，则 BMC 账号及密码可传空字符串。
+//
+// - 若某台设备的 SN 在 CMDB 中不存在，或导入的 SN 已存在于 CHC 平台（重复导入），或业务模块不正确，该设备导入失败，不影响同批次其他设备的导入。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETERVALUE_INCORRECTFORMAT = "InvalidParameterValue.IncorrectFormat"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ImportChcHosts(request *ImportChcHostsRequest) (response *ImportChcHostsResponse, err error) {
+    return c.ImportChcHostsWithContext(context.Background(), request)
+}
+
+// ImportChcHosts
+// 本接口 (ImportChcHosts) 用于批量导入 CHC 物理服务器。
+//
+// 
+//
+// - 客户机架上架完成后，可通过本接口将设备信息批量导入到 CHC 平台。
+//
+// - 导入为异步流程，调用成功后返回任务 ID，可通过 DescribeChcImportTask 接口轮询每台设备的导入结果。
+//
+// - 单次请求最多导入 100 台设备，超过请分批提交。
+//
+// - 需传入每台设备的序列号（SN）、CPU 核数、内存大小、磁盘规格、网卡带宽、硬件架构、启动模式、机型名称、BMC 账号及密码。
+//
+// - 网卡带宽支持 1G、10G、25G、50G、100G、200G；架构支持 X86 和 ARM；启动模式支持 LEGACY（Legacy BIOS）和 UEFI。
+//
+// - 若设备无带外，则 BMC 账号及密码可传空字符串。
+//
+// - 若某台设备的 SN 在 CMDB 中不存在，或导入的 SN 已存在于 CHC 平台（重复导入），或业务模块不正确，该设备导入失败，不影响同批次其他设备的导入。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETERVALUE_INCORRECTFORMAT = "InvalidParameterValue.IncorrectFormat"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ImportChcHostsWithContext(ctx context.Context, request *ImportChcHostsRequest) (response *ImportChcHostsResponse, err error) {
+    if request == nil {
+        request = NewImportChcHostsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cvm", APIVersion, "ImportChcHosts")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ImportChcHosts require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewImportChcHostsResponse()
     err = c.Send(request, response)
     return
 }

@@ -14389,40 +14389,38 @@ func (r *DescribeComplianceAssetListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeComplianceAssetPolicyItemListRequestParams struct {
-	// 客户资产的ID。
+	// <p>客户资产的ID。</p>
 	CustomerAssetId *uint64 `json:"CustomerAssetId,omitnil,omitempty" name:"CustomerAssetId"`
 
-	// 起始偏移量，默认为0。
+	// <p>起始偏移量，默认为0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 要获取的数据量，默认为10，最大为100。
+	// <p>要获取的数据量，默认为10，最大为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 过滤器列表。Name字段支持
-	// RiskLevel， AppId
+	// <p>过滤器列表。Name字段支持<br>RiskLevel， AppId</p>
 	Filters []*ComplianceFilters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li>
+	// <p>资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li></p>
 	AssetType *string `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 }
 
 type DescribeComplianceAssetPolicyItemListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 客户资产的ID。
+	// <p>客户资产的ID。</p>
 	CustomerAssetId *uint64 `json:"CustomerAssetId,omitnil,omitempty" name:"CustomerAssetId"`
 
-	// 起始偏移量，默认为0。
+	// <p>起始偏移量，默认为0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 要获取的数据量，默认为10，最大为100。
+	// <p>要获取的数据量，默认为10，最大为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 过滤器列表。Name字段支持
-	// RiskLevel， AppId
+	// <p>过滤器列表。Name字段支持<br>RiskLevel， AppId</p>
 	Filters []*ComplianceFilters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li>
+	// <p>资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li></p>
 	AssetType *string `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 }
 
@@ -14451,10 +14449,10 @@ func (r *DescribeComplianceAssetPolicyItemListRequest) FromJsonString(s string) 
 
 // Predefined struct for user
 type DescribeComplianceAssetPolicyItemListResponseParams struct {
-	// 返回检测项的总数。如果用户未启用基线检查，此处返回0。
+	// <p>返回检测项的总数。如果用户未启用基线检查，此处返回0。</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 返回某个资产下的检测项的列表。
+	// <p>返回某个资产下的检测项的列表。</p>
 	AssetPolicyItemList []*ComplianceAssetPolicyItem `json:"AssetPolicyItemList,omitnil,omitempty" name:"AssetPolicyItemList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

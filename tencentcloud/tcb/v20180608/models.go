@@ -6846,6 +6846,122 @@ func (r *DescribePlatformEnvUsageResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribePlatformHTTPServiceCachePurgeTaskRequestParams struct {
+	// <p>平台id</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+
+	// <p>HTTPService域名</p>
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>缓存类型</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+	CacheType *string `json:"CacheType,omitnil,omitempty" name:"CacheType"`
+
+	// <p>任务id，PurgeHTTPServiceCache返回的TaskId，可选</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>按刷新类型过滤</p><p>枚举值：</p><ul><li>PURGE_URL： URL 刷新</li><li>PURGE_PREFIX： 目录刷新</li><li>PURGE_HOST： Hostname 刷新</li></ul>
+	PurgeType *string `json:"PurgeType,omitnil,omitempty" name:"PurgeType"`
+
+	// <p>查询开始时间，TaskId为空时，默认开始时间是7天前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>查询结束时间，TaskId为空时，默认结束时间是当前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>分页偏移量。默认 0</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>分页限制。默认20，最大值1000</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribePlatformHTTPServiceCachePurgeTaskRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>平台id</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+
+	// <p>HTTPService域名</p>
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>缓存类型</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+	CacheType *string `json:"CacheType,omitnil,omitempty" name:"CacheType"`
+
+	// <p>任务id，PurgeHTTPServiceCache返回的TaskId，可选</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>按刷新类型过滤</p><p>枚举值：</p><ul><li>PURGE_URL： URL 刷新</li><li>PURGE_PREFIX： 目录刷新</li><li>PURGE_HOST： Hostname 刷新</li></ul>
+	PurgeType *string `json:"PurgeType,omitnil,omitempty" name:"PurgeType"`
+
+	// <p>查询开始时间，TaskId为空时，默认开始时间是7天前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>查询结束时间，TaskId为空时，默认结束时间是当前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>分页偏移量。默认 0</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>分页限制。默认20，最大值1000</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribePlatformHTTPServiceCachePurgeTaskRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePlatformHTTPServiceCachePurgeTaskRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "PlatformId")
+	delete(f, "Domain")
+	delete(f, "CacheType")
+	delete(f, "TaskId")
+	delete(f, "PurgeType")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePlatformHTTPServiceCachePurgeTaskRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePlatformHTTPServiceCachePurgeTaskResponseParams struct {
+	// <p>任务列表</p>
+	Tasks []*HTTPServiceCachePurgeTask `json:"Tasks,omitnil,omitempty" name:"Tasks"`
+
+	// <p>域名总数，分页查询使用总数判断是否已经拉取到所有数据</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePlatformHTTPServiceCachePurgeTaskResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePlatformHTTPServiceCachePurgeTaskResponseParams `json:"Response"`
+}
+
+func (r *DescribePlatformHTTPServiceCachePurgeTaskResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePlatformHTTPServiceCachePurgeTaskResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribePlatformHTTPServiceRouteRequestParams struct {
 	// <p>平台id</p>
 	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
@@ -9035,6 +9151,9 @@ type HTTPServiceExtension struct {
 
 	// <p>HTTPService 缓存配置，仅限自定义域名配置。包含Cache 节点缓存 / MaxAge 浏览器缓存 / CacheKey 自定义缓存键</p>
 	Cache *HTTPServiceCacheSet `json:"Cache,omitnil,omitempty" name:"Cache"`
+
+	// <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+	Security *HTTPServiceSecuritySet `json:"Security,omitnil,omitempty" name:"Security"`
 }
 
 type HTTPServiceHeaderToAdd struct {
@@ -9071,7 +9190,7 @@ type HTTPServiceQPSPerClient struct {
 	// <p>客户端维度限频标识。限制当前资源被单个客户端调用的频率，客户端标识支持 用户ID（UserID） 或 客户端 IP（ClientIP）。UserID 包括 云开发用户 ID 或 微信 openid，如果请求无 UserID 信息，则不会限制。</p><p>枚举值：</p><ul><li>UserID： 云开发用户 ID 或 微信 openid</li><li>ClientIP： 客户端ip</li></ul>
 	LimitBy *string `json:"LimitBy,omitnil,omitempty" name:"LimitBy"`
 
-	// <p>限制QPS值，每秒请求次数</p>
+	// <p>客户端限频值，0或者-1不限制</p><p>取值范围：[0, 30]</p>
 	LimitValue *int64 `json:"LimitValue,omitnil,omitempty" name:"LimitValue"`
 }
 
@@ -9152,22 +9271,61 @@ type HTTPServiceRouteParam struct {
 }
 
 type HTTPServiceRouteQPSPolicy struct {
-	// QPS值，每秒请求次数
+	// <p>总QPS限制，0 或者-1 表示不限制</p><p>取值范围：[100, 100000]</p><p>默认值：0</p>
 	QPSTotal *int64 `json:"QPSTotal,omitnil,omitempty" name:"QPSTotal"`
 
-	// 客户端限频配置
+	// <p>客户端限频配置</p>
 	QPSPerClient *HTTPServiceQPSPerClient `json:"QPSPerClient,omitnil,omitempty" name:"QPSPerClient"`
 }
 
 type HTTPServiceRuleCondition struct {
-	// <p>Target 匹配对象</p><p>枚举值：</p><ul><li>url_path： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>file_extension： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>full_uri： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>
+	// <p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FILE_EXTENSION： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>
 	Target *string `json:"Target,omitnil,omitempty" name:"Target"`
 
-	// <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>prefix：  前缀匹配</li><li>suffix： 后缀匹配</li><li>contains： 包含匹配</li><li>exact： 精确匹配</li></ul>
+	// <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>PREFIX：  前缀匹配</li><li>SUFFIX： 后缀匹配</li><li>CONTAINS： 包含匹配</li><li>EXACT： 精确匹配</li></ul>
 	MatchType *string `json:"MatchType,omitnil,omitempty" name:"MatchType"`
 
 	// <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
+}
+
+type HTTPServiceSecurityRule struct {
+	// <p>前端自定义描述，最多 128 字节</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>规则开关：nil/true 启用，false 禁用</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>规则类型</p><p>枚举值：</p><ul><li>BASIC： 基础防护</li><li>PRECISE： 精确匹配防护</li></ul><p>默认值：BASIC</p>
+	RuleType *string `json:"RuleType,omitnil,omitempty" name:"RuleType"`
+
+	// <p>处置动作</p><p>枚举值：</p><ul><li>DENY： 拦截</li><li>OBSERVE： 观察</li><li>ALLOW： 放行</li></ul><p>默认值：DENY</p>
+	Action *string `json:"Action,omitnil,omitempty" name:"Action"`
+
+	// <p>规则优先级，仅 PRECISE 支持 Priority，数值越小优先级越高；同优先级按动作顺序 OBSERVE&gt;ALLOW&gt;DENY</p><p>取值范围：[0, 100]</p><p>默认值：0</p>
+	Priority *uint64 `json:"Priority,omitnil,omitempty" name:"Priority"`
+
+	// <p>基础防护与精确匹配统一条件结构；BASIC 仅允许 1 条，PRECISE 最多 20 条</p>
+	Conditions []*HTTPServiceSecurityRuleCondition `json:"Conditions,omitnil,omitempty" name:"Conditions"`
+}
+
+type HTTPServiceSecurityRuleCondition struct {
+	// <p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP</li><li>REFERER： Referer 请求头，values规范：不需要 http(s):// 开头，填写形如 www.test.com</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>
+	Target *string `json:"Target,omitnil,omitempty" name:"Target"`
+
+	// <p>Key 自定义请求头名称，仅 Target=HEADER 时必填</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>EQ： 等于</li><li>NE： 不等于</li><li>WILDCARD_MATCH： 通配符匹配</li><li>WILDCARD_NOT_MATCH： 通配符不匹配</li><li>EMPTY： 为空</li><li>NOT_EMPTY： 不为空</li><li>EXISTS： 存在</li><li>NOT_EXISTS： 不存在</li></ul>
+	MatchType *string `json:"MatchType,omitnil,omitempty" name:"MatchType"`
+
+	// <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
+	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
+}
+
+type HTTPServiceSecuritySet struct {
+	// <p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
+	Rules []*HTTPServiceSecurityRule `json:"Rules,omitnil,omitempty" name:"Rules"`
 }
 
 type HpaPolicy struct {
@@ -12060,6 +12218,94 @@ func (r *PurgeHTTPServiceCacheResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *PurgeHTTPServiceCacheResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type PurgePlatformHTTPServiceCacheRequestParams struct {
+	// <p>平台id</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+
+	// <p>HTTPService域名</p>
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>Targets</p><p>参数格式：Targets 刷新目标列表，语义随 PurgeType 变化</p><p>入参限制：单次请求最多传 20 个 Target，单条 URL/prefix/host 最长 2048</p>
+	Targets []*string `json:"Targets,omitnil,omitempty" name:"Targets"`
+
+	// <p>需要刷新的缓存类型：CDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+	CacheType *string `json:"CacheType,omitnil,omitempty" name:"CacheType"`
+
+	// <p>PurgeType 刷新方式（purge 粒度），TCBCDN仅支持purge_url</p><p>枚举值：</p><ul><li>PURGE_URL： URL 列表（需含协议，如 https://a.com/b.jpg）</li><li>PURGE_PREFIX： URL 前缀列表（需含协议，如 https://a.com/dir/），仅EO支持</li><li>PURGE_HOST： Hostname 列表（可为 host 或 http(s)://host），仅EO支持</li></ul><p>默认值：PURGE_URL</p>
+	PurgeType *string `json:"PurgeType,omitnil,omitempty" name:"PurgeType"`
+}
+
+type PurgePlatformHTTPServiceCacheRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>平台id</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+
+	// <p>HTTPService域名</p>
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>Targets</p><p>参数格式：Targets 刷新目标列表，语义随 PurgeType 变化</p><p>入参限制：单次请求最多传 20 个 Target，单条 URL/prefix/host 最长 2048</p>
+	Targets []*string `json:"Targets,omitnil,omitempty" name:"Targets"`
+
+	// <p>需要刷新的缓存类型：CDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+	CacheType *string `json:"CacheType,omitnil,omitempty" name:"CacheType"`
+
+	// <p>PurgeType 刷新方式（purge 粒度），TCBCDN仅支持purge_url</p><p>枚举值：</p><ul><li>PURGE_URL： URL 列表（需含协议，如 https://a.com/b.jpg）</li><li>PURGE_PREFIX： URL 前缀列表（需含协议，如 https://a.com/dir/），仅EO支持</li><li>PURGE_HOST： Hostname 列表（可为 host 或 http(s)://host），仅EO支持</li></ul><p>默认值：PURGE_URL</p>
+	PurgeType *string `json:"PurgeType,omitnil,omitempty" name:"PurgeType"`
+}
+
+func (r *PurgePlatformHTTPServiceCacheRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *PurgePlatformHTTPServiceCacheRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "PlatformId")
+	delete(f, "Domain")
+	delete(f, "Targets")
+	delete(f, "CacheType")
+	delete(f, "PurgeType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "PurgePlatformHTTPServiceCacheRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type PurgePlatformHTTPServiceCacheResponseParams struct {
+	// <p>需要刷新的缓存类型：TCBCDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul>
+	CacheType *string `json:"CacheType,omitnil,omitempty" name:"CacheType"`
+
+	// <p>刷新任务ID</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type PurgePlatformHTTPServiceCacheResponse struct {
+	*tchttp.BaseResponse
+	Response *PurgePlatformHTTPServiceCacheResponseParams `json:"Response"`
+}
+
+func (r *PurgePlatformHTTPServiceCacheResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *PurgePlatformHTTPServiceCacheResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

@@ -3364,38 +3364,38 @@ func (r *CheckBashPolicyParamsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CheckBashRuleParamsRequestParams struct {
-	// 校验内容 Name或Rule ，两个都要校验时逗号分割
+	// <p>校验内容 Name或Rule ，两个都要校验时逗号分割</p>
 	CheckField *string `json:"CheckField,omitnil,omitempty" name:"CheckField"`
 
-	// 在事件列表中新增白名时需要提交事件ID
+	// <p>在事件列表中新增白名时需要提交事件ID</p>
 	EventId *uint64 `json:"EventId,omitnil,omitempty" name:"EventId"`
 
-	// 填入的规则名称
+	// <p>填入的规则名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 用户填入的正则表达式："正则表达式" 需与 "提交EventId对应的命令内容" 相匹配
+	// <p>用户填入的正则表达式：&quot;正则表达式&quot; 需与 &quot;提交EventId对应的命令内容&quot; 相匹配</p>
 	Rule *string `json:"Rule,omitnil,omitempty" name:"Rule"`
 
-	// 编辑时传的规则id
+	// <p>编辑时传的规则id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 }
 
 type CheckBashRuleParamsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 校验内容 Name或Rule ，两个都要校验时逗号分割
+	// <p>校验内容 Name或Rule ，两个都要校验时逗号分割</p>
 	CheckField *string `json:"CheckField,omitnil,omitempty" name:"CheckField"`
 
-	// 在事件列表中新增白名时需要提交事件ID
+	// <p>在事件列表中新增白名时需要提交事件ID</p>
 	EventId *uint64 `json:"EventId,omitnil,omitempty" name:"EventId"`
 
-	// 填入的规则名称
+	// <p>填入的规则名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 用户填入的正则表达式："正则表达式" 需与 "提交EventId对应的命令内容" 相匹配
+	// <p>用户填入的正则表达式：&quot;正则表达式&quot; 需与 &quot;提交EventId对应的命令内容&quot; 相匹配</p>
 	Rule *string `json:"Rule,omitnil,omitempty" name:"Rule"`
 
-	// 编辑时传的规则id
+	// <p>编辑时传的规则id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 }
 
@@ -3424,10 +3424,10 @@ func (r *CheckBashRuleParamsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CheckBashRuleParamsResponseParams struct {
-	// 0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过
+	// <p>0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过</p>
 	ErrCode *uint64 `json:"ErrCode,omitnil,omitempty" name:"ErrCode"`
 
-	// 校验信息
+	// <p>校验信息</p>
 	ErrMsg *string `json:"ErrMsg,omitnil,omitempty" name:"ErrMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -15510,56 +15510,38 @@ func (r *DescribeBashEventsNewResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBashEventsRequestParams struct {
-	// 返回数量，默认为10，最大值为100。
+	// <p>返回数量，默认为10，最大值为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 过滤条件。
-	// <li>HostName - String - 是否必填：否 - 主机名</li>
-	// <li>Hostip - String - 是否必填：否 - 主机内网IP</li>
-	// <li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li>
-	// <li>RuleName - String - 是否必填：否 - 策略名称</li>
-	// <li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li>
-	// <li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li>
-	// <li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li>
-	// <li>StartTime - String - 是否必填：否 - 开始时间</li>
-	// <li>EndTime - String - 是否必填：否 - 结束时间</li>
+	// <p>过滤条件。</p><li>HostName - String - 是否必填：否 - 主机名</li><li>Hostip - String - 是否必填：否 - 主机内网IP</li><li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li><li>RuleName - String - 是否必填：否 - 策略名称</li><li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li><li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li><li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li><li>StartTime - String - 是否必填：否 - 开始时间</li><li>EndTime - String - 是否必填：否 - 结束时间</li>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 偏移量，默认为0。
+	// <p>偏移量，默认为0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序方式：根据请求次数排序：asc-升序/desc-降序
+	// <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段：CreateTime-发生时间。ModifyTime-处理时间
+	// <p>排序字段：CreateTime-发生时间。ModifyTime-处理时间</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
 type DescribeBashEventsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 返回数量，默认为10，最大值为100。
+	// <p>返回数量，默认为10，最大值为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 过滤条件。
-	// <li>HostName - String - 是否必填：否 - 主机名</li>
-	// <li>Hostip - String - 是否必填：否 - 主机内网IP</li>
-	// <li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li>
-	// <li>RuleName - String - 是否必填：否 - 策略名称</li>
-	// <li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li>
-	// <li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li>
-	// <li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li>
-	// <li>StartTime - String - 是否必填：否 - 开始时间</li>
-	// <li>EndTime - String - 是否必填：否 - 结束时间</li>
+	// <p>过滤条件。</p><li>HostName - String - 是否必填：否 - 主机名</li><li>Hostip - String - 是否必填：否 - 主机内网IP</li><li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li><li>RuleName - String - 是否必填：否 - 策略名称</li><li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li><li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li><li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li><li>StartTime - String - 是否必填：否 - 开始时间</li><li>EndTime - String - 是否必填：否 - 结束时间</li>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 偏移量，默认为0。
+	// <p>偏移量，默认为0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 排序方式：根据请求次数排序：asc-升序/desc-降序
+	// <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段：CreateTime-发生时间。ModifyTime-处理时间
+	// <p>排序字段：CreateTime-发生时间。ModifyTime-处理时间</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -15588,10 +15570,10 @@ func (r *DescribeBashEventsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBashEventsResponseParams struct {
-	// 总条数
+	// <p>总条数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 高危命令事件列表
+	// <p>高危命令事件列表</p>
 	List []*BashEvent `json:"List,omitnil,omitempty" name:"List"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -24095,14 +24077,14 @@ func (r *DescribeRaspEventDetailCWPResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRaspEventDetailTCSSRequestParams struct {
-	// 漏洞事件id
+	// <p>漏洞事件id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 }
 
 type DescribeRaspEventDetailTCSSRequest struct {
 	*tchttp.BaseRequest
 	
-	// 漏洞事件id
+	// <p>漏洞事件id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 }
 
@@ -24127,7 +24109,7 @@ func (r *DescribeRaspEventDetailTCSSRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRaspEventDetailTCSSResponseParams struct {
-	// 应用防护事件详情
+	// <p>应用防护事件详情</p>
 	Data *RaspEventDetail `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -24871,14 +24853,14 @@ func (r *DescribeRecommendedProtectCpuResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeReverseShellEventInfoRequestParams struct {
-	// 事件id
+	// <p>事件id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 }
 
 type DescribeReverseShellEventInfoRequest struct {
 	*tchttp.BaseRequest
 	
-	// 事件id
+	// <p>事件id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 }
 
@@ -24903,7 +24885,7 @@ func (r *DescribeReverseShellEventInfoRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeReverseShellEventInfoResponseParams struct {
-	// 反弹shell详情信息
+	// <p>反弹shell详情信息</p>
 	ReverseShellEventInfo *ReverseShellEventInfo `json:"ReverseShellEventInfo,omitnil,omitempty" name:"ReverseShellEventInfo"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -24928,60 +24910,38 @@ func (r *DescribeReverseShellEventInfoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeReverseShellEventsRequestParams struct {
-	// 返回数量，最大值为100。
+	// <p>返回数量，最大值为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量，默认为0。
+	// <p>偏移量，默认为0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 过滤条件。
-	// <li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li>
-	// <li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li>
-	// <li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li>
-	// <li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li>
-	// <li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li>
-	// <li>Uuid - String - 是否必填：否 - 主机UUID</li>
-	// <li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li>
-	// <li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li>
-	// <li>ID - String - 是否必填：否 - 事件ID(支持多个)</li>
-	// <li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li>
-	// <li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
+	// <p>过滤条件。</p><li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li><li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li><li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li><li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li><li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li><li>Uuid - String - 是否必填：否 - 主机UUID</li><li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li><li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li><li>ID - String - 是否必填：否 - 事件ID(支持多个)</li><li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li><li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 排序方式：根据请求次数排序：asc-升序/desc-降序
+	// <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段：CreateTime-发生时间
+	// <p>排序字段：CreateTime-发生时间</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
 type DescribeReverseShellEventsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 返回数量，最大值为100。
+	// <p>返回数量，最大值为100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量，默认为0。
+	// <p>偏移量，默认为0。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 过滤条件。
-	// <li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li>
-	// <li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li>
-	// <li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li>
-	// <li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li>
-	// <li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li>
-	// <li>Uuid - String - 是否必填：否 - 主机UUID</li>
-	// <li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li>
-	// <li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li>
-	// <li>ID - String - 是否必填：否 - 事件ID(支持多个)</li>
-	// <li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li>
-	// <li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
+	// <p>过滤条件。</p><li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li><li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li><li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li><li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li><li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li><li>Uuid - String - 是否必填：否 - 主机UUID</li><li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li><li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li><li>ID - String - 是否必填：否 - 事件ID(支持多个)</li><li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li><li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 排序方式：根据请求次数排序：asc-升序/desc-降序
+	// <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段：CreateTime-发生时间
+	// <p>排序字段：CreateTime-发生时间</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -25010,10 +24970,10 @@ func (r *DescribeReverseShellEventsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeReverseShellEventsResponseParams struct {
-	// 列表内容
+	// <p>列表内容</p>
 	List []*ReverseShell `json:"List,omitnil,omitempty" name:"List"`
 
-	// 总条数
+	// <p>总条数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -40411,60 +40371,56 @@ func (r *ModifyFileTamperEventsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyFileTamperRuleRequestParams struct {
-	// 规则名称
+	// <p>规则名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 规则内容
+	// <p>规则内容</p>
 	Rules []*FileTamperRule `json:"Rules,omitnil,omitempty" name:"Rules"`
 
-	// 是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空
+	// <p>是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空</p>
 	IsGlobal *uint64 `json:"IsGlobal,omitnil,omitempty" name:"IsGlobal"`
 
-	// 启用状态 0: 启用 1: 已关闭
+	// <p>启用状态 0: 启用 1: 已关闭</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 规则id  不填或者0表示新增
+	// <p>规则id  不填或者0表示新增</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 影响的主机uuid集合
+	// <p>影响的主机uuid集合</p>
 	Uuids []*string `json:"Uuids,omitnil,omitempty" name:"Uuids"`
 
-	// 风险等级 0：无， 1: 高危， 2:中危， 3: 低危
+	// <p>风险等级 0：无， 1: 高危， 2:中危， 3: 低危</p>
 	Level *uint64 `json:"Level,omitnil,omitempty" name:"Level"`
 
-	// 加白处理类型
-	// <li>cur 仅对当前加白</li>
-	// <li>all 所有符合条件加白</li>
+	// <p>加白处理类型</p><li>cur 仅对当前加白</li><li>all 所有符合条件加白</li>
 	AddWhiteType *string `json:"AddWhiteType,omitnil,omitempty" name:"AddWhiteType"`
 }
 
 type ModifyFileTamperRuleRequest struct {
 	*tchttp.BaseRequest
 	
-	// 规则名称
+	// <p>规则名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 规则内容
+	// <p>规则内容</p>
 	Rules []*FileTamperRule `json:"Rules,omitnil,omitempty" name:"Rules"`
 
-	// 是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空
+	// <p>是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空</p>
 	IsGlobal *uint64 `json:"IsGlobal,omitnil,omitempty" name:"IsGlobal"`
 
-	// 启用状态 0: 启用 1: 已关闭
+	// <p>启用状态 0: 启用 1: 已关闭</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 规则id  不填或者0表示新增
+	// <p>规则id  不填或者0表示新增</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 影响的主机uuid集合
+	// <p>影响的主机uuid集合</p>
 	Uuids []*string `json:"Uuids,omitnil,omitempty" name:"Uuids"`
 
-	// 风险等级 0：无， 1: 高危， 2:中危， 3: 低危
+	// <p>风险等级 0：无， 1: 高危， 2:中危， 3: 低危</p>
 	Level *uint64 `json:"Level,omitnil,omitempty" name:"Level"`
 
-	// 加白处理类型
-	// <li>cur 仅对当前加白</li>
-	// <li>all 所有符合条件加白</li>
+	// <p>加白处理类型</p><li>cur 仅对当前加白</li><li>all 所有符合条件加白</li>
 	AddWhiteType *string `json:"AddWhiteType,omitnil,omitempty" name:"AddWhiteType"`
 }
 

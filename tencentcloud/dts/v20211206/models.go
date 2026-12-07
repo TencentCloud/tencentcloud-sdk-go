@@ -20,6 +20,24 @@ import (
     "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/json"
 )
 
+type AccountOption struct {
+	// <p>源端账号</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SrcAccount *string `json:"SrcAccount,omitnil,omitempty" name:"SrcAccount"`
+
+	// <p>源端账号对应的权限</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SrcGrants *string `json:"SrcGrants,omitnil,omitempty" name:"SrcGrants"`
+
+	// <p>目标端账号</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DstAccount *string `json:"DstAccount,omitnil,omitempty" name:"DstAccount"`
+
+	// <p>目标端账号对应的权限</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DstGrants *string `json:"DstGrants,omitnil,omitempty" name:"DstGrants"`
+}
+
 type AdvancedObjectsItem struct {
 	// 对象类型,可能得值有：account,index,shardkey,schema
 	ObjectType *string `json:"ObjectType,omitnil,omitempty" name:"ObjectType"`
@@ -155,6 +173,9 @@ type CompareDetailInfo struct {
 
 	// <p>增量阶段表的校验进度</p>
 	IncDifference *CompareTableInfo `json:"IncDifference,omitnil,omitempty" name:"IncDifference"`
+
+	// <p>增量阶段同步中表的信息</p>
+	InFlight *CompareTableInfo `json:"InFlight,omitnil,omitempty" name:"InFlight"`
 }
 
 type CompareObject struct {
@@ -194,26 +215,26 @@ type CompareObjectItem struct {
 }
 
 type CompareOptions struct {
-	// 对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck
+	// <p>对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck</p>
 	Method *string `json:"Method,omitnil,omitempty" name:"Method"`
 
-	// 抽样比例;范围0,100。默认为100
+	// <p>抽样比例;范围0,100。默认为100</p>
 	SampleRate *int64 `json:"SampleRate,omitnil,omitempty" name:"SampleRate"`
 
-	// 线程数，取值1-8，默认为1
+	// <p>线程数，取值1-8，默认为1</p>
 	ThreadCount *int64 `json:"ThreadCount,omitnil,omitempty" name:"ThreadCount"`
 
-	// 对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。
+	// <p>对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持) 
+	// <p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CompareMode []*string `json:"CompareMode,omitnil,omitempty" name:"CompareMode"`
 
-	// 复检次数
+	// <p>复检次数</p>
 	ReCheckTime *int64 `json:"ReCheckTime,omitnil,omitempty" name:"ReCheckTime"`
 
-	// 复检时间间隔，单位为分钟，取值 1-60
+	// <p>复检时间间隔，单位为分钟，取值 1-60</p>
 	ReCheckInterval *int64 `json:"ReCheckInterval,omitnil,omitempty" name:"ReCheckInterval"`
 }
 
@@ -525,7 +546,7 @@ func (r *ConfigureSubscribeJobResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ConfigureSyncJobRequestParams struct {
-	// <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。</p>
+	// <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
 	// <p>源端接入类型，cdb(云数据库)、cvm(云服务器自建)、vpc(私有网络)、extranet(外网)、vpncloud(vpn接入)、dcg(专线接入)、ccn(云联网)、intranet(自研上云),注意具体可选值依赖当前链路</p>
@@ -537,7 +558,7 @@ type ConfigureSyncJobRequestParams struct {
 	// <p>同步库表对象信息</p>
 	Objects *Objects `json:"Objects,omitnil,omitempty" name:"Objects"`
 
-	// <p>同步任务名称</p>
+	// <p>同步任务名称，长度限制为[1,128]</p>
 	JobName *string `json:"JobName,omitnil,omitempty" name:"JobName"`
 
 	// <p>配置任务模式，默认值为fullMode</p><p>枚举值：</p><ul><li>fullMode： 正常模式</li></ul>
@@ -573,14 +594,20 @@ type ConfigureSyncJobRequestParams struct {
 	// <p>同步任务选项</p>
 	Options *Options `json:"Options,omitnil,omitempty" name:"Options"`
 
+	// <p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p>
+	ReverseOptions *Options `json:"ReverseOptions,omitnil,omitempty" name:"ReverseOptions"`
+
 	// <p>自动重试的时间段、可设置5至720分钟、0表示不重试</p>
 	AutoRetryTimeRangeMinutes *int64 `json:"AutoRetryTimeRangeMinutes,omitnil,omitempty" name:"AutoRetryTimeRangeMinutes"`
+
+	// <p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+	SyncTopology *string `json:"SyncTopology,omitnil,omitempty" name:"SyncTopology"`
 }
 
 type ConfigureSyncJobRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。</p>
+	// <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
 	// <p>源端接入类型，cdb(云数据库)、cvm(云服务器自建)、vpc(私有网络)、extranet(外网)、vpncloud(vpn接入)、dcg(专线接入)、ccn(云联网)、intranet(自研上云),注意具体可选值依赖当前链路</p>
@@ -592,7 +619,7 @@ type ConfigureSyncJobRequest struct {
 	// <p>同步库表对象信息</p>
 	Objects *Objects `json:"Objects,omitnil,omitempty" name:"Objects"`
 
-	// <p>同步任务名称</p>
+	// <p>同步任务名称，长度限制为[1,128]</p>
 	JobName *string `json:"JobName,omitnil,omitempty" name:"JobName"`
 
 	// <p>配置任务模式，默认值为fullMode</p><p>枚举值：</p><ul><li>fullMode： 正常模式</li></ul>
@@ -628,8 +655,14 @@ type ConfigureSyncJobRequest struct {
 	// <p>同步任务选项</p>
 	Options *Options `json:"Options,omitnil,omitempty" name:"Options"`
 
+	// <p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p>
+	ReverseOptions *Options `json:"ReverseOptions,omitnil,omitempty" name:"ReverseOptions"`
+
 	// <p>自动重试的时间段、可设置5至720分钟、0表示不重试</p>
 	AutoRetryTimeRangeMinutes *int64 `json:"AutoRetryTimeRangeMinutes,omitnil,omitempty" name:"AutoRetryTimeRangeMinutes"`
+
+	// <p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+	SyncTopology *string `json:"SyncTopology,omitnil,omitempty" name:"SyncTopology"`
 }
 
 func (r *ConfigureSyncJobRequest) ToJsonString() string {
@@ -660,7 +693,9 @@ func (r *ConfigureSyncJobRequest) FromJsonString(s string) error {
 	delete(f, "DstInfos")
 	delete(f, "DstNodeType")
 	delete(f, "Options")
+	delete(f, "ReverseOptions")
 	delete(f, "AutoRetryTimeRangeMinutes")
+	delete(f, "SyncTopology")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ConfigureSyncJobRequest has unknown keys!", "")
 	}
@@ -1123,6 +1158,12 @@ type CreateMigrationServiceRequestParams struct {
 
 	// <p>标签信息</p>
 	Tags []*TagItem `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+	PurchaseMode *string `json:"PurchaseMode,omitnil,omitempty" name:"PurchaseMode"`
+
+	// <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+	SrcShardCount *uint64 `json:"SrcShardCount,omitnil,omitempty" name:"SrcShardCount"`
 }
 
 type CreateMigrationServiceRequest struct {
@@ -1151,6 +1192,12 @@ type CreateMigrationServiceRequest struct {
 
 	// <p>标签信息</p>
 	Tags []*TagItem `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+	PurchaseMode *string `json:"PurchaseMode,omitnil,omitempty" name:"PurchaseMode"`
+
+	// <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+	SrcShardCount *uint64 `json:"SrcShardCount,omitnil,omitempty" name:"SrcShardCount"`
 }
 
 func (r *CreateMigrationServiceRequest) ToJsonString() string {
@@ -1173,6 +1220,8 @@ func (r *CreateMigrationServiceRequest) FromJsonString(s string) error {
 	delete(f, "Count")
 	delete(f, "JobName")
 	delete(f, "Tags")
+	delete(f, "PurchaseMode")
+	delete(f, "SrcShardCount")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateMigrationServiceRequest has unknown keys!", "")
 	}
@@ -1333,7 +1382,7 @@ type CreateSubscribeRequestParams struct {
 	// <p>实例资源标签</p>
 	Tags []*TagItem `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>任务名，自定义</p>
+	// <p>任务名，自定义，长度限制为[1,128]</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// <p>数据订阅版本，目前支持kafka和kafkaPro（专业版），如果不填，默认kafkaPro</p>
@@ -1341,6 +1390,12 @@ type CreateSubscribeRequestParams struct {
 
 	// <p>订阅实例规格，当前仅支持small、medium、large</p>
 	InstanceClass *string `json:"InstanceClass,omitnil,omitempty" name:"InstanceClass"`
+
+	// <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+	PurchaseMode *string `json:"PurchaseMode,omitnil,omitempty" name:"PurchaseMode"`
+
+	// <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+	SrcShardCount *uint64 `json:"SrcShardCount,omitnil,omitempty" name:"SrcShardCount"`
 }
 
 type CreateSubscribeRequest struct {
@@ -1364,7 +1419,7 @@ type CreateSubscribeRequest struct {
 	// <p>实例资源标签</p>
 	Tags []*TagItem `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>任务名，自定义</p>
+	// <p>任务名，自定义，长度限制为[1,128]</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// <p>数据订阅版本，目前支持kafka和kafkaPro（专业版），如果不填，默认kafkaPro</p>
@@ -1372,6 +1427,12 @@ type CreateSubscribeRequest struct {
 
 	// <p>订阅实例规格，当前仅支持small、medium、large</p>
 	InstanceClass *string `json:"InstanceClass,omitnil,omitempty" name:"InstanceClass"`
+
+	// <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+	PurchaseMode *string `json:"PurchaseMode,omitnil,omitempty" name:"PurchaseMode"`
+
+	// <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+	SrcShardCount *uint64 `json:"SrcShardCount,omitnil,omitempty" name:"SrcShardCount"`
 }
 
 func (r *CreateSubscribeRequest) ToJsonString() string {
@@ -1395,6 +1456,8 @@ func (r *CreateSubscribeRequest) FromJsonString(s string) error {
 	delete(f, "Name")
 	delete(f, "SubscribeVersion")
 	delete(f, "InstanceClass")
+	delete(f, "PurchaseMode")
+	delete(f, "SrcShardCount")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateSubscribeRequest has unknown keys!", "")
 	}
@@ -1514,87 +1577,105 @@ func (r *CreateSyncCompareTaskResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateSyncJobRequestParams struct {
-	// 付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)
-	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
-
-	// 源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。
+	// <p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
 	SrcDatabaseType *string `json:"SrcDatabaseType,omitnil,omitempty" name:"SrcDatabaseType"`
 
-	// 源端数据库所在地域,如ap-guangzhou
+	// <p>源端数据库所在地域,如ap-guangzhou</p>
 	SrcRegion *string `json:"SrcRegion,omitnil,omitempty" name:"SrcRegion"`
 
-	// 目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。
+	// <p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
 	DstDatabaseType *string `json:"DstDatabaseType,omitnil,omitempty" name:"DstDatabaseType"`
 
-	// 目标端数据库所在地域,如ap-guangzhou
+	// <p>目标端数据库所在地域,如ap-guangzhou</p>
 	DstRegion *string `json:"DstRegion,omitnil,omitempty" name:"DstRegion"`
 
-	// 同步任务规格，Standard:标准版，目前仅支持Standard规格。
+	// <p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p>
+	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
+
+	// <p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p>
 	Specification *string `json:"Specification,omitnil,omitempty" name:"Specification"`
 
-	// 购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]
+	// <p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p>
 	TimeSpan *uint64 `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
 
-	// 标签信息
+	// <p>标签信息</p>
 	Tags []*TagItem `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 一次购买的同步任务数量，取值范围为[1, 10]，默认为1
+	// <p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p>
 	Count *uint64 `json:"Count,omitnil,omitempty" name:"Count"`
 
-	// 自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）
+	// <p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p>
 	AutoRenew *uint64 `json:"AutoRenew,omitnil,omitempty" name:"AutoRenew"`
 
-	// 同步链路规格，如micro,small,medium,large，默认为medium
+	// <p>同步链路规格，如micro,small,medium,large，默认为medium</p>
 	InstanceClass *string `json:"InstanceClass,omitnil,omitempty" name:"InstanceClass"`
 
-	// 同步任务名称
+	// <p>同步任务名称，长度限制为[1,128]</p>
 	JobName *string `json:"JobName,omitnil,omitempty" name:"JobName"`
 
-	// 创建类似任务的现有任务Id
+	// <p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+	SyncTopology *string `json:"SyncTopology,omitnil,omitempty" name:"SyncTopology"`
+
+	// <p>创建类似任务的现有任务Id</p>
 	ExistedJobId *string `json:"ExistedJobId,omitnil,omitempty" name:"ExistedJobId"`
+
+	// <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+	PurchaseMode *string `json:"PurchaseMode,omitnil,omitempty" name:"PurchaseMode"`
+
+	// <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+	SrcShardCount *uint64 `json:"SrcShardCount,omitnil,omitempty" name:"SrcShardCount"`
 }
 
 type CreateSyncJobRequest struct {
 	*tchttp.BaseRequest
 	
-	// 付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)
-	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
-
-	// 源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。
+	// <p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
 	SrcDatabaseType *string `json:"SrcDatabaseType,omitnil,omitempty" name:"SrcDatabaseType"`
 
-	// 源端数据库所在地域,如ap-guangzhou
+	// <p>源端数据库所在地域,如ap-guangzhou</p>
 	SrcRegion *string `json:"SrcRegion,omitnil,omitempty" name:"SrcRegion"`
 
-	// 目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。
+	// <p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
 	DstDatabaseType *string `json:"DstDatabaseType,omitnil,omitempty" name:"DstDatabaseType"`
 
-	// 目标端数据库所在地域,如ap-guangzhou
+	// <p>目标端数据库所在地域,如ap-guangzhou</p>
 	DstRegion *string `json:"DstRegion,omitnil,omitempty" name:"DstRegion"`
 
-	// 同步任务规格，Standard:标准版，目前仅支持Standard规格。
+	// <p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p>
+	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
+
+	// <p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p>
 	Specification *string `json:"Specification,omitnil,omitempty" name:"Specification"`
 
-	// 购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]
+	// <p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p>
 	TimeSpan *uint64 `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
 
-	// 标签信息
+	// <p>标签信息</p>
 	Tags []*TagItem `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 一次购买的同步任务数量，取值范围为[1, 10]，默认为1
+	// <p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p>
 	Count *uint64 `json:"Count,omitnil,omitempty" name:"Count"`
 
-	// 自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）
+	// <p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p>
 	AutoRenew *uint64 `json:"AutoRenew,omitnil,omitempty" name:"AutoRenew"`
 
-	// 同步链路规格，如micro,small,medium,large，默认为medium
+	// <p>同步链路规格，如micro,small,medium,large，默认为medium</p>
 	InstanceClass *string `json:"InstanceClass,omitnil,omitempty" name:"InstanceClass"`
 
-	// 同步任务名称
+	// <p>同步任务名称，长度限制为[1,128]</p>
 	JobName *string `json:"JobName,omitnil,omitempty" name:"JobName"`
 
-	// 创建类似任务的现有任务Id
+	// <p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+	SyncTopology *string `json:"SyncTopology,omitnil,omitempty" name:"SyncTopology"`
+
+	// <p>创建类似任务的现有任务Id</p>
 	ExistedJobId *string `json:"ExistedJobId,omitnil,omitempty" name:"ExistedJobId"`
+
+	// <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+	PurchaseMode *string `json:"PurchaseMode,omitnil,omitempty" name:"PurchaseMode"`
+
+	// <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+	SrcShardCount *uint64 `json:"SrcShardCount,omitnil,omitempty" name:"SrcShardCount"`
 }
 
 func (r *CreateSyncJobRequest) ToJsonString() string {
@@ -1609,11 +1690,11 @@ func (r *CreateSyncJobRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "PayMode")
 	delete(f, "SrcDatabaseType")
 	delete(f, "SrcRegion")
 	delete(f, "DstDatabaseType")
 	delete(f, "DstRegion")
+	delete(f, "PayMode")
 	delete(f, "Specification")
 	delete(f, "TimeSpan")
 	delete(f, "Tags")
@@ -1621,7 +1702,10 @@ func (r *CreateSyncJobRequest) FromJsonString(s string) error {
 	delete(f, "AutoRenew")
 	delete(f, "InstanceClass")
 	delete(f, "JobName")
+	delete(f, "SyncTopology")
 	delete(f, "ExistedJobId")
+	delete(f, "PurchaseMode")
+	delete(f, "SrcShardCount")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateSyncJobRequest has unknown keys!", "")
 	}
@@ -1630,7 +1714,7 @@ func (r *CreateSyncJobRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateSyncJobResponseParams struct {
-	// 同步任务ids
+	// <p>同步任务ids</p>
 	JobIds []*string `json:"JobIds,omitnil,omitempty" name:"JobIds"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2277,6 +2361,12 @@ type DescribeCompareDiffItemsResponseParams struct {
 	// <p>查询结果的数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
+	// <p>完整不一致行数</p>
+	FullCount *int64 `json:"FullCount,omitnil,omitempty" name:"FullCount"`
+
+	// <p>完整不一致详情下载URL，仅前端下载使用。</p>
+	DownloadUrl *string `json:"DownloadUrl,omitnil,omitempty" name:"DownloadUrl"`
+
 	// <p>查询结果详情</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Items []*DiffChunkItem `json:"Items,omitnil,omitempty" name:"Items"`
@@ -2583,6 +2673,87 @@ func (r *DescribeConsumerGroupsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeConsumerGroupsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeMigrateAccountListRequestParams struct {
+	// <p>任务ID</p>
+	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
+
+	// <p>账号</p>
+	Account *string `json:"Account,omitnil,omitempty" name:"Account"`
+
+	// <p>分页</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>页大小</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+type DescribeMigrateAccountListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>任务ID</p>
+	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
+
+	// <p>账号</p>
+	Account *string `json:"Account,omitnil,omitempty" name:"Account"`
+
+	// <p>分页</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>页大小</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+func (r *DescribeMigrateAccountListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeMigrateAccountListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "JobId")
+	delete(f, "Account")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeMigrateAccountListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeMigrateAccountListResponseParams struct {
+	// <p>账号数量</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>账号详情</p>
+	Items []*SourceAccountItem `json:"Items,omitnil,omitempty" name:"Items"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeMigrateAccountListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeMigrateAccountListResponseParams `json:"Response"`
+}
+
+func (r *DescribeMigrateAccountListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeMigrateAccountListResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -2954,6 +3125,26 @@ type DescribeMigrationDetailResponseParams struct {
 
 	// <p>任务的限速信息</p>
 	RateLimitOption *RateLimitOption `json:"RateLimitOption,omitnil,omitempty" name:"RateLimitOption"`
+
+	// <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SrcShardCount *uint64 `json:"SrcShardCount,omitnil,omitempty" name:"SrcShardCount"`
+
+	// <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BilledShardCount *uint64 `json:"BilledShardCount,omitnil,omitempty" name:"BilledShardCount"`
+
+	// <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PurchaseMode *string `json:"PurchaseMode,omitnil,omitempty" name:"PurchaseMode"`
+
+	// <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PendingPaymentExpireTime *string `json:"PendingPaymentExpireTime,omitnil,omitempty" name:"PendingPaymentExpireTime"`
+
+	// <p>是否存在有效期内的未支付订单</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HasUnpaidOrder *bool `json:"HasUnpaidOrder,omitnil,omitempty" name:"HasUnpaidOrder"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -3398,7 +3589,7 @@ type DescribeSubscribeDetailResponseParams struct {
 	// <p>订阅的云数据库实例状态，只有订阅云数据库该值才有意义。可能值为：running, isolated, offline</p>
 	InstanceStatus *string `json:"InstanceStatus,omitnil,omitempty" name:"InstanceStatus"`
 
-	// <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
+	// <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>订阅任务状态，可能值为：未启动notStarted, 校验中checking, 校验不通过checkNotPass, 校验通过checkPass, 启动中starting, 运行中running, 异常出错error</p>
@@ -3480,6 +3671,34 @@ type DescribeSubscribeDetailResponseParams struct {
 	// <p>订阅实例规格</p>
 	InstanceClass *string `json:"InstanceClass,omitnil,omitempty" name:"InstanceClass"`
 
+	// <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SrcShardCount *uint64 `json:"SrcShardCount,omitnil,omitempty" name:"SrcShardCount"`
+
+	// <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BilledShardCount *uint64 `json:"BilledShardCount,omitnil,omitempty" name:"BilledShardCount"`
+
+	// <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NextBilledShardCount *uint64 `json:"NextBilledShardCount,omitnil,omitempty" name:"NextBilledShardCount"`
+
+	// <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NextBilledShardTime *string `json:"NextBilledShardTime,omitnil,omitempty" name:"NextBilledShardTime"`
+
+	// <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PurchaseMode *string `json:"PurchaseMode,omitnil,omitempty" name:"PurchaseMode"`
+
+	// <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PendingPaymentExpireTime *string `json:"PendingPaymentExpireTime,omitnil,omitempty" name:"PendingPaymentExpireTime"`
+
+	// <p>是否存在有效期内的未支付订单</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HasUnpaidOrder *bool `json:"HasUnpaidOrder,omitnil,omitempty" name:"HasUnpaidOrder"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -3523,7 +3742,7 @@ type DescribeSubscribeJobsRequestParams struct {
 	// <p>订阅的数据库产品，目前支持 cynosdbmysql,mariadb,mongodb,mysql,percona,tdpg,tdsqlpercona(tdsqlmysql)</p>
 	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
 
-	// <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng</p>
+	// <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
 	Status []*string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>数据订阅状态，可能的值为：未启动 notStarted, 校验中 checking, 校验不通过 checkNotPass, 校验通过 checkPass, 启动中 starting, 运行中 running, 异常出错 error</p>
@@ -3566,7 +3785,7 @@ type DescribeSubscribeJobsRequest struct {
 	// <p>订阅的数据库产品，目前支持 cynosdbmysql,mariadb,mongodb,mysql,percona,tdpg,tdsqlpercona(tdsqlmysql)</p>
 	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
 
-	// <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng</p>
+	// <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
 	Status []*string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>数据订阅状态，可能的值为：未启动 notStarted, 校验中 checking, 校验不通过 checkNotPass, 校验通过 checkPass, 启动中 starting, 运行中 running, 异常出错 error</p>
@@ -3793,6 +4012,12 @@ type DescribeSyncCompareDiffItemsResponseParams struct {
 	// <p>查询结果详情</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Items []*DiffChunkItem `json:"Items,omitnil,omitempty" name:"Items"`
+
+	// <p>完整不一致详情下载URL，仅前端下载使用。</p>
+	DownloadUrl *string `json:"DownloadUrl,omitnil,omitempty" name:"DownloadUrl"`
+
+	// <p>完整不一致行数</p>
+	FullCount *int64 `json:"FullCount,omitnil,omitempty" name:"FullCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -4686,7 +4911,7 @@ type Endpoint struct {
 	// <p>节点类型，proxy表示节点类型为主机，set表示节点类型为节点。proxy类型必须填在数组第一项。tdsqlmysql类型的源/目标配置必填</p>
 	Role *string `json:"Role,omitnil,omitempty" name:"Role"`
 
-	// <p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。</p>
+	// <p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。<br>特别强调，通过API调用创建配置任务时，对于tdsql需要根据所选的内核版本选择对应的内核类型，mariadb、percona、mysql，对应mariadb10.1，percona 5.7，mysql 8.0</p>
 	DbKernel *string `json:"DbKernel,omitnil,omitempty" name:"DbKernel"`
 
 	// <p>数据库实例ID，格式如：cdb-powiqx8q</p>
@@ -5126,6 +5351,26 @@ type JobItem struct {
 
 	// <p>全量导出可重入标识：enum::&quot;yes&quot;/&quot;no&quot;。yes表示当前任务可重入、no表示当前任务处于全量导出且不可重入阶段；如果在该值为no时重启任务导出流程不支持断点续传</p>
 	DumperResumeCtrl *string `json:"DumperResumeCtrl,omitnil,omitempty" name:"DumperResumeCtrl"`
+
+	// <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SrcShardCount *uint64 `json:"SrcShardCount,omitnil,omitempty" name:"SrcShardCount"`
+
+	// <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BilledShardCount *uint64 `json:"BilledShardCount,omitnil,omitempty" name:"BilledShardCount"`
+
+	// <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PurchaseMode *string `json:"PurchaseMode,omitnil,omitempty" name:"PurchaseMode"`
+
+	// <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PendingPaymentExpireTime *string `json:"PendingPaymentExpireTime,omitnil,omitempty" name:"PendingPaymentExpireTime"`
+
+	// <p>是否存在有效期内的未支付订单</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HasUnpaidOrder *bool `json:"HasUnpaidOrder,omitnil,omitempty" name:"HasUnpaidOrder"`
 }
 
 type KafkaOption struct {
@@ -5232,6 +5477,9 @@ type MigrateOption struct {
 
 	// <p>跳过报错的DDL策略</p>
 	SkipDdlOnError *SkipDdlOnError `json:"SkipDdlOnError,omitnil,omitempty" name:"SkipDdlOnError"`
+
+	// <p>账号列表</p>
+	AccountList []*AccountOption `json:"AccountList,omitnil,omitempty" name:"AccountList"`
 }
 
 type ModifiedSubscribeObject struct {
@@ -6744,22 +6992,22 @@ type PipelineInfo struct {
 }
 
 type ProcessProgress struct {
-	// 步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等
+	// <p>步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 进度信息
+	// <p>进度信息</p>
 	Percent *uint64 `json:"Percent,omitnil,omitempty" name:"Percent"`
 
-	// 总的步骤数
+	// <p>总的步骤数</p>
 	StepAll *uint64 `json:"StepAll,omitnil,omitempty" name:"StepAll"`
 
-	// 当前进行的步骤
+	// <p>当前进行的步骤</p>
 	StepNow *uint64 `json:"StepNow,omitnil,omitempty" name:"StepNow"`
 
-	// 当前步骤输出提示信息
+	// <p>当前步骤输出提示信息</p>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
-	// 步骤信息
+	// <p>步骤信息</p>
 	Steps []*StepDetailInfo `json:"Steps,omitnil,omitempty" name:"Steps"`
 }
 
@@ -7601,6 +7849,14 @@ type SkippedItem struct {
 	Reason *string `json:"Reason,omitnil,omitempty" name:"Reason"`
 }
 
+type SourceAccountItem struct {
+	// <p>账号</p>
+	Account *string `json:"Account,omitnil,omitempty" name:"Account"`
+
+	// <p>权限</p>
+	Grants *string `json:"Grants,omitnil,omitempty" name:"Grants"`
+}
+
 // Predefined struct for user
 type StartCompareRequestParams struct {
 	// 迁移任务 ID，可通过 [DescribeMigrationJobs](https://cloud.tencent.com/document/product/571/82084) 接口获取。
@@ -8305,10 +8561,18 @@ type SubscribeCheckStepInfo struct {
 }
 
 type SubscribeCheckStepTip struct {
-	// 错误或告警的详细信息
+	// <p>错误码</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Code *string `json:"Code,omitnil,omitempty" name:"Code"`
+
+	// <p>错误或告警的详细信息</p>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
-	// 帮助文档
+	// <p>解决方式</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Solution *string `json:"Solution,omitnil,omitempty" name:"Solution"`
+
+	// <p>帮助文档</p>
 	HelpDoc *string `json:"HelpDoc,omitnil,omitempty" name:"HelpDoc"`
 }
 
@@ -8331,7 +8595,7 @@ type SubscribeInfo struct {
 	// <p>云数据库状态：running 运行中，isolated 已隔离，offline 已下线。如果不是云上，此值为空</p>
 	InstanceStatus *string `json:"InstanceStatus,omitnil,omitempty" name:"InstanceStatus"`
 
-	// <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng</p>
+	// <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>数据订阅状态，可能的值为：未启动 notStarted, 校验中 checking, 校验不通过 checkNotPass, 校验通过 checkPass, 启动中 starting, 运行中 running, 异常出错 error</p>
@@ -8383,6 +8647,34 @@ type SubscribeInfo struct {
 
 	// <p>新版订阅消费端路由阶段</p>
 	ConsumerRoutePhase *string `json:"ConsumerRoutePhase,omitnil,omitempty" name:"ConsumerRoutePhase"`
+
+	// <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SrcShardCount *uint64 `json:"SrcShardCount,omitnil,omitempty" name:"SrcShardCount"`
+
+	// <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BilledShardCount *uint64 `json:"BilledShardCount,omitnil,omitempty" name:"BilledShardCount"`
+
+	// <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NextBilledShardCount *uint64 `json:"NextBilledShardCount,omitnil,omitempty" name:"NextBilledShardCount"`
+
+	// <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NextBilledShardTime *string `json:"NextBilledShardTime,omitnil,omitempty" name:"NextBilledShardTime"`
+
+	// <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PurchaseMode *string `json:"PurchaseMode,omitnil,omitempty" name:"PurchaseMode"`
+
+	// <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PendingPaymentExpireTime *string `json:"PendingPaymentExpireTime,omitnil,omitempty" name:"PendingPaymentExpireTime"`
+
+	// <p>是否存在有效期内的未支付订单</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HasUnpaidOrder *bool `json:"HasUnpaidOrder,omitnil,omitempty" name:"HasUnpaidOrder"`
 }
 
 type SubscribeKafkaConfig struct {
@@ -8456,6 +8748,9 @@ type SyncDetailInfo struct {
 
 	// <p>任务的错误和解决方案信息</p>
 	ErrInfo *ErrInfo `json:"ErrInfo,omitnil,omitempty" name:"ErrInfo"`
+
+	// <p>不能发起调反操作的原因，仅双向同步任务的组记录在不可调反时返回</p>
+	CauseOfSwapDisable *string `json:"CauseOfSwapDisable,omitnil,omitempty" name:"CauseOfSwapDisable"`
 }
 
 type SyncJobInfo struct {
@@ -8474,10 +8769,10 @@ type SyncJobInfo struct {
 	// <p>期待运行时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
 	ExpectRunTime *string `json:"ExpectRunTime,omitnil,omitempty" name:"ExpectRunTime"`
 
-	// <p>支持的所有操作</p>
+	// <p>支持的所有操作，待支付任务可返回PayEvent（去支付）</p>
 	AllActions []*string `json:"AllActions,omitnil,omitempty" name:"AllActions"`
 
-	// <p>当前状态能进行的操作</p>
+	// <p>当前状态能进行的操作，待支付任务可返回PayEvent（去支付）</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Actions []*string `json:"Actions,omitnil,omitempty" name:"Actions"`
 
@@ -8535,7 +8830,7 @@ type SyncJobInfo struct {
 	// <p>开始时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、Unknown(未知)</p>
+	// <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、SwappingDirection(调反中)、Unknown(未知)</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>结束时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
@@ -8547,7 +8842,7 @@ type SyncJobInfo struct {
 	// <p>同步任务运行步骤信息</p>
 	Detail *SyncDetailInfo `json:"Detail,omitnil,omitempty" name:"Detail"`
 
-	// <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)</p>
+	// <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)、PendingPayment(待支付)</p>
 	TradeStatus *string `json:"TradeStatus,omitnil,omitempty" name:"TradeStatus"`
 
 	// <p>同步链路规格，如micro,small,medium,large</p>
@@ -8567,6 +8862,46 @@ type SyncJobInfo struct {
 
 	// <p>全量导出可重入标识：enum::&quot;yes&quot;/&quot;no&quot;。yes表示当前任务可重入、no表示当前任务处于全量导出且不可重入阶段；如果在该值为no时重启任务导出流程不支持断点续传</p>
 	DumperResumeCtrl *string `json:"DumperResumeCtrl,omitnil,omitempty" name:"DumperResumeCtrl"`
+
+	// <p>同步拓扑。单向同步任务不返回该字段。</p><p>枚举值：</p><ul><li>oneWay： 单向同步</li><li>twoWay： 双向同步</li></ul>
+	SyncTopology *string `json:"SyncTopology,omitnil,omitempty" name:"SyncTopology"`
+
+	// <p>任务组id，组内正向、反向链路共用同一个值。单向同步任务不返回该字段</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>任务组内各链路的信息，仅双向同步任务的组记录返回该字段</p>
+	GroupMembers []*SyncJobInfo `json:"GroupMembers,omitnil,omitempty" name:"GroupMembers"`
+
+	// <p>链路在任务组内的角色，仅GroupMembers内的成员记录返回该字段。</p><p>枚举值：</p><ul><li>forward： 正向链路</li><li>reverse： 反向链路</li></ul>
+	GroupMemberType *string `json:"GroupMemberType,omitnil,omitempty" name:"GroupMemberType"`
+
+	// <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SrcShardCount *uint64 `json:"SrcShardCount,omitnil,omitempty" name:"SrcShardCount"`
+
+	// <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BilledShardCount *uint64 `json:"BilledShardCount,omitnil,omitempty" name:"BilledShardCount"`
+
+	// <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NextBilledShardCount *uint64 `json:"NextBilledShardCount,omitnil,omitempty" name:"NextBilledShardCount"`
+
+	// <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NextBilledShardTime *string `json:"NextBilledShardTime,omitnil,omitempty" name:"NextBilledShardTime"`
+
+	// <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PurchaseMode *string `json:"PurchaseMode,omitnil,omitempty" name:"PurchaseMode"`
+
+	// <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PendingPaymentExpireTime *string `json:"PendingPaymentExpireTime,omitnil,omitempty" name:"PendingPaymentExpireTime"`
+
+	// <p>是否存在有效期内的未支付订单</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HasUnpaidOrder *bool `json:"HasUnpaidOrder,omitnil,omitempty" name:"HasUnpaidOrder"`
 }
 
 type Table struct {
@@ -8664,7 +8999,7 @@ type TradeInfo struct {
 	// <p>实例规格，包括：micro、small、medium、large、xlarge、2xlarge等</p>
 	InstanceClass *string `json:"InstanceClass,omitnil,omitempty" name:"InstanceClass"`
 
-	// <p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)</p>
+	// <p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)、pendingPayment(待支付)</p>
 	TradeStatus *string `json:"TradeStatus,omitnil,omitempty" name:"TradeStatus"`
 
 	// <p>到期时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
