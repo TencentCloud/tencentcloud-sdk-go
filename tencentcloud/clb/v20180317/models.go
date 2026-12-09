@@ -3186,6 +3186,9 @@ type CreateModelRouterRequestParams struct {
 
 	// <p>可选的 Realtime 路由配置，提供此参数时预置 realtime 能力的路由策略。</p><p>支持 SimpleShuffle、LeastBusy、CostBasedRouting；省略配置子字段时默认 RoutingStrategy=SimpleShuffle、NumRetries=2。配置及子字段不接受 null。</p>
 	RealtimeConfig *RealtimeConfig `json:"RealtimeConfig,omitnil,omitempty" name:"RealtimeConfig"`
+
+	// <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+	InferenceTimeoutSeconds *int64 `json:"InferenceTimeoutSeconds,omitnil,omitempty" name:"InferenceTimeoutSeconds"`
 }
 
 type CreateModelRouterRequest struct {
@@ -3259,6 +3262,9 @@ type CreateModelRouterRequest struct {
 
 	// <p>可选的 Realtime 路由配置，提供此参数时预置 realtime 能力的路由策略。</p><p>支持 SimpleShuffle、LeastBusy、CostBasedRouting；省略配置子字段时默认 RoutingStrategy=SimpleShuffle、NumRetries=2。配置及子字段不接受 null。</p>
 	RealtimeConfig *RealtimeConfig `json:"RealtimeConfig,omitnil,omitempty" name:"RealtimeConfig"`
+
+	// <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+	InferenceTimeoutSeconds *int64 `json:"InferenceTimeoutSeconds,omitnil,omitempty" name:"InferenceTimeoutSeconds"`
 }
 
 func (r *CreateModelRouterRequest) ToJsonString() string {
@@ -3296,6 +3302,7 @@ func (r *CreateModelRouterRequest) FromJsonString(s string) error {
 	delete(f, "DecisionsConfig")
 	delete(f, "ImageConfig")
 	delete(f, "RealtimeConfig")
+	delete(f, "InferenceTimeoutSeconds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateModelRouterRequest has unknown keys!", "")
 	}
@@ -3747,6 +3754,12 @@ type CreateUserGroupRequestParams struct {
 
 	// <p>标签列表，最多50个。</p>
 	Tags []*TagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>Key轮转设置</p>
+	RotationConfig *RotationConfig `json:"RotationConfig,omitnil,omitempty" name:"RotationConfig"`
+
+	// <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+	QoSPriority *uint64 `json:"QoSPriority,omitnil,omitempty" name:"QoSPriority"`
 }
 
 type CreateUserGroupRequest struct {
@@ -3778,6 +3791,12 @@ type CreateUserGroupRequest struct {
 
 	// <p>标签列表，最多50个。</p>
 	Tags []*TagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>Key轮转设置</p>
+	RotationConfig *RotationConfig `json:"RotationConfig,omitnil,omitempty" name:"RotationConfig"`
+
+	// <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+	QoSPriority *uint64 `json:"QoSPriority,omitnil,omitempty" name:"QoSPriority"`
 }
 
 func (r *CreateUserGroupRequest) ToJsonString() string {
@@ -3801,6 +3820,8 @@ func (r *CreateUserGroupRequest) FromJsonString(s string) error {
 	delete(f, "KeyIds")
 	delete(f, "Models")
 	delete(f, "Tags")
+	delete(f, "RotationConfig")
+	delete(f, "QoSPriority")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateUserGroupRequest has unknown keys!", "")
 	}
@@ -13597,6 +13618,9 @@ type ModifyModelRouterAttributesRequestParams struct {
 
 	// <p>QoS配置</p>
 	QoSConfig *QoSConfig `json:"QoSConfig,omitnil,omitempty" name:"QoSConfig"`
+
+	// <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+	InferenceTimeoutSeconds *int64 `json:"InferenceTimeoutSeconds,omitnil,omitempty" name:"InferenceTimeoutSeconds"`
 }
 
 type ModifyModelRouterAttributesRequest struct {
@@ -13652,6 +13676,9 @@ type ModifyModelRouterAttributesRequest struct {
 
 	// <p>QoS配置</p>
 	QoSConfig *QoSConfig `json:"QoSConfig,omitnil,omitempty" name:"QoSConfig"`
+
+	// <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+	InferenceTimeoutSeconds *int64 `json:"InferenceTimeoutSeconds,omitnil,omitempty" name:"InferenceTimeoutSeconds"`
 }
 
 func (r *ModifyModelRouterAttributesRequest) ToJsonString() string {
@@ -13683,6 +13710,7 @@ func (r *ModifyModelRouterAttributesRequest) FromJsonString(s string) error {
 	delete(f, "Port")
 	delete(f, "RealtimeConfig")
 	delete(f, "QoSConfig")
+	delete(f, "InferenceTimeoutSeconds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyModelRouterAttributesRequest has unknown keys!", "")
 	}
@@ -14500,6 +14528,12 @@ type ModifyUserGroupAttributesRequestParams struct {
 
 	// <p>用户组名称。不传则不修改；传入时长度不超过255个字符、同实例下唯一。</p>
 	UserGroupName *string `json:"UserGroupName,omitnil,omitempty" name:"UserGroupName"`
+
+	// <p>Key轮转设置</p>
+	RotationConfig *RotationConfig `json:"RotationConfig,omitnil,omitempty" name:"RotationConfig"`
+
+	// <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+	QoSPriority *uint64 `json:"QoSPriority,omitnil,omitempty" name:"QoSPriority"`
 }
 
 type ModifyUserGroupAttributesRequest struct {
@@ -14522,6 +14556,12 @@ type ModifyUserGroupAttributesRequest struct {
 
 	// <p>用户组名称。不传则不修改；传入时长度不超过255个字符、同实例下唯一。</p>
 	UserGroupName *string `json:"UserGroupName,omitnil,omitempty" name:"UserGroupName"`
+
+	// <p>Key轮转设置</p>
+	RotationConfig *RotationConfig `json:"RotationConfig,omitnil,omitempty" name:"RotationConfig"`
+
+	// <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+	QoSPriority *uint64 `json:"QoSPriority,omitnil,omitempty" name:"QoSPriority"`
 }
 
 func (r *ModifyUserGroupAttributesRequest) ToJsonString() string {
@@ -14542,6 +14582,8 @@ func (r *ModifyUserGroupAttributesRequest) FromJsonString(s string) error {
 	delete(f, "IntentRouters")
 	delete(f, "Models")
 	delete(f, "UserGroupName")
+	delete(f, "RotationConfig")
+	delete(f, "QoSPriority")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyUserGroupAttributesRequest has unknown keys!", "")
 	}
@@ -15557,6 +15599,32 @@ type RewriteTarget struct {
 
 	// 重定向类型，Manual: 手动重定向，Auto:  自动重定向
 	RewriteType *string `json:"RewriteType,omitnil,omitempty" name:"RewriteType"`
+}
+
+type RotationConfig struct {
+	// <p>是否开启轮转</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>轮转间隔单位</p><p>枚举值：</p><ul><li>Week： 周</li><li>Month： 月</li></ul>
+	PeriodUnit *string `json:"PeriodUnit,omitnil,omitempty" name:"PeriodUnit"`
+
+	// <p>轮转间隔，Week：1、2；Month：1、2、3</p><p>取值范围：[1, 3]</p>
+	PeriodInterval *int64 `json:"PeriodInterval,omitnil,omitempty" name:"PeriodInterval"`
+
+	// <p>每周几轮转</p><p>取值范围：[1, 7]</p>
+	DayOfWeek *int64 `json:"DayOfWeek,omitnil,omitempty" name:"DayOfWeek"`
+
+	// <p>每月几号轮转</p><p>取值范围：[1, 31]</p>
+	DayOfMonth *int64 `json:"DayOfMonth,omitnil,omitempty" name:"DayOfMonth"`
+
+	// <p>轮转时间，取值：00:00～23:59</p>
+	Time *string `json:"Time,omitnil,omitempty" name:"Time"`
+
+	// <p>旧凭证过期时间，取值0～720，并且不超过一个周期</p><p>取值范围：[0, 720]</p>
+	OldKeyRetentionPeriod *int64 `json:"OldKeyRetentionPeriod,omitnil,omitempty" name:"OldKeyRetentionPeriod"`
+
+	// <p>下次轮转时间</p>
+	NextRotationTime *string `json:"NextRotationTime,omitnil,omitempty" name:"NextRotationTime"`
 }
 
 type RouterSettingWithFallBack struct {
@@ -17147,6 +17215,13 @@ type UserGroupInfo struct {
 
 	// <p>修改时间。「未分组」虚拟分组不返回此字段。</p>
 	ModifiedTime *string `json:"ModifiedTime,omitnil,omitempty" name:"ModifiedTime"`
+
+	// <p>Key轮转配置</p>
+	RotationConfig *RotationConfig `json:"RotationConfig,omitnil,omitempty" name:"RotationConfig"`
+
+	// <p>用户组配置的业务优先级。</p><p>未设置及未分组项返回 null。上述请求到达后，将沿用实例级别的默认优先级。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	QoSPriority *uint64 `json:"QoSPriority,omitnil,omitempty" name:"QoSPriority"`
 }
 
 type VideoConfig struct {

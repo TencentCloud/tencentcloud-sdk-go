@@ -20,6 +20,228 @@ import (
     "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/json"
 )
 
+type AgentMetricChart struct {
+	// <p>图表标识</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>图表标题</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
+
+	// <p>单位</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+
+	// <p>是否多条曲线</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IsMultiLine *bool `json:"IsMultiLine,omitnil,omitempty" name:"IsMultiLine"`
+
+	// <p>时序数据点列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Series []*AgentMetricPoint `json:"Series,omitnil,omitempty" name:"Series"`
+}
+
+type AgentMetricPoint struct {
+	// <p>Unix 秒时间戳</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *int64 `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>指标值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Data *float64 `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// <p>多曲线场景下的序列名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+type AgentOverviewItem struct {
+	// <p>指标标识，如 agent_call、model_call、model_error_rate、model_avg_latency、token_total、avg_token_per_model</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>指标展示名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
+
+	// <p>指标数值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// <p>单位，如 %、s</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+
+	// <p>环比/同比变化百分比</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Yoy *float64 `json:"Yoy,omitnil,omitempty" name:"Yoy"`
+
+	// <p>变化语义：higherIsBetter 或 lowerIsBetter</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DeltaSemantic *string `json:"DeltaSemantic,omitnil,omitempty" name:"DeltaSemantic"`
+}
+
+type AgentZoneProjectMetric struct {
+	// <p>项目 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>项目名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
+
+	// <p>Agent 调用次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AgentCall *int64 `json:"AgentCall,omitnil,omitempty" name:"AgentCall"`
+
+	// <p>模型调用次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModelCall *int64 `json:"ModelCall,omitnil,omitempty" name:"ModelCall"`
+}
+
+type AnalysisFilter struct {
+	// <p>过滤字段名，如 domain、host、functionName</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>运算符：equals、notEquals、include、notInclude、startWith、notStartWith、endWith、notEndWith</p>
+	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// <p>过滤值列表</p>
+	Value []*string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+// Predefined struct for user
+type BindDatabaseRequestParams struct {
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。只有 READY 可以绑</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>项目 ID。</p><p>项目 ID。与库须在同一站点</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。 默认为 MY_PG。</p><p>环境变量前缀，默认 MY_PG。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
+}
+
+type BindDatabaseRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。只有 READY 可以绑</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>项目 ID。</p><p>项目 ID。与库须在同一站点</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。 默认为 MY_PG。</p><p>环境变量前缀，默认 MY_PG。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
+}
+
+func (r *BindDatabaseRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BindDatabaseRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "DatabaseId")
+	delete(f, "ProjectId")
+	delete(f, "Alias")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "BindDatabaseRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BindDatabaseResponseParams struct {
+	// <p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID，pgbind- 开头</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BindingId *string `json:"BindingId,omitnil,omitempty" name:"BindingId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>项目 ID。</p><p>项目 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>绑定的环境变量前缀。</p><p>别名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
+
+	// <p>创建时间。</p><p>创建时间，ISO 8601</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type BindDatabaseResponse struct {
+	*tchttp.BaseResponse
+	Response *BindDatabaseResponseParams `json:"Response"`
+}
+
+func (r *BindDatabaseResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BindDatabaseResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type BlobStoragePoint struct {
+	// <p>快照时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SnapshotTime *string `json:"SnapshotTime,omitnil,omitempty" name:"SnapshotTime"`
+
+	// <p>存储总大小（字节）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalSizeBytes *int64 `json:"TotalSizeBytes,omitnil,omitempty" name:"TotalSizeBytes"`
+
+	// <p>对象总数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ObjectCount *int64 `json:"ObjectCount,omitnil,omitempty" name:"ObjectCount"`
+}
+
+type BlobTimeSeriesItem struct {
+	// <p>时间桶标识</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimeBucket *string `json:"TimeBucket,omitnil,omitempty" name:"TimeBucket"`
+
+	// <p>简单操作（读）次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SimpleOps *int64 `json:"SimpleOps,omitnil,omitempty" name:"SimpleOps"`
+
+	// <p>复杂操作（写）次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ComplexOps *int64 `json:"ComplexOps,omitnil,omitempty" name:"ComplexOps"`
+
+	// <p>外网出流量（字节）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EgressBytes *int64 `json:"EgressBytes,omitnil,omitempty" name:"EgressBytes"`
+
+	// <p>入流量（字节）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IngressBytes *int64 `json:"IngressBytes,omitnil,omitempty" name:"IngressBytes"`
+}
+
 // Predefined struct for user
 type BlockProjectRequestParams struct {
 	// <p>Makers 站点 ID</p>
@@ -160,6 +382,214 @@ func (r *CancelDeploymentResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type CloudFunctionErrorRatePoint struct {
+	// <p>桶起点 UTC 毫秒时间戳</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
+
+	// <p>错误请求数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorCount *int64 `json:"ErrorCount,omitnil,omitempty" name:"ErrorCount"`
+
+	// <p>总请求数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>错误率（0~1）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorRate *float64 `json:"ErrorRate,omitnil,omitempty" name:"ErrorRate"`
+}
+
+type CloudFunctionMaxAvgPoint struct {
+	// <p>桶起点 UTC 毫秒时间戳</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
+
+	// <p>区间峰值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Max *float64 `json:"Max,omitnil,omitempty" name:"Max"`
+
+	// <p>区间均值，无调用时为 null</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Avg *float64 `json:"Avg,omitnil,omitempty" name:"Avg"`
+}
+
+type CloudFunctionMemDurationPoint struct {
+	// <p>桶起点 UTC 毫秒时间戳</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
+
+	// <p>资源使用量（MB·ms）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Sum *float64 `json:"Sum,omitnil,omitempty" name:"Sum"`
+
+	// <p>计费口径 GB·s</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	GbSeconds *float64 `json:"GbSeconds,omitnil,omitempty" name:"GbSeconds"`
+}
+
+type CloudFunctionMetricsData struct {
+	// <p>聚合粒度：5min、hour、day</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>站点大区：mainland、intl</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Site *string `json:"Site,omitnil,omitempty" name:"Site"`
+
+	// <p>项目类型回显：cloud_function 或 agent，未传为 null</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+
+	// <p>查询作用域</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Scope *CloudFunctionMetricsScope `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>对齐后的查询起始 UTC 毫秒时间戳</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>对齐后的查询结束 UTC 毫秒时间戳</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>各指标时序数据</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Series *CloudFunctionMetricsSeries `json:"Series,omitnil,omitempty" name:"Series"`
+}
+
+type CloudFunctionMetricsScope struct {
+	// <p>账号 AppId</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
+
+	// <p>站点 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+}
+
+type CloudFunctionMetricsSeries struct {
+	// <p>调用次数时序</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RequestCount []*CloudFunctionRequestCountPoint `json:"RequestCount,omitnil,omitempty" name:"RequestCount"`
+
+	// <p>执行时长（ms）时序</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Duration []*CloudFunctionMaxAvgPoint `json:"Duration,omitnil,omitempty" name:"Duration"`
+
+	// <p>内存占用时序</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MemUsage []*CloudFunctionMaxAvgPoint `json:"MemUsage,omitnil,omitempty" name:"MemUsage"`
+
+	// <p>资源使用量时序</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MemDuration []*CloudFunctionMemDurationPoint `json:"MemDuration,omitnil,omitempty" name:"MemDuration"`
+
+	// <p>状态码分布时序</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StatusCode []*CloudFunctionStatusCodePoint `json:"StatusCode,omitnil,omitempty" name:"StatusCode"`
+
+	// <p>请求路径 Top 列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PathTop []*CloudFunctionPathTopItem `json:"PathTop,omitnil,omitempty" name:"PathTop"`
+
+	// <p>错误率时序</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorRate []*CloudFunctionErrorRatePoint `json:"ErrorRate,omitnil,omitempty" name:"ErrorRate"`
+}
+
+type CloudFunctionPathTopItem struct {
+	// <p>请求路径</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>调用次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Calls *int64 `json:"Calls,omitnil,omitempty" name:"Calls"`
+}
+
+type CloudFunctionProjectRequestCountData struct {
+	// <p>站点大区：mainland、intl</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Site *string `json:"Site,omitnil,omitempty" name:"Site"`
+
+	// <p>查询作用域</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Scope *CloudFunctionProjectRequestCountScope `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>对齐后的查询起始 UTC 毫秒时间戳</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>对齐后的查询结束 UTC 毫秒时间戳</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>按请求数倒序的项目列表，最多 1000 条</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Items []*CloudFunctionProjectRequestCountItem `json:"Items,omitnil,omitempty" name:"Items"`
+}
+
+type CloudFunctionProjectRequestCountItem struct {
+	// <p>项目 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>时间范围内总请求数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RequestCount *int64 `json:"RequestCount,omitnil,omitempty" name:"RequestCount"`
+}
+
+type CloudFunctionProjectRequestCountScope struct {
+	// <p>账号 AppId</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
+
+	// <p>站点 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目类型：cloud_function 或 agent</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+}
+
+type CloudFunctionRequestCountPoint struct {
+	// <p>桶起点 UTC 毫秒时间戳</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
+
+	// <p>调用次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Value *int64 `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type CloudFunctionStatusCodePoint struct {
+	// <p>桶起点 UTC 毫秒时间戳</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
+
+	// <p>2xx 次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Code2xx *int64 `json:"Code2xx,omitnil,omitempty" name:"Code2xx"`
+
+	// <p>3xx 次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Code3xx *int64 `json:"Code3xx,omitnil,omitempty" name:"Code3xx"`
+
+	// <p>4xx 次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Code4xx *int64 `json:"Code4xx,omitnil,omitempty" name:"Code4xx"`
+
+	// <p>5xx 次数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Code5xx *int64 `json:"Code5xx,omitnil,omitempty" name:"Code5xx"`
+}
+
 type CosCredentials struct {
 	// <p>临时 SecretId</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -172,6 +602,151 @@ type CosCredentials struct {
 	// <p>临时 Token</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Token *string `json:"Token,omitnil,omitempty" name:"Token"`
+}
+
+// Predefined struct for user
+type CreateDatabaseRequestParams struct {
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>库名 1–31 字符，小写字母开头，仅含小写字母、数字或下划线，不允许保留字。</p><p>数据库名称。最长 31，^[a-z][a-z0-9_]{0,30}$，且不能是保留字</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>数据库地域：ap-guangzhou 或 ap-singapore。不能用公共参数 Region 替代。</p><p>库所在地域。ap-guangzhou、ap-singapore</p>
+	DatabaseRegion *string `json:"DatabaseRegion,omitnil,omitempty" name:"DatabaseRegion"`
+
+	// <p>要绑定的项目 ID。省略则不绑定。</p><p>项目 ID。缺省不绑定；传入则库 READY 后绑定，别名缺省为 Name</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>绑定别名，只在指定 ProjectId 时生效；默认为 Name，同一项目内唯一。</p><p>只在同时传入 ProjectId 时生效。缺省为 Name。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
+
+	// <p>展示名，最长 128，默认等于 Name。</p><p>展示名。最长 128，默认等于 Name</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+}
+
+type CreateDatabaseRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>库名 1–31 字符，小写字母开头，仅含小写字母、数字或下划线，不允许保留字。</p><p>数据库名称。最长 31，^[a-z][a-z0-9_]{0,30}$，且不能是保留字</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>数据库地域：ap-guangzhou 或 ap-singapore。不能用公共参数 Region 替代。</p><p>库所在地域。ap-guangzhou、ap-singapore</p>
+	DatabaseRegion *string `json:"DatabaseRegion,omitnil,omitempty" name:"DatabaseRegion"`
+
+	// <p>要绑定的项目 ID。省略则不绑定。</p><p>项目 ID。缺省不绑定；传入则库 READY 后绑定，别名缺省为 Name</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>绑定别名，只在指定 ProjectId 时生效；默认为 Name，同一项目内唯一。</p><p>只在同时传入 ProjectId 时生效。缺省为 Name。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
+
+	// <p>展示名，最长 128，默认等于 Name。</p><p>展示名。最长 128，默认等于 Name</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+}
+
+func (r *CreateDatabaseRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateDatabaseRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "Name")
+	delete(f, "DatabaseRegion")
+	delete(f, "ProjectId")
+	delete(f, "Alias")
+	delete(f, "DisplayName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateDatabaseRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateDatabaseResponseParams struct {
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>数据库名称。</p><p>数据库名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>数据库展示名称。</p><p>展示名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Plan *string `json:"Plan,omitnil,omitempty" name:"Plan"`
+
+	// <p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>数据库归属工作空间。</p><p>库归属站点</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
+
+	// <p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageOverLimit *bool `json:"StorageOverLimit,omitnil,omitempty" name:"StorageOverLimit"`
+
+	// <p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataApiHost *string `json:"DataApiHost,omitnil,omitempty" name:"DataApiHost"`
+
+	// <p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataApiUrl *string `json:"DataApiUrl,omitnil,omitempty" name:"DataApiUrl"`
+
+	// <p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublishableKey *string `json:"PublishableKey,omitnil,omitempty" name:"PublishableKey"`
+
+	// <p>创建时间。</p><p>创建时间，ISO 8601</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
+
+	// <p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModifiedOn *string `json:"ModifiedOn,omitnil,omitempty" name:"ModifiedOn"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateDatabaseResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateDatabaseResponseParams `json:"Response"`
+}
+
+func (r *CreateDatabaseResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateDatabaseResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -708,6 +1283,175 @@ type CustomDomainItem struct {
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 }
 
+type Database struct {
+	// <p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>数据库名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>展示名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Plan *string `json:"Plan,omitnil,omitempty" name:"Plan"`
+
+	// <p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>库归属站点</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>失败码。成功时为空</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
+
+	// <p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageOverLimit *bool `json:"StorageOverLimit,omitnil,omitempty" name:"StorageOverLimit"`
+
+	// <p>Data API 主机名。未知地域时不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataApiHost *string `json:"DataApiHost,omitnil,omitempty" name:"DataApiHost"`
+
+	// <p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataApiUrl *string `json:"DataApiUrl,omitnil,omitempty" name:"DataApiUrl"`
+
+	// <p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublishableKey *string `json:"PublishableKey,omitnil,omitempty" name:"PublishableKey"`
+
+	// <p>创建时间，ISO 8601</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
+
+	// <p>最后修改时间，ISO 8601</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModifiedOn *string `json:"ModifiedOn,omitnil,omitempty" name:"ModifiedOn"`
+}
+
+type DatabaseBinding struct {
+	// <p>绑定记录 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BindingId *string `json:"BindingId,omitnil,omitempty" name:"BindingId"`
+
+	// <p>项目 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>环境变量前缀</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
+
+	// <p>绑定时间，ISO 8601</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
+}
+
+type DatabaseFilter struct {
+	// <p>库名前缀匹配，LIKE 通配符已转义。最长 64</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>精确匹配。CREATING、READY、MIGRATING、DELETING、FAILED。不接受 DELETED</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>库地域精确匹配。ap-guangzhou、ap-singapore</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>站点精确匹配。最长 64</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+type DatabaseTable struct {
+	// <p>表名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>BASE TABLE、VIEW 等</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+// Predefined struct for user
+type DeleteDatabaseRequestParams struct {
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+}
+
+type DeleteDatabaseRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+}
+
+func (r *DeleteDatabaseRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteDatabaseRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "DatabaseId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteDatabaseRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteDatabaseResponseParams struct {
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>成功时为 DELETED。</p><p>成功为 DELETED</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteDatabaseResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteDatabaseResponseParams `json:"Response"`
+}
+
+func (r *DeleteDatabaseResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteDatabaseResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 // Predefined struct for user
 type DeleteProjectCustomDomainsRequestParams struct {
 	// <p>Makers 站点 ID</p>
@@ -1064,6 +1808,405 @@ type DeploymentFilter struct {
 }
 
 // Predefined struct for user
+type DescribeAgentMetricsByZoneRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，Unix 秒（与 EndTime 配合；不传时按 TimeRange 生效）</p>
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，Unix 秒</p>
+	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>快捷时间范围：15min、30min、1hour、6hour、24hour、3day、7day、14day、30day，默认 24hour</p>
+	TimeRange *string `json:"TimeRange,omitnil,omitempty" name:"TimeRange"`
+
+	// <p>环境过滤：all、production、preview，默认 all</p>
+	Environment *string `json:"Environment,omitnil,omitempty" name:"Environment"`
+
+	// <p>页号（从 0 起，跳过条数 = Offset × Limit），仅作用于 Projects 明细</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每页项目数上限（1~100，默认 10），仅作用于 Projects 明细</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeAgentMetricsByZoneRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，Unix 秒（与 EndTime 配合；不传时按 TimeRange 生效）</p>
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，Unix 秒</p>
+	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>快捷时间范围：15min、30min、1hour、6hour、24hour、3day、7day、14day、30day，默认 24hour</p>
+	TimeRange *string `json:"TimeRange,omitnil,omitempty" name:"TimeRange"`
+
+	// <p>环境过滤：all、production、preview，默认 all</p>
+	Environment *string `json:"Environment,omitnil,omitempty" name:"Environment"`
+
+	// <p>页号（从 0 起，跳过条数 = Offset × Limit），仅作用于 Projects 明细</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每页项目数上限（1~100，默认 10），仅作用于 Projects 明细</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeAgentMetricsByZoneRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentMetricsByZoneRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "TimeRange")
+	delete(f, "Environment")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAgentMetricsByZoneRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAgentMetricsByZoneResponseParams struct {
+	// <p>概览 KPI 指标列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Overview []*AgentOverviewItem `json:"Overview,omitnil,omitempty" name:"Overview"`
+
+	// <p>时序图表列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Charts []*AgentMetricChart `json:"Charts,omitnil,omitempty" name:"Charts"`
+
+	// <p>站点下全量 Agent 项目数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// <p>当前页按项目拆分的明细列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Projects []*AgentZoneProjectMetric `json:"Projects,omitnil,omitempty" name:"Projects"`
+
+	// <p>是否触达 APM 单次返回上限</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HitLimit *bool `json:"HitLimit,omitnil,omitempty" name:"HitLimit"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAgentMetricsByZoneResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAgentMetricsByZoneResponseParams `json:"Response"`
+}
+
+func (r *DescribeAgentMetricsByZoneResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentMetricsByZoneResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBlobStatsRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>聚合粒度：5min、1hour、1day</p>
+	Granularity *string `json:"Granularity,omitnil,omitempty" name:"Granularity"`
+
+	// <p>UTC 开始时间，格式 YYYY-MM-DD HH:mm:ss</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>UTC 结束时间，格式 YYYY-MM-DD HH:mm:ss</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>项目 ID，不传则按站点汇总</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>时区偏移（分钟，UTC 以东为正，如 UTC+8 为 480）</p>
+	TimezoneOffset *int64 `json:"TimezoneOffset,omitnil,omitempty" name:"TimezoneOffset"`
+}
+
+type DescribeBlobStatsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>聚合粒度：5min、1hour、1day</p>
+	Granularity *string `json:"Granularity,omitnil,omitempty" name:"Granularity"`
+
+	// <p>UTC 开始时间，格式 YYYY-MM-DD HH:mm:ss</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>UTC 结束时间，格式 YYYY-MM-DD HH:mm:ss</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>项目 ID，不传则按站点汇总</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>时区偏移（分钟，UTC 以东为正，如 UTC+8 为 480）</p>
+	TimezoneOffset *int64 `json:"TimezoneOffset,omitnil,omitempty" name:"TimezoneOffset"`
+}
+
+func (r *DescribeBlobStatsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBlobStatsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "Granularity")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "ProjectId")
+	delete(f, "TimezoneOffset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeBlobStatsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBlobStatsResponseParams struct {
+	// <p>请求与流量时序列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimeSeries []*BlobTimeSeriesItem `json:"TimeSeries,omitnil,omitempty" name:"TimeSeries"`
+
+	// <p>存储容量快照曲线</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Storage []*BlobStoragePoint `json:"Storage,omitnil,omitempty" name:"Storage"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeBlobStatsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeBlobStatsResponseParams `json:"Response"`
+}
+
+func (r *DescribeBlobStatsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBlobStatsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudFunctionMetricsRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，带显式时区的严格 ISO 8601（Z 或 ±HH:mm）</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，格式同 StartTime</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>聚合粒度：5min（跨度 ≤ 3 天）、hour（≤ 8 天）、day（≤ 32 天）</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>非空指标列表：request_count、duration、mem_usage、mem_duration、status_code、path_top、error_rate</p>
+	Metrics []*string `json:"Metrics,omitnil,omitempty" name:"Metrics"`
+
+	// <p>项目 ID，按单项目过滤</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>项目类型：cloud_function、agent</p>
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+
+	// <p>部署环境 slug（大小写敏感）：Production、Preview</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+}
+
+type DescribeCloudFunctionMetricsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，带显式时区的严格 ISO 8601（Z 或 ±HH:mm）</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，格式同 StartTime</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>聚合粒度：5min（跨度 ≤ 3 天）、hour（≤ 8 天）、day（≤ 32 天）</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>非空指标列表：request_count、duration、mem_usage、mem_duration、status_code、path_top、error_rate</p>
+	Metrics []*string `json:"Metrics,omitnil,omitempty" name:"Metrics"`
+
+	// <p>项目 ID，按单项目过滤</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>项目类型：cloud_function、agent</p>
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+
+	// <p>部署环境 slug（大小写敏感）：Production、Preview</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+}
+
+func (r *DescribeCloudFunctionMetricsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudFunctionMetricsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Interval")
+	delete(f, "Metrics")
+	delete(f, "ProjectId")
+	delete(f, "ProjectType")
+	delete(f, "Env")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudFunctionMetricsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudFunctionMetricsResponseParams struct {
+	// <p>时序指标数据</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Data *CloudFunctionMetricsData `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudFunctionMetricsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudFunctionMetricsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudFunctionMetricsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudFunctionMetricsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudFunctionProjectRequestCountRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，带显式时区的严格 ISO 8601；跨度上限 32 天</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，格式同 StartTime</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>项目类型：cloud_function、agent</p>
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+}
+
+type DescribeCloudFunctionProjectRequestCountRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，带显式时区的严格 ISO 8601；跨度上限 32 天</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，格式同 StartTime</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>项目类型：cloud_function、agent</p>
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+}
+
+func (r *DescribeCloudFunctionProjectRequestCountRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudFunctionProjectRequestCountRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "ProjectType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudFunctionProjectRequestCountRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudFunctionProjectRequestCountResponseParams struct {
+	// <p>项目请求数聚合结果</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Data *CloudFunctionProjectRequestCountData `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudFunctionProjectRequestCountResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudFunctionProjectRequestCountResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudFunctionProjectRequestCountResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudFunctionProjectRequestCountResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeCosTempTokenRequestParams struct {
 	// <p>Makers 站点 ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -1152,6 +2295,416 @@ func (r *DescribeCosTempTokenResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCosTempTokenResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDatabaseBindingsRequestParams struct {
+	// <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>库 ID</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+}
+
+type DescribeDatabaseBindingsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>库 ID</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+}
+
+func (r *DescribeDatabaseBindingsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatabaseBindingsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "DatabaseId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDatabaseBindingsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDatabaseBindingsResponseParams struct {
+	// <p>绑定列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Bindings []*DatabaseBinding `json:"Bindings,omitnil,omitempty" name:"Bindings"`
+
+	// <p>总条数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDatabaseBindingsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDatabaseBindingsResponseParams `json:"Response"`
+}
+
+func (r *DescribeDatabaseBindingsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatabaseBindingsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDatabaseDetailRequestParams struct {
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID，makers- 加 8 位小写字母或数字</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+}
+
+type DescribeDatabaseDetailRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID，makers- 加 8 位小写字母或数字</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+}
+
+func (r *DescribeDatabaseDetailRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatabaseDetailRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "DatabaseId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDatabaseDetailRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDatabaseDetailResponseParams struct {
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>数据库名称。</p><p>数据库名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>数据库展示名称。</p><p>展示名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Plan *string `json:"Plan,omitnil,omitempty" name:"Plan"`
+
+	// <p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>数据库归属工作空间。</p><p>库归属站点</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
+
+	// <p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageOverLimit *bool `json:"StorageOverLimit,omitnil,omitempty" name:"StorageOverLimit"`
+
+	// <p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataApiHost *string `json:"DataApiHost,omitnil,omitempty" name:"DataApiHost"`
+
+	// <p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataApiUrl *string `json:"DataApiUrl,omitnil,omitempty" name:"DataApiUrl"`
+
+	// <p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublishableKey *string `json:"PublishableKey,omitnil,omitempty" name:"PublishableKey"`
+
+	// <p>创建时间。</p><p>创建时间，ISO 8601</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
+
+	// <p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModifiedOn *string `json:"ModifiedOn,omitnil,omitempty" name:"ModifiedOn"`
+
+	// <p>数据库实际磁盘用量（字节）；仅 READY 且读到用量时返回，缺省不等于 0。</p>
+	StorageUsedBytes *int64 `json:"StorageUsedBytes,omitnil,omitempty" name:"StorageUsedBytes"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDatabaseDetailResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDatabaseDetailResponseParams `json:"Response"`
+}
+
+func (r *DescribeDatabaseDetailResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatabaseDetailResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDatabaseObjectsRequestParams struct {
+	// <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>库 ID。库必须 READY</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+}
+
+type DescribeDatabaseObjectsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>库 ID。库必须 READY</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+}
+
+func (r *DescribeDatabaseObjectsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatabaseObjectsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "DatabaseId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDatabaseObjectsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDatabaseObjectsResponseParams struct {
+	// <p>库 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>public 下的表和视图</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tables []*DatabaseTable `json:"Tables,omitnil,omitempty" name:"Tables"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDatabaseObjectsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDatabaseObjectsResponseParams `json:"Response"`
+}
+
+func (r *DescribeDatabaseObjectsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatabaseObjectsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDatabaseQuotaRequestParams struct {
+	// <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+type DescribeDatabaseQuotaRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+func (r *DescribeDatabaseQuotaRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatabaseQuotaRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDatabaseQuotaRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDatabaseQuotaResponseParams struct {
+	// <p>回显入参套餐。缺省 plan-free</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Plan *string `json:"Plan,omitnil,omitempty" name:"Plan"`
+
+	// <p>该套餐的库数上限。白名单 AppId 为 9007199254740991，表示不封顶</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>该 AppId 下未删除的库数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Used *int64 `json:"Used,omitnil,omitempty" name:"Used"`
+
+	// <p>套餐单库存储上限（MB）</p><p>默认值：100</p><p>Free 100、Pro 8192、Business 153600。</p>
+	StorageQuotaMb *uint64 `json:"StorageQuotaMb,omitnil,omitempty" name:"StorageQuotaMb"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDatabaseQuotaResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDatabaseQuotaResponseParams `json:"Response"`
+}
+
+func (r *DescribeDatabaseQuotaResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatabaseQuotaResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDatabasesRequestParams struct {
+	// <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>页码，从 1 起。不传 PageSize 时被忽略</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页条数，1~100。不传则返回全部</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>过滤条件。一个对象</p>
+	Filters *DatabaseFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+}
+
+type DescribeDatabasesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>页码，从 1 起。不传 PageSize 时被忽略</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页条数，1~100。不传则返回全部</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>过滤条件。一个对象</p>
+	Filters *DatabaseFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+}
+
+func (r *DescribeDatabasesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatabasesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "PageNumber")
+	delete(f, "PageSize")
+	delete(f, "Filters")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDatabasesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDatabasesResponseParams struct {
+	// <p>数据库列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Databases []*Database `json:"Databases,omitnil,omitempty" name:"Databases"`
+
+	// <p>过滤后的总条数，忽略分页</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDatabasesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDatabasesResponseParams `json:"Response"`
+}
+
+func (r *DescribeDatabasesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDatabasesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -1422,6 +2975,75 @@ func (r *DescribeEnvironmentsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeProjectDatabasesRequestParams struct {
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID。</p><p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+}
+
+type DescribeProjectDatabasesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID。</p><p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+}
+
+func (r *DescribeProjectDatabasesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeProjectDatabasesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "ProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeProjectDatabasesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeProjectDatabasesResponseParams struct {
+	// <p>项目绑定的未删除数据库。</p><p>已绑定的库</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Databases []*ProjectDatabase `json:"Databases,omitnil,omitempty" name:"Databases"`
+
+	// <p>匹配的总条数。</p><p>总条数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeProjectDatabasesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeProjectDatabasesResponseParams `json:"Response"`
+}
+
+func (r *DescribeProjectDatabasesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeProjectDatabasesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeProjectEnvsRequestParams struct {
 	// <p>Makers 站点 ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -1612,6 +3234,348 @@ func (r *DescribeProjectsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeTimingFunctionAnalysisDataRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，ISO 8601 带时区</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，ISO 8601 带时区</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>时间粒度：min、5min、hour、day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>指标名列表：function_requestCount、function_cpuCostTime、function_wallClockTime 及 p50/p90/p99 分位指标</p>
+	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
+
+	// <p>过滤条件列表</p>
+	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>统计地域：global、mainland、overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>部署环境 slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>指定域名列表</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+type DescribeTimingFunctionAnalysisDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，ISO 8601 带时区</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，ISO 8601 带时区</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>时间粒度：min、5min、hour、day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>指标名列表：function_requestCount、function_cpuCostTime、function_wallClockTime 及 p50/p90/p99 分位指标</p>
+	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
+
+	// <p>过滤条件列表</p>
+	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>统计地域：global、mainland、overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>部署环境 slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>指定域名列表</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+func (r *DescribeTimingFunctionAnalysisDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingFunctionAnalysisDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Interval")
+	delete(f, "MetricNames")
+	delete(f, "Filters")
+	delete(f, "Area")
+	delete(f, "ProjectId")
+	delete(f, "Env")
+	delete(f, "Hosts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeTimingFunctionAnalysisDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTimingFunctionAnalysisDataResponseParams struct {
+	// <p>边缘函数时序数据列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Data []*L7AnalysisDataItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeTimingFunctionAnalysisDataResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeTimingFunctionAnalysisDataResponseParams `json:"Response"`
+}
+
+func (r *DescribeTimingFunctionAnalysisDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingFunctionAnalysisDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTimingFunctionRequestCountDataRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，ISO 8601 带时区</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，ISO 8601 带时区</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>时间粒度：min、5min、hour、day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>统计地域：global、mainland、overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>部署环境 slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>指定域名列表</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+type DescribeTimingFunctionRequestCountDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，ISO 8601 带时区</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，ISO 8601 带时区</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>时间粒度：min、5min、hour、day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>统计地域：global、mainland、overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>部署环境 slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>指定域名列表</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+func (r *DescribeTimingFunctionRequestCountDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingFunctionRequestCountDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Interval")
+	delete(f, "Area")
+	delete(f, "ProjectId")
+	delete(f, "Env")
+	delete(f, "Hosts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeTimingFunctionRequestCountDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTimingFunctionRequestCountDataResponseParams struct {
+	// <p>总请求数/执行成功/执行异常三条曲线</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Data []*GroupedTypeValueItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeTimingFunctionRequestCountDataResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeTimingFunctionRequestCountDataResponseParams `json:"Response"`
+}
+
+func (r *DescribeTimingFunctionRequestCountDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingFunctionRequestCountDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTimingL7StatusCategoryDataRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，ISO 8601 带时区</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，ISO 8601 带时区</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>时间粒度：min、5min、hour、day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>过滤条件列表</p>
+	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>统计地域：global、mainland、overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>项目 ID，按单项目过滤</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>部署环境 slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>指定域名列表（优先于 ProjectId 自动查域名）</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+type DescribeTimingL7StatusCategoryDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，ISO 8601 带时区</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，ISO 8601 带时区</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>时间粒度：min、5min、hour、day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>过滤条件列表</p>
+	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>统计地域：global、mainland、overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>项目 ID，按单项目过滤</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>部署环境 slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>指定域名列表（优先于 ProjectId 自动查域名）</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+func (r *DescribeTimingL7StatusCategoryDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingL7StatusCategoryDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Interval")
+	delete(f, "Filters")
+	delete(f, "Area")
+	delete(f, "ProjectId")
+	delete(f, "Env")
+	delete(f, "Hosts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeTimingL7StatusCategoryDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTimingL7StatusCategoryDataResponseParams struct {
+	// <p>按状态码分类的 5 条时序曲线</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Data []*GroupedTypeValueItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeTimingL7StatusCategoryDataResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeTimingL7StatusCategoryDataResponseParams `json:"Response"`
+}
+
+func (r *DescribeTimingL7StatusCategoryDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingL7StatusCategoryDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeZoneCustomDomainsRequestParams struct {
 	// <p>Makers 站点 ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -1684,6 +3648,92 @@ func (r *DescribeZoneCustomDomainsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeZoneCustomDomainsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeZoneL7AnalysisDataRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，ISO 8601 带时区，如 2026-12-08T15:00:00+08:00；跨度上限 32 天</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，ISO 8601 带时区</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>时间粒度：min、5min、hour、day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>指标名列表，如 l7Flow_flux、l7Flow_request、l7Flow_bandwidth</p>
+	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
+}
+
+type DescribeZoneL7AnalysisDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>开始时间，ISO 8601 带时区，如 2026-12-08T15:00:00+08:00；跨度上限 32 天</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，ISO 8601 带时区</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>时间粒度：min、5min、hour、day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>指标名列表，如 l7Flow_flux、l7Flow_request、l7Flow_bandwidth</p>
+	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
+}
+
+func (r *DescribeZoneL7AnalysisDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeZoneL7AnalysisDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Interval")
+	delete(f, "MetricNames")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeZoneL7AnalysisDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeZoneL7AnalysisDataResponseParams struct {
+	// <p>L7 访问时序数据列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Data []*L7AnalysisDataItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeZoneL7AnalysisDataResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeZoneL7AnalysisDataResponseParams `json:"Response"`
+}
+
+func (r *DescribeZoneL7AnalysisDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeZoneL7AnalysisDataResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -1783,6 +3833,109 @@ type EnvironmentEnvVar struct {
 	Env []*string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
+// Predefined struct for user
+type ExecuteDatabaseStatementRequestParams struct {
+	// <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>仅支持 ADMIN，兼容历史小写 admin。</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>待执行 SQL，最长 10000 字符；控制台代执行，每条 15 秒、最多返回 200 行。</p>
+	SQL *string `json:"SQL,omitnil,omitempty" name:"SQL"`
+
+	// <p>绑定参数，JSON 数组字符串。使用时仅允许一条 SQL。</p>
+	Parameters *string `json:"Parameters,omitnil,omitempty" name:"Parameters"`
+
+	// <p>工作空间 ID，必须属于当前账号。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+type ExecuteDatabaseStatementRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>仅支持 ADMIN，兼容历史小写 admin。</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>待执行 SQL，最长 10000 字符；控制台代执行，每条 15 秒、最多返回 200 行。</p>
+	SQL *string `json:"SQL,omitnil,omitempty" name:"SQL"`
+
+	// <p>绑定参数，JSON 数组字符串。使用时仅允许一条 SQL。</p>
+	Parameters *string `json:"Parameters,omitnil,omitempty" name:"Parameters"`
+
+	// <p>工作空间 ID，必须属于当前账号。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+func (r *ExecuteDatabaseStatementRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ExecuteDatabaseStatementRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "DatabaseId")
+	delete(f, "Scope")
+	delete(f, "SQL")
+	delete(f, "Parameters")
+	delete(f, "ZoneId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ExecuteDatabaseStatementRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ExecuteDatabaseStatementResponseParams struct {
+	// <p>平台托管 PostgreSQL 的库 ID。</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>实际执行范围，回显 ADMIN。</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>最后一条语句的 PostgreSQL 命令标签。</p>
+	Command *string `json:"Command,omitnil,omitempty" name:"Command"`
+
+	// <p>最后一条语句影响或返回的行数。</p>
+	RowCount *uint64 `json:"RowCount,omitnil,omitempty" name:"RowCount"`
+
+	// <p>最后一条语句的行结果，JSON 数组字符串。</p>
+	Rows *string `json:"Rows,omitnil,omitempty" name:"Rows"`
+
+	// <p>最后一条语句的结果是否截断。</p>
+	Truncated *bool `json:"Truncated,omitnil,omitempty" name:"Truncated"`
+
+	// <p>逐条结果的 JSON 数组字符串；解码后的 Rows 是数组。</p>
+	Results *string `json:"Results,omitnil,omitempty" name:"Results"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ExecuteDatabaseStatementResponse struct {
+	*tchttp.BaseResponse
+	Response *ExecuteDatabaseStatementResponseParams `json:"Response"`
+}
+
+func (r *ExecuteDatabaseStatementResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ExecuteDatabaseStatementResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type FileVerification struct {
 	// <p>校验文件路径</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -1803,6 +3956,20 @@ type ForceRedirectConfig struct {
 	RedirectStatusCode *int64 `json:"RedirectStatusCode,omitnil,omitempty" name:"RedirectStatusCode"`
 }
 
+type GroupedTypeValueItem struct {
+	// <p>分组标识，如 1XX~5XX 或 total/ok/exception</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>曲线图例名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Legend *string `json:"Legend,omitnil,omitempty" name:"Legend"`
+
+	// <p>该分组下的指标时序列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TypeValue []*MetricTypeValue `json:"TypeValue,omitnil,omitempty" name:"TypeValue"`
+}
+
 type HstsConfig struct {
 	// <p>on 或 off</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -1819,6 +3986,125 @@ type HstsConfig struct {
 	// <p>on 或 off</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Preload *string `json:"Preload,omitnil,omitempty" name:"Preload"`
+}
+
+type L7AnalysisDataItem struct {
+	// <p>各指标时序数据列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TypeValue []*MetricTypeValue `json:"TypeValue,omitnil,omitempty" name:"TypeValue"`
+}
+
+type MetricTypeValue struct {
+	// <p>指标名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
+
+	// <p>区间累计值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Sum *float64 `json:"Sum,omitnil,omitempty" name:"Sum"`
+
+	// <p>区间最大值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Max *float64 `json:"Max,omitnil,omitempty" name:"Max"`
+
+	// <p>区间均值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Avg *float64 `json:"Avg,omitnil,omitempty" name:"Avg"`
+
+	// <p>时序明细点</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Detail []*TimingDetail `json:"Detail,omitnil,omitempty" name:"Detail"`
+}
+
+// Predefined struct for user
+type ModifyDatabaseBindingRequestParams struct {
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>项目 ID。</p><p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。</p><p>新的环境变量前缀。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
+}
+
+type ModifyDatabaseBindingRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>项目 ID。</p><p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。</p><p>新的环境变量前缀。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
+}
+
+func (r *ModifyDatabaseBindingRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDatabaseBindingRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "DatabaseId")
+	delete(f, "ProjectId")
+	delete(f, "Alias")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyDatabaseBindingRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyDatabaseBindingResponseParams struct {
+	// <p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BindingId *string `json:"BindingId,omitnil,omitempty" name:"BindingId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>项目 ID。</p><p>项目 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>绑定的环境变量前缀。</p><p>别名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyDatabaseBindingResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyDatabaseBindingResponseParams `json:"Response"`
+}
+
+func (r *ModifyDatabaseBindingResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDatabaseBindingResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -2237,6 +4523,40 @@ type Project struct {
 	BuildMachine *string `json:"BuildMachine,omitnil,omitempty" name:"BuildMachine"`
 }
 
+type ProjectDatabase struct {
+	// <p>绑定记录 ID，pgbind- 开头</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BindingId *string `json:"BindingId,omitnil,omitempty" name:"BindingId"`
+
+	// <p>库 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>数据库名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>展示名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>库状态</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>存储是否已超限被设为只读</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StorageOverLimit *bool `json:"StorageOverLimit,omitnil,omitempty" name:"StorageOverLimit"`
+
+	// <p>环境变量前缀</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
+
+	// <p>Data API 地址。没有时不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataApiUrl *string `json:"DataApiUrl,omitnil,omitempty" name:"DataApiUrl"`
+}
+
 type ProjectDeployment struct {
 	// <p>部署 ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -2324,6 +4644,98 @@ type Regions struct {
 }
 
 // Predefined struct for user
+type RevealDatabaseCredentialRequestParams struct {
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。库必须 READY</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>凭据范围，仅接受 authenticator；缺省也是 authenticator。</p><p>只接受 authenticator。不传等同 authenticator</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+}
+
+type RevealDatabaseCredentialRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。库必须 READY</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>凭据范围，仅接受 authenticator；缺省也是 authenticator。</p><p>只接受 authenticator。不传等同 authenticator</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+}
+
+func (r *RevealDatabaseCredentialRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RevealDatabaseCredentialRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "DatabaseId")
+	delete(f, "Scope")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RevealDatabaseCredentialRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RevealDatabaseCredentialResponseParams struct {
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>固定为 authenticator。</p><p>固定 authenticator</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>pk_ 开头。台账里没有时不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublishableKey *string `json:"PublishableKey,omitnil,omitempty" name:"PublishableKey"`
+
+	// <p>只在服务端使用，以 sk_ 开头；没有时不返回。</p><p>sk_ 开头。只能放服务端。台账里没有时不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SecretKey *string `json:"SecretKey,omitnil,omitempty" name:"SecretKey"`
+
+	// <p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataApiHost *string `json:"DataApiHost,omitnil,omitempty" name:"DataApiHost"`
+
+	// <p>Data API 地址；不可用时不返回。</p><p>https://{DataApiHost}/rest/v1</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DataApiUrl *string `json:"DataApiUrl,omitnil,omitempty" name:"DataApiUrl"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type RevealDatabaseCredentialResponse struct {
+	*tchttp.BaseResponse
+	Response *RevealDatabaseCredentialResponseParams `json:"Response"`
+}
+
+func (r *RevealDatabaseCredentialResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RevealDatabaseCredentialResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type RevertDeploymentRequestParams struct {
 	// <p>Makers 站点 ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -2395,6 +4807,80 @@ func (r *RevertDeploymentResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type RotateDatabaseCredentialRequestParams struct {
+	// <p>工作空间 ID，必须属于当前账号。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。库必须处于 READY 状态。</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>PUBLISHABLE_KEY：只轮换 PublishableKey；SECRET_KEY：只轮换 SecretKey；ALL：同时轮换两把。无默认值。</p>
+	CredentialType *string `json:"CredentialType,omitnil,omitempty" name:"CredentialType"`
+}
+
+type RotateDatabaseCredentialRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间 ID，必须属于当前账号。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。库必须处于 READY 状态。</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>PUBLISHABLE_KEY：只轮换 PublishableKey；SECRET_KEY：只轮换 SecretKey；ALL：同时轮换两把。无默认值。</p>
+	CredentialType *string `json:"CredentialType,omitnil,omitempty" name:"CredentialType"`
+}
+
+func (r *RotateDatabaseCredentialRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RotateDatabaseCredentialRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "DatabaseId")
+	delete(f, "CredentialType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RotateDatabaseCredentialRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RotateDatabaseCredentialResponseParams struct {
+	// <p>已轮换密钥的数据库 ID。</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>本次轮换的范围，与请求值一致。</p>
+	CredentialType *string `json:"CredentialType,omitnil,omitempty" name:"CredentialType"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type RotateDatabaseCredentialResponse struct {
+	*tchttp.BaseResponse
+	Response *RotateDatabaseCredentialResponseParams `json:"Response"`
+}
+
+func (r *RotateDatabaseCredentialResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RotateDatabaseCredentialResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type SwitchConfig struct {
 	// <p>on 或 off</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -2429,6 +4915,96 @@ type TenantTokenData struct {
 	// <p>创建时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
+}
+
+type TimingDetail struct {
+	// <p>Unix 秒时间戳</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Timestamp *int64 `json:"Timestamp,omitnil,omitempty" name:"Timestamp"`
+
+	// <p>该时间点指标值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+// Predefined struct for user
+type UnbindDatabaseRequestParams struct {
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>项目 ID。</p><p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+}
+
+type UnbindDatabaseRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>项目 ID。</p><p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+}
+
+func (r *UnbindDatabaseRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UnbindDatabaseRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "DatabaseId")
+	delete(f, "ProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UnbindDatabaseRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UnbindDatabaseResponseParams struct {
+	// <p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BindingId *string `json:"BindingId,omitnil,omitempty" name:"BindingId"`
+
+	// <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>项目 ID。</p><p>项目 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type UnbindDatabaseResponse struct {
+	*tchttp.BaseResponse
+	Response *UnbindDatabaseResponseParams `json:"Response"`
+}
+
+func (r *UnbindDatabaseResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UnbindDatabaseResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 type ZoneDomain struct {

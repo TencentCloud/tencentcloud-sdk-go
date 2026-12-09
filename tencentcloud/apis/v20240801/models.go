@@ -85,28 +85,34 @@ type AgentAppMcpServerVO struct {
 }
 
 type AgentAppModelServiceDTO struct {
-	// 模型服务ID
+	// <p>模型服务ID</p>
 	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 是否开启流量控制
+	// <p>是否开启流量控制</p>
 	//
 	// Deprecated: InvokeLimitConfigStatus is deprecated.
 	InvokeLimitConfigStatus *bool `json:"InvokeLimitConfigStatus,omitnil,omitempty" name:"InvokeLimitConfigStatus"`
 
-	// 流量控制
+	// <p>流量控制</p>
 	//
 	// Deprecated: InvokeLimitConfig is deprecated.
 	InvokeLimitConfig *InvokeLimitConfigDTO `json:"InvokeLimitConfig,omitnil,omitempty" name:"InvokeLimitConfig"`
 
-	// 是否开启token控制
+	// <p>是否开启token控制</p>
 	//
 	// Deprecated: TokenLimitStatus is deprecated.
 	TokenLimitStatus *bool `json:"TokenLimitStatus,omitnil,omitempty" name:"TokenLimitStatus"`
 
-	// token控制
+	// <p>token控制</p>
 	//
 	// Deprecated: TokenLimitConfig is deprecated.
 	TokenLimitConfig *TokenLimitConfigDTO `json:"TokenLimitConfig,omitnil,omitempty" name:"TokenLimitConfig"`
+
+	// <p>允许访问的模型列表</p>
+	AllowedModels []*string `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
+
+	// <p>凭据ID</p>
+	AgentCredentialID *string `json:"AgentCredentialID,omitnil,omitempty" name:"AgentCredentialID"`
 }
 
 type AgentAppSecretKeyVO struct {
@@ -661,7 +667,7 @@ type CreateMcpServerRequestParams struct {
 	// <p>模式：proxy代理模式； wrap封装模式；</p>
 	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// <p>版本号：2024-11-05 2025-03-26</p>
+	// <p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p>
 	McpVersion *string `json:"McpVersion,omitnil,omitempty" name:"McpVersion"`
 
 	// <p>实例ID</p>
@@ -719,7 +725,7 @@ type CreateMcpServerRequestParams struct {
 	// <p>Http 请求host类型：useRequestHost 保持源请求；host targetHost 修正为源站host；  customHost 自定义host</p>
 	HttpHostType *string `json:"HttpHostType,omitnil,omitempty" name:"HttpHostType"`
 
-	// <p>请求的超时时间</p>
+	// <p>请求的超时时间</p><p>单位：秒</p>
 	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
 
 	// <p>安全规则集</p>
@@ -753,7 +759,7 @@ type CreateMcpServerRequest struct {
 	// <p>模式：proxy代理模式； wrap封装模式；</p>
 	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// <p>版本号：2024-11-05 2025-03-26</p>
+	// <p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p>
 	McpVersion *string `json:"McpVersion,omitnil,omitempty" name:"McpVersion"`
 
 	// <p>实例ID</p>
@@ -807,7 +813,7 @@ type CreateMcpServerRequest struct {
 	// <p>Http 请求host类型：useRequestHost 保持源请求；host targetHost 修正为源站host；  customHost 自定义host</p>
 	HttpHostType *string `json:"HttpHostType,omitnil,omitempty" name:"HttpHostType"`
 
-	// <p>请求的超时时间</p>
+	// <p>请求的超时时间</p><p>单位：秒</p>
 	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
 
 	// <p>安全规则集</p>
@@ -2955,7 +2961,7 @@ type DescribeMcpServerResponseVO struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	HttpHostType *string `json:"HttpHostType,omitnil,omitempty" name:"HttpHostType"`
 
-	// <p>请求的超时时间</p>
+	// <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
 
@@ -3905,7 +3911,7 @@ type HealthCheckConfigDTO struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ValidHealthCheckStatusCode []*int64 `json:"ValidHealthCheckStatusCode,omitnil,omitempty" name:"ValidHealthCheckStatusCode"`
 
-	// 请求的超时时间
+	// <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	HealthCheckTimeout *int64 `json:"HealthCheckTimeout,omitnil,omitempty" name:"HealthCheckTimeout"`
 }
@@ -3946,7 +3952,7 @@ type InvokeLimitConfigDTO struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SlidingWindowMaxNum *int64 `json:"SlidingWindowMaxNum,omitnil,omitempty" name:"SlidingWindowMaxNum"`
 
-	// 滑动窗口长度
+	// <p>滑动窗口长度</p><p>单位：秒</p><p>滑动窗口长度，单位：秒</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SlidingWindowSize *int64 `json:"SlidingWindowSize,omitnil,omitempty" name:"SlidingWindowSize"`
 
@@ -3954,11 +3960,11 @@ type InvokeLimitConfigDTO struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TimeWindow *int64 `json:"TimeWindow,omitnil,omitempty" name:"TimeWindow"`
 
-	// 时间窗口长度
+	// <p>时间窗口长度</p><p>单位：秒</p><p>时间窗口长度，单位：秒</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TimeWindowInterval *int64 `json:"TimeWindowInterval,omitnil,omitempty" name:"TimeWindowInterval"`
 
-	// 请求的超时时间
+	// <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Timeout *int64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
 }
@@ -4656,7 +4662,7 @@ type ModifyModelRequestParams struct {
 	// <p>http协议版本：1.1/2.0</p>
 	HttpProtocolVersion *string `json:"HttpProtocolVersion,omitnil,omitempty" name:"HttpProtocolVersion"`
 
-	// <p>model ID</p>
+	// <p>模型提供方给出的模型标识</p>
 	ModelID *string `json:"ModelID,omitnil,omitempty" name:"ModelID"`
 
 	// <p>描述</p>
@@ -4693,7 +4699,7 @@ type ModifyModelRequest struct {
 	// <p>http协议版本：1.1/2.0</p>
 	HttpProtocolVersion *string `json:"HttpProtocolVersion,omitnil,omitempty" name:"HttpProtocolVersion"`
 
-	// <p>model ID</p>
+	// <p>模型提供方给出的模型标识</p>
 	ModelID *string `json:"ModelID,omitnil,omitempty" name:"ModelID"`
 
 	// <p>描述</p>
@@ -5741,7 +5747,7 @@ type ServiceVO struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CustomMatch *CustomMatch `json:"CustomMatch,omitnil,omitempty" name:"CustomMatch"`
 
-	// <p>请求的超时时间</p>
+	// <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
 

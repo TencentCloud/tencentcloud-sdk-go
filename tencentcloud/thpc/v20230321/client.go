@@ -3356,9 +3356,7 @@ func NewTerminateWorkspacesResponse() (response *TerminateWorkspacesResponse) {
 // 本接口 (TerminateWorkspaces) 用于主动退还工作空间。
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_MALFORMED = "InvalidParameter.Malformed"
-//  INVALIDPARAMETERVALUE_JOBNOTFOUND = "InvalidParameterValue.JobNotFound"
-//  UNSUPPORTEDOPERATION_JOBSTATENOTSUPPORT = "UnsupportedOperation.JobStateNotSupport"
+//  UNSUPPORTEDOPERATION_INTERNATIONALPREPAIDWORKSPACENOTRETURNABLE = "UnsupportedOperation.InternationalPrepaidWorkspaceNotReturnable"
 func (c *Client) TerminateWorkspaces(request *TerminateWorkspacesRequest) (response *TerminateWorkspacesResponse, err error) {
     return c.TerminateWorkspacesWithContext(context.Background(), request)
 }
@@ -3367,9 +3365,7 @@ func (c *Client) TerminateWorkspaces(request *TerminateWorkspacesRequest) (respo
 // 本接口 (TerminateWorkspaces) 用于主动退还工作空间。
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_MALFORMED = "InvalidParameter.Malformed"
-//  INVALIDPARAMETERVALUE_JOBNOTFOUND = "InvalidParameterValue.JobNotFound"
-//  UNSUPPORTEDOPERATION_JOBSTATENOTSUPPORT = "UnsupportedOperation.JobStateNotSupport"
+//  UNSUPPORTEDOPERATION_INTERNATIONALPREPAIDWORKSPACENOTRETURNABLE = "UnsupportedOperation.InternationalPrepaidWorkspaceNotReturnable"
 func (c *Client) TerminateWorkspacesWithContext(ctx context.Context, request *TerminateWorkspacesRequest) (response *TerminateWorkspacesResponse, err error) {
     if request == nil {
         request = NewTerminateWorkspacesRequest()

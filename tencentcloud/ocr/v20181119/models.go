@@ -1300,6 +1300,122 @@ type CellContent struct {
 	WordSize *int64 `json:"WordSize,omitnil,omitempty" name:"WordSize"`
 }
 
+// Predefined struct for user
+type ChatMultimodalOCRRequestParams struct {
+	// <p>模型名称，当前仅支持 youtu-vl-ocr。</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>对话消息数组。至少包含一条 Role=user 的消息，且 user 消息中必须包含一张图片（通过 Contents 中 Type=image_url 的元素传入）。</p>
+	Messages []*Message `json:"Messages,omitnil,omitempty" name:"Messages"`
+
+	// <p>是否以流式 SSE 返回。</p><p>- false（默认）：同步返回 JSON；</p><p>- true：返回 text/event-stream 流，服务端每 15 秒发送一次心跳帧，核心计算完成后一次性下发结果帧与终止帧。</p><p>当 OCR 整链路耗时可能超过云网关同步超时（30 秒）时建议开启。</p>
+	Stream *bool `json:"Stream,omitnil,omitempty" name:"Stream"`
+
+	// <p>采样温度，可选，默认 0。</p>
+	Temperature *float64 `json:"Temperature,omitnil,omitempty" name:"Temperature"`
+
+	// <p>最大输出 Token 数，可选，默认 4096。</p>
+	MaxTokens *int64 `json:"MaxTokens,omitnil,omitempty" name:"MaxTokens"`
+}
+
+type ChatMultimodalOCRRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>模型名称，当前仅支持 youtu-vl-ocr。</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>对话消息数组。至少包含一条 Role=user 的消息，且 user 消息中必须包含一张图片（通过 Contents 中 Type=image_url 的元素传入）。</p>
+	Messages []*Message `json:"Messages,omitnil,omitempty" name:"Messages"`
+
+	// <p>是否以流式 SSE 返回。</p><p>- false（默认）：同步返回 JSON；</p><p>- true：返回 text/event-stream 流，服务端每 15 秒发送一次心跳帧，核心计算完成后一次性下发结果帧与终止帧。</p><p>当 OCR 整链路耗时可能超过云网关同步超时（30 秒）时建议开启。</p>
+	Stream *bool `json:"Stream,omitnil,omitempty" name:"Stream"`
+
+	// <p>采样温度，可选，默认 0。</p>
+	Temperature *float64 `json:"Temperature,omitnil,omitempty" name:"Temperature"`
+
+	// <p>最大输出 Token 数，可选，默认 4096。</p>
+	MaxTokens *int64 `json:"MaxTokens,omitnil,omitempty" name:"MaxTokens"`
+}
+
+func (r *ChatMultimodalOCRRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ChatMultimodalOCRRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Model")
+	delete(f, "Messages")
+	delete(f, "Stream")
+	delete(f, "Temperature")
+	delete(f, "MaxTokens")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ChatMultimodalOCRRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ChatMultimodalOCRResponseParams struct {
+	// <p>响应生成时间，Unix 秒级时间戳。</p>
+	Created *int64 `json:"Created,omitnil,omitempty" name:"Created"`
+
+	// <p>响应 ID，与 RequestId 一致。</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>实际使用的模型名称。</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>推理结果列表。当前固定返回 1 条。</p>
+	Choices []*Choice `json:"Choices,omitnil,omitempty" name:"Choices"`
+
+	// <p>Token 使用统计，用于计费对账。</p>
+	Usage *Usage `json:"Usage,omitnil,omitempty" name:"Usage"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header "X-TC-RequestId" 中。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ChatMultimodalOCRResponse struct {
+	tchttp.BaseSSEResponse `json:"-"`
+	Response *ChatMultimodalOCRResponseParams `json:"Response"`
+}
+
+func (r *ChatMultimodalOCRResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ChatMultimodalOCRResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type Choice struct {
+	// <p>结果序号，从 0 开始。</p>
+	Index *int64 `json:"Index,omitnil,omitempty" name:"Index"`
+
+	// <p>结束原因，正常完成时为 stop。</p>
+	FinishReason *string `json:"FinishReason,omitnil,omitempty" name:"FinishReason"`
+
+	// <p>完整结果消息，同步模式返回。Content 字段为 OCRContent 的 JSON 字符串，客户端需要再做一次 JSON 反序列化。</p>
+	Message *ChoiceMessage `json:"Message,omitnil,omitempty" name:"Message"`
+}
+
+type ChoiceMessage struct {
+	// <p>固定为 assistant。</p>
+	Role *string `json:"Role,omitnil,omitempty" name:"Role"`
+
+	// <p>OCRContent 的 JSON 字符串。顶层字段 type 为 general / structured / parsing / deepthink 之一，对应填充 lines / fields / document / answer 字段。详见响应参数示例。</p>
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+}
+
 type ClassifyDetectInfo struct {
 	// 分类名称，包括：身份证、护照、名片、银行卡、行驶证、驾驶证、港澳台通行证、户口本、港澳台来往内地通行证、港澳台居住证、不动产证、营业执照
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
@@ -4467,6 +4583,9 @@ type GenerateVLEmbeddingResponseParams struct {
 	// <p>总 Token 数。</p>
 	TotalTokens *int64 `json:"TotalTokens,omitnil,omitempty" name:"TotalTokens"`
 
+	// <p>输入 token 用量明细，按输入模态拆分，某模态无输入时对应字段为 0。</p>
+	InputTokensDetails *InputTokensDetailsObject `json:"InputTokensDetails,omitnil,omitempty" name:"InputTokensDetails"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -5249,6 +5368,17 @@ type ImageSize struct {
 	// 图片的高，单位像素
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Height *int64 `json:"Height,omitnil,omitempty" name:"Height"`
+}
+
+type InputTokensDetailsObject struct {
+	// <p>文本输入消耗的 token 数。</p>
+	TextTokens *int64 `json:"TextTokens,omitnil,omitempty" name:"TextTokens"`
+
+	// <p>图片输入消耗的 token 数。</p>
+	ImageTokens *int64 `json:"ImageTokens,omitnil,omitempty" name:"ImageTokens"`
+
+	// <p>视频输入消耗的 token 数。</p>
+	VideoTokens *int64 `json:"VideoTokens,omitnil,omitempty" name:"VideoTokens"`
 }
 
 type InvoiceDetectInfo struct {
@@ -6152,6 +6282,37 @@ type MedicalInvoiceItem struct {
 	// 识别出的文本行在旋转纠正之后的图像中的像素坐标
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Coord *Rect `json:"Coord,omitnil,omitempty" name:"Coord"`
+}
+
+type Message struct {
+	// <p>角色，支持：system、user、assistant。</p><p>- system：系统提示词；</p><p>- user：用户提示词+图片输入；</p><p>- assistant：预留给未来多轮对话，当前请求中会被忽略。</p>
+	Role *string `json:"Role,omitnil,omitempty" name:"Role"`
+
+	// <p>纯文本内容。与 Contents 二选一；若同时传递，Contents 优先。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// <p>多模态内容数组，支持文本+图片组合。与 Content 二选一；若同时传递，Contents 优先。推荐使用。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Contents []*MessageContent `json:"Contents,omitnil,omitempty" name:"Contents"`
+}
+
+type MessageContent struct {
+	// <p>元素类型，支持：text、image_url。</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>文本内容，当 Type=text 时必填。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
+
+	// <p>图片引用，当 Type=image_url 时必填。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ImageUrl *MessageImageUrl `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
+}
+
+type MessageImageUrl struct {
+	// <p>图片 URL 或 Base64 Data URI。</p><p>- HTTP(S) URL：如 https://host/path/image.jpg，不允许内网地址；</p><p>- Base64 Data URI：如 data:image/png;base64,iVBORw0KGgo...；</p><p>- 支持格式：PNG、JPG、JPEG、BMP、WEBP、TIFF；</p><p>- 文件大小：≤ 10 MB；</p><p>- 单边分辨率：20 ~ 10000 px；</p><p>- 单次请求图片数：≤ 1 张。</p>
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
 }
 
 // Predefined struct for user
@@ -11892,6 +12053,17 @@ func (r *TrainTicketOCRResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *TrainTicketOCRResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type Usage struct {
+	// <p>输入 Token 数，包含文本 Token 与图像视觉 Token。</p>
+	PromptTokens *int64 `json:"PromptTokens,omitnil,omitempty" name:"PromptTokens"`
+
+	// <p>输出 Token 数，按 OCR 结果 JSON 字符串计算。</p>
+	CompletionTokens *int64 `json:"CompletionTokens,omitnil,omitempty" name:"CompletionTokens"`
+
+	// <p>总 Token 数 = PromptTokens + CompletionTokens，作为计费口径。</p>
+	TotalTokens *int64 `json:"TotalTokens,omitnil,omitempty" name:"TotalTokens"`
 }
 
 type UsedCarPurchaseInvoice struct {

@@ -46809,6 +46809,60 @@ func (c *Client) ModifyImageVulWhitelistWithContext(ctx context.Context, request
     return
 }
 
+func NewModifyLogAnalysisCLSDeliveryDetailRequest() (request *ModifyLogAnalysisCLSDeliveryDetailRequest) {
+    request = &ModifyLogAnalysisCLSDeliveryDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisCLSDeliveryDetail")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisCLSDeliveryDetailResponse() (response *ModifyLogAnalysisCLSDeliveryDetailResponse) {
+    response = &ModifyLogAnalysisCLSDeliveryDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisCLSDeliveryDetail
+// 保存CLS投递规则
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisCLSDeliveryDetail(request *ModifyLogAnalysisCLSDeliveryDetailRequest) (response *ModifyLogAnalysisCLSDeliveryDetailResponse, err error) {
+    return c.ModifyLogAnalysisCLSDeliveryDetailWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisCLSDeliveryDetail
+// 保存CLS投递规则
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisCLSDeliveryDetailWithContext(ctx context.Context, request *ModifyLogAnalysisCLSDeliveryDetailRequest) (response *ModifyLogAnalysisCLSDeliveryDetailResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisCLSDeliveryDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisCLSDeliveryDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisCLSDeliveryDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisCLSDeliveryDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyLoginWhiteCustomEDRRequest() (request *ModifyLoginWhiteCustomEDRRequest) {
     request = &ModifyLoginWhiteCustomEDRRequest{
         BaseRequest: &tchttp.BaseRequest{},

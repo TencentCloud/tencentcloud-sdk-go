@@ -10652,20 +10652,26 @@ func (r *GetDownloadFlowUrlResponse) FromJsonString(s string) error {
 }
 
 type HasAuthOrganization struct {
-	// 授权企业openid，
+	// <p>授权企业openid，</p>
 	OrganizationOpenId *string `json:"OrganizationOpenId,omitnil,omitempty" name:"OrganizationOpenId"`
 
-	// 授权企业名称	
+	// <p>授权企业名称</p>
 	OrganizationName *string `json:"OrganizationName,omitnil,omitempty" name:"OrganizationName"`
 
-	// 被授权企业openid，
+	// <p>被授权企业openid，</p>
 	AuthorizedOrganizationOpenId *string `json:"AuthorizedOrganizationOpenId,omitnil,omitempty" name:"AuthorizedOrganizationOpenId"`
 
-	// 被授权企业名称	
+	// <p>被授权企业名称</p>
 	AuthorizedOrganizationName *string `json:"AuthorizedOrganizationName,omitnil,omitempty" name:"AuthorizedOrganizationName"`
 
-	// 授权时间，格式为时间戳，单位s	
+	// <p>授权时间，格式为时间戳，单位s</p>
 	AuthorizeTime *int64 `json:"AuthorizeTime,omitnil,omitempty" name:"AuthorizeTime"`
+
+	// <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+	SealIds []*string `json:"SealIds,omitnil,omitempty" name:"SealIds"`
+
+	// <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+	SealTypes []*string `json:"SealTypes,omitnil,omitempty" name:"SealTypes"`
 }
 
 type HasAuthUser struct {

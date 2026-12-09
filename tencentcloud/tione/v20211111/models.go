@@ -20850,6 +20850,14 @@ type ResourcePermission struct {
 	DataSourceBrief *DataSourceBrief `json:"DataSourceBrief,omitnil,omitempty" name:"DataSourceBrief"`
 }
 
+type ResourceReservationConfig struct {
+	// <p>是否开启重启保留资源</p><p>默认值：false</p><p>开启后，任务自动重启时会为新任务保留原任务占用的节点资源，保留时长由 ReserveDurationInHours 指定；新任务开始调度后自动释放。</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>重启保留资源的保留时长</p><p>取值范围：[1, 9999]</p><p>单位：小时</p><p>仅在 Enable 为 true 时生效；Enable 为 true 时该值必须大于 0。</p>
+	ReserveDurationInHours *uint64 `json:"ReserveDurationInHours,omitnil,omitempty" name:"ReserveDurationInHours"`
+}
+
 type ResourceSpec struct {
 	// 规格简称
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -20970,6 +20978,18 @@ type SchedulePolicy struct {
 	// <p>异常重启次数</p><p>取值范围：[0, 100]</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	BackOffLimit *int64 `json:"BackOffLimit,omitnil,omitempty" name:"BackOffLimit"`
+
+	// <p>是否支持跨资源组调度</p><p>默认值：false</p><p>开启后，任务调度策略中会带上跨资源组调度标记</p>
+	CrossResourceGroupScheduling *bool `json:"CrossResourceGroupScheduling,omitnil,omitempty" name:"CrossResourceGroupScheduling"`
+
+	// <p>是否关闭任务失败作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示关闭任务失败触发，false 表示开启（默认，任务失败即重启）。</li><li>本字段单独为 true 不会关闭重启，仍为任务失败即重启。</li><li>只有与 CheckNodeFailureAsRestartTrigger 同时为 true，才改为节点故障触发（判定规则见该字段）。</li></ul>
+	DisableTaskFailureAsRestartTrigger *bool `json:"DisableTaskFailureAsRestartTrigger,omitnil,omitempty" name:"DisableTaskFailureAsRestartTrigger"`
+
+	// <p>是否开启节点故障作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示开启节点故障触发，false 表示关闭（默认）。</li><li>生效条件：需与 DisableTaskFailureAsRestartTrigger 同时为 true。</li><li>生效后行为：任务失败后先确认节点故障，确认后才重启，超时未确认则不重启。</li><li>未同时为 true 时（含本字段单独为 true）：任务失败即重启。</li></ul>
+	CheckNodeFailureAsRestartTrigger *bool `json:"CheckNodeFailureAsRestartTrigger,omitnil,omitempty" name:"CheckNodeFailureAsRestartTrigger"`
+
+	// <p>重启保留资源配置</p>
+	ResourceReservationConfig *ResourceReservationConfig `json:"ResourceReservationConfig,omitnil,omitempty" name:"ResourceReservationConfig"`
 }
 
 type ScheduledAction struct {

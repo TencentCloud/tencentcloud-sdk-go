@@ -44,6 +44,15 @@ const (
 	// 引擎识别超时。
 	FAILEDOPERATION_ENGINERECOGNIZETIMEOUT = "FailedOperation.EngineRecognizeTimeout"
 
+	// 引擎调用超时，请重试
+	FAILEDOPERATION_ENGINEREQUESTTIMEOUT = "FailedOperation.EngineRequestTimeout"
+
+	// 服务内部异常或引擎上游错误，请稍后重试
+	FAILEDOPERATION_ENGINESERVERERROR = "FailedOperation.EngineServerError"
+
+	// 请求触发限流（并发配额用尽或上游限流），请稍后重试
+	FAILEDOPERATION_ENGINESERVERLIMITEXCEEDED = "FailedOperation.EngineServerLimitExceeded"
+
 	// 字段值不符合预期
 	FAILEDOPERATION_FIELDEXCEPTION = "FailedOperation.FieldException"
 
@@ -137,8 +146,20 @@ const (
 	// PDF解析失败。
 	FAILEDOPERATION_PDFPARSEFAILED = "FailedOperation.PDFParseFailed"
 
+	// 资源包余量已用尽，请充值或开启后付费
+	FAILEDOPERATION_RESOURCEPACKEXHAUSTED = "FailedOperation.ResourcePackExhausted"
+
 	// 结果解析失败
 	FAILEDOPERATION_RESPONSEPARSEFAILED = "FailedOperation.ResponseParseFailed"
+
+	// 当前账号未开通 OCR 服务，请前往控制台开通
+	FAILEDOPERATION_SERVICENOTACTIVATED = "FailedOperation.ServiceNotActivated"
+
+	// 服务已停用（用户主动停服或账号被加入黑名单）
+	FAILEDOPERATION_SERVICESTOP = "FailedOperation.ServiceStop"
+
+	// 账号欠费，OCR 服务已停用，请充值后重试
+	FAILEDOPERATION_SERVICESTOPARREARS = "FailedOperation.ServiceStopArrears"
 
 	// 未知错误。
 	FAILEDOPERATION_UNKNOWERROR = "FailedOperation.UnKnowError"
@@ -161,8 +182,23 @@ const (
 	// 图片解码失败。
 	INVALIDPARAMETER_ENGINEIMAGEDECODEFAILED = "InvalidParameter.EngineImageDecodeFailed"
 
+	// 图片处理失败（大小超限、下载失败、解码失败或分辨率不符）
+	INVALIDPARAMETER_IMAGEPROCESSINGFAILUREERROR = "InvalidParameter.ImageProcessingFailureError"
+
+	// 参数取值错误。
+	INVALIDPARAMETERVALUE = "InvalidParameterValue"
+
+	// 图片 URL 非法或指向内网地址，无法访问
+	INVALIDPARAMETERVALUE_IMAGEREQUESTERROR = "InvalidParameterValue.ImageRequestError"
+
 	// 参数值错误。
 	INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUELIMIT = "InvalidParameterValue.InvalidParameterValueLimit"
+
+	// 模型参数非法，当前仅支持 youtu-vl-ocr
+	INVALIDPARAMETERVALUE_MODEL = "InvalidParameterValue.Model"
+
+	// 非 OCR 任务，请调整输入图像或 prompt
+	INVALIDPARAMETERVALUE_NOTOCRTASK = "InvalidParameterValue.NotOCRTask"
 
 	// 开票金额或校验码参数值错误。
 	INVALIDPARAMETERVALUE_PRICEORVERIFICATIONPARAMETERVALUELIMIT = "InvalidParameterValue.PriceOrVerificationParameterValueLimit"
@@ -175,6 +211,9 @@ const (
 
 	// 发票号码参数值错误。
 	INVALIDPARAMETERVALUE_TICKETSNPARAMETERVALUELIMIT = "InvalidParameterValue.TicketSnParameterValueLimit"
+
+	// 不支持的文件类型或 Base64 图片格式错误
+	INVALIDPARAMETERVALUE_UNSUPPORTEDFILETYPE = "InvalidParameterValue.UnsupportedFileType"
 
 	// 文件内容太大。
 	LIMITEXCEEDED_TOOLARGEFILEERROR = "LimitExceeded.TooLargeFileError"

@@ -239,6 +239,9 @@ const (
 	// 当前byok实例（serviceprovider）的状态不支持该操作。
 	UNSUPPORTEDOPERATION_SERVICEPROVIDERSTATUS = "UnsupportedOperation.ServiceProviderStatus"
 
+	// 未分组项的优先级请通过实例的 DefaultPriority 修改。
+	UNSUPPORTEDOPERATION_UNGROUPEDQOSPRIORITY = "UnsupportedOperation.UngroupedQosPriority"
+
 	// BYOK 的 VPC 和 CMR 实例的 VPC 不一致。
 	UNSUPPORTEDOPERATION_VPCMISMATCH = "UnsupportedOperation.VPCMismatch"
 )

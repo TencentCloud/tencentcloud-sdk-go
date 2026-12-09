@@ -200,6 +200,9 @@ const (
 	// Uin 未配置，不接受其分配请求
 	INVALIDPARAMETER_CUSTOMERNOTCONFIGURED = "InvalidParameter.CustomerNotConfigured"
 
+	// InvalidParameter.EmailOrPhoneInvalid
+	INVALIDPARAMETER_EMAILORPHONEINVALID = "InvalidParameter.EmailOrPhoneInvalid"
+
 	// 环境ID非法。
 	INVALIDPARAMETER_ENVID = "InvalidParameter.EnvId"
 
@@ -218,11 +221,20 @@ const (
 	// 必填参数缺失
 	INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 
+	// InvalidParameter.PasswordNotValid
+	INVALIDPARAMETER_PASSWORDNOTVALID = "InvalidParameter.PasswordNotValid"
+
 	// 对应资源不存在。
 	INVALIDPARAMETER_RESOURCENOTEXISTS = "InvalidParameter.ResourceNotExists"
 
+	// 非法参数，资源不存在
+	INVALIDPARAMETER_RESOURCENOTFOUND = "InvalidParameter.ResourceNotFound"
+
 	// 服务不存在。
 	INVALIDPARAMETER_SERVICENOTEXIST = "InvalidParameter.ServiceNotExist"
+
+	// InvalidParameter.UserAlreadyExists
+	INVALIDPARAMETER_USERALREADYEXISTS = "InvalidParameter.UserAlreadyExists"
 
 	// VPC 白名单不合法：Action/UniqVpcId/Region 非法、条数超限、非 vpc 来源携带白名单
 	INVALIDPARAMETER_VPCWHITELIST = "InvalidParameter.VPCWhiteList"
@@ -293,6 +305,9 @@ const (
 	// 操作被拒绝。
 	OPERATIONDENIED = "OperationDenied"
 
+	// OperationDenied.CustomProviderQuotaExceeded
+	OPERATIONDENIED_CUSTOMPROVIDERQUOTAEXCEEDED = "OperationDenied.CustomProviderQuotaExceeded"
+
 	// 免费套餐拒绝此操作
 	OPERATIONDENIED_FREEPACKAGEDENIED = "OperationDenied.FreePackageDenied"
 
@@ -316,6 +331,9 @@ const (
 
 	// 操作失败：资源被冻结。
 	OPERATIONDENIED_RESOURCEFROZEN = "OperationDenied.ResourceFrozen"
+
+	// OperationDenied.SignupDisabled
+	OPERATIONDENIED_SIGNUPDISABLED = "OperationDenied.SignupDisabled"
 
 	// 资源被占用。
 	RESOURCEINUSE = "ResourceInUse"
@@ -355,6 +373,9 @@ const (
 
 	// 连接器未找到,请创建连接器或检查连接器参数是否正确
 	RESOURCENOTFOUND_CONNECTOR = "ResourceNotFound.Connector"
+
+	// ResourceNotFound.CustomProviderNotExists
+	RESOURCENOTFOUND_CUSTOMPROVIDERNOTEXISTS = "ResourceNotFound.CustomProviderNotExists"
 
 	// 环境不存在，未找到记录
 	RESOURCENOTFOUND_ENVNOTEXIST = "ResourceNotFound.EnvNotExist"

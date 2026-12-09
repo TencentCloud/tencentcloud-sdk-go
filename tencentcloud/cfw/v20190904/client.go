@@ -3611,6 +3611,7 @@ func NewDescribeCfwLogsResponse() (response *DescribeCfwLogsResponse) {
 //  FAILEDOPERATION_RESPONSETOOLARGE = "FailedOperation.ResponseTooLarge"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) DescribeCfwLogs(request *DescribeCfwLogsRequest) (response *DescribeCfwLogsResponse, err error) {
     return c.DescribeCfwLogsWithContext(context.Background(), request)
 }
@@ -3622,6 +3623,7 @@ func (c *Client) DescribeCfwLogs(request *DescribeCfwLogsRequest) (response *Des
 //  FAILEDOPERATION_RESPONSETOOLARGE = "FailedOperation.ResponseTooLarge"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) DescribeCfwLogsWithContext(ctx context.Context, request *DescribeCfwLogsRequest) (response *DescribeCfwLogsResponse, err error) {
     if request == nil {
         request = NewDescribeCfwLogsRequest()

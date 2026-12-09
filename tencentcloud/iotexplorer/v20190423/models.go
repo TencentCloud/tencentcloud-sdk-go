@@ -24515,6 +24515,12 @@ type VodCloudStorageEvent struct {
 
 	// <p>是否为图片事件</p><p>枚举值：</p><ul><li>true： 图片事件</li><li>false： 视频事件</li></ul>
 	IsStaticEvent *bool `json:"IsStaticEvent,omitnil,omitempty" name:"IsStaticEvent"`
+
+	// <p>事件自定义参数</p>
+	Data *string `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// <p>事件录像上传状态，Finished: 全部上传成功 Partial: 部分上传成功 Failed: 上传失败</p>
+	UploadStatus *string `json:"UploadStatus,omitnil,omitempty" name:"UploadStatus"`
 }
 
 type WXDeviceInfo struct {

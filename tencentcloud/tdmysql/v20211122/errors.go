@@ -113,6 +113,9 @@ const (
 	// 修改备份策略失败
 	FAILEDOPERATION_MODIFYPOLICYERR = "FailedOperation.ModifyPolicyErr"
 
+	// 修改SSL失败
+	FAILEDOPERATION_MODIFYSSLCERTERROR = "FailedOperation.ModifySSLCertError"
+
 	// oss查询参数错误。
 	FAILEDOPERATION_OSSGETVARIABLESERROR = "FailedOperation.OssGetVariablesError"
 
@@ -217,6 +220,12 @@ const (
 
 	// 获取网络信息错误
 	INVALIDPARAMETER_GETNETWORKINFOERROR = "InvalidParameter.GetNetworkInfoError"
+
+	// ip不在所选子网内
+	INVALIDPARAMETER_IPNOTINSUBNETERROR = "InvalidParameter.IPNotInSubnetError"
+
+	// 不合法的备份周期
+	INVALIDPARAMETER_ILLEGALBACKUPPERIODERR = "InvalidParameter.IllegalBackupPeriodErr"
 
 	// 备份策略参数不合法
 	INVALIDPARAMETER_ILLEGALBACKUPPOLICYPARAMSERR = "InvalidParameter.IllegalBackupPolicyParamsErr"

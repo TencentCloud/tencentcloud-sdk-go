@@ -2119,6 +2119,7 @@ func NewCreateUserGroupResponse() (response *CreateUserGroupResponse) {
 //
 // 可能返回的错误码:
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
 //  RESOURCENOTFOUND_PROMPT = "ResourceNotFound.Prompt"
 //  RESOURCENOTFOUND_PROMPTVERSION = "ResourceNotFound.PromptVersion"
 func (c *Client) CreateUserGroup(request *CreateUserGroupRequest) (response *CreateUserGroupResponse, err error) {
@@ -2130,6 +2131,7 @@ func (c *Client) CreateUserGroup(request *CreateUserGroupRequest) (response *Cre
 //
 // 可能返回的错误码:
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
 //  RESOURCENOTFOUND_PROMPT = "ResourceNotFound.Prompt"
 //  RESOURCENOTFOUND_PROMPTVERSION = "ResourceNotFound.PromptVersion"
 func (c *Client) CreateUserGroupWithContext(ctx context.Context, request *CreateUserGroupRequest) (response *CreateUserGroupResponse, err error) {
@@ -2173,6 +2175,7 @@ func NewDeleteBudgetsResponse() (response *DeleteBudgetsResponse) {
 //
 // 可能返回的错误码:
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
 //  RESOURCENOTFOUND_PROMPT = "ResourceNotFound.Prompt"
 //  RESOURCENOTFOUND_PROMPTVERSION = "ResourceNotFound.PromptVersion"
 func (c *Client) DeleteBudgets(request *DeleteBudgetsRequest) (response *DeleteBudgetsResponse, err error) {
@@ -2184,6 +2187,7 @@ func (c *Client) DeleteBudgets(request *DeleteBudgetsRequest) (response *DeleteB
 //
 // 可能返回的错误码:
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
 //  RESOURCENOTFOUND_PROMPT = "ResourceNotFound.Prompt"
 //  RESOURCENOTFOUND_PROMPTVERSION = "ResourceNotFound.PromptVersion"
 func (c *Client) DeleteBudgetsWithContext(ctx context.Context, request *DeleteBudgetsRequest) (response *DeleteBudgetsResponse, err error) {
@@ -2227,6 +2231,7 @@ func NewDeleteIntentRouterResponse() (response *DeleteIntentRouterResponse) {
 //
 // 可能返回的错误码:
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
 //  RESOURCENOTFOUND_PROMPT = "ResourceNotFound.Prompt"
 //  RESOURCENOTFOUND_PROMPTVERSION = "ResourceNotFound.PromptVersion"
 func (c *Client) DeleteIntentRouter(request *DeleteIntentRouterRequest) (response *DeleteIntentRouterResponse, err error) {
@@ -2238,6 +2243,7 @@ func (c *Client) DeleteIntentRouter(request *DeleteIntentRouterRequest) (respons
 //
 // 可能返回的错误码:
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
 //  RESOURCENOTFOUND_PROMPT = "ResourceNotFound.Prompt"
 //  RESOURCENOTFOUND_PROMPTVERSION = "ResourceNotFound.PromptVersion"
 func (c *Client) DeleteIntentRouterWithContext(ctx context.Context, request *DeleteIntentRouterRequest) (response *DeleteIntentRouterResponse, err error) {
@@ -2281,6 +2287,7 @@ func NewDeleteKeysResponse() (response *DeleteKeysResponse) {
 //
 // 可能返回的错误码:
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
 //  RESOURCENOTFOUND_PROMPT = "ResourceNotFound.Prompt"
 //  RESOURCENOTFOUND_PROMPTVERSION = "ResourceNotFound.PromptVersion"
 func (c *Client) DeleteKeys(request *DeleteKeysRequest) (response *DeleteKeysResponse, err error) {
@@ -2292,6 +2299,7 @@ func (c *Client) DeleteKeys(request *DeleteKeysRequest) (response *DeleteKeysRes
 //
 // 可能返回的错误码:
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
 //  RESOURCENOTFOUND_PROMPT = "ResourceNotFound.Prompt"
 //  RESOURCENOTFOUND_PROMPTVERSION = "ResourceNotFound.PromptVersion"
 func (c *Client) DeleteKeysWithContext(ctx context.Context, request *DeleteKeysRequest) (response *DeleteKeysResponse, err error) {
@@ -9348,15 +9356,8 @@ func NewModifyUserGroupAttributesResponse() (response *ModifyUserGroupAttributes
 // 修改用户组的名称、模型白名单或关联预算。仅修改传入的字段；其中数组类字段（Models）传入即整体覆盖。BudgetId 传入即关联/替换该组预算（不支持解绑，解绑用 DisassociateBudget）。修改为异步操作，可凭返回的 RequestId 调用 DescribeAsyncJobs 查询进度。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_RESOURCEINOPERATING = "FailedOperation.ResourceInOperating"
-//  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_FORMATERROR = "InvalidParameter.FormatError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_DUPLICATE = "InvalidParameterValue.Duplicate"
-//  INVALIDPARAMETERVALUE_LENGTH = "InvalidParameterValue.Length"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
+//  UNSUPPORTEDOPERATION_UNGROUPEDQOSPRIORITY = "UnsupportedOperation.UngroupedQosPriority"
 func (c *Client) ModifyUserGroupAttributes(request *ModifyUserGroupAttributesRequest) (response *ModifyUserGroupAttributesResponse, err error) {
     return c.ModifyUserGroupAttributesWithContext(context.Background(), request)
 }
@@ -9365,15 +9366,8 @@ func (c *Client) ModifyUserGroupAttributes(request *ModifyUserGroupAttributesReq
 // 修改用户组的名称、模型白名单或关联预算。仅修改传入的字段；其中数组类字段（Models）传入即整体覆盖。BudgetId 传入即关联/替换该组预算（不支持解绑，解绑用 DisassociateBudget）。修改为异步操作，可凭返回的 RequestId 调用 DescribeAsyncJobs 查询进度。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_RESOURCEINOPERATING = "FailedOperation.ResourceInOperating"
-//  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_FORMATERROR = "InvalidParameter.FormatError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_DUPLICATE = "InvalidParameterValue.Duplicate"
-//  INVALIDPARAMETERVALUE_LENGTH = "InvalidParameterValue.Length"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  INVALIDPARAMETER_QOSPRIORITY = "InvalidParameter.QosPriority"
+//  UNSUPPORTEDOPERATION_UNGROUPEDQOSPRIORITY = "UnsupportedOperation.UngroupedQosPriority"
 func (c *Client) ModifyUserGroupAttributesWithContext(ctx context.Context, request *ModifyUserGroupAttributesRequest) (response *ModifyUserGroupAttributesResponse, err error) {
     if request == nil {
         request = NewModifyUserGroupAttributesRequest()

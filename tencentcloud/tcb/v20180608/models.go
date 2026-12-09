@@ -434,6 +434,173 @@ func (r *AssumeRoleForAllocatedEnvResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type AuthConfig struct {
+	// <p>启用自定义OAuth Provider</p>
+	CustomOauthEnabled *bool `json:"CustomOauthEnabled,omitnil,omitempty" name:"CustomOauthEnabled"`
+
+	// <p>关闭注册</p>
+	DisableSignup *bool `json:"DisableSignup,omitnil,omitempty" name:"DisableSignup"`
+
+	// <p>允许匿名用户</p>
+	ExternalAnonymousUsersEnabled *bool `json:"ExternalAnonymousUsersEnabled,omitnil,omitempty" name:"ExternalAnonymousUsersEnabled"`
+
+	// <p>Apple 附加client id。<br>在主 Client ID 之外，追加该 provider 可接受的其他 Client ID，用于 id_token 的 aud 校验白名单。仅 grant_type=id_token 登录（原生 SDK 登录）；授权码流程只用主 Client ID。<br>使用场景：<br>Apple 的 Web 登录用 Services ID，iOS/macOS 原生「Sign in with Apple」用 App Bundle ID，两者 ID 不同，都需被接受。</p>
+	ExternalAppleAdditionalClientIds *string `json:"ExternalAppleAdditionalClientIds,omitnil,omitempty" name:"ExternalAppleAdditionalClientIds"`
+
+	// <p>apple OAuth client id</p>
+	ExternalAppleClientId *string `json:"ExternalAppleClientId,omitnil,omitempty" name:"ExternalAppleClientId"`
+
+	// <p>apple 启用开关</p>
+	ExternalAppleEnabled *bool `json:"ExternalAppleEnabled,omitnil,omitempty" name:"ExternalAppleEnabled"`
+
+	// <p>apple OAuth client secret(敏感)</p>
+	ExternalAppleSecret *string `json:"ExternalAppleSecret,omitnil,omitempty" name:"ExternalAppleSecret"`
+
+	// <p>启用邮箱登录</p>
+	ExternalEmailEnabled *bool `json:"ExternalEmailEnabled,omitnil,omitempty" name:"ExternalEmailEnabled"`
+
+	// <p>启用邮箱MagicLink</p>
+	ExternalEmailMagicLinkEnabled *bool `json:"ExternalEmailMagicLinkEnabled,omitnil,omitempty" name:"ExternalEmailMagicLinkEnabled"`
+
+	// <p>启用手机号登录</p>
+	ExternalPhoneEnabled *bool `json:"ExternalPhoneEnabled,omitnil,omitempty" name:"ExternalPhoneEnabled"`
+
+	// <p>允许未验证邮箱登录</p>
+	MailerAllowUnverifiedEmailSignIns *bool `json:"MailerAllowUnverifiedEmailSignIns,omitnil,omitempty" name:"MailerAllowUnverifiedEmailSignIns"`
+
+	// <p>免邮箱验证</p>
+	MailerAUTOCONFIRM *bool `json:"MailerAUTOCONFIRM,omitnil,omitempty" name:"MailerAUTOCONFIRM"`
+
+	// <p>邮件OTP过期(秒)</p>
+	MailerOtpExp *int64 `json:"MailerOtpExp,omitnil,omitempty" name:"MailerOtpExp"`
+
+	// <p>邮件OTP长度</p>
+	MailerOtpLength *int64 `json:"MailerOtpLength,omitnil,omitempty" name:"MailerOtpLength"`
+
+	// <p>安全邮箱变更</p>
+	MailerSecureEmailChangeEnabled *bool `json:"MailerSecureEmailChangeEnabled,omitnil,omitempty" name:"MailerSecureEmailChangeEnabled"`
+
+	// <p>匿名用户请求上限</p>
+	RateLimitAnonymousUsers *int64 `json:"RateLimitAnonymousUsers,omitnil,omitempty" name:"RateLimitAnonymousUsers"`
+
+	// <p>每小时发信上限</p>
+	RateLimitEmailSent *int64 `json:"RateLimitEmailSent,omitnil,omitempty" name:"RateLimitEmailSent"`
+
+	// <p>每小时OTP上限</p>
+	RateLimitOtp *int64 `json:"RateLimitOtp,omitnil,omitempty" name:"RateLimitOtp"`
+
+	// <p>每小时发短信上限</p>
+	RateLimitSmsSent *int64 `json:"RateLimitSmsSent,omitnil,omitempty" name:"RateLimitSmsSent"`
+
+	// <p>5分钟token refresh上限</p>
+	RateLimitTokenRefresh *int64 `json:"RateLimitTokenRefresh,omitnil,omitempty" name:"RateLimitTokenRefresh"`
+
+	// <p>5分钟verify上限</p>
+	RateLimitVerify *int64 `json:"RateLimitVerify,omitnil,omitempty" name:"RateLimitVerify"`
+
+	// <p>是否免短信验证直接确认手机号</p>
+	SmsAUTOCONFIRM *bool `json:"SmsAUTOCONFIRM,omitnil,omitempty" name:"SmsAUTOCONFIRM"`
+
+	// <p>短信OTP过期时间(秒)</p>
+	SmsOtpExp *int64 `json:"SmsOtpExp,omitnil,omitempty" name:"SmsOtpExp"`
+
+	// <p>短信OTP长度</p>
+	SmsOtpLength *int64 `json:"SmsOtpLength,omitnil,omitempty" name:"SmsOtpLength"`
+
+	// <p>短信服务商(twilio/messagebird/textlocal/vonage等)</p>
+	SmsProvider *string `json:"SmsProvider,omitnil,omitempty" name:"SmsProvider"`
+
+	// <p>测试用固定OTP(手机号:验证码,多个逗号分隔)</p>
+	SmsTestOtp *string `json:"SmsTestOtp,omitnil,omitempty" name:"SmsTestOtp"`
+
+	// <p>SMTP管理员邮箱</p>
+	SmtpAdminEmail *string `json:"SmtpAdminEmail,omitnil,omitempty" name:"SmtpAdminEmail"`
+
+	// <p>自定义SMTP头(JSON)</p>
+	SmtpHeaders *string `json:"SmtpHeaders,omitnil,omitempty" name:"SmtpHeaders"`
+
+	// <p>SMTP主机</p>
+	SmtpHost *string `json:"SmtpHost,omitnil,omitempty" name:"SmtpHost"`
+
+	// <p>SMTP日志</p>
+	SmtpLoggingEnabled *bool `json:"SmtpLoggingEnabled,omitnil,omitempty" name:"SmtpLoggingEnabled"`
+
+	// <p>最短发信间隔(秒)</p>
+	SmtpMaxFrequency *int64 `json:"SmtpMaxFrequency,omitnil,omitempty" name:"SmtpMaxFrequency"`
+
+	// <p>SMTP密码(敏感)</p>
+	SmtpPass *string `json:"SmtpPass,omitnil,omitempty" name:"SmtpPass"`
+
+	// <p>SMTP端口</p>
+	SmtpPort *int64 `json:"SmtpPort,omitnil,omitempty" name:"SmtpPort"`
+
+	// <p>发件人名称</p>
+	SmtpSenderName *string `json:"SmtpSenderName,omitnil,omitempty" name:"SmtpSenderName"`
+
+	// <p>SMTP用户</p>
+	SmtpUser *string `json:"SmtpUser,omitnil,omitempty" name:"SmtpUser"`
+
+	// <p>重定向白名单(CSV)</p>
+	UriAllowList *string `json:"UriAllowList,omitnil,omitempty" name:"UriAllowList"`
+
+	// <p>更新时需要输入当前密码</p>
+	SecurityUpdatePwdCurrentPwd *bool `json:"SecurityUpdatePwdCurrentPwd,omitnil,omitempty" name:"SecurityUpdatePwdCurrentPwd"`
+
+	// <p>允许没有电子邮件地址的用户使用</p>
+	ExternalAppleEmailOptional *bool `json:"ExternalAppleEmailOptional,omitnil,omitempty" name:"ExternalAppleEmailOptional"`
+
+	// <p>测试OTP有效期截止时间</p>
+	SmsTestOtpValidUntil *string `json:"SmsTestOtpValidUntil,omitnil,omitempty" name:"SmsTestOtpValidUntil"`
+
+	// <p>BYO短信授权方式(secret_key=自填密钥,默认;assume_role=CAM策略授权,仅腾讯云,发送时按envID取STS临时凭证,无需托管密钥)</p>
+	SmsBYOAuthType *string `json:"SmsBYOAuthType,omitnil,omitempty" name:"SmsBYOAuthType"`
+
+	// <p>BYO短信 SecretId(阿里云为AccessKey ID;auth_type=secret_key时必填,明文存储可回显)</p>
+	SmsBYOSecretId *string `json:"SmsBYOSecretId,omitnil,omitempty" name:"SmsBYOSecretId"`
+
+	// <p>BYO短信 SecretKey(阿里云为AccessKey Secret;敏感,加密落库,回读掩码)</p>
+	SmsBYOSecretKey *string `json:"SmsBYOSecretKey,omitnil,omitempty" name:"SmsBYOSecretKey"`
+
+	// <p>BYO短信凭据keyID(凭据管理服务托管密钥的引用,与自填密钥二选一)</p>
+	SmsBYOCredentialKeyId *string `json:"SmsBYOCredentialKeyId,omitnil,omitempty" name:"SmsBYOCredentialKeyId"`
+
+	// <p>腾讯云短信 SDK AppId(仅腾讯云;阿里云无需填写)</p>
+	SmsBYOSdkAppId *string `json:"SmsBYOSdkAppId,omitnil,omitempty" name:"SmsBYOSdkAppId"`
+
+	// <p>短信签名(腾讯云/阿里云通用)</p>
+	SmsBYOSignName *string `json:"SmsBYOSignName,omitnil,omitempty" name:"SmsBYOSignName"`
+
+	// <p>短信模板ID(阿里云填模板CODE;模板变量固定为${code})</p>
+	SmsBYOTemplateId *string `json:"SmsBYOTemplateId,omitnil,omitempty" name:"SmsBYOTemplateId"`
+
+	// <p>短信SenderId(可选,仅腾讯云国际/港澳台短信,国内必须为空)</p>
+	SmsBYOSenderId *string `json:"SmsBYOSenderId,omitnil,omitempty" name:"SmsBYOSenderId"`
+
+	// <p>当短信自定义模板含多个占位符时，平台只负责生成验证码值，其余占位符由调用方在此提供。  无需提供验证码对应的占位的值，验证码由云开发平台侧生成。 如果是命名占位的服务商的短信模板，这里的参数按照需要对应的占位的key和value，会按照对应的key和value在发送短信时，填充到模板中。 如果是序号占位的服务商的短信模板，这里的参数不需要key, 只需要填写对应的value, 会按照填写的顺序依次填充到模板中。</p><p>参数格式：必须是json类型的字符串</p>
+	SmsBYOTemplateExtendParam *string `json:"SmsBYOTemplateExtendParam,omitnil,omitempty" name:"SmsBYOTemplateExtendParam"`
+
+	// <p>短信验证码发送通道类型。</p><p>枚举值：</p><ul><li>template： 自定义短信模板配置，需要配置对应的短信服务商使用<br>腾讯云 · 凭据管理服务托管（keyID(云开发平台-扩展功能-授权管理界面获取， 如果不填会默认创建一个key) + ak/sk）<br>&quot;Config&quot;: {<br>  &quot;SmsBYOType&quot;: &quot;template&quot;,<br>  &quot;SmsProvider&quot;: &quot;tencent&quot;,<br>  &quot;SmsBYOAuthType&quot;: &quot;secret_key&quot;,<br>  &quot;SmsBYOSdkAppId&quot;: &quot;1400000000&quot;,<br>  &quot;SmsBYOSignName&quot;: &quot;签名&quot;,<br>  &quot;SmsBYOTemplateId&quot;: &quot;123456&quot;,<br>  &quot;SmsBYOCredentialKeyId&quot;: &quot;smsLoginKey_tencent_cn&quot;,<br>  &quot;SmsBYOSecretId&quot;: &quot;AKID-xxx&quot;,<br>  &quot;SmsBYOSecretKey&quot;: &quot;sk-xxx&quot;<br>}<br>腾讯云 · CAM 策略授权（仅限同一个uin账号下）<br>&quot;Config&quot;: {<br>  &quot;SmsBYOType&quot;: &quot;template&quot;,<br>  &quot;SmsProvider&quot;: &quot;tencent&quot;,<br>  &quot;SmsBYOAuthType&quot;: &quot;assume_role&quot;,<br>  &quot;SmsBYOSdkAppId&quot;: &quot;1400000000&quot;,<br>  &quot;SmsBYOSignName&quot;: &quot;签名&quot;,<br>  &quot;SmsBYOTemplateId&quot;: &quot;123456&quot;<br>}</li><li>function： 使用云函数作为短信发送通道，需配合 CloudFunction 参数使用</li></ul>
+	SmsBYOType *string `json:"SmsBYOType,omitnil,omitempty" name:"SmsBYOType"`
+
+	// <p>发送验证码的云函数名，当前仅支持 SendVerificationCode。</p><p>函数入参：</p><ul><li>Mobile：字符串（手机号，连续 E.164 格式，如 +8613800000000）</li><li>VerificationCode：字符串（验证码，如 123456）</li></ul><p>函数返回值：</p><ul><li>ErrorCode：int（0 表示成功，非 0 表示失败）</li><li>ErrorMessage：字符串（ErrorCode 非 0 时返回错误信息）</li></ul>
+	SmsBYOFunctionName *string `json:"SmsBYOFunctionName,omitnil,omitempty" name:"SmsBYOFunctionName"`
+
+	// <p>Google 登录总开关。默认 false。关闭后 /authorize?provider=google 与 signInWithIdToken（google issuer）均不可用</p>
+	ExternalGoogleEnabled *bool `json:"ExternalGoogleEnabled,omitnil,omitempty" name:"ExternalGoogleEnabled"`
+
+	// <p>Google Cloud Console 创建的 OAuth Client ID（通常是 xxx.apps.googleusercontent.com）。</p>
+	ExternalGoogleClientId *string `json:"ExternalGoogleClientId,omitnil,omitempty" name:"ExternalGoogleClientId"`
+
+	// <p>Google Client Id对应的Client Secret（GOCSPX- 前缀）。</p>
+	ExternalGoogleSecret *string `json:"ExternalGoogleSecret,omitnil,omitempty" name:"ExternalGoogleSecret"`
+
+	// <p>Google附加的Client ID。<br>在主 Client ID 之外，追加该 provider 可接受的其他 Client ID，用于 id_token 的 aud 校验白名单。仅 grant_type=id_token 登录（原生 SDK 登录）；授权码流程只用主 Client ID。<br>使用场景：<br>Web / iOS / Android 在 Google Cloud Console 是三个独立 OAuth Client，client_id 各不相同。原生端用 Google SDK 登录拿到的 id_token，其 aud 是平台自己的 client_id，不是 Web 端的。不配则报 Unacceptable audience in id_token。</p>
+	ExternalGoogleAdditionalClientIds *string `json:"ExternalGoogleAdditionalClientIds,omitnil,omitempty" name:"ExternalGoogleAdditionalClientIds"`
+
+	// <p>Google跳过 OIDC id_token 的 nonce 校验。默认 false。仅当第三方端自身不回传 nonce 时才开，开启会削弱重放防护，生产不建议</p>
+	ExternalGoogleSkipNonceCheck *bool `json:"ExternalGoogleSkipNonceCheck,omitnil,omitempty" name:"ExternalGoogleSkipNonceCheck"`
+}
+
 type AuthDomain struct {
 	// 域名ID
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
@@ -456,6 +623,76 @@ type AuthDomain struct {
 
 	// 更新时间
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
+type AuthIdentity struct {
+	// <p>identity 记录自身的唯一 Id</p>
+	IdentityId *string `json:"IdentityId,omitnil,omitempty" name:"IdentityId"`
+
+	// <p>Identity ID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>用户UUID</p>
+	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
+
+	// <p>提供商</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>Identity数据。因云API不支持对象类型，返回为 JSON 字符串</p>
+	IdentityData *string `json:"IdentityData,omitnil,omitempty" name:"IdentityData"`
+
+	// <p>邮箱</p>
+	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
+
+	// <p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	LastSignInAt *string `json:"LastSignInAt,omitnil,omitempty" name:"LastSignInAt"`
+
+	// <p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
+
+	// <p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
+}
+
+type AuthUser struct {
+	// <p>用户UUID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>AUD</p>
+	AUD *string `json:"AUD,omitnil,omitempty" name:"AUD"`
+
+	// <p>角色，默认authenticated</p>
+	Role *string `json:"Role,omitnil,omitempty" name:"Role"`
+
+	// <p>邮箱</p>
+	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
+
+	// <p>邮箱确认时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	EmailConfirmedAt *string `json:"EmailConfirmedAt,omitnil,omitempty" name:"EmailConfirmedAt"`
+
+	// <p>手机号</p>
+	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
+
+	// <p>手机确认时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	PhoneConfirmedAt *string `json:"PhoneConfirmedAt,omitnil,omitempty" name:"PhoneConfirmedAt"`
+
+	// <p>用户首次确认时间</p>
+	ConfirmedAt *string `json:"ConfirmedAt,omitnil,omitempty" name:"ConfirmedAt"`
+
+	// <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
+	AppMetadata *string `json:"AppMetadata,omitnil,omitempty" name:"AppMetadata"`
+
+	// <p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
+	UserMetadata *string `json:"UserMetadata,omitnil,omitempty" name:"UserMetadata"`
+
+	// <p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
+
+	// <p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
+
+	// <p>用户的身份（登录方式）列表，一个用户可绑定多个 identity。</p>
+	Identities []*AuthIdentity `json:"Identities,omitnil,omitempty" name:"Identities"`
 }
 
 type BaasPackageInfo struct {
@@ -1287,6 +1524,112 @@ func (r *CreateAuthDomainResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateAuthUserRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>邮箱。Email/Phone 至少填一个。最大 320 字符。</p>
+	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
+
+	// <p>手机号。Email/Phone 至少填一个。最大 32 字符。</p>
+	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
+
+	// <p>密码(不传即不设置；显式传空串=设置空密码)。最大 128 字符。</p>
+	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
+
+	// <p>免验证直接标记邮箱已确认</p>
+	EmailConfirm *bool `json:"EmailConfirm,omitnil,omitempty" name:"EmailConfirm"`
+
+	// <p>免验证直接标记手机已确认</p>
+	PhoneConfirm *bool `json:"PhoneConfirm,omitnil,omitempty" name:"PhoneConfirm"`
+
+	// <p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
+	UserMetadata *string `json:"UserMetadata,omitnil,omitempty" name:"UserMetadata"`
+
+	// <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
+	AppMetadata *string `json:"AppMetadata,omitnil,omitempty" name:"AppMetadata"`
+}
+
+type CreateAuthUserRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>邮箱。Email/Phone 至少填一个。最大 320 字符。</p>
+	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
+
+	// <p>手机号。Email/Phone 至少填一个。最大 32 字符。</p>
+	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
+
+	// <p>密码(不传即不设置；显式传空串=设置空密码)。最大 128 字符。</p>
+	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
+
+	// <p>免验证直接标记邮箱已确认</p>
+	EmailConfirm *bool `json:"EmailConfirm,omitnil,omitempty" name:"EmailConfirm"`
+
+	// <p>免验证直接标记手机已确认</p>
+	PhoneConfirm *bool `json:"PhoneConfirm,omitnil,omitempty" name:"PhoneConfirm"`
+
+	// <p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
+	UserMetadata *string `json:"UserMetadata,omitnil,omitempty" name:"UserMetadata"`
+
+	// <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
+	AppMetadata *string `json:"AppMetadata,omitnil,omitempty" name:"AppMetadata"`
+}
+
+func (r *CreateAuthUserRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAuthUserRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "Email")
+	delete(f, "Phone")
+	delete(f, "Password")
+	delete(f, "EmailConfirm")
+	delete(f, "PhoneConfirm")
+	delete(f, "UserMetadata")
+	delete(f, "AppMetadata")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAuthUserRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAuthUserResponseParams struct {
+	// <p>创建后的用户对象</p>
+	User *AuthUser `json:"User,omitnil,omitempty" name:"User"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateAuthUserResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateAuthUserResponseParams `json:"Response"`
+}
+
+func (r *CreateAuthUserResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAuthUserResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateBillDealRequestParams struct {
 	// 当前下单的操作类型，可取[purchase,renew,modify]三种值，分别代表新购，续费，变配。
 	DealType *string `json:"DealType,omitnil,omitempty" name:"DealType"`
@@ -1674,6 +2017,224 @@ func (r *CreateCloudAppResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateCloudAppResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCustomAuthProviderRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>
+	ProviderType *string `json:"ProviderType,omitnil,omitempty" name:"ProviderType"`
+
+	// <p>Provider标识，oautha2或者oidc类型必须以custom:开头。最大 128 字符。<br>SAML 创建时建议始终传 Identifier，如果不传，删除SAML类型只能拿 Id（UUID）去删，如果SAMLIdentifier这样响应有、回传可删，形成闭环。</p>
+	Identifier *string `json:"Identifier,omitnil,omitempty" name:"Identifier"`
+
+	// <p>展示名。最大 128 字符。</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>OAuth client id</p>
+	ClientId *string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
+
+	// <p>OAuth client secret(明文传入，服务端加密落库；响应中永不出现)。最大 512 字符。</p>
+	ClientSecret *string `json:"ClientSecret,omitnil,omitempty" name:"ClientSecret"`
+
+	// <p>OIDC多audience。最多支持 100 个。</p>
+	AcceptableClientIds []*string `json:"AcceptableClientIds,omitnil,omitempty" name:"AcceptableClientIds"`
+
+	// <p>请求scope</p>
+	Scopes []*string `json:"Scopes,omitnil,omitempty" name:"Scopes"`
+
+	// <p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>
+	AttributeMapping *string `json:"AttributeMapping,omitnil,omitempty" name:"AttributeMapping"`
+
+	// <p>把指定 claim 透传进 JWT 的 custom_claims，供 RLS 策略使用</p>
+	CustomClaimsAllowList []*string `json:"CustomClaimsAllowList,omitnil,omitempty" name:"CustomClaimsAllowList"`
+
+	// <p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>
+	AuthorizationParams *string `json:"AuthorizationParams,omitnil,omitempty" name:"AuthorizationParams"`
+
+	// <p>启停开关</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>允许不返回email</p>
+	EmailOptional *bool `json:"EmailOptional,omitnil,omitempty" name:"EmailOptional"`
+
+	// <p>OIDC Issuer(仅oidc)。最大 512 字符。</p>
+	Issuer *string `json:"Issuer,omitnil,omitempty" name:"Issuer"`
+
+	// <p>OIDC Discovery URL(仅oidc)。最大 1024 字符。</p>
+	DiscoveryUrl *string `json:"DiscoveryUrl,omitnil,omitempty" name:"DiscoveryUrl"`
+
+	// <p>跳过nonce校验(仅oidc)</p>
+	SkipNonceCheck *bool `json:"SkipNonceCheck,omitnil,omitempty" name:"SkipNonceCheck"`
+
+	// <p>授权端点(仅oauth2)。最大 1024 字符。</p>
+	AuthorizationUrl *string `json:"AuthorizationUrl,omitnil,omitempty" name:"AuthorizationUrl"`
+
+	// <p>Token端点(仅oauth2)</p>
+	TokenUrl *string `json:"TokenUrl,omitnil,omitempty" name:"TokenUrl"`
+
+	// <p>用户信息查询端点</p>
+	UserInfoUrl *string `json:"UserInfoUrl,omitnil,omitempty" name:"UserInfoUrl"`
+
+	// <p>JWKS URI(仅oauth2)。最大 1024 字符。</p>
+	JwksUri *string `json:"JwksUri,omitnil,omitempty" name:"JwksUri"`
+
+	// <p>IdP 在内网/无发布地址，管理员从 IdP 控制台导出 XML 粘贴</p>
+	MetadataXml *string `json:"MetadataXml,omitnil,omitempty" name:"MetadataXml"`
+
+	// <p>IdP 有公网可达的元数据发布地址（Okta、Entra ID、Keycloak 都有），证书轮换时无需人工更新</p>
+	MetadataUrl *string `json:"MetadataUrl,omitnil,omitempty" name:"MetadataUrl"`
+
+	// <p>控制 SP 发起认证请求时 AuthnRequest.NameIDPolicy.Format 的值，即「要求 IdP 用什么形式标识用户」。影响登录后拿到的用户 ID 形态。</p><p>枚举值：</p><ul><li>不传： 用户ID以SP 元数据声明 persistent，大多数 IdP，可以获取到稳定不透明 ID（如 UUID）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress： 用户 ID 即邮箱（会转小写，同时回填 email），IdP 用邮箱做主体，或你希望 SAML 用户与邮箱账户打通。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent： 显式要求持久 ID，某些 IdP 要求显式声明。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:transient： 每次断言都变的临时 ID，基本别用：无法识别同一用户（代码注释明确说它不能用于标识用户）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified： SP不指定，由 IdP 决定，IdP 不接受任何 format 要求时的兜底。</li></ul>
+	NameIdFormat *string `json:"NameIdFormat,omitnil,omitempty" name:"NameIdFormat"`
+
+	// <p>可选，CAS 专属，ProviderType=cas 时生效。CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>
+	NameAttribute *string `json:"NameAttribute,omitnil,omitempty" name:"NameAttribute"`
+}
+
+type CreateCustomAuthProviderRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>
+	ProviderType *string `json:"ProviderType,omitnil,omitempty" name:"ProviderType"`
+
+	// <p>Provider标识，oautha2或者oidc类型必须以custom:开头。最大 128 字符。<br>SAML 创建时建议始终传 Identifier，如果不传，删除SAML类型只能拿 Id（UUID）去删，如果SAMLIdentifier这样响应有、回传可删，形成闭环。</p>
+	Identifier *string `json:"Identifier,omitnil,omitempty" name:"Identifier"`
+
+	// <p>展示名。最大 128 字符。</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>OAuth client id</p>
+	ClientId *string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
+
+	// <p>OAuth client secret(明文传入，服务端加密落库；响应中永不出现)。最大 512 字符。</p>
+	ClientSecret *string `json:"ClientSecret,omitnil,omitempty" name:"ClientSecret"`
+
+	// <p>OIDC多audience。最多支持 100 个。</p>
+	AcceptableClientIds []*string `json:"AcceptableClientIds,omitnil,omitempty" name:"AcceptableClientIds"`
+
+	// <p>请求scope</p>
+	Scopes []*string `json:"Scopes,omitnil,omitempty" name:"Scopes"`
+
+	// <p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>
+	AttributeMapping *string `json:"AttributeMapping,omitnil,omitempty" name:"AttributeMapping"`
+
+	// <p>把指定 claim 透传进 JWT 的 custom_claims，供 RLS 策略使用</p>
+	CustomClaimsAllowList []*string `json:"CustomClaimsAllowList,omitnil,omitempty" name:"CustomClaimsAllowList"`
+
+	// <p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>
+	AuthorizationParams *string `json:"AuthorizationParams,omitnil,omitempty" name:"AuthorizationParams"`
+
+	// <p>启停开关</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>允许不返回email</p>
+	EmailOptional *bool `json:"EmailOptional,omitnil,omitempty" name:"EmailOptional"`
+
+	// <p>OIDC Issuer(仅oidc)。最大 512 字符。</p>
+	Issuer *string `json:"Issuer,omitnil,omitempty" name:"Issuer"`
+
+	// <p>OIDC Discovery URL(仅oidc)。最大 1024 字符。</p>
+	DiscoveryUrl *string `json:"DiscoveryUrl,omitnil,omitempty" name:"DiscoveryUrl"`
+
+	// <p>跳过nonce校验(仅oidc)</p>
+	SkipNonceCheck *bool `json:"SkipNonceCheck,omitnil,omitempty" name:"SkipNonceCheck"`
+
+	// <p>授权端点(仅oauth2)。最大 1024 字符。</p>
+	AuthorizationUrl *string `json:"AuthorizationUrl,omitnil,omitempty" name:"AuthorizationUrl"`
+
+	// <p>Token端点(仅oauth2)</p>
+	TokenUrl *string `json:"TokenUrl,omitnil,omitempty" name:"TokenUrl"`
+
+	// <p>用户信息查询端点</p>
+	UserInfoUrl *string `json:"UserInfoUrl,omitnil,omitempty" name:"UserInfoUrl"`
+
+	// <p>JWKS URI(仅oauth2)。最大 1024 字符。</p>
+	JwksUri *string `json:"JwksUri,omitnil,omitempty" name:"JwksUri"`
+
+	// <p>IdP 在内网/无发布地址，管理员从 IdP 控制台导出 XML 粘贴</p>
+	MetadataXml *string `json:"MetadataXml,omitnil,omitempty" name:"MetadataXml"`
+
+	// <p>IdP 有公网可达的元数据发布地址（Okta、Entra ID、Keycloak 都有），证书轮换时无需人工更新</p>
+	MetadataUrl *string `json:"MetadataUrl,omitnil,omitempty" name:"MetadataUrl"`
+
+	// <p>控制 SP 发起认证请求时 AuthnRequest.NameIDPolicy.Format 的值，即「要求 IdP 用什么形式标识用户」。影响登录后拿到的用户 ID 形态。</p><p>枚举值：</p><ul><li>不传： 用户ID以SP 元数据声明 persistent，大多数 IdP，可以获取到稳定不透明 ID（如 UUID）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress： 用户 ID 即邮箱（会转小写，同时回填 email），IdP 用邮箱做主体，或你希望 SAML 用户与邮箱账户打通。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent： 显式要求持久 ID，某些 IdP 要求显式声明。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:transient： 每次断言都变的临时 ID，基本别用：无法识别同一用户（代码注释明确说它不能用于标识用户）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified： SP不指定，由 IdP 决定，IdP 不接受任何 format 要求时的兜底。</li></ul>
+	NameIdFormat *string `json:"NameIdFormat,omitnil,omitempty" name:"NameIdFormat"`
+
+	// <p>可选，CAS 专属，ProviderType=cas 时生效。CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>
+	NameAttribute *string `json:"NameAttribute,omitnil,omitempty" name:"NameAttribute"`
+}
+
+func (r *CreateCustomAuthProviderRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCustomAuthProviderRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "ProviderType")
+	delete(f, "Identifier")
+	delete(f, "Name")
+	delete(f, "ClientId")
+	delete(f, "ClientSecret")
+	delete(f, "AcceptableClientIds")
+	delete(f, "Scopes")
+	delete(f, "AttributeMapping")
+	delete(f, "CustomClaimsAllowList")
+	delete(f, "AuthorizationParams")
+	delete(f, "Enabled")
+	delete(f, "EmailOptional")
+	delete(f, "Issuer")
+	delete(f, "DiscoveryUrl")
+	delete(f, "SkipNonceCheck")
+	delete(f, "AuthorizationUrl")
+	delete(f, "TokenUrl")
+	delete(f, "UserInfoUrl")
+	delete(f, "JwksUri")
+	delete(f, "MetadataXml")
+	delete(f, "MetadataUrl")
+	delete(f, "NameIdFormat")
+	delete(f, "NameAttribute")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCustomAuthProviderRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCustomAuthProviderResponseParams struct {
+	// <p>创建后的Provider</p>
+	Provider *CustomAuthProvider `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateCustomAuthProviderResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateCustomAuthProviderResponseParams `json:"Response"`
+}
+
+func (r *CreateCustomAuthProviderResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCustomAuthProviderResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -2831,6 +3392,74 @@ func (r *CreateUserResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type CustomAuthProvider struct {
+	// <p>Provider主键(UUID)</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>Provider标识(以custom:开头)</p>
+	Identifier *string `json:"Identifier,omitnil,omitempty" name:"Identifier"`
+
+	// <p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>
+	ProviderType *string `json:"ProviderType,omitnil,omitempty" name:"ProviderType"`
+
+	// <p>展示名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>OAuth client id</p>
+	ClientId *string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
+
+	// <p>OIDC多audience。最多支持 100 个。</p>
+	AcceptableClientIds []*string `json:"AcceptableClientIds,omitnil,omitempty" name:"AcceptableClientIds"`
+
+	// <p>请求scope</p>
+	Scopes []*string `json:"Scopes,omitnil,omitempty" name:"Scopes"`
+
+	// <p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>
+	AttributeMapping *string `json:"AttributeMapping,omitnil,omitempty" name:"AttributeMapping"`
+
+	// <p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>
+	AuthorizationParams *string `json:"AuthorizationParams,omitnil,omitempty" name:"AuthorizationParams"`
+
+	// <p>启停开关</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>允许不返回email</p>
+	EmailOptional *bool `json:"EmailOptional,omitnil,omitempty" name:"EmailOptional"`
+
+	// <p>OIDC Issuer(仅oidc)</p>
+	Issuer *string `json:"Issuer,omitnil,omitempty" name:"Issuer"`
+
+	// <p>OIDC Discovery URL(仅oidc)</p>
+	DiscoveryUrl *string `json:"DiscoveryUrl,omitnil,omitempty" name:"DiscoveryUrl"`
+
+	// <p>跳过nonce校验(仅oidc)</p>
+	SkipNonceCheck *bool `json:"SkipNonceCheck,omitnil,omitempty" name:"SkipNonceCheck"`
+
+	// <p>授权端点(仅oauth2)</p>
+	AuthorizationUrl *string `json:"AuthorizationUrl,omitnil,omitempty" name:"AuthorizationUrl"`
+
+	// <p>Token端点(仅oauth2)</p>
+	TokenUrl *string `json:"TokenUrl,omitnil,omitempty" name:"TokenUrl"`
+
+	// <p>查询用户端点</p>
+	UserInfoUrl *string `json:"UserInfoUrl,omitnil,omitempty" name:"UserInfoUrl"`
+
+	// <p>JWKS URI(仅oauth2)</p>
+	JwksUri *string `json:"JwksUri,omitnil,omitempty" name:"JwksUri"`
+
+	// <p>创建时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
+
+	// <p>更新时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
+
+	// <p>SAML 协议的专属配置对象，即该身份源对接的 IdP 元数据与断言解析规则。仅当身份源类型为 SAML（ProviderType=saml）时返回；OAuth/OIDC、CAS 身份源的响应中不含该字段</p>
+	Saml *CustomSamlProvider `json:"Saml,omitnil,omitempty" name:"Saml"`
+
+	// <p>可选，CAS 专属，ProviderType=cas 时生效。<br>CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>
+	NameAttribute *string `json:"NameAttribute,omitnil,omitempty" name:"NameAttribute"`
+}
+
 type CustomLogConfig struct {
 	// 是否需要请求体
 	NeedReqBodyLog *bool `json:"NeedReqBodyLog,omitnil,omitempty" name:"NeedReqBodyLog"`
@@ -2849,6 +3478,23 @@ type CustomLogConfig struct {
 
 	// cls topicId
 	LogTopicId *string `json:"LogTopicId,omitnil,omitempty" name:"LogTopicId"`
+}
+
+type CustomSamlProvider struct {
+	// <p>IdP 断言里的属性 → 本地用户元数据的映射规则。<br>注意：未配置时，返回里没有这个键——此时登录后用户拿不到任何属性，只有 NameID 作为标识（通常表现为没有邮箱/姓名）。</p>
+	AttributeMapping *string `json:"AttributeMapping,omitnil,omitempty" name:"AttributeMapping"`
+
+	// <p>从 IdP 元数据里解析出的 entityID，是 IdP 在全球唯一的身份标识，SP 用它校验收到的断言确实来自该 IdP（签发者校验），也用于标识元数据归属。<br>注意：修改 metadata 时 EntityID 必须和已注册的一致，否则会校验不通过报错。</p>
+	EntityId *string `json:"EntityId,omitnil,omitempty" name:"EntityId"`
+
+	// <p>IdP 的 SAML 元数据 XML 落库内容，里面包含 SSO 跳转地址（SingleSignOnService）、绑定方式（HTTP-POST/HTTP-Redirect）、签名证书（X509Certificate）等，是每次登录发断言验证的实际依据。</p><p>场景与注意：<br>用 MetadataUrl 创建时，服务端会拉取并存成 MetadataXml，所以返回里两个都有值；<br>只传 XML 不传 URL 的场景有过期风险：IdP 证书过期前必须人工重新上传 XML，否则登录会失败。</p>
+	MetadataXml *string `json:"MetadataXml,omitnil,omitempty" name:"MetadataXml"`
+
+	// <p>SP 发 AuthnRequest 时要求的 NameIDPolicy.Format，决定 IdP 用什么形式返回用户主体标识。<br>示例值：<br>不传，运行时按 SP 默认的 persistent 处理；<br>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress — 主体即邮箱（会被转小写并回填 email）；<br>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent — 稳定不透明 ID（如 UUID）；<br>urn:oasis:names:tc:SAML:2.0:nameid-format:transient — 每次都变（不要用于生产，无法识别用户）；<br>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified — 由 IdP 决定；</p>
+	NameIdFormat *string `json:"NameIdFormat,omitnil,omitempty" name:"NameIdFormat"`
+
+	// <p>IdP 元数据的 HTTPS 来源地址，是「自维护」选项。<br>场景与优势：登录时（ACS 阶段）若判定元数据已陈旧（IsSAMLMetadataStale），服务端会自动重新拉取并更新 MetadataXml——IdP 轮换证书时无需人工介入。</p>
+	MetadataUrl *string `json:"MetadataUrl,omitnil,omitempty" name:"MetadataUrl"`
 }
 
 type DailyUsageList struct {
@@ -3077,6 +3723,87 @@ func (r *DeleteAuthDomainResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DeleteAuthUserRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>单个用户UUID(与Ids二选一)</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>批量用户UUID(与Id二选一)。最多支持 100 个。</p>
+	Ids []*string `json:"Ids,omitnil,omitempty" name:"Ids"`
+
+	// <p>是否软删除(保留用户行，清凭证)</p>
+	ShouldSoftDelete *bool `json:"ShouldSoftDelete,omitnil,omitempty" name:"ShouldSoftDelete"`
+}
+
+type DeleteAuthUserRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>单个用户UUID(与Ids二选一)</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>批量用户UUID(与Id二选一)。最多支持 100 个。</p>
+	Ids []*string `json:"Ids,omitnil,omitempty" name:"Ids"`
+
+	// <p>是否软删除(保留用户行，清凭证)</p>
+	ShouldSoftDelete *bool `json:"ShouldSoftDelete,omitnil,omitempty" name:"ShouldSoftDelete"`
+}
+
+func (r *DeleteAuthUserRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteAuthUserRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "Id")
+	delete(f, "Ids")
+	delete(f, "ShouldSoftDelete")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteAuthUserRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteAuthUserResponseParams struct {
+	// <p>成功删除数</p>
+	SuccessCount *int64 `json:"SuccessCount,omitnil,omitempty" name:"SuccessCount"`
+
+	// <p>失败数</p>
+	FailedCount *int64 `json:"FailedCount,omitnil,omitempty" name:"FailedCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteAuthUserResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteAuthUserResponseParams `json:"Response"`
+}
+
+func (r *DeleteAuthUserResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteAuthUserResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteCloudAppRequestParams struct {
 	// 环境ID
 	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
@@ -3222,6 +3949,74 @@ func (r *DeleteCloudAppVersionResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteCloudAppVersionResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCustomAuthProviderRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>Provider标识(custom:开头)。最大 128 字符。</p>
+	Identifier *string `json:"Identifier,omitnil,omitempty" name:"Identifier"`
+
+	// <p>身份源类型。SAML / CAS 删除时必须带 Type, 否则会按照其他类型删除，导致删除失败报错。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul><p>默认值：oauth2</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+type DeleteCustomAuthProviderRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>Provider标识(custom:开头)。最大 128 字符。</p>
+	Identifier *string `json:"Identifier,omitnil,omitempty" name:"Identifier"`
+
+	// <p>身份源类型。SAML / CAS 删除时必须带 Type, 否则会按照其他类型删除，导致删除失败报错。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul><p>默认值：oauth2</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+func (r *DeleteCustomAuthProviderRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCustomAuthProviderRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "Identifier")
+	delete(f, "Type")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCustomAuthProviderRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCustomAuthProviderResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteCustomAuthProviderResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteCustomAuthProviderResponseParams `json:"Response"`
+}
+
+func (r *DeleteCustomAuthProviderResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCustomAuthProviderResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -3780,6 +4575,66 @@ func (r *DescribeApiKeyListResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeAuthConfigRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+}
+
+type DescribeAuthConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+}
+
+func (r *DescribeAuthConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAuthConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAuthConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAuthConfigResponseParams struct {
+	// <p>认证配置对象;敏感字段回读为<strong>**</strong>。字段详见 AuthConfig 数据结构。</p>
+	Config *AuthConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// <p>当前配置版本号(用于乐观锁)</p>
+	Version *int64 `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAuthConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAuthConfigResponseParams `json:"Response"`
+}
+
+func (r *DescribeAuthConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAuthConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeAuthDomainsRequestParams struct {
 	// 环境ID
 	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
@@ -3833,6 +4688,151 @@ func (r *DescribeAuthDomainsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeAuthDomainsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAuthUserRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>用户UUID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+type DescribeAuthUserRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>用户UUID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+func (r *DescribeAuthUserRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAuthUserRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "Id")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAuthUserRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAuthUserResponseParams struct {
+	// <p>用户对象</p>
+	User *AuthUser `json:"User,omitnil,omitempty" name:"User"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAuthUserResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAuthUserResponseParams `json:"Response"`
+}
+
+func (r *DescribeAuthUserResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAuthUserResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAuthUsersRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>页码，从 1 开始。不传默认为 1，最小值为 1。</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页条数。不传默认为 50，取值范围 1~1000。</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>模糊匹配串，命中邮箱(email LIKE '%Filter%')或用户资料中的全名(user_metadata.full_name ILIKE '%Filter%')。不传则不过滤。</p>
+	Filter *string `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeAuthUsersRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>页码，从 1 开始。不传默认为 1，最小值为 1。</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页条数。不传默认为 50，取值范围 1~1000。</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>模糊匹配串，命中邮箱(email LIKE '%Filter%')或用户资料中的全名(user_metadata.full_name ILIKE '%Filter%')。不传则不过滤。</p>
+	Filter *string `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeAuthUsersRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAuthUsersRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "PageNumber")
+	delete(f, "PageSize")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAuthUsersRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAuthUsersResponseParams struct {
+	// <p>用户列表</p>
+	UserSet []*AuthUser `json:"UserSet,omitnil,omitempty" name:"UserSet"`
+
+	// <p>总数</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAuthUsersResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAuthUsersResponseParams `json:"Response"`
+}
+
+func (r *DescribeAuthUsersResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAuthUsersResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -5066,9 +6066,6 @@ func (r *DescribeCreateMySQLResultResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCreditsUsageDetailRequestParams struct {
-	// <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li></ul>
-	Modules []*string `json:"Modules,omitnil,omitempty" name:"Modules"`
-
 	// <p>开始日期</p>
 	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
 
@@ -5080,14 +6077,14 @@ type DescribeCreditsUsageDetailRequestParams struct {
 
 	// <p>环境id</p>
 	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li><li>TCB_CI： TCB构建</li><li>StableIP： 固定IP</li><li>CBF： 云函数2.0</li></ul><p>若不传递该参数，默认返回所有可能存在的模块</p>
+	Modules []*string `json:"Modules,omitnil,omitempty" name:"Modules"`
 }
 
 type DescribeCreditsUsageDetailRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li></ul>
-	Modules []*string `json:"Modules,omitnil,omitempty" name:"Modules"`
-
 	// <p>开始日期</p>
 	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
 
@@ -5099,6 +6096,9 @@ type DescribeCreditsUsageDetailRequest struct {
 
 	// <p>环境id</p>
 	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li><li>TCB_CI： TCB构建</li><li>StableIP： 固定IP</li><li>CBF： 云函数2.0</li></ul><p>若不传递该参数，默认返回所有可能存在的模块</p>
+	Modules []*string `json:"Modules,omitnil,omitempty" name:"Modules"`
 }
 
 func (r *DescribeCreditsUsageDetailRequest) ToJsonString() string {
@@ -5113,11 +6113,11 @@ func (r *DescribeCreditsUsageDetailRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "Modules")
 	delete(f, "StartDate")
 	delete(f, "EndDate")
 	delete(f, "NeedUsageDetails")
 	delete(f, "EnvId")
+	delete(f, "Modules")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCreditsUsageDetailRequest has unknown keys!", "")
 	}
@@ -5360,6 +6360,141 @@ func (r *DescribeCurveDataResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCurveDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomAuthProviderRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>Provider标识(custom:开头)。最大 128 字符。</p>
+	Identifier *string `json:"Identifier,omitnil,omitempty" name:"Identifier"`
+
+	// <p>身份源类型。SAML / CAS 时必须带 Type。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+type DescribeCustomAuthProviderRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>Provider标识(custom:开头)。最大 128 字符。</p>
+	Identifier *string `json:"Identifier,omitnil,omitempty" name:"Identifier"`
+
+	// <p>身份源类型。SAML / CAS 时必须带 Type。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+func (r *DescribeCustomAuthProviderRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomAuthProviderRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "Identifier")
+	delete(f, "Type")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCustomAuthProviderRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomAuthProviderResponseParams struct {
+	// <p>Provider详情</p>
+	Provider *CustomAuthProvider `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCustomAuthProviderResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCustomAuthProviderResponseParams `json:"Response"`
+}
+
+func (r *DescribeCustomAuthProviderResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomAuthProviderResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomAuthProvidersRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>身份源类型。SAML / CAS 时必须带 Type。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+type DescribeCustomAuthProvidersRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>身份源类型。SAML / CAS 时必须带 Type。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+func (r *DescribeCustomAuthProvidersRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomAuthProvidersRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "Type")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCustomAuthProvidersRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomAuthProvidersResponseParams struct {
+	// <p>Provider列表</p>
+	Providers []*CustomAuthProvider `json:"Providers,omitnil,omitempty" name:"Providers"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCustomAuthProvidersResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCustomAuthProvidersResponseParams `json:"Response"`
+}
+
+func (r *DescribeCustomAuthProvidersResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomAuthProvidersResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -6584,9 +7719,6 @@ func (r *DescribePlatformAccountCircleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribePlatformCreditsUsageDetailRequestParams struct {
-	// <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li></ul>
-	Modules []*string `json:"Modules,omitnil,omitempty" name:"Modules"`
-
 	// <p>开始日期</p><p>参数格式：YYYY-MM-DD</p>
 	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
 
@@ -6598,6 +7730,9 @@ type DescribePlatformCreditsUsageDetailRequestParams struct {
 
 	// <p>平台版套餐id</p>
 	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+
+	// <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li><li>CBF： 云函数2.0</li></ul><p>若不传递该参数，默认返回所有可能存在的模块</p>
+	Modules []*string `json:"Modules,omitnil,omitempty" name:"Modules"`
 
 	// <p>查询返回数据时间界别</p><p>枚举值：</p><ul><li>Daily： 按照天级别返回数据</li><li>Hourly： 按照小时级别返回数据</li></ul><p>默认值：Daily</p><p>部分数据按照天级别统计，无法按照小时级别返回</p>
 	QueryLevel *string `json:"QueryLevel,omitnil,omitempty" name:"QueryLevel"`
@@ -6606,9 +7741,6 @@ type DescribePlatformCreditsUsageDetailRequestParams struct {
 type DescribePlatformCreditsUsageDetailRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li></ul>
-	Modules []*string `json:"Modules,omitnil,omitempty" name:"Modules"`
-
 	// <p>开始日期</p><p>参数格式：YYYY-MM-DD</p>
 	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
 
@@ -6620,6 +7752,9 @@ type DescribePlatformCreditsUsageDetailRequest struct {
 
 	// <p>平台版套餐id</p>
 	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+
+	// <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li><li>CBF： 云函数2.0</li></ul><p>若不传递该参数，默认返回所有可能存在的模块</p>
+	Modules []*string `json:"Modules,omitnil,omitempty" name:"Modules"`
 
 	// <p>查询返回数据时间界别</p><p>枚举值：</p><ul><li>Daily： 按照天级别返回数据</li><li>Hourly： 按照小时级别返回数据</li></ul><p>默认值：Daily</p><p>部分数据按照天级别统计，无法按照小时级别返回</p>
 	QueryLevel *string `json:"QueryLevel,omitnil,omitempty" name:"QueryLevel"`
@@ -6637,11 +7772,11 @@ func (r *DescribePlatformCreditsUsageDetailRequest) FromJsonString(s string) err
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "Modules")
 	delete(f, "StartDate")
 	delete(f, "EndDate")
 	delete(f, "NeedUsageDetails")
 	delete(f, "PlatformId")
+	delete(f, "Modules")
 	delete(f, "QueryLevel")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePlatformCreditsUsageDetailRequest has unknown keys!", "")
@@ -9006,7 +10141,7 @@ type HTTPServiceCacheKeyParams struct {
 	// <p>QueryStringSwitch=on 时必填</p><p>枚举值：</p><ul><li>includeCustom： 白名单</li><li>excludeCustom： 黑名单</li></ul>
 	QueryStringAction *string `json:"QueryStringAction,omitnil,omitempty" name:"QueryStringAction"`
 
-	// <p>参数名列表</p><p>入参限制：最多 30 项，单项 1~128 字节</p>
+	// <p>参数名列表</p><p>入参限制：最多 100 项，单项 1～128 字节，仅支持大小写字母、数字、下划线（_）和连字符（-）</p>
 	QueryStringValues []*string `json:"QueryStringValues,omitnil,omitempty" name:"QueryStringValues"`
 }
 
@@ -9152,7 +10287,7 @@ type HTTPServiceExtension struct {
 	// <p>HTTPService 缓存配置，仅限自定义域名配置。包含Cache 节点缓存 / MaxAge 浏览器缓存 / CacheKey 自定义缓存键</p>
 	Cache *HTTPServiceCacheSet `json:"Cache,omitnil,omitempty" name:"Cache"`
 
-	// <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+	// <p>安全防护配置。BASIC 支持 Referer、客户端 IP、UA 防护；PRECISE 支持 URL 路径、完整 URI、请求方法、Host、客户端 IP、Referer、UA 及自定义请求头条件</p>
 	Security *HTTPServiceSecuritySet `json:"Security,omitnil,omitempty" name:"Security"`
 }
 
@@ -9285,7 +10420,7 @@ type HTTPServiceRuleCondition struct {
 	// <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>PREFIX：  前缀匹配</li><li>SUFFIX： 后缀匹配</li><li>CONTAINS： 包含匹配</li><li>EXACT： 精确匹配</li></ul>
 	MatchType *string `json:"MatchType,omitnil,omitempty" name:"MatchType"`
 
-	// <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
+	// <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 100 条</p>
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
@@ -9310,21 +10445,21 @@ type HTTPServiceSecurityRule struct {
 }
 
 type HTTPServiceSecurityRuleCondition struct {
-	// <p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP</li><li>REFERER： Referer 请求头，values规范：不需要 http(s):// 开头，填写形如 www.test.com</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>
+	// <p>Target 匹配对象，BASIC Target：仅支持 CLIENT_IP、REFERER、UA，其他 Target 仅用于 PRECISE</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法，仅支持 EQ、NE</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP。仅支持 EQ、NE；Values仅支持 IPv4 单 IP 或 IPv4 CIDR，不支持 IPv6</li><li>REFERER： Referer 请求头原始值，协议参与匹配；EQ/NE 按完整字符串匹配，HTTP/HTTPS 需分别配置</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>
 	Target *string `json:"Target,omitnil,omitempty" name:"Target"`
 
-	// <p>Key 自定义请求头名称，仅 Target=HEADER 时必填</p>
+	// <p>Key 自定义请求头名称，仅 Target=HEADER 时必填，其他 Target 不得填写。长度为 1～64 字节，仅支持大小写英文字母、数字及以下字符：!、#、%、*、+、-、.、^、_、~</p>
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
 	// <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>EQ： 等于</li><li>NE： 不等于</li><li>WILDCARD_MATCH： 通配符匹配</li><li>WILDCARD_NOT_MATCH： 通配符不匹配</li><li>EMPTY： 为空</li><li>NOT_EMPTY： 不为空</li><li>EXISTS： 存在</li><li>NOT_EXISTS： 不存在</li></ul>
 	MatchType *string `json:"MatchType,omitnil,omitempty" name:"MatchType"`
 
-	// <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
+	// <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：Values 内任一命中即认为条件成立（OR 语义）。单项 1～1024 字节，最多 100 条。EQ、NE、WILDCARD_MATCH、WILDCARD_NOT_MATCH 至少传 1 项；EMPTY、NOT_EMPTY、EXISTS、NOT_EXISTS 不得传 Values。</p>
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
 type HTTPServiceSecuritySet struct {
-	// <p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
+	// <p>安全规则列表</p><p>入参限制：基础防护默认最多 100 条，精确匹配最多 5 条；精确匹配实际可用数量受环境套餐限制</p>
 	Rules []*HTTPServiceSecurityRule `json:"Rules,omitnil,omitempty" name:"Rules"`
 }
 
@@ -10079,6 +11214,248 @@ func (r *ModifyAIModelStatusResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifyAuthConfigRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>认证配置对象(扁平PascalCase键,PATCH语义)。字段详见 AuthConfig 数据结构。</p>
+	Config *AuthConfig `json:"Config,omitnil,omitempty" name:"Config"`
+}
+
+type ModifyAuthConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>认证配置对象(扁平PascalCase键,PATCH语义)。字段详见 AuthConfig 数据结构。</p>
+	Config *AuthConfig `json:"Config,omitnil,omitempty" name:"Config"`
+}
+
+func (r *ModifyAuthConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAuthConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "Config")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAuthConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAuthConfigResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyAuthConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyAuthConfigResponseParams `json:"Response"`
+}
+
+func (r *ModifyAuthConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAuthConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAuthEmailTemplateRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>模板枚举：invite/confirmation/recovery/email_change/magic_link/reauthentication。最大 256 字符。</p>
+	Template *string `json:"Template,omitnil,omitempty" name:"Template"`
+}
+
+type ModifyAuthEmailTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>模板枚举：invite/confirmation/recovery/email_change/magic_link/reauthentication。最大 256 字符。</p>
+	Template *string `json:"Template,omitnil,omitempty" name:"Template"`
+}
+
+func (r *ModifyAuthEmailTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAuthEmailTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "Template")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAuthEmailTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAuthEmailTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyAuthEmailTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyAuthEmailTemplateResponseParams `json:"Response"`
+}
+
+func (r *ModifyAuthEmailTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAuthEmailTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAuthUserRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>用户UUID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>邮箱(可选)</p>
+	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
+
+	// <p>手机号(可选)</p>
+	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
+
+	// <p>密码(可选)</p>
+	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
+
+	// <p>直接标记邮箱已确认</p>
+	EmailConfirm *bool `json:"EmailConfirm,omitnil,omitempty" name:"EmailConfirm"`
+
+	// <p>直接标记手机已确认</p>
+	PhoneConfirm *bool `json:"PhoneConfirm,omitnil,omitempty" name:"PhoneConfirm"`
+
+	// <p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
+	UserMetadata *string `json:"UserMetadata,omitnil,omitempty" name:"UserMetadata"`
+
+	// <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
+	AppMetadata *string `json:"AppMetadata,omitnil,omitempty" name:"AppMetadata"`
+
+	// <p>封禁时长：&quot;876000h&quot;=永久封禁；&quot;none&quot;=解封。最大 32 字符。</p>
+	BanDuration *string `json:"BanDuration,omitnil,omitempty" name:"BanDuration"`
+}
+
+type ModifyAuthUserRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>用户UUID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>邮箱(可选)</p>
+	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
+
+	// <p>手机号(可选)</p>
+	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
+
+	// <p>密码(可选)</p>
+	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
+
+	// <p>直接标记邮箱已确认</p>
+	EmailConfirm *bool `json:"EmailConfirm,omitnil,omitempty" name:"EmailConfirm"`
+
+	// <p>直接标记手机已确认</p>
+	PhoneConfirm *bool `json:"PhoneConfirm,omitnil,omitempty" name:"PhoneConfirm"`
+
+	// <p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
+	UserMetadata *string `json:"UserMetadata,omitnil,omitempty" name:"UserMetadata"`
+
+	// <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
+	AppMetadata *string `json:"AppMetadata,omitnil,omitempty" name:"AppMetadata"`
+
+	// <p>封禁时长：&quot;876000h&quot;=永久封禁；&quot;none&quot;=解封。最大 32 字符。</p>
+	BanDuration *string `json:"BanDuration,omitnil,omitempty" name:"BanDuration"`
+}
+
+func (r *ModifyAuthUserRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAuthUserRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "Id")
+	delete(f, "Email")
+	delete(f, "Phone")
+	delete(f, "Password")
+	delete(f, "EmailConfirm")
+	delete(f, "PhoneConfirm")
+	delete(f, "UserMetadata")
+	delete(f, "AppMetadata")
+	delete(f, "BanDuration")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAuthUserRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAuthUserResponseParams struct {
+	// <p>更新后的用户对象</p>
+	User *AuthUser `json:"User,omitnil,omitempty" name:"User"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyAuthUserResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyAuthUserResponseParams `json:"Response"`
+}
+
+func (r *ModifyAuthUserResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAuthUserResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyClientRequestParams struct {
 	// 客户端所属的云开发环境 ID，用于标识该应用归属的云开发环境。不同环境之间的应用数据相互隔离。
 	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
@@ -10218,6 +11595,231 @@ func (r *ModifyClsTopicResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyClsTopicResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCustomAuthProviderRequestParams struct {
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>Provider标识，oautha2或者oidc类型必须以custom:开头。最大 128 字符。SAML 创建时建议始终传 Identifier，如果不传，删除SAML类型只能拿 Id（UUID）去删，如果SAMLIdentifier这样响应有、回传可删，形成闭环。</p>
+	Identifier *string `json:"Identifier,omitnil,omitempty" name:"Identifier"`
+
+	// <p>展示名。最大 128 字符。</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>OAuth client id</p>
+	ClientId *string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
+
+	// <p>OAuth client secret(明文；响应中永不出现)。最大 512 字符。</p>
+	ClientSecret *string `json:"ClientSecret,omitnil,omitempty" name:"ClientSecret"`
+
+	// <p>OIDC多audience。最多支持 100 个。</p>
+	AcceptableClientIds []*string `json:"AcceptableClientIds,omitnil,omitempty" name:"AcceptableClientIds"`
+
+	// <p>请求scope</p>
+	Scopes []*string `json:"Scopes,omitnil,omitempty" name:"Scopes"`
+
+	// <p>PKCEEnabled</p>
+	PKCEEnabled *bool `json:"PKCEEnabled,omitnil,omitempty" name:"PKCEEnabled"`
+
+	// <p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>
+	AttributeMapping *string `json:"AttributeMapping,omitnil,omitempty" name:"AttributeMapping"`
+
+	// <p>把指定 claim 透传进 JWT 的 custom_claims，供 RLS 策略使用</p>
+	CustomClaimsAllowList []*string `json:"CustomClaimsAllowList,omitnil,omitempty" name:"CustomClaimsAllowList"`
+
+	// <p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>
+	AuthorizationParams *string `json:"AuthorizationParams,omitnil,omitempty" name:"AuthorizationParams"`
+
+	// <p>启停开关</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>允许不返回email</p>
+	EmailOptional *bool `json:"EmailOptional,omitnil,omitempty" name:"EmailOptional"`
+
+	// <p>OIDC Issuer(仅oidc)。最大 512 字符。</p>
+	Issuer *string `json:"Issuer,omitnil,omitempty" name:"Issuer"`
+
+	// <p>OIDC Discovery URL(仅oidc)。最大 1024 字符。</p>
+	DiscoveryUrl *string `json:"DiscoveryUrl,omitnil,omitempty" name:"DiscoveryUrl"`
+
+	// <p>跳过nonce校验(仅oidc)</p>
+	SkipNonceCheck *bool `json:"SkipNonceCheck,omitnil,omitempty" name:"SkipNonceCheck"`
+
+	// <p>授权端点(仅oauth2)。最大 1024 字符。</p>
+	AuthorizationUrl *string `json:"AuthorizationUrl,omitnil,omitempty" name:"AuthorizationUrl"`
+
+	// <p>Token端点(仅oauth2)</p>
+	TokenUrl *string `json:"TokenUrl,omitnil,omitempty" name:"TokenUrl"`
+
+	// <p>查询用户信息端点</p>
+	UserInfoUrl *string `json:"UserInfoUrl,omitnil,omitempty" name:"UserInfoUrl"`
+
+	// <p>JWKS URI(仅oauth2)。最大 1024 字符。</p>
+	JwksUri *string `json:"JwksUri,omitnil,omitempty" name:"JwksUri"`
+
+	// <p>IdP 在内网/无发布地址，管理员从 IdP 控制台导出 XML 粘贴</p>
+	MetadataXml *string `json:"MetadataXml,omitnil,omitempty" name:"MetadataXml"`
+
+	// <p>IdP 有公网可达的元数据发布地址（Okta、Entra ID、Keycloak 都有），证书轮换时无需人工更新</p>
+	MetadataUrl *string `json:"MetadataUrl,omitnil,omitempty" name:"MetadataUrl"`
+
+	// <p>控制 SP 发起认证请求时 AuthnRequest.NameIDPolicy.Format 的值，即「要求 IdP 用什么形式标识用户」。影响登录后拿到的用户 ID 形态。</p><p>枚举值：</p><ul><li>不传： 用户ID以SP 元数据声明 persistent，大多数 IdP，可以获取到稳定不透明 ID（如 UUID）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress： 用户 ID 即邮箱（会转小写，同时回填 email），IdP 用邮箱做主体，或你希望 SAML 用户与邮箱账户打通。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent： 显式要求持久 ID，某些 IdP 要求显式声明。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:transient： 每次断言都变的临时 ID，基本别用：无法识别同一用户（代码注释明确说它不能用于标识用户）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified： SP不指定，由 IdP 决定，IdP 不接受任何 format 要求时的兜底。</li></ul>
+	NameIdFormat *string `json:"NameIdFormat,omitnil,omitempty" name:"NameIdFormat"`
+
+	// <p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>
+	ProviderType *string `json:"ProviderType,omitnil,omitempty" name:"ProviderType"`
+
+	// <p>可选，CAS 专属，ProviderType=cas 时生效。CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>
+	NameAttribute *string `json:"NameAttribute,omitnil,omitempty" name:"NameAttribute"`
+}
+
+type ModifyCustomAuthProviderRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>Provider标识，oautha2或者oidc类型必须以custom:开头。最大 128 字符。SAML 创建时建议始终传 Identifier，如果不传，删除SAML类型只能拿 Id（UUID）去删，如果SAMLIdentifier这样响应有、回传可删，形成闭环。</p>
+	Identifier *string `json:"Identifier,omitnil,omitempty" name:"Identifier"`
+
+	// <p>展示名。最大 128 字符。</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>OAuth client id</p>
+	ClientId *string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
+
+	// <p>OAuth client secret(明文；响应中永不出现)。最大 512 字符。</p>
+	ClientSecret *string `json:"ClientSecret,omitnil,omitempty" name:"ClientSecret"`
+
+	// <p>OIDC多audience。最多支持 100 个。</p>
+	AcceptableClientIds []*string `json:"AcceptableClientIds,omitnil,omitempty" name:"AcceptableClientIds"`
+
+	// <p>请求scope</p>
+	Scopes []*string `json:"Scopes,omitnil,omitempty" name:"Scopes"`
+
+	// <p>PKCEEnabled</p>
+	PKCEEnabled *bool `json:"PKCEEnabled,omitnil,omitempty" name:"PKCEEnabled"`
+
+	// <p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>
+	AttributeMapping *string `json:"AttributeMapping,omitnil,omitempty" name:"AttributeMapping"`
+
+	// <p>把指定 claim 透传进 JWT 的 custom_claims，供 RLS 策略使用</p>
+	CustomClaimsAllowList []*string `json:"CustomClaimsAllowList,omitnil,omitempty" name:"CustomClaimsAllowList"`
+
+	// <p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>
+	AuthorizationParams *string `json:"AuthorizationParams,omitnil,omitempty" name:"AuthorizationParams"`
+
+	// <p>启停开关</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>允许不返回email</p>
+	EmailOptional *bool `json:"EmailOptional,omitnil,omitempty" name:"EmailOptional"`
+
+	// <p>OIDC Issuer(仅oidc)。最大 512 字符。</p>
+	Issuer *string `json:"Issuer,omitnil,omitempty" name:"Issuer"`
+
+	// <p>OIDC Discovery URL(仅oidc)。最大 1024 字符。</p>
+	DiscoveryUrl *string `json:"DiscoveryUrl,omitnil,omitempty" name:"DiscoveryUrl"`
+
+	// <p>跳过nonce校验(仅oidc)</p>
+	SkipNonceCheck *bool `json:"SkipNonceCheck,omitnil,omitempty" name:"SkipNonceCheck"`
+
+	// <p>授权端点(仅oauth2)。最大 1024 字符。</p>
+	AuthorizationUrl *string `json:"AuthorizationUrl,omitnil,omitempty" name:"AuthorizationUrl"`
+
+	// <p>Token端点(仅oauth2)</p>
+	TokenUrl *string `json:"TokenUrl,omitnil,omitempty" name:"TokenUrl"`
+
+	// <p>查询用户信息端点</p>
+	UserInfoUrl *string `json:"UserInfoUrl,omitnil,omitempty" name:"UserInfoUrl"`
+
+	// <p>JWKS URI(仅oauth2)。最大 1024 字符。</p>
+	JwksUri *string `json:"JwksUri,omitnil,omitempty" name:"JwksUri"`
+
+	// <p>IdP 在内网/无发布地址，管理员从 IdP 控制台导出 XML 粘贴</p>
+	MetadataXml *string `json:"MetadataXml,omitnil,omitempty" name:"MetadataXml"`
+
+	// <p>IdP 有公网可达的元数据发布地址（Okta、Entra ID、Keycloak 都有），证书轮换时无需人工更新</p>
+	MetadataUrl *string `json:"MetadataUrl,omitnil,omitempty" name:"MetadataUrl"`
+
+	// <p>控制 SP 发起认证请求时 AuthnRequest.NameIDPolicy.Format 的值，即「要求 IdP 用什么形式标识用户」。影响登录后拿到的用户 ID 形态。</p><p>枚举值：</p><ul><li>不传： 用户ID以SP 元数据声明 persistent，大多数 IdP，可以获取到稳定不透明 ID（如 UUID）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress： 用户 ID 即邮箱（会转小写，同时回填 email），IdP 用邮箱做主体，或你希望 SAML 用户与邮箱账户打通。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent： 显式要求持久 ID，某些 IdP 要求显式声明。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:transient： 每次断言都变的临时 ID，基本别用：无法识别同一用户（代码注释明确说它不能用于标识用户）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified： SP不指定，由 IdP 决定，IdP 不接受任何 format 要求时的兜底。</li></ul>
+	NameIdFormat *string `json:"NameIdFormat,omitnil,omitempty" name:"NameIdFormat"`
+
+	// <p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>
+	ProviderType *string `json:"ProviderType,omitnil,omitempty" name:"ProviderType"`
+
+	// <p>可选，CAS 专属，ProviderType=cas 时生效。CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>
+	NameAttribute *string `json:"NameAttribute,omitnil,omitempty" name:"NameAttribute"`
+}
+
+func (r *ModifyCustomAuthProviderRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCustomAuthProviderRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "Identifier")
+	delete(f, "Name")
+	delete(f, "ClientId")
+	delete(f, "ClientSecret")
+	delete(f, "AcceptableClientIds")
+	delete(f, "Scopes")
+	delete(f, "PKCEEnabled")
+	delete(f, "AttributeMapping")
+	delete(f, "CustomClaimsAllowList")
+	delete(f, "AuthorizationParams")
+	delete(f, "Enabled")
+	delete(f, "EmailOptional")
+	delete(f, "Issuer")
+	delete(f, "DiscoveryUrl")
+	delete(f, "SkipNonceCheck")
+	delete(f, "AuthorizationUrl")
+	delete(f, "TokenUrl")
+	delete(f, "UserInfoUrl")
+	delete(f, "JwksUri")
+	delete(f, "MetadataXml")
+	delete(f, "MetadataUrl")
+	delete(f, "NameIdFormat")
+	delete(f, "ProviderType")
+	delete(f, "NameAttribute")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCustomAuthProviderRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCustomAuthProviderResponseParams struct {
+	// <p>修改后Provider</p>
+	Provider *CustomAuthProvider `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyCustomAuthProviderResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyCustomAuthProviderResponseParams `json:"Response"`
+}
+
+func (r *ModifyCustomAuthProviderResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCustomAuthProviderResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -11634,7 +13236,7 @@ type PGConfig struct {
 	// <p>磁盘大小</p><p>单位：GB</p>
 	PGStorage *int64 `json:"PGStorage,omitnil,omitempty" name:"PGStorage"`
 
-	// <p>实例类型（微型/标准）</p><p>参数格式：SHARED：微型，DEDICATED：标准； 仅满足要求的套餐支持标准；仅有标准pg支持指定pg参数（如规格、磁盘）</p>
+	// <p>实例类型（微型/标准）</p><ul><li>SHARED：微型</li><li>DEDICATED：标准</li><li>仅满足要求的套餐支持标准pg；仅有标准pg支持指定pg参数（如规格、磁盘）</li></ul>
 	TenantType *string `json:"TenantType,omitnil,omitempty" name:"TenantType"`
 }
 

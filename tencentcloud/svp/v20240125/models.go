@@ -142,39 +142,63 @@ func (r *CreateSavingPlanOrderResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSavingPlanCoverageRequestParams struct {
-	// 费用起始日期，格式yyyy-MM-dd
+	// <p>费用起始日期，格式yyyy-MM-dd</p>
 	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
 
-	// 费用结束日期，格式yyyy-MM-dd
+	// <p>费用结束日期，格式yyyy-MM-dd</p>
 	EndDate *string `json:"EndDate,omitnil,omitempty" name:"EndDate"`
 
-	// 分页偏移量，Offset=0表示第一页，如果Limit=100，则Offset=100表示第二页，Offset=200表示第三页，以此类推
+	// <p>分页偏移量，Offset=0表示第一页，如果Limit=100，则Offset=100表示第二页，Offset=200表示第三页，以此类推</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 数量，最大值为200
+	// <p>数量，最大值为200</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 取值包括1（缺省值）和2，1表示按天统计覆盖率，2表示按月统计覆盖率，此参数仅影响返回的RateSet聚合粒度，不影响返回的DetailSet
+	// <p>取值包括1（缺省值）和2，1表示按天统计覆盖率，2表示按月统计覆盖率，此参数仅影响返回的RateSet聚合粒度，不影响返回的DetailSet</p>
 	PeriodType *uint64 `json:"PeriodType,omitnil,omitempty" name:"PeriodType"`
+
+	// <p>产品编码</p>
+	ProductCode *string `json:"ProductCode,omitnil,omitempty" name:"ProductCode"`
+
+	// <p>子产品编码</p>
+	SubProductCode *string `json:"SubProductCode,omitnil,omitempty" name:"SubProductCode"`
+
+	// <p>地域id</p>
+	RegionId *uint64 `json:"RegionId,omitnil,omitempty" name:"RegionId"`
+
+	// <p>交易类型编码</p><p>枚举值：</p><ul><li>postpay_deduct_h： 小时结</li><li>postpay_deduct_d： 日结</li><li>postpay_deduct_m： 月结</li></ul>
+	ActionType *string `json:"ActionType,omitnil,omitempty" name:"ActionType"`
 }
 
 type DescribeSavingPlanCoverageRequest struct {
 	*tchttp.BaseRequest
 	
-	// 费用起始日期，格式yyyy-MM-dd
+	// <p>费用起始日期，格式yyyy-MM-dd</p>
 	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
 
-	// 费用结束日期，格式yyyy-MM-dd
+	// <p>费用结束日期，格式yyyy-MM-dd</p>
 	EndDate *string `json:"EndDate,omitnil,omitempty" name:"EndDate"`
 
-	// 分页偏移量，Offset=0表示第一页，如果Limit=100，则Offset=100表示第二页，Offset=200表示第三页，以此类推
+	// <p>分页偏移量，Offset=0表示第一页，如果Limit=100，则Offset=100表示第二页，Offset=200表示第三页，以此类推</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 数量，最大值为200
+	// <p>数量，最大值为200</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 取值包括1（缺省值）和2，1表示按天统计覆盖率，2表示按月统计覆盖率，此参数仅影响返回的RateSet聚合粒度，不影响返回的DetailSet
+	// <p>取值包括1（缺省值）和2，1表示按天统计覆盖率，2表示按月统计覆盖率，此参数仅影响返回的RateSet聚合粒度，不影响返回的DetailSet</p>
 	PeriodType *uint64 `json:"PeriodType,omitnil,omitempty" name:"PeriodType"`
+
+	// <p>产品编码</p>
+	ProductCode *string `json:"ProductCode,omitnil,omitempty" name:"ProductCode"`
+
+	// <p>子产品编码</p>
+	SubProductCode *string `json:"SubProductCode,omitnil,omitempty" name:"SubProductCode"`
+
+	// <p>地域id</p>
+	RegionId *uint64 `json:"RegionId,omitnil,omitempty" name:"RegionId"`
+
+	// <p>交易类型编码</p><p>枚举值：</p><ul><li>postpay_deduct_h： 小时结</li><li>postpay_deduct_d： 日结</li><li>postpay_deduct_m： 月结</li></ul>
+	ActionType *string `json:"ActionType,omitnil,omitempty" name:"ActionType"`
 }
 
 func (r *DescribeSavingPlanCoverageRequest) ToJsonString() string {
@@ -194,6 +218,10 @@ func (r *DescribeSavingPlanCoverageRequest) FromJsonString(s string) error {
 	delete(f, "Offset")
 	delete(f, "Limit")
 	delete(f, "PeriodType")
+	delete(f, "ProductCode")
+	delete(f, "SubProductCode")
+	delete(f, "RegionId")
+	delete(f, "ActionType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSavingPlanCoverageRequest has unknown keys!", "")
 	}
@@ -202,13 +230,13 @@ func (r *DescribeSavingPlanCoverageRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSavingPlanCoverageResponseParams struct {
-	// 节省计划覆盖率明细数据
+	// <p>节省计划覆盖率明细数据</p>
 	DetailSet []*SavingPlanCoverageDetail `json:"DetailSet,omitnil,omitempty" name:"DetailSet"`
 
-	// 节省计划覆盖率聚合数据
+	// <p>节省计划覆盖率聚合数据</p>
 	RateSet []*SavingPlanCoverageRate `json:"RateSet,omitnil,omitempty" name:"RateSet"`
 
-	// 查询命中的节省计划覆盖率明细数据总条数
+	// <p>查询命中的节省计划覆盖率明细数据总条数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -581,14 +609,26 @@ type SavingPlanCoverageDetail struct {
 
 	// <p>子产品名称</p>
 	SubProductName *string `json:"SubProductName,omitnil,omitempty" name:"SubProductName"`
+
+	// <p>交易类型编码</p>
+	ActionType *string `json:"ActionType,omitnil,omitempty" name:"ActionType"`
+
+	// <p>交易类型名称</p>
+	ActionName *string `json:"ActionName,omitnil,omitempty" name:"ActionName"`
 }
 
 type SavingPlanCoverageRate struct {
-	// 聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM
+	// <p>聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM</p>
 	DatePoint *string `json:"DatePoint,omitnil,omitempty" name:"DatePoint"`
 
-	// 覆盖率结果，取值[0, 100]
+	// <p>覆盖率结果，取值[0, 100]</p>
 	Rate *float64 `json:"Rate,omitnil,omitempty" name:"Rate"`
+
+	// <p>节省计划覆盖金额（即节省计划支付金额）</p>
+	SpCoveredAmount *float64 `json:"SpCoveredAmount,omitnil,omitempty" name:"SpCoveredAmount"`
+
+	// <p>节省计划未覆盖金额（即优惠后总价）</p>
+	SpUncoveredAmount *float64 `json:"SpUncoveredAmount,omitnil,omitempty" name:"SpUncoveredAmount"`
 }
 
 type SavingPlanDeductDetail struct {

@@ -2665,6 +2665,7 @@ func NewModifyDBSBackupPolicyResponse() (response *ModifyDBSBackupPolicyResponse
 //  INTERNALERROR_DATABASEACCESSERROR = "InternalError.DatabaseAccessError"
 //  INTERNALERROR_DESCRIBEDBOBJECTSERROR = "InternalError.DescribeDBObjectsError"
 //  INTERNALERROR_ROUTERNOTFOUND = "InternalError.RouterNotFound"
+//  INVALIDPARAMETER_ILLEGALBACKUPPERIODERR = "InvalidParameter.IllegalBackupPeriodErr"
 //  INVALIDPARAMETER_ILLEGALBACKUPPOLICYPARAMSERR = "InvalidParameter.IllegalBackupPolicyParamsErr"
 //  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
 //  INVALIDPARAMETER_INVALIDPARAMETERERROR = "InvalidParameter.InvalidParameterError"
@@ -2686,6 +2687,7 @@ func (c *Client) ModifyDBSBackupPolicy(request *ModifyDBSBackupPolicyRequest) (r
 //  INTERNALERROR_DATABASEACCESSERROR = "InternalError.DatabaseAccessError"
 //  INTERNALERROR_DESCRIBEDBOBJECTSERROR = "InternalError.DescribeDBObjectsError"
 //  INTERNALERROR_ROUTERNOTFOUND = "InternalError.RouterNotFound"
+//  INVALIDPARAMETER_ILLEGALBACKUPPERIODERR = "InvalidParameter.IllegalBackupPeriodErr"
 //  INVALIDPARAMETER_ILLEGALBACKUPPOLICYPARAMSERR = "InvalidParameter.IllegalBackupPolicyParamsErr"
 //  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
 //  INVALIDPARAMETER_INVALIDPARAMETERERROR = "InvalidParameter.InvalidParameterError"
@@ -2921,6 +2923,7 @@ func NewModifyInstanceNetworkResponse() (response *ModifyInstanceNetworkResponse
 //  INTERNALERROR_GETVPCFAILED = "InternalError.GetVpcFailed"
 //  INTERNALERROR_VPCOPERATIONFAILED = "InternalError.VpcOperationFailed"
 //  INVALIDPARAMETER_GETNETWORKINFOERROR = "InvalidParameter.GetNetworkInfoError"
+//  INVALIDPARAMETER_IPNOTINSUBNETERROR = "InvalidParameter.IPNotInSubnetError"
 //  INVALIDPARAMETER_INSTANCENOTFOUND = "InvalidParameter.InstanceNotFound"
 //  INVALIDPARAMETER_SUBNETUNAVAILABLE = "InvalidParameter.SubnetUnavailable"
 //  INVALIDPARAMETER_VIPNOTINSUBNET = "InvalidParameter.VipNotInSubnet"
@@ -2945,6 +2948,7 @@ func (c *Client) ModifyInstanceNetwork(request *ModifyInstanceNetworkRequest) (r
 //  INTERNALERROR_GETVPCFAILED = "InternalError.GetVpcFailed"
 //  INTERNALERROR_VPCOPERATIONFAILED = "InternalError.VpcOperationFailed"
 //  INVALIDPARAMETER_GETNETWORKINFOERROR = "InvalidParameter.GetNetworkInfoError"
+//  INVALIDPARAMETER_IPNOTINSUBNETERROR = "InvalidParameter.IPNotInSubnetError"
 //  INVALIDPARAMETER_INSTANCENOTFOUND = "InvalidParameter.InstanceNotFound"
 //  INVALIDPARAMETER_SUBNETUNAVAILABLE = "InvalidParameter.SubnetUnavailable"
 //  INVALIDPARAMETER_VIPNOTINSUBNET = "InvalidParameter.VipNotInSubnet"
@@ -2992,6 +2996,7 @@ func NewModifyInstanceSSLStatusResponse() (response *ModifyInstanceSSLStatusResp
 // 本接口（ModifyInstanceSSLStatus）提供开关实例SSL的功能
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_MODIFYSSLCERTERROR = "FailedOperation.ModifySSLCertError"
 //  FAILEDOPERATION_SSLNOTSUPPORTEDERROR = "FailedOperation.SSLNotSupportedError"
 func (c *Client) ModifyInstanceSSLStatus(request *ModifyInstanceSSLStatusRequest) (response *ModifyInstanceSSLStatusResponse, err error) {
     return c.ModifyInstanceSSLStatusWithContext(context.Background(), request)
@@ -3001,6 +3006,7 @@ func (c *Client) ModifyInstanceSSLStatus(request *ModifyInstanceSSLStatusRequest
 // 本接口（ModifyInstanceSSLStatus）提供开关实例SSL的功能
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_MODIFYSSLCERTERROR = "FailedOperation.ModifySSLCertError"
 //  FAILEDOPERATION_SSLNOTSUPPORTEDERROR = "FailedOperation.SSLNotSupportedError"
 func (c *Client) ModifyInstanceSSLStatusWithContext(ctx context.Context, request *ModifyInstanceSSLStatusRequest) (response *ModifyInstanceSSLStatusResponse, err error) {
     if request == nil {

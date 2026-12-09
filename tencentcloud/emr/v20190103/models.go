@@ -3118,6 +3118,63 @@ func (r *DeployYarnConfResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeAirflowDagSourceRequestParams struct {
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeAirflowDagSourceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeAirflowDagSourceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAirflowDagSourceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAirflowDagSourceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAirflowDagSourceResponseParams struct {
+	// <p>dag源</p>
+	DagSource *AirflowDagSourceInput `json:"DagSource,omitnil,omitempty" name:"DagSource"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAirflowDagSourceResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAirflowDagSourceResponseParams `json:"Response"`
+}
+
+func (r *DescribeAirflowDagSourceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAirflowDagSourceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeAutoScaleGroupGlobalConfRequestParams struct {
 	// 实例ID。
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
@@ -10152,6 +10209,74 @@ type MetricTags struct {
 
 	// 指标Type
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+// Predefined struct for user
+type ModifyAirflowDagSourceRequestParams struct {
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>dag目录源</p>
+	DagSource *AirflowDagSourceInput `json:"DagSource,omitnil,omitempty" name:"DagSource"`
+
+	// <p>dag目录凭证</p>
+	Credential *AirflowGitCredentialInput `json:"Credential,omitnil,omitempty" name:"Credential"`
+}
+
+type ModifyAirflowDagSourceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>实例id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>dag目录源</p>
+	DagSource *AirflowDagSourceInput `json:"DagSource,omitnil,omitempty" name:"DagSource"`
+
+	// <p>dag目录凭证</p>
+	Credential *AirflowGitCredentialInput `json:"Credential,omitnil,omitempty" name:"Credential"`
+}
+
+func (r *ModifyAirflowDagSourceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAirflowDagSourceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "InstanceId")
+	delete(f, "DagSource")
+	delete(f, "Credential")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAirflowDagSourceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAirflowDagSourceResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyAirflowDagSourceResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyAirflowDagSourceResponseParams `json:"Response"`
+}
+
+func (r *ModifyAirflowDagSourceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAirflowDagSourceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user

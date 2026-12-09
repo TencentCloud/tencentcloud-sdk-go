@@ -206,6 +206,9 @@ const (
 	// UnsupportedOperation.HasManagedNodes
 	UNSUPPORTEDOPERATION_HASMANAGEDNODES = "UnsupportedOperation.HasManagedNodes"
 
+	// UnsupportedOperation.InternationalPrepaidWorkspaceNotReturnable
+	UNSUPPORTEDOPERATION_INTERNATIONALPREPAIDWORKSPACENOTRETURNABLE = "UnsupportedOperation.InternationalPrepaidWorkspaceNotReturnable"
+
 	// 类型节点不支持当前操作。
 	UNSUPPORTEDOPERATION_INVALIDNODEROLE = "UnsupportedOperation.InvalidNodeRole"
 

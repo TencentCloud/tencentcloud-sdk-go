@@ -23,6 +23,12 @@ const (
 	// 实例未就绪，请稍后重试。
 	FAILEDOPERATION_INSTANCENOTREADY = "FailedOperation.InstanceNotReady"
 
+	// 参数仅支持 Lite 类型消费组（需指定 LiteTopic）
+	INVALIDPARAMETERVALUE_LITESUBPARAMNOTSUPPORTED = "InvalidParameterValue.LiteSubParamNotSupported"
+
+	// LiteSubWildcard=true 时 LiteSubModel 必须为 Shared
+	INVALIDPARAMETERVALUE_LITESUBWILDCARDREQUIRESSHARED = "InvalidParameterValue.LiteSubWildcardRequiresShared"
+
 	// 已达到主题数上限。
 	LIMITEXCEEDED_TOPICNUM = "LimitExceeded.TopicNum"
 

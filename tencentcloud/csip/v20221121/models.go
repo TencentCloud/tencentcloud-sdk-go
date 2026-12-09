@@ -2309,7 +2309,7 @@ type AssetRiskItem struct {
 	// <p>风险规则ID</p>
 	RiskRuleId *string `json:"RiskRuleId,omitnil,omitempty" name:"RiskRuleId"`
 
-	// <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>
+	// <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
 	Classify *string `json:"Classify,omitnil,omitempty" name:"Classify"`
 
 	// <p>等保合规</p>
@@ -61420,6 +61420,58 @@ type Location struct {
 	City *string `json:"City,omitnil,omitempty" name:"City"`
 }
 
+type LogAnalysisDeliveryCategory struct {
+	// <p>产品名称</p>
+	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
+
+	// <p>日志分类</p>
+	LogCategory *string `json:"LogCategory,omitnil,omitempty" name:"LogCategory"`
+
+	// <p>分类级投递开关 0关闭 1开启</p>
+	Switch *int64 `json:"Switch,omitnil,omitempty" name:"Switch"`
+
+	// <p>分类级聚合投递状态，只读字段，写入时忽略。0未配置 1正常 2异常 4已关闭</p>
+	DeliveryStatus *int64 `json:"DeliveryStatus,omitnil,omitempty" name:"DeliveryStatus"`
+
+	// <p>该分类下的全部投递规则组。请求即完整集合：库里存在而本次未提交的规则组会被删除</p>
+	RuleGroups []*LogAnalysisDeliveryRuleGroup `json:"RuleGroups,omitnil,omitempty" name:"RuleGroups"`
+}
+
+type LogAnalysisDeliveryRuleGroup struct {
+	// <p>该组投递的日志子分类</p>
+	LogSubCategory []*string `json:"LogSubCategory,omitnil,omitempty" name:"LogSubCategory"`
+
+	// <p>是否投递该分类下全部子分类 0否 1是</p>
+	IsAllSubCategory *int64 `json:"IsAllSubCategory,omitnil,omitempty" name:"IsAllSubCategory"`
+
+	// <p>目标地域</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>日志集ID</p>
+	LogsetId *string `json:"LogsetId,omitnil,omitempty" name:"LogsetId"`
+
+	// <p>日志集名称</p>
+	LogsetName *string `json:"LogsetName,omitnil,omitempty" name:"LogsetName"`
+
+	// <p>Kafka TopicId / CLS TopicId</p>
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// <p>Kafka TopicName</p>
+	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
+
+	// <p>CLS投递任务ID，只读字段，写入时忽略</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>本规则组的投递状态，只读字段，写入时忽略</p>
+	DeliveryStatus *int64 `json:"DeliveryStatus,omitnil,omitempty" name:"DeliveryStatus"`
+
+	// <p>本规则组的错误信息，只读字段，写入时忽略</p>
+	ErrorInfo *string `json:"ErrorInfo,omitnil,omitempty" name:"ErrorInfo"`
+
+	// <p>最近更新时间，只读字段，写入时忽略</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
 type LogAppCollectPath struct {
 	// <p>配置ID</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
@@ -69484,6 +69536,67 @@ func (r *ModifyImageVulWhitelistResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyImageVulWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLogAnalysisCLSDeliveryDetailRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>按日志分类聚合的投递配置</p>
+	DeliveryCategories []*LogAnalysisDeliveryCategory `json:"DeliveryCategories,omitnil,omitempty" name:"DeliveryCategories"`
+}
+
+type ModifyLogAnalysisCLSDeliveryDetailRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>按日志分类聚合的投递配置</p>
+	DeliveryCategories []*LogAnalysisDeliveryCategory `json:"DeliveryCategories,omitnil,omitempty" name:"DeliveryCategories"`
+}
+
+func (r *ModifyLogAnalysisCLSDeliveryDetailRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLogAnalysisCLSDeliveryDetailRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "DeliveryCategories")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLogAnalysisCLSDeliveryDetailRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLogAnalysisCLSDeliveryDetailResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyLogAnalysisCLSDeliveryDetailResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyLogAnalysisCLSDeliveryDetailResponseParams `json:"Response"`
+}
+
+func (r *ModifyLogAnalysisCLSDeliveryDetailResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLogAnalysisCLSDeliveryDetailResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

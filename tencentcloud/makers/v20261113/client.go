@@ -45,6 +45,70 @@ func NewClient(credential common.CredentialIface, region string, clientProfile *
 }
 
 
+func NewBindDatabaseRequest() (request *BindDatabaseRequest) {
+    request = &BindDatabaseRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "BindDatabase")
+    
+    
+    return
+}
+
+func NewBindDatabaseResponse() (response *BindDatabaseResponse) {
+    response = &BindDatabaseResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BindDatabase
+// 把 READY 的库绑到同站点项目。下次部署按别名注入 {Alias}_URL、{Alias}_PUBLISHABLE_KEY、{Alias}_SECRET_KEY。别名缺省 MY_PG。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DATABASENOTREADY = "FailedOperation.DatabaseNotReady"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCEINUSE_BINDING = "ResourceInUse.Binding"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) BindDatabase(request *BindDatabaseRequest) (response *BindDatabaseResponse, err error) {
+    return c.BindDatabaseWithContext(context.Background(), request)
+}
+
+// BindDatabase
+// 把 READY 的库绑到同站点项目。下次部署按别名注入 {Alias}_URL、{Alias}_PUBLISHABLE_KEY、{Alias}_SECRET_KEY。别名缺省 MY_PG。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DATABASENOTREADY = "FailedOperation.DatabaseNotReady"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCEINUSE_BINDING = "ResourceInUse.Binding"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) BindDatabaseWithContext(ctx context.Context, request *BindDatabaseRequest) (response *BindDatabaseResponse, err error) {
+    if request == nil {
+        request = NewBindDatabaseRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "BindDatabase")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BindDatabase require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBindDatabaseResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewBlockProjectRequest() (request *BlockProjectRequest) {
     request = &BlockProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -155,6 +219,78 @@ func (c *Client) CancelDeploymentWithContext(ctx context.Context, request *Cance
     request.SetContext(ctx)
     
     response = NewCancelDeploymentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateDatabaseRequest() (request *CreateDatabaseRequest) {
+    request = &CreateDatabaseRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CreateDatabase")
+    
+    
+    return
+}
+
+func NewCreateDatabaseResponse() (response *CreateDatabaseResponse) {
+    response = &CreateDatabaseResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateDatabase
+// 创建平台托管 PostgreSQL。同步完成，成功时 Status 为 READY。库地域用 DatabaseRegion，不能用公共参数 Region。可选在就绪后绑定到项目。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DATABASECREATING = "FailedOperation.DatabaseCreating"
+//  FAILEDOPERATION_DATABASENOTREADY = "FailedOperation.DatabaseNotReady"
+//  FAILEDOPERATION_ZONENOTREADY = "FailedOperation.ZoneNotReady"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  OPERATIONDENIED_DATABASEACCESSNOTAPPROVED = "OperationDenied.DatabaseAccessNotApproved"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCEINUSE_BINDING = "ResourceInUse.Binding"
+//  RESOURCEINUSE_DATABASENAME = "ResourceInUse.DatabaseName"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CreateDatabase(request *CreateDatabaseRequest) (response *CreateDatabaseResponse, err error) {
+    return c.CreateDatabaseWithContext(context.Background(), request)
+}
+
+// CreateDatabase
+// 创建平台托管 PostgreSQL。同步完成，成功时 Status 为 READY。库地域用 DatabaseRegion，不能用公共参数 Region。可选在就绪后绑定到项目。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DATABASECREATING = "FailedOperation.DatabaseCreating"
+//  FAILEDOPERATION_DATABASENOTREADY = "FailedOperation.DatabaseNotReady"
+//  FAILEDOPERATION_ZONENOTREADY = "FailedOperation.ZoneNotReady"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  OPERATIONDENIED_DATABASEACCESSNOTAPPROVED = "OperationDenied.DatabaseAccessNotApproved"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCEINUSE_BINDING = "ResourceInUse.Binding"
+//  RESOURCEINUSE_DATABASENAME = "ResourceInUse.DatabaseName"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CreateDatabaseWithContext(ctx context.Context, request *CreateDatabaseRequest) (response *CreateDatabaseResponse, err error) {
+    if request == nil {
+        request = NewCreateDatabaseRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CreateDatabase")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateDatabase require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateDatabaseResponse()
     err = c.Send(request, response)
     return
 }
@@ -407,6 +543,64 @@ func (c *Client) CreateZoneCustomDomainWithContext(ctx context.Context, request 
     return
 }
 
+func NewDeleteDatabaseRequest() (request *DeleteDatabaseRequest) {
+    request = &DeleteDatabaseRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteDatabase")
+    
+    
+    return
+}
+
+func NewDeleteDatabaseResponse() (response *DeleteDatabaseResponse) {
+    response = &DeleteDatabaseResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteDatabase
+// 删除平台托管 PostgreSQL。已经是 DELETED 时直接成功。MIGRATING 时拒绝。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteDatabase(request *DeleteDatabaseRequest) (response *DeleteDatabaseResponse, err error) {
+    return c.DeleteDatabaseWithContext(context.Background(), request)
+}
+
+// DeleteDatabase
+// 删除平台托管 PostgreSQL。已经是 DELETED 时直接成功。MIGRATING 时拒绝。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteDatabaseWithContext(ctx context.Context, request *DeleteDatabaseRequest) (response *DeleteDatabaseResponse, err error) {
+    if request == nil {
+        request = NewDeleteDatabaseRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteDatabase")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteDatabase require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteDatabaseResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteProjectRequest() (request *DeleteProjectRequest) {
     request = &DeleteProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -639,6 +833,238 @@ func (c *Client) DeleteTokensWithContext(ctx context.Context, request *DeleteTok
     return
 }
 
+func NewDescribeAgentMetricsByZoneRequest() (request *DescribeAgentMetricsByZoneRequest) {
+    request = &DescribeAgentMetricsByZoneRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeAgentMetricsByZone")
+    
+    
+    return
+}
+
+func NewDescribeAgentMetricsByZoneResponse() (response *DescribeAgentMetricsByZoneResponse) {
+    response = &DescribeAgentMetricsByZoneResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAgentMetricsByZone
+// 查询站点维度 Agent 调用、模型调用、错误率、平均耗时、Token 消耗 KPI 概览、时序图表及按项目分页明细。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeAgentMetricsByZone(request *DescribeAgentMetricsByZoneRequest) (response *DescribeAgentMetricsByZoneResponse, err error) {
+    return c.DescribeAgentMetricsByZoneWithContext(context.Background(), request)
+}
+
+// DescribeAgentMetricsByZone
+// 查询站点维度 Agent 调用、模型调用、错误率、平均耗时、Token 消耗 KPI 概览、时序图表及按项目分页明细。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeAgentMetricsByZoneWithContext(ctx context.Context, request *DescribeAgentMetricsByZoneRequest) (response *DescribeAgentMetricsByZoneResponse, err error) {
+    if request == nil {
+        request = NewDescribeAgentMetricsByZoneRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeAgentMetricsByZone")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAgentMetricsByZone require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAgentMetricsByZoneResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeBlobStatsRequest() (request *DescribeBlobStatsRequest) {
+    request = &DescribeBlobStatsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeBlobStats")
+    
+    
+    return
+}
+
+func NewDescribeBlobStatsResponse() (response *DescribeBlobStatsResponse) {
+    response = &DescribeBlobStatsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeBlobStats
+// 查询站点或指定项目下 Blob 的读写请求次数、上下行流量时序以及存储容量快照曲线。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeBlobStats(request *DescribeBlobStatsRequest) (response *DescribeBlobStatsResponse, err error) {
+    return c.DescribeBlobStatsWithContext(context.Background(), request)
+}
+
+// DescribeBlobStats
+// 查询站点或指定项目下 Blob 的读写请求次数、上下行流量时序以及存储容量快照曲线。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeBlobStatsWithContext(ctx context.Context, request *DescribeBlobStatsRequest) (response *DescribeBlobStatsResponse, err error) {
+    if request == nil {
+        request = NewDescribeBlobStatsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeBlobStats")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeBlobStats require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeBlobStatsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCloudFunctionMetricsRequest() (request *DescribeCloudFunctionMetricsRequest) {
+    request = &DescribeCloudFunctionMetricsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeCloudFunctionMetrics")
+    
+    
+    return
+}
+
+func NewDescribeCloudFunctionMetricsResponse() (response *DescribeCloudFunctionMetricsResponse) {
+    response = &DescribeCloudFunctionMetricsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCloudFunctionMetrics
+// 查询云函数或 Agent 的调用次数、执行时长、内存占用、资源使用量、状态码分布、错误率与路径 Top 时序数据。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeCloudFunctionMetrics(request *DescribeCloudFunctionMetricsRequest) (response *DescribeCloudFunctionMetricsResponse, err error) {
+    return c.DescribeCloudFunctionMetricsWithContext(context.Background(), request)
+}
+
+// DescribeCloudFunctionMetrics
+// 查询云函数或 Agent 的调用次数、执行时长、内存占用、资源使用量、状态码分布、错误率与路径 Top 时序数据。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeCloudFunctionMetricsWithContext(ctx context.Context, request *DescribeCloudFunctionMetricsRequest) (response *DescribeCloudFunctionMetricsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCloudFunctionMetricsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeCloudFunctionMetrics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCloudFunctionMetrics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCloudFunctionMetricsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCloudFunctionProjectRequestCountRequest() (request *DescribeCloudFunctionProjectRequestCountRequest) {
+    request = &DescribeCloudFunctionProjectRequestCountRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeCloudFunctionProjectRequestCount")
+    
+    
+    return
+}
+
+func NewDescribeCloudFunctionProjectRequestCountResponse() (response *DescribeCloudFunctionProjectRequestCountResponse) {
+    response = &DescribeCloudFunctionProjectRequestCountResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCloudFunctionProjectRequestCount
+// 查询指定时间范围内站点下各项目的云函数或 Agent 请求总数，按请求数倒序返回最多 1000 个项目。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeCloudFunctionProjectRequestCount(request *DescribeCloudFunctionProjectRequestCountRequest) (response *DescribeCloudFunctionProjectRequestCountResponse, err error) {
+    return c.DescribeCloudFunctionProjectRequestCountWithContext(context.Background(), request)
+}
+
+// DescribeCloudFunctionProjectRequestCount
+// 查询指定时间范围内站点下各项目的云函数或 Agent 请求总数，按请求数倒序返回最多 1000 个项目。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeCloudFunctionProjectRequestCountWithContext(ctx context.Context, request *DescribeCloudFunctionProjectRequestCountRequest) (response *DescribeCloudFunctionProjectRequestCountResponse, err error) {
+    if request == nil {
+        request = NewDescribeCloudFunctionProjectRequestCountRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeCloudFunctionProjectRequestCount")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCloudFunctionProjectRequestCount require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCloudFunctionProjectRequestCountResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCosTempTokenRequest() (request *DescribeCosTempTokenRequest) {
     request = &DescribeCosTempTokenRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -693,6 +1119,296 @@ func (c *Client) DescribeCosTempTokenWithContext(ctx context.Context, request *D
     request.SetContext(ctx)
     
     response = NewDescribeCosTempTokenResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDatabaseBindingsRequest() (request *DescribeDatabaseBindingsRequest) {
+    request = &DescribeDatabaseBindingsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeDatabaseBindings")
+    
+    
+    return
+}
+
+func NewDescribeDatabaseBindingsResponse() (response *DescribeDatabaseBindingsResponse) {
+    response = &DescribeDatabaseBindingsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDatabaseBindings
+// 列出某库已绑定的项目，按绑定时间降序。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseBindings(request *DescribeDatabaseBindingsRequest) (response *DescribeDatabaseBindingsResponse, err error) {
+    return c.DescribeDatabaseBindingsWithContext(context.Background(), request)
+}
+
+// DescribeDatabaseBindings
+// 列出某库已绑定的项目，按绑定时间降序。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseBindingsWithContext(ctx context.Context, request *DescribeDatabaseBindingsRequest) (response *DescribeDatabaseBindingsResponse, err error) {
+    if request == nil {
+        request = NewDescribeDatabaseBindingsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeDatabaseBindings")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDatabaseBindings require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDatabaseBindingsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDatabaseDetailRequest() (request *DescribeDatabaseDetailRequest) {
+    request = &DescribeDatabaseDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeDatabaseDetail")
+    
+    
+    return
+}
+
+func NewDescribeDatabaseDetailResponse() (response *DescribeDatabaseDetailResponse) {
+    response = &DescribeDatabaseDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDatabaseDetail
+// 查询单个平台托管 PostgreSQL。不存在或不属于当前账号时返回 InvalidParameter。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseDetail(request *DescribeDatabaseDetailRequest) (response *DescribeDatabaseDetailResponse, err error) {
+    return c.DescribeDatabaseDetailWithContext(context.Background(), request)
+}
+
+// DescribeDatabaseDetail
+// 查询单个平台托管 PostgreSQL。不存在或不属于当前账号时返回 InvalidParameter。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseDetailWithContext(ctx context.Context, request *DescribeDatabaseDetailRequest) (response *DescribeDatabaseDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeDatabaseDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeDatabaseDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDatabaseDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDatabaseDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDatabaseObjectsRequest() (request *DescribeDatabaseObjectsRequest) {
+    request = &DescribeDatabaseObjectsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeDatabaseObjects")
+    
+    
+    return
+}
+
+func NewDescribeDatabaseObjectsResponse() (response *DescribeDatabaseObjectsResponse) {
+    response = &DescribeDatabaseObjectsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDatabaseObjects
+// 列出 public 下的表和视图。库必须 READY。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseObjects(request *DescribeDatabaseObjectsRequest) (response *DescribeDatabaseObjectsResponse, err error) {
+    return c.DescribeDatabaseObjectsWithContext(context.Background(), request)
+}
+
+// DescribeDatabaseObjects
+// 列出 public 下的表和视图。库必须 READY。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseObjectsWithContext(ctx context.Context, request *DescribeDatabaseObjectsRequest) (response *DescribeDatabaseObjectsResponse, err error) {
+    if request == nil {
+        request = NewDescribeDatabaseObjectsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeDatabaseObjects")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDatabaseObjects require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDatabaseObjectsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDatabaseQuotaRequest() (request *DescribeDatabaseQuotaRequest) {
+    request = &DescribeDatabaseQuotaRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeDatabaseQuota")
+    
+    
+    return
+}
+
+func NewDescribeDatabaseQuotaResponse() (response *DescribeDatabaseQuotaResponse) {
+    response = &DescribeDatabaseQuotaResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDatabaseQuota
+// 查询账号库数配额。Used 按 AppId 统计未删除的库。Limit 由入参 Plan 决定，缺省 plan-free。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseQuota(request *DescribeDatabaseQuotaRequest) (response *DescribeDatabaseQuotaResponse, err error) {
+    return c.DescribeDatabaseQuotaWithContext(context.Background(), request)
+}
+
+// DescribeDatabaseQuota
+// 查询账号库数配额。Used 按 AppId 统计未删除的库。Limit 由入参 Plan 决定，缺省 plan-free。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseQuotaWithContext(ctx context.Context, request *DescribeDatabaseQuotaRequest) (response *DescribeDatabaseQuotaResponse, err error) {
+    if request == nil {
+        request = NewDescribeDatabaseQuotaRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeDatabaseQuota")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDatabaseQuota require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDatabaseQuotaResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDatabasesRequest() (request *DescribeDatabasesRequest) {
+    request = &DescribeDatabasesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeDatabases")
+    
+    
+    return
+}
+
+func NewDescribeDatabasesResponse() (response *DescribeDatabasesResponse) {
+    response = &DescribeDatabasesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDatabases
+// 列出该 AppId 下未删除的库，按创建时间降序。不传 PageSize 时返回全部。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabases(request *DescribeDatabasesRequest) (response *DescribeDatabasesResponse, err error) {
+    return c.DescribeDatabasesWithContext(context.Background(), request)
+}
+
+// DescribeDatabases
+// 列出该 AppId 下未删除的库，按创建时间降序。不传 PageSize 时返回全部。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabasesWithContext(ctx context.Context, request *DescribeDatabasesRequest) (response *DescribeDatabasesResponse, err error) {
+    if request == nil {
+        request = NewDescribeDatabasesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeDatabases")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDatabases require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDatabasesResponse()
     err = c.Send(request, response)
     return
 }
@@ -871,6 +1587,64 @@ func (c *Client) DescribeEnvironmentsWithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeProjectDatabasesRequest() (request *DescribeProjectDatabasesRequest) {
+    request = &DescribeProjectDatabasesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeProjectDatabases")
+    
+    
+    return
+}
+
+func NewDescribeProjectDatabasesResponse() (response *DescribeProjectDatabasesResponse) {
+    response = &DescribeProjectDatabasesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeProjectDatabases
+// 列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeProjectDatabases(request *DescribeProjectDatabasesRequest) (response *DescribeProjectDatabasesResponse, err error) {
+    return c.DescribeProjectDatabasesWithContext(context.Background(), request)
+}
+
+// DescribeProjectDatabases
+// 列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeProjectDatabasesWithContext(ctx context.Context, request *DescribeProjectDatabasesRequest) (response *DescribeProjectDatabasesResponse, err error) {
+    if request == nil {
+        request = NewDescribeProjectDatabasesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeProjectDatabases")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeProjectDatabases require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeProjectDatabasesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeProjectEnvsRequest() (request *DescribeProjectEnvsRequest) {
     request = &DescribeProjectEnvsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -987,6 +1761,180 @@ func (c *Client) DescribeProjectsWithContext(ctx context.Context, request *Descr
     return
 }
 
+func NewDescribeTimingFunctionAnalysisDataRequest() (request *DescribeTimingFunctionAnalysisDataRequest) {
+    request = &DescribeTimingFunctionAnalysisDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeTimingFunctionAnalysisData")
+    
+    
+    return
+}
+
+func NewDescribeTimingFunctionAnalysisDataResponse() (response *DescribeTimingFunctionAnalysisDataResponse) {
+    response = &DescribeTimingFunctionAnalysisDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeTimingFunctionAnalysisData
+// 查询站点或项目下边缘函数的执行次数、CPU 耗时、挂钟耗时及分位时序数据。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingFunctionAnalysisData(request *DescribeTimingFunctionAnalysisDataRequest) (response *DescribeTimingFunctionAnalysisDataResponse, err error) {
+    return c.DescribeTimingFunctionAnalysisDataWithContext(context.Background(), request)
+}
+
+// DescribeTimingFunctionAnalysisData
+// 查询站点或项目下边缘函数的执行次数、CPU 耗时、挂钟耗时及分位时序数据。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingFunctionAnalysisDataWithContext(ctx context.Context, request *DescribeTimingFunctionAnalysisDataRequest) (response *DescribeTimingFunctionAnalysisDataResponse, err error) {
+    if request == nil {
+        request = NewDescribeTimingFunctionAnalysisDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeTimingFunctionAnalysisData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeTimingFunctionAnalysisData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeTimingFunctionAnalysisDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeTimingFunctionRequestCountDataRequest() (request *DescribeTimingFunctionRequestCountDataRequest) {
+    request = &DescribeTimingFunctionRequestCountDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeTimingFunctionRequestCountData")
+    
+    
+    return
+}
+
+func NewDescribeTimingFunctionRequestCountDataResponse() (response *DescribeTimingFunctionRequestCountDataResponse) {
+    response = &DescribeTimingFunctionRequestCountDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeTimingFunctionRequestCountData
+// 查询站点或项目下边缘函数总请求数、执行成功数与执行异常数三条时序曲线。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingFunctionRequestCountData(request *DescribeTimingFunctionRequestCountDataRequest) (response *DescribeTimingFunctionRequestCountDataResponse, err error) {
+    return c.DescribeTimingFunctionRequestCountDataWithContext(context.Background(), request)
+}
+
+// DescribeTimingFunctionRequestCountData
+// 查询站点或项目下边缘函数总请求数、执行成功数与执行异常数三条时序曲线。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingFunctionRequestCountDataWithContext(ctx context.Context, request *DescribeTimingFunctionRequestCountDataRequest) (response *DescribeTimingFunctionRequestCountDataResponse, err error) {
+    if request == nil {
+        request = NewDescribeTimingFunctionRequestCountDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeTimingFunctionRequestCountData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeTimingFunctionRequestCountData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeTimingFunctionRequestCountDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeTimingL7StatusCategoryDataRequest() (request *DescribeTimingL7StatusCategoryDataRequest) {
+    request = &DescribeTimingL7StatusCategoryDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeTimingL7StatusCategoryData")
+    
+    
+    return
+}
+
+func NewDescribeTimingL7StatusCategoryDataResponse() (response *DescribeTimingL7StatusCategoryDataResponse) {
+    response = &DescribeTimingL7StatusCategoryDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeTimingL7StatusCategoryData
+// 查询站点或指定项目下 1XX、2XX、3XX、4XX、5XX 五类 L7 状态码请求数时序曲线。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingL7StatusCategoryData(request *DescribeTimingL7StatusCategoryDataRequest) (response *DescribeTimingL7StatusCategoryDataResponse, err error) {
+    return c.DescribeTimingL7StatusCategoryDataWithContext(context.Background(), request)
+}
+
+// DescribeTimingL7StatusCategoryData
+// 查询站点或指定项目下 1XX、2XX、3XX、4XX、5XX 五类 L7 状态码请求数时序曲线。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingL7StatusCategoryDataWithContext(ctx context.Context, request *DescribeTimingL7StatusCategoryDataRequest) (response *DescribeTimingL7StatusCategoryDataResponse, err error) {
+    if request == nil {
+        request = NewDescribeTimingL7StatusCategoryDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeTimingL7StatusCategoryData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeTimingL7StatusCategoryData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeTimingL7StatusCategoryDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeZoneCustomDomainsRequest() (request *DescribeZoneCustomDomainsRequest) {
     request = &DescribeZoneCustomDomainsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1041,6 +1989,182 @@ func (c *Client) DescribeZoneCustomDomainsWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewDescribeZoneCustomDomainsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeZoneL7AnalysisDataRequest() (request *DescribeZoneL7AnalysisDataRequest) {
+    request = &DescribeZoneL7AnalysisDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeZoneL7AnalysisData")
+    
+    
+    return
+}
+
+func NewDescribeZoneL7AnalysisDataResponse() (response *DescribeZoneL7AnalysisDataResponse) {
+    response = &DescribeZoneL7AnalysisDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeZoneL7AnalysisData
+// 查询 Makers 站点级 L7 访问时序数据（流量、请求数、带宽），后台自动合并泛域名与非泛域名用量。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeZoneL7AnalysisData(request *DescribeZoneL7AnalysisDataRequest) (response *DescribeZoneL7AnalysisDataResponse, err error) {
+    return c.DescribeZoneL7AnalysisDataWithContext(context.Background(), request)
+}
+
+// DescribeZoneL7AnalysisData
+// 查询 Makers 站点级 L7 访问时序数据（流量、请求数、带宽），后台自动合并泛域名与非泛域名用量。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeZoneL7AnalysisDataWithContext(ctx context.Context, request *DescribeZoneL7AnalysisDataRequest) (response *DescribeZoneL7AnalysisDataResponse, err error) {
+    if request == nil {
+        request = NewDescribeZoneL7AnalysisDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeZoneL7AnalysisData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeZoneL7AnalysisData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeZoneL7AnalysisDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewExecuteDatabaseStatementRequest() (request *ExecuteDatabaseStatementRequest) {
+    request = &ExecuteDatabaseStatementRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ExecuteDatabaseStatement")
+    
+    
+    return
+}
+
+func NewExecuteDatabaseStatementResponse() (response *ExecuteDatabaseStatementResponse) {
+    response = &ExecuteDatabaseStatementResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ExecuteDatabaseStatement
+// 通过客户本身的 admin 账号来执行 PostgreSQL 数据库的管理操作。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ExecuteDatabaseStatement(request *ExecuteDatabaseStatementRequest) (response *ExecuteDatabaseStatementResponse, err error) {
+    return c.ExecuteDatabaseStatementWithContext(context.Background(), request)
+}
+
+// ExecuteDatabaseStatement
+// 通过客户本身的 admin 账号来执行 PostgreSQL 数据库的管理操作。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ExecuteDatabaseStatementWithContext(ctx context.Context, request *ExecuteDatabaseStatementRequest) (response *ExecuteDatabaseStatementResponse, err error) {
+    if request == nil {
+        request = NewExecuteDatabaseStatementRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ExecuteDatabaseStatement")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ExecuteDatabaseStatement require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewExecuteDatabaseStatementResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyDatabaseBindingRequest() (request *ModifyDatabaseBindingRequest) {
+    request = &ModifyDatabaseBindingRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyDatabaseBinding")
+    
+    
+    return
+}
+
+func NewModifyDatabaseBindingResponse() (response *ModifyDatabaseBindingResponse) {
+    response = &ModifyDatabaseBindingResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyDatabaseBinding
+// 修改已有绑定的别名。别名不变时直接成功。没有这条绑定返回 ResourceNotFound。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyDatabaseBinding(request *ModifyDatabaseBindingRequest) (response *ModifyDatabaseBindingResponse, err error) {
+    return c.ModifyDatabaseBindingWithContext(context.Background(), request)
+}
+
+// ModifyDatabaseBinding
+// 修改已有绑定的别名。别名不变时直接成功。没有这条绑定返回 ResourceNotFound。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyDatabaseBindingWithContext(ctx context.Context, request *ModifyDatabaseBindingRequest) (response *ModifyDatabaseBindingResponse, err error) {
+    if request == nil {
+        request = NewModifyDatabaseBindingRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyDatabaseBinding")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyDatabaseBinding require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyDatabaseBindingResponse()
     err = c.Send(request, response)
     return
 }
@@ -1227,6 +2351,64 @@ func (c *Client) ModifyZoneCustomDomainEnvWithContext(ctx context.Context, reque
     return
 }
 
+func NewRevealDatabaseCredentialRequest() (request *RevealDatabaseCredentialRequest) {
+    request = &RevealDatabaseCredentialRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "RevealDatabaseCredential")
+    
+    
+    return
+}
+
+func NewRevealDatabaseCredentialResponse() (response *RevealDatabaseCredentialResponse) {
+    response = &RevealDatabaseCredentialResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// RevealDatabaseCredential
+// 下发 Data API 的 pk_、sk_ 和地址。库必须 READY。Scope 只接受 authenticator。不返回数据库密码。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RevealDatabaseCredential(request *RevealDatabaseCredentialRequest) (response *RevealDatabaseCredentialResponse, err error) {
+    return c.RevealDatabaseCredentialWithContext(context.Background(), request)
+}
+
+// RevealDatabaseCredential
+// 下发 Data API 的 pk_、sk_ 和地址。库必须 READY。Scope 只接受 authenticator。不返回数据库密码。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RevealDatabaseCredentialWithContext(ctx context.Context, request *RevealDatabaseCredentialRequest) (response *RevealDatabaseCredentialResponse, err error) {
+    if request == nil {
+        request = NewRevealDatabaseCredentialRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "RevealDatabaseCredential")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("RevealDatabaseCredential require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewRevealDatabaseCredentialResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewRevertDeploymentRequest() (request *RevertDeploymentRequest) {
     request = &RevertDeploymentRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1281,6 +2463,122 @@ func (c *Client) RevertDeploymentWithContext(ctx context.Context, request *Rever
     request.SetContext(ctx)
     
     response = NewRevertDeploymentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewRotateDatabaseCredentialRequest() (request *RotateDatabaseCredentialRequest) {
+    request = &RotateDatabaseCredentialRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "RotateDatabaseCredential")
+    
+    
+    return
+}
+
+func NewRotateDatabaseCredentialResponse() (response *RotateDatabaseCredentialResponse) {
+    response = &RotateDatabaseCredentialResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// RotateDatabaseCredential
+// 更新密钥信息 PUBLISHABLE_KEY ，SECRET_KEY，更新后旧密钥立即失效。项目需要重新部署才能更新到新的密钥，过程中访问会中断。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RotateDatabaseCredential(request *RotateDatabaseCredentialRequest) (response *RotateDatabaseCredentialResponse, err error) {
+    return c.RotateDatabaseCredentialWithContext(context.Background(), request)
+}
+
+// RotateDatabaseCredential
+// 更新密钥信息 PUBLISHABLE_KEY ，SECRET_KEY，更新后旧密钥立即失效。项目需要重新部署才能更新到新的密钥，过程中访问会中断。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RotateDatabaseCredentialWithContext(ctx context.Context, request *RotateDatabaseCredentialRequest) (response *RotateDatabaseCredentialResponse, err error) {
+    if request == nil {
+        request = NewRotateDatabaseCredentialRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "RotateDatabaseCredential")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("RotateDatabaseCredential require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewRotateDatabaseCredentialResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewUnbindDatabaseRequest() (request *UnbindDatabaseRequest) {
+    request = &UnbindDatabaseRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "UnbindDatabase")
+    
+    
+    return
+}
+
+func NewUnbindDatabaseResponse() (response *UnbindDatabaseResponse) {
+    response = &UnbindDatabaseResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UnbindDatabase
+// 删除一条数据库和项目的绑定。不删库、不删项目。没有这条绑定返回 ResourceNotFound。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) UnbindDatabase(request *UnbindDatabaseRequest) (response *UnbindDatabaseResponse, err error) {
+    return c.UnbindDatabaseWithContext(context.Background(), request)
+}
+
+// UnbindDatabase
+// 删除一条数据库和项目的绑定。不删库、不删项目。没有这条绑定返回 ResourceNotFound。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) UnbindDatabaseWithContext(ctx context.Context, request *UnbindDatabaseRequest) (response *UnbindDatabaseResponse, err error) {
+    if request == nil {
+        request = NewUnbindDatabaseRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "UnbindDatabase")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UnbindDatabase require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUnbindDatabaseResponse()
     err = c.Send(request, response)
     return
 }

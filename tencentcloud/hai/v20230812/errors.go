@@ -242,6 +242,9 @@ const (
 	// 不支持多Deployment场景
 	UNSUPPORTEDOPERATION_MULTIDEPLOYMENTNOTSUPPORTED = "UnsupportedOperation.MultiDeploymentNotSupported"
 
+	// 该实例不支持退费询价
+	UNSUPPORTEDOPERATION_NOTSUPPORTINQUIREPRICE = "UnsupportedOperation.NotSupportInquirePrice"
+
 	// 不支持同时操作预付费和后付费实例
 	UNSUPPORTEDOPERATION_NOTSUPPORTTERMINATEPREPAIDANDPOSTPAID = "UnsupportedOperation.NotSupportTerminatePrePaidAndPostPaid"
 

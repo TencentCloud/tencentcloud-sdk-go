@@ -122,6 +122,8 @@ func NewCreateConsumerGroupResponse() (response *CreateConsumerGroupResponse) {
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_INSTANCENOTREADY = "FailedOperation.InstanceNotReady"
+//  INVALIDPARAMETERVALUE_LITESUBPARAMNOTSUPPORTED = "InvalidParameterValue.LiteSubParamNotSupported"
+//  INVALIDPARAMETERVALUE_LITESUBWILDCARDREQUIRESSHARED = "InvalidParameterValue.LiteSubWildcardRequiresShared"
 //  RESOURCENOTFOUND_INSTANCE = "ResourceNotFound.Instance"
 //  UNSUPPORTEDOPERATION_RESOURCEALREADYEXISTS = "UnsupportedOperation.ResourceAlreadyExists"
 func (c *Client) CreateConsumerGroup(request *CreateConsumerGroupRequest) (response *CreateConsumerGroupResponse, err error) {
@@ -136,6 +138,8 @@ func (c *Client) CreateConsumerGroup(request *CreateConsumerGroupRequest) (respo
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_INSTANCENOTREADY = "FailedOperation.InstanceNotReady"
+//  INVALIDPARAMETERVALUE_LITESUBPARAMNOTSUPPORTED = "InvalidParameterValue.LiteSubParamNotSupported"
+//  INVALIDPARAMETERVALUE_LITESUBWILDCARDREQUIRESSHARED = "InvalidParameterValue.LiteSubWildcardRequiresShared"
 //  RESOURCENOTFOUND_INSTANCE = "ResourceNotFound.Instance"
 //  UNSUPPORTEDOPERATION_RESOURCEALREADYEXISTS = "UnsupportedOperation.ResourceAlreadyExists"
 func (c *Client) CreateConsumerGroupWithContext(ctx context.Context, request *CreateConsumerGroupRequest) (response *CreateConsumerGroupResponse, err error) {
@@ -180,6 +184,8 @@ func NewCreateConsumerLabelResponse() (response *CreateConsumerLabelResponse) {
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_INSTANCENOTREADY = "FailedOperation.InstanceNotReady"
+//  INVALIDPARAMETERVALUE_LITESUBPARAMNOTSUPPORTED = "InvalidParameterValue.LiteSubParamNotSupported"
+//  INVALIDPARAMETERVALUE_LITESUBWILDCARDREQUIRESSHARED = "InvalidParameterValue.LiteSubWildcardRequiresShared"
 //  RESOURCENOTFOUND_INSTANCE = "ResourceNotFound.Instance"
 //  UNSUPPORTEDOPERATION_RESOURCEALREADYEXISTS = "UnsupportedOperation.ResourceAlreadyExists"
 func (c *Client) CreateConsumerLabel(request *CreateConsumerLabelRequest) (response *CreateConsumerLabelResponse, err error) {
@@ -192,6 +198,8 @@ func (c *Client) CreateConsumerLabel(request *CreateConsumerLabelRequest) (respo
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_INSTANCENOTREADY = "FailedOperation.InstanceNotReady"
+//  INVALIDPARAMETERVALUE_LITESUBPARAMNOTSUPPORTED = "InvalidParameterValue.LiteSubParamNotSupported"
+//  INVALIDPARAMETERVALUE_LITESUBWILDCARDREQUIRESSHARED = "InvalidParameterValue.LiteSubWildcardRequiresShared"
 //  RESOURCENOTFOUND_INSTANCE = "ResourceNotFound.Instance"
 //  UNSUPPORTEDOPERATION_RESOURCEALREADYEXISTS = "UnsupportedOperation.ResourceAlreadyExists"
 func (c *Client) CreateConsumerLabelWithContext(ctx context.Context, request *CreateConsumerLabelRequest) (response *CreateConsumerLabelResponse, err error) {

@@ -161,32 +161,44 @@ type ConsumeGroupItem struct {
 
 	// <p>自定义的死信Topic名称</p>
 	DeadLetterTargetTopic *string `json:"DeadLetterTargetTopic,omitnil,omitempty" name:"DeadLetterTargetTopic"`
+
+	// <p>资源更新时间</p><p>单位：毫秒</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>Lite 订阅模式</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LiteSubModel *string `json:"LiteSubModel,omitnil,omitempty" name:"LiteSubModel"`
+
+	// <p>Lite 是否通配订阅</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LiteSubWildcard *bool `json:"LiteSubWildcard,omitnil,omitempty" name:"LiteSubWildcard"`
 }
 
 type ConsumerClient struct {
-	// 客户端ID
+	// <p>客户端ID</p>
 	ClientId *string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
 
-	// 客户端地址
+	// <p>客户端地址</p>
 	ClientAddr *string `json:"ClientAddr,omitnil,omitempty" name:"ClientAddr"`
 
-	// 客户端SDK语言
+	// <p>客户端SDK语言</p>
 	Language *string `json:"Language,omitnil,omitempty" name:"Language"`
 
-	// 客户端SDK版本
+	// <p>客户端SDK版本</p>
 	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
 
-	// 客户端消费堆积
+	// <p>客户端消费堆积</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ConsumerLag *int64 `json:"ConsumerLag,omitnil,omitempty" name:"ConsumerLag"`
 
-	// 消费者客户端类型，枚举值如下：
-	// 
-	// - grpc：GRPC协议
-	// - remoting：Remoting协议
-	// - http：HTTP协议
+	// <p>消费者客户端类型，枚举值如下：</p><ul><li>grpc：GRPC协议</li><li>remoting：Remoting协议</li><li>http：HTTP协议</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ChannelProtocol *string `json:"ChannelProtocol,omitnil,omitempty" name:"ChannelProtocol"`
+
+	// <p>开启灰度消费特性后，此值为消费者实例的灰度标签</p><p>参数格式：gray-label</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ConsumerLabel *string `json:"ConsumerLabel,omitnil,omitempty" name:"ConsumerLabel"`
 }
 
 type ConsumerLabel struct {
@@ -327,6 +339,12 @@ type CreateConsumerGroupRequestParams struct {
 
 	// <p>自定义死信 Topic</p><p>非必选，死信消息默认投递到系统死信 Topic</p>
 	DeadLetterTargetTopic *string `json:"DeadLetterTargetTopic,omitnil,omitempty" name:"DeadLetterTargetTopic"`
+
+	// <p>是否开启通配符订阅</p><p>默认值：false</p>
+	LiteSubWildcard *bool `json:"LiteSubWildcard,omitnil,omitempty" name:"LiteSubWildcard"`
+
+	// <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+	LiteSubModel *string `json:"LiteSubModel,omitnil,omitempty" name:"LiteSubModel"`
 }
 
 type CreateConsumerGroupRequest struct {
@@ -361,6 +379,12 @@ type CreateConsumerGroupRequest struct {
 
 	// <p>自定义死信 Topic</p><p>非必选，死信消息默认投递到系统死信 Topic</p>
 	DeadLetterTargetTopic *string `json:"DeadLetterTargetTopic,omitnil,omitempty" name:"DeadLetterTargetTopic"`
+
+	// <p>是否开启通配符订阅</p><p>默认值：false</p>
+	LiteSubWildcard *bool `json:"LiteSubWildcard,omitnil,omitempty" name:"LiteSubWildcard"`
+
+	// <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+	LiteSubModel *string `json:"LiteSubModel,omitnil,omitempty" name:"LiteSubModel"`
 }
 
 func (r *CreateConsumerGroupRequest) ToJsonString() string {
@@ -385,6 +409,8 @@ func (r *CreateConsumerGroupRequest) FromJsonString(s string) error {
 	delete(f, "RetryPolicy")
 	delete(f, "LiteTopic")
 	delete(f, "DeadLetterTargetTopic")
+	delete(f, "LiteSubWildcard")
+	delete(f, "LiteSubModel")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateConsumerGroupRequest has unknown keys!", "")
 	}
@@ -2046,10 +2072,24 @@ type DescribeConsumerGroupResponseParams struct {
 	ConsumeModel *string `json:"ConsumeModel,omitnil,omitempty" name:"ConsumeModel"`
 
 	// <p>订阅的轻量主题（仅适用于轻量消费模式）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
 	LiteTopic *string `json:"LiteTopic,omitnil,omitempty" name:"LiteTopic"`
 
 	// <p>自定义死信Topic</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
 	DeadLetterTargetTopic *string `json:"DeadLetterTargetTopic,omitnil,omitempty" name:"DeadLetterTargetTopic"`
+
+	// <p>资源更新时间</p><p>单位：毫秒</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>是否开启通配符订阅</p><p>默认值：false</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LiteSubWildcard *bool `json:"LiteSubWildcard,omitnil,omitempty" name:"LiteSubWildcard"`
+
+	// <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LiteSubModel *string `json:"LiteSubModel,omitnil,omitempty" name:"LiteSubModel"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -3265,6 +3305,14 @@ type DescribeMessageResponseParams struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DelayMessageStatus *string `json:"DelayMessageStatus,omitnil,omitempty" name:"DelayMessageStatus"`
 
+	// <p>同 UniqKey/MsgId 命中的消息总条数，为 0 时表示没有重复消息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DuplicateMessagesCount *int64 `json:"DuplicateMessagesCount,omitnil,omitempty" name:"DuplicateMessagesCount"`
+
+	// <p>同 UniqKey/MsgId 命中的其它消息列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DuplicateMessages []*DuplicateMessageItem `json:"DuplicateMessages,omitnil,omitempty" name:"DuplicateMessages"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -4368,6 +4416,10 @@ type DescribeTopicResponseParams struct {
 	// <p>自动过期时间</p><p>单位：分钟</p><p>仅适用于轻量主题</p>
 	AutoExpireTime *int64 `json:"AutoExpireTime,omitnil,omitempty" name:"AutoExpireTime"`
 
+	// <p>主题的更新时间</p><p>单位：毫秒</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -4591,6 +4643,28 @@ func (r *DoHealthCheckOnMigratingTopicResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *DoHealthCheckOnMigratingTopicResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type DuplicateMessageItem struct {
+	// 消息体
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Body *string `json:"Body,omitnil,omitempty" name:"Body"`
+
+	// 详情参数
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Properties *string `json:"Properties,omitnil,omitempty" name:"Properties"`
+
+	// 生产时间
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProduceTime *string `json:"ProduceTime,omitnil,omitempty" name:"ProduceTime"`
+
+	// 消息ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MessageId *string `json:"MessageId,omitnil,omitempty" name:"MessageId"`
+
+	// 生产者地址
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProducerAddr *string `json:"ProducerAddr,omitnil,omitempty" name:"ProducerAddr"`
 }
 
 type Endpoint struct {
@@ -5020,33 +5094,37 @@ type IpRule struct {
 }
 
 type MessageItem struct {
-	// 消息ID
+	// <p>消息ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MsgId *string `json:"MsgId,omitnil,omitempty" name:"MsgId"`
 
-	// 消息tag
+	// <p>消息tag</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Tags *string `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 消息key
+	// <p>消息key</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Keys *string `json:"Keys,omitnil,omitempty" name:"Keys"`
 
-	// 客户端地址	
+	// <p>客户端地址</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ProducerAddr *string `json:"ProducerAddr,omitnil,omitempty" name:"ProducerAddr"`
 
-	// 消息发送时间	
+	// <p>消息发送时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ProduceTime *string `json:"ProduceTime,omitnil,omitempty" name:"ProduceTime"`
 
-	// 死信重发次数	
+	// <p>死信重发次数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DeadLetterResendTimes *int64 `json:"DeadLetterResendTimes,omitnil,omitempty" name:"DeadLetterResendTimes"`
 
-	// 死信重发成功次数
+	// <p>死信重发成功次数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DeadLetterResendSuccessTimes *int64 `json:"DeadLetterResendSuccessTimes,omitnil,omitempty" name:"DeadLetterResendSuccessTimes"`
+
+	// <p>消息进入死信队列的时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EnterDeadLetterTime *string `json:"EnterDeadLetterTime,omitnil,omitempty" name:"EnterDeadLetterTime"`
 }
 
 type MessageTraceItem struct {
@@ -5802,7 +5880,7 @@ type PutConsumerRouteConfigRequestParams struct {
 	// <p>消费组</p>
 	Group *string `json:"Group,omitnil,omitempty" name:"Group"`
 
-	// <p>路由规则</p>
+	// <p>路由规则</p><p>覆盖式写入</p>
 	Rules []*RouteRule `json:"Rules,omitnil,omitempty" name:"Rules"`
 }
 
@@ -5818,7 +5896,7 @@ type PutConsumerRouteConfigRequest struct {
 	// <p>消费组</p>
 	Group *string `json:"Group,omitnil,omitempty" name:"Group"`
 
-	// <p>路由规则</p>
+	// <p>路由规则</p><p>覆盖式写入</p>
 	Rules []*RouteRule `json:"Rules,omitnil,omitempty" name:"Rules"`
 }
 
@@ -6163,6 +6241,16 @@ func (r *ResetConsumerGroupOffsetResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type ResourcePermVo struct {
+	// <p>是否有消息的读权限</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PermRead *bool `json:"PermRead,omitnil,omitempty" name:"PermRead"`
+
+	// <p>是否有消息的写权限</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PermWrite *bool `json:"PermWrite,omitnil,omitempty" name:"PermWrite"`
+}
+
 type RetryPolicy struct {
 	// 重试策略类型，枚举值如下：
 	// 
@@ -6175,36 +6263,44 @@ type RetryPolicy struct {
 }
 
 type RoleItem struct {
-	// 角色名称
+	// <p>角色名称</p>
 	RoleName *string `json:"RoleName,omitnil,omitempty" name:"RoleName"`
 
-	// 是否开启消费
+	// <p>是否开启消费</p>
 	PermRead *bool `json:"PermRead,omitnil,omitempty" name:"PermRead"`
 
-	// 是否开启生产
+	// <p>是否开启生产</p>
 	PermWrite *bool `json:"PermWrite,omitnil,omitempty" name:"PermWrite"`
 
-	// Access Key
+	// <p>Access Key</p>
 	AccessKey *string `json:"AccessKey,omitnil,omitempty" name:"AccessKey"`
 
-	// Secret Key
+	// <p>Secret Key</p>
 	SecretKey *string `json:"SecretKey,omitnil,omitempty" name:"SecretKey"`
 
-	// 备注信息
+	// <p>备注信息</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 角色的创建时间，**Unix时间戳（毫秒）**
+	// <p>角色的创建时间，<strong>Unix时间戳（毫秒）</strong></p>
 	CreatedTime *int64 `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
-	// 角色的更新时间，**Unix时间戳（毫秒）**
+	// <p>角色的更新时间，<strong>Unix时间戳（毫秒）</strong></p>
 	ModifiedTime *int64 `json:"ModifiedTime,omitnil,omitempty" name:"ModifiedTime"`
 
-	// 权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&消费组级别）
+	// <p>权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&amp;消费组级别）</p>
 	PermType *string `json:"PermType,omitnil,omitempty" name:"PermType"`
 
-	// Topic和Group维度权限配置
+	// <p>Topic和Group维度权限配置</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DetailedRolePerms []*DetailedRolePerm `json:"DetailedRolePerms,omitnil,omitempty" name:"DetailedRolePerms"`
+
+	// <p>此角色对相关Topic的权限明细</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TopicPerm *ResourcePermVo `json:"TopicPerm,omitnil,omitempty" name:"TopicPerm"`
+
+	// <p>此角色对相关ConsumeGroup的权限明细</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	GroupPerm *ResourcePermVo `json:"GroupPerm,omitnil,omitempty" name:"GroupPerm"`
 }
 
 // Predefined struct for user
@@ -6700,6 +6796,14 @@ type TopicItem struct {
 	// <p>LITE 类型 Topic 专用：自动过期时间</p><p>单位：分钟</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AutoExpireTime *uint64 `json:"AutoExpireTime,omitnil,omitempty" name:"AutoExpireTime"`
+
+	// <p>主题创建时间</p><p>单位：毫秒</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreateTime *int64 `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>主题更新时间</p><p>单位：毫秒</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }
 
 type TopicStageChangeResult struct {

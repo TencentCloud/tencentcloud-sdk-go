@@ -20,8 +20,17 @@ const (
 	// 操作失败。
 	FAILEDOPERATION = "FailedOperation"
 
+	// FailedOperation.DatabaseCreating
+	FAILEDOPERATION_DATABASECREATING = "FailedOperation.DatabaseCreating"
+
+	// FailedOperation.DatabaseNotReady
+	FAILEDOPERATION_DATABASENOTREADY = "FailedOperation.DatabaseNotReady"
+
 	// Git 授权已过期。
 	FAILEDOPERATION_GITAUTHEXPIRED = "FailedOperation.GitAuthExpired"
+
+	// FailedOperation.ZoneNotReady
+	FAILEDOPERATION_ZONENOTREADY = "FailedOperation.ZoneNotReady"
 
 	// 内部错误。
 	INTERNALERROR = "InternalError"
@@ -37,6 +46,18 @@ const (
 
 	// 当前套餐不支持该操作，或已达到套餐配额上限。
 	LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+
+	// OperationDenied.DatabaseAccessNotApproved
+	OPERATIONDENIED_DATABASEACCESSNOTAPPROVED = "OperationDenied.DatabaseAccessNotApproved"
+
+	// ResourceInUse.Alias
+	RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+
+	// ResourceInUse.Binding
+	RESOURCEINUSE_BINDING = "ResourceInUse.Binding"
+
+	// ResourceInUse.DatabaseName
+	RESOURCEINUSE_DATABASENAME = "ResourceInUse.DatabaseName"
 
 	// 资源不存在。
 	RESOURCENOTFOUND = "ResourceNotFound"

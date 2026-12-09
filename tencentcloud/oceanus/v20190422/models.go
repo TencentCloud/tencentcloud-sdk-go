@@ -1110,6 +1110,12 @@ type CreateJobConfigRequestParams struct {
 
 	// <p>状态桶名字</p>
 	StateCOSBucket *string `json:"StateCOSBucket,omitnil,omitempty" name:"StateCOSBucket"`
+
+	// <p>Session集群SerialId</p>
+	SessionClusterSerialId *string `json:"SessionClusterSerialId,omitnil,omitempty" name:"SessionClusterSerialId"`
+
+	// <p>增量作业调度间隔(秒)</p>
+	ScheduleInterval *int64 `json:"ScheduleInterval,omitnil,omitempty" name:"ScheduleInterval"`
 }
 
 type CreateJobConfigRequest struct {
@@ -1240,6 +1246,12 @@ type CreateJobConfigRequest struct {
 
 	// <p>状态桶名字</p>
 	StateCOSBucket *string `json:"StateCOSBucket,omitnil,omitempty" name:"StateCOSBucket"`
+
+	// <p>Session集群SerialId</p>
+	SessionClusterSerialId *string `json:"SessionClusterSerialId,omitnil,omitempty" name:"SessionClusterSerialId"`
+
+	// <p>增量作业调度间隔(秒)</p>
+	ScheduleInterval *int64 `json:"ScheduleInterval,omitnil,omitempty" name:"ScheduleInterval"`
 }
 
 func (r *CreateJobConfigRequest) ToJsonString() string {
@@ -1296,6 +1308,8 @@ func (r *CreateJobConfigRequest) FromJsonString(s string) error {
 	delete(f, "OperatorName")
 	delete(f, "ConfigScope")
 	delete(f, "StateCOSBucket")
+	delete(f, "SessionClusterSerialId")
+	delete(f, "ScheduleInterval")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateJobConfigRequest has unknown keys!", "")
 	}
@@ -1329,93 +1343,105 @@ func (r *CreateJobConfigResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateJobRequestParams struct {
-	// 作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名
+	// <p>作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 作业的类型，1 表示 SQL 作业，2 表示 JAR 作业
+	// <p>作业的类型，1 表示 SQL 作业，2 表示 JAR 作业</p>
 	JobType *int64 `json:"JobType,omitnil,omitempty" name:"JobType"`
 
-	// 集群的类型，1 表示共享集群，2 表示独享集群
+	// <p>集群的类型，1 表示共享集群，2 表示独享集群</p>
 	ClusterType *int64 `json:"ClusterType,omitnil,omitempty" name:"ClusterType"`
 
-	// 当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID
+	// <p>当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存
+	// <p>设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存</p>
 	CuMem *uint64 `json:"CuMem,omitnil,omitempty" name:"CuMem"`
 
-	// 作业的备注信息，可以随意设置
+	// <p>作业的备注信息，可以随意设置</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 作业名所属文件夹ID，根目录为"root"
+	// <p>作业名所属文件夹ID，根目录为&quot;root&quot;</p>
 	FolderId *string `json:"FolderId,omitnil,omitempty" name:"FolderId"`
 
-	// 作业运行的Flink版本
+	// <p>作业运行的Flink版本</p>
 	FlinkVersion *string `json:"FlinkVersion,omitnil,omitempty" name:"FlinkVersion"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
-	// 作业标签
+	// <p>作业标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 作业描述
+	// <p>作业描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 开启默认告警
+	// <p>开启默认告警</p>
 	OpenJobDefaultAlarm *int64 `json:"OpenJobDefaultAlarm,omitnil,omitempty" name:"OpenJobDefaultAlarm"`
 
-	// 用户Uid
+	// <p>用户Uid</p>
 	Uid *int64 `json:"Uid,omitnil,omitempty" name:"Uid"`
 
-	// jdk版本
+	// <p>jdk版本</p>
 	JdkVersion *string `json:"JdkVersion,omitnil,omitempty" name:"JdkVersion"`
+
+	// <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+	RunningMode *int64 `json:"RunningMode,omitnil,omitempty" name:"RunningMode"`
+
+	// <p>增量作业开启调度</p>
+	ScheduleEnabled *int64 `json:"ScheduleEnabled,omitnil,omitempty" name:"ScheduleEnabled"`
 }
 
 type CreateJobRequest struct {
 	*tchttp.BaseRequest
 	
-	// 作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名
+	// <p>作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 作业的类型，1 表示 SQL 作业，2 表示 JAR 作业
+	// <p>作业的类型，1 表示 SQL 作业，2 表示 JAR 作业</p>
 	JobType *int64 `json:"JobType,omitnil,omitempty" name:"JobType"`
 
-	// 集群的类型，1 表示共享集群，2 表示独享集群
+	// <p>集群的类型，1 表示共享集群，2 表示独享集群</p>
 	ClusterType *int64 `json:"ClusterType,omitnil,omitempty" name:"ClusterType"`
 
-	// 当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID
+	// <p>当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存
+	// <p>设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存</p>
 	CuMem *uint64 `json:"CuMem,omitnil,omitempty" name:"CuMem"`
 
-	// 作业的备注信息，可以随意设置
+	// <p>作业的备注信息，可以随意设置</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 作业名所属文件夹ID，根目录为"root"
+	// <p>作业名所属文件夹ID，根目录为&quot;root&quot;</p>
 	FolderId *string `json:"FolderId,omitnil,omitempty" name:"FolderId"`
 
-	// 作业运行的Flink版本
+	// <p>作业运行的Flink版本</p>
 	FlinkVersion *string `json:"FlinkVersion,omitnil,omitempty" name:"FlinkVersion"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
-	// 作业标签
+	// <p>作业标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 作业描述
+	// <p>作业描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 开启默认告警
+	// <p>开启默认告警</p>
 	OpenJobDefaultAlarm *int64 `json:"OpenJobDefaultAlarm,omitnil,omitempty" name:"OpenJobDefaultAlarm"`
 
-	// 用户Uid
+	// <p>用户Uid</p>
 	Uid *int64 `json:"Uid,omitnil,omitempty" name:"Uid"`
 
-	// jdk版本
+	// <p>jdk版本</p>
 	JdkVersion *string `json:"JdkVersion,omitnil,omitempty" name:"JdkVersion"`
+
+	// <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+	RunningMode *int64 `json:"RunningMode,omitnil,omitempty" name:"RunningMode"`
+
+	// <p>增量作业开启调度</p>
+	ScheduleEnabled *int64 `json:"ScheduleEnabled,omitnil,omitempty" name:"ScheduleEnabled"`
 }
 
 func (r *CreateJobRequest) ToJsonString() string {
@@ -1444,6 +1470,8 @@ func (r *CreateJobRequest) FromJsonString(s string) error {
 	delete(f, "OpenJobDefaultAlarm")
 	delete(f, "Uid")
 	delete(f, "JdkVersion")
+	delete(f, "RunningMode")
+	delete(f, "ScheduleEnabled")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateJobRequest has unknown keys!", "")
 	}
@@ -1452,7 +1480,7 @@ func (r *CreateJobRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateJobResponseParams struct {
-	// 作业Id
+	// <p>作业Id</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1823,38 +1851,38 @@ func (r *CreateOceanusClusterResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateResourceConfigRequestParams struct {
-	// 资源ID
+	// <p>资源ID</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// 位置信息
+	// <p>位置信息</p>
 	ResourceLoc *ResourceLoc `json:"ResourceLoc,omitnil,omitempty" name:"ResourceLoc"`
 
-	// 资源描述信息
+	// <p>资源描述信息</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 1： 资源版本达到上限，自动删除最早可删除的版本
+	// <p>1： 资源版本达到上限，自动删除最早可删除的版本</p>
 	AutoDelete *int64 `json:"AutoDelete,omitnil,omitempty" name:"AutoDelete"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 }
 
 type CreateResourceConfigRequest struct {
 	*tchttp.BaseRequest
 	
-	// 资源ID
+	// <p>资源ID</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// 位置信息
+	// <p>位置信息</p>
 	ResourceLoc *ResourceLoc `json:"ResourceLoc,omitnil,omitempty" name:"ResourceLoc"`
 
-	// 资源描述信息
+	// <p>资源描述信息</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 1： 资源版本达到上限，自动删除最早可删除的版本
+	// <p>1： 资源版本达到上限，自动删除最早可删除的版本</p>
 	AutoDelete *int64 `json:"AutoDelete,omitnil,omitempty" name:"AutoDelete"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 }
 
@@ -1883,7 +1911,7 @@ func (r *CreateResourceConfigRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateResourceConfigResponseParams struct {
-	// 资源版本ID
+	// <p>资源版本ID</p>
 	Version *int64 `json:"Version,omitnil,omitempty" name:"Version"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1908,50 +1936,50 @@ func (r *CreateResourceConfigResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateResourceRequestParams struct {
-	// 资源位置
+	// <p>资源位置</p>
 	ResourceLoc *ResourceLoc `json:"ResourceLoc,omitnil,omitempty" name:"ResourceLoc"`
 
-	// 资源类型。目前只支持 JAR，取值为 1
+	// <p>资源类型。目前只支持 JAR，取值为 1</p>
 	ResourceType *int64 `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// 资源描述
+	// <p>资源描述</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 资源名称
+	// <p>资源名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 资源版本描述
+	// <p>资源版本描述</p>
 	ResourceConfigRemark *string `json:"ResourceConfigRemark,omitnil,omitempty" name:"ResourceConfigRemark"`
 
-	// 目录ID
+	// <p>目录ID</p>
 	FolderId *string `json:"FolderId,omitnil,omitempty" name:"FolderId"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 }
 
 type CreateResourceRequest struct {
 	*tchttp.BaseRequest
 	
-	// 资源位置
+	// <p>资源位置</p>
 	ResourceLoc *ResourceLoc `json:"ResourceLoc,omitnil,omitempty" name:"ResourceLoc"`
 
-	// 资源类型。目前只支持 JAR，取值为 1
+	// <p>资源类型。目前只支持 JAR，取值为 1</p>
 	ResourceType *int64 `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// 资源描述
+	// <p>资源描述</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 资源名称
+	// <p>资源名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 资源版本描述
+	// <p>资源版本描述</p>
 	ResourceConfigRemark *string `json:"ResourceConfigRemark,omitnil,omitempty" name:"ResourceConfigRemark"`
 
-	// 目录ID
+	// <p>目录ID</p>
 	FolderId *string `json:"FolderId,omitnil,omitempty" name:"FolderId"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 }
 
@@ -1982,10 +2010,10 @@ func (r *CreateResourceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateResourceResponseParams struct {
-	// 资源ID
+	// <p>资源ID</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// 资源版本
+	// <p>资源版本</p>
 	Version *int64 `json:"Version,omitnil,omitempty" name:"Version"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2130,21 +2158,27 @@ func (r *CreateVariableResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateWorkSpaceRequestParams struct {
-	// 工作空间名称
+	// <p>工作空间名称</p>
 	WorkSpaceName *string `json:"WorkSpaceName,omitnil,omitempty" name:"WorkSpaceName"`
 
-	// 项目空间备注
+	// <p>项目空间备注</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>空间标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type CreateWorkSpaceRequest struct {
 	*tchttp.BaseRequest
 	
-	// 工作空间名称
+	// <p>工作空间名称</p>
 	WorkSpaceName *string `json:"WorkSpaceName,omitnil,omitempty" name:"WorkSpaceName"`
 
-	// 项目空间备注
+	// <p>项目空间备注</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>空间标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 func (r *CreateWorkSpaceRequest) ToJsonString() string {
@@ -2161,6 +2195,7 @@ func (r *CreateWorkSpaceRequest) FromJsonString(s string) error {
 	}
 	delete(f, "WorkSpaceName")
 	delete(f, "Description")
+	delete(f, "Tags")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateWorkSpaceRequest has unknown keys!", "")
 	}
@@ -2169,7 +2204,7 @@ func (r *CreateWorkSpaceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateWorkSpaceResponseParams struct {
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2721,6 +2756,11 @@ func (r *DeleteWorkSpaceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type DeletedTag struct {
+	// <p>tag key名字</p>
+	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
+}
+
 // Predefined struct for user
 type DescribeClustersRequestParams struct {
 	// <p>按照一个或者多个集群 ID 查询，每次请求的集群上限为 100</p>
@@ -3009,27 +3049,33 @@ func (r *DescribeJobConfigsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeJobDetailRequestParams struct {
-	// flink rest api 路径
+	// <p>flink rest api 路径</p>
 	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
 
-	// 作业id
+	// <p>作业id</p>
 	JobSerialId *string `json:"JobSerialId,omitnil,omitempty" name:"JobSerialId"`
 
-	// 请求rest api 方法
+	// <p>请求rest api 方法</p>
 	Method *string `json:"Method,omitnil,omitempty" name:"Method"`
+
+	// <p>作业实例id</p>
+	JobInstanceSerialId *string `json:"JobInstanceSerialId,omitnil,omitempty" name:"JobInstanceSerialId"`
 }
 
 type DescribeJobDetailRequest struct {
 	*tchttp.BaseRequest
 	
-	// flink rest api 路径
+	// <p>flink rest api 路径</p>
 	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
 
-	// 作业id
+	// <p>作业id</p>
 	JobSerialId *string `json:"JobSerialId,omitnil,omitempty" name:"JobSerialId"`
 
-	// 请求rest api 方法
+	// <p>请求rest api 方法</p>
 	Method *string `json:"Method,omitnil,omitempty" name:"Method"`
+
+	// <p>作业实例id</p>
+	JobInstanceSerialId *string `json:"JobInstanceSerialId,omitnil,omitempty" name:"JobInstanceSerialId"`
 }
 
 func (r *DescribeJobDetailRequest) ToJsonString() string {
@@ -3047,6 +3093,7 @@ func (r *DescribeJobDetailRequest) FromJsonString(s string) error {
 	delete(f, "Path")
 	delete(f, "JobSerialId")
 	delete(f, "Method")
+	delete(f, "JobInstanceSerialId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeJobDetailRequest has unknown keys!", "")
 	}
@@ -3055,7 +3102,7 @@ func (r *DescribeJobDetailRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeJobDetailResponseParams struct {
-	// flink rest api 响应
+	// <p>flink rest api 响应</p>
 	Data *string `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3199,27 +3246,33 @@ func (r *DescribeJobEventsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeJobRuntimeInfoRequestParams struct {
-	// 作业ID
+	// <p>作业ID</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
-	// 工作空间ID
+	// <p>工作空间ID</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
-	// 作业运行信息 key
+	// <p>作业运行信息 key</p>
 	IncludeInfo []*string `json:"IncludeInfo,omitnil,omitempty" name:"IncludeInfo"`
+
+	// <p>实例id</p>
+	JobInstanceSerialId *string `json:"JobInstanceSerialId,omitnil,omitempty" name:"JobInstanceSerialId"`
 }
 
 type DescribeJobRuntimeInfoRequest struct {
 	*tchttp.BaseRequest
 	
-	// 作业ID
+	// <p>作业ID</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
-	// 工作空间ID
+	// <p>工作空间ID</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
-	// 作业运行信息 key
+	// <p>作业运行信息 key</p>
 	IncludeInfo []*string `json:"IncludeInfo,omitnil,omitempty" name:"IncludeInfo"`
+
+	// <p>实例id</p>
+	JobInstanceSerialId *string `json:"JobInstanceSerialId,omitnil,omitempty" name:"JobInstanceSerialId"`
 }
 
 func (r *DescribeJobRuntimeInfoRequest) ToJsonString() string {
@@ -3237,6 +3290,7 @@ func (r *DescribeJobRuntimeInfoRequest) FromJsonString(s string) error {
 	delete(f, "JobId")
 	delete(f, "WorkSpaceId")
 	delete(f, "IncludeInfo")
+	delete(f, "JobInstanceSerialId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeJobRuntimeInfoRequest has unknown keys!", "")
 	}
@@ -3245,7 +3299,7 @@ func (r *DescribeJobRuntimeInfoRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeJobRuntimeInfoResponseParams struct {
-	// 作业运行时信息
+	// <p>作业运行时信息</p>
 	JobRuntimeInfo []*JobRuntimeInfo `json:"JobRuntimeInfo,omitnil,omitempty" name:"JobRuntimeInfo"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -4473,33 +4527,39 @@ type ExpertModeConfiguration struct {
 
 // Predefined struct for user
 type FetchSqlGatewayStatementResultRequestParams struct {
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Sql Gateway会话ID
+	// <p>Sql Gateway会话ID</p>
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
-	// sql的查询id
+	// <p>sql的查询id</p>
 	OperationHandleId *string `json:"OperationHandleId,omitnil,omitempty" name:"OperationHandleId"`
 
-	// 下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递
+	// <p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p>
 	ResultUri *string `json:"ResultUri,omitnil,omitempty" name:"ResultUri"`
+
+	// <p>flink version</p>
+	FlinkVersion *string `json:"FlinkVersion,omitnil,omitempty" name:"FlinkVersion"`
 }
 
 type FetchSqlGatewayStatementResultRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Sql Gateway会话ID
+	// <p>Sql Gateway会话ID</p>
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
-	// sql的查询id
+	// <p>sql的查询id</p>
 	OperationHandleId *string `json:"OperationHandleId,omitnil,omitempty" name:"OperationHandleId"`
 
-	// 下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递
+	// <p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p>
 	ResultUri *string `json:"ResultUri,omitnil,omitempty" name:"ResultUri"`
+
+	// <p>flink version</p>
+	FlinkVersion *string `json:"FlinkVersion,omitnil,omitempty" name:"FlinkVersion"`
 }
 
 func (r *FetchSqlGatewayStatementResultRequest) ToJsonString() string {
@@ -4518,6 +4578,7 @@ func (r *FetchSqlGatewayStatementResultRequest) FromJsonString(s string) error {
 	delete(f, "SessionId")
 	delete(f, "OperationHandleId")
 	delete(f, "ResultUri")
+	delete(f, "FlinkVersion")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "FetchSqlGatewayStatementResultRequest has unknown keys!", "")
 	}
@@ -4526,29 +4587,33 @@ func (r *FetchSqlGatewayStatementResultRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type FetchSqlGatewayStatementResultResponseParams struct {
-	// 错误信息
+	// <p>错误信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ErrorMessage []*string `json:"ErrorMessage,omitnil,omitempty" name:"ErrorMessage"`
 
-	// 返回类型
+	// <p>返回类型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ResultType *string `json:"ResultType,omitnil,omitempty" name:"ResultType"`
 
-	// 是否DQL结果
+	// <p>是否DQL结果</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IsQueryResult *bool `json:"IsQueryResult,omitnil,omitempty" name:"IsQueryResult"`
 
-	// 结果类型
+	// <p>结果类型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ResultKind *string `json:"ResultKind,omitnil,omitempty" name:"ResultKind"`
 
-	// 结果
+	// <p>结果</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Results *StatementResult `json:"Results,omitnil,omitempty" name:"Results"`
 
-	// 下一次请求的uri
+	// <p>下一次请求的uri</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	NextResultUri *string `json:"NextResultUri,omitnil,omitempty" name:"NextResultUri"`
+
+	// <p>jobId</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -5029,6 +5094,14 @@ type JobInstanceForSubmissionLog struct {
 	StartingMillis *int64 `json:"StartingMillis,omitnil,omitempty" name:"StartingMillis"`
 }
 
+type JobRunningOrder struct {
+	// <p>作业id</p>
+	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
+
+	// <p>作业启动的实例序号</p>
+	RunningOrderId *uint64 `json:"RunningOrderId,omitnil,omitempty" name:"RunningOrderId"`
+}
+
 type JobRuntimeInfo struct {
 	// 运行信息的key，目前支持：TaskManagers：taskmanager pod 列表； StreamGraph：作业对应的 StreamGraph；SubTasks：作业的 subtask 列表
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -5244,6 +5317,39 @@ type JobV1 struct {
 
 	// <p>是否告警</p>
 	IsAlarm *bool `json:"IsAlarm,omitnil,omitempty" name:"IsAlarm"`
+
+	// <p>Session名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SessionName *string `json:"SessionName,omitnil,omitempty" name:"SessionName"`
+
+	// <p>Session集群SerialId</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SessionClusterSerialId *string `json:"SessionClusterSerialId,omitnil,omitempty" name:"SessionClusterSerialId"`
+
+	// <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+	RunningMode *int64 `json:"RunningMode,omitnil,omitempty" name:"RunningMode"`
+
+	// <p>最近运行状态数组</p>
+	RecentStatuses []*int64 `json:"RecentStatuses,omitnil,omitempty" name:"RecentStatuses"`
+
+	// <p>作业实例数</p>
+	JobInstanceCount *int64 `json:"JobInstanceCount,omitnil,omitempty" name:"JobInstanceCount"`
+
+	// <p>增量作业调度间隔(秒)</p>
+	ScheduleInterval *int64 `json:"ScheduleInterval,omitnil,omitempty" name:"ScheduleInterval"`
+
+	// <p>增量作业下次触发时间</p>
+	NextRunTime *string `json:"NextRunTime,omitnil,omitempty" name:"NextRunTime"`
+
+	// <p>开启调度</p>
+	ScheduleEnabled *int64 `json:"ScheduleEnabled,omitnil,omitempty" name:"ScheduleEnabled"`
+
+	// <p>最近运行实例</p>
+	RecentInstances []*RecentInstance `json:"RecentInstances,omitnil,omitempty" name:"RecentInstances"`
+
+	// <p>session集群状态</p><p>枚举值：</p><ul><li>3： 运行中</li><li>1： 停止</li><li>2： 开启中</li><li>4： 开启失败</li></ul>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SessionClusterStatus *int64 `json:"SessionClusterStatus,omitnil,omitempty" name:"SessionClusterStatus"`
 }
 
 type LogContent struct {
@@ -5461,51 +5567,57 @@ func (r *ModifyFolderResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyJobRequestParams struct {
-	// 作业Id
+	// <p>作业Id</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
-	// 作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名
+	// <p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 描述
+	// <p>描述</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 拖拽文件需传入此参数
+	// <p>拖拽文件需传入此参数</p>
 	TargetFolderId *string `json:"TargetFolderId,omitnil,omitempty" name:"TargetFolderId"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
-	// 作业描述
+	// <p>作业描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 停止持续告警
+	// <p>停止持续告警</p>
 	ContinueAlarm *int64 `json:"ContinueAlarm,omitnil,omitempty" name:"ContinueAlarm"`
+
+	// <p>增量作业调度开关</p>
+	ScheduleEnabled *int64 `json:"ScheduleEnabled,omitnil,omitempty" name:"ScheduleEnabled"`
 }
 
 type ModifyJobRequest struct {
 	*tchttp.BaseRequest
 	
-	// 作业Id
+	// <p>作业Id</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
-	// 作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名
+	// <p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 描述
+	// <p>描述</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 拖拽文件需传入此参数
+	// <p>拖拽文件需传入此参数</p>
 	TargetFolderId *string `json:"TargetFolderId,omitnil,omitempty" name:"TargetFolderId"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
-	// 作业描述
+	// <p>作业描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 停止持续告警
+	// <p>停止持续告警</p>
 	ContinueAlarm *int64 `json:"ContinueAlarm,omitnil,omitempty" name:"ContinueAlarm"`
+
+	// <p>增量作业调度开关</p>
+	ScheduleEnabled *int64 `json:"ScheduleEnabled,omitnil,omitempty" name:"ScheduleEnabled"`
 }
 
 func (r *ModifyJobRequest) ToJsonString() string {
@@ -5527,6 +5639,7 @@ func (r *ModifyJobRequest) FromJsonString(s string) error {
 	delete(f, "WorkSpaceId")
 	delete(f, "Description")
 	delete(f, "ContinueAlarm")
+	delete(f, "ScheduleEnabled")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyJobRequest has unknown keys!", "")
 	}
@@ -5646,27 +5759,39 @@ func (r *ModifyMetaTableResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyWorkSpaceRequestParams struct {
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
-	// 待修改的工作空间名称
+	// <p>待修改的工作空间名称</p>
 	WorkSpaceName *string `json:"WorkSpaceName,omitnil,omitempty" name:"WorkSpaceName"`
 
-	// 待修改的工作空间备注
+	// <p>待修改的工作空间备注</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>可替换标签</p>
+	ReplaceTags []*Tag `json:"ReplaceTags,omitnil,omitempty" name:"ReplaceTags"`
+
+	// <p>需删除标签</p>
+	DeleteTags []*DeletedTag `json:"DeleteTags,omitnil,omitempty" name:"DeleteTags"`
 }
 
 type ModifyWorkSpaceRequest struct {
 	*tchttp.BaseRequest
 	
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
-	// 待修改的工作空间名称
+	// <p>待修改的工作空间名称</p>
 	WorkSpaceName *string `json:"WorkSpaceName,omitnil,omitempty" name:"WorkSpaceName"`
 
-	// 待修改的工作空间备注
+	// <p>待修改的工作空间备注</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>可替换标签</p>
+	ReplaceTags []*Tag `json:"ReplaceTags,omitnil,omitempty" name:"ReplaceTags"`
+
+	// <p>需删除标签</p>
+	DeleteTags []*DeletedTag `json:"DeleteTags,omitnil,omitempty" name:"DeleteTags"`
 }
 
 func (r *ModifyWorkSpaceRequest) ToJsonString() string {
@@ -5684,6 +5809,8 @@ func (r *ModifyWorkSpaceRequest) FromJsonString(s string) error {
 	delete(f, "WorkSpaceId")
 	delete(f, "WorkSpaceName")
 	delete(f, "Description")
+	delete(f, "ReplaceTags")
+	delete(f, "DeleteTags")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyWorkSpaceRequest has unknown keys!", "")
 	}
@@ -5833,6 +5960,20 @@ type Property struct {
 
 	// 系统配置的Value
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type RecentInstance struct {
+	// <p>实例id</p>
+	JobInstanceId *int64 `json:"JobInstanceId,omitnil,omitempty" name:"JobInstanceId"`
+
+	// <p>状态</p><p>枚举值：</p><ul><li>1： 创建</li><li>2： 运行中</li><li>3： 部署中</li><li>4： 完成</li><li>5： 故障</li><li>6： 停止</li><li>-1： 历史</li></ul>
+	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>开始时间</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间</p>
+	StopTime *string `json:"StopTime,omitnil,omitempty" name:"StopTime"`
 }
 
 type RefJobStatusCountItem struct {
@@ -6193,52 +6334,53 @@ type RoleAuth struct {
 }
 
 type RunJobDescription struct {
-	// 作业Id
+	// <p>作业Id</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
-	// 运行类型，1：启动，2：恢复
+	// <p>运行类型，1：启动，2：恢复</p>
 	RunType *int64 `json:"RunType,omitnil,omitempty" name:"RunType"`
 
-	// 兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）
-	// 保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）
+	// <p>兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）<br>保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）</p>
 	StartMode *string `json:"StartMode,omitnil,omitempty" name:"StartMode"`
 
-	// 当前作业的某个版本
-	// （不传默认为非草稿的作业版本）
+	// <p>当前作业的某个版本<br>（不传默认为非草稿的作业版本）</p>
 	JobConfigVersion *uint64 `json:"JobConfigVersion,omitnil,omitempty" name:"JobConfigVersion"`
 
-	// Savepoint路径
+	// <p>Savepoint路径</p>
 	SavepointPath *string `json:"SavepointPath,omitnil,omitempty" name:"SavepointPath"`
 
-	// Savepoint的Id
+	// <p>Savepoint的Id</p>
 	SavepointId *string `json:"SavepointId,omitnil,omitempty" name:"SavepointId"`
 
-	// 使用历史版本系统依赖
+	// <p>使用历史版本系统依赖</p>
 	UseOldSystemConnector *bool `json:"UseOldSystemConnector,omitnil,omitempty" name:"UseOldSystemConnector"`
 
-	// 自定义时间戳
+	// <p>自定义时间戳</p>
 	CustomTimestamp *int64 `json:"CustomTimestamp,omitnil,omitempty" name:"CustomTimestamp"`
 
-	// timestamp; latest-offset;  earliest-offset; 任选一种
+	// <p>timestamp; latest-offset;  earliest-offset; 任选一种</p>
 	KafkaScanMode *string `json:"KafkaScanMode,omitnil,omitempty" name:"KafkaScanMode"`
+
+	// <p>变量</p>
+	RuntimeVars []*RuntimeVar `json:"RuntimeVars,omitnil,omitempty" name:"RuntimeVars"`
 }
 
 // Predefined struct for user
 type RunJobsRequestParams struct {
-	// 批量启动作业的描述信息
+	// <p>批量启动作业的描述信息</p>
 	RunJobDescriptions []*RunJobDescription `json:"RunJobDescriptions,omitnil,omitempty" name:"RunJobDescriptions"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 }
 
 type RunJobsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 批量启动作业的描述信息
+	// <p>批量启动作业的描述信息</p>
 	RunJobDescriptions []*RunJobDescription `json:"RunJobDescriptions,omitnil,omitempty" name:"RunJobDescriptions"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 }
 
@@ -6264,6 +6406,9 @@ func (r *RunJobsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RunJobsResponseParams struct {
+	// <p>作业启动的实例</p>
+	JobRunningOrders []*JobRunningOrder `json:"JobRunningOrders,omitnil,omitempty" name:"JobRunningOrders"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -6360,6 +6505,17 @@ func (r *RunSqlGatewayStatementResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *RunSqlGatewayStatementResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type RuntimeVar struct {
+	// <p>变量key</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>变量value</p>
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// <p>变量type</p><p>枚举值：</p><ul><li>system： 系统变量</li><li>constant： 常亮</li><li>global： 全局变量</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
 
 type Savepoint struct {
@@ -6786,11 +6942,14 @@ type StatementResult struct {
 }
 
 type StopJobDescription struct {
-	// 作业Id
+	// <p>作业Id</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
-	// 停止类型，1 停止 2 暂停
+	// <p>停止类型，1 停止 2 暂停</p>
 	StopType *int64 `json:"StopType,omitnil,omitempty" name:"StopType"`
+
+	// <p>实例id</p>
+	JobInstanceSerialId *string `json:"JobInstanceSerialId,omitnil,omitempty" name:"JobInstanceSerialId"`
 }
 
 // Predefined struct for user
@@ -7013,26 +7172,26 @@ type TreeResourceItem struct {
 
 // Predefined struct for user
 type TriggerJobSavepointRequestParams struct {
-	// 作业 SerialId
+	// <p>作业 SerialId</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
-	// 描述
+	// <p>描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 }
 
 type TriggerJobSavepointRequest struct {
 	*tchttp.BaseRequest
 	
-	// 作业 SerialId
+	// <p>作业 SerialId</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
-	// 描述
+	// <p>描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 }
 
@@ -7059,18 +7218,18 @@ func (r *TriggerJobSavepointRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type TriggerJobSavepointResponseParams struct {
-	// 是否成功
+	// <p>是否成功</p>
 	SavepointTrigger *bool `json:"SavepointTrigger,omitnil,omitempty" name:"SavepointTrigger"`
 
-	// 错误消息
+	// <p>错误消息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ErrorMsg *string `json:"ErrorMsg,omitnil,omitempty" name:"ErrorMsg"`
 
-	// 快照路径
+	// <p>快照路径</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	FinalSavepointPath *string `json:"FinalSavepointPath,omitnil,omitempty" name:"FinalSavepointPath"`
 
-	// 快照 ID
+	// <p>快照 ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SavepointId *string `json:"SavepointId,omitnil,omitempty" name:"SavepointId"`
 
@@ -7225,49 +7384,53 @@ type WorkSpaceClusterItem struct {
 }
 
 type WorkSpaceSetItem struct {
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	SerialId *string `json:"SerialId,omitnil,omitempty" name:"SerialId"`
 
-	// 用户 APPID
+	// <p>用户 APPID</p>
 	AppId *int64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// 主账号 UIN
+	// <p>主账号 UIN</p>
 	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
 
-	// 创建者 UIN
+	// <p>创建者 UIN</p>
 	CreatorUin *string `json:"CreatorUin,omitnil,omitempty" name:"CreatorUin"`
 
-	// 工作空间名称
+	// <p>工作空间名称</p>
 	WorkSpaceName *string `json:"WorkSpaceName,omitnil,omitempty" name:"WorkSpaceName"`
 
-	// 区域
+	// <p>区域</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 更新时间
+	// <p>更新时间</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 1 未初始化 2 可用  -1 已删除
+	// <p>1 未初始化 2 可用  -1 已删除</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 工作空间描述
+	// <p>工作空间描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 工作空间包含集群信息
+	// <p>工作空间包含集群信息</p>
 	ClusterGroupSetItem []*ClusterGroupSetItem `json:"ClusterGroupSetItem,omitnil,omitempty" name:"ClusterGroupSetItem"`
 
-	// 工作空间角色的信息
+	// <p>工作空间角色的信息</p>
 	RoleAuth []*RoleAuth `json:"RoleAuth,omitnil,omitempty" name:"RoleAuth"`
 
-	// 工作空间成员数量
+	// <p>工作空间成员数量</p>
 	RoleAuthCount *int64 `json:"RoleAuthCount,omitnil,omitempty" name:"RoleAuthCount"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
-	// 1
+	// <p>1</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	JobsCount *int64 `json:"JobsCount,omitnil,omitempty" name:"JobsCount"`
+
+	// <p>空间标签</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 }

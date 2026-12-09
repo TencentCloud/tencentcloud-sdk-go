@@ -75,6 +75,7 @@ func NewAddCloudNativeAPIGatewayConsumerGroupAuthResponse() (response *AddCloudN
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -104,6 +105,7 @@ func (c *Client) AddCloudNativeAPIGatewayConsumerGroupAuth(request *AddCloudNati
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -165,6 +167,7 @@ func NewAddCloudNativeAPIGatewayConsumerInGroupResponse() (response *AddCloudNat
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -194,6 +197,7 @@ func (c *Client) AddCloudNativeAPIGatewayConsumerInGroup(request *AddCloudNative
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -323,6 +327,8 @@ func NewBindCloudNativeAPIGatewaySecretKeyResponse() (response *BindCloudNativeA
 //
 // 【消费者批量自动分配 API Key｜修改：内部并发/配额逻辑，字段不变】ResourceType=Consumer 时与批量预留共用实例写锁，单消费者绑定配额使用当前锁定读。仍按原 SecretKeyId、ResourceIds 绑定；消费者目标最多一个，单密钥不能同时绑定多个消费者，成功仍返回 Result=true。此入口不新增 OperationDenied.BatchKeyPending；该错误属于下述四个变更入口的保护逻辑。
 //
+// 【消费者 API Key 有效期 v1.0.7】禁止绑定已过期的私有消费者 ApiKey；锁内重读并校验最新期限与权限，凭证创建/重建携带最新截止时间。绑定不重置明文展示机会；KMS 期限支持受服务端同步能力限制。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -331,6 +337,7 @@ func NewBindCloudNativeAPIGatewaySecretKeyResponse() (response *BindCloudNativeA
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -354,6 +361,8 @@ func (c *Client) BindCloudNativeAPIGatewaySecretKey(request *BindCloudNativeAPIG
 //
 // 【消费者批量自动分配 API Key｜修改：内部并发/配额逻辑，字段不变】ResourceType=Consumer 时与批量预留共用实例写锁，单消费者绑定配额使用当前锁定读。仍按原 SecretKeyId、ResourceIds 绑定；消费者目标最多一个，单密钥不能同时绑定多个消费者，成功仍返回 Result=true。此入口不新增 OperationDenied.BatchKeyPending；该错误属于下述四个变更入口的保护逻辑。
 //
+// 【消费者 API Key 有效期 v1.0.7】禁止绑定已过期的私有消费者 ApiKey；锁内重读并校验最新期限与权限，凭证创建/重建携带最新截止时间。绑定不重置明文展示机会；KMS 期限支持受服务端同步能力限制。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -362,6 +371,7 @@ func (c *Client) BindCloudNativeAPIGatewaySecretKey(request *BindCloudNativeAPIG
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -427,6 +437,7 @@ func NewCheckCloudNativeAPIGatewayAIQuotaConflictResponse() (response *CheckClou
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -460,6 +471,7 @@ func (c *Client) CheckCloudNativeAPIGatewayAIQuotaConflict(request *CheckCloudNa
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -527,6 +539,7 @@ func NewCheckCloudNativeAPIGatewayMCPRouteMatchResponse() (response *CheckCloudN
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -569,6 +582,7 @@ func (c *Client) CheckCloudNativeAPIGatewayMCPRouteMatch(request *CheckCloudNati
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -637,6 +651,7 @@ func NewCheckCloudNativeAPIGatewayMCPToolVersionExistResponse() (response *Check
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -666,6 +681,7 @@ func (c *Client) CheckCloudNativeAPIGatewayMCPToolVersionExist(request *CheckClo
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -727,6 +743,7 @@ func NewCompareCloudNativeAPIGatewayMCPToolVersionResponse() (response *CompareC
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -756,6 +773,7 @@ func (c *Client) CompareCloudNativeAPIGatewayMCPToolVersion(request *CompareClou
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -807,15 +825,7 @@ func NewCreateAIGWCustomGuardrailPolicyResponse() (response *CreateAIGWCustomGua
 }
 
 // CreateAIGWCustomGuardrailPolicy
-// 创建自定义外部审核策略，并把资源绑定配置同步到 Kong Route。建议先调用 DescribeAIGWCustomGuardrailCapabilities、DescribeAIGWCustomGuardrailBindableResources 和 TestAIGWCustomGuardrailPolicy。支持模型 API、MCP Streamable HTTP、A2A Agent API；当前不开放 Dify、Custom Agent、Legacy SSE MCP。请检查 Result.Success、SyncStatus、FailedResources；部分同步失败不等于策略未创建，应按返回 PolicyId 查询并处理，避免重复创建。网关需满足最低版本 3.9.6，且已安装、启用并加载 cngw-ai-custom-guardrail。创建、修改、删除要求网关处于稳定 Running 状态，升级/回滚/撤销升级期间不能修改策略。
-//
-// 
-//
-// 本产品为 cngw，版本为 2023-04-18。公共参数及签名按云 API 规范配置；在 API Explorer 选择目标环境，示例正文仅为业务参数，中文诊断示例以公共参数 Language=zh-CN 为前提。响应业务字段统一位于 Response.Result，Response.RequestId 为云 API 请求 ID；HTTP 成功不代表 Result.Success=true。示例 ID、域名和鉴权值均为占位内容，须替换为实际值。
-//
-// 
-//
-// 输入约束：新配置只接受 field_mapping，不再默认为 standard_v2。创建时鉴权和检测行为必须完整填写；修改为 PATCH，省略保留，显式空值不补默认值。存量 standard_v2 策略仍可查询、删除或直接停用；修改其判定配置或重新启用前需迁移到 field_mapping。条件必填由后端按完整配置校验，非法配置不写库、不下发。
+// 创建自定义安全服务策略。支持按方向审核、外部鉴权、送审窗口与优先级。3.9.9 起每个资源每项能力合计最多绑定 50 条策略，PII 按日志和转发分别计数。相同资源与策略重复绑定不重复占用。超过上限返回 LimitExceeded.LimitExceeded。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -823,6 +833,7 @@ func NewCreateAIGWCustomGuardrailPolicyResponse() (response *CreateAIGWCustomGua
 //  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  LIMITEXCEEDED_LIMITEXCEEDED = "LimitExceeded.LimitExceeded"
 //  MISSINGPARAMETER_MISSPARAMETER = "MissingParameter.MissParameter"
@@ -839,15 +850,7 @@ func (c *Client) CreateAIGWCustomGuardrailPolicy(request *CreateAIGWCustomGuardr
 }
 
 // CreateAIGWCustomGuardrailPolicy
-// 创建自定义外部审核策略，并把资源绑定配置同步到 Kong Route。建议先调用 DescribeAIGWCustomGuardrailCapabilities、DescribeAIGWCustomGuardrailBindableResources 和 TestAIGWCustomGuardrailPolicy。支持模型 API、MCP Streamable HTTP、A2A Agent API；当前不开放 Dify、Custom Agent、Legacy SSE MCP。请检查 Result.Success、SyncStatus、FailedResources；部分同步失败不等于策略未创建，应按返回 PolicyId 查询并处理，避免重复创建。网关需满足最低版本 3.9.6，且已安装、启用并加载 cngw-ai-custom-guardrail。创建、修改、删除要求网关处于稳定 Running 状态，升级/回滚/撤销升级期间不能修改策略。
-//
-// 
-//
-// 本产品为 cngw，版本为 2023-04-18。公共参数及签名按云 API 规范配置；在 API Explorer 选择目标环境，示例正文仅为业务参数，中文诊断示例以公共参数 Language=zh-CN 为前提。响应业务字段统一位于 Response.Result，Response.RequestId 为云 API 请求 ID；HTTP 成功不代表 Result.Success=true。示例 ID、域名和鉴权值均为占位内容，须替换为实际值。
-//
-// 
-//
-// 输入约束：新配置只接受 field_mapping，不再默认为 standard_v2。创建时鉴权和检测行为必须完整填写；修改为 PATCH，省略保留，显式空值不补默认值。存量 standard_v2 策略仍可查询、删除或直接停用；修改其判定配置或重新启用前需迁移到 field_mapping。条件必填由后端按完整配置校验，非法配置不写库、不下发。
+// 创建自定义安全服务策略。支持按方向审核、外部鉴权、送审窗口与优先级。3.9.9 起每个资源每项能力合计最多绑定 50 条策略，PII 按日志和转发分别计数。相同资源与策略重复绑定不重复占用。超过上限返回 LimitExceeded.LimitExceeded。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -855,6 +858,7 @@ func (c *Client) CreateAIGWCustomGuardrailPolicy(request *CreateAIGWCustomGuardr
 //  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  LIMITEXCEEDED_LIMITEXCEEDED = "LimitExceeded.LimitExceeded"
 //  MISSINGPARAMETER_MISSPARAMETER = "MissingParameter.MissParameter"
@@ -917,6 +921,7 @@ func NewCreateCloudNativeAPIGatewayAIQuotaResponse() (response *CreateCloudNativ
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -951,6 +956,7 @@ func (c *Client) CreateCloudNativeAPIGatewayAIQuota(request *CreateCloudNativeAP
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1013,6 +1019,7 @@ func NewCreateCloudNativeAPIGatewayAIServiceSourceResponse() (response *CreateCl
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1042,6 +1049,7 @@ func (c *Client) CreateCloudNativeAPIGatewayAIServiceSource(request *CreateCloud
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1095,6 +1103,8 @@ func NewCreateCloudNativeAPIGatewayConsumerResponse() (response *CreateCloudNati
 // CreateCloudNativeAPIGatewayConsumer
 // 创建AI网关消费者。
 //
+// 【消费者 API Key 有效期 v1.0.7】SecretBindType=AutoGenerate 时 AutoSecretKey 支持可选 Validity，期限规则与单条创建一致。Explicit Existing/None 禁止传 AutoSecretKey；省略 SecretBindType 沿用旧绑定推断，不处理 AutoSecretKey。返回 ID 为消费者 ID，不是密钥 ID。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -1103,7 +1113,9 @@ func NewCreateCloudNativeAPIGatewayConsumerResponse() (response *CreateCloudNati
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
 //  INVALIDPARAMETERVALUE_REGION = "InvalidParameterValue.Region"
@@ -1125,6 +1137,8 @@ func (c *Client) CreateCloudNativeAPIGatewayConsumer(request *CreateCloudNativeA
 // CreateCloudNativeAPIGatewayConsumer
 // 创建AI网关消费者。
 //
+// 【消费者 API Key 有效期 v1.0.7】SecretBindType=AutoGenerate 时 AutoSecretKey 支持可选 Validity，期限规则与单条创建一致。Explicit Existing/None 禁止传 AutoSecretKey；省略 SecretBindType 沿用旧绑定推断，不处理 AutoSecretKey。返回 ID 为消费者 ID，不是密钥 ID。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -1133,7 +1147,9 @@ func (c *Client) CreateCloudNativeAPIGatewayConsumer(request *CreateCloudNativeA
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
 //  INVALIDPARAMETERVALUE_REGION = "InvalidParameterValue.Region"
@@ -1195,6 +1211,7 @@ func NewCreateCloudNativeAPIGatewayConsumerGroupResponse() (response *CreateClou
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1224,6 +1241,7 @@ func (c *Client) CreateCloudNativeAPIGatewayConsumerGroup(request *CreateCloudNa
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1275,12 +1293,14 @@ func NewCreateCloudNativeAPIGatewayLLMModelAPIResponse() (response *CreateCloudN
 }
 
 // CreateCloudNativeAPIGatewayLLMModelAPI
-// 创建 LLM 模型 API。
+// 创建 LLM 模型 API。AUTO 智能路由可通过 ModelServiceRoute.AutoRouteConfig.CompressionEnabled 开启智能压缩，要求 Chat 场景、网关不低于 3.9.9 且具备上下文压缩能力。CompressionStatus、CompressionError 为只读查询字段，提交时忽略。敏感信息路由可通过 SensitiveWordRoute.PolicyIds 引用已启用且覆盖该模型 API 的内容安全策略。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
 //  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
@@ -1298,12 +1318,14 @@ func (c *Client) CreateCloudNativeAPIGatewayLLMModelAPI(request *CreateCloudNati
 }
 
 // CreateCloudNativeAPIGatewayLLMModelAPI
-// 创建 LLM 模型 API。
+// 创建 LLM 模型 API。AUTO 智能路由可通过 ModelServiceRoute.AutoRouteConfig.CompressionEnabled 开启智能压缩，要求 Chat 场景、网关不低于 3.9.9 且具备上下文压缩能力。CompressionStatus、CompressionError 为只读查询字段，提交时忽略。敏感信息路由可通过 SensitiveWordRoute.PolicyIds 引用已启用且覆盖该模型 API 的内容安全策略。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
 //  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
@@ -1359,7 +1381,10 @@ func NewCreateCloudNativeAPIGatewayLLMModelServiceResponse() (response *CreateCl
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  LIMITEXCEEDED_LIMITEXCEEDED = "LimitExceeded.LimitExceeded"
 //  MISSINGPARAMETER_MISSPARAMETER = "MissingParameter.MissParameter"
@@ -1380,7 +1405,10 @@ func (c *Client) CreateCloudNativeAPIGatewayLLMModelService(request *CreateCloud
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  LIMITEXCEEDED_LIMITEXCEEDED = "LimitExceeded.LimitExceeded"
 //  MISSINGPARAMETER_MISSPARAMETER = "MissingParameter.MissParameter"
@@ -1443,6 +1471,7 @@ func NewCreateCloudNativeAPIGatewayMCPRouteResponse() (response *CreateCloudNati
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -1485,6 +1514,7 @@ func (c *Client) CreateCloudNativeAPIGatewayMCPRoute(request *CreateCloudNativeA
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -1553,6 +1583,7 @@ func NewCreateCloudNativeAPIGatewayMCPServerResponse() (response *CreateCloudNat
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1582,6 +1613,7 @@ func (c *Client) CreateCloudNativeAPIGatewayMCPServer(request *CreateCloudNative
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1643,6 +1675,7 @@ func NewCreateCloudNativeAPIGatewayMCPToolResponse() (response *CreateCloudNativ
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1672,6 +1705,7 @@ func (c *Client) CreateCloudNativeAPIGatewayMCPTool(request *CreateCloudNativeAP
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1727,6 +1761,8 @@ func NewCreateCloudNativeAPIGatewaySecretKeyResponse() (response *CreateCloudNat
 //
 // 【消费者批量自动分配 API Key｜修改：内部并发/配额逻辑，字段不变】消费者密钥单条创建在事务中使用与批量预留相同的实例写锁，配额检查使用当前锁定读，避免单条与批量并发绕过配额。仍是单条创建；原 GenerateType、请求字段、既有配额错误语义及 Result.Success/ID 不变，不增加 ConsumerIds/ClientToken。
 //
+// 【消费者 API Key 有效期 v1.0.7】私有消费者 ApiKey 新增可选 Validity。网关版本 >=3.9.9 省略时默认 90 个自然日、Asia/Shanghai；显式 Permanent 表示永久，旧版本省略保持永久、显式传入拒绝。System 新 Key 初始化一次性明文展示机会；Custom/KMS 不授予展示机会。有限期 KMS 依赖服务端同步能力。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -1735,6 +1771,7 @@ func NewCreateCloudNativeAPIGatewaySecretKeyResponse() (response *CreateCloudNat
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1759,6 +1796,8 @@ func (c *Client) CreateCloudNativeAPIGatewaySecretKey(request *CreateCloudNative
 //
 // 【消费者批量自动分配 API Key｜修改：内部并发/配额逻辑，字段不变】消费者密钥单条创建在事务中使用与批量预留相同的实例写锁，配额检查使用当前锁定读，避免单条与批量并发绕过配额。仍是单条创建；原 GenerateType、请求字段、既有配额错误语义及 Result.Success/ID 不变，不增加 ConsumerIds/ClientToken。
 //
+// 【消费者 API Key 有效期 v1.0.7】私有消费者 ApiKey 新增可选 Validity。网关版本 >=3.9.9 省略时默认 90 个自然日、Asia/Shanghai；显式 Permanent 表示永久，旧版本省略保持永久、显式传入拒绝。System 新 Key 初始化一次性明文展示机会；Custom/KMS 不授予展示机会。有限期 KMS 依赖服务端同步能力。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -1767,6 +1806,7 @@ func (c *Client) CreateCloudNativeAPIGatewaySecretKey(request *CreateCloudNative
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1829,6 +1869,7 @@ func NewCreateOrModifyCloudNativeAPIGatewayIPRestrictionResponse() (response *Cr
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -1859,6 +1900,7 @@ func (c *Client) CreateOrModifyCloudNativeAPIGatewayIPRestriction(request *Creat
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2013,6 +2055,7 @@ func NewDeleteCloudNativeAPIGatewayAIQuotaResponse() (response *DeleteCloudNativ
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2046,6 +2089,7 @@ func (c *Client) DeleteCloudNativeAPIGatewayAIQuota(request *DeleteCloudNativeAP
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2107,6 +2151,7 @@ func NewDeleteCloudNativeAPIGatewayAIServiceSourceResponse() (response *DeleteCl
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2136,6 +2181,7 @@ func (c *Client) DeleteCloudNativeAPIGatewayAIServiceSource(request *DeleteCloud
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2197,6 +2243,7 @@ func NewDeleteCloudNativeAPIGatewayConsumerResponse() (response *DeleteCloudNati
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2226,6 +2273,7 @@ func (c *Client) DeleteCloudNativeAPIGatewayConsumer(request *DeleteCloudNativeA
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2291,6 +2339,7 @@ func NewDeleteCloudNativeAPIGatewayConsumerGroupResponse() (response *DeleteClou
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2324,6 +2373,7 @@ func (c *Client) DeleteCloudNativeAPIGatewayConsumerGroup(request *DeleteCloudNa
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2385,6 +2435,7 @@ func NewDeleteCloudNativeAPIGatewayIPRestrictionResponse() (response *DeleteClou
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2415,6 +2466,7 @@ func (c *Client) DeleteCloudNativeAPIGatewayIPRestriction(request *DeleteCloudNa
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2705,6 +2757,7 @@ func NewDeleteCloudNativeAPIGatewayMCPRouteResponse() (response *DeleteCloudNati
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -2747,6 +2800,7 @@ func (c *Client) DeleteCloudNativeAPIGatewayMCPRoute(request *DeleteCloudNativeA
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -2815,6 +2869,7 @@ func NewDeleteCloudNativeAPIGatewayMCPServerResponse() (response *DeleteCloudNat
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2844,6 +2899,7 @@ func (c *Client) DeleteCloudNativeAPIGatewayMCPServer(request *DeleteCloudNative
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2905,6 +2961,7 @@ func NewDeleteCloudNativeAPIGatewayMCPToolResponse() (response *DeleteCloudNativ
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2934,6 +2991,7 @@ func (c *Client) DeleteCloudNativeAPIGatewayMCPTool(request *DeleteCloudNativeAP
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -2995,6 +3053,7 @@ func NewDeleteCloudNativeAPIGatewayMCPToolVersionResponse() (response *DeleteClo
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -3024,6 +3083,7 @@ func (c *Client) DeleteCloudNativeAPIGatewayMCPToolVersion(request *DeleteCloudN
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -3077,7 +3137,9 @@ func NewDeleteCloudNativeAPIGatewaySecretKeyResponse() (response *DeleteCloudNat
 // DeleteCloudNativeAPIGatewaySecretKey
 // 删除消费者密钥（被绑定时需先解绑）。
 //
-// 【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，删除返回 OperationDenied.BatchKeyPending。完成后仍执行原绑定/依赖删除检查；原 GatewayId/SecretKeyId 不变，成功不新增业务 Result。删除已生成密钥不改写批次历史成功，后续批次明文读取返回逐项 ResourceNotFound.SecretKey。
+// 【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，删除返回 OperationDenied.BatchKeyPending。完成后仍执行原绑定/依赖删除检查；原 GatewayId/SecretKeyId 不变，成功不新增业务 Result。删除已生成密钥不改写批次历史成功，
+//
+// 【消费者 API Key 有效期 v1.0.7】删除私有消费者 ApiKey 后取消尚未发布的临期提醒；不重置一次性明文展示状态。批次历史成功不改写；批次查询仅脱敏，IncludeSecretValues=true 已停用。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3087,6 +3149,7 @@ func NewDeleteCloudNativeAPIGatewaySecretKeyResponse() (response *DeleteCloudNat
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -3109,7 +3172,9 @@ func (c *Client) DeleteCloudNativeAPIGatewaySecretKey(request *DeleteCloudNative
 // DeleteCloudNativeAPIGatewaySecretKey
 // 删除消费者密钥（被绑定时需先解绑）。
 //
-// 【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，删除返回 OperationDenied.BatchKeyPending。完成后仍执行原绑定/依赖删除检查；原 GatewayId/SecretKeyId 不变，成功不新增业务 Result。删除已生成密钥不改写批次历史成功，后续批次明文读取返回逐项 ResourceNotFound.SecretKey。
+// 【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，删除返回 OperationDenied.BatchKeyPending。完成后仍执行原绑定/依赖删除检查；原 GatewayId/SecretKeyId 不变，成功不新增业务 Result。删除已生成密钥不改写批次历史成功，
+//
+// 【消费者 API Key 有效期 v1.0.7】删除私有消费者 ApiKey 后取消尚未发布的临期提醒；不重置一次性明文展示状态。批次历史成功不改写；批次查询仅脱敏，IncludeSecretValues=true 已停用。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3119,6 +3184,7 @@ func (c *Client) DeleteCloudNativeAPIGatewaySecretKey(request *DeleteCloudNative
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -3769,6 +3835,10 @@ func NewDescribeAIGWLLMModelAPIIPRestrictionResponse() (response *DescribeAIGWLL
 // DescribeAIGWLLMModelAPIIPRestriction
 // 查询指定模型 API 的 IP 黑白名单配置。已配置时返回启用状态、名单类型和地址列表。
 //
+// 
+//
+// 在支持空名单回包的管控版本中，未配置 IP 黑白名单或网关不支持该能力时，返回 Enable=false、AddressList=[]，并省略 RestrictionType。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -3777,6 +3847,7 @@ func NewDescribeAIGWLLMModelAPIIPRestrictionResponse() (response *DescribeAIGWLL
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -3799,6 +3870,10 @@ func (c *Client) DescribeAIGWLLMModelAPIIPRestriction(request *DescribeAIGWLLMMo
 // DescribeAIGWLLMModelAPIIPRestriction
 // 查询指定模型 API 的 IP 黑白名单配置。已配置时返回启用状态、名单类型和地址列表。
 //
+// 
+//
+// 在支持空名单回包的管控版本中，未配置 IP 黑白名单或网关不支持该能力时，返回 Enable=false、AddressList=[]，并省略 RestrictionType。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -3807,6 +3882,7 @@ func (c *Client) DescribeAIGWLLMModelAPIIPRestriction(request *DescribeAIGWLLMMo
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -3870,6 +3946,7 @@ func NewDescribeCNGWServicesWithRoutesResponse() (response *DescribeCNGWServices
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_IOERROR = "InternalError.IOError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -3900,6 +3977,7 @@ func (c *Client) DescribeCNGWServicesWithRoutes(request *DescribeCNGWServicesWit
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_IOERROR = "InternalError.IOError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -3965,6 +4043,7 @@ func NewDescribeCloudNativeAPIGatewayAIQuotaResponse() (response *DescribeCloudN
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -3998,6 +4077,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayAIQuota(request *DescribeCloudNati
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -4063,6 +4143,7 @@ func NewDescribeCloudNativeAPIGatewayAIQuotaListResponse() (response *DescribeCl
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -4096,6 +4177,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayAIQuotaList(request *DescribeCloud
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -4157,6 +4239,7 @@ func NewDescribeCloudNativeAPIGatewayAIServiceSourceListResponse() (response *De
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -4186,6 +4269,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayAIServiceSourceList(request *Descr
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -4251,6 +4335,7 @@ func NewDescribeCloudNativeAPIGatewayConsumerResponse() (response *DescribeCloud
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -4284,6 +4369,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayConsumer(request *DescribeCloudNat
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -4349,6 +4435,7 @@ func NewDescribeCloudNativeAPIGatewayConsumerGroupResponse() (response *Describe
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -4382,6 +4469,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayConsumerGroup(request *DescribeClo
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -4443,6 +4531,7 @@ func NewDescribeCloudNativeAPIGatewayIPRestrictionResponse() (response *Describe
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -4473,6 +4562,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayIPRestriction(request *DescribeClo
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -5205,6 +5295,7 @@ func NewDescribeCloudNativeAPIGatewayMCPRouteListResponse() (response *DescribeC
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -5247,6 +5338,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPRouteList(request *DescribeClou
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -5315,6 +5407,7 @@ func NewDescribeCloudNativeAPIGatewayMCPServerResponse() (response *DescribeClou
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -5344,6 +5437,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPServer(request *DescribeCloudNa
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -5429,6 +5523,7 @@ func NewDescribeCloudNativeAPIGatewayMCPServerACLResponse() (response *DescribeC
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -5440,6 +5535,7 @@ func NewDescribeCloudNativeAPIGatewayMCPServerACLResponse() (response *DescribeC
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -5532,6 +5628,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPServerACL(request *DescribeClou
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -5543,6 +5640,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPServerACL(request *DescribeClou
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -5667,6 +5765,7 @@ func NewDescribeCloudNativeAPIGatewayMCPServerAuthResponse() (response *Describe
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -5678,6 +5777,7 @@ func NewDescribeCloudNativeAPIGatewayMCPServerAuthResponse() (response *Describe
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -5770,6 +5870,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPServerAuth(request *DescribeClo
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -5781,6 +5882,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPServerAuth(request *DescribeClo
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -5881,6 +5983,7 @@ func NewDescribeCloudNativeAPIGatewayMCPServerListResponse() (response *Describe
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -5910,6 +6013,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPServerList(request *DescribeClo
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -5971,6 +6075,7 @@ func NewDescribeCloudNativeAPIGatewayMCPToolResponse() (response *DescribeCloudN
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6000,6 +6105,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPTool(request *DescribeCloudNati
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6085,6 +6191,7 @@ func NewDescribeCloudNativeAPIGatewayMCPToolACLListResponse() (response *Describ
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -6096,6 +6203,7 @@ func NewDescribeCloudNativeAPIGatewayMCPToolACLListResponse() (response *Describ
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -6188,6 +6296,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPToolACLList(request *DescribeCl
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -6199,6 +6308,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPToolACLList(request *DescribeCl
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -6298,6 +6408,7 @@ func NewDescribeCloudNativeAPIGatewayMCPToolImportTaskResponse() (response *Desc
 //  FAILEDOPERATION_ROLE = "FailedOperation.Role"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6325,6 +6436,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPToolImportTask(request *Describ
 //  FAILEDOPERATION_ROLE = "FailedOperation.Role"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6385,6 +6497,7 @@ func NewDescribeCloudNativeAPIGatewayMCPToolListResponse() (response *DescribeCl
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6414,6 +6527,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPToolList(request *DescribeCloud
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6475,6 +6589,7 @@ func NewDescribeCloudNativeAPIGatewayMCPToolVersionResponse() (response *Describ
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6504,6 +6619,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPToolVersion(request *DescribeCl
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6565,6 +6681,7 @@ func NewDescribeCloudNativeAPIGatewayMCPToolVersionListResponse() (response *Des
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6594,6 +6711,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPToolVersionList(request *Descri
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6654,6 +6772,7 @@ func NewDescribeCloudNativeAPIGatewayMCPToolsFromFileResponse() (response *Descr
 //  FAILEDOPERATION_ROLE = "FailedOperation.Role"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
 //  INVALIDPARAMETERVALUE_REGION = "InvalidParameterValue.Region"
@@ -6680,6 +6799,7 @@ func (c *Client) DescribeCloudNativeAPIGatewayMCPToolsFromFile(request *Describe
 //  FAILEDOPERATION_ROLE = "FailedOperation.Role"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
 //  INVALIDPARAMETERVALUE_REGION = "InvalidParameterValue.Region"
@@ -6735,6 +6855,8 @@ func NewDescribeCloudNativeAPIGatewaySecretKeyResponse() (response *DescribeClou
 //
 // 【消费者批量自动分配 API Key｜修改：可选参数及可选出参】增加可选 IncludeCreationInfo（默认 false）。仅 true 且 ResourceType=Consumer 时在原 Result 增加 CredentialGenerateType、CreationSource、BatchId 三个非必返字段；省略/false 保持旧响应。原字段、SecretValue 脱敏和单条详情结构不变。
 //
+// 【消费者 API Key 有效期 v1.0.7】消费者私有 ApiKey 返回 ExpireTime、ExpireDate、ExpireTimeZone、ReminderDays、ExpireVersion、ExpirationStatus、ExpirationSyncStatus、DisableReason、RecoveryTime，以及 CanRevealSecretValue。ExpireTime 为 UTC RFC3339 最后有效秒；原 Status 仍为 Enable/Disable，过期由 ExpirationStatus 表示。非适用类型不启用有效期能力。CanRevealSecretValue 仅为提示，明文读取时原子复核。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -6743,6 +6865,7 @@ func NewDescribeCloudNativeAPIGatewaySecretKeyResponse() (response *DescribeClou
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6768,6 +6891,8 @@ func (c *Client) DescribeCloudNativeAPIGatewaySecretKey(request *DescribeCloudNa
 //
 // 【消费者批量自动分配 API Key｜修改：可选参数及可选出参】增加可选 IncludeCreationInfo（默认 false）。仅 true 且 ResourceType=Consumer 时在原 Result 增加 CredentialGenerateType、CreationSource、BatchId 三个非必返字段；省略/false 保持旧响应。原字段、SecretValue 脱敏和单条详情结构不变。
 //
+// 【消费者 API Key 有效期 v1.0.7】消费者私有 ApiKey 返回 ExpireTime、ExpireDate、ExpireTimeZone、ReminderDays、ExpireVersion、ExpirationStatus、ExpirationSyncStatus、DisableReason、RecoveryTime，以及 CanRevealSecretValue。ExpireTime 为 UTC RFC3339 最后有效秒；原 Status 仍为 Enable/Disable，过期由 ExpirationStatus 表示。非适用类型不启用有效期能力。CanRevealSecretValue 仅为提示，明文读取时原子复核。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -6776,6 +6901,7 @@ func (c *Client) DescribeCloudNativeAPIGatewaySecretKey(request *DescribeCloudNa
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6833,6 +6959,8 @@ func NewDescribeCloudNativeAPIGatewaySecretKeyListResponse() (response *Describe
 //
 // 【消费者批量自动分配 API Key｜修改：可选参数、可选出参及筛选】增加可选 IncludeCreationInfo（默认 false）。仅 true 且 ResourceType=Consumer 时在原 Result.SecretKeys[] 增加 CredentialGenerateType、CreationSource、BatchId 三个非必返字段；Result.TotalCount/SecretKeys 结构不变。Filters 新增 CredentialGenerateType、CreationSource，先过滤后计数分页，与是否返回来源字段独立；保留原 GenerateType 枚举和原分页上限。
 //
+// 【消费者 API Key 有效期 v1.0.7】消费者私有 ApiKey 支持 ExpirationStatus=Permanent/Valid/ExpiringSoon/Expired 筛选；与其它筛选 AND，同字段多值 OR。Result.ExpiringSoonCount 统计可见、启用、未过期且 7 天内到期的 Key，应用其它筛选但忽略 ExpirationStatus 和分页；TotalCount 应用全部筛选。UseToBind=true 排除已过期 Key。新增详情同源的有效期及一次性展示提示字段。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -6841,6 +6969,7 @@ func NewDescribeCloudNativeAPIGatewaySecretKeyListResponse() (response *Describe
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6866,6 +6995,8 @@ func (c *Client) DescribeCloudNativeAPIGatewaySecretKeyList(request *DescribeClo
 //
 // 【消费者批量自动分配 API Key｜修改：可选参数、可选出参及筛选】增加可选 IncludeCreationInfo（默认 false）。仅 true 且 ResourceType=Consumer 时在原 Result.SecretKeys[] 增加 CredentialGenerateType、CreationSource、BatchId 三个非必返字段；Result.TotalCount/SecretKeys 结构不变。Filters 新增 CredentialGenerateType、CreationSource，先过滤后计数分页，与是否返回来源字段独立；保留原 GenerateType 枚举和原分页上限。
 //
+// 【消费者 API Key 有效期 v1.0.7】消费者私有 ApiKey 支持 ExpirationStatus=Permanent/Valid/ExpiringSoon/Expired 筛选；与其它筛选 AND，同字段多值 OR。Result.ExpiringSoonCount 统计可见、启用、未过期且 7 天内到期的 Key，应用其它筛选但忽略 ExpirationStatus 和分页；TotalCount 应用全部筛选。UseToBind=true 排除已过期 Key。新增详情同源的有效期及一次性展示提示字段。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -6874,6 +7005,7 @@ func (c *Client) DescribeCloudNativeAPIGatewaySecretKeyList(request *DescribeClo
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6927,6 +7059,8 @@ func NewDescribeCloudNativeAPIGatewaySecretKeyValueResponse() (response *Describ
 // DescribeCloudNativeAPIGatewaySecretKeyValue
 // 查询密钥明文值（KMS 类型密钥不可获取）。
 //
+// 【消费者 API Key 有效期 v1.0.7】消费者 ApiKey 明文仅一次性读取：本期新建的私有 System/AutoWithConsumer（含批量 System）可由有权用户原子消费一次；Custom、KMS、升级前存量、Public/SourceDeleted 副本或已展示的 Key 拒绝。解密失败不消费，响应丢失不恢复机会。响应仍为 Result:string，禁止持久化、日志记录及自动重试。其它类型沿用原契约。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -6935,6 +7069,7 @@ func NewDescribeCloudNativeAPIGatewaySecretKeyValueResponse() (response *Describ
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -6956,6 +7091,8 @@ func (c *Client) DescribeCloudNativeAPIGatewaySecretKeyValue(request *DescribeCl
 // DescribeCloudNativeAPIGatewaySecretKeyValue
 // 查询密钥明文值（KMS 类型密钥不可获取）。
 //
+// 【消费者 API Key 有效期 v1.0.7】消费者 ApiKey 明文仅一次性读取：本期新建的私有 System/AutoWithConsumer（含批量 System）可由有权用户原子消费一次；Custom、KMS、升级前存量、Public/SourceDeleted 副本或已展示的 Key 拒绝。解密失败不消费，响应丢失不恢复机会。响应仍为 Result:string，禁止持久化、日志记录及自动重试。其它类型沿用原契约。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -6964,6 +7101,7 @@ func (c *Client) DescribeCloudNativeAPIGatewaySecretKeyValue(request *DescribeCl
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -7099,15 +7237,7 @@ func NewModifyAIGWCustomGuardrailPolicyResponse() (response *ModifyAIGWCustomGua
 }
 
 // ModifyAIGWCustomGuardrailPolicy
-// 局部修改已有策略并重新同步。省略字段保留原值，显式 false/0/[] 与省略不同；数组按整体替换，Scope 传入时替换完整范围。切换 AddressMode 时会自动清除未显式传入的另一模式地址字段；AuthType=none 会清除已有密钥并默认清空 HeaderName。请检查 Result.Success 和 FailedResources。网关需满足最低版本 3.9.6，且已安装、启用并加载 cngw-ai-custom-guardrail。创建、修改、删除要求网关处于稳定 Running 状态，升级/回滚/撤销升级期间不能修改策略。
-//
-// 
-//
-// 本产品为 cngw，版本为 2023-04-18。公共参数及签名按云 API 规范配置；在 API Explorer 选择目标环境，示例正文仅为业务参数，中文诊断示例以公共参数 Language=zh-CN 为前提。响应业务字段统一位于 Response.Result，Response.RequestId 为云 API 请求 ID；HTTP 成功不代表 Result.Success=true。示例 ID、域名和鉴权值均为占位内容，须替换为实际值。
-//
-// 
-//
-// 输入约束：新配置只接受 field_mapping，不再默认为 standard_v2。创建时鉴权和检测行为必须完整填写；修改为 PATCH，省略保留，显式空值不补默认值。存量 standard_v2 策略仍可查询、删除或直接停用；修改其判定配置或重新启用前需迁移到 field_mapping。条件必填由后端按完整配置校验，非法配置不写库、不下发。
+// 修改自定义安全服务策略。支持按方向审核、外部鉴权、送审窗口与优先级。3.9.9 起每个资源每项能力合计最多绑定 50 条策略，PII 按日志和转发分别计数。相同资源与策略重复绑定不重复占用。超过上限返回 LimitExceeded.LimitExceeded。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -7131,15 +7261,7 @@ func (c *Client) ModifyAIGWCustomGuardrailPolicy(request *ModifyAIGWCustomGuardr
 }
 
 // ModifyAIGWCustomGuardrailPolicy
-// 局部修改已有策略并重新同步。省略字段保留原值，显式 false/0/[] 与省略不同；数组按整体替换，Scope 传入时替换完整范围。切换 AddressMode 时会自动清除未显式传入的另一模式地址字段；AuthType=none 会清除已有密钥并默认清空 HeaderName。请检查 Result.Success 和 FailedResources。网关需满足最低版本 3.9.6，且已安装、启用并加载 cngw-ai-custom-guardrail。创建、修改、删除要求网关处于稳定 Running 状态，升级/回滚/撤销升级期间不能修改策略。
-//
-// 
-//
-// 本产品为 cngw，版本为 2023-04-18。公共参数及签名按云 API 规范配置；在 API Explorer 选择目标环境，示例正文仅为业务参数，中文诊断示例以公共参数 Language=zh-CN 为前提。响应业务字段统一位于 Response.Result，Response.RequestId 为云 API 请求 ID；HTTP 成功不代表 Result.Success=true。示例 ID、域名和鉴权值均为占位内容，须替换为实际值。
-//
-// 
-//
-// 输入约束：新配置只接受 field_mapping，不再默认为 standard_v2。创建时鉴权和检测行为必须完整填写；修改为 PATCH，省略保留，显式空值不补默认值。存量 standard_v2 策略仍可查询、删除或直接停用；修改其判定配置或重新启用前需迁移到 field_mapping。条件必填由后端按完整配置校验，非法配置不写库、不下发。
+// 修改自定义安全服务策略。支持按方向审核、外部鉴权、送审窗口与优先级。3.9.9 起每个资源每项能力合计最多绑定 50 条策略，PII 按日志和转发分别计数。相同资源与策略重复绑定不重复占用。超过上限返回 LimitExceeded.LimitExceeded。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -7205,6 +7327,7 @@ func NewModifyAIGWLLMModelAPIIPRestrictionResponse() (response *ModifyAIGWLLMMod
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -7235,6 +7358,7 @@ func (c *Client) ModifyAIGWLLMModelAPIIPRestriction(request *ModifyAIGWLLMModelA
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -7301,6 +7425,7 @@ func NewModifyCloudNativeAPIGatewayAIQuotaResponse() (response *ModifyCloudNativ
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -7336,6 +7461,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayAIQuota(request *ModifyCloudNativeAP
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -7399,6 +7525,7 @@ func NewModifyCloudNativeAPIGatewayAIServiceSourceResponse() (response *ModifyCl
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -7428,6 +7555,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayAIServiceSource(request *ModifyCloud
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -7489,6 +7617,7 @@ func NewModifyCloudNativeAPIGatewayConsumerResponse() (response *ModifyCloudNati
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -7518,6 +7647,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayConsumer(request *ModifyCloudNativeA
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -7579,6 +7709,7 @@ func NewModifyCloudNativeAPIGatewayConsumerGroupResponse() (response *ModifyClou
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -7608,6 +7739,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayConsumerGroup(request *ModifyCloudNa
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -7659,13 +7791,16 @@ func NewModifyCloudNativeAPIGatewayLLMModelAPIResponse() (response *ModifyCloudN
 }
 
 // ModifyCloudNativeAPIGatewayLLMModelAPI
-// 修改 LLM 模型 API。
+// 修改 LLM 模型 API。AUTO 智能路由可通过 ModelServiceRoute.AutoRouteConfig.CompressionEnabled 开启智能压缩，要求 Chat 场景、网关不低于 3.9.9 且具备上下文压缩能力。CompressionStatus、CompressionError 为只读查询字段，提交时忽略。敏感信息路由可通过 SensitiveWordRoute.PolicyIds 引用已启用且覆盖该模型 API 的内容安全策略。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  LIMITEXCEEDED_LIMITEXCEEDED = "LimitExceeded.LimitExceeded"
 //  MISSINGPARAMETER_MISSPARAMETER = "MissingParameter.MissParameter"
@@ -7680,13 +7815,16 @@ func (c *Client) ModifyCloudNativeAPIGatewayLLMModelAPI(request *ModifyCloudNati
 }
 
 // ModifyCloudNativeAPIGatewayLLMModelAPI
-// 修改 LLM 模型 API。
+// 修改 LLM 模型 API。AUTO 智能路由可通过 ModelServiceRoute.AutoRouteConfig.CompressionEnabled 开启智能压缩，要求 Chat 场景、网关不低于 3.9.9 且具备上下文压缩能力。CompressionStatus、CompressionError 为只读查询字段，提交时忽略。敏感信息路由可通过 SensitiveWordRoute.PolicyIds 引用已启用且覆盖该模型 API 的内容安全策略。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  LIMITEXCEEDED_LIMITEXCEEDED = "LimitExceeded.LimitExceeded"
 //  MISSINGPARAMETER_MISSPARAMETER = "MissingParameter.MissParameter"
@@ -7823,6 +7961,7 @@ func NewModifyCloudNativeAPIGatewayMCPRouteResponse() (response *ModifyCloudNati
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -7865,6 +8004,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPRoute(request *ModifyCloudNativeA
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -7939,6 +8079,7 @@ func NewModifyCloudNativeAPIGatewayMCPRouteStatusResponse() (response *ModifyClo
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -7981,6 +8122,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPRouteStatus(request *ModifyCloudN
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -8048,7 +8190,9 @@ func NewModifyCloudNativeAPIGatewayMCPServerResponse() (response *ModifyCloudNat
 //  FAILEDOPERATION_ROLE = "FailedOperation.Role"
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -8057,6 +8201,7 @@ func NewModifyCloudNativeAPIGatewayMCPServerResponse() (response *ModifyCloudNat
 //  INVALIDPARAMETERVALUE_SPECIFICATION = "InvalidParameterValue.Specification"
 //  INVALIDPARAMETERVALUE_TYPE = "InvalidParameterValue.Type"
 //  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
 //  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
 //  RESOURCENOTFOUND_RESOURCENOTFOUND = "ResourceNotFound.ResourceNotFound"
 //  UNAUTHORIZEDOPERATION_CAMNOAUTH = "UnauthorizedOperation.CamNoAuth"
@@ -8077,7 +8222,9 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPServer(request *ModifyCloudNative
 //  FAILEDOPERATION_ROLE = "FailedOperation.Role"
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
+//  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -8086,6 +8233,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPServer(request *ModifyCloudNative
 //  INVALIDPARAMETERVALUE_SPECIFICATION = "InvalidParameterValue.Specification"
 //  INVALIDPARAMETERVALUE_TYPE = "InvalidParameterValue.Type"
 //  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
 //  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
 //  RESOURCENOTFOUND_RESOURCENOTFOUND = "ResourceNotFound.ResourceNotFound"
 //  UNAUTHORIZEDOPERATION_CAMNOAUTH = "UnauthorizedOperation.CamNoAuth"
@@ -8163,6 +8311,7 @@ func NewModifyCloudNativeAPIGatewayMCPServerACLResponse() (response *ModifyCloud
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -8174,6 +8323,7 @@ func NewModifyCloudNativeAPIGatewayMCPServerACLResponse() (response *ModifyCloud
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -8266,6 +8416,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPServerACL(request *ModifyCloudNat
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -8277,6 +8428,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPServerACL(request *ModifyCloudNat
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -8401,6 +8553,7 @@ func NewModifyCloudNativeAPIGatewayMCPServerAuthResponse() (response *ModifyClou
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -8412,6 +8565,7 @@ func NewModifyCloudNativeAPIGatewayMCPServerAuthResponse() (response *ModifyClou
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -8504,6 +8658,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPServerAuth(request *ModifyCloudNa
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -8515,6 +8670,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPServerAuth(request *ModifyCloudNa
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -8615,6 +8771,7 @@ func NewModifyCloudNativeAPIGatewayMCPServerStatusResponse() (response *ModifyCl
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -8644,6 +8801,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPServerStatus(request *ModifyCloud
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -8705,13 +8863,17 @@ func NewModifyCloudNativeAPIGatewayMCPToolResponse() (response *ModifyCloudNativ
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONFORMAT = "InvalidParameterValue.InvalidVersionFormat"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
 //  INVALIDPARAMETERVALUE_REGION = "InvalidParameterValue.Region"
 //  INVALIDPARAMETERVALUE_RESOURCEALREADYEXIST = "InvalidParameterValue.ResourceAlreadyExist"
 //  INVALIDPARAMETERVALUE_SPECIFICATION = "InvalidParameterValue.Specification"
 //  INVALIDPARAMETERVALUE_TYPE = "InvalidParameterValue.Type"
+//  INVALIDPARAMETERVALUE_VERSIONDUPLICATED = "InvalidParameterValue.VersionDuplicated"
+//  INVALIDPARAMETERVALUE_VERSIONREQUIRED = "InvalidParameterValue.VersionRequired"
 //  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
 //  RESOURCENOTFOUND_RESOURCENOTFOUND = "ResourceNotFound.ResourceNotFound"
@@ -8734,13 +8896,17 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPTool(request *ModifyCloudNativeAP
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONFORMAT = "InvalidParameterValue.InvalidVersionFormat"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
 //  INVALIDPARAMETERVALUE_REGION = "InvalidParameterValue.Region"
 //  INVALIDPARAMETERVALUE_RESOURCEALREADYEXIST = "InvalidParameterValue.ResourceAlreadyExist"
 //  INVALIDPARAMETERVALUE_SPECIFICATION = "InvalidParameterValue.Specification"
 //  INVALIDPARAMETERVALUE_TYPE = "InvalidParameterValue.Type"
+//  INVALIDPARAMETERVALUE_VERSIONDUPLICATED = "InvalidParameterValue.VersionDuplicated"
+//  INVALIDPARAMETERVALUE_VERSIONREQUIRED = "InvalidParameterValue.VersionRequired"
 //  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
 //  RESOURCENOTFOUND_RESOURCENOTFOUND = "ResourceNotFound.ResourceNotFound"
@@ -8819,6 +8985,7 @@ func NewModifyCloudNativeAPIGatewayMCPToolACLResponse() (response *ModifyCloudNa
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -8830,6 +8997,7 @@ func NewModifyCloudNativeAPIGatewayMCPToolACLResponse() (response *ModifyCloudNa
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -8922,6 +9090,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPToolACL(request *ModifyCloudNativ
 //  INTERNALERROR_TKECLUSTERNOTREADY = "InternalError.TKEClusterNotReady"
 //  INTERNALERROR_TKEFAILURE = "InternalError.TKEFailure"
 //  INTERNALERROR_TAGFAILURE = "InternalError.TagFailure"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INTERNALERROR_UPDATEERROR = "InternalError.UpdateError"
 //  INTERNALERROR_VPCFAILURE = "InternalError.VPCFailure"
 //  INVALIDFILTER = "InvalidFilter"
@@ -8933,6 +9102,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPToolACL(request *ModifyCloudNativ
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_BUCKETNAME = "InvalidParameterValue.BucketName"
 //  INVALIDPARAMETERVALUE_COS = "InvalidParameterValue.Cos"
+//  INVALIDPARAMETERVALUE_CREATEERROR = "InvalidParameterValue.CreateError"
 //  INVALIDPARAMETERVALUE_DESCRIPTION = "InvalidParameterValue.Description"
 //  INVALIDPARAMETERVALUE_GATEWAYID = "InvalidParameterValue.GatewayId"
 //  INVALIDPARAMETERVALUE_GATEWAYVERSION = "InvalidParameterValue.GatewayVersion"
@@ -9033,6 +9203,7 @@ func NewModifyCloudNativeAPIGatewayMCPToolStatusResponse() (response *ModifyClou
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9062,6 +9233,7 @@ func (c *Client) ModifyCloudNativeAPIGatewayMCPToolStatus(request *ModifyCloudNa
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9117,6 +9289,8 @@ func NewModifyCloudNativeAPIGatewaySecretKeyResponse() (response *ModifyCloudNat
 //
 // 【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，编辑返回 OperationDenied.BatchKeyPending，提示等待批次完成。其他情况继续原编辑校验和行为；原 GatewayId/SecretKeyId/Name/Description 不变，成功不新增业务 Result。
 //
+// 【消费者 API Key 有效期 v1.0.7】本接口仅修改名称/描述，Name 仍必填；不接受任意 Validity 字段（含 null），修改有效期请调用 ModifyAIGWConsumerSecretKeyValidity。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -9125,6 +9299,7 @@ func NewModifyCloudNativeAPIGatewaySecretKeyResponse() (response *ModifyCloudNat
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9149,6 +9324,8 @@ func (c *Client) ModifyCloudNativeAPIGatewaySecretKey(request *ModifyCloudNative
 //
 // 【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，编辑返回 OperationDenied.BatchKeyPending，提示等待批次完成。其他情况继续原编辑校验和行为；原 GatewayId/SecretKeyId/Name/Description 不变，成功不新增业务 Result。
 //
+// 【消费者 API Key 有效期 v1.0.7】本接口仅修改名称/描述，Name 仍必填；不接受任意 Validity 字段（含 null），修改有效期请调用 ModifyAIGWConsumerSecretKeyValidity。
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
@@ -9157,6 +9334,7 @@ func (c *Client) ModifyCloudNativeAPIGatewaySecretKey(request *ModifyCloudNative
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9219,6 +9397,7 @@ func NewRemoveCloudNativeAPIGatewayConsumerGroupAuthResponse() (response *Remove
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9248,6 +9427,7 @@ func (c *Client) RemoveCloudNativeAPIGatewayConsumerGroupAuth(request *RemoveClo
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9309,6 +9489,7 @@ func NewRemoveCloudNativeAPIGatewayConsumerInGroupResponse() (response *RemoveCl
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9338,6 +9519,7 @@ func (c *Client) RemoveCloudNativeAPIGatewayConsumerInGroup(request *RemoveCloud
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9399,6 +9581,7 @@ func NewRollbackCloudNativeAPIGatewayMCPToolVersionResponse() (response *Rollbac
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9428,6 +9611,7 @@ func (c *Client) RollbackCloudNativeAPIGatewayMCPToolVersion(request *RollbackCl
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9481,7 +9665,9 @@ func NewUnbindCloudNativeAPIGatewaySecretKeyResponse() (response *UnbindCloudNat
 // UnbindCloudNativeAPIGatewaySecretKey
 // 解绑密钥
 //
-// 【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，解绑返回 OperationDenied.BatchKeyPending。完成后继续原解绑；原 GatewayId/SecretKeyId/ResourceType/ResourceIds 不变，成功不新增业务 Result。解绑不改写批次历史成功，后续批次明文读取返回逐项 OperationDenied.BindingChanged。
+// 【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，解绑返回 OperationDenied.BatchKeyPending。完成后继续原解绑；原 GatewayId/SecretKeyId/ResourceType/ResourceIds 不变，成功不新增业务 Result。解绑不改写批次历史成功，
+//
+// 【消费者 API Key 有效期 v1.0.7】解绑保留 Key 的有效期和提醒配置，不重置一次性明文展示状态。批次历史成功不改写；批次查询仅脱敏，IncludeSecretValues=true 已停用。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -9491,6 +9677,7 @@ func NewUnbindCloudNativeAPIGatewaySecretKeyResponse() (response *UnbindCloudNat
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9513,7 +9700,9 @@ func (c *Client) UnbindCloudNativeAPIGatewaySecretKey(request *UnbindCloudNative
 // UnbindCloudNativeAPIGatewaySecretKey
 // 解绑密钥
 //
-// 【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，解绑返回 OperationDenied.BatchKeyPending。完成后继续原解绑；原 GatewayId/SecretKeyId/ResourceType/ResourceIds 不变，成功不新增业务 Result。解绑不改写批次历史成功，后续批次明文读取返回逐项 OperationDenied.BindingChanged。
+// 【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，解绑返回 OperationDenied.BatchKeyPending。完成后继续原解绑；原 GatewayId/SecretKeyId/ResourceType/ResourceIds 不变，成功不新增业务 Result。解绑不改写批次历史成功，
+//
+// 【消费者 API Key 有效期 v1.0.7】解绑保留 Key 的有效期和提醒配置，不重置一次性明文展示状态。批次历史成功不改写；批次查询仅脱敏，IncludeSecretValues=true 已停用。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -9523,6 +9712,7 @@ func (c *Client) UnbindCloudNativeAPIGatewaySecretKey(request *UnbindCloudNative
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9585,6 +9775,7 @@ func NewUpdateCloudNativeAPIGatewayMCPToolsResponse() (response *UpdateCloudNati
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"
@@ -9615,6 +9806,7 @@ func (c *Client) UpdateCloudNativeAPIGatewayMCPTools(request *UpdateCloudNativeA
 //  FAILEDOPERATION_VPC = "FailedOperation.Vpc"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_QUERYERROR = "InternalError.QueryError"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_OPERATIONFAILED = "InvalidParameterValue.OperationFailed"

@@ -1,6 +1,60 @@
-# Release v1.3.229
+# Release v1.3.230
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
+
+### 第 47 次发布
+
+发布时间：2026-12-09 01:03:27
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeCategoryList](https://cloud.tencent.com/document/api/1759/138142)
+
+	* 新增入参：SpaceId
+
+* [DescribeConflictQA](https://cloud.tencent.com/document/api/1759/138141)
+
+	* 新增入参：SpaceId
+
+* [DescribeConflictQASummaryList](https://cloud.tencent.com/document/api/1759/138140)
+
+	* 新增入参：SpaceId
+
+* [DescribeDoc](https://cloud.tencent.com/document/api/1759/138139)
+
+	* 新增入参：SpaceId
+
+* [DescribeDocSummaryList](https://cloud.tencent.com/document/api/1759/138138)
+
+	* 新增入参：SpaceId
+
+* [DescribeLabel](https://cloud.tencent.com/document/api/1759/138135)
+
+	* 新增入参：SpaceId
+
+* [DescribeLabelSummaryList](https://cloud.tencent.com/document/api/1759/138134)
+
+	* 新增入参：SpaceId
+
+* [DescribeQA](https://cloud.tencent.com/document/api/1759/138133)
+
+	* 新增入参：SpaceId
+
+* [DescribeQASummaryList](https://cloud.tencent.com/document/api/1759/138132)
+
+	* 新增入参：SpaceId
+
+
+修改数据结构：
+
+* [ReleaseRecord](https://cloud.tencent.com/document/api/1759/132545#ReleaseRecord)
+
+	* 新增成员：CompareMode
+
 
 ### 第 46 次发布
 
@@ -203,6 +257,33 @@
 
 ## Agent 沙箱服务(ags) 版本：2025-09-20
 
+### 第 44 次发布
+
+发布时间：2026-12-10 01:04:53
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [StartSandboxInstance](https://cloud.tencent.com/document/api/1814/124816)
+
+	* 新增入参：ComputerConfiguration
+
+
+新增数据结构：
+
+* [InitScript](https://cloud.tencent.com/document/api/1814/124823#InitScript)
+* [Resolution](https://cloud.tencent.com/document/api/1814/124823#Resolution)
+
+修改数据结构：
+
+* [WAAConfiguration](https://cloud.tencent.com/document/api/1814/124823#WAAConfiguration)
+
+	* 新增成员：Resolution, InitScript
+
+
 ### 第 43 次发布
 
 发布时间：2026-12-03 01:05:08
@@ -378,6 +459,21 @@
 
 ## AI Agent 安全网关(apis) 版本：2024-08-01
 
+### 第 18 次发布
+
+发布时间：2026-12-10 01:08:27
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [AgentAppModelServiceDTO](https://cloud.tencent.com/document/api/1627/129635#AgentAppModelServiceDTO)
+
+	* 新增成员：AllowedModels, AgentCredentialID
+
+
 ### 第 17 次发布
 
 发布时间：2026-11-26 01:09:20
@@ -504,6 +600,21 @@
 
 ## 运维安全中心（堡垒机）(bh) 版本：2023-04-18
 
+### 第 43 次发布
+
+发布时间：2026-12-09 01:10:53
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeChangePwdTask](https://cloud.tencent.com/document/api/1025/106577)
+
+	* 新增入参：ClientPublicKey
+
+
 ### 第 42 次发布
 
 发布时间：2026-11-25 01:10:41
@@ -549,6 +660,25 @@
 * [LoginSetting](https://cloud.tencent.com/document/api/1025/74416#LoginSetting)
 
 	* 新增成员：EnableDeviceFingerprintVerify
+
+
+
+
+## 验证码(captcha) 版本：2019-07-22
+
+### 第 21 次发布
+
+发布时间：2026-12-10 01:14:44
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeCaptchaResult](https://cloud.tencent.com/document/api/1110/36926)
+
+	* <font color="#dd0000">**删除出参**：</font>Score
 
 
 
@@ -828,6 +958,55 @@
 
 ## 负载均衡(clb) 版本：2018-03-17
 
+### 第 182 次发布
+
+发布时间：2026-12-10 01:24:52
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateModelRouter](https://cloud.tencent.com/document/api/214/133217)
+
+	* 新增入参：InferenceTimeoutSeconds
+
+* [ModifyModelRouterAttributes](https://cloud.tencent.com/document/api/214/133203)
+
+	* 新增入参：InferenceTimeoutSeconds
+
+
+### 第 181 次发布
+
+发布时间：2026-12-09 01:23:18
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateUserGroup](https://cloud.tencent.com/document/api/214/133200)
+
+	* 新增入参：RotationConfig, QoSPriority
+
+* [ModifyUserGroupAttributes](https://cloud.tencent.com/document/api/214/133196)
+
+	* 新增入参：RotationConfig, QoSPriority
+
+
+新增数据结构：
+
+* [RotationConfig](https://cloud.tencent.com/document/api/214/30694#RotationConfig)
+
+修改数据结构：
+
+* [UserGroupInfo](https://cloud.tencent.com/document/api/214/30694#UserGroupInfo)
+
+	* 新增成员：RotationConfig, QoSPriority
+
+
 ### 第 180 次发布
 
 发布时间：2026-12-08 01:38:17
@@ -972,6 +1151,40 @@
 
 ## 云应用(cloudapp) 版本：2022-05-30
 
+### 第 12 次发布
+
+发布时间：2026-12-10 01:26:21
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeCloudappLicense](https://cloud.tencent.com/document/api/1689/142114)
+
+新增数据结构：
+
+* [DosageInfo](https://cloud.tencent.com/document/api/1689/108875#DosageInfo)
+* [ResourcePackLicense](https://cloud.tencent.com/document/api/1689/108875#ResourcePackLicense)
+
+### 第 11 次发布
+
+发布时间：2026-12-09 01:24:43
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [SendMeasures](https://cloud.tencent.com/document/api/1689/142025)
+
+新增数据结构：
+
+* [DosageAttribute](https://cloud.tencent.com/document/api/1689/108875#DosageAttribute)
+* [DosageData](https://cloud.tencent.com/document/api/1689/108875#DosageData)
+
 ### 第 10 次发布
 
 发布时间：2026-12-04 01:24:10
@@ -1018,6 +1231,179 @@
 
 
 ## 云原生智能网关(cngw) 版本：2023-04-18
+
+### 第 18 次发布
+
+发布时间：2026-12-09 01:27:52
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [AddCloudNativeAPIGatewayConsumerGroupAuth](https://cloud.tencent.com/document/api/1826/133126)
+
+	* 新增入参：ModelScopes
+
+* [CheckCloudNativeAPIGatewayAIQuotaConflict](https://cloud.tencent.com/document/api/1826/141818)
+
+	* 新增入参：SubResourceType, UserScope, UserId
+
+	* <font color="#dd0000">**修改入参**：</font>ResourceId
+
+* [CreateCloudNativeAPIGatewayAIQuota](https://cloud.tencent.com/document/api/1826/141817)
+
+	* 新增入参：QuotaCarryOverEnabled, QuotaCarryOverLimit, UserScope, UserId
+
+	* <font color="#dd0000">**修改入参**：</font>ResourceId, Enabled, QuotaLimit
+
+* [CreateCloudNativeAPIGatewayLLMModelService](https://cloud.tencent.com/document/api/1826/133132)
+
+	* 新增入参：CustomProviderId
+
+* [CreateCloudNativeAPIGatewayMCPServer](https://cloud.tencent.com/document/api/1826/133160)
+
+	* 新增入参：ResponseContentType, MappingConfig
+
+* [CreateCloudNativeAPIGatewaySecretKey](https://cloud.tencent.com/document/api/1826/133141)
+
+	* 新增入参：Validity
+
+* [DescribeCloudNativeAPIGatewayAIQuotaList](https://cloud.tencent.com/document/api/1826/137924)
+
+	* <font color="#dd0000">**修改入参**：</font>Offset
+
+* [DescribeCloudNativeAPIGatewayMCPToolList](https://cloud.tencent.com/document/api/1826/133150)
+
+	* 新增入参：Type
+
+* [ModifyCloudNativeAPIGatewayAIQuota](https://cloud.tencent.com/document/api/1826/141813)
+
+	* 新增入参：QuotaCarryOverEnabled, QuotaCarryOverLimit
+
+	* <font color="#dd0000">**修改入参**：</font>QuotaType, PeriodUnit, QuotaLimit, Enabled
+
+* [ModifyCloudNativeAPIGatewayAIServiceSource](https://cloud.tencent.com/document/api/1826/137927)
+
+	* 新增出参：Result
+
+* [ModifyCloudNativeAPIGatewayLLMModelService](https://cloud.tencent.com/document/api/1826/133128)
+
+	* 新增入参：CustomProviderId
+
+* [ModifyCloudNativeAPIGatewayMCPServer](https://cloud.tencent.com/document/api/1826/133149)
+
+	* 新增入参：ResponseContentType, MappingConfig
+
+
+新增数据结构：
+
+* [AIGWAISourceProbeInfo](https://cloud.tencent.com/document/api/1826/133161#AIGWAISourceProbeInfo)
+* [AIGWAllowedModel](https://cloud.tencent.com/document/api/1826/133161#AIGWAllowedModel)
+* [AIGWAutoRouteConfig](https://cloud.tencent.com/document/api/1826/133161#AIGWAutoRouteConfig)
+* [AIGWAutoRouteRule](https://cloud.tencent.com/document/api/1826/133161#AIGWAutoRouteRule)
+* [AIGWDBMappingConfig](https://cloud.tencent.com/document/api/1826/133161#AIGWDBMappingConfig)
+* [AIGWIntentRouteTarget](https://cloud.tencent.com/document/api/1826/133161#AIGWIntentRouteTarget)
+* [AIGWMCPToolDBConfig](https://cloud.tencent.com/document/api/1826/133161#AIGWMCPToolDBConfig)
+* [AIGWMCPToolDBParam](https://cloud.tencent.com/document/api/1826/133161#AIGWMCPToolDBParam)
+* [AIGWModelTimeWindow](https://cloud.tencent.com/document/api/1826/133161#AIGWModelTimeWindow)
+* [AIGWModifyAIServiceSourceResult](https://cloud.tencent.com/document/api/1826/133161#AIGWModifyAIServiceSourceResult)
+* [AIGWRouteSessionAffinityConfig](https://cloud.tencent.com/document/api/1826/133161#AIGWRouteSessionAffinityConfig)
+* [AIGWTimeWindowConfig](https://cloud.tencent.com/document/api/1826/133161#AIGWTimeWindowConfig)
+* [AIGWTimeWindowRule](https://cloud.tencent.com/document/api/1826/133161#AIGWTimeWindowRule)
+* [APIKeyValidity](https://cloud.tencent.com/document/api/1826/133161#APIKeyValidity)
+
+修改数据结构：
+
+* [AIGWAuthModelScopeItem](https://cloud.tencent.com/document/api/1826/133161#AIGWAuthModelScopeItem)
+
+	* 新增成员：EffectiveAllowedModels
+
+* [AIGWConsumerModelScope](https://cloud.tencent.com/document/api/1826/133161#AIGWConsumerModelScope)
+
+	* 新增成员：AllowedModels
+
+* [AIGWHealthCheckSetting](https://cloud.tencent.com/document/api/1826/133161#AIGWHealthCheckSetting)
+
+	* 新增成员：HealthyHttpStatusRanges, HealthyHttpStatuses, HealthyStatusMode
+
+* [AIGWIntentRouteRule](https://cloud.tencent.com/document/api/1826/133161#AIGWIntentRouteRule)
+
+	* 新增成员：Target
+
+* [AIGWLLMTokenUsageItem](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMTokenUsageItem)
+
+	* 新增成员：UserId
+
+* [AIGWMCPRoute](https://cloud.tencent.com/document/api/1826/133161#AIGWMCPRoute)
+
+	* 新增成员：Description
+
+* [AIGWMCPServer](https://cloud.tencent.com/document/api/1826/133161#AIGWMCPServer)
+
+	* 新增成员：ResponseContentType, MappingConfig
+
+* [AIGWModelScope](https://cloud.tencent.com/document/api/1826/133161#AIGWModelScope)
+
+	* 新增成员：AllowedModels, TimeWindow, ModelTimeWindows
+
+* [AIGWQuota](https://cloud.tencent.com/document/api/1826/133161#AIGWQuota)
+
+	* 新增成员：QuotaCarryOverEnabled, QuotaCarryOverLimit, QuotaCarryInAmount, EffectiveLimit, UsageStatus, UserScope, UserId
+
+* [AIGWQuotaDetail](https://cloud.tencent.com/document/api/1826/133161#AIGWQuotaDetail)
+
+	* 新增成员：QuotaCarryOverEnabled, QuotaCarryOverLimit, QuotaCarryInAmount, EffectiveLimit, Scope, SubResourceType, SubResourceCount, UsageStatus, UserScope, UserId
+
+* [AIGWQuotaRelationListItem](https://cloud.tencent.com/document/api/1826/133161#AIGWQuotaRelationListItem)
+
+	* 新增成员：Scope, SubResourceType, SubResourceCount, ExceedPercentage, SetExceedPercentage, QuotaCarryOverEnabled, QuotaCarryOverLimit, QuotaCarryInAmount, EffectiveLimit
+
+* [AutoSecretKey](https://cloud.tencent.com/document/api/1826/133161#AutoSecretKey)
+
+	* 新增成员：Validity
+
+* [CNAPIGwAIServiceSource](https://cloud.tencent.com/document/api/1826/133161#CNAPIGwAIServiceSource)
+
+	* 新增成员：ProbeVersion
+
+* [CNAPIGwAIServiceSourceInfo](https://cloud.tencent.com/document/api/1826/133161#CNAPIGwAIServiceSourceInfo)
+
+	* 新增成员：Region
+
+* [CNAPIGwConsumer](https://cloud.tencent.com/document/api/1826/133161#CNAPIGwConsumer)
+
+	* 新增成员：ModelScope, EffectiveAllowedModels, ConsumerInheritModelScope
+
+* [CNAPIGwConsumerGroup](https://cloud.tencent.com/document/api/1826/133161#CNAPIGwConsumerGroup)
+
+	* 新增成员：ModelScope, EffectiveAllowedModels
+
+* [CNAPIGwCreateCommonResult](https://cloud.tencent.com/document/api/1826/133161#CNAPIGwCreateCommonResult)
+
+	* 新增成员：Probe
+
+* [CNAPIGwMCPTool](https://cloud.tencent.com/document/api/1826/133161#CNAPIGwMCPTool)
+
+	* 新增成员：Type, DatabaseConfig
+
+* [CNAPIGwSecretKey](https://cloud.tencent.com/document/api/1826/133161#CNAPIGwSecretKey)
+
+	* 新增成员：ExpireTime, ExpireDate, ExpireTimeZone, ReminderDays, ExpireVersion, ExpirationStatus, ExpirationSyncStatus, DisableReason, RecoveryTime, CanRevealSecretValue
+
+* [CNAPIGwSecretKeyList](https://cloud.tencent.com/document/api/1826/133161#CNAPIGwSecretKeyList)
+
+	* 新增成员：ExpiringSoonCount
+
+* [CloudNativeAPIGatewayLLMModelService](https://cloud.tencent.com/document/api/1826/133161#CloudNativeAPIGatewayLLMModelService)
+
+	* 新增成员：CustomProviderId
+
+* [CloudNativeAPIGatewayLLMModelServiceRoute](https://cloud.tencent.com/document/api/1826/133161#CloudNativeAPIGatewayLLMModelServiceRoute)
+
+	* 新增成员：RouteSessionAffinityConfig, AutoRouteConfig, CaseInsensitive
+
 
 ### 第 17 次发布
 
@@ -1119,6 +1505,23 @@
 
 
 ## 云安全中心(csip) 版本：2022-11-21
+
+### 第 124 次发布
+
+发布时间：2026-12-09 01:29:49
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [ModifyLogAnalysisCLSDeliveryDetail](https://cloud.tencent.com/document/api/664/142026)
+
+新增数据结构：
+
+* [LogAnalysisDeliveryCategory](https://cloud.tencent.com/document/api/664/90825#LogAnalysisDeliveryCategory)
+* [LogAnalysisDeliveryRuleGroup](https://cloud.tencent.com/document/api/664/90825#LogAnalysisDeliveryRuleGroup)
 
 ### 第 123 次发布
 
@@ -1892,6 +2295,19 @@
 
 ## 弹性 MapReduce(emr) 版本：2019-01-03
 
+### 第 165 次发布
+
+发布时间：2026-12-09 02:07:56
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeAirflowDagSource](https://cloud.tencent.com/document/api/589/142028)
+* [ModifyAirflowDagSource](https://cloud.tencent.com/document/api/589/142027)
+
 ### 第 164 次发布
 
 发布时间：2026-12-01 02:02:07
@@ -2066,6 +2482,29 @@
 
 
 
+## 腾讯电子签（基础版）(essbasic) 版本：2021-05-26
+
+### 第 280 次发布
+
+发布时间：2026-12-09 02:12:12
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [HasAuthOrganization](https://cloud.tencent.com/document/api/1420/61525#HasAuthOrganization)
+
+	* 新增成员：SealIds, SealTypes
+
+
+
+
+## 腾讯电子签（基础版）(essbasic) 版本：2020-12-22
+
+
+
 ## 人脸核身(faceid) 版本：2018-03-01
 
 ### 第 94 次发布
@@ -2126,6 +2565,22 @@
 
 
 ## 高性能应用服务(hai) 版本：2023-08-12
+
+### 第 35 次发布
+
+发布时间：2026-12-10 02:07:26
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [InquirePriceDeleteService](https://cloud.tencent.com/document/api/1721/142115)
+
+新增数据结构：
+
+* [ServiceRefundDetail](https://cloud.tencent.com/document/api/1721/101518#ServiceRefundDetail)
 
 ### 第 34 次发布
 
@@ -2189,6 +2644,21 @@
 
 
 ## 物联网开发平台(iotexplorer) 版本：2019-04-23
+
+### 第 170 次发布
+
+发布时间：2026-12-09 02:27:55
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [VodCloudStorageEvent](https://cloud.tencent.com/document/api/1081/34988#VodCloudStorageEvent)
+
+	* 新增成员：Data, UploadStatus
+
 
 ### 第 169 次发布
 
@@ -2444,6 +2914,84 @@
 
 ## Web 与 Agent 开发部署平台 Makers(makers) 版本：2026-11-13
 
+### 第 6 次发布
+
+发布时间：2026-12-10 02:22:16
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeAgentMetricsByZone](https://cloud.tencent.com/document/api/1847/142124)
+* [DescribeBlobStats](https://cloud.tencent.com/document/api/1847/142123)
+* [DescribeCloudFunctionMetrics](https://cloud.tencent.com/document/api/1847/142122)
+* [DescribeCloudFunctionProjectRequestCount](https://cloud.tencent.com/document/api/1847/142121)
+* [DescribeTimingFunctionAnalysisData](https://cloud.tencent.com/document/api/1847/142120)
+* [DescribeTimingFunctionRequestCountData](https://cloud.tencent.com/document/api/1847/142119)
+* [DescribeTimingL7StatusCategoryData](https://cloud.tencent.com/document/api/1847/142118)
+* [DescribeZoneL7AnalysisData](https://cloud.tencent.com/document/api/1847/142117)
+
+新增数据结构：
+
+* [AgentMetricChart](https://cloud.tencent.com/document/api/1847/141002#AgentMetricChart)
+* [AgentMetricPoint](https://cloud.tencent.com/document/api/1847/141002#AgentMetricPoint)
+* [AgentOverviewItem](https://cloud.tencent.com/document/api/1847/141002#AgentOverviewItem)
+* [AgentZoneProjectMetric](https://cloud.tencent.com/document/api/1847/141002#AgentZoneProjectMetric)
+* [AnalysisFilter](https://cloud.tencent.com/document/api/1847/141002#AnalysisFilter)
+* [BlobStoragePoint](https://cloud.tencent.com/document/api/1847/141002#BlobStoragePoint)
+* [BlobTimeSeriesItem](https://cloud.tencent.com/document/api/1847/141002#BlobTimeSeriesItem)
+* [CloudFunctionErrorRatePoint](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionErrorRatePoint)
+* [CloudFunctionMaxAvgPoint](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionMaxAvgPoint)
+* [CloudFunctionMemDurationPoint](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionMemDurationPoint)
+* [CloudFunctionMetricsData](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionMetricsData)
+* [CloudFunctionMetricsScope](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionMetricsScope)
+* [CloudFunctionMetricsSeries](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionMetricsSeries)
+* [CloudFunctionPathTopItem](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionPathTopItem)
+* [CloudFunctionProjectRequestCountData](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionProjectRequestCountData)
+* [CloudFunctionProjectRequestCountItem](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionProjectRequestCountItem)
+* [CloudFunctionProjectRequestCountScope](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionProjectRequestCountScope)
+* [CloudFunctionRequestCountPoint](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionRequestCountPoint)
+* [CloudFunctionStatusCodePoint](https://cloud.tencent.com/document/api/1847/141002#CloudFunctionStatusCodePoint)
+* [GroupedTypeValueItem](https://cloud.tencent.com/document/api/1847/141002#GroupedTypeValueItem)
+* [L7AnalysisDataItem](https://cloud.tencent.com/document/api/1847/141002#L7AnalysisDataItem)
+* [MetricTypeValue](https://cloud.tencent.com/document/api/1847/141002#MetricTypeValue)
+* [TimingDetail](https://cloud.tencent.com/document/api/1847/141002#TimingDetail)
+
+### 第 5 次发布
+
+发布时间：2026-12-09 02:50:07
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [BindDatabase](https://cloud.tencent.com/document/api/1847/142043)
+* [CreateDatabase](https://cloud.tencent.com/document/api/1847/142042)
+* [DeleteDatabase](https://cloud.tencent.com/document/api/1847/142041)
+* [DescribeDatabaseBindings](https://cloud.tencent.com/document/api/1847/142040)
+* [DescribeDatabaseDetail](https://cloud.tencent.com/document/api/1847/142039)
+* [DescribeDatabaseObjects](https://cloud.tencent.com/document/api/1847/142038)
+* [DescribeDatabaseQuota](https://cloud.tencent.com/document/api/1847/142037)
+* [DescribeDatabases](https://cloud.tencent.com/document/api/1847/142036)
+* [DescribeProjectDatabases](https://cloud.tencent.com/document/api/1847/142035)
+* [ExecuteDatabaseStatement](https://cloud.tencent.com/document/api/1847/142034)
+* [ModifyDatabaseBinding](https://cloud.tencent.com/document/api/1847/142033)
+* [RevealDatabaseCredential](https://cloud.tencent.com/document/api/1847/142032)
+* [RotateDatabaseCredential](https://cloud.tencent.com/document/api/1847/142031)
+* [UnbindDatabase](https://cloud.tencent.com/document/api/1847/142030)
+
+新增数据结构：
+
+* [Database](https://cloud.tencent.com/document/api/1847/141002#Database)
+* [DatabaseBinding](https://cloud.tencent.com/document/api/1847/141002#DatabaseBinding)
+* [DatabaseFilter](https://cloud.tencent.com/document/api/1847/141002#DatabaseFilter)
+* [DatabaseTable](https://cloud.tencent.com/document/api/1847/141002#DatabaseTable)
+* [ProjectDatabase](https://cloud.tencent.com/document/api/1847/141002#ProjectDatabase)
+
 ### 第 4 次发布
 
 发布时间：2026-12-01 02:26:50
@@ -2565,6 +3113,25 @@
 
 
 ## 腾讯云可观测平台(monitor) 版本：2018-07-24
+
+### 第 173 次发布
+
+发布时间：2026-12-10 02:25:18
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [DataPoint](https://cloud.tencent.com/document/api/248/30354#DataPoint)
+
+	* 新增成员：P50Values, P90Values, P95Values, P99Values
+
+* [PrometheusClusterAgentBasic](https://cloud.tencent.com/document/api/248/30354#PrometheusClusterAgentBasic)
+
+	* 新增成员：ScrapeInterval
+
 
 ### 第 172 次发布
 
@@ -2725,7 +3292,160 @@
 
 
 
+## 流计算 Oceanus(oceanus) 版本：2019-04-22
+
+### 第 99 次发布
+
+发布时间：2026-12-10 02:30:52
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateJob](https://cloud.tencent.com/document/api/849/52009)
+
+	* <font color="#dd0000">**删除入参**：</font>EncodeFlag
+
+* [CreateJobConfig](https://cloud.tencent.com/document/api/849/52004)
+
+	* <font color="#dd0000">**删除入参**：</font>EncodeFlag
+
+* [CreateMetaTable](https://cloud.tencent.com/document/api/849/135776)
+
+	* <font color="#dd0000">**删除入参**：</font>EncodeFlag
+
+* [ModifyJob](https://cloud.tencent.com/document/api/849/75553)
+
+	* <font color="#dd0000">**删除入参**：</font>EncodeFlag
+
+* [TriggerJobSavepoint](https://cloud.tencent.com/document/api/849/75095)
+
+	* <font color="#dd0000">**删除入参**：</font>EncodeFlag
+
+
+新增数据结构：
+
+* [RuntimeVar](https://cloud.tencent.com/document/api/849/52010#RuntimeVar)
+
+修改数据结构：
+
+* [RunJobDescription](https://cloud.tencent.com/document/api/849/52010#RunJobDescription)
+
+	* 新增成员：RuntimeVars
+
+
+### 第 98 次发布
+
+发布时间：2026-12-09 03:05:56
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateJob](https://cloud.tencent.com/document/api/849/52009)
+
+	* 新增入参：RunningMode, ScheduleEnabled, EncodeFlag
+
+* [CreateJobConfig](https://cloud.tencent.com/document/api/849/52004)
+
+	* 新增入参：SessionClusterSerialId, ScheduleInterval, EncodeFlag
+
+* [CreateMetaTable](https://cloud.tencent.com/document/api/849/135776)
+
+	* 新增入参：EncodeFlag
+
+* [CreateWorkSpace](https://cloud.tencent.com/document/api/849/100451)
+
+	* 新增入参：Tags
+
+* [DescribeJobDetail](https://cloud.tencent.com/document/api/849/137733)
+
+	* 新增入参：JobInstanceSerialId
+
+* [DescribeJobRuntimeInfo](https://cloud.tencent.com/document/api/849/111554)
+
+	* 新增入参：JobInstanceSerialId
+
+* [FetchSqlGatewayStatementResult](https://cloud.tencent.com/document/api/849/100321)
+
+	* 新增入参：FlinkVersion
+
+	* 新增出参：JobID
+
+* [ModifyJob](https://cloud.tencent.com/document/api/849/75553)
+
+	* 新增入参：ScheduleEnabled, EncodeFlag
+
+* [ModifyWorkSpace](https://cloud.tencent.com/document/api/849/100450)
+
+	* 新增入参：ReplaceTags, DeleteTags
+
+* [RunJobs](https://cloud.tencent.com/document/api/849/52007)
+
+	* 新增出参：JobRunningOrders
+
+* [TriggerJobSavepoint](https://cloud.tencent.com/document/api/849/75095)
+
+	* 新增入参：EncodeFlag
+
+
+新增数据结构：
+
+* [DeletedTag](https://cloud.tencent.com/document/api/849/52010#DeletedTag)
+* [JobRunningOrder](https://cloud.tencent.com/document/api/849/52010#JobRunningOrder)
+* [RecentInstance](https://cloud.tencent.com/document/api/849/52010#RecentInstance)
+
+修改数据结构：
+
+* [JobV1](https://cloud.tencent.com/document/api/849/52010#JobV1)
+
+	* 新增成员：SessionName, SessionClusterSerialId, RunningMode, RecentStatuses, JobInstanceCount, ScheduleInterval, NextRunTime, ScheduleEnabled, RecentInstances, SessionClusterStatus
+
+* [StopJobDescription](https://cloud.tencent.com/document/api/849/52010#StopJobDescription)
+
+	* 新增成员：JobInstanceSerialId
+
+* [WorkSpaceSetItem](https://cloud.tencent.com/document/api/849/52010#WorkSpaceSetItem)
+
+	* 新增成员：Tags
+
+
+
+
 ## 文字识别(ocr) 版本：2018-11-19
+
+### 第 288 次发布
+
+发布时间：2026-12-10 02:31:32
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [ChatMultimodalOCR](https://cloud.tencent.com/document/api/866/142127)
+
+修改接口：
+
+* [GenerateVLEmbedding](https://cloud.tencent.com/document/api/866/140548)
+
+	* 新增出参：InputTokensDetails
+
+
+新增数据结构：
+
+* [Choice](https://cloud.tencent.com/document/api/866/33527#Choice)
+* [ChoiceMessage](https://cloud.tencent.com/document/api/866/33527#ChoiceMessage)
+* [InputTokensDetailsObject](https://cloud.tencent.com/document/api/866/33527#InputTokensDetailsObject)
+* [Message](https://cloud.tencent.com/document/api/866/33527#Message)
+* [MessageContent](https://cloud.tencent.com/document/api/866/33527#MessageContent)
+* [MessageImageUrl](https://cloud.tencent.com/document/api/866/33527#MessageImageUrl)
+* [Usage](https://cloud.tencent.com/document/api/866/33527#Usage)
 
 ### 第 287 次发布
 
@@ -3119,7 +3839,80 @@
 
 
 
+## 节省计划(svp) 版本：2024-01-25
+
+### 第 8 次发布
+
+发布时间：2026-12-10 02:44:24
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeSavingPlanCoverage](https://cloud.tencent.com/document/api/1761/116854)
+
+	* 新增入参：ProductCode, SubProductCode, RegionId, ActionType
+
+
+修改数据结构：
+
+* [SavingPlanCoverageDetail](https://cloud.tencent.com/document/api/1761/106543#SavingPlanCoverageDetail)
+
+	* 新增成员：ActionType, ActionName
+
+* [SavingPlanCoverageRate](https://cloud.tencent.com/document/api/1761/106543#SavingPlanCoverageRate)
+
+	* 新增成员：SpCoveredAmount, SpUncoveredAmount
+
+
+
+
 ## 云开发 CloudBase(tcb) 版本：2018-06-08
+
+### 第 186 次发布
+
+发布时间：2026-12-10 02:45:49
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateAuthUser](https://cloud.tencent.com/document/api/876/142140)
+* [CreateCustomAuthProvider](https://cloud.tencent.com/document/api/876/142139)
+* [DeleteAuthUser](https://cloud.tencent.com/document/api/876/142138)
+* [DeleteCustomAuthProvider](https://cloud.tencent.com/document/api/876/142137)
+* [DescribeAuthConfig](https://cloud.tencent.com/document/api/876/142136)
+* [DescribeAuthUser](https://cloud.tencent.com/document/api/876/142135)
+* [DescribeAuthUsers](https://cloud.tencent.com/document/api/876/142134)
+* [DescribeCustomAuthProvider](https://cloud.tencent.com/document/api/876/142133)
+* [DescribeCustomAuthProviders](https://cloud.tencent.com/document/api/876/142132)
+* [ModifyAuthConfig](https://cloud.tencent.com/document/api/876/142131)
+* [ModifyAuthEmailTemplate](https://cloud.tencent.com/document/api/876/142130)
+* [ModifyAuthUser](https://cloud.tencent.com/document/api/876/142129)
+* [ModifyCustomAuthProvider](https://cloud.tencent.com/document/api/876/142128)
+
+修改接口：
+
+* [DescribeCreditsUsageDetail](https://cloud.tencent.com/document/api/876/132934)
+
+	* <font color="#dd0000">**修改入参**：</font>Modules
+
+* [DescribePlatformCreditsUsageDetail](https://cloud.tencent.com/document/api/876/138300)
+
+	* <font color="#dd0000">**修改入参**：</font>Modules
+
+
+新增数据结构：
+
+* [AuthConfig](https://cloud.tencent.com/document/api/876/34822#AuthConfig)
+* [AuthIdentity](https://cloud.tencent.com/document/api/876/34822#AuthIdentity)
+* [AuthUser](https://cloud.tencent.com/document/api/876/34822#AuthUser)
+* [CustomAuthProvider](https://cloud.tencent.com/document/api/876/34822#CustomAuthProvider)
+* [CustomSamlProvider](https://cloud.tencent.com/document/api/876/34822#CustomSamlProvider)
 
 ### 第 185 次发布
 
@@ -3335,6 +4128,32 @@
 
 ## 边缘安全加速平台(teo) 版本：2022-09-01
 
+### 第 179 次发布
+
+发布时间：2026-12-10 02:53:57
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateRealtimeLogDeliveryTask](https://cloud.tencent.com/document/api/1552/104112)
+
+	* 新增入参：LogStoreDeliveryInfo
+
+
+新增数据结构：
+
+* [LogStoreDeliveryInfo](https://cloud.tencent.com/document/api/1552/80721#LogStoreDeliveryInfo)
+
+修改数据结构：
+
+* [RealtimeLogDeliveryTask](https://cloud.tencent.com/document/api/1552/80721#RealtimeLogDeliveryTask)
+
+	* 新增成员：LogStoreDeliveryInfo
+
+
 ### 第 178 次发布
 
 发布时间：2026-12-03 02:44:33
@@ -3483,6 +4302,25 @@
 
 
 ## TI-ONE 训练平台(tione) 版本：2021-11-11
+
+### 第 153 次发布
+
+发布时间：2026-12-10 02:57:15
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [ResourceReservationConfig](https://cloud.tencent.com/document/api/851/75051#ResourceReservationConfig)
+
+修改数据结构：
+
+* [SchedulePolicy](https://cloud.tencent.com/document/api/851/75051#SchedulePolicy)
+
+	* 新增成员：CrossResourceGroupScheduling, DisableTaskFailureAsRestartTrigger, CheckNodeFailureAsRestartTrigger, ResourceReservationConfig
+
 
 ### 第 152 次发布
 
@@ -3958,6 +4796,65 @@
 
 
 
+## 消息队列 RocketMQ 版(trocket) 版本：2023-03-08
+
+### 第 60 次发布
+
+发布时间：2026-12-10 03:02:36
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateConsumerGroup](https://cloud.tencent.com/document/api/1493/97943)
+
+	* 新增入参：LiteSubWildcard, LiteSubModel
+
+* [DescribeConsumerGroup](https://cloud.tencent.com/document/api/1493/97941)
+
+	* 新增出参：UpdateTime, LiteSubWildcard, LiteSubModel
+
+* [DescribeMessage](https://cloud.tencent.com/document/api/1493/114594)
+
+	* 新增出参：DuplicateMessagesCount, DuplicateMessages
+
+* [DescribeTopic](https://cloud.tencent.com/document/api/1493/97945)
+
+	* 新增出参：UpdateTime
+
+
+新增数据结构：
+
+* [DuplicateMessageItem](https://cloud.tencent.com/document/api/1493/96031#DuplicateMessageItem)
+* [ResourcePermVo](https://cloud.tencent.com/document/api/1493/96031#ResourcePermVo)
+
+修改数据结构：
+
+* [ConsumeGroupItem](https://cloud.tencent.com/document/api/1493/96031#ConsumeGroupItem)
+
+	* 新增成员：UpdateTime, LiteSubModel, LiteSubWildcard
+
+* [ConsumerClient](https://cloud.tencent.com/document/api/1493/96031#ConsumerClient)
+
+	* 新增成员：ConsumerLabel
+
+* [MessageItem](https://cloud.tencent.com/document/api/1493/96031#MessageItem)
+
+	* 新增成员：EnterDeadLetterTime
+
+* [RoleItem](https://cloud.tencent.com/document/api/1493/96031#RoleItem)
+
+	* 新增成员：TopicPerm, GroupPerm
+
+* [TopicItem](https://cloud.tencent.com/document/api/1493/96031#TopicItem)
+
+	* 新增成员：CreateTime, UpdateTime
+
+
+
+
 ## 实时互动-工业能源版(trro) 版本：2022-03-25
 
 ### 第 17 次发布
@@ -3985,6 +4882,21 @@
 
 
 ## 实时音视频(trtc) 版本：2019-07-22
+
+### 第 164 次发布
+
+发布时间：2026-12-10 03:04:06
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [TextToSpeech](https://cloud.tencent.com/document/api/647/122475)
+
+	* 新增出参：ExtraInfo
+
 
 ### 第 163 次发布
 
@@ -4078,6 +4990,112 @@
 
 
 ## TSF-Polaris&ZK&网关(tse) 版本：2020-12-07
+
+### 第 123 次发布
+
+发布时间：2026-12-10 03:05:03
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [AddCloudNativeAPIGatewayConsumerGroupAuth](https://cloud.tencent.com/document/api/1364/131972)
+
+	* 新增入参：ModelScopes
+
+* [CreateCloudNativeAPIGatewayLLMModelService](https://cloud.tencent.com/document/api/1364/131967)
+
+	* 新增入参：CustomProviderId
+
+* [CreateCloudNativeAPIGatewaySecretKey](https://cloud.tencent.com/document/api/1364/131966)
+
+	* 新增入参：Validity
+
+* [ModifyCloudNativeAPIGatewayLLMModelService](https://cloud.tencent.com/document/api/1364/131946)
+
+	* 新增入参：CustomProviderId
+
+
+修改数据结构：
+
+* [CloudNativeAPIGatewayLLMModelService](https://cloud.tencent.com/document/api/1364/54942#CloudNativeAPIGatewayLLMModelService)
+
+	* 新增成员：CustomProviderId
+
+* [NetworkAccessControl](https://cloud.tencent.com/document/api/1364/54942#NetworkAccessControl)
+
+	* 新增成员：AccessControlSource, GlobalConfigId, ConfigName, ConfigType, SyncStatus, SyncMessage
+
+
+### 第 122 次发布
+
+发布时间：2026-12-09 04:10:08
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [AIGWAISourceProbeInfo](https://cloud.tencent.com/document/api/1364/54942#AIGWAISourceProbeInfo)
+* [AIGWAllowedModel](https://cloud.tencent.com/document/api/1364/54942#AIGWAllowedModel)
+* [AIGWAutoRouteConfig](https://cloud.tencent.com/document/api/1364/54942#AIGWAutoRouteConfig)
+* [AIGWAutoRouteRule](https://cloud.tencent.com/document/api/1364/54942#AIGWAutoRouteRule)
+* [AIGWIntentRouteTarget](https://cloud.tencent.com/document/api/1364/54942#AIGWIntentRouteTarget)
+* [AIGWModelTimeWindow](https://cloud.tencent.com/document/api/1364/54942#AIGWModelTimeWindow)
+* [AIGWRouteSessionAffinityConfig](https://cloud.tencent.com/document/api/1364/54942#AIGWRouteSessionAffinityConfig)
+* [AIGWTimeWindowConfig](https://cloud.tencent.com/document/api/1364/54942#AIGWTimeWindowConfig)
+* [AIGWTimeWindowRule](https://cloud.tencent.com/document/api/1364/54942#AIGWTimeWindowRule)
+* [APIKeyValidity](https://cloud.tencent.com/document/api/1364/54942#APIKeyValidity)
+
+修改数据结构：
+
+* [AIGWAuthModelScopeItem](https://cloud.tencent.com/document/api/1364/54942#AIGWAuthModelScopeItem)
+
+	* 新增成员：EffectiveAllowedModels
+
+* [AIGWConsumerModelScope](https://cloud.tencent.com/document/api/1364/54942#AIGWConsumerModelScope)
+
+	* 新增成员：AllowedModels
+
+* [AIGWIntentRouteRule](https://cloud.tencent.com/document/api/1364/54942#AIGWIntentRouteRule)
+
+	* 新增成员：Target
+
+* [AIGWModelScope](https://cloud.tencent.com/document/api/1364/54942#AIGWModelScope)
+
+	* 新增成员：AllowedModels, TimeWindow, ModelTimeWindows
+
+* [AutoSecretKey](https://cloud.tencent.com/document/api/1364/54942#AutoSecretKey)
+
+	* 新增成员：Validity
+
+* [CNAPIGwConsumer](https://cloud.tencent.com/document/api/1364/54942#CNAPIGwConsumer)
+
+	* 新增成员：DisplayName, UserName, Status, Origin, SyncSourceId, ExternalId, ModelScope, EffectiveAllowedModels, ConsumerInheritModelScope
+
+* [CNAPIGwConsumerGroup](https://cloud.tencent.com/document/api/1364/54942#CNAPIGwConsumerGroup)
+
+	* 新增成员：ExternalId, ModelScope, EffectiveAllowedModels
+
+* [CNAPIGwCreateCommonResult](https://cloud.tencent.com/document/api/1364/54942#CNAPIGwCreateCommonResult)
+
+	* 新增成员：Probe
+
+* [CNAPIGwSecretKey](https://cloud.tencent.com/document/api/1364/54942#CNAPIGwSecretKey)
+
+	* 新增成员：ExpireTime, ExpireDate, ExpireTimeZone, ReminderDays, ExpireVersion, ExpirationStatus, ExpirationSyncStatus, DisableReason, RecoveryTime, CanRevealSecretValue
+
+* [CNAPIGwSecretKeyList](https://cloud.tencent.com/document/api/1364/54942#CNAPIGwSecretKeyList)
+
+	* 新增成员：ExpiringSoonCount
+
+* [CloudNativeAPIGatewayLLMModelServiceRoute](https://cloud.tencent.com/document/api/1364/54942#CloudNativeAPIGatewayLLMModelServiceRoute)
+
+	* 新增成员：RouteSessionAffinityConfig, AutoRouteConfig, CaseInsensitive
+
 
 ### 第 121 次发布
 

@@ -9272,26 +9272,26 @@ func (r *DescribeAllStreamPlayInfoListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAreaBillBandwidthAndFluxListRequestParams struct {
-	// 起始时间点，格式为yyyy-mm-dd HH:MM:SS。
+	// <p>起始时间点，使用UTC格式时间，例如：2019-01-08T10:00:00+08:00。注意：北京时间值为 UTC 时间值 + 8 小时，格式按照 ISO 8601 标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p><p>参数格式：2019-01-08T10:00:00+08:00</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 结束时间点，格式为yyyy-mm-dd HH:MM:SS，起始和结束时间跨度不支持超过1天。
+	// <p>结束时间点，使用UTC格式时间，例如：2019-01-08T10:00:00+08:00。注意：北京时间值为 UTC 时间值 + 8 小时，格式按照 ISO 8601 标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。起始和结束时间跨度不支持超过1天。</p><p>参数格式：2019-01-08T10:00:00+08:00</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 直播播放域名，若不填，表示总体数据。
+	// <p>直播播放域名，若不填，表示总体数据。</p>
 	PlayDomains []*string `json:"PlayDomains,omitnil,omitempty" name:"PlayDomains"`
 }
 
 type DescribeAreaBillBandwidthAndFluxListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 起始时间点，格式为yyyy-mm-dd HH:MM:SS。
+	// <p>起始时间点，使用UTC格式时间，例如：2019-01-08T10:00:00+08:00。注意：北京时间值为 UTC 时间值 + 8 小时，格式按照 ISO 8601 标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p><p>参数格式：2019-01-08T10:00:00+08:00</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 结束时间点，格式为yyyy-mm-dd HH:MM:SS，起始和结束时间跨度不支持超过1天。
+	// <p>结束时间点，使用UTC格式时间，例如：2019-01-08T10:00:00+08:00。注意：北京时间值为 UTC 时间值 + 8 小时，格式按照 ISO 8601 标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。起始和结束时间跨度不支持超过1天。</p><p>参数格式：2019-01-08T10:00:00+08:00</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 直播播放域名，若不填，表示总体数据。
+	// <p>直播播放域名，若不填，表示总体数据。</p>
 	PlayDomains []*string `json:"PlayDomains,omitnil,omitempty" name:"PlayDomains"`
 }
 
@@ -9318,7 +9318,7 @@ func (r *DescribeAreaBillBandwidthAndFluxListRequest) FromJsonString(s string) e
 
 // Predefined struct for user
 type DescribeAreaBillBandwidthAndFluxListResponseParams struct {
-	// 明细数据信息。
+	// <p>明细数据信息。</p>
 	DataInfoList []*BillAreaInfo `json:"DataInfoList,omitnil,omitempty" name:"DataInfoList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

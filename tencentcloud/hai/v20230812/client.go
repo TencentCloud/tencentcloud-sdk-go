@@ -1039,6 +1039,62 @@ func (c *Client) GetServicePodLogsWithContext(ctx context.Context, request *GetS
     return
 }
 
+func NewInquirePriceDeleteServiceRequest() (request *InquirePriceDeleteServiceRequest) {
+    request = &InquirePriceDeleteServiceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("hai", APIVersion, "InquirePriceDeleteService")
+    
+    
+    return
+}
+
+func NewInquirePriceDeleteServiceResponse() (response *InquirePriceDeleteServiceResponse) {
+    response = &InquirePriceDeleteServiceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// InquirePriceDeleteService
+// 销毁包年包月推理服务-退款询价。POSTPAID服务不支持询价，返回UnsupportedOperation.NotSupportInquirePrice；PREPAID已隔离/欠费服务退款为0。
+//
+// 可能返回的错误码:
+//  INTERNALERROR_TRADEERROR = "InternalError.TradeError"
+//  INVALIDPARAMETERVALUE_INVALIDSERVICEIDMALFORMED = "InvalidParameterValue.InvalidServiceIdMalformed"
+//  INVALIDPARAMETERVALUE_SERVICEIDNOTFOUND = "InvalidParameterValue.ServiceIdNotFound"
+//  UNSUPPORTEDOPERATION_NOTSUPPORTINQUIREPRICE = "UnsupportedOperation.NotSupportInquirePrice"
+func (c *Client) InquirePriceDeleteService(request *InquirePriceDeleteServiceRequest) (response *InquirePriceDeleteServiceResponse, err error) {
+    return c.InquirePriceDeleteServiceWithContext(context.Background(), request)
+}
+
+// InquirePriceDeleteService
+// 销毁包年包月推理服务-退款询价。POSTPAID服务不支持询价，返回UnsupportedOperation.NotSupportInquirePrice；PREPAID已隔离/欠费服务退款为0。
+//
+// 可能返回的错误码:
+//  INTERNALERROR_TRADEERROR = "InternalError.TradeError"
+//  INVALIDPARAMETERVALUE_INVALIDSERVICEIDMALFORMED = "InvalidParameterValue.InvalidServiceIdMalformed"
+//  INVALIDPARAMETERVALUE_SERVICEIDNOTFOUND = "InvalidParameterValue.ServiceIdNotFound"
+//  UNSUPPORTEDOPERATION_NOTSUPPORTINQUIREPRICE = "UnsupportedOperation.NotSupportInquirePrice"
+func (c *Client) InquirePriceDeleteServiceWithContext(ctx context.Context, request *InquirePriceDeleteServiceRequest) (response *InquirePriceDeleteServiceResponse, err error) {
+    if request == nil {
+        request = NewInquirePriceDeleteServiceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "hai", APIVersion, "InquirePriceDeleteService")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("InquirePriceDeleteService require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewInquirePriceDeleteServiceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewInquirePriceRunInstancesRequest() (request *InquirePriceRunInstancesRequest) {
     request = &InquirePriceRunInstancesRequest{
         BaseRequest: &tchttp.BaseRequest{},

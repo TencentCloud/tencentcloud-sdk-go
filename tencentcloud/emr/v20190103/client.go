@@ -1455,6 +1455,60 @@ func (c *Client) DeployYarnConfWithContext(ctx context.Context, request *DeployY
     return
 }
 
+func NewDescribeAirflowDagSourceRequest() (request *DescribeAirflowDagSourceRequest) {
+    request = &DescribeAirflowDagSourceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("emr", APIVersion, "DescribeAirflowDagSource")
+    
+    
+    return
+}
+
+func NewDescribeAirflowDagSourceResponse() (response *DescribeAirflowDagSourceResponse) {
+    response = &DescribeAirflowDagSourceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAirflowDagSource
+// 查询Airflow Dag目录源
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+func (c *Client) DescribeAirflowDagSource(request *DescribeAirflowDagSourceRequest) (response *DescribeAirflowDagSourceResponse, err error) {
+    return c.DescribeAirflowDagSourceWithContext(context.Background(), request)
+}
+
+// DescribeAirflowDagSource
+// 查询Airflow Dag目录源
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+func (c *Client) DescribeAirflowDagSourceWithContext(ctx context.Context, request *DescribeAirflowDagSourceRequest) (response *DescribeAirflowDagSourceResponse, err error) {
+    if request == nil {
+        request = NewDescribeAirflowDagSourceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "emr", APIVersion, "DescribeAirflowDagSource")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAirflowDagSource require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAirflowDagSourceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeAutoScaleGroupGlobalConfRequest() (request *DescribeAutoScaleGroupGlobalConfRequest) {
     request = &DescribeAutoScaleGroupGlobalConfRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -5497,6 +5551,60 @@ func (c *Client) InstallSoftwareWithContext(ctx context.Context, request *Instal
     request.SetContext(ctx)
     
     response = NewInstallSoftwareResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyAirflowDagSourceRequest() (request *ModifyAirflowDagSourceRequest) {
+    request = &ModifyAirflowDagSourceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("emr", APIVersion, "ModifyAirflowDagSource")
+    
+    
+    return
+}
+
+func NewModifyAirflowDagSourceResponse() (response *ModifyAirflowDagSourceResponse) {
+    response = &ModifyAirflowDagSourceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyAirflowDagSource
+// 测试Airflow Dag源是否可达
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+func (c *Client) ModifyAirflowDagSource(request *ModifyAirflowDagSourceRequest) (response *ModifyAirflowDagSourceResponse, err error) {
+    return c.ModifyAirflowDagSourceWithContext(context.Background(), request)
+}
+
+// ModifyAirflowDagSource
+// 测试Airflow Dag源是否可达
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+func (c *Client) ModifyAirflowDagSourceWithContext(ctx context.Context, request *ModifyAirflowDagSourceRequest) (response *ModifyAirflowDagSourceResponse, err error) {
+    if request == nil {
+        request = NewModifyAirflowDagSourceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "emr", APIVersion, "ModifyAirflowDagSource")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyAirflowDagSource require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyAirflowDagSourceResponse()
     err = c.Send(request, response)
     return
 }

@@ -20,12 +20,28 @@ import (
     "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/json"
 )
 
+type AIGWAISourceProbeInfo struct {
+	// <p>探测到的数据库服务端版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// <p>本次探测的连接耗时（毫秒）</p>
+	LatencyMs *int64 `json:"LatencyMs,omitnil,omitempty" name:"LatencyMs"`
+}
+
 type AIGWAKSKCredentialConfig struct {
 	// <p>AccessKeyId</p>
 	AccessKeyId *string `json:"AccessKeyId,omitnil,omitempty" name:"AccessKeyId"`
 
 	// <p>SecretAccessKey</p>
 	SecretAccessKey *string `json:"SecretAccessKey,omitnil,omitempty" name:"SecretAccessKey"`
+}
+
+type AIGWAllowedModel struct {
+	// <p>模型名称。</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
 }
 
 type AIGWAuthModelScopeItem struct {
@@ -40,6 +56,67 @@ type AIGWAuthModelScopeItem struct {
 
 	// <p>MAG 已展开、保序去重后的可用模型名称列表</p>
 	EffectiveModelNames []*string `json:"EffectiveModelNames,omitnil,omitempty" name:"EffectiveModelNames"`
+
+	// <p>最终生效的模型与供应商明细。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EffectiveAllowedModels []*AIGWAllowedModel `json:"EffectiveAllowedModels,omitnil,omitempty" name:"EffectiveAllowedModels"`
+}
+
+type AIGWAutoRouteConfig struct {
+	// <p>默认模型服务 ID，属于该实例。意图未命中、低于置信度阈值或识别失败时转发到这里。</p>
+	DefaultModelServiceId *string `json:"DefaultModelServiceId,omitnil,omitempty" name:"DefaultModelServiceId"`
+
+	// <p>运行时意图识别使用的模型服务 ID，须属于当前网关。</p>
+	IntentModelServiceId *string `json:"IntentModelServiceId,omitnil,omitempty" name:"IntentModelServiceId"`
+
+	// <p>至少 2 条，意图不能重复，目标至少覆盖 2 个不同的模型服务。规则条数上限按网关实例的 AutoRouteRuleCount 配额校验。</p>
+	Rules []*AIGWAutoRouteRule `json:"Rules,omitnil,omitempty" name:"Rules"`
+
+	// <p>创建和修改必填，0～1。</p>
+	ConfidenceThreshold *float64 `json:"ConfidenceThreshold,omitnil,omitempty" name:"ConfidenceThreshold"`
+
+	// <p>默认模型服务名称。仅查询返回，保存时忽略。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DefaultModelServiceName *string `json:"DefaultModelServiceName,omitnil,omitempty" name:"DefaultModelServiceName"`
+
+	// <p>意图识别模型服务名称。仅查询返回，保存时忽略。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IntentModelServiceName *string `json:"IntentModelServiceName,omitnil,omitempty" name:"IntentModelServiceName"`
+
+	// <p>是否开启智能压缩，缺省 false。开启后平台按内置配置压缩工具结果内容，按内容形态自动选择压缩器，CCR 可找回原文；要求实例具备上下文压缩资格，不满足时返回 OperationDenied.OperationDenied。修改模型 API 时按完整替换，不传等同关闭；路由策略改为非 AUTO 时自动关闭。查询返回当前开关，生效进度见 CompressionStatus。</p>
+	CompressionEnabled *bool `json:"CompressionEnabled,omitnil,omitempty" name:"CompressionEnabled"`
+
+	// <p>智能压缩状态，只读，仅查询返回，提交时忽略。取值：Disabled 未开启；Enabling 开启中（资源准备与配置下发进行中）；Enabled 已生效；Disabling 关闭中；Failed 失败（原因见 CompressionError）。</p>
+	CompressionStatus *string `json:"CompressionStatus,omitnil,omitempty" name:"CompressionStatus"`
+
+	// <p>智能压缩失败原因，只读，仅查询返回，提交时忽略。CompressionStatus 为 Failed 时为脱敏后的失败原因，最长 256 字符；其他状态为空字符串。</p>
+	CompressionError *string `json:"CompressionError,omitnil,omitempty" name:"CompressionError"`
+}
+
+type AIGWAutoRouteRule struct {
+	// <p>目标模型服务 ID，必须属于该模型 API 的 ListModelServiceId。</p>
+	ModelServiceId *string `json:"ModelServiceId,omitnil,omitempty" name:"ModelServiceId"`
+
+	// <p>内置意图代码，与 IntentId 二选一。</p><p>枚举值：</p><ul><li>Coder： 代码编写</li><li>Math： 数学计算</li><li>Translation： 翻译</li><li>Flash： 快速问答</li><li>Complex： 复杂推理</li></ul>
+	IntentCode *string `json:"IntentCode,omitnil,omitempty" name:"IntentCode"`
+
+	// <p>自定义意图 ID，与 IntentCode 二选一。</p>
+	IntentId *string `json:"IntentId,omitnil,omitempty" name:"IntentId"`
+
+	// <p>意图展示名。仅查询返回，保存时忽略。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IntentName *string `json:"IntentName,omitnil,omitempty" name:"IntentName"`
+
+	// <p>目标模型服务名称。仅查询返回，保存时忽略。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModelServiceName *string `json:"ModelServiceName,omitnil,omitempty" name:"ModelServiceName"`
+
+	// <p>目标服务当前的指定模型名。仅查询返回，保存时忽略。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>规则来源。不传时保存 Manual。枚举值：Recommend 智能推荐，Manual 手动添加。</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
 }
 
 type AIGWBasicCredentialConfig struct {
@@ -82,6 +159,9 @@ type AIGWConsumerModelScope struct {
 
 	// <p>模型授权白名单列表</p>
 	AllowList []*string `json:"AllowList,omitnil,omitempty" name:"AllowList"`
+
+	// <p>模型和供应商明细</p>
+	AllowedModels []*AIGWAllowedModel `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
 }
 
 type AIGWCrossServiceFallbackConfig struct {
@@ -177,6 +257,20 @@ type AIGWIntentRouteRule struct {
 
 	// <p>当前意图路由规则中目标 ModelServiceId 对应的标准模型名称；为空表示未配置。仅对应 TIONE 模型服务时可配置。非空值最长 256 字节，支持中文、英文、数字、下划线和短横线，须以中文、英文或数字开头。同一网关内不同模型 API 不得使用相同的标准模型名称；同一模型 API 内同一模型服务在多处配置时须保持一致。</p>
 	StandardModelName *string `json:"StandardModelName,omitnil,omitempty" name:"StandardModelName"`
+
+	// <p>意图路由的二级路由配置</p>
+	Target *AIGWIntentRouteTarget `json:"Target,omitnil,omitempty" name:"Target"`
+}
+
+type AIGWIntentRouteTarget struct {
+	// <p>二级路由的策略</p>
+	SelectedTypes []*string `json:"SelectedTypes,omitnil,omitempty" name:"SelectedTypes"`
+
+	// <p>权重路由配置</p>
+	WeightedConfig []*CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy `json:"WeightedConfig,omitnil,omitempty" name:"WeightedConfig"`
+
+	// <p>延迟路由配置</p>
+	LatencyPriorityConfig *AIGWLatencyPriorityConfig `json:"LatencyPriorityConfig,omitnil,omitempty" name:"LatencyPriorityConfig"`
 }
 
 type AIGWJWTCredentialConfig struct {
@@ -205,17 +299,17 @@ type AIGWKVMatch struct {
 }
 
 type AIGWLLMHealthCheckSetting struct {
-	// <p>检查间隔</p>
-	HealthCheckIntervalSecond *uint64 `json:"HealthCheckIntervalSecond,omitnil,omitempty" name:"HealthCheckIntervalSecond"`
-
-	// <p>检查超时时间</p>
-	HealthCheckTimeout *uint64 `json:"HealthCheckTimeout,omitnil,omitempty" name:"HealthCheckTimeout"`
-
 	// <p>检查失败阈值</p>
 	HealthCheckFailThreshold *uint64 `json:"HealthCheckFailThreshold,omitnil,omitempty" name:"HealthCheckFailThreshold"`
 
+	// <p>检查间隔</p>
+	HealthCheckIntervalSecond *uint64 `json:"HealthCheckIntervalSecond,omitnil,omitempty" name:"HealthCheckIntervalSecond"`
+
 	// <p>检查恢复阈值</p>
 	HealthCheckRecoverThreshold *uint64 `json:"HealthCheckRecoverThreshold,omitnil,omitempty" name:"HealthCheckRecoverThreshold"`
+
+	// <p>检查超时时间</p>
+	HealthCheckTimeout *uint64 `json:"HealthCheckTimeout,omitnil,omitempty" name:"HealthCheckTimeout"`
 
 	// <p>检查路径</p>
 	HealthCheckPath *string `json:"HealthCheckPath,omitnil,omitempty" name:"HealthCheckPath"`
@@ -302,10 +396,10 @@ type AIGWLogConfig struct {
 	// <p>日志记录的响应body的最大字节数</p><p>取值范围：[512, 1048576]</p><p>EnableResponseLogPayloads 为true时必填</p>
 	ResponseLogPayloadMaxSize *int64 `json:"ResponseLogPayloadMaxSize,omitnil,omitempty" name:"ResponseLogPayloadMaxSize"`
 
-	// <p>请求 payload access log 输出模式</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始请求</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
+	// <p>请求 payload access log 输出模式。MCP情况下不需要传入</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始请求</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
 	RequestLogPayloadMode *string `json:"RequestLogPayloadMode,omitnil,omitempty" name:"RequestLogPayloadMode"`
 
-	// <p>上游原始 payload access log 输出模式</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始上游响应</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
+	// <p>上游原始 payload access log 输出模式。MCP情况下不需要传入</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始上游响应</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
 	ResponseLogPayloadMode *string `json:"ResponseLogPayloadMode,omitnil,omitempty" name:"ResponseLogPayloadMode"`
 
 	// <p>请求 Body 大小裁剪策略</p><p>枚举值：</p><ul><li>Bounded： 裁剪大小</li><li>UnBounded： 不裁剪大小</li></ul>
@@ -330,7 +424,7 @@ type AIGWLogDesensitizeConfig struct {
 }
 
 type AIGWModelNameRoute struct {
-	// <p>用于入口路由匹配的模型名称或别名列表。配置 ModelNameRoute 时须提供 1-50 项，每项为 1-128 个 Unicode 字符的合法 UTF-8 字符串，不允许空值或重复项。按原始模型名称精确匹配，区分大小写，不自动去除首尾空白。</p>
+	// <p>模型名称和别名列表；对象存在即启用</p>
 	ModelNames []*string `json:"ModelNames,omitnil,omitempty" name:"ModelNames"`
 }
 
@@ -351,6 +445,29 @@ type AIGWModelScope struct {
 
 	// <p>模型访问组，ScopeType=MAG时设置</p>
 	MagRefs []*string `json:"MagRefs,omitnil,omitempty" name:"MagRefs"`
+
+	// <p>允许访问的模型与供应商列表；设置后以该列表作为模型范围。</p>
+	AllowedModels []*AIGWAllowedModel `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
+
+	// <p>ALL 或 MAG 范围的统一时间窗，与 ModelTimeWindows 互斥。</p>
+	TimeWindow *AIGWTimeWindowConfig `json:"TimeWindow,omitnil,omitempty" name:"TimeWindow"`
+
+	// <p>ALLOWLIST 范围内各模型与供应商组合的时间窗。</p>
+	ModelTimeWindows []*AIGWModelTimeWindow `json:"ModelTimeWindows,omitnil,omitempty" name:"ModelTimeWindows"`
+}
+
+type AIGWModelTimeWindow struct {
+	// <p>模型名称。</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>是否启用时间窗；false 表示不限制时间。</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>
+	Rules []*AIGWTimeWindowRule `json:"Rules,omitnil,omitempty" name:"Rules"`
 }
 
 type AIGWOAuthCredentialConfig struct {
@@ -404,23 +521,37 @@ type AIGWRouteModelServiceConfig struct {
 	ModelServiceName *string `json:"ModelServiceName,omitnil,omitempty" name:"ModelServiceName"`
 }
 
+type AIGWRouteSessionAffinityConfig struct {
+	// <p>是否开启会话亲和</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>亲和参数类型</p><p>枚举值：</p><ul><li>header： 请求头</li><li>consumer： 消费者</li></ul>
+	SessionKeySource *string `json:"SessionKeySource,omitnil,omitempty" name:"SessionKeySource"`
+
+	// <p>亲和有效时间</p><p>单位：秒（s）</p>
+	TTLSeconds *int64 `json:"TTLSeconds,omitnil,omitempty" name:"TTLSeconds"`
+
+	// <p>请求头参数名</p>
+	HeaderName *string `json:"HeaderName,omitnil,omitempty" name:"HeaderName"`
+}
+
 type AIGWSensitiveWordRoute struct {
 	// <p>是否开启</p>
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 
-	// <p>命中敏感词后的候选模型服务 ID 列表。Enabled=true 时必填，成员不得为空或重复；数量受网关模型服务绑定配额限制。</p>
+	// <p>模型API ID列表</p>
 	ModelServiceRefs []*string `json:"ModelServiceRefs,omitnil,omitempty" name:"ModelServiceRefs"`
 
-	// <p>与 ModelServiceRefs 一一对应的模型服务名称列表，仅由查询接口返回；不作为请求路由配置。</p>
+	// <p>查询接口会返回模型API的Name列表</p>
 	ModelServiceNames []*string `json:"ModelServiceNames,omitnil,omitempty" name:"ModelServiceNames"`
 
-	// <p>路由方法</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
+	// <p>路由方式</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
 	SelectedTypes []*string `json:"SelectedTypes,omitnil,omitempty" name:"SelectedTypes"`
 
 	// <p>权重路由配置</p>
 	WeightedConfig []*CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy `json:"WeightedConfig,omitnil,omitempty" name:"WeightedConfig"`
 
-	// <p>按请求模型名称匹配目标模型服务的路由配置，在 SelectedTypes=[ModelName] 时使用。</p>
+	// <p>路由名称路由配置</p>
 	ModelNameConfig []*CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy `json:"ModelNameConfig,omitnil,omitempty" name:"ModelNameConfig"`
 
 	// <p>敏感词路由单模型直选时的标准模型名称。仅在 Enabled=true、SelectedTypes 为空且 ModelServiceRefs 只有一个模型服务时可设置；使用 Weighted 或 ModelName 策略时应在相应配置条目中填写。仅对应 TIONE 模型服务时可配置。非空值最长 256 字节，支持中文、英文、数字、下划线和短横线，须以中文、英文或数字开头。同一网关内不同模型 API 不得使用相同的标准模型名称；同一模型 API 内同一模型服务在多处配置时须保持一致。</p>
@@ -457,6 +588,34 @@ type AIGWTagFilter struct {
 	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
+type AIGWTimeWindowConfig struct {
+	// <p>是否启用时间窗；false 表示不限制时间。</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>
+	Rules []*AIGWTimeWindowRule `json:"Rules,omitnil,omitempty" name:"Rules"`
+}
+
+type AIGWTimeWindowRule struct {
+	// <p>时间窗规则名称。</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>时间窗规则优先级，未指定时按 100 处理。</p>
+	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
+
+	// <p>生效星期列表，1 表示周一，7 表示周日。</p>
+	Weekdays []*int64 `json:"Weekdays,omitnil,omitempty" name:"Weekdays"`
+
+	// <p>规则开始时间，格式 HH:mm。</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>规则结束时间，格式 HH:mm。</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>只读；按网关时区计算当前是否命中规则，请求传入时忽略。</p>
+	CurrentHit *bool `json:"CurrentHit,omitnil,omitempty" name:"CurrentHit"`
+}
+
 type AIGWTokenLengthRoute struct {
 	// <p>默认tokenizer编码器</p><p>枚举值：</p><ul><li>o200k_base： OpenApi o200k_base</li><li>cl100k_base： OpenApi cl100k_base</li><li>p50k_base： OpenApi p50k_base</li><li>r50k_base： OpenApi r50k_base</li></ul>
 	DefaultEncodingName *string `json:"DefaultEncodingName,omitnil,omitempty" name:"DefaultEncodingName"`
@@ -477,6 +636,30 @@ type AIGWTokenLengthRouteRule struct {
 
 	// <p>命中该分段后执行的二级路由</p>
 	Target *AIGWLLMModelServiceSubRoute `json:"Target,omitnil,omitempty" name:"Target"`
+}
+
+type APIKeyValidity struct {
+	// <p>有效期模式：Permanent（永久）、Date（指定日期）、Duration（相对期限）。必填，区分大小写。</p>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>Mode=Date 时必填，格式 YYYY-MM-DD；按 TimeZone 当日最后一个有效整数秒计算。不允许其他模式携带，最终到期不得超过五个自然年。</p>
+	Date *string `json:"Date,omitnil,omitempty" name:"Date"`
+
+	// <p>Mode=Duration 时必填，正整数；Unit=Day 时最大 1827、Month 时最大 60、Year 时最大 5，且最终到期不得超过五个自然年。其他模式禁止携带。</p>
+	Amount *int64 `json:"Amount,omitnil,omitempty" name:"Amount"`
+
+	// <p>Mode=Duration 时必填，枚举 Day、Month、Year。其他模式禁止携带。</p>
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+
+	// <p>Mode=Date 或 Duration 时必填，IANA 时区，例如 Asia/Shanghai；不接受空值或 Local。Permanent 模式禁止携带。</p>
+	TimeZone *string `json:"TimeZone,omitnil,omitempty" name:"TimeZone"`
+
+	// <p>到期前提醒天数。有限期省略时默认 [30,7,1]；最多 10 个不重复的整数，范围 1–1827，按降序保存。关闭提醒请显式设置 DisableReminder=true。后端兼容空数组关闭提醒，但云 API 转发可能省略空数组，不能仅依赖 [] 表达关闭意图。Permanent 仅允许空提醒配置。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ReminderDays []*int64 `json:"ReminderDays,omitnil,omitempty" name:"ReminderDays"`
+
+	// <p>是否关闭临期提醒。true 时将提醒天数清空；须省略 ReminderDays 或传空数组，不允许与非空 ReminderDays 同时设置。false 或省略时沿用 ReminderDays 规则，有限期未传 ReminderDays 默认 [30,7,1]。本字段不修改密钥的有效期、启停状态或明文展示次数。</p>
+	DisableReminder *bool `json:"DisableReminder,omitnil,omitempty" name:"DisableReminder"`
 }
 
 type AccurateQpsThreshold struct {
@@ -500,6 +683,9 @@ type AddCloudNativeAPIGatewayConsumerGroupAuthRequestParams struct {
 
 	// <p>消费者组 ID 列表（每个 ID 以 cg- 开头），长度 1-10。</p>
 	ConsumerGroupIds []*string `json:"ConsumerGroupIds,omitnil,omitempty" name:"ConsumerGroupIds"`
+
+	// <p>AI网关模型可用范围</p>
+	ModelScopes []*AIGWModelScope `json:"ModelScopes,omitnil,omitempty" name:"ModelScopes"`
 }
 
 type AddCloudNativeAPIGatewayConsumerGroupAuthRequest struct {
@@ -516,6 +702,9 @@ type AddCloudNativeAPIGatewayConsumerGroupAuthRequest struct {
 
 	// <p>消费者组 ID 列表（每个 ID 以 cg- 开头），长度 1-10。</p>
 	ConsumerGroupIds []*string `json:"ConsumerGroupIds,omitnil,omitempty" name:"ConsumerGroupIds"`
+
+	// <p>AI网关模型可用范围</p>
+	ModelScopes []*AIGWModelScope `json:"ModelScopes,omitnil,omitempty" name:"ModelScopes"`
 }
 
 func (r *AddCloudNativeAPIGatewayConsumerGroupAuthRequest) ToJsonString() string {
@@ -534,6 +723,7 @@ func (r *AddCloudNativeAPIGatewayConsumerGroupAuthRequest) FromJsonString(s stri
 	delete(f, "ResourceType")
 	delete(f, "ResourceId")
 	delete(f, "ConsumerGroupIds")
+	delete(f, "ModelScopes")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddCloudNativeAPIGatewayConsumerGroupAuthRequest has unknown keys!", "")
 	}
@@ -751,6 +941,9 @@ type AutoSecretKey struct {
 	// <p>密钥描述。长度 ≤ 200，可为空。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。</p>
+	Validity *APIKeyValidity `json:"Validity,omitnil,omitempty" name:"Validity"`
 }
 
 type BetaLabel struct {
@@ -881,7 +1074,7 @@ type CNAPIGwConsumer struct {
 	// <p>更新时间 yyyy-MM-dd hh:mm:ss</p>
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// <p>消费者优先级</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+	// <p>消费者优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
 	Priority *string `json:"Priority,omitnil,omitempty" name:"Priority"`
 
 	// <p>描述</p>
@@ -892,14 +1085,41 @@ type CNAPIGwConsumer struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ConsumerGroups []*CNAPIGwConsumerGroup `json:"ConsumerGroups,omitnil,omitempty" name:"ConsumerGroups"`
 
-	// <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
+	// <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
 	SyncStatus *string `json:"SyncStatus,omitnil,omitempty" name:"SyncStatus"`
 
-	// <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 已删除</li></ul>
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li><li>Consumer： 消费者</li><li>SecretKey： 密钥</li></ul>
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
 	// <p>同步版本</p>
 	SyncedVersion *string `json:"SyncedVersion,omitnil,omitempty" name:"SyncedVersion"`
+
+	// <p>消费者展示名称；目录同步对象可与登录名不同。</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>消费者登录名称。</p>
+	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
+
+	// <p>目录消费者状态：active / disabled / soft_deleted。保留存量接口原始值，不转换为 AIGW 枚举。</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>消费者来源：manual / sync；保留目录隔离和同步对象只读规则。</p>
+	Origin *string `json:"Origin,omitnil,omitempty" name:"Origin"`
+
+	// <p>产生该消费者的同步源 ID；手工消费者可为空。</p>
+	SyncSourceId *string `json:"SyncSourceId,omitnil,omitempty" name:"SyncSourceId"`
+
+	// <p>对象在外部目录中的稳定标识；手工消费者可为空。</p>
+	ExternalId *string `json:"ExternalId,omitnil,omitempty" name:"ExternalId"`
+
+	// <p>模型可用范围</p>
+	ModelScope *AIGWModelScope `json:"ModelScope,omitnil,omitempty" name:"ModelScope"`
+
+	// <p>生效的模型 + 供应商明细</p>
+	EffectiveAllowedModels []*AIGWAllowedModel `json:"EffectiveAllowedModels,omitnil,omitempty" name:"EffectiveAllowedModels"`
+
+	// <p>从消费者组继承的模型范围</p>
+	ConsumerInheritModelScope *AIGWConsumerModelScope `json:"ConsumerInheritModelScope,omitnil,omitempty" name:"ConsumerInheritModelScope"`
 }
 
 type CNAPIGwConsumerGroup struct {
@@ -925,14 +1145,23 @@ type CNAPIGwConsumerGroup struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	BindCount *uint64 `json:"BindCount,omitnil,omitempty" name:"BindCount"`
 
-	// <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
+	// <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Succes： 成功</li></ul>
 	SyncStatus *string `json:"SyncStatus,omitnil,omitempty" name:"SyncStatus"`
 
-	// <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公有</li></ul>
+	// <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源已删除</li></ul>
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
 	// <p>同步版本</p>
 	SyncedVersion *string `json:"SyncedVersion,omitnil,omitempty" name:"SyncedVersion"`
+
+	// <p>只读保留的组织部门外部标识，仅 SoftDeleted 对象返回；用于后续删除检查，不在基础信息页面展示。</p>
+	ExternalId *string `json:"ExternalId,omitnil,omitempty" name:"ExternalId"`
+
+	// <p>组的模型可用范围</p>
+	ModelScope *AIGWModelScope `json:"ModelScope,omitnil,omitempty" name:"ModelScope"`
+
+	// <p>生效的模型 + 供应商明细</p>
+	EffectiveAllowedModels []*AIGWAllowedModel `json:"EffectiveAllowedModels,omitnil,omitempty" name:"EffectiveAllowedModels"`
 }
 
 type CNAPIGwConsumerGroupList struct {
@@ -953,11 +1182,14 @@ type CNAPIGwConsumerList struct {
 }
 
 type CNAPIGwCreateCommonResult struct {
-	// 对应的id 值
+	// <p>对应的id 值</p>
 	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 是否成功
+	// <p>是否成功</p>
 	Success *bool `json:"Success,omitnil,omitempty" name:"Success"`
+
+	// <p>数据库来源创建/修改时的连通性复测结果</p>
+	Probe *AIGWAISourceProbeInfo `json:"Probe,omitnil,omitempty" name:"Probe"`
 }
 
 type CNAPIGwSecretKey struct {
@@ -995,13 +1227,13 @@ type CNAPIGwSecretKey struct {
 	// <p>密钥名字</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>OAuth2凭证配置</p>
+	// <p>OAuth凭证配置</p>
 	OAuthCredentialConfig *AIGWOAuthCredentialConfig `json:"OAuthCredentialConfig,omitnil,omitempty" name:"OAuthCredentialConfig"`
 
 	// <p>OIDC凭证配置</p>
 	OIDCCredentialConfig *AIGWOIDCCredentialConfig `json:"OIDCCredentialConfig,omitnil,omitempty" name:"OIDCCredentialConfig"`
 
-	// <p>Agent 密钥类型</p>
+	// <p>secret key provider方</p><p>枚举值：</p><ul><li>Dify： Dify</li></ul>
 	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
 
 	// <p>密钥归属资源类型。</p><p>枚举值：</p><ul><li>Consumer： 消费者</li><li>ModelService： 模型服务</li></ul>
@@ -1019,13 +1251,13 @@ type CNAPIGwSecretKey struct {
 	// <p>状态。</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+	// <p>同步状态</p>
 	SyncStatus *string `json:"SyncStatus,omitnil,omitempty" name:"SyncStatus"`
 
-	// <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
+	// <p>来源类型</p>
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
-	// <p>同步版本</p>
+	// <p>已同步版本</p>
 	SyncedVersion *string `json:"SyncedVersion,omitnil,omitempty" name:"SyncedVersion"`
 
 	// <p>AK/SK凭证配置</p>
@@ -1060,14 +1292,47 @@ type CNAPIGwSecretKey struct {
 
 	// <p>可选返回字段，仅 IncludeCreationInfo=true 且 ResourceType=Consumer 时存在。批量创建填原批次 ID，非批量为空字符串。来源关联随密钥保留，不因批次结果过期而消失；此字段不表示批次结果或明文仍可读取。</p>
 	BatchId *string `json:"BatchId,omitnil,omitempty" name:"BatchId"`
+
+	// <p>最后一个有效整数秒，UTC RFC3339；其后一秒起到期。永久或不适用时为空字符串。</p>
+	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
+
+	// <p>到期日，按 ExpireTimeZone 返回 YYYY-MM-DD；永久或不适用时为空字符串。</p>
+	ExpireDate *string `json:"ExpireDate,omitnil,omitempty" name:"ExpireDate"`
+
+	// <p>到期时间的 IANA 时区，如 Asia/Shanghai；永久或不适用时为空字符串。</p>
+	ExpireTimeZone *string `json:"ExpireTimeZone,omitnil,omitempty" name:"ExpireTimeZone"`
+
+	// <p>到期前提醒天数，降序排列；无提醒、永久或不适用时为空数组。</p>
+	ReminderDays []*int64 `json:"ReminderDays,omitnil,omitempty" name:"ReminderDays"`
+
+	// <p>有效期乐观锁版本，修改时作为 ExpectedExpireVersion 传回；不适用时为 0。</p>
+	ExpireVersion *int64 `json:"ExpireVersion,omitnil,omitempty" name:"ExpireVersion"`
+
+	// <p>有效期状态：NotApplicable、Permanent、Valid、ExpiringSoon、Expired；ExpiringSoon 表示剩余有效期不超过 7 天。</p>
+	ExpirationStatus *string `json:"ExpirationStatus,omitnil,omitempty" name:"ExpirationStatus"`
+
+	// <p>有效期配置同步状态：NotApplicable、Pending、CPApplied、Failed。CPApplied 表示控制面应用完成，不代表全部数据面已确认。</p>
+	ExpirationSyncStatus *string `json:"ExpirationSyncStatus,omitnil,omitempty" name:"ExpirationSyncStatus"`
+
+	// <p>禁用原因：空字符串、Manual、Expired、Unknown。</p>
+	DisableReason *string `json:"DisableReason,omitnil,omitempty" name:"DisableReason"`
+
+	// <p>恢复启用时间，UTC RFC3339；无记录或不适用时为空字符串。</p>
+	RecoveryTime *string `json:"RecoveryTime,omitnil,omitempty" name:"RecoveryTime"`
+
+	// <p>是否允许通过专用查看接口读取 API Key 明文；综合密钥状态、到期状态与当前调用方权限判断。</p>
+	CanRevealSecretValue *bool `json:"CanRevealSecretValue,omitnil,omitempty" name:"CanRevealSecretValue"`
 }
 
 type CNAPIGwSecretKeyList struct {
-	// 总数
+	// <p>密钥列表</p>
+	SecretKeys []*CNAPIGwSecretKey `json:"SecretKeys,omitnil,omitempty" name:"SecretKeys"`
+
+	// <p>总数</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 密钥列表
-	SecretKeys []*CNAPIGwSecretKey `json:"SecretKeys,omitnil,omitempty" name:"SecretKeys"`
+	// <p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p>
+	ExpiringSoonCount *int64 `json:"ExpiringSoonCount,omitnil,omitempty" name:"ExpiringSoonCount"`
 }
 
 type CanaryPriorityRule struct {
@@ -1506,7 +1771,7 @@ type CloudNativeAPIGatewayLLMModelService struct {
 	// <p>模型改写规则</p>
 	ModelRewriteRules []*AIGWModelRewriteRule `json:"ModelRewriteRules,omitnil,omitempty" name:"ModelRewriteRules"`
 
-	// <p>服务来源ID</p>
+	// <p>服务来源</p>
 	SourceId *string `json:"SourceId,omitnil,omitempty" name:"SourceId"`
 
 	// <p>命名空间</p>
@@ -1515,46 +1780,46 @@ type CloudNativeAPIGatewayLLMModelService struct {
 	// <p>服务名称</p>
 	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
 
-	// <p>协议</p>
+	// <p>命名空间</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
 	// <p>扩展参数</p>
 	ExtParams []*KeyValue `json:"ExtParams,omitnil,omitempty" name:"ExtParams"`
 
-	// <p>自定义供应商名称</p>
+	// <p>模型自定义供应商名称</p>
 	CustomProviderName *string `json:"CustomProviderName,omitnil,omitempty" name:"CustomProviderName"`
 
 	// <p>是否开启密钥轮转</p>
 	KeyRotationEnabled *bool `json:"KeyRotationEnabled,omitnil,omitempty" name:"KeyRotationEnabled"`
 
-	// <p>密钥轮转周期</p><p>单位：天数</p>
+	// <p>密钥轮转周期</p><p>单位：天</p>
 	KeyRotationPeriodDays *uint64 `json:"KeyRotationPeriodDays,omitnil,omitempty" name:"KeyRotationPeriodDays"`
 
 	// <p>外部服务来源ID</p>
 	ExternalInstanceId *string `json:"ExternalInstanceId,omitnil,omitempty" name:"ExternalInstanceId"`
 
-	// <p>负载均衡配置</p>
+	// <p>负载均衡配置。</p>
 	LoadBalanceConfig *AIGWLoadBalanceConfig `json:"LoadBalanceConfig,omitnil,omitempty" name:"LoadBalanceConfig"`
 
-	// <p>模型服务是否发布到广场</p><p>枚举值：</p><ul><li>Published： 已发布</li><li>Unpublished： 未发布</li></ul>
-	PublishStatus *string `json:"PublishStatus,omitnil,omitempty" name:"PublishStatus"`
-
-	// <p>模型服务是否可以发布</p>
+	// <p>是否可以发布到广场</p>
 	CanPublish *bool `json:"CanPublish,omitnil,omitempty" name:"CanPublish"`
 
-	// <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+	// <p>发布状态</p><p>枚举值：</p><ul><li>Unpublished： 未发布</li><li>Published： 已发布</li></ul>
+	PublishStatus *string `json:"PublishStatus,omitnil,omitempty" name:"PublishStatus"`
+
+	// <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
 	SyncStatus *string `json:"SyncStatus,omitnil,omitempty" name:"SyncStatus"`
 
-	// <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDelete： 资源删除</li></ul>
+	// <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
 	// <p>同步版本</p>
 	SyncedVersion *string `json:"SyncedVersion,omitnil,omitempty" name:"SyncedVersion"`
 
-	// <p>健康状态</p><p>枚举值：</p><ul><li>Error： 异常</li></ul>
+	// <p>模型服务状态</p><p>枚举值：</p><ul><li>Online：  已上线</li><li>Offline： 已下线</li><li>Error： 健康检查异常</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>是否开启健康检查</p>
+	// <p>是否启用健康检查</p>
 	EnableHealthCheck *bool `json:"EnableHealthCheck,omitnil,omitempty" name:"EnableHealthCheck"`
 
 	// <p>健康检查配置</p>
@@ -1565,10 +1830,13 @@ type CloudNativeAPIGatewayLLMModelService struct {
 
 	// <p>智能负载均衡配置。</p>
 	SmartBalance *AIGWSmartBalanceConfig `json:"SmartBalance,omitnil,omitempty" name:"SmartBalance"`
+
+	// <p>模型自定义供应商 ID</p>
+	CustomProviderId *string `json:"CustomProviderId,omitnil,omitempty" name:"CustomProviderId"`
 }
 
 type CloudNativeAPIGatewayLLMModelServiceRoute struct {
-	// <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
+	// <p>生效的路由策略，数组中必须恰好填写一项。顶层支持 Weighted（权重）、ModelName（模型名称）、IntentRoute（意图识别）、LatencyPriority（延迟优先）、TokenLengthRoute（Token 长度）、CacheAwareRoute（缓存感知）和 Auto（智能路由）。TokenLengthRoute 的二级目标支持 ModelService（固定模型服务）、Weighted 和 LatencyPriority。选择 Auto 时须填写 AutoRouteConfig，网关版本须为 3.9.9 或更高并支持智能路由。开启 AUTO 智能压缩时，场景须为文本生成（Chat）。</p>
 	SelectedTypes []*string `json:"SelectedTypes,omitnil,omitempty" name:"SelectedTypes"`
 
 	// <p>权重路由配置，最多10个</p>
@@ -1586,8 +1854,18 @@ type CloudNativeAPIGatewayLLMModelServiceRoute struct {
 	// <p>前缀缓存感知路由</p>
 	CacheAwareRouteConfig *AIGWCacheAwareRouteConfig `json:"CacheAwareRouteConfig,omitnil,omitempty" name:"CacheAwareRouteConfig"`
 
-	// <p>按请求 Token 长度选择模型服务的路由配置。</p>
+	// <p>token 长度路</p>
 	TokenLengthRouteConfig *AIGWTokenLengthRoute `json:"TokenLengthRouteConfig,omitnil,omitempty" name:"TokenLengthRouteConfig"`
+
+	// <p>路由会话亲和配置</p>
+	RouteSessionAffinityConfig *AIGWRouteSessionAffinityConfig `json:"RouteSessionAffinityConfig,omitnil,omitempty" name:"RouteSessionAffinityConfig"`
+
+	// <p>AUTO 智能路由配置。SelectedTypes 为 Auto 时必填。</p>
+	AutoRouteConfig *AIGWAutoRouteConfig `json:"AutoRouteConfig,omitnil,omitempty" name:"AutoRouteConfig"`
+
+	// <p>模型名称匹配是否忽略大小写。开启后按 ModelName 路由时，请求模型名与 MatchModelName 规则比较不区分大小写。仅网关版本 &gt;= 3.9.9 支持，低版本返回该字段为 null。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CaseInsensitive *bool `json:"CaseInsensitive,omitnil,omitempty" name:"CaseInsensitive"`
 }
 
 type CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy struct {
@@ -2752,23 +3030,23 @@ type CreateCloudNativeAPIGatewayConsumerRequestParams struct {
 	// <p>消费者名称，最长 60 字符。同一网关下唯一。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>消费者优先级，默认medium</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+	// <p>优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
 	Priority *string `json:"Priority,omitnil,omitempty" name:"Priority"`
 
 	// <p>消费者描述。最长 200 字符。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
-
-	// <p>密钥关联方式，三选一枚举。不传时兼容老逻辑（等价于 None 或 Existing，取决于是否传 SecretKeyId）。</p><p>枚举值：</p><ul><li>Existing： 选择已有密钥</li><li>AutoGenerate： 自动生成并关联密钥</li><li>None： 暂不关联密钥</li></ul><p>默认值：None</p>
-	SecretBindType *string `json:"SecretBindType,omitnil,omitempty" name:"SecretBindType"`
-
-	// <p>自动生成密钥的参数体。仅当 SecretBindType=&quot;AutoGenerate&quot; 时必填，其他分支禁止携带，否则返回 InvalidParameterValue.CreateError。</p>
-	AutoSecretKey *AutoSecretKey `json:"AutoSecretKey,omitnil,omitempty" name:"AutoSecretKey"`
 
 	// <p>调用业务来源，可选 Legacy 或 CustomOrganization；省略或空串按 Legacy。Legacy 保持原行为，CustomOrganization 用于自定义组织架构。该字段不替代鉴权，不改变资源归属，不覆盖 RequestSource。来源保存在操作记录请求内容中。</p>
 	OperationSource *string `json:"OperationSource,omitnil,omitempty" name:"OperationSource"`
 
 	// <p>仅 CustomOrganization 使用 Active 或 Disabled，默认 Active。Legacy 不新增状态行为。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>密钥关联方式，三选一枚举。不传时兼容老逻辑（等价于 None 或 Existing，取决于是否传 SecretKeyId）</p><p>枚举值：</p><ul><li>Existing： 选择已有密钥</li><li>AutoGenerate： 自动生成并关联密钥</li><li>None： 暂不关联密钥</li></ul><p>默认值：None</p>
+	SecretBindType *string `json:"SecretBindType,omitnil,omitempty" name:"SecretBindType"`
+
+	// <p>自动生成密钥的参数体。仅当 SecretBindType=&quot;AutoGenerate&quot; 时必填，其他分支禁止携带，否则返回 InvalidParameterValue.CreateError。</p>
+	AutoSecretKey *AutoSecretKey `json:"AutoSecretKey,omitnil,omitempty" name:"AutoSecretKey"`
 }
 
 type CreateCloudNativeAPIGatewayConsumerRequest struct {
@@ -2780,23 +3058,23 @@ type CreateCloudNativeAPIGatewayConsumerRequest struct {
 	// <p>消费者名称，最长 60 字符。同一网关下唯一。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>消费者优先级，默认medium</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+	// <p>优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
 	Priority *string `json:"Priority,omitnil,omitempty" name:"Priority"`
 
 	// <p>消费者描述。最长 200 字符。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
-
-	// <p>密钥关联方式，三选一枚举。不传时兼容老逻辑（等价于 None 或 Existing，取决于是否传 SecretKeyId）。</p><p>枚举值：</p><ul><li>Existing： 选择已有密钥</li><li>AutoGenerate： 自动生成并关联密钥</li><li>None： 暂不关联密钥</li></ul><p>默认值：None</p>
-	SecretBindType *string `json:"SecretBindType,omitnil,omitempty" name:"SecretBindType"`
-
-	// <p>自动生成密钥的参数体。仅当 SecretBindType=&quot;AutoGenerate&quot; 时必填，其他分支禁止携带，否则返回 InvalidParameterValue.CreateError。</p>
-	AutoSecretKey *AutoSecretKey `json:"AutoSecretKey,omitnil,omitempty" name:"AutoSecretKey"`
 
 	// <p>调用业务来源，可选 Legacy 或 CustomOrganization；省略或空串按 Legacy。Legacy 保持原行为，CustomOrganization 用于自定义组织架构。该字段不替代鉴权，不改变资源归属，不覆盖 RequestSource。来源保存在操作记录请求内容中。</p>
 	OperationSource *string `json:"OperationSource,omitnil,omitempty" name:"OperationSource"`
 
 	// <p>仅 CustomOrganization 使用 Active 或 Disabled，默认 Active。Legacy 不新增状态行为。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>密钥关联方式，三选一枚举。不传时兼容老逻辑（等价于 None 或 Existing，取决于是否传 SecretKeyId）</p><p>枚举值：</p><ul><li>Existing： 选择已有密钥</li><li>AutoGenerate： 自动生成并关联密钥</li><li>None： 暂不关联密钥</li></ul><p>默认值：None</p>
+	SecretBindType *string `json:"SecretBindType,omitnil,omitempty" name:"SecretBindType"`
+
+	// <p>自动生成密钥的参数体。仅当 SecretBindType=&quot;AutoGenerate&quot; 时必填，其他分支禁止携带，否则返回 InvalidParameterValue.CreateError。</p>
+	AutoSecretKey *AutoSecretKey `json:"AutoSecretKey,omitnil,omitempty" name:"AutoSecretKey"`
 }
 
 func (r *CreateCloudNativeAPIGatewayConsumerRequest) ToJsonString() string {
@@ -2815,10 +3093,10 @@ func (r *CreateCloudNativeAPIGatewayConsumerRequest) FromJsonString(s string) er
 	delete(f, "Name")
 	delete(f, "Priority")
 	delete(f, "Description")
-	delete(f, "SecretBindType")
-	delete(f, "AutoSecretKey")
 	delete(f, "OperationSource")
 	delete(f, "Status")
+	delete(f, "SecretBindType")
+	delete(f, "AutoSecretKey")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCloudNativeAPIGatewayConsumerRequest has unknown keys!", "")
 	}
@@ -2876,7 +3154,7 @@ type CreateCloudNativeAPIGatewayLLMModelAPIRequestParams struct {
 	// <p>模型 API 描述。最长 200 字符。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+	// 多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。
 	ModelServiceRoute *CloudNativeAPIGatewayLLMModelServiceRoute `json:"ModelServiceRoute,omitnil,omitempty" name:"ModelServiceRoute"`
 
 	// <p>Header 路由匹配规则。当前仅支持 Operator=exact。</p>
@@ -2897,7 +3175,7 @@ type CreateCloudNativeAPIGatewayLLMModelAPIRequestParams struct {
 	// <p>Rerank场景最大文档数高级配置</p>
 	MaxDocumentsConfig *AIGWRerankMaxDocumentsConfig `json:"MaxDocumentsConfig,omitnil,omitempty" name:"MaxDocumentsConfig"`
 
-	// <p>敏感词路由配置</p>
+	// 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
 	SensitiveWordRoute *AIGWSensitiveWordRoute `json:"SensitiveWordRoute,omitnil,omitempty" name:"SensitiveWordRoute"`
 
 	// <p>请求优先级调度配置</p>
@@ -2937,7 +3215,7 @@ type CreateCloudNativeAPIGatewayLLMModelAPIRequest struct {
 	// <p>模型 API 描述。最长 200 字符。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+	// 多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。
 	ModelServiceRoute *CloudNativeAPIGatewayLLMModelServiceRoute `json:"ModelServiceRoute,omitnil,omitempty" name:"ModelServiceRoute"`
 
 	// <p>Header 路由匹配规则。当前仅支持 Operator=exact。</p>
@@ -2958,7 +3236,7 @@ type CreateCloudNativeAPIGatewayLLMModelAPIRequest struct {
 	// <p>Rerank场景最大文档数高级配置</p>
 	MaxDocumentsConfig *AIGWRerankMaxDocumentsConfig `json:"MaxDocumentsConfig,omitnil,omitempty" name:"MaxDocumentsConfig"`
 
-	// <p>敏感词路由配置</p>
+	// 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
 	SensitiveWordRoute *AIGWSensitiveWordRoute `json:"SensitiveWordRoute,omitnil,omitempty" name:"SensitiveWordRoute"`
 
 	// <p>请求优先级调度配置</p>
@@ -3044,7 +3322,7 @@ type CreateCloudNativeAPIGatewayLLMModelServiceRequestParams struct {
 	// <p>服务名称，最长60个字符，支持中英文大小写、数字及分隔符（“-”、“_”)，不能以数字和分隔符开头，不能以分隔符结尾。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+	// <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
 	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
 
 	// <p>选择模型提供商, 选项：OpenAI、Anthropic、Azure OpenAI等。</p>
@@ -3080,19 +3358,19 @@ type CreateCloudNativeAPIGatewayLLMModelServiceRequestParams struct {
 	// <p>服务提供商自定义 url</p>
 	UpstreamURL *string `json:"UpstreamURL,omitnil,omitempty" name:"UpstreamURL"`
 
-	// <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+	// <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
 	ConnectTimeout *int64 `json:"ConnectTimeout,omitnil,omitempty" name:"ConnectTimeout"`
 
-	// <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+	// <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
 	WriteTimeout *int64 `json:"WriteTimeout,omitnil,omitempty" name:"WriteTimeout"`
 
-	// <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+	// <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
 	ReadTimeout *int64 `json:"ReadTimeout,omitnil,omitempty" name:"ReadTimeout"`
 
-	// <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+	// <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
 	Retries *int64 `json:"Retries,omitnil,omitempty" name:"Retries"`
 
-	// <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+	// <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
 	UpstreamUrlMode *string `json:"UpstreamUrlMode,omitnil,omitempty" name:"UpstreamUrlMode"`
 
 	// <p>sni</p>
@@ -3104,44 +3382,47 @@ type CreateCloudNativeAPIGatewayLLMModelServiceRequestParams struct {
 	// <p>标签</p>
 	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>模型改写规则</p>
+	// <p>参数改写规则</p>
 	ModelRewriteRules []*AIGWModelRewriteRule `json:"ModelRewriteRules,omitnil,omitempty" name:"ModelRewriteRules"`
 
-	// <p>服务来源ID</p>
-	SourceId *string `json:"SourceId,omitnil,omitempty" name:"SourceId"`
-
-	// <p>服务来源命名空间</p>
-	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
-
-	// <p>服务来源服务名</p>
-	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
-
-	// <p>服务来源协议</p>
-	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
-
-	// <p>扩展参数</p>
-	ExtParams []*KeyValue `json:"ExtParams,omitnil,omitempty" name:"ExtParams"`
-
-	// <p>自定义供应商名字</p>
+	// <p>模型自定义供应商名称</p>
 	CustomProviderName *string `json:"CustomProviderName,omitnil,omitempty" name:"CustomProviderName"`
 
-	// <p>是否开启密钥轮转</p>
-	KeyRotationEnabled *bool `json:"KeyRotationEnabled,omitnil,omitempty" name:"KeyRotationEnabled"`
-
-	// <p>密钥轮转周期</p><p>单位：天数</p>
-	KeyRotationPeriodDays *uint64 `json:"KeyRotationPeriodDays,omitnil,omitempty" name:"KeyRotationPeriodDays"`
+	// <p>模型自定义供应商 ID</p>
+	CustomProviderId *string `json:"CustomProviderId,omitnil,omitempty" name:"CustomProviderId"`
 
 	// <p>外部服务来源ID</p>
 	ExternalInstanceId *string `json:"ExternalInstanceId,omitnil,omitempty" name:"ExternalInstanceId"`
 
+	// <p>其他参数</p>
+	ExtParams []*KeyValue `json:"ExtParams,omitnil,omitempty" name:"ExtParams"`
+
+	// <p>密钥轮转开关</p>
+	KeyRotationEnabled *bool `json:"KeyRotationEnabled,omitnil,omitempty" name:"KeyRotationEnabled"`
+
+	// <p>密钥轮转周期单位：天数</p>
+	KeyRotationPeriodDays *uint64 `json:"KeyRotationPeriodDays,omitnil,omitempty" name:"KeyRotationPeriodDays"`
+
+	// <p>来源服务 ID。</p>
+	SourceId *string `json:"SourceId,omitnil,omitempty" name:"SourceId"`
+
+	// <p>命名空间。</p>
+	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
+
+	// <p>服务名称。</p>
+	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
+
+	// <p>协议类型，如 OpenAI、Custom。</p>
+	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
+
 	// <p>负载均衡配置</p>
 	LoadBalanceConfig *AIGWLoadBalanceConfig `json:"LoadBalanceConfig,omitnil,omitempty" name:"LoadBalanceConfig"`
 
-	// <p>内容长度限制配置</p>
-	LengthLimitConfig *AIGWLengthLimitConfig `json:"LengthLimitConfig,omitnil,omitempty" name:"LengthLimitConfig"`
-
 	// <p>智能负载均衡配置</p>
 	SmartBalance *AIGWSmartBalanceConfig `json:"SmartBalance,omitnil,omitempty" name:"SmartBalance"`
+
+	// <p>内容长度限制配置</p>
+	LengthLimitConfig *AIGWLengthLimitConfig `json:"LengthLimitConfig,omitnil,omitempty" name:"LengthLimitConfig"`
 }
 
 type CreateCloudNativeAPIGatewayLLMModelServiceRequest struct {
@@ -3153,7 +3434,7 @@ type CreateCloudNativeAPIGatewayLLMModelServiceRequest struct {
 	// <p>服务名称，最长60个字符，支持中英文大小写、数字及分隔符（“-”、“_”)，不能以数字和分隔符开头，不能以分隔符结尾。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+	// <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
 	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
 
 	// <p>选择模型提供商, 选项：OpenAI、Anthropic、Azure OpenAI等。</p>
@@ -3189,19 +3470,19 @@ type CreateCloudNativeAPIGatewayLLMModelServiceRequest struct {
 	// <p>服务提供商自定义 url</p>
 	UpstreamURL *string `json:"UpstreamURL,omitnil,omitempty" name:"UpstreamURL"`
 
-	// <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+	// <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
 	ConnectTimeout *int64 `json:"ConnectTimeout,omitnil,omitempty" name:"ConnectTimeout"`
 
-	// <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+	// <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
 	WriteTimeout *int64 `json:"WriteTimeout,omitnil,omitempty" name:"WriteTimeout"`
 
-	// <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+	// <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
 	ReadTimeout *int64 `json:"ReadTimeout,omitnil,omitempty" name:"ReadTimeout"`
 
-	// <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+	// <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
 	Retries *int64 `json:"Retries,omitnil,omitempty" name:"Retries"`
 
-	// <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+	// <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
 	UpstreamUrlMode *string `json:"UpstreamUrlMode,omitnil,omitempty" name:"UpstreamUrlMode"`
 
 	// <p>sni</p>
@@ -3213,44 +3494,47 @@ type CreateCloudNativeAPIGatewayLLMModelServiceRequest struct {
 	// <p>标签</p>
 	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>模型改写规则</p>
+	// <p>参数改写规则</p>
 	ModelRewriteRules []*AIGWModelRewriteRule `json:"ModelRewriteRules,omitnil,omitempty" name:"ModelRewriteRules"`
 
-	// <p>服务来源ID</p>
-	SourceId *string `json:"SourceId,omitnil,omitempty" name:"SourceId"`
-
-	// <p>服务来源命名空间</p>
-	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
-
-	// <p>服务来源服务名</p>
-	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
-
-	// <p>服务来源协议</p>
-	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
-
-	// <p>扩展参数</p>
-	ExtParams []*KeyValue `json:"ExtParams,omitnil,omitempty" name:"ExtParams"`
-
-	// <p>自定义供应商名字</p>
+	// <p>模型自定义供应商名称</p>
 	CustomProviderName *string `json:"CustomProviderName,omitnil,omitempty" name:"CustomProviderName"`
 
-	// <p>是否开启密钥轮转</p>
-	KeyRotationEnabled *bool `json:"KeyRotationEnabled,omitnil,omitempty" name:"KeyRotationEnabled"`
-
-	// <p>密钥轮转周期</p><p>单位：天数</p>
-	KeyRotationPeriodDays *uint64 `json:"KeyRotationPeriodDays,omitnil,omitempty" name:"KeyRotationPeriodDays"`
+	// <p>模型自定义供应商 ID</p>
+	CustomProviderId *string `json:"CustomProviderId,omitnil,omitempty" name:"CustomProviderId"`
 
 	// <p>外部服务来源ID</p>
 	ExternalInstanceId *string `json:"ExternalInstanceId,omitnil,omitempty" name:"ExternalInstanceId"`
 
+	// <p>其他参数</p>
+	ExtParams []*KeyValue `json:"ExtParams,omitnil,omitempty" name:"ExtParams"`
+
+	// <p>密钥轮转开关</p>
+	KeyRotationEnabled *bool `json:"KeyRotationEnabled,omitnil,omitempty" name:"KeyRotationEnabled"`
+
+	// <p>密钥轮转周期单位：天数</p>
+	KeyRotationPeriodDays *uint64 `json:"KeyRotationPeriodDays,omitnil,omitempty" name:"KeyRotationPeriodDays"`
+
+	// <p>来源服务 ID。</p>
+	SourceId *string `json:"SourceId,omitnil,omitempty" name:"SourceId"`
+
+	// <p>命名空间。</p>
+	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
+
+	// <p>服务名称。</p>
+	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
+
+	// <p>协议类型，如 OpenAI、Custom。</p>
+	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
+
 	// <p>负载均衡配置</p>
 	LoadBalanceConfig *AIGWLoadBalanceConfig `json:"LoadBalanceConfig,omitnil,omitempty" name:"LoadBalanceConfig"`
 
-	// <p>内容长度限制配置</p>
-	LengthLimitConfig *AIGWLengthLimitConfig `json:"LengthLimitConfig,omitnil,omitempty" name:"LengthLimitConfig"`
-
 	// <p>智能负载均衡配置</p>
 	SmartBalance *AIGWSmartBalanceConfig `json:"SmartBalance,omitnil,omitempty" name:"SmartBalance"`
+
+	// <p>内容长度限制配置</p>
+	LengthLimitConfig *AIGWLengthLimitConfig `json:"LengthLimitConfig,omitnil,omitempty" name:"LengthLimitConfig"`
 }
 
 func (r *CreateCloudNativeAPIGatewayLLMModelServiceRequest) ToJsonString() string {
@@ -3288,18 +3572,19 @@ func (r *CreateCloudNativeAPIGatewayLLMModelServiceRequest) FromJsonString(s str
 	delete(f, "QuotaLimit")
 	delete(f, "Tags")
 	delete(f, "ModelRewriteRules")
+	delete(f, "CustomProviderName")
+	delete(f, "CustomProviderId")
+	delete(f, "ExternalInstanceId")
+	delete(f, "ExtParams")
+	delete(f, "KeyRotationEnabled")
+	delete(f, "KeyRotationPeriodDays")
 	delete(f, "SourceId")
 	delete(f, "Namespace")
 	delete(f, "ServiceName")
 	delete(f, "Protocol")
-	delete(f, "ExtParams")
-	delete(f, "CustomProviderName")
-	delete(f, "KeyRotationEnabled")
-	delete(f, "KeyRotationPeriodDays")
-	delete(f, "ExternalInstanceId")
 	delete(f, "LoadBalanceConfig")
-	delete(f, "LengthLimitConfig")
 	delete(f, "SmartBalance")
+	delete(f, "LengthLimitConfig")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCloudNativeAPIGatewayLLMModelServiceRequest has unknown keys!", "")
 	}
@@ -3828,26 +4113,17 @@ type CreateCloudNativeAPIGatewaySecretKeyRequestParams struct {
 	// <p>实例 ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
 
-	// <p>密钥协议类型。</p><p>枚举值：</p><ul><li>ApiKey</li><li>Basic</li><li>Hmac</li><li>OAuth2</li><li>JWT</li></ul>
-	SecretType *string `json:"SecretType,omitnil,omitempty" name:"SecretType"`
+	// <p>密钥生成方式。</p><p>枚举值：</p><ul><li>System：系统自动生成</li><li>Custom：用户自定义（需传 SecretValue）</li><li>KMS：使用 KMS 密钥（需传 KmsKeyName 与 KmsKeyVersion）</li></ul>
+	GenerateType *string `json:"GenerateType,omitnil,omitempty" name:"GenerateType"`
 
 	// <p>密钥名称，2-60 字符。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>密钥生成方式。</p><p>枚举值：</p><ul><li>System：系统自动生成</li><li>Custom：用户自定义（需传 SecretValue）</li><li>KMS：使用 KMS 密钥（需传 KmsKeyName 与 KmsKeyVersion）</li></ul>
-	GenerateType *string `json:"GenerateType,omitnil,omitempty" name:"GenerateType"`
-
 	// <p>密钥归属资源类型。</p><p>枚举值：</p><ul><li>Consumer：消费者</li><li>ModelService：模型服务</li></ul>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// <p>KMS 密钥名称。GenerateType=KMS 时必填。</p>
-	KmsKeyName *string `json:"KmsKeyName,omitnil,omitempty" name:"KmsKeyName"`
-
-	// <p>KMS 密钥版本。GenerateType=KMS 时必填。</p>
-	KmsKeyVersion *string `json:"KmsKeyVersion,omitnil,omitempty" name:"KmsKeyVersion"`
-
-	// <p>密钥值，长度 8-256。GenerateType=Custom 时必填。</p>
-	SecretValue *string `json:"SecretValue,omitnil,omitempty" name:"SecretValue"`
+	// <p>密钥协议类型。</p><p>枚举值：</p><ul><li>ApiKey</li><li>Basic</li><li>Hmac</li><li>OAuth2</li><li>JWT</li></ul>
+	SecretType *string `json:"SecretType,omitnil,omitempty" name:"SecretType"`
 
 	// <p>密钥描述。最长 200 字符。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
@@ -3855,11 +4131,23 @@ type CreateCloudNativeAPIGatewaySecretKeyRequestParams struct {
 	// <p>JWT凭证配置</p>
 	JWTCredentialConfig *AIGWJWTCredentialConfig `json:"JWTCredentialConfig,omitnil,omitempty" name:"JWTCredentialConfig"`
 
+	// <p>KMS 密钥名称。GenerateType=KMS 时必填。</p>
+	KmsKeyName *string `json:"KmsKeyName,omitnil,omitempty" name:"KmsKeyName"`
+
+	// <p>KMS 密钥版本。GenerateType=KMS 时必填。</p>
+	KmsKeyVersion *string `json:"KmsKeyVersion,omitnil,omitempty" name:"KmsKeyVersion"`
+
 	// <p>OAuth2.0凭证配置</p>
 	OAuthCredentialConfig *AIGWOAuthCredentialConfig `json:"OAuthCredentialConfig,omitnil,omitempty" name:"OAuthCredentialConfig"`
 
 	// <p>OIDC凭证配置</p>
 	OIDCCredentialConfig *AIGWOIDCCredentialConfig `json:"OIDCCredentialConfig,omitnil,omitempty" name:"OIDCCredentialConfig"`
+
+	// <p>第三方平台类型</p><p>枚举值：</p><ul><li>Dify： Dify平台</li></ul>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>密钥值，长度 8-256。GenerateType=Custom 时必填。</p>
+	SecretValue *string `json:"SecretValue,omitnil,omitempty" name:"SecretValue"`
 
 	// <p>AK/SK凭证配置</p>
 	AKSKCredentialConfig *AIGWAKSKCredentialConfig `json:"AKSKCredentialConfig,omitnil,omitempty" name:"AKSKCredentialConfig"`
@@ -3879,8 +4167,8 @@ type CreateCloudNativeAPIGatewaySecretKeyRequestParams struct {
 	// <p>Basic Auth凭证配置</p>
 	BasicCredentialConfig *AIGWBasicCredentialConfig `json:"BasicCredentialConfig,omitnil,omitempty" name:"BasicCredentialConfig"`
 
-	// <p>第三方平台类型</p><p>枚举值：</p><ul><li>Dify： Dify平台</li></ul>
-	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+	// <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p>
+	Validity *APIKeyValidity `json:"Validity,omitnil,omitempty" name:"Validity"`
 }
 
 type CreateCloudNativeAPIGatewaySecretKeyRequest struct {
@@ -3889,26 +4177,17 @@ type CreateCloudNativeAPIGatewaySecretKeyRequest struct {
 	// <p>实例 ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
 
-	// <p>密钥协议类型。</p><p>枚举值：</p><ul><li>ApiKey</li><li>Basic</li><li>Hmac</li><li>OAuth2</li><li>JWT</li></ul>
-	SecretType *string `json:"SecretType,omitnil,omitempty" name:"SecretType"`
+	// <p>密钥生成方式。</p><p>枚举值：</p><ul><li>System：系统自动生成</li><li>Custom：用户自定义（需传 SecretValue）</li><li>KMS：使用 KMS 密钥（需传 KmsKeyName 与 KmsKeyVersion）</li></ul>
+	GenerateType *string `json:"GenerateType,omitnil,omitempty" name:"GenerateType"`
 
 	// <p>密钥名称，2-60 字符。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>密钥生成方式。</p><p>枚举值：</p><ul><li>System：系统自动生成</li><li>Custom：用户自定义（需传 SecretValue）</li><li>KMS：使用 KMS 密钥（需传 KmsKeyName 与 KmsKeyVersion）</li></ul>
-	GenerateType *string `json:"GenerateType,omitnil,omitempty" name:"GenerateType"`
-
 	// <p>密钥归属资源类型。</p><p>枚举值：</p><ul><li>Consumer：消费者</li><li>ModelService：模型服务</li></ul>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// <p>KMS 密钥名称。GenerateType=KMS 时必填。</p>
-	KmsKeyName *string `json:"KmsKeyName,omitnil,omitempty" name:"KmsKeyName"`
-
-	// <p>KMS 密钥版本。GenerateType=KMS 时必填。</p>
-	KmsKeyVersion *string `json:"KmsKeyVersion,omitnil,omitempty" name:"KmsKeyVersion"`
-
-	// <p>密钥值，长度 8-256。GenerateType=Custom 时必填。</p>
-	SecretValue *string `json:"SecretValue,omitnil,omitempty" name:"SecretValue"`
+	// <p>密钥协议类型。</p><p>枚举值：</p><ul><li>ApiKey</li><li>Basic</li><li>Hmac</li><li>OAuth2</li><li>JWT</li></ul>
+	SecretType *string `json:"SecretType,omitnil,omitempty" name:"SecretType"`
 
 	// <p>密钥描述。最长 200 字符。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
@@ -3916,11 +4195,23 @@ type CreateCloudNativeAPIGatewaySecretKeyRequest struct {
 	// <p>JWT凭证配置</p>
 	JWTCredentialConfig *AIGWJWTCredentialConfig `json:"JWTCredentialConfig,omitnil,omitempty" name:"JWTCredentialConfig"`
 
+	// <p>KMS 密钥名称。GenerateType=KMS 时必填。</p>
+	KmsKeyName *string `json:"KmsKeyName,omitnil,omitempty" name:"KmsKeyName"`
+
+	// <p>KMS 密钥版本。GenerateType=KMS 时必填。</p>
+	KmsKeyVersion *string `json:"KmsKeyVersion,omitnil,omitempty" name:"KmsKeyVersion"`
+
 	// <p>OAuth2.0凭证配置</p>
 	OAuthCredentialConfig *AIGWOAuthCredentialConfig `json:"OAuthCredentialConfig,omitnil,omitempty" name:"OAuthCredentialConfig"`
 
 	// <p>OIDC凭证配置</p>
 	OIDCCredentialConfig *AIGWOIDCCredentialConfig `json:"OIDCCredentialConfig,omitnil,omitempty" name:"OIDCCredentialConfig"`
+
+	// <p>第三方平台类型</p><p>枚举值：</p><ul><li>Dify： Dify平台</li></ul>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>密钥值，长度 8-256。GenerateType=Custom 时必填。</p>
+	SecretValue *string `json:"SecretValue,omitnil,omitempty" name:"SecretValue"`
 
 	// <p>AK/SK凭证配置</p>
 	AKSKCredentialConfig *AIGWAKSKCredentialConfig `json:"AKSKCredentialConfig,omitnil,omitempty" name:"AKSKCredentialConfig"`
@@ -3940,8 +4231,8 @@ type CreateCloudNativeAPIGatewaySecretKeyRequest struct {
 	// <p>Basic Auth凭证配置</p>
 	BasicCredentialConfig *AIGWBasicCredentialConfig `json:"BasicCredentialConfig,omitnil,omitempty" name:"BasicCredentialConfig"`
 
-	// <p>第三方平台类型</p><p>枚举值：</p><ul><li>Dify： Dify平台</li></ul>
-	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+	// <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p>
+	Validity *APIKeyValidity `json:"Validity,omitnil,omitempty" name:"Validity"`
 }
 
 func (r *CreateCloudNativeAPIGatewaySecretKeyRequest) ToJsonString() string {
@@ -3957,24 +4248,25 @@ func (r *CreateCloudNativeAPIGatewaySecretKeyRequest) FromJsonString(s string) e
 		return err
 	}
 	delete(f, "GatewayId")
-	delete(f, "SecretType")
-	delete(f, "Name")
 	delete(f, "GenerateType")
+	delete(f, "Name")
 	delete(f, "ResourceType")
-	delete(f, "KmsKeyName")
-	delete(f, "KmsKeyVersion")
-	delete(f, "SecretValue")
+	delete(f, "SecretType")
 	delete(f, "Description")
 	delete(f, "JWTCredentialConfig")
+	delete(f, "KmsKeyName")
+	delete(f, "KmsKeyVersion")
 	delete(f, "OAuthCredentialConfig")
 	delete(f, "OIDCCredentialConfig")
+	delete(f, "Provider")
+	delete(f, "SecretValue")
 	delete(f, "AKSKCredentialConfig")
 	delete(f, "CAMCredentialConfig")
 	delete(f, "BearerTokenCredentialConfig")
 	delete(f, "CustomHeaderCredentialConfig")
 	delete(f, "QueryParamCredentialConfig")
 	delete(f, "BasicCredentialConfig")
-	delete(f, "Provider")
+	delete(f, "Validity")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCloudNativeAPIGatewaySecretKeyRequest has unknown keys!", "")
 	}
@@ -5481,7 +5773,7 @@ func (r *CreateWafDomainsResponse) FromJsonString(s string) error {
 }
 
 type CustomGuardrailAuthConfig struct {
-	// <p>网关访问审核引擎的鉴权方式：none 无鉴权（创建默认值）；api_key 在指定 HTTP Header 中发送凭据。与客户端访问 AI 网关时使用的鉴权相互独立。none 模式不应携带 HeaderName 或 ApiKey。</p>
+	// <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
 	AuthType *string `json:"AuthType,omitnil,omitempty" name:"AuthType"`
 
 	// <p>api_key 模式的鉴权 Header 名，例如 X-Audit-Key 或 Authorization。需为有效 Header 名；不能使用 Content-Type、Accept 或 x-cngw-audit- 前缀的保留名称。不建议使用 Host、Content-Length 等会影响 HTTP 协议语义的头。</p>
@@ -5492,7 +5784,7 @@ type CustomGuardrailAuthConfig struct {
 }
 
 type CustomGuardrailAuthConfigInput struct {
-	// <p>审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>
+	// <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
 	AuthType *string `json:"AuthType,omitnil,omitempty" name:"AuthType"`
 
 	// <p>AuthType=api_key 时必填的有效 HTTP Header 名，例如 X-Audit-Key 或 Authorization；禁止协议保留头。AuthType=none 时不得填写。</p>
@@ -5503,7 +5795,7 @@ type CustomGuardrailAuthConfigInput struct {
 }
 
 type CustomGuardrailAuthConfigPatch struct {
-	// <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>
+	// <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
 	AuthType *string `json:"AuthType,omitnil,omitempty" name:"AuthType"`
 
 	// <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。AuthType=api_key 时必填的有效 HTTP Header 名，例如 X-Audit-Key 或 Authorization；禁止协议保留头。AuthType=none 时不得填写。</p>
@@ -5517,7 +5809,7 @@ type CustomGuardrailAuthConfigPatch struct {
 }
 
 type CustomGuardrailBehaviorConfig struct {
-	// <p>审核方向：input 只审核业务请求，output 只审核业务响应，both 两者均审核；创建默认 input。送审包及审核日志使用 request/response 表示方向，不使用 input/output。</p>
+	// <p>检测方向支持 input、output 和 both。</p>
 	Direction *string `json:"Direction,omitnil,omitempty" name:"Direction"`
 
 	// <p>命中后的处理：block 执行阻断或符合条件的输出替换；observe 仅观察记录命中，不执行命中阻断或替换。创建默认 block。审核调用异常另由 FailureMode 处理，不应把 observe 当作所有故障无条件放行。</p>
@@ -5526,12 +5818,12 @@ type CustomGuardrailBehaviorConfig struct {
 	// <p>审核调用超时，单位毫秒，范围 50～5000，创建默认 500。不是整个模型生成/SSE 连接的总时长限制；流式多批次分别发生审核 HTTP 调用。应按引擎网络及处理耗时设置，示例中的 5000 是显式测试值，不是默认值。</p>
 	TimeoutMs *int64 `json:"TimeoutMs,omitnil,omitempty" name:"TimeoutMs"`
 
-	// <p>审核失败时的策略：open 尝试失败放行（创建默认值，有内容未审核即放行风险）；closed 失败关闭。此项处理网络、超时、响应契约等异常，不改变正常 block 判定。open 不能绕过所有 Relay 安全/生命周期错误，也不保证已派发业务请求可安全重放。</p>
+	// <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
 	FailureMode *string `json:"FailureMode,omitnil,omitempty" name:"FailureMode"`
 }
 
 type CustomGuardrailBehaviorConfigInput struct {
-	// <p>必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+	// <p>检测方向支持 input、output 和 both。</p>
 	Direction *string `json:"Direction,omitnil,omitempty" name:"Direction"`
 
 	// <p>必填，observe 只观察记录，block 执行命中阻断或符合条件的输出替换。不再自动补默认值。审核异常另由 FailureMode 处理。</p>
@@ -5540,12 +5832,12 @@ type CustomGuardrailBehaviorConfigInput struct {
 	// <p>必填整数，50～5000 毫秒，0 无效且不再代表默认值。控制台初始显示 500，但 API 调用方仍须传入。这是每次审核 HTTP 调用的超时，不是整个模型生成或 SSE 连接时长。</p>
 	TimeoutMs *int64 `json:"TimeoutMs,omitnil,omitempty" name:"TimeoutMs"`
 
-	// <p>必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+	// <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
 	FailureMode *string `json:"FailureMode,omitnil,omitempty" name:"FailureMode"`
 }
 
 type CustomGuardrailBehaviorConfigPatch struct {
-	// <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+	// <p>检测方向支持 input、output 和 both。</p>
 	Direction *string `json:"Direction,omitnil,omitempty" name:"Direction"`
 
 	// <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，observe 只观察记录，block 执行命中阻断或符合条件的输出替换。不再自动补默认值。审核异常另由 FailureMode 处理。</p>
@@ -5554,7 +5846,7 @@ type CustomGuardrailBehaviorConfigPatch struct {
 	// <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填整数，50～5000 毫秒，0 无效且不再代表默认值。控制台初始显示 500，但 API 调用方仍须传入。这是每次审核 HTTP 调用的超时，不是整个模型生成或 SSE 连接时长。</p>
 	TimeoutMs *int64 `json:"TimeoutMs,omitnil,omitempty" name:"TimeoutMs"`
 
-	// <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+	// <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
 	FailureMode *string `json:"FailureMode,omitnil,omitempty" name:"FailureMode"`
 }
 
@@ -9366,10 +9658,10 @@ type DescribeCloudNativeAPIGatewayConsumerGroupListRequestParams struct {
 	// <p>网关实例id</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
 
-	// <p>每页条数，范围 [1, 100]，默认 10。</p>
+	// <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>起始位置，从 0 开始。</p>
+	// <p>整个合并列表的起始位置，从 0 开始。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
@@ -9379,10 +9671,10 @@ type DescribeCloudNativeAPIGatewayConsumerGroupListRequest struct {
 	// <p>网关实例id</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
 
-	// <p>每页条数，范围 [1, 100]，默认 10。</p>
+	// <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>起始位置，从 0 开始。</p>
+	// <p>整个合并列表的起始位置，从 0 开始。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
@@ -9409,7 +9701,7 @@ func (r *DescribeCloudNativeAPIGatewayConsumerGroupListRequest) FromJsonString(s
 
 // Predefined struct for user
 type DescribeCloudNativeAPIGatewayConsumerGroupListResponseParams struct {
-	// <p>分组列表</p>
+	// <p>普通查询返回合并列表及总数，保持原字段结构。存量组保留 cg-*，部门用 UUID；部门 Status 映射为 Enable/Disable（soft_deleted 原样），BindCount 为直属成员数，缺失时间返回空字符串。SourceType 保持公共资源来源语义，实例内部门为 Private，SyncedVersion 为空。授权资源查询仍为原组列表。</p>
 	Result *CNAPIGwConsumerGroupList `json:"Result,omitnil,omitempty" name:"Result"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -10653,26 +10945,26 @@ type DescribeCloudNativeAPIGatewaySecretKeyListRequestParams struct {
 	// <p>实例 ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
 
-	// <p>每页数量，最大20个</p>
+	// <p>每页条数，范围 [1, 100]，默认 10。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>起始值</p>
+	// <p>起始位置，从 0 开始。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>资源类型：</p><ul><li>Consumer: 消费者</li><li>LLM: 模型服务</li></ul>
-	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
-
-	// <p>资源id</p>
-	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
-
-	// <p>是否展示可以用于绑定信息,true/false</p>
-	UseToBind *bool `json:"UseToBind,omitnil,omitempty" name:"UseToBind"`
-
-	// <p>Key 可选：</p><ul><li>SecretType:  密钥类型 ApiKey</li><li>GenerateType:  生成方式，例如 KMS</li><li>Status: 状态 Enable/Disable</li></ul>
+	// <p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>检索关键字</p>
+	// <p>模糊匹配密钥名称。</p>
 	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>对应资源的 ID（消费者 ID 或模型服务 ID）。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>密钥归属资源类型。UseToBind=true 时必填。</p><p>枚举值：</p><ul><li>Consumer：消费者</li><li>ModelService：模型服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>是否用于绑定场景。true 时返回可被绑定到指定资源的密钥。</p>
+	UseToBind *bool `json:"UseToBind,omitnil,omitempty" name:"UseToBind"`
 
 	// <p>可选 Boolean，默认 false。仅传 true 且返回记录 ResourceType=Consumer 时，额外返回 CredentialGenerateType、CreationSource、BatchId；省略或 false 时不返回这三个字段，原字段和返回结构保持不变。此参数只控制展示字段，不控制 Filters 是否生效。</p>
 	IncludeCreationInfo *bool `json:"IncludeCreationInfo,omitnil,omitempty" name:"IncludeCreationInfo"`
@@ -10684,26 +10976,26 @@ type DescribeCloudNativeAPIGatewaySecretKeyListRequest struct {
 	// <p>实例 ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
 
-	// <p>每页数量，最大20个</p>
+	// <p>每页条数，范围 [1, 100]，默认 10。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>起始值</p>
+	// <p>起始位置，从 0 开始。</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>资源类型：</p><ul><li>Consumer: 消费者</li><li>LLM: 模型服务</li></ul>
-	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
-
-	// <p>资源id</p>
-	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
-
-	// <p>是否展示可以用于绑定信息,true/false</p>
-	UseToBind *bool `json:"UseToBind,omitnil,omitempty" name:"UseToBind"`
-
-	// <p>Key 可选：</p><ul><li>SecretType:  密钥类型 ApiKey</li><li>GenerateType:  生成方式，例如 KMS</li><li>Status: 状态 Enable/Disable</li></ul>
+	// <p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>检索关键字</p>
+	// <p>模糊匹配密钥名称。</p>
 	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>对应资源的 ID（消费者 ID 或模型服务 ID）。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>密钥归属资源类型。UseToBind=true 时必填。</p><p>枚举值：</p><ul><li>Consumer：消费者</li><li>ModelService：模型服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>是否用于绑定场景。true 时返回可被绑定到指定资源的密钥。</p>
+	UseToBind *bool `json:"UseToBind,omitnil,omitempty" name:"UseToBind"`
 
 	// <p>可选 Boolean，默认 false。仅传 true 且返回记录 ResourceType=Consumer 时，额外返回 CredentialGenerateType、CreationSource、BatchId；省略或 false 时不返回这三个字段，原字段和返回结构保持不变。此参数只控制展示字段，不控制 Filters 是否生效。</p>
 	IncludeCreationInfo *bool `json:"IncludeCreationInfo,omitnil,omitempty" name:"IncludeCreationInfo"`
@@ -10724,11 +11016,11 @@ func (r *DescribeCloudNativeAPIGatewaySecretKeyListRequest) FromJsonString(s str
 	delete(f, "GatewayId")
 	delete(f, "Limit")
 	delete(f, "Offset")
-	delete(f, "ResourceType")
-	delete(f, "ResourceId")
-	delete(f, "UseToBind")
 	delete(f, "Filters")
 	delete(f, "Keyword")
+	delete(f, "ResourceId")
+	delete(f, "ResourceType")
+	delete(f, "UseToBind")
 	delete(f, "IncludeCreationInfo")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewaySecretKeyListRequest has unknown keys!", "")
@@ -14344,10 +14636,10 @@ type ExternalRedis struct {
 }
 
 type Filter struct {
-	// 过滤参数名
+	// <p>过滤参数名</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 过滤参数值
+	// <p>过滤参数值</p>
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
@@ -16177,10 +16469,10 @@ type ModifyCloudNativeAPIGatewayLLMModelAPIRequestParams struct {
 	// <p>模型 API 描述。最长 200 字符。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>关联的模型服务 ID 列表，长度 1-10。</p>
+	// <p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p>
 	ListModelServiceId []*string `json:"ListModelServiceId,omitnil,omitempty" name:"ListModelServiceId"`
 
-	// <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+	// <p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p>
 	ModelServiceRoute *CloudNativeAPIGatewayLLMModelServiceRoute `json:"ModelServiceRoute,omitnil,omitempty" name:"ModelServiceRoute"`
 
 	// <p>Header 路由匹配规则。当前仅支持 Operator=exact。</p>
@@ -16204,7 +16496,7 @@ type ModifyCloudNativeAPIGatewayLLMModelAPIRequestParams struct {
 	// <p>AI 网关Rerank场景最大文档数限制配置</p>
 	MaxDocumentsConfig *AIGWRerankMaxDocumentsConfig `json:"MaxDocumentsConfig,omitnil,omitempty" name:"MaxDocumentsConfig"`
 
-	// <p>敏感词路由配置</p>
+	// 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
 	SensitiveWordRoute *AIGWSensitiveWordRoute `json:"SensitiveWordRoute,omitnil,omitempty" name:"SensitiveWordRoute"`
 
 	// <p>请求优先级配置</p>
@@ -16232,10 +16524,10 @@ type ModifyCloudNativeAPIGatewayLLMModelAPIRequest struct {
 	// <p>模型 API 描述。最长 200 字符。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>关联的模型服务 ID 列表，长度 1-10。</p>
+	// <p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p>
 	ListModelServiceId []*string `json:"ListModelServiceId,omitnil,omitempty" name:"ListModelServiceId"`
 
-	// <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+	// <p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p>
 	ModelServiceRoute *CloudNativeAPIGatewayLLMModelServiceRoute `json:"ModelServiceRoute,omitnil,omitempty" name:"ModelServiceRoute"`
 
 	// <p>Header 路由匹配规则。当前仅支持 Operator=exact。</p>
@@ -16259,7 +16551,7 @@ type ModifyCloudNativeAPIGatewayLLMModelAPIRequest struct {
 	// <p>AI 网关Rerank场景最大文档数限制配置</p>
 	MaxDocumentsConfig *AIGWRerankMaxDocumentsConfig `json:"MaxDocumentsConfig,omitnil,omitempty" name:"MaxDocumentsConfig"`
 
-	// <p>敏感词路由配置</p>
+	// 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
 	SensitiveWordRoute *AIGWSensitiveWordRoute `json:"SensitiveWordRoute,omitnil,omitempty" name:"SensitiveWordRoute"`
 
 	// <p>请求优先级配置</p>
@@ -16426,6 +16718,9 @@ type ModifyCloudNativeAPIGatewayLLMModelServiceRequestParams struct {
 
 	// <p>智能负载均衡配置</p>
 	SmartBalance *AIGWSmartBalanceConfig `json:"SmartBalance,omitnil,omitempty" name:"SmartBalance"`
+
+	// <p>模型自定义供应商 ID</p>
+	CustomProviderId *string `json:"CustomProviderId,omitnil,omitempty" name:"CustomProviderId"`
 }
 
 type ModifyCloudNativeAPIGatewayLLMModelServiceRequest struct {
@@ -16526,6 +16821,9 @@ type ModifyCloudNativeAPIGatewayLLMModelServiceRequest struct {
 
 	// <p>智能负载均衡配置</p>
 	SmartBalance *AIGWSmartBalanceConfig `json:"SmartBalance,omitnil,omitempty" name:"SmartBalance"`
+
+	// <p>模型自定义供应商 ID</p>
+	CustomProviderId *string `json:"CustomProviderId,omitnil,omitempty" name:"CustomProviderId"`
 }
 
 func (r *ModifyCloudNativeAPIGatewayLLMModelServiceRequest) ToJsonString() string {
@@ -16572,6 +16870,7 @@ func (r *ModifyCloudNativeAPIGatewayLLMModelServiceRequest) FromJsonString(s str
 	delete(f, "LoadBalanceConfig")
 	delete(f, "LengthLimitConfig")
 	delete(f, "SmartBalance")
+	delete(f, "CustomProviderId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCloudNativeAPIGatewayLLMModelServiceRequest has unknown keys!", "")
 	}
@@ -16949,11 +17248,11 @@ type ModifyCloudNativeAPIGatewaySecretKeyStatusRequestParams struct {
 	// <p>实例 ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
 
-	// <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
-	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
-
 	// <p>密钥 ID（以 secret- 开头）。</p>
 	SecretKeyId *string `json:"SecretKeyId,omitnil,omitempty" name:"SecretKeyId"`
+
+	// <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 type ModifyCloudNativeAPIGatewaySecretKeyStatusRequest struct {
@@ -16962,11 +17261,11 @@ type ModifyCloudNativeAPIGatewaySecretKeyStatusRequest struct {
 	// <p>实例 ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
 
-	// <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
-	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
-
 	// <p>密钥 ID（以 secret- 开头）。</p>
 	SecretKeyId *string `json:"SecretKeyId,omitnil,omitempty" name:"SecretKeyId"`
+
+	// <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 func (r *ModifyCloudNativeAPIGatewaySecretKeyStatusRequest) ToJsonString() string {
@@ -16982,8 +17281,8 @@ func (r *ModifyCloudNativeAPIGatewaySecretKeyStatusRequest) FromJsonString(s str
 		return err
 	}
 	delete(f, "GatewayId")
-	delete(f, "Status")
 	delete(f, "SecretKeyId")
+	delete(f, "Status")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCloudNativeAPIGatewaySecretKeyStatusRequest has unknown keys!", "")
 	}
@@ -18337,6 +18636,30 @@ type NetworkAccessControl struct {
 
 	// 黑名单列表
 	CidrBlackList []*string `json:"CidrBlackList,omitnil,omitempty" name:"CidrBlackList"`
+
+	// 访问策略来源：GlobalConfig / Custom。Describe 回填；Modify 入参不传默认 Custom。
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AccessControlSource *string `json:"AccessControlSource,omitnil,omitempty" name:"AccessControlSource"`
+
+	// 全局配置ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	GlobalConfigId *string `json:"GlobalConfigId,omitnil,omitempty" name:"GlobalConfigId"`
+
+	// 引用配置名（Describe 回填）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ConfigName *string `json:"ConfigName,omitnil,omitempty" name:"ConfigName"`
+
+	// 引用配置的 Type（Describe 回填）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ConfigType *string `json:"ConfigType,omitnil,omitempty" name:"ConfigType"`
+
+	// 同步状态：pushing / synced / failed（Describe 回填）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SyncStatus *string `json:"SyncStatus,omitnil,omitempty" name:"SyncStatus"`
+
+	// 同步失败原因（Describe 回填）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SyncMessage *string `json:"SyncMessage,omitnil,omitempty" name:"SyncMessage"`
 }
 
 // Predefined struct for user

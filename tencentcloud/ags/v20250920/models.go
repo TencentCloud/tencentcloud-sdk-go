@@ -5818,6 +5818,17 @@ type ImageStorageSource struct {
 	Digest *string `json:"Digest,omitnil,omitempty" name:"Digest"`
 }
 
+type InitScript struct {
+	// <p>脚本内容类型。可选值为 powershell、python。未配置时默认为 powershell。使用 python 时，镜像需预装 Python 3。</p><p>枚举值：</p><ul><li>powershell： 脚本内容为powershell，不填写即为默认powershell</li><li>python： 脚本内容为python</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>UTF-8 编码的脚本正文，最大 32 KiB（32,768 字节），不能包含空字符（NUL）。启动实例时显式传入空字符串 &quot;&quot; 可禁用本次脚本。</p>
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// <p>脚本执行的超时时间，单位为秒。取值为 1 至 300 的整数，未配置时默认为 300 秒。</p><p>取值范围：[1, 300]</p><p>单位：秒</p>
+	TimeoutSeconds *uint64 `json:"TimeoutSeconds,omitnil,omitempty" name:"TimeoutSeconds"`
+}
+
 type InlineDataInfo struct {
 	// 媒体类型，最大长度 128 字符。
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -6540,6 +6551,14 @@ func (r *RejectRegistryRecordResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type Resolution struct {
+	// <p>桌面分辨率的宽度，单位为像素。取值范围为 640–4096，含边界。</p><p>单位：像素</p>
+	Width *uint64 `json:"Width,omitnil,omitempty" name:"Width"`
+
+	// <p>桌面分辨率的高度，单位为像素。取值范围为 480–2160，含边界。</p><p>单位：像素</p>
+	Height *uint64 `json:"Height,omitnil,omitempty" name:"Height"`
+}
+
 type ResourceConfiguration struct {
 	// <p>cpu 资源量</p>
 	CPU *string `json:"CPU,omitnil,omitempty" name:"CPU"`
@@ -6869,6 +6888,9 @@ type StartSandboxInstanceRequestParams struct {
 
 	// <p>实例启动模式。DEFAULT：使用原有同步创建流程，为默认值；WAIT_UNTIL_HEALTHY：使用持久化后台创建流程，受理后可能返回 STARTING，需查询实例状态确认最终结果，当前仅支持WAA沙箱和GPU沙箱。</p>
 	StartMode *string `json:"StartMode,omitnil,omitempty" name:"StartMode"`
+
+	// <p>桌面电脑环境类沙箱配置</p>
+	ComputerConfiguration *ComputerConfiguration `json:"ComputerConfiguration,omitnil,omitempty" name:"ComputerConfiguration"`
 }
 
 type StartSandboxInstanceRequest struct {
@@ -6909,6 +6931,9 @@ type StartSandboxInstanceRequest struct {
 
 	// <p>实例启动模式。DEFAULT：使用原有同步创建流程，为默认值；WAIT_UNTIL_HEALTHY：使用持久化后台创建流程，受理后可能返回 STARTING，需查询实例状态确认最终结果，当前仅支持WAA沙箱和GPU沙箱。</p>
 	StartMode *string `json:"StartMode,omitnil,omitempty" name:"StartMode"`
+
+	// <p>桌面电脑环境类沙箱配置</p>
+	ComputerConfiguration *ComputerConfiguration `json:"ComputerConfiguration,omitnil,omitempty" name:"ComputerConfiguration"`
 }
 
 func (r *StartSandboxInstanceRequest) ToJsonString() string {
@@ -6935,6 +6960,7 @@ func (r *StartSandboxInstanceRequest) FromJsonString(s string) error {
 	delete(f, "Metadata")
 	delete(f, "StorageMounts")
 	delete(f, "StartMode")
+	delete(f, "ComputerConfiguration")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StartSandboxInstanceRequest has unknown keys!", "")
 	}
@@ -7964,4 +7990,10 @@ type VolumeTemplateRef struct {
 type WAAConfiguration struct {
 	// <p>自定义waa镜像ID</p>
 	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>WAA 沙箱的桌面分辨率配置，单位为像素。</p>
+	Resolution *Resolution `json:"Resolution,omitnil,omitempty" name:"Resolution"`
+
+	// <p>WAA 沙箱实例的一次性初始化脚本，在实例交付前执行。</p>
+	InitScript *InitScript `json:"InitScript,omitnil,omitempty" name:"InitScript"`
 }

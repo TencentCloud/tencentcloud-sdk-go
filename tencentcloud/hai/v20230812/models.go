@@ -1469,6 +1469,63 @@ type ImageInfo struct {
 }
 
 // Predefined struct for user
+type InquirePriceDeleteServiceRequestParams struct {
+	// <p>服务ID</p>
+	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
+}
+
+type InquirePriceDeleteServiceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>服务ID</p>
+	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
+}
+
+func (r *InquirePriceDeleteServiceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *InquirePriceDeleteServiceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ServiceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "InquirePriceDeleteServiceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type InquirePriceDeleteServiceResponseParams struct {
+	// <p>退款信息</p>
+	ServiceRefund *ServiceRefundDetail `json:"ServiceRefund,omitnil,omitempty" name:"ServiceRefund"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type InquirePriceDeleteServiceResponse struct {
+	*tchttp.BaseResponse
+	Response *InquirePriceDeleteServiceResponseParams `json:"Response"`
+}
+
+func (r *InquirePriceDeleteServiceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *InquirePriceDeleteServiceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type InquirePriceRunInstancesRequestParams struct {
 	// 应用ID通过调用接口[DescribeApplications](https://cloud.tencent.com/document/api/1721/101609)获取。
 	ApplicationId *string `json:"ApplicationId,omitnil,omitempty" name:"ApplicationId"`
@@ -2346,6 +2403,17 @@ type ServiceMetaData struct {
 type ServicePriceDetail struct {
 	// 推理集群价格信息	
 	ServicePrice *ItemPrice `json:"ServicePrice,omitnil,omitempty" name:"ServicePrice"`
+}
+
+type ServiceRefundDetail struct {
+	// <p>服务ID</p>
+	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
+
+	// <p>退款金额（元）</p>
+	Refunds *float64 `json:"Refunds,omitnil,omitempty" name:"Refunds"`
+
+	// <p>价格计算详情（计费公式）</p>
+	PriceDetail *string `json:"PriceDetail,omitnil,omitempty" name:"PriceDetail"`
 }
 
 // Predefined struct for user

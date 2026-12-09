@@ -306,7 +306,7 @@ func (r *AssociateSecurityGroupsResponse) FromJsonString(s string) error {
 }
 
 type Attribute struct {
-	// 实例的自定义数据。
+	// <p>实例的自定义数据。</p>
 	UserData *string `json:"UserData,omitnil,omitempty" name:"UserData"`
 }
 

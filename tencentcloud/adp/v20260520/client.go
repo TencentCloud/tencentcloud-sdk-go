@@ -4545,7 +4545,7 @@ func NewDescribeQAResponse() (response *DescribeQAResponse) {
 }
 
 // DescribeQA
-// 查询 QA 详情
+// 查询问答详情
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -4555,7 +4555,7 @@ func (c *Client) DescribeQA(request *DescribeQARequest) (response *DescribeQARes
 }
 
 // DescribeQA
-// 查询 QA 详情
+// 查询问答详情
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -4597,7 +4597,7 @@ func NewDescribeQASummaryListResponse() (response *DescribeQASummaryListResponse
 }
 
 // DescribeQASummaryList
-// 查询 QA 列表
+// 查询问答列表
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -4607,7 +4607,7 @@ func (c *Client) DescribeQASummaryList(request *DescribeQASummaryListRequest) (r
 }
 
 // DescribeQASummaryList
-// 查询 QA 列表
+// 查询问答列表
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"

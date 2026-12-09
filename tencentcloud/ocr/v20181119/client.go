@@ -677,6 +677,104 @@ func (c *Client) CarInvoiceOCRWithContext(ctx context.Context, request *CarInvoi
     return
 }
 
+func NewChatMultimodalOCRRequest() (request *ChatMultimodalOCRRequest) {
+    request = &ChatMultimodalOCRRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ocr", APIVersion, "ChatMultimodalOCR")
+    
+    
+    return
+}
+
+func NewChatMultimodalOCRResponse() (response *ChatMultimodalOCRResponse) {
+    response = &ChatMultimodalOCRResponse{} 
+    return
+
+}
+
+// ChatMultimodalOCR
+// 多模态 OCR 接口，基于视觉语言大模型（youtu-vl-ocr）提供通用文字识别、结构化信息抽取、文档版面解析和深度图像理解四类能力。
+//
+// 
+//
+// 输入遵循 OpenAI Chat Completions 的多模态消息结构（Messages[].Contents[]），输出结果通过 Choices[0].Message.Content 承载一个 OCRContent 的 JSON 字符串，顶层 type 字段决定具体任务类型：general / structured / parsing / deepthink。
+//
+// 
+//
+// 支持同步 JSON（Stream=false）与流式 SSE（Stream=true）两种响应模式。对于端到端耗时可能超过云网关 30 秒同步超时的任务（例如文档版面解析），建议使用流式模式，服务端每 15 秒发送一次心跳帧保活连接。
+//
+// 
+//
+// 默认接口请求频率限制：按 AppId 维度做并发名额管控，超限返回 FailedOperation.EngineServerLimitExceeded。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_ENGINEREQUESTTIMEOUT = "FailedOperation.EngineRequestTimeout"
+//  FAILEDOPERATION_ENGINESERVERERROR = "FailedOperation.EngineServerError"
+//  FAILEDOPERATION_ENGINESERVERLIMITEXCEEDED = "FailedOperation.EngineServerLimitExceeded"
+//  FAILEDOPERATION_RESOURCEPACKEXHAUSTED = "FailedOperation.ResourcePackExhausted"
+//  FAILEDOPERATION_SERVICENOTACTIVATED = "FailedOperation.ServiceNotActivated"
+//  FAILEDOPERATION_SERVICESTOP = "FailedOperation.ServiceStop"
+//  FAILEDOPERATION_SERVICESTOPARREARS = "FailedOperation.ServiceStopArrears"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_IMAGEPROCESSINGFAILUREERROR = "InvalidParameter.ImageProcessingFailureError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_IMAGEREQUESTERROR = "InvalidParameterValue.ImageRequestError"
+//  INVALIDPARAMETERVALUE_MODEL = "InvalidParameterValue.Model"
+//  INVALIDPARAMETERVALUE_NOTOCRTASK = "InvalidParameterValue.NotOCRTask"
+//  INVALIDPARAMETERVALUE_UNSUPPORTEDFILETYPE = "InvalidParameterValue.UnsupportedFileType"
+func (c *Client) ChatMultimodalOCR(request *ChatMultimodalOCRRequest) (response *ChatMultimodalOCRResponse, err error) {
+    return c.ChatMultimodalOCRWithContext(context.Background(), request)
+}
+
+// ChatMultimodalOCR
+// 多模态 OCR 接口，基于视觉语言大模型（youtu-vl-ocr）提供通用文字识别、结构化信息抽取、文档版面解析和深度图像理解四类能力。
+//
+// 
+//
+// 输入遵循 OpenAI Chat Completions 的多模态消息结构（Messages[].Contents[]），输出结果通过 Choices[0].Message.Content 承载一个 OCRContent 的 JSON 字符串，顶层 type 字段决定具体任务类型：general / structured / parsing / deepthink。
+//
+// 
+//
+// 支持同步 JSON（Stream=false）与流式 SSE（Stream=true）两种响应模式。对于端到端耗时可能超过云网关 30 秒同步超时的任务（例如文档版面解析），建议使用流式模式，服务端每 15 秒发送一次心跳帧保活连接。
+//
+// 
+//
+// 默认接口请求频率限制：按 AppId 维度做并发名额管控，超限返回 FailedOperation.EngineServerLimitExceeded。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_ENGINEREQUESTTIMEOUT = "FailedOperation.EngineRequestTimeout"
+//  FAILEDOPERATION_ENGINESERVERERROR = "FailedOperation.EngineServerError"
+//  FAILEDOPERATION_ENGINESERVERLIMITEXCEEDED = "FailedOperation.EngineServerLimitExceeded"
+//  FAILEDOPERATION_RESOURCEPACKEXHAUSTED = "FailedOperation.ResourcePackExhausted"
+//  FAILEDOPERATION_SERVICENOTACTIVATED = "FailedOperation.ServiceNotActivated"
+//  FAILEDOPERATION_SERVICESTOP = "FailedOperation.ServiceStop"
+//  FAILEDOPERATION_SERVICESTOPARREARS = "FailedOperation.ServiceStopArrears"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_IMAGEPROCESSINGFAILUREERROR = "InvalidParameter.ImageProcessingFailureError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_IMAGEREQUESTERROR = "InvalidParameterValue.ImageRequestError"
+//  INVALIDPARAMETERVALUE_MODEL = "InvalidParameterValue.Model"
+//  INVALIDPARAMETERVALUE_NOTOCRTASK = "InvalidParameterValue.NotOCRTask"
+//  INVALIDPARAMETERVALUE_UNSUPPORTEDFILETYPE = "InvalidParameterValue.UnsupportedFileType"
+func (c *Client) ChatMultimodalOCRWithContext(ctx context.Context, request *ChatMultimodalOCRRequest) (response *ChatMultimodalOCRResponse, err error) {
+    if request == nil {
+        request = NewChatMultimodalOCRRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ocr", APIVersion, "ChatMultimodalOCR")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ChatMultimodalOCR require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewChatMultimodalOCRResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewClassifyDetectOCRRequest() (request *ClassifyDetectOCRRequest) {
     request = &ClassifyDetectOCRRequest{
         BaseRequest: &tchttp.BaseRequest{},

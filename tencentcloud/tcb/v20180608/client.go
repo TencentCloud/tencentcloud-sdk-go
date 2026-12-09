@@ -663,6 +663,74 @@ func (c *Client) CreateAuthDomainWithContext(ctx context.Context, request *Creat
     return
 }
 
+func NewCreateAuthUserRequest() (request *CreateAuthUserRequest) {
+    request = &CreateAuthUserRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "CreateAuthUser")
+    
+    
+    return
+}
+
+func NewCreateAuthUserResponse() (response *CreateAuthUserResponse) {
+    response = &CreateAuthUserResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateAuthUser
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建认证用户
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER_EMAILORPHONEINVALID = "InvalidParameter.EmailOrPhoneInvalid"
+//  INVALIDPARAMETER_PASSWORDNOTVALID = "InvalidParameter.PasswordNotValid"
+//  INVALIDPARAMETER_USERALREADYEXISTS = "InvalidParameter.UserAlreadyExists"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_SIGNUPDISABLED = "OperationDenied.SignupDisabled"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) CreateAuthUser(request *CreateAuthUserRequest) (response *CreateAuthUserResponse, err error) {
+    return c.CreateAuthUserWithContext(context.Background(), request)
+}
+
+// CreateAuthUser
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建认证用户
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER_EMAILORPHONEINVALID = "InvalidParameter.EmailOrPhoneInvalid"
+//  INVALIDPARAMETER_PASSWORDNOTVALID = "InvalidParameter.PasswordNotValid"
+//  INVALIDPARAMETER_USERALREADYEXISTS = "InvalidParameter.UserAlreadyExists"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_SIGNUPDISABLED = "OperationDenied.SignupDisabled"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) CreateAuthUserWithContext(ctx context.Context, request *CreateAuthUserRequest) (response *CreateAuthUserResponse, err error) {
+    if request == nil {
+        request = NewCreateAuthUserRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "CreateAuthUser")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateAuthUser require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateAuthUserResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateBillDealRequest() (request *CreateBillDealRequest) {
     request = &CreateBillDealRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -702,13 +770,16 @@ func NewCreateBillDealResponse() (response *CreateBillDealResponse) {
 // 该接口支持自动扣除代金券（AutoVoucher=true时），符合条件的代金券会被自动扣除。
 //
 // 可能返回的错误码:
-//  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  MISSINGPARAMETER_PARAM = "MissingParameter.Param"
-//  OPERATIONDENIED_FREEPACKAGEDENIED = "OperationDenied.FreePackageDenied"
-//  OPERATIONDENIED_RESOURCEFROZEN = "OperationDenied.ResourceFrozen"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER_EMAILORPHONEINVALID = "InvalidParameter.EmailOrPhoneInvalid"
+//  INVALIDPARAMETER_PASSWORDNOTVALID = "InvalidParameter.PasswordNotValid"
+//  INVALIDPARAMETER_USERALREADYEXISTS = "InvalidParameter.UserAlreadyExists"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_SIGNUPDISABLED = "OperationDenied.SignupDisabled"
+//  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) CreateBillDeal(request *CreateBillDealRequest) (response *CreateBillDealResponse, err error) {
     return c.CreateBillDealWithContext(context.Background(), request)
 }
@@ -733,13 +804,16 @@ func (c *Client) CreateBillDeal(request *CreateBillDealRequest) (response *Creat
 // 该接口支持自动扣除代金券（AutoVoucher=true时），符合条件的代金券会被自动扣除。
 //
 // 可能返回的错误码:
-//  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  MISSINGPARAMETER_PARAM = "MissingParameter.Param"
-//  OPERATIONDENIED_FREEPACKAGEDENIED = "OperationDenied.FreePackageDenied"
-//  OPERATIONDENIED_RESOURCEFROZEN = "OperationDenied.ResourceFrozen"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER_EMAILORPHONEINVALID = "InvalidParameter.EmailOrPhoneInvalid"
+//  INVALIDPARAMETER_PASSWORDNOTVALID = "InvalidParameter.PasswordNotValid"
+//  INVALIDPARAMETER_USERALREADYEXISTS = "InvalidParameter.UserAlreadyExists"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_SIGNUPDISABLED = "OperationDenied.SignupDisabled"
+//  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) CreateBillDealWithContext(ctx context.Context, request *CreateBillDealRequest) (response *CreateBillDealResponse, err error) {
     if request == nil {
         request = NewCreateBillDealRequest()
@@ -813,6 +887,74 @@ func (c *Client) CreateCloudAppWithContext(ctx context.Context, request *CreateC
     request.SetContext(ctx)
     
     response = NewCreateCloudAppResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateCustomAuthProviderRequest() (request *CreateCustomAuthProviderRequest) {
+    request = &CreateCustomAuthProviderRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "CreateCustomAuthProvider")
+    
+    
+    return
+}
+
+func NewCreateCustomAuthProviderResponse() (response *CreateCustomAuthProviderResponse) {
+    response = &CreateCustomAuthProviderResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateCustomAuthProvider
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建自定义OAuth2/OIDC Provider(需先打开CustomOauthEnabled)。
+//
+// 注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[添加第三方身份源](https://cloud.tencent.com/document/api/876/129357)接口来创建。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  OPERATIONDENIED_CUSTOMPROVIDERQUOTAEXCEEDED = "OperationDenied.CustomProviderQuotaExceeded"
+func (c *Client) CreateCustomAuthProvider(request *CreateCustomAuthProviderRequest) (response *CreateCustomAuthProviderResponse, err error) {
+    return c.CreateCustomAuthProviderWithContext(context.Background(), request)
+}
+
+// CreateCustomAuthProvider
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建自定义OAuth2/OIDC Provider(需先打开CustomOauthEnabled)。
+//
+// 注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[添加第三方身份源](https://cloud.tencent.com/document/api/876/129357)接口来创建。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  OPERATIONDENIED_CUSTOMPROVIDERQUOTAEXCEEDED = "OperationDenied.CustomProviderQuotaExceeded"
+func (c *Client) CreateCustomAuthProviderWithContext(ctx context.Context, request *CreateCustomAuthProviderRequest) (response *CreateCustomAuthProviderResponse, err error) {
+    if request == nil {
+        request = NewCreateCustomAuthProviderRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "CreateCustomAuthProvider")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateCustomAuthProvider require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateCustomAuthProviderResponse()
     err = c.Send(request, response)
     return
 }
@@ -1887,6 +2029,68 @@ func (c *Client) DeleteAuthDomainWithContext(ctx context.Context, request *Delet
     return
 }
 
+func NewDeleteAuthUserRequest() (request *DeleteAuthUserRequest) {
+    request = &DeleteAuthUserRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "DeleteAuthUser")
+    
+    
+    return
+}
+
+func NewDeleteAuthUserResponse() (response *DeleteAuthUserResponse) {
+    response = &DeleteAuthUserResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteAuthUser
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除认证用户，支持批量Id及软删除
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_USERNOTEXISTS = "ResourceNotFound.UserNotExists"
+func (c *Client) DeleteAuthUser(request *DeleteAuthUserRequest) (response *DeleteAuthUserResponse, err error) {
+    return c.DeleteAuthUserWithContext(context.Background(), request)
+}
+
+// DeleteAuthUser
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除认证用户，支持批量Id及软删除
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_USERNOTEXISTS = "ResourceNotFound.UserNotExists"
+func (c *Client) DeleteAuthUserWithContext(ctx context.Context, request *DeleteAuthUserRequest) (response *DeleteAuthUserResponse, err error) {
+    if request == nil {
+        request = NewDeleteAuthUserRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "DeleteAuthUser")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteAuthUser require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteAuthUserResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteCloudAppRequest() (request *DeleteCloudAppRequest) {
     request = &DeleteCloudAppRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1995,6 +2199,72 @@ func (c *Client) DeleteCloudAppVersionWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewDeleteCloudAppVersionResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteCustomAuthProviderRequest() (request *DeleteCustomAuthProviderRequest) {
+    request = &DeleteCustomAuthProviderRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "DeleteCustomAuthProvider")
+    
+    
+    return
+}
+
+func NewDeleteCustomAuthProviderResponse() (response *DeleteCustomAuthProviderResponse) {
+    response = &DeleteCustomAuthProviderResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteCustomAuthProvider
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除指定自定义OAuth Provider。
+//
+// 注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[删除第三方身份源](https://cloud.tencent.com/document/api/876/129356)接口来删除。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND_CUSTOMPROVIDERNOTEXISTS = "ResourceNotFound.CustomProviderNotExists"
+func (c *Client) DeleteCustomAuthProvider(request *DeleteCustomAuthProviderRequest) (response *DeleteCustomAuthProviderResponse, err error) {
+    return c.DeleteCustomAuthProviderWithContext(context.Background(), request)
+}
+
+// DeleteCustomAuthProvider
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除指定自定义OAuth Provider。
+//
+// 注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[删除第三方身份源](https://cloud.tencent.com/document/api/876/129356)接口来删除。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND_CUSTOMPROVIDERNOTEXISTS = "ResourceNotFound.CustomProviderNotExists"
+func (c *Client) DeleteCustomAuthProviderWithContext(ctx context.Context, request *DeleteCustomAuthProviderRequest) (response *DeleteCustomAuthProviderResponse, err error) {
+    if request == nil {
+        request = NewDeleteCustomAuthProviderRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "DeleteCustomAuthProvider")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteCustomAuthProvider require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteCustomAuthProviderResponse()
     err = c.Send(request, response)
     return
 }
@@ -2513,6 +2783,68 @@ func (c *Client) DescribeApiKeyListWithContext(ctx context.Context, request *Des
     return
 }
 
+func NewDescribeAuthConfigRequest() (request *DescribeAuthConfigRequest) {
+    request = &DescribeAuthConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "DescribeAuthConfig")
+    
+    
+    return
+}
+
+func NewDescribeAuthConfigResponse() (response *DescribeAuthConfigResponse) {
+    response = &DescribeAuthConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAuthConfig
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境Auth服务配置(敏感字段掩码)
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_ENVNOTEXIST = "ResourceNotFound.EnvNotExist"
+func (c *Client) DescribeAuthConfig(request *DescribeAuthConfigRequest) (response *DescribeAuthConfigResponse, err error) {
+    return c.DescribeAuthConfigWithContext(context.Background(), request)
+}
+
+// DescribeAuthConfig
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境Auth服务配置(敏感字段掩码)
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_ENVNOTEXIST = "ResourceNotFound.EnvNotExist"
+func (c *Client) DescribeAuthConfigWithContext(ctx context.Context, request *DescribeAuthConfigRequest) (response *DescribeAuthConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeAuthConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "DescribeAuthConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAuthConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAuthConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeAuthDomainsRequest() (request *DescribeAuthDomainsRequest) {
     request = &DescribeAuthDomainsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2571,6 +2903,126 @@ func (c *Client) DescribeAuthDomainsWithContext(ctx context.Context, request *De
     request.SetContext(ctx)
     
     response = NewDescribeAuthDomainsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAuthUserRequest() (request *DescribeAuthUserRequest) {
+    request = &DescribeAuthUserRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "DescribeAuthUser")
+    
+    
+    return
+}
+
+func NewDescribeAuthUserResponse() (response *DescribeAuthUserResponse) {
+    response = &DescribeAuthUserResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAuthUser
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询认证用户详情，返回包含Factors/Identities的完整用户对象
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_USERNOTEXISTS = "ResourceNotFound.UserNotExists"
+func (c *Client) DescribeAuthUser(request *DescribeAuthUserRequest) (response *DescribeAuthUserResponse, err error) {
+    return c.DescribeAuthUserWithContext(context.Background(), request)
+}
+
+// DescribeAuthUser
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询认证用户详情，返回包含Factors/Identities的完整用户对象
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_USERNOTEXISTS = "ResourceNotFound.UserNotExists"
+func (c *Client) DescribeAuthUserWithContext(ctx context.Context, request *DescribeAuthUserRequest) (response *DescribeAuthUserResponse, err error) {
+    if request == nil {
+        request = NewDescribeAuthUserRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "DescribeAuthUser")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAuthUser require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAuthUserResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAuthUsersRequest() (request *DescribeAuthUsersRequest) {
+    request = &DescribeAuthUsersRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "DescribeAuthUsers")
+    
+    
+    return
+}
+
+func NewDescribeAuthUsersResponse() (response *DescribeAuthUsersResponse) {
+    response = &DescribeAuthUsersResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAuthUsers
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-用于查询某环境下的认证用户，常出现在用户管理列表场景
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_USERNOTEXISTS = "ResourceNotFound.UserNotExists"
+func (c *Client) DescribeAuthUsers(request *DescribeAuthUsersRequest) (response *DescribeAuthUsersResponse, err error) {
+    return c.DescribeAuthUsersWithContext(context.Background(), request)
+}
+
+// DescribeAuthUsers
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-用于查询某环境下的认证用户，常出现在用户管理列表场景
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_USERNOTEXISTS = "ResourceNotFound.UserNotExists"
+func (c *Client) DescribeAuthUsersWithContext(ctx context.Context, request *DescribeAuthUsersRequest) (response *DescribeAuthUsersResponse, err error) {
+    if request == nil {
+        request = NewDescribeAuthUsersRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "DescribeAuthUsers")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAuthUsers require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAuthUsersResponse()
     err = c.Send(request, response)
     return
 }
@@ -3535,6 +3987,130 @@ func (c *Client) DescribeCurveDataWithContext(ctx context.Context, request *Desc
     request.SetContext(ctx)
     
     response = NewDescribeCurveDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCustomAuthProviderRequest() (request *DescribeCustomAuthProviderRequest) {
+    request = &DescribeCustomAuthProviderRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "DescribeCustomAuthProvider")
+    
+    
+    return
+}
+
+func NewDescribeCustomAuthProviderResponse() (response *DescribeCustomAuthProviderResponse) {
+    response = &DescribeCustomAuthProviderResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCustomAuthProvider
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询指定自定义OAuth Provider详情
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCENOTFOUND = "InvalidParameter.ResourceNotFound"
+//  OPERATIONDENIED = "OperationDenied"
+func (c *Client) DescribeCustomAuthProvider(request *DescribeCustomAuthProviderRequest) (response *DescribeCustomAuthProviderResponse, err error) {
+    return c.DescribeCustomAuthProviderWithContext(context.Background(), request)
+}
+
+// DescribeCustomAuthProvider
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询指定自定义OAuth Provider详情
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCENOTFOUND = "InvalidParameter.ResourceNotFound"
+//  OPERATIONDENIED = "OperationDenied"
+func (c *Client) DescribeCustomAuthProviderWithContext(ctx context.Context, request *DescribeCustomAuthProviderRequest) (response *DescribeCustomAuthProviderResponse, err error) {
+    if request == nil {
+        request = NewDescribeCustomAuthProviderRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "DescribeCustomAuthProvider")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCustomAuthProvider require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCustomAuthProviderResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCustomAuthProvidersRequest() (request *DescribeCustomAuthProvidersRequest) {
+    request = &DescribeCustomAuthProvidersRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "DescribeCustomAuthProviders")
+    
+    
+    return
+}
+
+func NewDescribeCustomAuthProvidersResponse() (response *DescribeCustomAuthProvidersResponse) {
+    response = &DescribeCustomAuthProvidersResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCustomAuthProviders
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境已配置的自定义OAuth Provider，可按Type过滤。
+//
+// 注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[获取第三方身份源列表](https://cloud.tencent.com/document/api/876/129353)接口查询。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+func (c *Client) DescribeCustomAuthProviders(request *DescribeCustomAuthProvidersRequest) (response *DescribeCustomAuthProvidersResponse, err error) {
+    return c.DescribeCustomAuthProvidersWithContext(context.Background(), request)
+}
+
+// DescribeCustomAuthProviders
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境已配置的自定义OAuth Provider，可按Type过滤。
+//
+// 注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[获取第三方身份源列表](https://cloud.tencent.com/document/api/876/129353)接口查询。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+func (c *Client) DescribeCustomAuthProvidersWithContext(ctx context.Context, request *DescribeCustomAuthProvidersRequest) (response *DescribeCustomAuthProvidersResponse, err error) {
+    if request == nil {
+        request = NewDescribeCustomAuthProvidersRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "DescribeCustomAuthProviders")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCustomAuthProviders require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCustomAuthProvidersResponse()
     err = c.Send(request, response)
     return
 }
@@ -6451,6 +7027,192 @@ func (c *Client) ModifyAIModelStatusWithContext(ctx context.Context, request *Mo
     return
 }
 
+func NewModifyAuthConfigRequest() (request *ModifyAuthConfigRequest) {
+    request = &ModifyAuthConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "ModifyAuthConfig")
+    
+    
+    return
+}
+
+func NewModifyAuthConfigResponse() (response *ModifyAuthConfigResponse) {
+    response = &ModifyAuthConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyAuthConfig
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改当前环境Auth服务配置(PATCH语义，未传字段保持不变)
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ModifyAuthConfig(request *ModifyAuthConfigRequest) (response *ModifyAuthConfigResponse, err error) {
+    return c.ModifyAuthConfigWithContext(context.Background(), request)
+}
+
+// ModifyAuthConfig
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改当前环境Auth服务配置(PATCH语义，未传字段保持不变)
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ModifyAuthConfigWithContext(ctx context.Context, request *ModifyAuthConfigRequest) (response *ModifyAuthConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyAuthConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "ModifyAuthConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyAuthConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyAuthConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyAuthEmailTemplateRequest() (request *ModifyAuthEmailTemplateRequest) {
+    request = &ModifyAuthEmailTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "ModifyAuthEmailTemplate")
+    
+    
+    return
+}
+
+func NewModifyAuthEmailTemplateResponse() (response *ModifyAuthEmailTemplateResponse) {
+    response = &ModifyAuthEmailTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyAuthEmailTemplate
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-把指定Auth邮件模板正文置空以恢复内置默认模板
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ModifyAuthEmailTemplate(request *ModifyAuthEmailTemplateRequest) (response *ModifyAuthEmailTemplateResponse, err error) {
+    return c.ModifyAuthEmailTemplateWithContext(context.Background(), request)
+}
+
+// ModifyAuthEmailTemplate
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-把指定Auth邮件模板正文置空以恢复内置默认模板
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ModifyAuthEmailTemplateWithContext(ctx context.Context, request *ModifyAuthEmailTemplateRequest) (response *ModifyAuthEmailTemplateResponse, err error) {
+    if request == nil {
+        request = NewModifyAuthEmailTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "ModifyAuthEmailTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyAuthEmailTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyAuthEmailTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyAuthUserRequest() (request *ModifyAuthUserRequest) {
+    request = &ModifyAuthUserRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "ModifyAuthUser")
+    
+    
+    return
+}
+
+func NewModifyAuthUserResponse() (response *ModifyAuthUserResponse) {
+    response = &ModifyAuthUserResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyAuthUser
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-更新认证用户，支持增量PATCH语义、封禁/解封
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_PASSWORDNOTVALID = "InvalidParameter.PasswordNotValid"
+//  INVALIDPARAMETER_USERALREADYEXISTS = "InvalidParameter.UserAlreadyExists"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_USERNOTEXISTS = "ResourceNotFound.UserNotExists"
+func (c *Client) ModifyAuthUser(request *ModifyAuthUserRequest) (response *ModifyAuthUserResponse, err error) {
+    return c.ModifyAuthUserWithContext(context.Background(), request)
+}
+
+// ModifyAuthUser
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-更新认证用户，支持增量PATCH语义、封禁/解封
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_PASSWORDNOTVALID = "InvalidParameter.PasswordNotValid"
+//  INVALIDPARAMETER_USERALREADYEXISTS = "InvalidParameter.UserAlreadyExists"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_USERNOTEXISTS = "ResourceNotFound.UserNotExists"
+func (c *Client) ModifyAuthUserWithContext(ctx context.Context, request *ModifyAuthUserRequest) (response *ModifyAuthUserResponse, err error) {
+    if request == nil {
+        request = NewModifyAuthUserRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "ModifyAuthUser")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyAuthUser require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyAuthUserResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyClientRequest() (request *ModifyClientRequest) {
     request = &ModifyClientRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -6591,6 +7353,74 @@ func (c *Client) ModifyClsTopicWithContext(ctx context.Context, request *ModifyC
     request.SetContext(ctx)
     
     response = NewModifyClsTopicResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyCustomAuthProviderRequest() (request *ModifyCustomAuthProviderRequest) {
+    request = &ModifyCustomAuthProviderRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "ModifyCustomAuthProvider")
+    
+    
+    return
+}
+
+func NewModifyCustomAuthProviderResponse() (response *ModifyCustomAuthProviderResponse) {
+    response = &ModifyCustomAuthProviderResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyCustomAuthProvider
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改自定义OAuth Provider(PATCH语义)。
+//
+// 注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源可使用AuthV3版本的[修改第三方身份源](https://cloud.tencent.com/document/api/876/129350)接口来修改。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND_CUSTOMPROVIDERNOTEXISTS = "ResourceNotFound.CustomProviderNotExists"
+func (c *Client) ModifyCustomAuthProvider(request *ModifyCustomAuthProviderRequest) (response *ModifyCustomAuthProviderResponse, err error) {
+    return c.ModifyCustomAuthProviderWithContext(context.Background(), request)
+}
+
+// ModifyCustomAuthProvider
+// [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改自定义OAuth Provider(PATCH语义)。
+//
+// 注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源可使用AuthV3版本的[修改第三方身份源](https://cloud.tencent.com/document/api/876/129350)接口来修改。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_PACKAGEUNSUPPORTED = "FailedOperation.PackageUnsupported"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND_CUSTOMPROVIDERNOTEXISTS = "ResourceNotFound.CustomProviderNotExists"
+func (c *Client) ModifyCustomAuthProviderWithContext(ctx context.Context, request *ModifyCustomAuthProviderRequest) (response *ModifyCustomAuthProviderResponse, err error) {
+    if request == nil {
+        request = NewModifyCustomAuthProviderRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "ModifyCustomAuthProvider")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyCustomAuthProvider require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyCustomAuthProviderResponse()
     err = c.Send(request, response)
     return
 }

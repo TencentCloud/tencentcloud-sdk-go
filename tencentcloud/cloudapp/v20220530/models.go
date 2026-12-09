@@ -21,6 +21,72 @@ import (
 )
 
 // Predefined struct for user
+type DescribeCloudappLicenseRequestParams struct {
+	// <p>云应用实例 ID</p>
+	CloudappId *string `json:"CloudappId,omitnil,omitempty" name:"CloudappId"`
+}
+
+type DescribeCloudappLicenseRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>云应用实例 ID</p>
+	CloudappId *string `json:"CloudappId,omitnil,omitempty" name:"CloudappId"`
+}
+
+func (r *DescribeCloudappLicenseRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudappLicenseRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "CloudappId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudappLicenseRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudappLicenseResponseParams struct {
+	// <p>主商品 License 信息</p>
+	MainLicense *License `json:"MainLicense,omitnil,omitempty" name:"MainLicense"`
+
+	// <p>增购项 License 信息</p>
+	AdditionLicenseList []*License `json:"AdditionLicenseList,omitnil,omitempty" name:"AdditionLicenseList"`
+
+	// <p>按量计费项信息</p>
+	DosageItems []*DosageInfo `json:"DosageItems,omitnil,omitempty" name:"DosageItems"`
+
+	// <p>资源包信息</p>
+	ResourcePacks []*ResourcePackLicense `json:"ResourcePacks,omitnil,omitempty" name:"ResourcePacks"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudappLicenseResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudappLicenseResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudappLicenseResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudappLicenseResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeLicenseRequestParams struct {
 	// 可选过滤器
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
@@ -83,6 +149,45 @@ type DisplayMetadata struct {
 
 	// <p>展示的值</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type DosageAttribute struct {
+	// <p>属性 KEY</p>
+	AttributeKey *string `json:"AttributeKey,omitnil,omitempty" name:"AttributeKey"`
+
+	// <p>属性值</p>
+	AttributeValue *string `json:"AttributeValue,omitnil,omitempty" name:"AttributeValue"`
+}
+
+type DosageData struct {
+	// <p>用量唯一ID，用来标识唯一一条用量</p>
+	DosageId *string `json:"DosageId,omitnil,omitempty" name:"DosageId"`
+
+	// <p>用量值（长整型数值）。需要小数数值时，可按用量单位缩放(小时-&gt;秒)，或者按10^8放大。dosage&gt;=0</p>
+	Dosage *uint64 `json:"Dosage,omitnil,omitempty" name:"Dosage"`
+
+	// <p>开始时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p><p>如果是时长类型用量，Dosage取值需和 EndTime、StartTime的间隔时间保持一致，即满足 Dosage = EndTime - StartTime。EndTime不能低于计量的时间窗口</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>推量数据属性</p>
+	Attributes []*DosageAttribute `json:"Attributes,omitnil,omitempty" name:"Attributes"`
+}
+
+type DosageInfo struct {
+	// <p>推量参数</p>
+	DosageType *string `json:"DosageType,omitnil,omitempty" name:"DosageType"`
+
+	// <p>按量计费项状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>按量计费项激活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>
+	ActivationDate *string `json:"ActivationDate,omitnil,omitempty" name:"ActivationDate"`
+
+	// <p>按量计费项失活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>
+	DeactivationDate *string `json:"DeactivationDate,omitnil,omitempty" name:"DeactivationDate"`
 }
 
 type Filter struct {
@@ -267,6 +372,26 @@ type PartnerLicenseData struct {
 	ExtraData *string `json:"ExtraData,omitnil,omitempty" name:"ExtraData"`
 }
 
+type ResourcePackLicense struct {
+	// <p>licenseID</p>
+	LicenseId *string `json:"LicenseId,omitnil,omitempty" name:"LicenseId"`
+
+	// <p>激活时间</p>
+	ActivationDate *string `json:"ActivationDate,omitnil,omitempty" name:"ActivationDate"`
+
+	// <p>过期时间</p>
+	ExpirationDate *string `json:"ExpirationDate,omitnil,omitempty" name:"ExpirationDate"`
+
+	// <p>license状态</p><p>枚举值：</p><ul><li>Active： 已激活</li><li>Expired： 已过期</li><li>Isolated： 已隔离</li><li>Destroyed： 已销毁</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>license规格</p>
+	AuthorizedSpecification []*SaleParam `json:"AuthorizedSpecification,omitnil,omitempty" name:"AuthorizedSpecification"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+}
+
 type SaleParam struct {
 	// <p>售卖参数标识</p>
 	ParamKey *string `json:"ParamKey,omitnil,omitempty" name:"ParamKey"`
@@ -304,6 +429,81 @@ type SaleParam struct {
 
 	// <p>规格单位</p>
 	ParamUnit *string `json:"ParamUnit,omitnil,omitempty" name:"ParamUnit"`
+}
+
+// Predefined struct for user
+type SendMeasuresRequestParams struct {
+	// <p>云应用实例 ID</p>
+	CloudappId *string `json:"CloudappId,omitnil,omitempty" name:"CloudappId"`
+
+	// <p>用量推送时间</p>
+	ReportDate *string `json:"ReportDate,omitnil,omitempty" name:"ReportDate"`
+
+	// <p>用量明细列表</p>
+	DosageList []*DosageData `json:"DosageList,omitnil,omitempty" name:"DosageList"`
+
+	// <p>用量推送参数，取值为云应用商品后付费项定义的推量参数（ID）</p>
+	DosageType *string `json:"DosageType,omitnil,omitempty" name:"DosageType"`
+}
+
+type SendMeasuresRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>云应用实例 ID</p>
+	CloudappId *string `json:"CloudappId,omitnil,omitempty" name:"CloudappId"`
+
+	// <p>用量推送时间</p>
+	ReportDate *string `json:"ReportDate,omitnil,omitempty" name:"ReportDate"`
+
+	// <p>用量明细列表</p>
+	DosageList []*DosageData `json:"DosageList,omitnil,omitempty" name:"DosageList"`
+
+	// <p>用量推送参数，取值为云应用商品后付费项定义的推量参数（ID）</p>
+	DosageType *string `json:"DosageType,omitnil,omitempty" name:"DosageType"`
+}
+
+func (r *SendMeasuresRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SendMeasuresRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "CloudappId")
+	delete(f, "ReportDate")
+	delete(f, "DosageList")
+	delete(f, "DosageType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SendMeasuresRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type SendMeasuresResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type SendMeasuresResponse struct {
+	*tchttp.BaseResponse
+	Response *SendMeasuresResponseParams `json:"Response"`
+}
+
+func (r *SendMeasuresResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SendMeasuresResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user

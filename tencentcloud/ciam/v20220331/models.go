@@ -1606,7 +1606,7 @@ type LogMessage struct {
 }
 
 type MemberMap struct {
-	// 健
+	// <p>键</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// 值

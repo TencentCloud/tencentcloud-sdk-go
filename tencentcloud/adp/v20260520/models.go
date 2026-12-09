@@ -7127,6 +7127,9 @@ type DescribeCategoryListRequestParams struct {
 
 	// <p>开关配置</p>
 	SummaryListSwitch *SummaryListSwitch `json:"SummaryListSwitch,omitnil,omitempty" name:"SummaryListSwitch"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 type DescribeCategoryListRequest struct {
@@ -7149,6 +7152,9 @@ type DescribeCategoryListRequest struct {
 
 	// <p>开关配置</p>
 	SummaryListSwitch *SummaryListSwitch `json:"SummaryListSwitch,omitnil,omitempty" name:"SummaryListSwitch"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 func (r *DescribeCategoryListRequest) ToJsonString() string {
@@ -7169,6 +7175,7 @@ func (r *DescribeCategoryListRequest) FromJsonString(s string) error {
 	delete(f, "PageSize")
 	delete(f, "Query")
 	delete(f, "SummaryListSwitch")
+	delete(f, "SpaceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCategoryListRequest has unknown keys!", "")
 	}
@@ -7457,6 +7464,9 @@ type DescribeConflictQARequestParams struct {
 
 	// <p>所属知识库 ID</p>
 	KbId *string `json:"KbId,omitnil,omitempty" name:"KbId"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 type DescribeConflictQARequest struct {
@@ -7467,6 +7477,9 @@ type DescribeConflictQARequest struct {
 
 	// <p>所属知识库 ID</p>
 	KbId *string `json:"KbId,omitnil,omitempty" name:"KbId"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 func (r *DescribeConflictQARequest) ToJsonString() string {
@@ -7483,6 +7496,7 @@ func (r *DescribeConflictQARequest) FromJsonString(s string) error {
 	}
 	delete(f, "ConflictGroupId")
 	delete(f, "KbId")
+	delete(f, "SpaceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeConflictQARequest has unknown keys!", "")
 	}
@@ -7527,6 +7541,9 @@ type DescribeConflictQASummaryListRequestParams struct {
 
 	// <p>每页数量，默认 10，最大 100</p>
 	PageSize *uint64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 type DescribeConflictQASummaryListRequest struct {
@@ -7543,6 +7560,9 @@ type DescribeConflictQASummaryListRequest struct {
 
 	// <p>每页数量，默认 10，最大 100</p>
 	PageSize *uint64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 func (r *DescribeConflictQASummaryListRequest) ToJsonString() string {
@@ -7561,6 +7581,7 @@ func (r *DescribeConflictQASummaryListRequest) FromJsonString(s string) error {
 	delete(f, "FilterList")
 	delete(f, "PageNumber")
 	delete(f, "PageSize")
+	delete(f, "SpaceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeConflictQASummaryListRequest has unknown keys!", "")
 	}
@@ -8092,6 +8113,9 @@ type DescribeDocRequestParams struct {
 
 	// <p>字段掩码：当前支持的 Path：DocLink.CosUrl，其他未列举的字段默认都返回</p>
 	ReadMask *FieldMask `json:"ReadMask,omitnil,omitempty" name:"ReadMask"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 type DescribeDocRequest struct {
@@ -8105,6 +8129,9 @@ type DescribeDocRequest struct {
 
 	// <p>字段掩码：当前支持的 Path：DocLink.CosUrl，其他未列举的字段默认都返回</p>
 	ReadMask *FieldMask `json:"ReadMask,omitnil,omitempty" name:"ReadMask"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 func (r *DescribeDocRequest) ToJsonString() string {
@@ -8122,6 +8149,7 @@ func (r *DescribeDocRequest) FromJsonString(s string) error {
 	delete(f, "DocId")
 	delete(f, "KbId")
 	delete(f, "ReadMask")
+	delete(f, "SpaceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDocRequest has unknown keys!", "")
 	}
@@ -8179,7 +8207,7 @@ type DescribeDocSummaryListRequestParams struct {
 	// <p>所属知识库 ID</p>
 	KbId *string `json:"KbId,omitnil,omitempty" name:"KbId"`
 
-	// <p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
+	// <p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; IsCreatedQa-是否创建过问答,布尔值,true或false; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
 	FilterList []*Filter `json:"FilterList,omitnil,omitempty" name:"FilterList"`
 
 	// <p>分页页码，从 0 开始</p>
@@ -8193,6 +8221,9 @@ type DescribeDocSummaryListRequestParams struct {
 
 	// <p>开关配置</p>
 	SummaryListSwitch *SummaryListSwitch `json:"SummaryListSwitch,omitnil,omitempty" name:"SummaryListSwitch"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 type DescribeDocSummaryListRequest struct {
@@ -8201,7 +8232,7 @@ type DescribeDocSummaryListRequest struct {
 	// <p>所属知识库 ID</p>
 	KbId *string `json:"KbId,omitnil,omitempty" name:"KbId"`
 
-	// <p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
+	// <p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; IsCreatedQa-是否创建过问答,布尔值,true或false; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
 	FilterList []*Filter `json:"FilterList,omitnil,omitempty" name:"FilterList"`
 
 	// <p>分页页码，从 0 开始</p>
@@ -8215,6 +8246,9 @@ type DescribeDocSummaryListRequest struct {
 
 	// <p>开关配置</p>
 	SummaryListSwitch *SummaryListSwitch `json:"SummaryListSwitch,omitnil,omitempty" name:"SummaryListSwitch"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 func (r *DescribeDocSummaryListRequest) ToJsonString() string {
@@ -8235,6 +8269,7 @@ func (r *DescribeDocSummaryListRequest) FromJsonString(s string) error {
 	delete(f, "PageSize")
 	delete(f, "Query")
 	delete(f, "SummaryListSwitch")
+	delete(f, "SpaceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDocSummaryListRequest has unknown keys!", "")
 	}
@@ -8460,6 +8495,9 @@ type DescribeLabelRequestParams struct {
 
 	// <p>关键词搜索</p>
 	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 type DescribeLabelRequest struct {
@@ -8482,6 +8520,9 @@ type DescribeLabelRequest struct {
 
 	// <p>关键词搜索</p>
 	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 func (r *DescribeLabelRequest) ToJsonString() string {
@@ -8502,6 +8543,7 @@ func (r *DescribeLabelRequest) FromJsonString(s string) error {
 	delete(f, "LastTermId")
 	delete(f, "Limit")
 	delete(f, "Query")
+	delete(f, "SpaceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLabelRequest has unknown keys!", "")
 	}
@@ -8553,6 +8595,9 @@ type DescribeLabelSummaryListRequestParams struct {
 
 	// <p>开关配置</p>
 	SummaryListSwitch *SummaryListSwitch `json:"SummaryListSwitch,omitnil,omitempty" name:"SummaryListSwitch"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 type DescribeLabelSummaryListRequest struct {
@@ -8575,6 +8620,9 @@ type DescribeLabelSummaryListRequest struct {
 
 	// <p>开关配置</p>
 	SummaryListSwitch *SummaryListSwitch `json:"SummaryListSwitch,omitnil,omitempty" name:"SummaryListSwitch"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 func (r *DescribeLabelSummaryListRequest) ToJsonString() string {
@@ -8595,6 +8643,7 @@ func (r *DescribeLabelSummaryListRequest) FromJsonString(s string) error {
 	delete(f, "PageSize")
 	delete(f, "Query")
 	delete(f, "SummaryListSwitch")
+	delete(f, "SpaceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLabelSummaryListRequest has unknown keys!", "")
 	}
@@ -9682,6 +9731,9 @@ type DescribeQARequestParams struct {
 
 	// <p>QA ID</p>
 	QaId *string `json:"QaId,omitnil,omitempty" name:"QaId"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 type DescribeQARequest struct {
@@ -9692,6 +9744,9 @@ type DescribeQARequest struct {
 
 	// <p>QA ID</p>
 	QaId *string `json:"QaId,omitnil,omitempty" name:"QaId"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 func (r *DescribeQARequest) ToJsonString() string {
@@ -9708,6 +9763,7 @@ func (r *DescribeQARequest) FromJsonString(s string) error {
 	}
 	delete(f, "KbId")
 	delete(f, "QaId")
+	delete(f, "SpaceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeQARequest has unknown keys!", "")
 	}
@@ -9771,6 +9827,9 @@ type DescribeQASummaryListRequestParams struct {
 
 	// <p>开关配置</p>
 	SummaryListSwitch *SummaryListSwitch `json:"SummaryListSwitch,omitnil,omitempty" name:"SummaryListSwitch"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 type DescribeQASummaryListRequest struct {
@@ -9793,6 +9852,9 @@ type DescribeQASummaryListRequest struct {
 
 	// <p>开关配置</p>
 	SummaryListSwitch *SummaryListSwitch `json:"SummaryListSwitch,omitnil,omitempty" name:"SummaryListSwitch"`
+
+	// <p>空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 }
 
 func (r *DescribeQASummaryListRequest) ToJsonString() string {
@@ -9813,6 +9875,7 @@ func (r *DescribeQASummaryListRequest) FromJsonString(s string) error {
 	delete(f, "PageSize")
 	delete(f, "Query")
 	delete(f, "SummaryListSwitch")
+	delete(f, "SpaceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeQASummaryListRequest has unknown keys!", "")
 	}
@@ -15434,6 +15497,9 @@ type ReleaseRecord struct {
 
 	// 发布人
 	Updater *string `json:"Updater,omitnil,omitempty" name:"Updater"`
+
+	// 对比模式(创建时固化)。枚举值: 0:老版配置对比: 读 t_release_config, 调用 DescribeReleasePreviewList, 1:结构化对比: 读结构化快照, 调用 DescribeReleaseShapePreview
+	CompareMode *int64 `json:"CompareMode,omitnil,omitempty" name:"CompareMode"`
 }
 
 // Predefined struct for user

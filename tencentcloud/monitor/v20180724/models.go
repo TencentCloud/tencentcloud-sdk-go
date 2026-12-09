@@ -3830,26 +3830,42 @@ func (r *CreateSSOAccountResponse) FromJsonString(s string) error {
 }
 
 type DataPoint struct {
-	// 实例对象维度组合
+	// <p>实例对象维度组合</p>
 	Dimensions []*Dimension `json:"Dimensions,omitnil,omitempty" name:"Dimensions"`
 
-	// 时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了
+	// <p>时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了</p>
 	Timestamps []*float64 `json:"Timestamps,omitnil,omitempty" name:"Timestamps"`
 
-	// 监控值数组，该数组和Timestamps一一对应
+	// <p>监控值数组，该数组和Timestamps一一对应</p>
 	Values []*float64 `json:"Values,omitnil,omitempty" name:"Values"`
 
-	// 监控值数组，该数组和Timestamps一一对应
+	// <p>监控值数组，该数组和Timestamps一一对应</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MaxValues []*float64 `json:"MaxValues,omitnil,omitempty" name:"MaxValues"`
 
-	// 监控值数组，该数组和Timestamps一一对应
+	// <p>监控值数组，该数组和Timestamps一一对应</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MinValues []*float64 `json:"MinValues,omitnil,omitempty" name:"MinValues"`
 
-	// 监控值数组，该数组和Timestamps一一对应
+	// <p>监控值数组，该数组和Timestamps一一对应</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AvgValues []*float64 `json:"AvgValues,omitnil,omitempty" name:"AvgValues"`
+
+	// <p>监控值数组，该数组和Timestamps一一对应</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	P50Values []*float64 `json:"P50Values,omitnil,omitempty" name:"P50Values"`
+
+	// <p>监控值数组，该数组和Timestamps一一对应</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	P90Values []*float64 `json:"P90Values,omitnil,omitempty" name:"P90Values"`
+
+	// <p>监控值数组，该数组和Timestamps一一对应</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	P95Values []*float64 `json:"P95Values,omitnil,omitempty" name:"P95Values"`
+
+	// <p>监控值数组，该数组和Timestamps一一对应</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	P99Values []*float64 `json:"P99Values,omitnil,omitempty" name:"P99Values"`
 }
 
 // Predefined struct for user
@@ -16083,6 +16099,9 @@ type PrometheusClusterAgentBasic struct {
 
 	// <p>是否开启默认预聚合规则</p>
 	OpenDefaultRecord *bool `json:"OpenDefaultRecord,omitnil,omitempty" name:"OpenDefaultRecord"`
+
+	// <p>全局采集间隔</p>
+	ScrapeInterval *string `json:"ScrapeInterval,omitnil,omitempty" name:"ScrapeInterval"`
 }
 
 type PrometheusClusterAgentPodConfig struct {

@@ -4287,33 +4287,39 @@ func (r *DescribeChangePwdTaskDetailResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeChangePwdTaskRequestParams struct {
-	// 过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名
+	// <p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 所属部门ID
+	// <p>所属部门ID</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 
-	// 分页偏移量，默认0
+	// <p>分页偏移量，默认0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页条目数量，默认20
+	// <p>每页条目数量，默认20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p>
+	ClientPublicKey *string `json:"ClientPublicKey,omitnil,omitempty" name:"ClientPublicKey"`
 }
 
 type DescribeChangePwdTaskRequest struct {
 	*tchttp.BaseRequest
 	
-	// 过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名
+	// <p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 所属部门ID
+	// <p>所属部门ID</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 
-	// 分页偏移量，默认0
+	// <p>分页偏移量，默认0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页条目数量，默认20
+	// <p>每页条目数量，默认20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p>
+	ClientPublicKey *string `json:"ClientPublicKey,omitnil,omitempty" name:"ClientPublicKey"`
 }
 
 func (r *DescribeChangePwdTaskRequest) ToJsonString() string {
@@ -4332,6 +4338,7 @@ func (r *DescribeChangePwdTaskRequest) FromJsonString(s string) error {
 	delete(f, "DepartmentId")
 	delete(f, "Offset")
 	delete(f, "Limit")
+	delete(f, "ClientPublicKey")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeChangePwdTaskRequest has unknown keys!", "")
 	}
@@ -4340,10 +4347,10 @@ func (r *DescribeChangePwdTaskRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeChangePwdTaskResponseParams struct {
-	// 任务详情
+	// <p>任务详情</p>
 	Tasks []*ChangePwdTaskInfo `json:"Tasks,omitnil,omitempty" name:"Tasks"`
 
-	// 任务总数
+	// <p>任务总数</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

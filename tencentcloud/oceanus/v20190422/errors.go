@@ -272,6 +272,9 @@ const (
 	// 作业配置超出限制。
 	LIMITEXCEEDED_JOBCONFIG = "LimitExceeded.JobConfig"
 
+	// 作业所有版本都被锁定，且作业到达版本上限
+	LIMITEXCEEDED_JOBCONFIGALLLOCKED = "LimitExceeded.JobConfigAllLocked"
+
 	// 用户作业默认告警配额达到上限
 	LIMITEXCEEDED_JOBDEFAULTMONITORLIMITEXCEEDED = "LimitExceeded.JobDefaultMonitorLimitExceeded"
 
@@ -379,6 +382,9 @@ const (
 
 	// 共享群集只允许CuMem=4。
 	RESOURCEUNAVAILABLE_REQCUMEM = "ResourceUnavailable.ReqCuMem"
+
+	// SSM secret disabled , status should be enable
+	RESOURCEUNAVAILABLE_RESOURCEDISABLED = "ResourceUnavailable.ResourceDisabled"
 
 	// cos上的程序包不存在。
 	RESOURCEUNAVAILABLE_RESOURCELOCNOTEXISTS = "ResourceUnavailable.ResourceLocNotExists"
