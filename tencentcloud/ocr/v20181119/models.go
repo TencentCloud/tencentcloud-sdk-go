@@ -4423,13 +4423,13 @@ type GeneralMachineItem struct {
 
 // Predefined struct for user
 type GenerateTextEmbeddingRequestParams struct {
-	// <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-0.6b</li><li>1：text-embedding-4b</li></ul>
+	// <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-flash</li><li>1：text-embedding</li></ul>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
 	// <p>输入文本列表。单次最多 7 条，单条不超过 2000 字符。</p>
 	Inputs []*string `json:"Inputs,omitnil,omitempty" name:"Inputs"`
 
-	// <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认为 document</p>
+	// <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认值：document</p>
 	TextType *string `json:"TextType,omitnil,omitempty" name:"TextType"`
 
 	// <p>自定义任务指令词，用于指定向量化任务。最大 2000 字符。不传时按 TextType 使用系统默认指令词。</p>
@@ -4439,13 +4439,13 @@ type GenerateTextEmbeddingRequestParams struct {
 type GenerateTextEmbeddingRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-0.6b</li><li>1：text-embedding-4b</li></ul>
+	// <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-flash</li><li>1：text-embedding</li></ul>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
 	// <p>输入文本列表。单次最多 7 条，单条不超过 2000 字符。</p>
 	Inputs []*string `json:"Inputs,omitnil,omitempty" name:"Inputs"`
 
-	// <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认为 document</p>
+	// <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认值：document</p>
 	TextType *string `json:"TextType,omitnil,omitempty" name:"TextType"`
 
 	// <p>自定义任务指令词，用于指定向量化任务。最大 2000 字符。不传时按 TextType 使用系统默认指令词。</p>
@@ -4507,7 +4507,7 @@ func (r *GenerateTextEmbeddingResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GenerateVLEmbeddingRequestParams struct {
-	// <p>选择生成向量的模型。取值：</p><ul><li>0：vl-embedding-4b</li><li>1：vl-embedding-8b</li><li>2：vl-embedding-2b</li></ul>
+	// <p>选择生成向量的模型。取值：</p><ul><li>0：vl-embedding-4b</li><li>1：vl-embedding-8b</li><li>2：vl-embedding-flash</li></ul>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
 	// <p>内容类型标识。取值：</p><ul><li>1：文本</li><li>2：图像 URL</li><li>3：视频 URL</li><li>4：图文混合</li></ul>
@@ -4529,7 +4529,7 @@ type GenerateVLEmbeddingRequestParams struct {
 type GenerateVLEmbeddingRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>选择生成向量的模型。取值：</p><ul><li>0：vl-embedding-4b</li><li>1：vl-embedding-8b</li><li>2：vl-embedding-2b</li></ul>
+	// <p>选择生成向量的模型。取值：</p><ul><li>0：vl-embedding-4b</li><li>1：vl-embedding-8b</li><li>2：vl-embedding-flash</li></ul>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
 	// <p>内容类型标识。取值：</p><ul><li>1：文本</li><li>2：图像 URL</li><li>3：视频 URL</li><li>4：图文混合</li></ul>

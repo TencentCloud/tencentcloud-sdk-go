@@ -211,6 +211,7 @@ import (
 	mrsv20200910 "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/mrs/v20200910"
 	msv20180408 "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/ms/v20180408"
 	mspv20180319 "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/msp/v20180319"
+	nexav20260713 "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/nexa/v20260713"
 	nlpv20190408 "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/nlp/v20190408"
 	nppv20190823 "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/npp/v20190823"
 	oceanusv20190422 "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/oceanus/v20190422"
@@ -2803,6 +2804,19 @@ func TestMspv20180319Import(t *testing.T) {
         profile.NewClientProfile())
     if err != nil || client == nil {
         t.Errorf("fail to init msp_v20180319 client: %v", err)
+    }
+}
+
+func TestNexav20260713Import(t *testing.T) {
+    credential := common.NewCredential(
+        os.Getenv("TENCENTCLOUD_SECRET_ID"),
+        os.Getenv("TENCENTCLOUD_SECRET_KEY"))
+    client, err := nexav20260713.NewClient(
+        credential,
+        regions.Guangzhou,
+        profile.NewClientProfile())
+    if err != nil || client == nil {
+        t.Errorf("fail to init nexa_v20260713 client: %v", err)
     }
 }
 

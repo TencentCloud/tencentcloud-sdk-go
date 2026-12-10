@@ -652,6 +652,59 @@ type ClientToken struct {
 	Token *string `json:"Token,omitnil,omitempty" name:"Token"`
 }
 
+type ClusterInfo struct {
+	// <p>集群ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>集群名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>子网所在的可用区</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>集群类型, 可填goosefs</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>集群状态 ACTIVE(运行中), CREATING(创建中), DESTROYING(销毁中), FAIL(创建失败),Expanding(扩容中)</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>vpc ID</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>子网ID</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>创建时间</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>更新属性时间</p>
+	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
+
+	// <p>Tag数组</p>
+	Tag []*Tag `json:"Tag,omitnil,omitempty" name:"Tag"`
+
+	// <p>集群版本号</p>
+	SoftVersion *string `json:"SoftVersion,omitnil,omitempty" name:"SoftVersion"`
+
+	// <p>集群部署模式</p>
+	ClusterDeployType *string `json:"ClusterDeployType,omitnil,omitempty" name:"ClusterDeployType"`
+
+	// <p>集群容量，master 托管模式时=纳管 worker 容量</p>
+	DataCapacity *int64 `json:"DataCapacity,omitnil,omitempty" name:"DataCapacity"`
+
+	// <p>master 节点数量</p>
+	MasterNodeCount *int64 `json:"MasterNodeCount,omitnil,omitempty" name:"MasterNodeCount"`
+
+	// <p>worker 节点数量</p>
+	WorkerNodeCount *int64 `json:"WorkerNodeCount,omitnil,omitempty" name:"WorkerNodeCount"`
+
+	// <p>client 节点数</p>
+	ClientNodeCount *int64 `json:"ClientNodeCount,omitnil,omitempty" name:"ClientNodeCount"`
+
+	// <p>拥有者Uin</p>
+	OwnerUin *uint64 `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+}
+
 type ClusterMountAttr struct {
 	// 挂载的文件系统Id
 	StorageFileSystemId *string `json:"StorageFileSystemId,omitnil,omitempty" name:"StorageFileSystemId"`
@@ -3141,6 +3194,73 @@ type LinuxNodeAttribute struct {
 
 	// 自定义挂载点
 	MountPoint *string `json:"MountPoint,omitnil,omitempty" name:"MountPoint"`
+}
+
+// Predefined struct for user
+type ListClustersRequestParams struct {
+	// 偏移量
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 每页的数量
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type ListClustersRequest struct {
+	*tchttp.BaseRequest
+	
+	// 偏移量
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 每页的数量
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *ListClustersRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ListClustersRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ListClustersRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ListClustersResponseParams struct {
+	// 总共的文件系统数量
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 集群基本字段列表
+	ClusterInfoList []*ClusterInfo `json:"ClusterInfoList,omitnil,omitempty" name:"ClusterInfoList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ListClustersResponse struct {
+	*tchttp.BaseResponse
+	Response *ListClustersResponseParams `json:"Response"`
+}
+
+func (r *ListClustersResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ListClustersResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user

@@ -31,84 +31,110 @@ type ChargePrepaidConfig struct {
 
 // Predefined struct for user
 type CreateEtcdInstanceRequestParams struct {
-	// etcd实例名称
+	// <p>etcd实例名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// etcd所属vpc
+	// <p>etcd所属vpc</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// etcd对外提供访问ip地址所在子网
+	// <p>etcd对外提供访问ip地址所在子网</p>
 	ServiceSubnetId *string `json:"ServiceSubnetId,omitnil,omitempty" name:"ServiceSubnetId"`
 
-	// etcd部署子网
+	// <p>etcd部署子网</p>
 	SubnetIds []*string `json:"SubnetIds,omitnil,omitempty" name:"SubnetIds"`
 
-	// etcd版本
+	// <p>etcd版本</p>
 	EtcdVersion *string `json:"EtcdVersion,omitnil,omitempty" name:"EtcdVersion"`
 
-	// etcd节点个数，可选范围: 1, 3, 5, 7, 9
+	// <p>etcd节点个数，可选范围: 1, 3, 5</p>
 	Size *uint64 `json:"Size,omitnil,omitempty" name:"Size"`
 
-	// etcd集群描述信息
+	// <p>etcd集群描述信息</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 高级设置
+	// <p>节点cpu</p>
+	Cpu *uint64 `json:"Cpu,omitnil,omitempty" name:"Cpu"`
+
+	// <p>节点内存</p>
+	Mem *uint64 `json:"Mem,omitnil,omitempty" name:"Mem"`
+
+	// <p>节点存储类型</p>
+	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>高级设置</p>
 	AdvancedSettings *EtcdAdvancedSettings `json:"AdvancedSettings,omitnil,omitempty" name:"AdvancedSettings"`
 
-	// 付费类型：
-	// PREPAID 预付费
-	// POSTPAID_BY_HOUR 后付费按小时付费
+	// <p>实例绑定安全组列表</p>
+	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
+
+	// <p>腾讯云标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p>
 	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
 
-	// 预付费相关配置
+	// <p>预付费相关配置</p>
 	ChargePrepaid *ChargePrepaidConfig `json:"ChargePrepaid,omitnil,omitempty" name:"ChargePrepaid"`
 
-	// 存储大小GB
+	// <p>存储大小GB</p>
 	DiskSize *uint64 `json:"DiskSize,omitnil,omitempty" name:"DiskSize"`
 
-	// 删除保护，true 删除保护开启；false删除保护关闭
+	// <p>删除保护，true 删除保护开启；false删除保护关闭</p>
 	DeletionProtection *bool `json:"DeletionProtection,omitnil,omitempty" name:"DeletionProtection"`
 }
 
 type CreateEtcdInstanceRequest struct {
 	*tchttp.BaseRequest
 	
-	// etcd实例名称
+	// <p>etcd实例名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// etcd所属vpc
+	// <p>etcd所属vpc</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// etcd对外提供访问ip地址所在子网
+	// <p>etcd对外提供访问ip地址所在子网</p>
 	ServiceSubnetId *string `json:"ServiceSubnetId,omitnil,omitempty" name:"ServiceSubnetId"`
 
-	// etcd部署子网
+	// <p>etcd部署子网</p>
 	SubnetIds []*string `json:"SubnetIds,omitnil,omitempty" name:"SubnetIds"`
 
-	// etcd版本
+	// <p>etcd版本</p>
 	EtcdVersion *string `json:"EtcdVersion,omitnil,omitempty" name:"EtcdVersion"`
 
-	// etcd节点个数，可选范围: 1, 3, 5, 7, 9
+	// <p>etcd节点个数，可选范围: 1, 3, 5</p>
 	Size *uint64 `json:"Size,omitnil,omitempty" name:"Size"`
 
-	// etcd集群描述信息
+	// <p>etcd集群描述信息</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 高级设置
+	// <p>节点cpu</p>
+	Cpu *uint64 `json:"Cpu,omitnil,omitempty" name:"Cpu"`
+
+	// <p>节点内存</p>
+	Mem *uint64 `json:"Mem,omitnil,omitempty" name:"Mem"`
+
+	// <p>节点存储类型</p>
+	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>高级设置</p>
 	AdvancedSettings *EtcdAdvancedSettings `json:"AdvancedSettings,omitnil,omitempty" name:"AdvancedSettings"`
 
-	// 付费类型：
-	// PREPAID 预付费
-	// POSTPAID_BY_HOUR 后付费按小时付费
+	// <p>实例绑定安全组列表</p>
+	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
+
+	// <p>腾讯云标签</p>
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p>
 	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
 
-	// 预付费相关配置
+	// <p>预付费相关配置</p>
 	ChargePrepaid *ChargePrepaidConfig `json:"ChargePrepaid,omitnil,omitempty" name:"ChargePrepaid"`
 
-	// 存储大小GB
+	// <p>存储大小GB</p>
 	DiskSize *uint64 `json:"DiskSize,omitnil,omitempty" name:"DiskSize"`
 
-	// 删除保护，true 删除保护开启；false删除保护关闭
+	// <p>删除保护，true 删除保护开启；false删除保护关闭</p>
 	DeletionProtection *bool `json:"DeletionProtection,omitnil,omitempty" name:"DeletionProtection"`
 }
 
@@ -131,7 +157,12 @@ func (r *CreateEtcdInstanceRequest) FromJsonString(s string) error {
 	delete(f, "EtcdVersion")
 	delete(f, "Size")
 	delete(f, "Description")
+	delete(f, "Cpu")
+	delete(f, "Mem")
+	delete(f, "StorageType")
 	delete(f, "AdvancedSettings")
+	delete(f, "SecurityGroupIds")
+	delete(f, "Tags")
 	delete(f, "ChargeType")
 	delete(f, "ChargePrepaid")
 	delete(f, "DiskSize")
@@ -144,7 +175,7 @@ func (r *CreateEtcdInstanceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateEtcdInstanceResponseParams struct {
-	// 创建etcd实例的Id
+	// <p>创建etcd实例的Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1597,6 +1628,14 @@ func (r *ResizeEtcdInstanceResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *ResizeEtcdInstanceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type Tag struct {
+	// 标签键
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 标签值
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
 type TaskStepInfo struct {

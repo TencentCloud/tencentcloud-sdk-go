@@ -94,6 +94,9 @@ type AddModelRewriteRequestParams struct {
 
 	// <p>目标模型名（重写规则的 value）。</p><p>长度 1-255 字符；必须是已关联到该模型路由实例的模型（含 IntentRouter/* 也需先通过 AssociateModels 关联）。</p><p>不允许使用 <code>default</code>；不允许与 SourceModel 相同（大小写不敏感）。</p><p>特殊值 __reject__：仅 SourceModel=default 时可用，表示未指定模型的请求（未传、为空或 ModelRouter/auto）不走 L1 路由，直接拒绝（HTTP 400）。</p>
 	TargetModel *string `json:"TargetModel,omitnil,omitempty" name:"TargetModel"`
+
+	// <p>模型输出模态。不填写时默认为 chat。</p>
+	Capability *string `json:"Capability,omitnil,omitempty" name:"Capability"`
 }
 
 type AddModelRewriteRequest struct {
@@ -107,6 +110,9 @@ type AddModelRewriteRequest struct {
 
 	// <p>目标模型名（重写规则的 value）。</p><p>长度 1-255 字符；必须是已关联到该模型路由实例的模型（含 IntentRouter/* 也需先通过 AssociateModels 关联）。</p><p>不允许使用 <code>default</code>；不允许与 SourceModel 相同（大小写不敏感）。</p><p>特殊值 __reject__：仅 SourceModel=default 时可用，表示未指定模型的请求（未传、为空或 ModelRouter/auto）不走 L1 路由，直接拒绝（HTTP 400）。</p>
 	TargetModel *string `json:"TargetModel,omitnil,omitempty" name:"TargetModel"`
+
+	// <p>模型输出模态。不填写时默认为 chat。</p>
+	Capability *string `json:"Capability,omitnil,omitempty" name:"Capability"`
 }
 
 func (r *AddModelRewriteRequest) ToJsonString() string {
@@ -124,6 +130,7 @@ func (r *AddModelRewriteRequest) FromJsonString(s string) error {
 	delete(f, "ModelRouterId")
 	delete(f, "SourceModel")
 	delete(f, "TargetModel")
+	delete(f, "Capability")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddModelRewriteRequest has unknown keys!", "")
 	}
@@ -3187,7 +3194,7 @@ type CreateModelRouterRequestParams struct {
 	// <p>可选的 Realtime 路由配置，提供此参数时预置 realtime 能力的路由策略。</p><p>支持 SimpleShuffle、LeastBusy、CostBasedRouting；省略配置子字段时默认 RoutingStrategy=SimpleShuffle、NumRetries=2。配置及子字段不接受 null。</p>
 	RealtimeConfig *RealtimeConfig `json:"RealtimeConfig,omitnil,omitempty" name:"RealtimeConfig"`
 
-	// <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+	// <p>推理时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
 	InferenceTimeoutSeconds *int64 `json:"InferenceTimeoutSeconds,omitnil,omitempty" name:"InferenceTimeoutSeconds"`
 }
 
@@ -3263,7 +3270,7 @@ type CreateModelRouterRequest struct {
 	// <p>可选的 Realtime 路由配置，提供此参数时预置 realtime 能力的路由策略。</p><p>支持 SimpleShuffle、LeastBusy、CostBasedRouting；省略配置子字段时默认 RoutingStrategy=SimpleShuffle、NumRetries=2。配置及子字段不接受 null。</p>
 	RealtimeConfig *RealtimeConfig `json:"RealtimeConfig,omitnil,omitempty" name:"RealtimeConfig"`
 
-	// <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+	// <p>推理时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
 	InferenceTimeoutSeconds *int64 `json:"InferenceTimeoutSeconds,omitnil,omitempty" name:"InferenceTimeoutSeconds"`
 }
 
@@ -7819,6 +7826,9 @@ type DescribeModelRewriteRequestParams struct {
 
 	// <p>选填，按源模型名精确过滤（大小写敏感）。</p><p>长度 1-255 字符；不传则返回该实例的全部重写规则；命中至多 1 条；未命中返回空列表（不报错）。</p>
 	SourceModel *string `json:"SourceModel,omitnil,omitempty" name:"SourceModel"`
+
+	// <p>模型输出模态。不填写时默认为 chat。</p>
+	Capability *string `json:"Capability,omitnil,omitempty" name:"Capability"`
 }
 
 type DescribeModelRewriteRequest struct {
@@ -7829,6 +7839,9 @@ type DescribeModelRewriteRequest struct {
 
 	// <p>选填，按源模型名精确过滤（大小写敏感）。</p><p>长度 1-255 字符；不传则返回该实例的全部重写规则；命中至多 1 条；未命中返回空列表（不报错）。</p>
 	SourceModel *string `json:"SourceModel,omitnil,omitempty" name:"SourceModel"`
+
+	// <p>模型输出模态。不填写时默认为 chat。</p>
+	Capability *string `json:"Capability,omitnil,omitempty" name:"Capability"`
 }
 
 func (r *DescribeModelRewriteRequest) ToJsonString() string {
@@ -7845,6 +7858,7 @@ func (r *DescribeModelRewriteRequest) FromJsonString(s string) error {
 	}
 	delete(f, "ModelRouterId")
 	delete(f, "SourceModel")
+	delete(f, "Capability")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeModelRewriteRequest has unknown keys!", "")
 	}
@@ -13619,7 +13633,7 @@ type ModifyModelRouterAttributesRequestParams struct {
 	// <p>QoS配置</p>
 	QoSConfig *QoSConfig `json:"QoSConfig,omitnil,omitempty" name:"QoSConfig"`
 
-	// <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+	// <p>修改推理时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
 	InferenceTimeoutSeconds *int64 `json:"InferenceTimeoutSeconds,omitnil,omitempty" name:"InferenceTimeoutSeconds"`
 }
 
@@ -13677,7 +13691,7 @@ type ModifyModelRouterAttributesRequest struct {
 	// <p>QoS配置</p>
 	QoSConfig *QoSConfig `json:"QoSConfig,omitnil,omitempty" name:"QoSConfig"`
 
-	// <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+	// <p>修改推理时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
 	InferenceTimeoutSeconds *int64 `json:"InferenceTimeoutSeconds,omitnil,omitempty" name:"InferenceTimeoutSeconds"`
 }
 
@@ -15342,6 +15356,9 @@ type RemoveModelRewriteRequestParams struct {
 
 	// <p>要删除的源模型名（重写规则的 key）。</p><p>长度 1-255 字符；支持特殊值 <code>default</code> 表示删除兜底规则。</p><p>当指定的 SourceModel 当前不存在重写规则时，请求幂等成功。</p>
 	SourceModel *string `json:"SourceModel,omitnil,omitempty" name:"SourceModel"`
+
+	// <p>模型输出模态。不填写时默认为 chat。</p>
+	Capability *string `json:"Capability,omitnil,omitempty" name:"Capability"`
 }
 
 type RemoveModelRewriteRequest struct {
@@ -15352,6 +15369,9 @@ type RemoveModelRewriteRequest struct {
 
 	// <p>要删除的源模型名（重写规则的 key）。</p><p>长度 1-255 字符；支持特殊值 <code>default</code> 表示删除兜底规则。</p><p>当指定的 SourceModel 当前不存在重写规则时，请求幂等成功。</p>
 	SourceModel *string `json:"SourceModel,omitnil,omitempty" name:"SourceModel"`
+
+	// <p>模型输出模态。不填写时默认为 chat。</p>
+	Capability *string `json:"Capability,omitnil,omitempty" name:"Capability"`
 }
 
 func (r *RemoveModelRewriteRequest) ToJsonString() string {
@@ -15368,6 +15388,7 @@ func (r *RemoveModelRewriteRequest) FromJsonString(s string) error {
 	}
 	delete(f, "ModelRouterId")
 	delete(f, "SourceModel")
+	delete(f, "Capability")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RemoveModelRewriteRequest has unknown keys!", "")
 	}
@@ -15563,6 +15584,9 @@ type RewriteItem struct {
 
 	// <p>目标模型名（重写规则的 value）。</p>
 	TargetModel *string `json:"TargetModel,omitnil,omitempty" name:"TargetModel"`
+
+	// <p>模型输出模态。</p>
+	Capability *string `json:"Capability,omitnil,omitempty" name:"Capability"`
 }
 
 type RewriteLocationMap struct {

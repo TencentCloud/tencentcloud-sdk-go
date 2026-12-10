@@ -2447,6 +2447,64 @@ func (c *Client) ExpandCapacityWithContext(ctx context.Context, request *ExpandC
     return
 }
 
+func NewListClustersRequest() (request *ListClustersRequest) {
+    request = &ListClustersRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("goosefs", APIVersion, "ListClusters")
+    
+    
+    return
+}
+
+func NewListClustersResponse() (response *ListClustersResponse) {
+    response = &ListClustersResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ListClusters
+// 列出所有 GooseFS 集群
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REGIONERROR = "RegionError"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ListClusters(request *ListClustersRequest) (response *ListClustersResponse, err error) {
+    return c.ListClustersWithContext(context.Background(), request)
+}
+
+// ListClusters
+// 列出所有 GooseFS 集群
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REGIONERROR = "RegionError"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ListClustersWithContext(ctx context.Context, request *ListClustersRequest) (response *ListClustersResponse, err error) {
+    if request == nil {
+        request = NewListClustersRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "goosefs", APIVersion, "ListClusters")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ListClusters require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewListClustersResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewListLoadTasksRequest() (request *ListLoadTasksRequest) {
     request = &ListLoadTasksRequest{
         BaseRequest: &tchttp.BaseRequest{},

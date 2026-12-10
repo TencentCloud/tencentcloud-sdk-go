@@ -1,6 +1,21 @@
-# Release v1.3.230
+# Release v1.3.231
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
+
+### 第 48 次发布
+
+发布时间：2026-12-11 01:03:43
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [ConsumptionDetail](https://cloud.tencent.com/document/api/1759/132545#ConsumptionDetail)
+
+	* 新增成员：SpaceId, ResourceId
+
 
 ### 第 47 次发布
 
@@ -257,6 +272,28 @@
 
 ## Agent 沙箱服务(ags) 版本：2025-09-20
 
+### 第 45 次发布
+
+发布时间：2026-12-11 01:05:12
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [UpdateSandboxTool](https://cloud.tencent.com/document/api/1814/124809)
+
+	* 新增入参：LogConfiguration
+
+
+修改数据结构：
+
+* [PreCacheImage](https://cloud.tencent.com/document/api/1814/124823#PreCacheImage)
+
+	* 新增成员：IdleTTL, ExpireTime, PreCacheImageRepositoryId
+
+
 ### 第 44 次发布
 
 发布时间：2026-12-10 01:04:53
@@ -401,6 +438,29 @@
 
 
 
+## 音频内容安全(ams) 版本：2020-12-29
+
+### 第 21 次发布
+
+发布时间：2026-12-11 01:06:40
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [AudioResult](https://cloud.tencent.com/document/api/1219/53259#AudioResult)
+
+	* 新增成员：HitSnippetInfos
+
+
+
+
+## 音频内容安全(ams) 版本：2020-06-08
+
+
+
 ## T-Sec-DDoS防护(Anti-DDoS)(antiddos) 版本：2025-09-03
 
 ### 第 2 次发布
@@ -542,6 +602,21 @@
 
 
 ## 应用性能监控(apm) 版本：2021-06-22
+
+### 第 76 次发布
+
+发布时间：2026-12-11 01:08:55
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ModifyApmAssociation](https://cloud.tencent.com/document/api/1463/125076)
+
+	* 新增入参：PeerRegion
+
 
 ### 第 75 次发布
 
@@ -889,6 +964,29 @@
 
 
 
+## 云原生etcd(cetcd) 版本：2022-03-25
+
+### 第 2 次发布
+
+发布时间：2026-12-11 01:19:16
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateEtcdInstance](https://cloud.tencent.com/document/api/1577/128924)
+
+	* 新增入参：Cpu, Mem, StorageType, SecurityGroupIds, Tags
+
+
+新增数据结构：
+
+* [Tag](https://cloud.tencent.com/document/api/1577/128925#Tag)
+
+
+
 ## 文件存储(cfs) 版本：2019-07-19
 
 ### 第 62 次发布
@@ -956,7 +1054,64 @@
 
 
 
+## 云托付物理服务器(chc) 版本：2023-04-18
+
+### 第 13 次发布
+
+发布时间：2026-12-11 01:21:35
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [ContactCollectInfo](https://cloud.tencent.com/document/api/1448/117193#ContactCollectInfo)
+
+	* 新增成员：Id, CreateTime
+
+* [Personnel](https://cloud.tencent.com/document/api/1448/117193#Personnel)
+
+	* 新增成员：Id, CreateTime
+
+* [PersonnelVisitCar](https://cloud.tencent.com/document/api/1448/117193#PersonnelVisitCar)
+
+	* 新增成员：Id, CreateTime
+
+
+
+
 ## 负载均衡(clb) 版本：2018-03-17
+
+### 第 183 次发布
+
+发布时间：2026-12-11 01:23:18
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [AddModelRewrite](https://cloud.tencent.com/document/api/214/133639)
+
+	* 新增入参：Capability
+
+* [DescribeModelRewrite](https://cloud.tencent.com/document/api/214/133634)
+
+	* 新增入参：Capability
+
+* [RemoveModelRewrite](https://cloud.tencent.com/document/api/214/133632)
+
+	* 新增入参：Capability
+
+
+修改数据结构：
+
+* [RewriteItem](https://cloud.tencent.com/document/api/214/30694#RewriteItem)
+
+	* 新增成员：Capability
+
 
 ### 第 182 次发布
 
@@ -1506,6 +1661,19 @@
 
 ## 云安全中心(csip) 版本：2022-11-21
 
+### 第 125 次发布
+
+发布时间：2026-12-11 01:29:07
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeLogAnalysisAccessConfig](https://cloud.tencent.com/document/api/664/142211)
+* [ModifyLogAnalysisStoreRegion](https://cloud.tencent.com/document/api/664/142210)
+
 ### 第 124 次发布
 
 发布时间：2026-12-09 01:29:49
@@ -1814,6 +1982,55 @@
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
 
+### 第 25 次发布
+
+发布时间：2026-12-11 01:43:26
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ListTags](https://cloud.tencent.com/document/api/1835/141497)
+
+	* 新增入参：Keyword
+
+
+### 第 24 次发布
+
+发布时间：2026-12-10 17:14:42
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DeleteCompute](https://cloud.tencent.com/document/api/1835/141478)
+
+	* <font color="#dd0000">**删除入参**：</font>ResourceId
+
+* [StartCompute](https://cloud.tencent.com/document/api/1835/139018)
+
+	* <font color="#dd0000">**删除入参**：</font>ResourceId
+
+* [StopCompute](https://cloud.tencent.com/document/api/1835/139017)
+
+	* <font color="#dd0000">**删除入参**：</font>ResourceId
+
+
+修改数据结构：
+
+* [AnalysisSpaceListItem](https://cloud.tencent.com/document/api/1835/138006#AnalysisSpaceListItem)
+
+	* 新增成员：KbId
+
+* [GetQueryRunRsp](https://cloud.tencent.com/document/api/1835/138006#GetQueryRunRsp)
+
+	* 新增成员：DashboardConf
+
+
 ### 第 23 次发布
 
 发布时间：2026-12-08 02:22:20
@@ -2070,6 +2287,25 @@
 
 
 ## 数据湖计算 DLC(dlc) 版本：2021-01-25
+
+### 第 193 次发布
+
+发布时间：2026-12-11 01:47:27
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateInferenceService](https://cloud.tencent.com/document/api/1342/135625)
+
+	* 新增入参：AutoCreateApiKey
+
+* [ListApiKeys](https://cloud.tencent.com/document/api/1342/137420)
+
+	* 新增入参：ServiceId
+
 
 ### 第 192 次发布
 
@@ -2484,6 +2720,21 @@
 
 ## 腾讯电子签（基础版）(essbasic) 版本：2021-05-26
 
+### 第 281 次发布
+
+发布时间：2026-12-11 01:58:12
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ChannelCreateBatchQuickSignUrl](https://cloud.tencent.com/document/api/1420/101059)
+
+	* 新增入参：JumpToDetail
+
+
 ### 第 280 次发布
 
 发布时间：2026-12-09 02:12:12
@@ -2542,6 +2793,26 @@
 
 	* 新增成员：AccelerateRegionName
 
+
+
+
+## 数据加速器 GooseFS(goosefs) 版本：2022-05-19
+
+### 第 27 次发布
+
+发布时间：2026-12-11 02:01:24
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [ListClusters](https://cloud.tencent.com/document/api/1424/142212)
+
+新增数据结构：
+
+* [ClusterInfo](https://cloud.tencent.com/document/api/1424/95076#ClusterInfo)
 
 
 
@@ -3289,6 +3560,54 @@
 
 	* 新增成员：ResourceItems
 
+
+
+
+## TDSQL Nexa(nexa) 版本：2026-07-13
+
+### 第 1 次发布
+
+发布时间：2026-12-10 14:27:14
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateInstanceAccount](https://cloud.tencent.com/document/api/1845/142161)
+* [CreateInstances](https://cloud.tencent.com/document/api/1845/142169)
+* [DescribeInstanceAccounts](https://cloud.tencent.com/document/api/1845/142160)
+* [DescribeInstanceConnection](https://cloud.tencent.com/document/api/1845/142176)
+* [DescribeInstanceDetail](https://cloud.tencent.com/document/api/1845/142175)
+* [DescribeInstanceEngines](https://cloud.tencent.com/document/api/1845/142166)
+* [DescribeInstanceNTS](https://cloud.tencent.com/document/api/1845/142165)
+* [DescribeInstances](https://cloud.tencent.com/document/api/1845/142168)
+* [DescribeSaleInfo](https://cloud.tencent.com/document/api/1845/142179)
+* [DescribeSpecs](https://cloud.tencent.com/document/api/1845/142178)
+* [DescribeVersions](https://cloud.tencent.com/document/api/1845/142174)
+* [DescribeWideTableEngine](https://cloud.tencent.com/document/api/1845/142163)
+* [DestroyInstances](https://cloud.tencent.com/document/api/1845/142173)
+* [IsolateInstances](https://cloud.tencent.com/document/api/1845/142172)
+* [ModifyInstanceAccountPassword](https://cloud.tencent.com/document/api/1845/142159)
+* [ReleaseIsolatedInstances](https://cloud.tencent.com/document/api/1845/142171)
+
+新增数据结构：
+
+* [AccountInfo](https://cloud.tencent.com/document/api/1845/142180#AccountInfo)
+* [AiEngineSpec](https://cloud.tencent.com/document/api/1845/142180#AiEngineSpec)
+* [AnalysisSpec](https://cloud.tencent.com/document/api/1845/142180#AnalysisSpec)
+* [ConnectionEndpoint](https://cloud.tencent.com/document/api/1845/142180#ConnectionEndpoint)
+* [EngineConfig](https://cloud.tencent.com/document/api/1845/142180#EngineConfig)
+* [InstanceListItem](https://cloud.tencent.com/document/api/1845/142180#InstanceListItem)
+* [NTSSpec](https://cloud.tencent.com/document/api/1845/142180#NTSSpec)
+* [SaleRegionInfo](https://cloud.tencent.com/document/api/1845/142180#SaleRegionInfo)
+* [SaleZoneInfo](https://cloud.tencent.com/document/api/1845/142180#SaleZoneInfo)
+* [SearchSpec](https://cloud.tencent.com/document/api/1845/142180#SearchSpec)
+* [SpecItem](https://cloud.tencent.com/document/api/1845/142180#SpecItem)
+* [VersionInfo](https://cloud.tencent.com/document/api/1845/142180#VersionInfo)
+* [WideTableNodeInfo](https://cloud.tencent.com/document/api/1845/142180#WideTableNodeInfo)
+* [WideTableSpec](https://cloud.tencent.com/document/api/1845/142180#WideTableSpec)
 
 
 
@@ -5471,6 +5790,54 @@
 
 
 ## WorkBuddy Enterprise(workbuddyenterprise) 版本：2026-07-09
+
+### 第 13 次发布
+
+发布时间：2026-12-11 03:55:34
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateAgentMemoryEdit](https://cloud.tencent.com/document/api/1831/142222)
+* [CreateAgentMemoryEvolutionReview](https://cloud.tencent.com/document/api/1831/142221)
+* [CreateAgentMemoryImport](https://cloud.tencent.com/document/api/1831/142220)
+* [DescribeAgentMemoryEvolution](https://cloud.tencent.com/document/api/1831/142219)
+* [DescribeAgentMemoryEvolutionList](https://cloud.tencent.com/document/api/1831/142218)
+* [DescribeAgentMemorySummary](https://cloud.tencent.com/document/api/1831/142217)
+* [DescribeMemoryEvolutionReviewList](https://cloud.tencent.com/document/api/1831/142216)
+* [ModifyAgentMemoryEvolutionChange](https://cloud.tencent.com/document/api/1831/142215)
+* [UploadSessionAttachment](https://cloud.tencent.com/document/api/1831/142213)
+
+新增数据结构：
+
+* [MemberRef](https://cloud.tencent.com/document/api/1831/138580#MemberRef)
+* [MemoryConflictDecision](https://cloud.tencent.com/document/api/1831/138580#MemoryConflictDecision)
+* [MemoryEditStatus](https://cloud.tencent.com/document/api/1831/138580#MemoryEditStatus)
+* [MemoryEvolution](https://cloud.tencent.com/document/api/1831/138580#MemoryEvolution)
+* [MemoryEvolutionChange](https://cloud.tencent.com/document/api/1831/138580#MemoryEvolutionChange)
+* [MemoryEvolutionConflict](https://cloud.tencent.com/document/api/1831/138580#MemoryEvolutionConflict)
+* [MemoryEvolutionReview](https://cloud.tencent.com/document/api/1831/138580#MemoryEvolutionReview)
+* [MemoryEvolutionSide](https://cloud.tencent.com/document/api/1831/138580#MemoryEvolutionSide)
+* [MemoryEvolutionSource](https://cloud.tencent.com/document/api/1831/138580#MemoryEvolutionSource)
+* [MemoryEvolutionTodo](https://cloud.tencent.com/document/api/1831/138580#MemoryEvolutionTodo)
+* [MemoryImportStatus](https://cloud.tencent.com/document/api/1831/138580#MemoryImportStatus)
+* [MemoryScopeSummary](https://cloud.tencent.com/document/api/1831/138580#MemoryScopeSummary)
+* [MessageEventContentBlock](https://cloud.tencent.com/document/api/1831/138580#MessageEventContentBlock)
+* [UploadHeader](https://cloud.tencent.com/document/api/1831/138580#UploadHeader)
+
+修改数据结构：
+
+* [AgentVersionItem](https://cloud.tencent.com/document/api/1831/138580#AgentVersionItem)
+
+	* 新增成员：Description
+
+* [MessageEventMessage](https://cloud.tencent.com/document/api/1831/138580#MessageEventMessage)
+
+	* 新增成员：ContentBlockSet
+
 
 ### 第 12 次发布
 

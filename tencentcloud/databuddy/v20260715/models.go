@@ -365,7 +365,7 @@ type AnalysisSpaceListItem struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// 健康度汇总（2026-11），用于列表页健康状态标签。
+	// <p>健康度汇总（2026-11），用于列表页健康状态标签。</p>
 	Health *AnalysisAgentHealth `json:"Health,omitnil,omitempty" name:"Health"`
 
 	// <p>数据资产准备状态：READY / PREPARING / FAILED；PREPARING 时前端应禁用对话等入口</p>
@@ -373,6 +373,10 @@ type AnalysisSpaceListItem struct {
 
 	// <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
 	PrepareError *string `json:"PrepareError,omitnil,omitempty" name:"PrepareError"`
+
+	// <p>分析智能体绑定知识库id</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	KbId *string `json:"KbId,omitnil,omitempty" name:"KbId"`
 }
 
 type AnalysisSpacePermissionInfo struct {
@@ -3054,9 +3058,6 @@ type DeleteComputeRequestParams struct {
 	// 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
 
-	// [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
-
 	// 是否强制删除
 	ForceDelete *bool `json:"ForceDelete,omitnil,omitempty" name:"ForceDelete"`
 }
@@ -3069,9 +3070,6 @@ type DeleteComputeRequest struct {
 
 	// 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
-
-	// [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
 	// 是否强制删除
 	ForceDelete *bool `json:"ForceDelete,omitnil,omitempty" name:"ForceDelete"`
@@ -3091,7 +3089,6 @@ func (r *DeleteComputeRequest) FromJsonString(s string) error {
 	}
 	delete(f, "WorkspaceId")
 	delete(f, "ComputeResourceId")
-	delete(f, "ResourceId")
 	delete(f, "ForceDelete")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteComputeRequest has unknown keys!", "")
@@ -6203,29 +6200,34 @@ func (r *GetQueryRunResponse) FromJsonString(s string) error {
 }
 
 type GetQueryRunRsp struct {
-	// 执行内容
+	// <p>执行内容</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 
-	// 执行耗时(毫秒)
+	// <p>执行耗时(毫秒)</p>
 	CostTime *string `json:"CostTime,omitnil,omitempty" name:"CostTime"`
 
-	// 执行开始时间
+	// <p>执行开始时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// Dashboard 配置
+	// <p>Dashboard 配置</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
 	DashBoardConf *string `json:"DashBoardConf,omitnil,omitempty" name:"DashBoardConf"`
 
-	// 结果数据
+	// <p>结果数据</p>
 	Data *string `json:"Data,omitnil,omitempty" name:"Data"`
 
-	// 结果文件路径
+	// <p>结果文件路径</p>
 	ResultFilePath *string `json:"ResultFilePath,omitnil,omitempty" name:"ResultFilePath"`
 
-	// 结果字段列表
+	// <p>结果字段列表</p>
 	ResultSchema []*QueryResultColumn `json:"ResultSchema,omitnil,omitempty" name:"ResultSchema"`
 
-	// 结果总行数
+	// <p>结果总行数</p>
 	TotalCount *string `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>Dashboard 配置</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DashboardConf *string `json:"DashboardConf,omitnil,omitempty" name:"DashboardConf"`
 }
 
 // Predefined struct for user
@@ -10411,7 +10413,7 @@ type ListTagsRequestParams struct {
 	// <p>工作空间ID（必填）</p>
 	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
 
-	// <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+	// <p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
 	TagIds []*string `json:"TagIds,omitnil,omitempty" name:"TagIds"`
 
 	// <p>标签名称列表（可选，精确查询，多个名称用数组传入；KeyWord 优先级更高）</p>
@@ -10423,7 +10425,7 @@ type ListTagsRequestParams struct {
 	// <p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
 	Types []*int64 `json:"Types,omitnil,omitempty" name:"Types"`
 
-	// <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+	// <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
 	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
 
 	// <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
@@ -10446,6 +10448,9 @@ type ListTagsRequestParams struct {
 
 	// <p>每页返回数量（可选），默认10，最小10，最大200</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 }
 
 type ListTagsRequest struct {
@@ -10454,7 +10459,7 @@ type ListTagsRequest struct {
 	// <p>工作空间ID（必填）</p>
 	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
 
-	// <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+	// <p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
 	TagIds []*string `json:"TagIds,omitnil,omitempty" name:"TagIds"`
 
 	// <p>标签名称列表（可选，精确查询，多个名称用数组传入；KeyWord 优先级更高）</p>
@@ -10466,7 +10471,7 @@ type ListTagsRequest struct {
 	// <p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
 	Types []*int64 `json:"Types,omitnil,omitempty" name:"Types"`
 
-	// <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+	// <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
 	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
 
 	// <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
@@ -10489,6 +10494,9 @@ type ListTagsRequest struct {
 
 	// <p>每页返回数量（可选），默认10，最小10，最大200</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 }
 
 func (r *ListTagsRequest) ToJsonString() string {
@@ -10516,6 +10524,7 @@ func (r *ListTagsRequest) FromJsonString(s string) error {
 	delete(f, "Shared")
 	delete(f, "PageNumber")
 	delete(f, "PageSize")
+	delete(f, "Keyword")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ListTagsRequest has unknown keys!", "")
 	}
@@ -14181,9 +14190,6 @@ type StartComputeRequestParams struct {
 
 	// 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
-
-	// [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 type StartComputeRequest struct {
@@ -14194,9 +14200,6 @@ type StartComputeRequest struct {
 
 	// 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
-
-	// [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 func (r *StartComputeRequest) ToJsonString() string {
@@ -14213,7 +14216,6 @@ func (r *StartComputeRequest) FromJsonString(s string) error {
 	}
 	delete(f, "WorkspaceId")
 	delete(f, "ComputeResourceId")
-	delete(f, "ResourceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StartComputeRequest has unknown keys!", "")
 	}
@@ -14257,9 +14259,6 @@ type StopComputeRequestParams struct {
 
 	// 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
-
-	// [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 type StopComputeRequest struct {
@@ -14270,9 +14269,6 @@ type StopComputeRequest struct {
 
 	// 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
-
-	// [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 func (r *StopComputeRequest) ToJsonString() string {
@@ -14289,7 +14285,6 @@ func (r *StopComputeRequest) FromJsonString(s string) error {
 	}
 	delete(f, "WorkspaceId")
 	delete(f, "ComputeResourceId")
-	delete(f, "ResourceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StopComputeRequest has unknown keys!", "")
 	}

@@ -239,6 +239,358 @@ func (c *Client) CreateAgentWithContext(ctx context.Context, request *CreateAgen
     return
 }
 
+func NewCreateAgentMemoryEditRequest() (request *CreateAgentMemoryEditRequest) {
+    request = &CreateAgentMemoryEditRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("workbuddyenterprise", APIVersion, "CreateAgentMemoryEdit")
+    
+    
+    return
+}
+
+func NewCreateAgentMemoryEditResponse() (response *CreateAgentMemoryEditResponse) {
+    response = &CreateAgentMemoryEditResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateAgentMemoryEdit
+// 按 Scope 提交一条自然语言修改指令，立即返回受理状态，最终结果通过 DescribeAgentMemorySummary 的 LatestEdit 查看。Scope=AGENT 仅创建人与管理员；Scope=USER 修改调用者本人的个人记忆，本人尚无记忆时直接返回 NO_CHANGE 且不创建 Space。同一 Space 的修改串行排队。记忆已关闭的 Agent 不接受修改。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  FAILEDOPERATION_MEMORYDISABLED = "FailedOperation.MemoryDisabled"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDCLIENTTOKEN = "InvalidParameterValue.InvalidClientToken"
+//  INVALIDPARAMETERVALUE_INVALIDMEMORYSCOPE = "InvalidParameterValue.InvalidMemoryScope"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  INVALIDPARAMETERVALUE_MEMORYCONTENTEMPTY = "InvalidParameterValue.MemoryContentEmpty"
+//  INVALIDPARAMETERVALUE_MEMORYCONTENTTOOLONG = "InvalidParameterValue.MemoryContentTooLong"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYDREAMUNAVAILABLE = "UnsupportedOperation.MemoryDreamUnavailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) CreateAgentMemoryEdit(request *CreateAgentMemoryEditRequest) (response *CreateAgentMemoryEditResponse, err error) {
+    return c.CreateAgentMemoryEditWithContext(context.Background(), request)
+}
+
+// CreateAgentMemoryEdit
+// 按 Scope 提交一条自然语言修改指令，立即返回受理状态，最终结果通过 DescribeAgentMemorySummary 的 LatestEdit 查看。Scope=AGENT 仅创建人与管理员；Scope=USER 修改调用者本人的个人记忆，本人尚无记忆时直接返回 NO_CHANGE 且不创建 Space。同一 Space 的修改串行排队。记忆已关闭的 Agent 不接受修改。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  FAILEDOPERATION_MEMORYDISABLED = "FailedOperation.MemoryDisabled"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDCLIENTTOKEN = "InvalidParameterValue.InvalidClientToken"
+//  INVALIDPARAMETERVALUE_INVALIDMEMORYSCOPE = "InvalidParameterValue.InvalidMemoryScope"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  INVALIDPARAMETERVALUE_MEMORYCONTENTEMPTY = "InvalidParameterValue.MemoryContentEmpty"
+//  INVALIDPARAMETERVALUE_MEMORYCONTENTTOOLONG = "InvalidParameterValue.MemoryContentTooLong"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYDREAMUNAVAILABLE = "UnsupportedOperation.MemoryDreamUnavailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) CreateAgentMemoryEditWithContext(ctx context.Context, request *CreateAgentMemoryEditRequest) (response *CreateAgentMemoryEditResponse, err error) {
+    if request == nil {
+        request = NewCreateAgentMemoryEditRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "workbuddyenterprise", APIVersion, "CreateAgentMemoryEdit")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateAgentMemoryEdit require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateAgentMemoryEditResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateAgentMemoryEvolutionReviewRequest() (request *CreateAgentMemoryEvolutionReviewRequest) {
+    request = &CreateAgentMemoryEvolutionReviewRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("workbuddyenterprise", APIVersion, "CreateAgentMemoryEvolutionReview")
+    
+    
+    return
+}
+
+func NewCreateAgentMemoryEvolutionReviewResponse() (response *CreateAgentMemoryEvolutionReviewResponse) {
+    response = &CreateAgentMemoryEvolutionReviewResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateAgentMemoryEvolutionReview
+// 整轮批准或驳回，仅 Agent 创建人与管理员可调用。批准发布所有未被单条驳回的变更，整轮驳回全部不发布。提交时实时校验：这一轮必须仍在待审；批准时重新拉取变更，确认没有未确认的冲突组（整轮驳回不受限）。批准不等于已写入：受理时 Status 恒为 SUBMITTING，后台跟踪到 SUCCEEDED 才算生效。同一轮的修正与审批按序处理；ClientToken 防止重复点击产生两次审批。记忆已关闭的 Agent 不接受审批。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  FAILEDOPERATION_EVOLUTIONCONFLICTUNCONFIRMED = "FailedOperation.EvolutionConflictUnconfirmed"
+//  FAILEDOPERATION_EVOLUTIONNOTPENDING = "FailedOperation.EvolutionNotPending"
+//  FAILEDOPERATION_EVOLUTIONREJECTED = "FailedOperation.EvolutionRejected"
+//  FAILEDOPERATION_MEMORYDISABLED = "FailedOperation.MemoryDisabled"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_EVOLUTIONIDREQUIRED = "InvalidParameter.EvolutionIDRequired"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDCLIENTTOKEN = "InvalidParameterValue.InvalidClientToken"
+//  INVALIDPARAMETERVALUE_INVALIDREVIEWDECISION = "InvalidParameterValue.InvalidReviewDecision"
+//  INVALIDPARAMETERVALUE_INVALIDREVIEWREASON = "InvalidParameterValue.InvalidReviewReason"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCEINUSE_MEMORYEVOLUTIONBUSY = "ResourceInUse.MemoryEvolutionBusy"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_MEMORYRECORD = "ResourceNotFound.MemoryRecord"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYEVOLUTIONNOTAVAILABLE = "UnsupportedOperation.MemoryEvolutionNotAvailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) CreateAgentMemoryEvolutionReview(request *CreateAgentMemoryEvolutionReviewRequest) (response *CreateAgentMemoryEvolutionReviewResponse, err error) {
+    return c.CreateAgentMemoryEvolutionReviewWithContext(context.Background(), request)
+}
+
+// CreateAgentMemoryEvolutionReview
+// 整轮批准或驳回，仅 Agent 创建人与管理员可调用。批准发布所有未被单条驳回的变更，整轮驳回全部不发布。提交时实时校验：这一轮必须仍在待审；批准时重新拉取变更，确认没有未确认的冲突组（整轮驳回不受限）。批准不等于已写入：受理时 Status 恒为 SUBMITTING，后台跟踪到 SUCCEEDED 才算生效。同一轮的修正与审批按序处理；ClientToken 防止重复点击产生两次审批。记忆已关闭的 Agent 不接受审批。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  FAILEDOPERATION_EVOLUTIONCONFLICTUNCONFIRMED = "FailedOperation.EvolutionConflictUnconfirmed"
+//  FAILEDOPERATION_EVOLUTIONNOTPENDING = "FailedOperation.EvolutionNotPending"
+//  FAILEDOPERATION_EVOLUTIONREJECTED = "FailedOperation.EvolutionRejected"
+//  FAILEDOPERATION_MEMORYDISABLED = "FailedOperation.MemoryDisabled"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_EVOLUTIONIDREQUIRED = "InvalidParameter.EvolutionIDRequired"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDCLIENTTOKEN = "InvalidParameterValue.InvalidClientToken"
+//  INVALIDPARAMETERVALUE_INVALIDREVIEWDECISION = "InvalidParameterValue.InvalidReviewDecision"
+//  INVALIDPARAMETERVALUE_INVALIDREVIEWREASON = "InvalidParameterValue.InvalidReviewReason"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCEINUSE_MEMORYEVOLUTIONBUSY = "ResourceInUse.MemoryEvolutionBusy"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_MEMORYRECORD = "ResourceNotFound.MemoryRecord"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYEVOLUTIONNOTAVAILABLE = "UnsupportedOperation.MemoryEvolutionNotAvailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) CreateAgentMemoryEvolutionReviewWithContext(ctx context.Context, request *CreateAgentMemoryEvolutionReviewRequest) (response *CreateAgentMemoryEvolutionReviewResponse, err error) {
+    if request == nil {
+        request = NewCreateAgentMemoryEvolutionReviewRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "workbuddyenterprise", APIVersion, "CreateAgentMemoryEvolutionReview")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateAgentMemoryEvolutionReview require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateAgentMemoryEvolutionReviewResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateAgentMemoryImportRequest() (request *CreateAgentMemoryImportRequest) {
+    request = &CreateAgentMemoryImportRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("workbuddyenterprise", APIVersion, "CreateAgentMemoryImport")
+    
+    
+    return
+}
+
+func NewCreateAgentMemoryImportResponse() (response *CreateAgentMemoryImportResponse) {
+    response = &CreateAgentMemoryImportResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateAgentMemoryImport
+// 按 Scope 导入文本：后端切分（每段不超过 9000 个字符）并按顺序逐段写入，立即返回受理结果，进度通过 DescribeAgentMemorySummary 的 LatestImport 查看。Content 最多 100000 个 Unicode 字符，切分后最多 50 段。同一 Space 上一次导入未结束时返回 ResourceInUse.MemoryImportRunning。重试：重新提交同一段文本即可，24 小时内已成功的段由平台去重复用，只重写失败的段。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  FAILEDOPERATION_MEMORYDISABLED = "FailedOperation.MemoryDisabled"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDCLIENTTOKEN = "InvalidParameterValue.InvalidClientToken"
+//  INVALIDPARAMETERVALUE_INVALIDMEMORYSCOPE = "InvalidParameterValue.InvalidMemoryScope"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  INVALIDPARAMETERVALUE_MEMORYCONTENTEMPTY = "InvalidParameterValue.MemoryContentEmpty"
+//  INVALIDPARAMETERVALUE_MEMORYIMPORTTOOLARGE = "InvalidParameterValue.MemoryImportTooLarge"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCEINUSE_MEMORYIMPORTRUNNING = "ResourceInUse.MemoryImportRunning"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) CreateAgentMemoryImport(request *CreateAgentMemoryImportRequest) (response *CreateAgentMemoryImportResponse, err error) {
+    return c.CreateAgentMemoryImportWithContext(context.Background(), request)
+}
+
+// CreateAgentMemoryImport
+// 按 Scope 导入文本：后端切分（每段不超过 9000 个字符）并按顺序逐段写入，立即返回受理结果，进度通过 DescribeAgentMemorySummary 的 LatestImport 查看。Content 最多 100000 个 Unicode 字符，切分后最多 50 段。同一 Space 上一次导入未结束时返回 ResourceInUse.MemoryImportRunning。重试：重新提交同一段文本即可，24 小时内已成功的段由平台去重复用，只重写失败的段。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  FAILEDOPERATION_MEMORYDISABLED = "FailedOperation.MemoryDisabled"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDCLIENTTOKEN = "InvalidParameterValue.InvalidClientToken"
+//  INVALIDPARAMETERVALUE_INVALIDMEMORYSCOPE = "InvalidParameterValue.InvalidMemoryScope"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  INVALIDPARAMETERVALUE_MEMORYCONTENTEMPTY = "InvalidParameterValue.MemoryContentEmpty"
+//  INVALIDPARAMETERVALUE_MEMORYIMPORTTOOLARGE = "InvalidParameterValue.MemoryImportTooLarge"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCEINUSE_MEMORYIMPORTRUNNING = "ResourceInUse.MemoryImportRunning"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) CreateAgentMemoryImportWithContext(ctx context.Context, request *CreateAgentMemoryImportRequest) (response *CreateAgentMemoryImportResponse, err error) {
+    if request == nil {
+        request = NewCreateAgentMemoryImportRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "workbuddyenterprise", APIVersion, "CreateAgentMemoryImport")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateAgentMemoryImport require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateAgentMemoryImportResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateAgentSessionRequest() (request *CreateAgentSessionRequest) {
     request = &CreateAgentSessionRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1105,6 +1457,324 @@ func (c *Client) DescribeAgentListWithContext(ctx context.Context, request *Desc
     return
 }
 
+func NewDescribeAgentMemoryEvolutionRequest() (request *DescribeAgentMemoryEvolutionRequest) {
+    request = &DescribeAgentMemoryEvolutionRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("workbuddyenterprise", APIVersion, "DescribeAgentMemoryEvolution")
+    
+    
+    return
+}
+
+func NewDescribeAgentMemoryEvolutionResponse() (response *DescribeAgentMemoryEvolutionResponse) {
+    response = &DescribeAgentMemoryEvolutionResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAgentMemoryEvolution
+// 审批详情：变更列表、冲突组、单条驳回状态与审批历史，仅 Agent 创建人与管理员可调用。变更由服务端向 kinfra 拉全后在内存里分页（Offset / Limit 分页的是 ChangeSet），并顺带刷新计数。待审的记录读取变更失败时直接返回 ResourceUnavailable.MemoryBackend；已结束的记录读取失败时 ChangesUnavailable=true。来源只含脱敏后的 domain / topic，不返回来源 Space。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_EVOLUTIONIDREQUIRED = "InvalidParameter.EvolutionIDRequired"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_MEMORYRECORD = "ResourceNotFound.MemoryRecord"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYEVOLUTIONNOTAVAILABLE = "UnsupportedOperation.MemoryEvolutionNotAvailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) DescribeAgentMemoryEvolution(request *DescribeAgentMemoryEvolutionRequest) (response *DescribeAgentMemoryEvolutionResponse, err error) {
+    return c.DescribeAgentMemoryEvolutionWithContext(context.Background(), request)
+}
+
+// DescribeAgentMemoryEvolution
+// 审批详情：变更列表、冲突组、单条驳回状态与审批历史，仅 Agent 创建人与管理员可调用。变更由服务端向 kinfra 拉全后在内存里分页（Offset / Limit 分页的是 ChangeSet），并顺带刷新计数。待审的记录读取变更失败时直接返回 ResourceUnavailable.MemoryBackend；已结束的记录读取失败时 ChangesUnavailable=true。来源只含脱敏后的 domain / topic，不返回来源 Space。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_EVOLUTIONIDREQUIRED = "InvalidParameter.EvolutionIDRequired"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_MEMORYRECORD = "ResourceNotFound.MemoryRecord"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYEVOLUTIONNOTAVAILABLE = "UnsupportedOperation.MemoryEvolutionNotAvailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) DescribeAgentMemoryEvolutionWithContext(ctx context.Context, request *DescribeAgentMemoryEvolutionRequest) (response *DescribeAgentMemoryEvolutionResponse, err error) {
+    if request == nil {
+        request = NewDescribeAgentMemoryEvolutionRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "workbuddyenterprise", APIVersion, "DescribeAgentMemoryEvolution")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAgentMemoryEvolution require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAgentMemoryEvolutionResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAgentMemoryEvolutionListRequest() (request *DescribeAgentMemoryEvolutionListRequest) {
+    request = &DescribeAgentMemoryEvolutionListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("workbuddyenterprise", APIVersion, "DescribeAgentMemoryEvolutionList")
+    
+    
+    return
+}
+
+func NewDescribeAgentMemoryEvolutionListResponse() (response *DescribeAgentMemoryEvolutionListResponse) {
+    response = &DescribeAgentMemoryEvolutionListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAgentMemoryEvolutionList
+// 该版本的进化记录，仅 Agent 创建人与管理员可调用。打开时服务端先立即向 kinfra 拉取一次（按 Space 限频，拉取失败不影响列表，返回已有数据）。Status=PENDING_REVIEW 时的 TotalCount 是“进化记录”页签红点的数据源。记忆关闭时仍可查看已有记录。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDEVOLUTIONSTATUS = "InvalidParameterValue.InvalidEvolutionStatus"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYEVOLUTIONNOTAVAILABLE = "UnsupportedOperation.MemoryEvolutionNotAvailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) DescribeAgentMemoryEvolutionList(request *DescribeAgentMemoryEvolutionListRequest) (response *DescribeAgentMemoryEvolutionListResponse, err error) {
+    return c.DescribeAgentMemoryEvolutionListWithContext(context.Background(), request)
+}
+
+// DescribeAgentMemoryEvolutionList
+// 该版本的进化记录，仅 Agent 创建人与管理员可调用。打开时服务端先立即向 kinfra 拉取一次（按 Space 限频，拉取失败不影响列表，返回已有数据）。Status=PENDING_REVIEW 时的 TotalCount 是“进化记录”页签红点的数据源。记忆关闭时仍可查看已有记录。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDEVOLUTIONSTATUS = "InvalidParameterValue.InvalidEvolutionStatus"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYEVOLUTIONNOTAVAILABLE = "UnsupportedOperation.MemoryEvolutionNotAvailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) DescribeAgentMemoryEvolutionListWithContext(ctx context.Context, request *DescribeAgentMemoryEvolutionListRequest) (response *DescribeAgentMemoryEvolutionListResponse, err error) {
+    if request == nil {
+        request = NewDescribeAgentMemoryEvolutionListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "workbuddyenterprise", APIVersion, "DescribeAgentMemoryEvolutionList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAgentMemoryEvolutionList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAgentMemoryEvolutionListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAgentMemorySummaryRequest() (request *DescribeAgentMemorySummaryRequest) {
+    request = &DescribeAgentMemorySummaryRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("workbuddyenterprise", APIVersion, "DescribeAgentMemorySummary")
+    
+    
+    return
+}
+
+func NewDescribeAgentMemorySummaryResponse() (response *DescribeAgentMemorySummaryResponse) {
+    response = &DescribeAgentMemorySummaryResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAgentMemorySummary
+// 一次返回该版本两级记忆的概览，以及最近一次对话修改与最近一次导入。Agent 级（AgentMemory）仅创建人与管理员可见，其他人只返回 Visible=false 且不含任何内容；个人级（UserMemory）恒为调用者本人，管理员也看不到他人的。只读平台已保存的概览，不触发重新生成，不创建 Space。记忆关闭时已有概览照常返回并带 MemoryEnabled=false。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) DescribeAgentMemorySummary(request *DescribeAgentMemorySummaryRequest) (response *DescribeAgentMemorySummaryResponse, err error) {
+    return c.DescribeAgentMemorySummaryWithContext(context.Background(), request)
+}
+
+// DescribeAgentMemorySummary
+// 一次返回该版本两级记忆的概览，以及最近一次对话修改与最近一次导入。Agent 级（AgentMemory）仅创建人与管理员可见，其他人只返回 Visible=false 且不含任何内容；个人级（UserMemory）恒为调用者本人，管理员也看不到他人的。只读平台已保存的概览，不触发重新生成，不创建 Space。记忆关闭时已有概览照常返回并带 MemoryEnabled=false。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) DescribeAgentMemorySummaryWithContext(ctx context.Context, request *DescribeAgentMemorySummaryRequest) (response *DescribeAgentMemorySummaryResponse, err error) {
+    if request == nil {
+        request = NewDescribeAgentMemorySummaryRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "workbuddyenterprise", APIVersion, "DescribeAgentMemorySummary")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAgentMemorySummary require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAgentMemorySummaryResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeAgentSessionRequest() (request *DescribeAgentSessionRequest) {
     request = &DescribeAgentSessionRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1142,13 +1812,18 @@ func NewDescribeAgentSessionResponse() (response *DescribeAgentSessionResponse) 
 //  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
 //  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
 //  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
 //  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
-//  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
-//  INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = "InvalidParameterValue.InvalidMemoryEnabled"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
 func (c *Client) DescribeAgentSession(request *DescribeAgentSessionRequest) (response *DescribeAgentSessionResponse, err error) {
     return c.DescribeAgentSessionWithContext(context.Background(), request)
 }
@@ -1171,13 +1846,18 @@ func (c *Client) DescribeAgentSession(request *DescribeAgentSessionRequest) (res
 //  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
 //  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
 //  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
 //  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
-//  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
-//  INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = "InvalidParameterValue.InvalidMemoryEnabled"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
 func (c *Client) DescribeAgentSessionWithContext(ctx context.Context, request *DescribeAgentSessionRequest) (response *DescribeAgentSessionResponse, err error) {
     if request == nil {
         request = NewDescribeAgentSessionRequest()
@@ -1232,13 +1912,18 @@ func NewDescribeAgentSessionListResponse() (response *DescribeAgentSessionListRe
 //  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
 //  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
 //  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
 //  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
-//  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
-//  INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = "InvalidParameterValue.InvalidMemoryEnabled"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
 func (c *Client) DescribeAgentSessionList(request *DescribeAgentSessionListRequest) (response *DescribeAgentSessionListResponse, err error) {
     return c.DescribeAgentSessionListWithContext(context.Background(), request)
 }
@@ -1261,13 +1946,18 @@ func (c *Client) DescribeAgentSessionList(request *DescribeAgentSessionListReque
 //  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
 //  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
 //  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
 //  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
 //  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
 //  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
-//  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
-//  INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = "InvalidParameterValue.InvalidMemoryEnabled"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
 //  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
 //  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
 func (c *Client) DescribeAgentSessionListWithContext(ctx context.Context, request *DescribeAgentSessionListRequest) (response *DescribeAgentSessionListResponse, err error) {
     if request == nil {
         request = NewDescribeAgentSessionListRequest()
@@ -1919,6 +2609,102 @@ func (c *Client) DescribeExternalAgentListWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewDescribeExternalAgentListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeMemoryEvolutionReviewListRequest() (request *DescribeMemoryEvolutionReviewListRequest) {
+    request = &DescribeMemoryEvolutionReviewListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("workbuddyenterprise", APIVersion, "DescribeMemoryEvolutionReviewList")
+    
+    
+    return
+}
+
+func NewDescribeMemoryEvolutionReviewListResponse() (response *DescribeMemoryEvolutionReviewListResponse) {
+    response = &DescribeMemoryEvolutionReviewListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeMemoryEvolutionReviewList
+// 跨 Agent 的待审列表：调用者作为创建人或管理员、且已开启记忆的所有 Agent 下的进化记录，供管理台首页待办与侧栏角标使用。云下普通成员只看自己创建的 Agent，超管与云上调用者不收敛。数据来自 WMA 待办表，不实时查询 kinfra，最多滞后一个发现周期（默认 15 分钟加抖动）。角标取数传 Limit=1 只读 TotalCount（Limit=0 按默认 20 条处理）。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETERVALUE_INVALIDEVOLUTIONSTATUS = "InvalidParameterValue.InvalidEvolutionStatus"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYEVOLUTIONNOTAVAILABLE = "UnsupportedOperation.MemoryEvolutionNotAvailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) DescribeMemoryEvolutionReviewList(request *DescribeMemoryEvolutionReviewListRequest) (response *DescribeMemoryEvolutionReviewListResponse, err error) {
+    return c.DescribeMemoryEvolutionReviewListWithContext(context.Background(), request)
+}
+
+// DescribeMemoryEvolutionReviewList
+// 跨 Agent 的待审列表：调用者作为创建人或管理员、且已开启记忆的所有 Agent 下的进化记录，供管理台首页待办与侧栏角标使用。云下普通成员只看自己创建的 Agent，超管与云上调用者不收敛。数据来自 WMA 待办表，不实时查询 kinfra，最多滞后一个发现周期（默认 15 分钟加抖动）。角标取数传 Limit=1 只读 TotalCount（Limit=0 按默认 20 条处理）。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
+//  INVALIDPARAMETERVALUE_INVALIDEVOLUTIONSTATUS = "InvalidParameterValue.InvalidEvolutionStatus"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYEVOLUTIONNOTAVAILABLE = "UnsupportedOperation.MemoryEvolutionNotAvailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) DescribeMemoryEvolutionReviewListWithContext(ctx context.Context, request *DescribeMemoryEvolutionReviewListRequest) (response *DescribeMemoryEvolutionReviewListResponse, err error) {
+    if request == nil {
+        request = NewDescribeMemoryEvolutionReviewListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "workbuddyenterprise", APIVersion, "DescribeMemoryEvolutionReviewList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeMemoryEvolutionReviewList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeMemoryEvolutionReviewListResponse()
     err = c.Send(request, response)
     return
 }
@@ -3031,6 +3817,126 @@ func (c *Client) ModifyAgentA2AConfigWithContext(ctx context.Context, request *M
     return
 }
 
+func NewModifyAgentMemoryEvolutionChangeRequest() (request *ModifyAgentMemoryEvolutionChangeRequest) {
+    request = &ModifyAgentMemoryEvolutionChangeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("workbuddyenterprise", APIVersion, "ModifyAgentMemoryEvolutionChange")
+    
+    
+    return
+}
+
+func NewModifyAgentMemoryEvolutionChangeResponse() (response *ModifyAgentMemoryEvolutionChangeResponse) {
+    response = &ModifyAgentMemoryEvolutionChangeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyAgentMemoryEvolutionChange
+// 修正一条待审变更：标题与正文、冲突选边、驳回或取消驳回本条，仅 Agent 创建人与管理员可调用。Title / Body / Rejected 未传即不改，至少要有一项改动；RejectReason 只在 Rejected=true 时使用。这一轮必须仍在待审。修正与审批按 Run 串行，另一个操作进行中时返回 ResourceInUse.MemoryEvolutionBusy。成功后返回修正后的该条变更与重新拉全计算的计数。不开放 Domain / Topic 编辑。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  FAILEDOPERATION_EVOLUTIONNOTPENDING = "FailedOperation.EvolutionNotPending"
+//  FAILEDOPERATION_EVOLUTIONREJECTED = "FailedOperation.EvolutionRejected"
+//  FAILEDOPERATION_MEMORYDISABLED = "FailedOperation.MemoryDisabled"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_CHANGEIDREQUIRED = "InvalidParameter.ChangeIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_EVOLUTIONIDREQUIRED = "InvalidParameter.EvolutionIDRequired"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDEVOLUTIONEDIT = "InvalidParameterValue.InvalidEvolutionEdit"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCEINUSE_MEMORYEVOLUTIONBUSY = "ResourceInUse.MemoryEvolutionBusy"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_MEMORYRECORD = "ResourceNotFound.MemoryRecord"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYEVOLUTIONNOTAVAILABLE = "UnsupportedOperation.MemoryEvolutionNotAvailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) ModifyAgentMemoryEvolutionChange(request *ModifyAgentMemoryEvolutionChangeRequest) (response *ModifyAgentMemoryEvolutionChangeResponse, err error) {
+    return c.ModifyAgentMemoryEvolutionChangeWithContext(context.Background(), request)
+}
+
+// ModifyAgentMemoryEvolutionChange
+// 修正一条待审变更：标题与正文、冲突选边、驳回或取消驳回本条，仅 Agent 创建人与管理员可调用。Title / Body / Rejected 未传即不改，至少要有一项改动；RejectReason 只在 Rejected=true 时使用。这一轮必须仍在待审。修正与审批按 Run 串行，另一个操作进行中时返回 ResourceInUse.MemoryEvolutionBusy。成功后返回修正后的该条变更与重新拉全计算的计数。不开放 Domain / Topic 编辑。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  FAILEDOPERATION_EVOLUTIONNOTPENDING = "FailedOperation.EvolutionNotPending"
+//  FAILEDOPERATION_EVOLUTIONREJECTED = "FailedOperation.EvolutionRejected"
+//  FAILEDOPERATION_MEMORYDISABLED = "FailedOperation.MemoryDisabled"
+//  INTERNALERROR_AGENTOPERATIONFAILED = "InternalError.AgentOperationFailed"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_CHANGEIDREQUIRED = "InvalidParameter.ChangeIDRequired"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_EVOLUTIONIDREQUIRED = "InvalidParameter.EvolutionIDRequired"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_VERSIONIDREQUIRED = "InvalidParameter.VersionIDRequired"
+//  INVALIDPARAMETERVALUE_INVALIDEVOLUTIONEDIT = "InvalidParameterValue.InvalidEvolutionEdit"
+//  INVALIDPARAMETERVALUE_INVALIDVERSIONID = "InvalidParameterValue.InvalidVersionID"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCEINUSE_MEMORYEVOLUTIONBUSY = "ResourceInUse.MemoryEvolutionBusy"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_MEMORYRECORD = "ResourceNotFound.MemoryRecord"
+//  RESOURCENOTFOUND_VERSION = "ResourceNotFound.Version"
+//  RESOURCEUNAVAILABLE_MEMORYBACKEND = "ResourceUnavailable.MemoryBackend"
+//  UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = "UnauthorizedOperation.MemoryPermissionDenied"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+//  UNSUPPORTEDOPERATION_MEMORYEVOLUTIONNOTAVAILABLE = "UnsupportedOperation.MemoryEvolutionNotAvailable"
+//  UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = "UnsupportedOperation.MemoryNotAvailable"
+func (c *Client) ModifyAgentMemoryEvolutionChangeWithContext(ctx context.Context, request *ModifyAgentMemoryEvolutionChangeRequest) (response *ModifyAgentMemoryEvolutionChangeResponse, err error) {
+    if request == nil {
+        request = NewModifyAgentMemoryEvolutionChangeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "workbuddyenterprise", APIVersion, "ModifyAgentMemoryEvolutionChange")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyAgentMemoryEvolutionChange require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyAgentMemoryEvolutionChangeResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyAgentRoutingRequest() (request *ModifyAgentRoutingRequest) {
     request = &ModifyAgentRoutingRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -3527,6 +4433,68 @@ func (c *Client) UnbindExternalAgentWithContext(ctx context.Context, request *Un
     request.SetContext(ctx)
     
     response = NewUnbindExternalAgentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewUploadSessionAttachmentRequest() (request *UploadSessionAttachmentRequest) {
+    request = &UploadSessionAttachmentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("workbuddyenterprise", APIVersion, "UploadSessionAttachment")
+    
+    
+    return
+}
+
+func NewUploadSessionAttachmentResponse() (response *UploadSessionAttachmentResponse) {
+    response = &UploadSessionAttachmentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UploadSessionAttachment
+// 向已有会话上传一份附件。调用方需要具备该会话的写入权限。文件内容使用标准 Base64 编码，保存成功后返回产物 ID，可在该会话的下一条消息中引用。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_SESSIONIDREQUIRED = "InvalidParameter.SessionIDRequired"
+//  INVALIDPARAMETERVALUE_ATTACHMENTTOOLARGE = "InvalidParameterValue.AttachmentTooLarge"
+//  RESOURCENOTFOUND_SESSION = "ResourceNotFound.Session"
+//  RESOURCEUNAVAILABLE_SESSIONARTIFACTSERVICEUNAVAILABLE = "ResourceUnavailable.SessionArtifactServiceUnavailable"
+//  UNAUTHORIZEDOPERATION_DEFAULT = "UnauthorizedOperation.Default"
+func (c *Client) UploadSessionAttachment(request *UploadSessionAttachmentRequest) (response *UploadSessionAttachmentResponse, err error) {
+    return c.UploadSessionAttachmentWithContext(context.Background(), request)
+}
+
+// UploadSessionAttachment
+// 向已有会话上传一份附件。调用方需要具备该会话的写入权限。文件内容使用标准 Base64 编码，保存成功后返回产物 ID，可在该会话的下一条消息中引用。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_SESSIONIDREQUIRED = "InvalidParameter.SessionIDRequired"
+//  INVALIDPARAMETERVALUE_ATTACHMENTTOOLARGE = "InvalidParameterValue.AttachmentTooLarge"
+//  RESOURCENOTFOUND_SESSION = "ResourceNotFound.Session"
+//  RESOURCEUNAVAILABLE_SESSIONARTIFACTSERVICEUNAVAILABLE = "ResourceUnavailable.SessionArtifactServiceUnavailable"
+//  UNAUTHORIZEDOPERATION_DEFAULT = "UnauthorizedOperation.Default"
+func (c *Client) UploadSessionAttachmentWithContext(ctx context.Context, request *UploadSessionAttachmentRequest) (response *UploadSessionAttachmentResponse, err error) {
+    if request == nil {
+        request = NewUploadSessionAttachmentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "workbuddyenterprise", APIVersion, "UploadSessionAttachment")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UploadSessionAttachment require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUploadSessionAttachmentResponse()
     err = c.Send(request, response)
     return
 }

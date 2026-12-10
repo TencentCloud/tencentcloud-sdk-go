@@ -544,7 +544,7 @@ type BookingEvent struct {
 	// <p>预约场景。例如：预订机票、预订酒店</p>
 	BookingScene *string `json:"BookingScene,omitnil,omitempty" name:"BookingScene"`
 
-	// <p>预约时间。要求符合ISO-8601标准的带时区的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
+	// <p>预约时间。要求符合ISO-8601标准的带相对UTC时区偏移的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
 	BookingTime *string `json:"BookingTime,omitnil,omitempty" name:"BookingTime"`
 
 	// <p>预约单唯一ID。</p>
@@ -1214,7 +1214,7 @@ type LuckyDrawEvent struct {
 	// <p>营销活动描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>邀请人ID</p>
+	// <p>邀请人ID。客户系统中的用户ID。</p>
 	InviterUserId *string `json:"InviterUserId,omitnil,omitempty" name:"InviterUserId"`
 
 	// <p>抽奖次数</p><p>单位：次数</p>
@@ -1234,7 +1234,7 @@ type Merchant struct {
 	// <p>商家名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+	// <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
 	RegisterTime *string `json:"RegisterTime,omitnil,omitempty" name:"RegisterTime"`
 
 	// <p>商家类别代码</p><p>参数格式：符合ISO 18245标准的4位编号</p>
@@ -1411,7 +1411,7 @@ type Promotion struct {
 	// <p>营销活动描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>邀请人ID</p>
+	// <p>邀请人ID。客户系统中的用户ID。</p>
 	InviterUserId *string `json:"InviterUserId,omitnil,omitempty" name:"InviterUserId"`
 
 	// <p>优惠券</p>
@@ -1459,7 +1459,7 @@ type RedeemEvent struct {
 	// <p>营销活动描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>邀请人ID</p>
+	// <p>邀请人ID。客户系统中的用户ID。</p>
 	InviterUserId *string `json:"InviterUserId,omitnil,omitempty" name:"InviterUserId"`
 
 	// <p>兑奖关联的订单信息</p>
@@ -1730,7 +1730,7 @@ type ScanCodeEvent struct {
 	// <p>营销活动描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>邀请人ID</p>
+	// <p>邀请人ID。客户系统中的用户ID。</p>
 	InviterUserId *string `json:"InviterUserId,omitnil,omitempty" name:"InviterUserId"`
 
 	// <p>与RCE约定的定制化信息，为K:V 格式的对象数组， 示例：[{&quot;Key&quot;: &quot;ApproverName&quot;, &quot;Value&quot;: &quot;bob&quot;},{&quot;Key&quot;:&quot;ApproverPhone&quot;,&quot;Value&quot;: &quot;+86131****5678&quot;}]</p>

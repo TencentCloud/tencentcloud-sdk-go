@@ -32655,10 +32655,10 @@ type SceneAigcImageOutputConfig struct {
 	// <p>输出图片编码格式参数。</p>
 	EncodeConfig *ImageSceneAigcEncodeConfig `json:"EncodeConfig,omitnil,omitempty" name:"EncodeConfig"`
 
-	// <p>输出图像宽度，<strong>仅AI扩图场景有效</strong>。</p>
+	// <p>输出图像宽度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
 	ImageWidth *uint64 `json:"ImageWidth,omitnil,omitempty" name:"ImageWidth"`
 
-	// <p>输出图像高度，<strong>仅AI扩图场景有效</strong>。</p>
+	// <p>输出图像高度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
 	ImageHeight *uint64 `json:"ImageHeight,omitnil,omitempty" name:"ImageHeight"`
 
 	// <p>输出分辨率。仅<code>ai_try_on</code>场景有效。可选值：1K、2K、4K。</p>

@@ -4203,6 +4203,9 @@ type ModifyApmAssociationRequestParams struct {
 	// <p>关联的产品实例ID</p>
 	PeerId *string `json:"PeerId,omitnil,omitempty" name:"PeerId"`
 
+	// <p>关联产品所在地域，如 TDEM 业务系统所在地域（例如 ap-shanghai）。该值写入关联记录，并决定 APM 回查该关联产品时请求的地域；为空时取公共参数 Region。ProductName 为 TDEM 时必填</p>
+	PeerRegion *string `json:"PeerRegion,omitnil,omitempty" name:"PeerRegion"`
+
 	// <p>CKafka消息主题</p>
 	Topic *string `json:"Topic,omitnil,omitempty" name:"Topic"`
 
@@ -4224,6 +4227,9 @@ type ModifyApmAssociationRequest struct {
 
 	// <p>关联的产品实例ID</p>
 	PeerId *string `json:"PeerId,omitnil,omitempty" name:"PeerId"`
+
+	// <p>关联产品所在地域，如 TDEM 业务系统所在地域（例如 ap-shanghai）。该值写入关联记录，并决定 APM 回查该关联产品时请求的地域；为空时取公共参数 Region。ProductName 为 TDEM 时必填</p>
+	PeerRegion *string `json:"PeerRegion,omitnil,omitempty" name:"PeerRegion"`
 
 	// <p>CKafka消息主题</p>
 	Topic *string `json:"Topic,omitnil,omitempty" name:"Topic"`
@@ -4248,6 +4254,7 @@ func (r *ModifyApmAssociationRequest) FromJsonString(s string) error {
 	delete(f, "Status")
 	delete(f, "InstanceId")
 	delete(f, "PeerId")
+	delete(f, "PeerRegion")
 	delete(f, "Topic")
 	delete(f, "MetricTopic")
 	if len(f) > 0 {

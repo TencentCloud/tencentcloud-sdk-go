@@ -3673,7 +3673,7 @@ func NewPostQuantumCryptoSignResponse() (response *PostQuantumCryptoSignResponse
 }
 
 // PostQuantumCryptoSign
-// 使用后量子密码算法签名验签密钥进行签名。
+// 基于开源PQC代码实现的Dilithium后量子密码算法签名验签密钥进行签名。基于NIST标准的密码机实现的ML-DSA验签，详见SignByAsymmetricKey接口
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
@@ -3688,7 +3688,7 @@ func (c *Client) PostQuantumCryptoSign(request *PostQuantumCryptoSignRequest) (r
 }
 
 // PostQuantumCryptoSign
-// 使用后量子密码算法签名验签密钥进行签名。
+// 基于开源PQC代码实现的Dilithium后量子密码算法签名验签密钥进行签名。基于NIST标准的密码机实现的ML-DSA验签，详见SignByAsymmetricKey接口
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
@@ -3735,7 +3735,7 @@ func NewPostQuantumCryptoVerifyResponse() (response *PostQuantumCryptoVerifyResp
 }
 
 // PostQuantumCryptoVerify
-// 使用后量子密码算法密钥对签名进行验证。
+// 基于开源PQC代码实现的Dilithium后量子密码算法签名验签密钥进行验签。基于NIST标准的密码机实现的ML-DSA签名，详见VerifyByAsymmetricKey接口
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
@@ -3749,7 +3749,7 @@ func (c *Client) PostQuantumCryptoVerify(request *PostQuantumCryptoVerifyRequest
 }
 
 // PostQuantumCryptoVerify
-// 使用后量子密码算法密钥对签名进行验证。
+// 基于开源PQC代码实现的Dilithium后量子密码算法签名验签密钥进行验签。基于NIST标准的密码机实现的ML-DSA签名，详见VerifyByAsymmetricKey接口
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
@@ -4059,6 +4059,8 @@ func NewSignByAsymmetricKeyResponse() (response *SignByAsymmetricKeyResponse) {
 //
 // 注意：只有 KeyUsage 为 ASYMMETRIC_SIGN_VERIFY_SM2、ASYMMETRIC_SIGN_VERIFY_ECC 或其他支持的 ASYMMETRIC_SIGN_VERIFY_${ALGORITHM} 的密钥才可以使用签名功能。
 //
+// 支持的算法：SM2DSA，ECC_P256_R1，ECDSA384_SHA384，RSA_PSS_SHA_256，RSA_PKCS1_SHA_256，RSA_PSS_SHA_384，RSA_PKCS1_SHA_384，RSA_PSS_SHA_512，RSA_PKCS1_SHA_512 ，ECC_SECG_P256K1，ECC_NIST_P521，ED25519，ML_DSA_SHAKE_256（用于ML-DSA的签名验签算法）等
+//
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
 //  FAILEDOPERATION_SIGNERROR = "FailedOperation.SignError"
@@ -4077,6 +4079,8 @@ func (c *Client) SignByAsymmetricKey(request *SignByAsymmetricKeyRequest) (respo
 // 非对称密钥签名。
 //
 // 注意：只有 KeyUsage 为 ASYMMETRIC_SIGN_VERIFY_SM2、ASYMMETRIC_SIGN_VERIFY_ECC 或其他支持的 ASYMMETRIC_SIGN_VERIFY_${ALGORITHM} 的密钥才可以使用签名功能。
+//
+// 支持的算法：SM2DSA，ECC_P256_R1，ECDSA384_SHA384，RSA_PSS_SHA_256，RSA_PKCS1_SHA_256，RSA_PSS_SHA_384，RSA_PKCS1_SHA_384，RSA_PSS_SHA_512，RSA_PKCS1_SHA_512 ，ECC_SECG_P256K1，ECC_NIST_P521，ED25519，ML_DSA_SHAKE_256（用于ML-DSA的签名验签算法）等
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
@@ -4437,6 +4441,8 @@ func NewVerifyByAsymmetricKeyResponse() (response *VerifyByAsymmetricKeyResponse
 // VerifyByAsymmetricKey
 // 使用非对称密钥验签
 //
+// 支持的算法：SM2DSA，ECC_P256_R1，ECDSA384_SHA384，RSA_PSS_SHA_256，RSA_PKCS1_SHA_256，RSA_PSS_SHA_384，RSA_PKCS1_SHA_384，RSA_PSS_SHA_512，RSA_PKCS1_SHA_512 ,ECC_SECG_P256K1，ECC_NIST_P521，ED25519，ML_DSA_SHAKE_256（ML-DSA 签名算法）等
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION_VERIFYERROR = "FailedOperation.VerifyError"
 //  INTERNALERROR = "InternalError"
@@ -4452,6 +4458,8 @@ func (c *Client) VerifyByAsymmetricKey(request *VerifyByAsymmetricKeyRequest) (r
 
 // VerifyByAsymmetricKey
 // 使用非对称密钥验签
+//
+// 支持的算法：SM2DSA，ECC_P256_R1，ECDSA384_SHA384，RSA_PSS_SHA_256，RSA_PKCS1_SHA_256，RSA_PSS_SHA_384，RSA_PKCS1_SHA_384，RSA_PSS_SHA_512，RSA_PKCS1_SHA_512 ,ECC_SECG_P256K1，ECC_NIST_P521，ED25519，ML_DSA_SHAKE_256（ML-DSA 签名算法）等
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_VERIFYERROR = "FailedOperation.VerifyError"

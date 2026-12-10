@@ -2178,14 +2178,14 @@ func (r *DescribeListenersResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeLoadBalancerDetailRequestParams struct {
-	// 负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。
+	// <p>负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。</p>
 	LoadBalancerId *string `json:"LoadBalancerId,omitnil,omitempty" name:"LoadBalancerId"`
 }
 
 type DescribeLoadBalancerDetailRequest struct {
 	*tchttp.BaseRequest
 	
-	// 负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。
+	// <p>负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。</p>
 	LoadBalancerId *string `json:"LoadBalancerId,omitnil,omitempty" name:"LoadBalancerId"`
 }
 
@@ -2210,7 +2210,7 @@ func (r *DescribeLoadBalancerDetailRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeLoadBalancerDetailResponseParams struct {
-	// 负载均衡详细信息
+	// <p>负载均衡详细信息</p>
 	LoadBalancerDetail *LoadBalancerDetail `json:"LoadBalancerDetail,omitnil,omitempty" name:"LoadBalancerDetail"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -4384,38 +4384,32 @@ func (r *ModifyLoadBalancerAttributesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyLoadBalancerModificationProtectionRequestParams struct {
-	// 负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。
+	// <p>负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。</p>
 	LoadBalancerId *string `json:"LoadBalancerId,omitnil,omitempty" name:"LoadBalancerId"`
 
-	// 是否开启修改保护。开启后，可防止实例被意外修改或删除。\n- true：开启修改保护\n- false：关闭修改保护
+	// <p>是否开启修改保护。开启后，可防止实例被意外修改或删除。\n- true：开启修改保护\n- false：关闭修改保护</p>
 	ModificationProtectionEnabled *bool `json:"ModificationProtectionEnabled,omitnil,omitempty" name:"ModificationProtectionEnabled"`
 
-	// 是否只预检此次请求。取值：
-	// - true：仅执行预检，不实际操作资源。检查参数完整性、请求格式及业务限制，通过返回 DryRunOperation，不通过返回对应错误。
-	// - false（默认）：执行正常请求，检查通过后直接操作资源。
+	// <p>是否只预检此次请求。取值：</p><ul><li>true：仅执行预检，不实际操作资源。检查参数完整性、请求格式及业务限制，通过返回 DryRunOperation，不通过返回对应错误。</li><li>false（默认）：执行正常请求，检查通过后直接操作资源。</li></ul>
 	DryRun *bool `json:"DryRun,omitnil,omitempty" name:"DryRun"`
 
-	// 开启修改保护的原因说明。
-	// 长度为 1~255 个字符，必须是中文和无害字符串中的字符， 可包含中文、字母、数字、短划线（-）、正斜线（/）、半角句号（.）、下划线（_）。
+	// <p>开启修改保护的原因说明。<br>长度为 1~255 个字符，必须是中文和无害字符串中的字符， 可包含中文、字母、数字、短划线（-）、正斜线（/）、半角句号（.）、下划线（_）。</p>
 	Reason *string `json:"Reason,omitnil,omitempty" name:"Reason"`
 }
 
 type ModifyLoadBalancerModificationProtectionRequest struct {
 	*tchttp.BaseRequest
 	
-	// 负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。
+	// <p>负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。</p>
 	LoadBalancerId *string `json:"LoadBalancerId,omitnil,omitempty" name:"LoadBalancerId"`
 
-	// 是否开启修改保护。开启后，可防止实例被意外修改或删除。\n- true：开启修改保护\n- false：关闭修改保护
+	// <p>是否开启修改保护。开启后，可防止实例被意外修改或删除。\n- true：开启修改保护\n- false：关闭修改保护</p>
 	ModificationProtectionEnabled *bool `json:"ModificationProtectionEnabled,omitnil,omitempty" name:"ModificationProtectionEnabled"`
 
-	// 是否只预检此次请求。取值：
-	// - true：仅执行预检，不实际操作资源。检查参数完整性、请求格式及业务限制，通过返回 DryRunOperation，不通过返回对应错误。
-	// - false（默认）：执行正常请求，检查通过后直接操作资源。
+	// <p>是否只预检此次请求。取值：</p><ul><li>true：仅执行预检，不实际操作资源。检查参数完整性、请求格式及业务限制，通过返回 DryRunOperation，不通过返回对应错误。</li><li>false（默认）：执行正常请求，检查通过后直接操作资源。</li></ul>
 	DryRun *bool `json:"DryRun,omitnil,omitempty" name:"DryRun"`
 
-	// 开启修改保护的原因说明。
-	// 长度为 1~255 个字符，必须是中文和无害字符串中的字符， 可包含中文、字母、数字、短划线（-）、正斜线（/）、半角句号（.）、下划线（_）。
+	// <p>开启修改保护的原因说明。<br>长度为 1~255 个字符，必须是中文和无害字符串中的字符， 可包含中文、字母、数字、短划线（-）、正斜线（/）、半角句号（.）、下划线（_）。</p>
 	Reason *string `json:"Reason,omitnil,omitempty" name:"Reason"`
 }
 

@@ -3912,14 +3912,22 @@ func NewCreatePartitionQueueResponse() (response *CreatePartitionQueueResponse) 
 // 新增资源队列：在指定分区下创建一个新的资源队列，支持设置队列编码、别名、描述、资源规格列表、队列类型，以及创建同时开通混合弹性（HybridElasticEnabled + MaxElasticCu，仅独占型单标准 CU 计费项队列可用）。
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_APICALLFAILED = "FailedOperation.ApiCallFailed"
 //  INVALIDPARAMETER_MISSINGREQUIREDFIELD = "InvalidParameter.MissingRequiredField"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_HYBRIDBASEPARTITIONREGIONMISMATCH = "InvalidParameterValue.HybridBasePartitionRegionMismatch"
 //  INVALIDPARAMETERVALUE_HYBRIDELASTICCUSTEPMISMATCH = "InvalidParameterValue.HybridElasticCuStepMismatch"
 //  INVALIDPARAMETERVALUE_HYBRIDELASTICMAXCUEXCEEDED = "InvalidParameterValue.HybridElasticMaxCuExceeded"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICPARTITIONCODETOOLONG = "InvalidParameterValue.HybridElasticPartitionCodeTooLong"
 //  INVALIDPARAMETERVALUE_HYBRIDQUEUEBILLINGITEMNOTSUPPORTED = "InvalidParameterValue.HybridQueueBillingItemNotSupported"
 //  INVALIDPARAMETERVALUE_HYBRIDQUEUENOTEXCLUSIVE = "InvalidParameterValue.HybridQueueNotExclusive"
 //  INVALIDPARAMETERVALUE_QUEUENAME = "InvalidParameterValue.QueueName"
+//  INVALIDPARAMETERVALUE_QUEUETYPE = "InvalidParameterValue.QueueType"
 //  INVALIDPARAMETERVALUE_QUOTAEXCEEDED = "InvalidParameterValue.QuotaExceeded"
+//  OPERATIONDENIED = "OperationDenied"
+//  OPERATIONDENIED_HYBRIDBASEPARTITIONNOTPREPAY = "OperationDenied.HybridBasePartitionNotPrepay"
 //  OPERATIONDENIED_HYBRIDBILLINGNOTENABLED = "OperationDenied.HybridBillingNotEnabled"
+//  OPERATIONDENIED_HYBRIDELASTICPOOLUNSUPPORTED = "OperationDenied.HybridElasticPoolUnsupported"
 //  OPERATIONDENIED_PARTITIONNOTREADY = "OperationDenied.PartitionNotReady"
 //  OPERATIONDENIED_POSTPAYQUEUECREATEFORBIDDEN = "OperationDenied.PostpayQueueCreateForbidden"
 //  RESOURCEINUSE_QUEUENAME = "ResourceInUse.QueueName"
@@ -3932,14 +3940,22 @@ func (c *Client) CreatePartitionQueue(request *CreatePartitionQueueRequest) (res
 // 新增资源队列：在指定分区下创建一个新的资源队列，支持设置队列编码、别名、描述、资源规格列表、队列类型，以及创建同时开通混合弹性（HybridElasticEnabled + MaxElasticCu，仅独占型单标准 CU 计费项队列可用）。
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_APICALLFAILED = "FailedOperation.ApiCallFailed"
 //  INVALIDPARAMETER_MISSINGREQUIREDFIELD = "InvalidParameter.MissingRequiredField"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_HYBRIDBASEPARTITIONREGIONMISMATCH = "InvalidParameterValue.HybridBasePartitionRegionMismatch"
 //  INVALIDPARAMETERVALUE_HYBRIDELASTICCUSTEPMISMATCH = "InvalidParameterValue.HybridElasticCuStepMismatch"
 //  INVALIDPARAMETERVALUE_HYBRIDELASTICMAXCUEXCEEDED = "InvalidParameterValue.HybridElasticMaxCuExceeded"
+//  INVALIDPARAMETERVALUE_HYBRIDELASTICPARTITIONCODETOOLONG = "InvalidParameterValue.HybridElasticPartitionCodeTooLong"
 //  INVALIDPARAMETERVALUE_HYBRIDQUEUEBILLINGITEMNOTSUPPORTED = "InvalidParameterValue.HybridQueueBillingItemNotSupported"
 //  INVALIDPARAMETERVALUE_HYBRIDQUEUENOTEXCLUSIVE = "InvalidParameterValue.HybridQueueNotExclusive"
 //  INVALIDPARAMETERVALUE_QUEUENAME = "InvalidParameterValue.QueueName"
+//  INVALIDPARAMETERVALUE_QUEUETYPE = "InvalidParameterValue.QueueType"
 //  INVALIDPARAMETERVALUE_QUOTAEXCEEDED = "InvalidParameterValue.QuotaExceeded"
+//  OPERATIONDENIED = "OperationDenied"
+//  OPERATIONDENIED_HYBRIDBASEPARTITIONNOTPREPAY = "OperationDenied.HybridBasePartitionNotPrepay"
 //  OPERATIONDENIED_HYBRIDBILLINGNOTENABLED = "OperationDenied.HybridBillingNotEnabled"
+//  OPERATIONDENIED_HYBRIDELASTICPOOLUNSUPPORTED = "OperationDenied.HybridElasticPoolUnsupported"
 //  OPERATIONDENIED_PARTITIONNOTREADY = "OperationDenied.PartitionNotReady"
 //  OPERATIONDENIED_POSTPAYQUEUECREATEFORBIDDEN = "OperationDenied.PostpayQueueCreateForbidden"
 //  RESOURCEINUSE_QUEUENAME = "ResourceInUse.QueueName"
@@ -5621,6 +5637,7 @@ func NewDeleteApiKeyResponse() (response *DeleteApiKeyResponse) {
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_EXTERNALSERVICE = "FailedOperation.ExternalService"
+//  OPERATIONDENIED_LASTAPIKEYOFSERVICE = "OperationDenied.LastApiKeyOfService"
 func (c *Client) DeleteApiKey(request *DeleteApiKeyRequest) (response *DeleteApiKeyResponse, err error) {
     return c.DeleteApiKeyWithContext(context.Background(), request)
 }
@@ -5630,6 +5647,7 @@ func (c *Client) DeleteApiKey(request *DeleteApiKeyRequest) (response *DeleteApi
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_EXTERNALSERVICE = "FailedOperation.ExternalService"
+//  OPERATIONDENIED_LASTAPIKEYOFSERVICE = "OperationDenied.LastApiKeyOfService"
 func (c *Client) DeleteApiKeyWithContext(ctx context.Context, request *DeleteApiKeyRequest) (response *DeleteApiKeyResponse, err error) {
     if request == nil {
         request = NewDeleteApiKeyRequest()

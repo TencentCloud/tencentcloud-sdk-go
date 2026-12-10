@@ -8209,7 +8209,7 @@ type DescribeNDRDataLeakOutAlertDetailResponseParams struct {
 	// http响应体
 	HttpResponseBody *string `json:"HttpResponseBody,omitnil,omitempty" name:"HttpResponseBody"`
 
-	// 敏感数据条目
+	// <p>json 格式的敏感数据条目列表：[{&quot;Data&quot;:&quot;Dyx****1013&quot;,&quot;Type&quot;:900009,&quot;Fingerprint&quot;:&quot;f1:3c9a4e0b7d21a6f58e1c9d02b4a7b07d&quot;,&quot;PlaintextSupported&quot;:true}]；Fingerprint 为敏感值指纹，PlaintextSupported 表示服务端是否具备还原资格（不含授权状态）</p>
 	LeakDataEntries *string `json:"LeakDataEntries,omitnil,omitempty" name:"LeakDataEntries"`
 
 	// 脱敏状态

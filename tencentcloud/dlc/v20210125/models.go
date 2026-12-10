@@ -5400,6 +5400,9 @@ type CreateInferenceServiceRequestParams struct {
 
 	// <p>可选：创建时一并挂载的 LoRA 模型版本（首次启动即生效）</p>
 	LoraBindings []*LoraAdapterBinding `json:"LoraBindings,omitnil,omitempty" name:"LoraBindings"`
+
+	// <p>未指定 ApiKeyIds 时，是否自动创建默认 API Key，默认 true。传 false 时，服务创建后不绑定任何 Key，需要再调用 CreateApiKey / BindApiKey 绑定后才能鉴权调用。指定了非空 ApiKeyIds 时，这个参数不生效。</p>
+	AutoCreateApiKey *bool `json:"AutoCreateApiKey,omitnil,omitempty" name:"AutoCreateApiKey"`
 }
 
 type CreateInferenceServiceRequest struct {
@@ -5476,6 +5479,9 @@ type CreateInferenceServiceRequest struct {
 
 	// <p>可选：创建时一并挂载的 LoRA 模型版本（首次启动即生效）</p>
 	LoraBindings []*LoraAdapterBinding `json:"LoraBindings,omitnil,omitempty" name:"LoraBindings"`
+
+	// <p>未指定 ApiKeyIds 时，是否自动创建默认 API Key，默认 true。传 false 时，服务创建后不绑定任何 Key，需要再调用 CreateApiKey / BindApiKey 绑定后才能鉴权调用。指定了非空 ApiKeyIds 时，这个参数不生效。</p>
+	AutoCreateApiKey *bool `json:"AutoCreateApiKey,omitnil,omitempty" name:"AutoCreateApiKey"`
 }
 
 func (r *CreateInferenceServiceRequest) ToJsonString() string {
@@ -5514,6 +5520,7 @@ func (r *CreateInferenceServiceRequest) FromJsonString(s string) error {
 	delete(f, "RuntimeEnv")
 	delete(f, "NetworkConfig")
 	delete(f, "LoraBindings")
+	delete(f, "AutoCreateApiKey")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateInferenceServiceRequest has unknown keys!", "")
 	}
@@ -7489,7 +7496,7 @@ type CreatePartitionQueueRequestParams struct {
 	// <p>队列类型：1-独占型，2-共享型</p>
 	QueueType *int64 `json:"QueueType,omitnil,omitempty" name:"QueueType"`
 
-	// <p>队列名称</p>
+	// <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
 	QueueName *string `json:"QueueName,omitnil,omitempty" name:"QueueName"`
 
 	// <p>队列别名（显示名）：用户可见、可修改；未提供时等于最终 QueueName。可与其它队列重复</p>
@@ -7517,7 +7524,7 @@ type CreatePartitionQueueRequest struct {
 	// <p>队列类型：1-独占型，2-共享型</p>
 	QueueType *int64 `json:"QueueType,omitnil,omitempty" name:"QueueType"`
 
-	// <p>队列名称</p>
+	// <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
 	QueueName *string `json:"QueueName,omitnil,omitempty" name:"QueueName"`
 
 	// <p>队列别名（显示名）：用户可见、可修改；未提供时等于最终 QueueName。可与其它队列重复</p>
@@ -28507,6 +28514,9 @@ type ListApiKeysRequestParams struct {
 
 	// <p>排序字段列表</p>
 	SortFields []*SortField `json:"SortFields,omitnil,omitempty" name:"SortFields"`
+
+	// <p>按推理服务 ID 过滤（在服务端过滤）。效果和 Filters 里传 Name=ServiceId 一样，两种都传时以这个参数为准。服务不存在时返回空列表。</p>
+	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 }
 
 type ListApiKeysRequest struct {
@@ -28529,6 +28539,9 @@ type ListApiKeysRequest struct {
 
 	// <p>排序字段列表</p>
 	SortFields []*SortField `json:"SortFields,omitnil,omitempty" name:"SortFields"`
+
+	// <p>按推理服务 ID 过滤（在服务端过滤）。效果和 Filters 里传 Name=ServiceId 一样，两种都传时以这个参数为准。服务不存在时返回空列表。</p>
+	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 }
 
 func (r *ListApiKeysRequest) ToJsonString() string {
@@ -28549,6 +28562,7 @@ func (r *ListApiKeysRequest) FromJsonString(s string) error {
 	delete(f, "EndTime")
 	delete(f, "Filters")
 	delete(f, "SortFields")
+	delete(f, "ServiceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ListApiKeysRequest has unknown keys!", "")
 	}

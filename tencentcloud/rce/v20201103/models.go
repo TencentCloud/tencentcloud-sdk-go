@@ -536,22 +536,22 @@ func (r *ImportNameListDataResponse) FromJsonString(s string) error {
 }
 
 type InputCreateNameListFront struct {
-	// 名单名称
+	// <p>名单名称</p>
 	ListName *string `json:"ListName,omitnil,omitempty" name:"ListName"`
 
-	// 名单类型 [1 黑名单 2白名单]
+	// <p>名单类型 [1 黑名单 2白名单]</p>
 	ListType *int64 `json:"ListType,omitnil,omitempty" name:"ListType"`
 
-	// 数据类型[1 手机号 2 qqOpenId 3 2echatOpenId 4 ip 6 idfa 7 imei]
+	// <p>数据类型</p><p>枚举值：</p><ul><li>1： 手机号</li><li>2： qqOpenId</li><li>3： wechatOpenId</li><li>4： ip</li><li>6： idfa</li><li>7： imei</li></ul>
 	DataType *int64 `json:"DataType,omitnil,omitempty" name:"DataType"`
 
-	// 描述
+	// <p>描述</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 加密类型[0 无需加密 1 MD5加密 2 SHA256加密]
+	// <p>加密类型[0 无需加密 1 MD5加密 2 SHA256加密]</p>
 	EncryptionType *int64 `json:"EncryptionType,omitnil,omitempty" name:"EncryptionType"`
 
-	// 场景Code，all_scene代表全部场景
+	// <p>场景Code，all_scene代表全部场景</p>
 	SceneCode *string `json:"SceneCode,omitnil,omitempty" name:"SceneCode"`
 }
 
@@ -568,7 +568,7 @@ type InputCryptoManageMarketingRisk struct {
 }
 
 type InputDeleteNameListData struct {
-	// 黑白名单数据ID集合
+	// <p>黑白名单数据ID集合</p>
 	NameListDataIdList []*int64 `json:"NameListDataIdList,omitnil,omitempty" name:"NameListDataIdList"`
 }
 

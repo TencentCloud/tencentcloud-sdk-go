@@ -127,6 +127,12 @@ type ContactCollectInfo struct {
 
 	// 联系人电话
 	ContactPhone *string `json:"ContactPhone,omitnil,omitempty" name:"ContactPhone"`
+
+
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 }
 
 // Predefined struct for user
@@ -3886,6 +3892,12 @@ type Personnel struct {
 
 	// 邮箱
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
+
+
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 }
 
 type PersonnelVisitBaseInfo struct {
@@ -3917,6 +3929,12 @@ type PersonnelVisitCar struct {
 
 	// 驾驶人身份证号
 	DriverNumber *string `json:"DriverNumber,omitnil,omitempty" name:"DriverNumber"`
+
+
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 }
 
 type Position struct {

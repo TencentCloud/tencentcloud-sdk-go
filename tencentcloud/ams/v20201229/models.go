@@ -118,6 +118,9 @@ type AudioResult struct {
 
 	// <p>AIGC音频片段审核结果</p>
 	AIGCRecognitionResults []*AIGCRecognitionResult `json:"AIGCRecognitionResults,omitnil,omitempty" name:"AIGCRecognitionResults"`
+
+	// <p>命中信息</p>
+	HitSnippetInfos []*HitSnippetInfos `json:"HitSnippetInfos,omitnil,omitempty" name:"HitSnippetInfos"`
 }
 
 type AudioResultDetailLanguageResult struct {

@@ -91,26 +91,26 @@ func (r *ArchiveKeyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type AsymmetricRsaDecryptRequestParams struct {
-	// CMK的唯一标识
+	// <p>CMK的唯一标识</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// 使用PublicKey加密的密文，Base64编码
+	// <p>使用PublicKey加密的密文，Base64编码</p>
 	Ciphertext *string `json:"Ciphertext,omitnil,omitempty" name:"Ciphertext"`
 
-	// 在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+	// <p>在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
 	Algorithm *string `json:"Algorithm,omitnil,omitempty" name:"Algorithm"`
 }
 
 type AsymmetricRsaDecryptRequest struct {
 	*tchttp.BaseRequest
 	
-	// CMK的唯一标识
+	// <p>CMK的唯一标识</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// 使用PublicKey加密的密文，Base64编码
+	// <p>使用PublicKey加密的密文，Base64编码</p>
 	Ciphertext *string `json:"Ciphertext,omitnil,omitempty" name:"Ciphertext"`
 
-	// 在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+	// <p>在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
 	Algorithm *string `json:"Algorithm,omitnil,omitempty" name:"Algorithm"`
 }
 
@@ -137,10 +137,10 @@ func (r *AsymmetricRsaDecryptRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type AsymmetricRsaDecryptResponseParams struct {
-	// CMK的唯一标识
+	// <p>CMK的唯一标识</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// 解密后的明文，base64编码
+	// <p>解密后的明文，base64编码</p>
 	Plaintext *string `json:"Plaintext,omitnil,omitempty" name:"Plaintext"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -504,7 +504,7 @@ type CreateKeyRequestParams struct {
 	// <p>标签列表</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。</p>
+	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台查看</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 }
 
@@ -526,7 +526,7 @@ type CreateKeyRequest struct {
 	// <p>标签列表</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。</p>
+	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台查看</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 }
 
@@ -949,14 +949,14 @@ func (r *DecryptResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteImportedKeyMaterialRequestParams struct {
-	// 指定需要删除密钥材料的EXTERNAL CMK。
+	// <p>指定需要删除密钥材料的EXTERNAL CMK。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 }
 
 type DeleteImportedKeyMaterialRequest struct {
 	*tchttp.BaseRequest
 	
-	// 指定需要删除密钥材料的EXTERNAL CMK。
+	// <p>指定需要删除密钥材料的EXTERNAL CMK。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 }
 
@@ -1121,20 +1121,20 @@ func (r *DescribeDataKeyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDataKeysRequestParams struct {
-	// 查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId
+	// <p>查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId。可通过数据密钥列表接口获取或在控制台查看。</p>
 	DataKeyIds []*string `json:"DataKeyIds,omitnil,omitempty" name:"DataKeyIds"`
 
-	// 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+	// <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
 	MemberAccount *MemberAccount `json:"MemberAccount,omitnil,omitempty" name:"MemberAccount"`
 }
 
 type DescribeDataKeysRequest struct {
 	*tchttp.BaseRequest
 	
-	// 查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId
+	// <p>查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId。可通过数据密钥列表接口获取或在控制台查看。</p>
 	DataKeyIds []*string `json:"DataKeyIds,omitnil,omitempty" name:"DataKeyIds"`
 
-	// 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+	// <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
 	MemberAccount *MemberAccount `json:"MemberAccount,omitnil,omitempty" name:"MemberAccount"`
 }
 
@@ -1160,7 +1160,7 @@ func (r *DescribeDataKeysRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDataKeysResponseParams struct {
-	// 返回数据密钥属性信息列表
+	// <p>返回数据密钥属性信息列表</p>
 	DataKeyMetadatas []*DataKeyMetadata `json:"DataKeyMetadatas,omitnil,omitempty" name:"DataKeyMetadatas"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1249,20 +1249,20 @@ func (r *DescribeKeyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeKeysRequestParams struct {
-	// 查询CMK的ID列表，批量查询一次最多支持100个KeyId
+	// <p>查询CMK的ID列表，批量查询一次最多支持100个KeyId。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
 	KeyIds []*string `json:"KeyIds,omitnil,omitempty" name:"KeyIds"`
 
-	// 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+	// <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
 	MemberAccount *MemberAccount `json:"MemberAccount,omitnil,omitempty" name:"MemberAccount"`
 }
 
 type DescribeKeysRequest struct {
 	*tchttp.BaseRequest
 	
-	// 查询CMK的ID列表，批量查询一次最多支持100个KeyId
+	// <p>查询CMK的ID列表，批量查询一次最多支持100个KeyId。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
 	KeyIds []*string `json:"KeyIds,omitnil,omitempty" name:"KeyIds"`
 
-	// 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+	// <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
 	MemberAccount *MemberAccount `json:"MemberAccount,omitnil,omitempty" name:"MemberAccount"`
 }
 
@@ -1288,7 +1288,7 @@ func (r *DescribeKeysRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeKeysResponseParams struct {
-	// 返回的属性信息列表
+	// <p>返回的属性信息列表</p>
 	KeyMetadatas []*KeyMetadata `json:"KeyMetadatas,omitnil,omitempty" name:"KeyMetadatas"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1313,14 +1313,14 @@ func (r *DescribeKeysResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeWhiteBoxDecryptKeyRequestParams struct {
-	// 白盒密钥的全局唯一标识符
+	// <p>白盒密钥的全局唯一标识符</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 }
 
 type DescribeWhiteBoxDecryptKeyRequest struct {
 	*tchttp.BaseRequest
 	
-	// 白盒密钥的全局唯一标识符
+	// <p>白盒密钥的全局唯一标识符</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 }
 
@@ -1345,7 +1345,7 @@ func (r *DescribeWhiteBoxDecryptKeyRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeWhiteBoxDecryptKeyResponseParams struct {
-	// 白盒解密密钥，base64编码
+	// <p>白盒解密密钥，base64编码</p>
 	DecryptKey *string `json:"DecryptKey,omitnil,omitempty" name:"DecryptKey"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1626,10 +1626,10 @@ type DestinationSyncConfig struct {
 }
 
 type DeviceFingerprint struct {
-	// 指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{16}$
+	// <p>指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{16}$</p>
 	Identity *string `json:"Identity,omitnil,omitempty" name:"Identity"`
 
-	// 描述信息，如：IP，设备名称等，最大1024字节
+	// <p>描述信息，如：IP，设备名称等，最大1024字节</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
@@ -2414,14 +2414,14 @@ func (r *EnableWhiteBoxKeyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type EnableWhiteBoxKeysRequestParams struct {
-	// 白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。
+	// <p>白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。</p>
 	KeyIds []*string `json:"KeyIds,omitnil,omitempty" name:"KeyIds"`
 }
 
 type EnableWhiteBoxKeysRequest struct {
 	*tchttp.BaseRequest
 	
-	// 白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。
+	// <p>白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。</p>
 	KeyIds []*string `json:"KeyIds,omitnil,omitempty" name:"KeyIds"`
 }
 
@@ -2893,26 +2893,26 @@ func (r *GetDataKeyCiphertextBlobResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetDataKeyPlaintextRequestParams struct {
-	// 数据密钥的唯一标志符
+	// <p>数据密钥的唯一标志符</p>
 	DataKeyId *string `json:"DataKeyId,omitnil,omitempty" name:"DataKeyId"`
 
-	// PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。
+	// <p>PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
 	EncryptionPublicKey *string `json:"EncryptionPublicKey,omitnil,omitempty" name:"EncryptionPublicKey"`
 
-	// 非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。
+	// <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
 	EncryptionAlgorithm *string `json:"EncryptionAlgorithm,omitnil,omitempty" name:"EncryptionAlgorithm"`
 }
 
 type GetDataKeyPlaintextRequest struct {
 	*tchttp.BaseRequest
 	
-	// 数据密钥的唯一标志符
+	// <p>数据密钥的唯一标志符</p>
 	DataKeyId *string `json:"DataKeyId,omitnil,omitempty" name:"DataKeyId"`
 
-	// PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。
+	// <p>PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
 	EncryptionPublicKey *string `json:"EncryptionPublicKey,omitnil,omitempty" name:"EncryptionPublicKey"`
 
-	// 非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。
+	// <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
 	EncryptionAlgorithm *string `json:"EncryptionAlgorithm,omitnil,omitempty" name:"EncryptionAlgorithm"`
 }
 
@@ -2939,7 +2939,7 @@ func (r *GetDataKeyPlaintextRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetDataKeyPlaintextResponseParams struct {
-	// 若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。
+	// <p>若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。</p>
 	Plaintext *string `json:"Plaintext,omitnil,omitempty" name:"Plaintext"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3028,26 +3028,26 @@ func (r *GetKeyRotationStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetParametersForImportRequestParams struct {
-	// CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。
+	// <p>CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// 指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+	// <p>指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
 	WrappingAlgorithm *string `json:"WrappingAlgorithm,omitnil,omitempty" name:"WrappingAlgorithm"`
 
-	// 指定加密密钥材料的类型，目前只支持RSA_2048
+	// <p>指定加密密钥材料的类型，目前只支持RSA_2048</p>
 	WrappingKeySpec *string `json:"WrappingKeySpec,omitnil,omitempty" name:"WrappingKeySpec"`
 }
 
 type GetParametersForImportRequest struct {
 	*tchttp.BaseRequest
 	
-	// CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。
+	// <p>CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// 指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+	// <p>指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
 	WrappingAlgorithm *string `json:"WrappingAlgorithm,omitnil,omitempty" name:"WrappingAlgorithm"`
 
-	// 指定加密密钥材料的类型，目前只支持RSA_2048
+	// <p>指定加密密钥材料的类型，目前只支持RSA_2048</p>
 	WrappingKeySpec *string `json:"WrappingKeySpec,omitnil,omitempty" name:"WrappingKeySpec"`
 }
 
@@ -3074,16 +3074,16 @@ func (r *GetParametersForImportRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetParametersForImportResponseParams struct {
-	// CMK的唯一标识，用于指定目标导入密钥材料的CMK。
+	// <p>CMK的唯一标识，用于指定目标导入密钥材料的CMK。</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// 导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。
+	// <p>导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。</p>
 	ImportToken *string `json:"ImportToken,omitnil,omitempty" name:"ImportToken"`
 
-	// 用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。
+	// <p>用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。</p>
 	PublicKey *string `json:"PublicKey,omitnil,omitempty" name:"PublicKey"`
 
-	// 该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。
+	// <p>该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。</p>
 	ParametersValidTo *uint64 `json:"ParametersValidTo,omitnil,omitempty" name:"ParametersValidTo"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3108,14 +3108,14 @@ func (r *GetParametersForImportResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetPublicKeyRequestParams struct {
-	// CMK的唯一标识。
+	// <p>CMK的唯一标识。</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 }
 
 type GetPublicKeyRequest struct {
 	*tchttp.BaseRequest
 	
-	// CMK的唯一标识。
+	// <p>CMK的唯一标识。</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 }
 
@@ -3140,13 +3140,13 @@ func (r *GetPublicKeyRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetPublicKeyResponseParams struct {
-	// CMK的唯一标识。
+	// <p>CMK的唯一标识。</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// 经过base64编码的公钥内容。
+	// <p>经过base64编码的公钥内容。</p>
 	PublicKey *string `json:"PublicKey,omitnil,omitempty" name:"PublicKey"`
 
-	// PEM格式的公钥内容。
+	// <p>PEM格式的公钥内容。</p>
 	PublicKeyPem *string `json:"PublicKeyPem,omitnil,omitempty" name:"PublicKeyPem"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3354,52 +3354,50 @@ func (r *GetServiceStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ImportDataKeyRequestParams struct {
-	// 数据密钥的名称
+	// <p>数据密钥的名称</p>
 	DataKeyName *string `json:"DataKeyName,omitnil,omitempty" name:"DataKeyName"`
 
-	// 如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。
+	// <p>如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。</p>
 	ImportKeyMaterial *string `json:"ImportKeyMaterial,omitnil,omitempty" name:"ImportKeyMaterial"`
 
-	// 1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。
+	// <p>1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。</p>
 	ImportType *uint64 `json:"ImportType,omitnil,omitempty" name:"ImportType"`
 
-	// 数据密钥 的描述，最大100字节
+	// <p>数据密钥 的描述，最大100字节</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。
-	// 当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。
+	// <p>当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。<br>当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。
+	// <p>KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。HsmClusterId可通过查询 HSM 集群列表接口获取或在控制台查看</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 
-	// 标签列表
+	// <p>标签列表</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type ImportDataKeyRequest struct {
 	*tchttp.BaseRequest
 	
-	// 数据密钥的名称
+	// <p>数据密钥的名称</p>
 	DataKeyName *string `json:"DataKeyName,omitnil,omitempty" name:"DataKeyName"`
 
-	// 如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。
+	// <p>如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。</p>
 	ImportKeyMaterial *string `json:"ImportKeyMaterial,omitnil,omitempty" name:"ImportKeyMaterial"`
 
-	// 1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。
+	// <p>1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。</p>
 	ImportType *uint64 `json:"ImportType,omitnil,omitempty" name:"ImportType"`
 
-	// 数据密钥 的描述，最大100字节
+	// <p>数据密钥 的描述，最大100字节</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。
-	// 当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。
+	// <p>当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。<br>当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。
+	// <p>KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。HsmClusterId可通过查询 HSM 集群列表接口获取或在控制台查看</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 
-	// 标签列表
+	// <p>标签列表</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
@@ -3430,16 +3428,16 @@ func (r *ImportDataKeyRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ImportDataKeyResponseParams struct {
-	// CMK的全局唯一标识
+	// <p>CMK的全局唯一标识</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// DataKey的全局唯一标识  否  官网/国内&国际站展示
+	// <p>DataKey的全局唯一标识</p>
 	DataKeyId *string `json:"DataKeyId,omitnil,omitempty" name:"DataKeyId"`
 
-	// 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
+	// <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
 	TagCode *uint64 `json:"TagCode,omitnil,omitempty" name:"TagCode"`
 
-	// 标签操作的返回信息
+	// <p>标签操作的返回信息</p>
 	TagMsg *string `json:"TagMsg,omitnil,omitempty" name:"TagMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3722,7 +3720,7 @@ type ListDataKeyDetailRequestParams struct {
 	// <p>根据DateKey类型筛选， &quot;TENCENT_KMS&quot; 表示筛选密钥材料由KMS创建的数据密钥， &quot;EXTERNAL&quot; 表示筛选密钥材料需要用户导入的 EXTERNAL类型数据密钥，&quot;ALL&quot; 或者不设置表示两种类型都查询，大小写敏感。</p>
 	Origin *string `json:"Origin,omitnil,omitempty" name:"Origin"`
 
-	// <p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+	// <p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 
 	// <p>根密钥全局唯一标识符</p>
@@ -3762,7 +3760,7 @@ type ListDataKeyDetailRequest struct {
 	// <p>根据DateKey类型筛选， &quot;TENCENT_KMS&quot; 表示筛选密钥材料由KMS创建的数据密钥， &quot;EXTERNAL&quot; 表示筛选密钥材料需要用户导入的 EXTERNAL类型数据密钥，&quot;ALL&quot; 或者不设置表示两种类型都查询，大小写敏感。</p>
 	Origin *string `json:"Origin,omitnil,omitempty" name:"Origin"`
 
-	// <p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+	// <p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 
 	// <p>根密钥全局唯一标识符</p>
@@ -3838,32 +3836,32 @@ func (r *ListDataKeyDetailResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ListDataKeysRequestParams struct {
-	// 含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+	// <p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200
+	// <p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥
+	// <p>根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥</p>
 	Role *uint64 `json:"Role,omitnil,omitempty" name:"Role"`
 
-	// KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）
+	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 }
 
 type ListDataKeysRequest struct {
 	*tchttp.BaseRequest
 	
-	// 含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+	// <p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200
+	// <p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥
+	// <p>根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥</p>
 	Role *uint64 `json:"Role,omitnil,omitempty" name:"Role"`
 
-	// KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）
+	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 }
 
@@ -3891,10 +3889,10 @@ func (r *ListDataKeysRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ListDataKeysResponseParams struct {
-	// 数据密钥Id列表数组
+	// <p>数据密钥Id列表数组</p>
 	DataKeys []*DataKey `json:"DataKeys,omitnil,omitempty" name:"DataKeys"`
 
-	// 数据密钥的总数量
+	// <p>数据密钥的总数量</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3946,7 +3944,7 @@ type ListKeyDetailRequestParams struct {
 	// <p>标签过滤条件</p>
 	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
 
-	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 
 	// <p>可信服务成员账号信息数组</p>
@@ -3983,7 +3981,7 @@ type ListKeyDetailRequest struct {
 	// <p>标签过滤条件</p>
 	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
 
-	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 
 	// <p>可信服务成员账号信息数组</p>
@@ -4049,32 +4047,32 @@ func (r *ListKeyDetailResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ListKeysRequestParams struct {
-	// 含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+	// <p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 含义跟 SQL 查询的 Limit 一致，表示本次获最多获取 Limit 个元素。缺省值为10，最大值为200
+	// <p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk
+	// <p>根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk</p>
 	Role *uint64 `json:"Role,omitnil,omitempty" name:"Role"`
 
-	// KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。
+	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 }
 
 type ListKeysRequest struct {
 	*tchttp.BaseRequest
 	
-	// 含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+	// <p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 含义跟 SQL 查询的 Limit 一致，表示本次获最多获取 Limit 个元素。缺省值为10，最大值为200
+	// <p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk
+	// <p>根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk</p>
 	Role *uint64 `json:"Role,omitnil,omitempty" name:"Role"`
 
-	// KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。
+	// <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
 	HsmClusterId *string `json:"HsmClusterId,omitnil,omitempty" name:"HsmClusterId"`
 }
 
@@ -4102,10 +4100,10 @@ func (r *ListKeysRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ListKeysResponseParams struct {
-	// CMK列表数组
+	// <p>CMK列表数组</p>
 	Keys []*Key `json:"Keys,omitnil,omitempty" name:"Keys"`
 
-	// CMK的总数量
+	// <p>CMK的总数量</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -4868,10 +4866,10 @@ type Tag struct {
 }
 
 type TagFilter struct {
-	// 标签键
+	// <p>标签键</p>
 	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 
-	// 标签值
+	// <p>标签值</p>
 	TagValue []*string `json:"TagValue,omitnil,omitempty" name:"TagValue"`
 }
 

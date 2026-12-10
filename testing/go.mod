@@ -81,7 +81,7 @@ require (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cmq v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cms v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cngw v0.0.0
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.230
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.231
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/config v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/controlcenter v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/csip v0.0.0
@@ -176,6 +176,7 @@ require (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/mrs v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/ms v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/msp v0.0.0
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/nexa v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/nlp v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/npp v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/oceanus v0.0.0
@@ -444,6 +445,7 @@ replace (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/mrs => ../tencentcloud/mrs
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/ms => ../tencentcloud/ms
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/msp => ../tencentcloud/msp
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/nexa => ../tencentcloud/nexa
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/nlp => ../tencentcloud/nlp
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/npp => ../tencentcloud/npp
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/oceanus => ../tencentcloud/oceanus

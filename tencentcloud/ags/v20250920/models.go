@@ -6304,6 +6304,15 @@ type PreCacheImage struct {
 
 	// <p>该预热镜像最近一次被沙箱实例使用时间</p>
 	LastUsedTime *string `json:"LastUsedTime,omitnil,omitempty" name:"LastUsedTime"`
+
+	// <p>镜像预热闲置过期清理配置</p>
+	IdleTTL *string `json:"IdleTTL,omitnil,omitempty" name:"IdleTTL"`
+
+	// <p>预计镜像预热过期清理时间</p>
+	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
+
+	// <p>镜像仓库ID</p>
+	PreCacheImageRepositoryId *string `json:"PreCacheImageRepositoryId,omitnil,omitempty" name:"PreCacheImageRepositoryId"`
 }
 
 type PreCacheImageCleanupPolicy struct {
@@ -7627,6 +7636,9 @@ type UpdateSandboxToolRequestParams struct {
 
 	// <p>按挂载名称更新沙箱工具已有镜像卷的镜像来源和镜像内目录。</p><p>入参限制：每项须提供已有镜像卷的 Name，以及 StorageSource.Image 中的 Reference 和 ImageRegistryType。同一请求中的 Name 须唯一。Reference 须包含镜像标签或 SHA-256 摘要。</p><p>取值参考：[{&quot;Name&quot;:&quot;runtime&quot;,&quot;StorageSource&quot;:{&quot;Image&quot;:{&quot;Reference&quot;:&quot;ccr.ccs.tencentyun.com/example/runtime:v2&quot;,&quot;ImageRegistryType&quot;:&quot;personal&quot;,&quot;SubPath&quot;:&quot;assets&quot;}}}]</p><p>省略本参数或传空数组时保留原配置。SubPath 省略时保留原目录，传空字符串时使用镜像根目录，传非空路径时使用指定目录。工具沿用原有 MountPath 和 ReadOnly，镜像摘要由服务解析。</p>
 	StorageMounts []*StorageMount `json:"StorageMounts,omitnil,omitempty" name:"StorageMounts"`
+
+
+	LogConfiguration *LogConfiguration `json:"LogConfiguration,omitnil,omitempty" name:"LogConfiguration"`
 }
 
 type UpdateSandboxToolRequest struct {
@@ -7652,6 +7664,8 @@ type UpdateSandboxToolRequest struct {
 
 	// <p>按挂载名称更新沙箱工具已有镜像卷的镜像来源和镜像内目录。</p><p>入参限制：每项须提供已有镜像卷的 Name，以及 StorageSource.Image 中的 Reference 和 ImageRegistryType。同一请求中的 Name 须唯一。Reference 须包含镜像标签或 SHA-256 摘要。</p><p>取值参考：[{&quot;Name&quot;:&quot;runtime&quot;,&quot;StorageSource&quot;:{&quot;Image&quot;:{&quot;Reference&quot;:&quot;ccr.ccs.tencentyun.com/example/runtime:v2&quot;,&quot;ImageRegistryType&quot;:&quot;personal&quot;,&quot;SubPath&quot;:&quot;assets&quot;}}}]</p><p>省略本参数或传空数组时保留原配置。SubPath 省略时保留原目录，传空字符串时使用镜像根目录，传非空路径时使用指定目录。工具沿用原有 MountPath 和 ReadOnly，镜像摘要由服务解析。</p>
 	StorageMounts []*StorageMount `json:"StorageMounts,omitnil,omitempty" name:"StorageMounts"`
+
+	LogConfiguration *LogConfiguration `json:"LogConfiguration,omitnil,omitempty" name:"LogConfiguration"`
 }
 
 func (r *UpdateSandboxToolRequest) ToJsonString() string {
@@ -7673,6 +7687,7 @@ func (r *UpdateSandboxToolRequest) FromJsonString(s string) error {
 	delete(f, "CustomConfiguration")
 	delete(f, "ComputerConfiguration")
 	delete(f, "StorageMounts")
+	delete(f, "LogConfiguration")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateSandboxToolRequest has unknown keys!", "")
 	}

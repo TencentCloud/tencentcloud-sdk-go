@@ -194,6 +194,10 @@ type AgentVersionItem struct {
 	// 更新时间，RFC3339 UTC 格式（如 2026-08-10T15:30:00Z）
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ModifiedTime *string `json:"ModifiedTime,omitnil,omitempty" name:"ModifiedTime"`
+
+	// <p>版本发布说明；未填写时不下发该字段</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
 // Predefined struct for user
@@ -415,6 +419,310 @@ type ConnectorInfo struct {
 type ConnectorRefInput struct {
 	// connector 主表 ID（雪花 ID 数字串）
 	ConnectorId *string `json:"ConnectorId,omitnil,omitempty" name:"ConnectorId"`
+}
+
+// Predefined struct for user
+type CreateAgentMemoryEditRequestParams struct {
+	// <p>Agent 业务 ID</p>
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// <p>记忆作用域：AGENT（该版本的共享记忆，仅创建人与管理员）/ USER（调用者本人的个人记忆）</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>自然语言指令。去除首尾空白后不能为空，且不超过 2000 个 Unicode 字符（按码点计）</p>
+	Instruction *string `json:"Instruction,omitnil,omitempty" name:"Instruction"`
+
+	// <p>防重复点击令牌，最长 64 个字符。同一 Space 同一令牌只生成一条修改，之后返回首次的结果。可空</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+type CreateAgentMemoryEditRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Agent 业务 ID</p>
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// <p>记忆作用域：AGENT（该版本的共享记忆，仅创建人与管理员）/ USER（调用者本人的个人记忆）</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>自然语言指令。去除首尾空白后不能为空，且不超过 2000 个 Unicode 字符（按码点计）</p>
+	Instruction *string `json:"Instruction,omitnil,omitempty" name:"Instruction"`
+
+	// <p>防重复点击令牌，最长 64 个字符。同一 Space 同一令牌只生成一条修改，之后返回首次的结果。可空</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+func (r *CreateAgentMemoryEditRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAgentMemoryEditRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AgentId")
+	delete(f, "VersionId")
+	delete(f, "Scope")
+	delete(f, "Instruction")
+	delete(f, "ClientToken")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAgentMemoryEditRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAgentMemoryEditResponseParams struct {
+	// <p>回显</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>受理状态：通常 QUEUED；Scope=USER 且本人尚无记忆时为 NO_CHANGE；提交平台失败为 FAILED</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Status=FAILED 时的失败原因</p>
+	FailureReason *string `json:"FailureReason,omitnil,omitempty" name:"FailureReason"`
+
+	// <p>创建时间（RFC3339，UTC）</p>
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateAgentMemoryEditResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateAgentMemoryEditResponseParams `json:"Response"`
+}
+
+func (r *CreateAgentMemoryEditResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAgentMemoryEditResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAgentMemoryEvolutionReviewRequestParams struct {
+	// Agent 业务 ID
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// 进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+	EvolutionId *string `json:"EvolutionId,omitnil,omitempty" name:"EvolutionId"`
+
+	// 审批决定：APPROVE（发布所有未驳回的变更）/ REJECT（整轮驳回）
+	Decision *string `json:"Decision,omitnil,omitempty" name:"Decision"`
+
+	// 审批理由，最长 512 个字符，可空
+	Reason *string `json:"Reason,omitnil,omitempty" name:"Reason"`
+
+	// 防重复点击令牌，最长 64 个字符。同一轮同一令牌只产生一次审批，之后返回首次的结果（可能已是终态）。可空
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+type CreateAgentMemoryEvolutionReviewRequest struct {
+	*tchttp.BaseRequest
+	
+	// Agent 业务 ID
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// 进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+	EvolutionId *string `json:"EvolutionId,omitnil,omitempty" name:"EvolutionId"`
+
+	// 审批决定：APPROVE（发布所有未驳回的变更）/ REJECT（整轮驳回）
+	Decision *string `json:"Decision,omitnil,omitempty" name:"Decision"`
+
+	// 审批理由，最长 512 个字符，可空
+	Reason *string `json:"Reason,omitnil,omitempty" name:"Reason"`
+
+	// 防重复点击令牌，最长 64 个字符。同一轮同一令牌只产生一次审批，之后返回首次的结果（可能已是终态）。可空
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+func (r *CreateAgentMemoryEvolutionReviewRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAgentMemoryEvolutionReviewRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AgentId")
+	delete(f, "VersionId")
+	delete(f, "EvolutionId")
+	delete(f, "Decision")
+	delete(f, "Reason")
+	delete(f, "ClientToken")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAgentMemoryEvolutionReviewRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAgentMemoryEvolutionReviewResponseParams struct {
+	// 进化记录 ID
+	EvolutionId *string `json:"EvolutionId,omitnil,omitempty" name:"EvolutionId"`
+
+	// 审批 ID
+	ReviewId *string `json:"ReviewId,omitnil,omitempty" name:"ReviewId"`
+
+	// 审批状态：受理时恒为 SUBMITTING（整轮驳回也一样，后台首次跟踪后变为 REJECTED）；命中 ClientToken 时是首次审批当前的状态，可能已是终态
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 发布的变更数，取自 kinfra 审批响应；响应没拿到时用最近一次拉全后的计数
+	AcceptedChangeCount *int64 `json:"AcceptedChangeCount,omitnil,omitempty" name:"AcceptedChangeCount"`
+
+	// 未发布（被单条驳回）的变更数
+	RejectedChangeCount *int64 `json:"RejectedChangeCount,omitnil,omitempty" name:"RejectedChangeCount"`
+
+	// 审批人
+	Reviewer *MemberRef `json:"Reviewer,omitnil,omitempty" name:"Reviewer"`
+
+	// 审批时间（RFC3339，UTC）
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateAgentMemoryEvolutionReviewResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateAgentMemoryEvolutionReviewResponseParams `json:"Response"`
+}
+
+func (r *CreateAgentMemoryEvolutionReviewResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAgentMemoryEvolutionReviewResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAgentMemoryImportRequestParams struct {
+	// <p>Agent 业务 ID</p>
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// <p>记忆作用域：AGENT / USER</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>纯文本或 Markdown，最多 100000 个 Unicode 字符（按码点计），切分后最多 50 段。文件导入由前端读取 txt / md 内容后放入此字段</p>
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// <p>防重复点击令牌，最长 64 个字符。相同令牌返回首次导入的结果。可空</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+type CreateAgentMemoryImportRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Agent 业务 ID</p>
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// <p>记忆作用域：AGENT / USER</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>纯文本或 Markdown，最多 100000 个 Unicode 字符（按码点计），切分后最多 50 段。文件导入由前端读取 txt / md 内容后放入此字段</p>
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// <p>防重复点击令牌，最长 64 个字符。相同令牌返回首次导入的结果。可空</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+func (r *CreateAgentMemoryImportRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAgentMemoryImportRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AgentId")
+	delete(f, "VersionId")
+	delete(f, "Scope")
+	delete(f, "Content")
+	delete(f, "ClientToken")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAgentMemoryImportRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAgentMemoryImportResponseParams struct {
+	// <p>导入 ID</p>
+	ImportId *string `json:"ImportId,omitnil,omitempty" name:"ImportId"`
+
+	// <p>回显</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>受理状态：全部段已提交为 RUNNING；只提交了一部分为 PARTIAL_FAILED；一段都没提交上为 FAILED</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>切分后的总段数</p>
+	SegmentCount *int64 `json:"SegmentCount,omitnil,omitempty" name:"SegmentCount"`
+
+	// <p>已提交给平台的段数</p>
+	SubmittedCount *int64 `json:"SubmittedCount,omitnil,omitempty" name:"SubmittedCount"`
+
+	// <p>创建时间（RFC3339，UTC）</p>
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateAgentMemoryImportResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateAgentMemoryImportResponseParams `json:"Response"`
+}
+
+func (r *CreateAgentMemoryImportResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAgentMemoryImportResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -1247,6 +1555,291 @@ func (r *DescribeAgentListResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeAgentListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAgentMemoryEvolutionListRequestParams struct {
+	// Agent 业务 ID
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// 按整体状态过滤：GENERATING / PENDING_REVIEW / SUBMITTING / SUCCEEDED / REJECTED / FAILED / EXPIRED；不传不过滤
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 偏移量，从 0 开始，缺省 0
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 返回数量，缺省 20，最大 100
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeAgentMemoryEvolutionListRequest struct {
+	*tchttp.BaseRequest
+	
+	// Agent 业务 ID
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// 按整体状态过滤：GENERATING / PENDING_REVIEW / SUBMITTING / SUCCEEDED / REJECTED / FAILED / EXPIRED；不传不过滤
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 偏移量，从 0 开始，缺省 0
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 返回数量，缺省 20，最大 100
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeAgentMemoryEvolutionListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentMemoryEvolutionListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AgentId")
+	delete(f, "VersionId")
+	delete(f, "Status")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAgentMemoryEvolutionListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAgentMemoryEvolutionListResponseParams struct {
+	// 满足过滤条件的进化记录总数
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 进化记录列表（分页后），最近创建的在前；空为 []
+	EvolutionSet []*MemoryEvolution `json:"EvolutionSet,omitnil,omitempty" name:"EvolutionSet"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAgentMemoryEvolutionListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAgentMemoryEvolutionListResponseParams `json:"Response"`
+}
+
+func (r *DescribeAgentMemoryEvolutionListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentMemoryEvolutionListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAgentMemoryEvolutionRequestParams struct {
+	// <p>Agent 业务 ID</p>
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// <p>进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）</p>
+	EvolutionId *string `json:"EvolutionId,omitnil,omitempty" name:"EvolutionId"`
+
+	// <p>偏移量，从 0 开始，缺省 0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>返回数量，缺省 20，最大 100</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeAgentMemoryEvolutionRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Agent 业务 ID</p>
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// <p>进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）</p>
+	EvolutionId *string `json:"EvolutionId,omitnil,omitempty" name:"EvolutionId"`
+
+	// <p>偏移量，从 0 开始，缺省 0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>返回数量，缺省 20，最大 100</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeAgentMemoryEvolutionRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentMemoryEvolutionRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AgentId")
+	delete(f, "VersionId")
+	delete(f, "EvolutionId")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAgentMemoryEvolutionRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAgentMemoryEvolutionResponseParams struct {
+	// <p>进化记录 ID</p>
+	EvolutionId *string `json:"EvolutionId,omitnil,omitempty" name:"EvolutionId"`
+
+	// <p>版本名称</p>
+	VersionName *string `json:"VersionName,omitnil,omitempty" name:"VersionName"`
+
+	// <p>整体状态，取值同 MemoryEvolution.Status</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>审核状态，取值同 MemoryEvolution.ReviewStatus；不适用时不返回</p>
+	ReviewStatus *string `json:"ReviewStatus,omitnil,omitempty" name:"ReviewStatus"`
+
+	// <p>生效状态，取值同 MemoryEvolution.EffectStatus；不适用时不返回</p>
+	EffectStatus *string `json:"EffectStatus,omitnil,omitempty" name:"EffectStatus"`
+
+	// <p>创建时间（RFC3339，UTC）</p>
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+	ExpiredTime *string `json:"ExpiredTime,omitnil,omitempty" name:"ExpiredTime"`
+
+	// <p>还没选边的冲突组数（被单条驳回的变更不计）</p>
+	UnconfirmedConflictGroupCount *int64 `json:"UnconfirmedConflictGroupCount,omitnil,omitempty" name:"UnconfirmedConflictGroupCount"`
+
+	// <p>被单条驳回的变更数</p>
+	RejectedChangeCount *int64 `json:"RejectedChangeCount,omitnil,omitempty" name:"RejectedChangeCount"`
+
+	// <p>变更总数</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>变更列表（分页后）；有冲突组的变更排在最前</p>
+	ChangeSet []*MemoryEvolutionChange `json:"ChangeSet,omitnil,omitempty" name:"ChangeSet"`
+
+	// <p>为 true 表示变更暂时读取失败（只会出现在已结束的记录上），不能当作“这一轮没有变更”</p>
+	ChangesUnavailable *bool `json:"ChangesUnavailable,omitnil,omitempty" name:"ChangesUnavailable"`
+
+	// <p>审批历史，最近的在前；空为 []</p>
+	ReviewHistorySet []*MemoryEvolutionReview `json:"ReviewHistorySet,omitnil,omitempty" name:"ReviewHistorySet"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAgentMemoryEvolutionResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAgentMemoryEvolutionResponseParams `json:"Response"`
+}
+
+func (r *DescribeAgentMemoryEvolutionResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentMemoryEvolutionResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAgentMemorySummaryRequestParams struct {
+	// Agent 业务 ID
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+}
+
+type DescribeAgentMemorySummaryRequest struct {
+	*tchttp.BaseRequest
+	
+	// Agent 业务 ID
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+}
+
+func (r *DescribeAgentMemorySummaryRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentMemorySummaryRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AgentId")
+	delete(f, "VersionId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAgentMemorySummaryRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAgentMemorySummaryResponseParams struct {
+	// 回显
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// 回显
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// Agent 当前的记忆开关。关闭时已有概览照常返回
+	MemoryEnabled *bool `json:"MemoryEnabled,omitnil,omitempty" name:"MemoryEnabled"`
+
+	// 该版本的共享记忆（Agent 级）。仅创建人与管理员可见
+	AgentMemory *MemoryScopeSummary `json:"AgentMemory,omitnil,omitempty" name:"AgentMemory"`
+
+	// 调用者本人的个人记忆，Visible 恒为 true
+	UserMemory *MemoryScopeSummary `json:"UserMemory,omitnil,omitempty" name:"UserMemory"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAgentMemorySummaryResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAgentMemorySummaryResponseParams `json:"Response"`
+}
+
+func (r *DescribeAgentMemorySummaryResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentMemorySummaryResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -2145,6 +2738,83 @@ func (r *DescribeExternalAgentResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeExternalAgentResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeMemoryEvolutionReviewListRequestParams struct {
+	// 过滤条件数组，多个 Filter 之间为 AND，同一 Filter 内多个 Values 为 OR。支持的 Name：Status（可多值，取值同整体状态，不传返回所有状态）、AgentId、EvolutionId
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 偏移量，从 0 开始，缺省 0
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 返回数量，缺省 20，最大 100
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeMemoryEvolutionReviewListRequest struct {
+	*tchttp.BaseRequest
+	
+	// 过滤条件数组，多个 Filter 之间为 AND，同一 Filter 内多个 Values 为 OR。支持的 Name：Status（可多值，取值同整体状态，不传返回所有状态）、AgentId、EvolutionId
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// 偏移量，从 0 开始，缺省 0
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 返回数量，缺省 20，最大 100
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeMemoryEvolutionReviewListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeMemoryEvolutionReviewListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeMemoryEvolutionReviewListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeMemoryEvolutionReviewListResponseParams struct {
+	// 满足过滤条件的总数
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 待审中 48 小时内到期的数量
+	ExpiringSoonCount *int64 `json:"ExpiringSoonCount,omitnil,omitempty" name:"ExpiringSoonCount"`
+
+	// 待办列表（分页后），最近创建的在前；空为 []
+	ReviewSet []*MemoryEvolutionTodo `json:"ReviewSet,omitnil,omitempty" name:"ReviewSet"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeMemoryEvolutionReviewListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeMemoryEvolutionReviewListResponseParams `json:"Response"`
+}
+
+func (r *DescribeMemoryEvolutionReviewListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeMemoryEvolutionReviewListResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -3057,6 +3727,342 @@ type Header struct {
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
+type MemberRef struct {
+	// 用户 ID：云上为子账号 Uin，云下为 WB 用户 ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
+
+	// 用户 ID 类型：TENCENTCLOUD（云上子账号 Uin）/ UID（云下 WB 用户 ID）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UserIdType *string `json:"UserIdType,omitnil,omitempty" name:"UserIdType"`
+
+	// 展示名。仅云下 REST 返回（创建操作时快照）；云上不返回，由前端按用户 ID 反查
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+}
+
+type MemoryConflictDecision struct {
+	// 冲突组 ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ConflictGroupId *string `json:"ConflictGroupId,omitnil,omitempty" name:"ConflictGroupId"`
+
+	// 选择：SIDE_N（N 为正整数），或 REJECT（整组驳回，不发布任何一方）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Candidate *string `json:"Candidate,omitnil,omitempty" name:"Candidate"`
+}
+
+type MemoryEditStatus struct {
+	// <p>对话修改状态：QUEUED（排队）/ RUNNING（处理中）/ SUCCEEDED（完成）/ NO_CHANGE（无需修改，合法结果而非失败）/ FAILED（失败）/ NEEDS_REVIEW（待核对）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>失败原因，仅 FAILED / NEEDS_REVIEW 返回：DREAM_UNAVAILABLE / RATE_LIMITED / TASK_FAILED / RECEIPT_EXPIRED / SUBMIT_INTERRUPTED</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FailureReason *string `json:"FailureReason,omitnil,omitempty" name:"FailureReason"`
+
+	// <p>写入的条目数，仅 SUCCEEDED / NO_CHANGE 返回；0 是合法值（字段缺失与 0 含义不同）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EntriesWritten *int64 `json:"EntriesWritten,omitnil,omitempty" name:"EntriesWritten"`
+
+	// <p>指令的前 100 个字符</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	InstructionDigest *string `json:"InstructionDigest,omitnil,omitempty" name:"InstructionDigest"`
+
+	// <p>操作人</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Operator *MemberRef `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// <p>创建时间（RFC3339，UTC）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// <p>结束时间（RFC3339，UTC），未结束不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FinishedTime *string `json:"FinishedTime,omitnil,omitempty" name:"FinishedTime"`
+}
+
+type MemoryEvolution struct {
+	// <p>进化记录 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EvolutionId *string `json:"EvolutionId,omitnil,omitempty" name:"EvolutionId"`
+
+	// <p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ReviewStatus *string `json:"ReviewStatus,omitnil,omitempty" name:"ReviewStatus"`
+
+	// <p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EffectStatus *string `json:"EffectStatus,omitnil,omitempty" name:"EffectStatus"`
+
+	// <p>这一轮的变更总数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ChangeCount *int64 `json:"ChangeCount,omitnil,omitempty" name:"ChangeCount"`
+
+	// <p>被单条驳回（本轮不发布）的变更数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RejectedChangeCount *int64 `json:"RejectedChangeCount,omitnil,omitempty" name:"RejectedChangeCount"`
+
+	// <p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UnconfirmedConflictGroupCount *int64 `json:"UnconfirmedConflictGroupCount,omitnil,omitempty" name:"UnconfirmedConflictGroupCount"`
+
+	// <p>创建时间（RFC3339，UTC）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExpiredTime *string `json:"ExpiredTime,omitnil,omitempty" name:"ExpiredTime"`
+}
+
+type MemoryEvolutionChange struct {
+	// <p>变更 ID，使用 kinfra 返回的 ID，只在所属进化记录下有效</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ChangeId *string `json:"ChangeId,omitnil,omitempty" name:"ChangeId"`
+
+	// <p>变更操作：ADD / UPDATE / DELETE。UPDATE / DELETE 暂无目标条目 ID 与修改前正文</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Operation *string `json:"Operation,omitnil,omitempty" name:"Operation"`
+
+	// <p>领域标识（平台 kebab-case 标识，中文展示名的映射待定）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>主题标识（平台 kebab-case 标识）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Topic *string `json:"Topic,omitnil,omitempty" name:"Topic"`
+
+	// <p>标题</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
+
+	// <p>正文</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Body *string `json:"Body,omitnil,omitempty" name:"Body"`
+
+	// <p>变更理由</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Rationale *string `json:"Rationale,omitnil,omitempty" name:"Rationale"`
+
+	// <p>支持这条变更的人数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SupportCount *int64 `json:"SupportCount,omitnil,omitempty" name:"SupportCount"`
+
+	// <p>true 表示本条在本轮不发布</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Rejected *bool `json:"Rejected,omitnil,omitempty" name:"Rejected"`
+
+	// <p>驳回原因，Rejected 为 true 时有值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RejectReason *string `json:"RejectReason,omitnil,omitempty" name:"RejectReason"`
+
+	// <p>脱敏来源</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SourceSet []*MemoryEvolutionSource `json:"SourceSet,omitnil,omitempty" name:"SourceSet"`
+
+	// <p>冲突组；一条变更可以有多个</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ConflictGroupSet []*MemoryEvolutionConflict `json:"ConflictGroupSet,omitnil,omitempty" name:"ConflictGroupSet"`
+}
+
+type MemoryEvolutionConflict struct {
+	// <p>冲突组 ID，只在所属进化记录下有效</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ConflictGroupId *string `json:"ConflictGroupId,omitnil,omitempty" name:"ConflictGroupId"`
+
+	// <p>冲突点</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Point *string `json:"Point,omitnil,omitempty" name:"Point"`
+
+	// <p>冲突的各方</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SideSet []*MemoryEvolutionSide `json:"SideSet,omitnil,omitempty" name:"SideSet"`
+
+	// <p>默认候选：SIDE_N 或 REJECT</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DefaultCandidate *string `json:"DefaultCandidate,omitnil,omitempty" name:"DefaultCandidate"`
+
+	// <p>已选候选：SIDE_N，或 REJECT（整组驳回，不发布任何一方）；空串表示还没选</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ChosenCandidate *string `json:"ChosenCandidate,omitnil,omitempty" name:"ChosenCandidate"`
+
+	// <p>是否已确认。批准前所有未被驳回的变更下的冲突组都必须已确认</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Confirmed *bool `json:"Confirmed,omitnil,omitempty" name:"Confirmed"`
+}
+
+type MemoryEvolutionReview struct {
+	// 审批 ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ReviewId *string `json:"ReviewId,omitnil,omitempty" name:"ReviewId"`
+
+	// 审批决定：APPROVE / REJECT
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Decision *string `json:"Decision,omitnil,omitempty" name:"Decision"`
+
+	// 审批理由
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Reason *string `json:"Reason,omitnil,omitempty" name:"Reason"`
+
+	// 审批人
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Reviewer *MemberRef `json:"Reviewer,omitnil,omitempty" name:"Reviewer"`
+
+	// 这次审批的最终结果：SUCCEEDED / REJECTED / FAILED / NEEDS_REVIEW；跟踪中为空串
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 审批时间（RFC3339，UTC）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+}
+
+type MemoryEvolutionSide struct {
+	// 候选值：SIDE_1 / SIDE_2 / …
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Candidate *string `json:"Candidate,omitnil,omitempty" name:"Candidate"`
+
+	// 这一方的陈述
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Statement *string `json:"Statement,omitnil,omitempty" name:"Statement"`
+
+	// 支持这一方的人数
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SupportCount *int64 `json:"SupportCount,omitnil,omitempty" name:"SupportCount"`
+}
+
+type MemoryEvolutionSource struct {
+	// 来源的领域标识（脱敏）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// 来源的主题标识（脱敏）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Topic *string `json:"Topic,omitnil,omitempty" name:"Topic"`
+}
+
+type MemoryEvolutionTodo struct {
+	// <p>进化记录 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EvolutionId *string `json:"EvolutionId,omitnil,omitempty" name:"EvolutionId"`
+
+	// <p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ReviewStatus *string `json:"ReviewStatus,omitnil,omitempty" name:"ReviewStatus"`
+
+	// <p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EffectStatus *string `json:"EffectStatus,omitnil,omitempty" name:"EffectStatus"`
+
+	// <p>这一轮的变更总数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ChangeCount *int64 `json:"ChangeCount,omitnil,omitempty" name:"ChangeCount"`
+
+	// <p>被单条驳回（本轮不发布）的变更数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RejectedChangeCount *int64 `json:"RejectedChangeCount,omitnil,omitempty" name:"RejectedChangeCount"`
+
+	// <p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UnconfirmedConflictGroupCount *int64 `json:"UnconfirmedConflictGroupCount,omitnil,omitempty" name:"UnconfirmedConflictGroupCount"`
+
+	// <p>创建时间（RFC3339，UTC）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExpiredTime *string `json:"ExpiredTime,omitnil,omitempty" name:"ExpiredTime"`
+
+	// <p>Agent 业务 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// <p>Agent 名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AgentName *string `json:"AgentName,omitnil,omitempty" name:"AgentName"`
+
+	// <p>Agent 版本 ID（十进制字符串）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// <p>版本名称，如 prod-3</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VersionName *string `json:"VersionName,omitnil,omitempty" name:"VersionName"`
+}
+
+type MemoryImportStatus struct {
+	// <p>导入 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ImportId *string `json:"ImportId,omitnil,omitempty" name:"ImportId"`
+
+	// <p>导入状态：RUNNING（处理中）/ SUCCEEDED（全部成功）/ PARTIAL_FAILED（部分段失败或未提交）/ FAILED（全部失败）/ NEEDS_REVIEW（待核对）。进入终态时概览已刷新（刷新重试用尽的情况除外）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>切分后的总段数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SegmentCount *int64 `json:"SegmentCount,omitnil,omitempty" name:"SegmentCount"`
+
+	// <p>已提交给平台的段数；小于 SegmentCount 说明提交中途失败</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SubmittedCount *int64 `json:"SubmittedCount,omitnil,omitempty" name:"SubmittedCount"`
+
+	// <p>平台处理成功的段数。不等于写入的条目数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SucceededCount *int64 `json:"SucceededCount,omitnil,omitempty" name:"SucceededCount"`
+
+	// <p>平台处理失败的段数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FailedCount *int64 `json:"FailedCount,omitnil,omitempty" name:"FailedCount"`
+
+	// <p>操作人</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Operator *MemberRef `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// <p>创建时间（RFC3339，UTC）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// <p>结束时间（RFC3339，UTC），未结束不返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FinishedTime *string `json:"FinishedTime,omitnil,omitempty" name:"FinishedTime"`
+}
+
+type MemoryScopeSummary struct {
+	// 调用者是否可见该级记忆。Agent 级仅创建人与管理员可见，其他人为 false 且不含任何内容
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Visible *bool `json:"Visible,omitnil,omitempty" name:"Visible"`
+
+	// 平台已保存的概览，空串表示尚未生成或还没有记忆。只读已保存的，不触发重新生成，可能落后于最新写入
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Summary *string `json:"Summary,omitnil,omitempty" name:"Summary"`
+
+	// 概览的生成时间（RFC3339，UTC）；没有概览时不返回
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	GeneratedTime *string `json:"GeneratedTime,omitnil,omitempty" name:"GeneratedTime"`
+
+	// 为 true 表示读取概览失败（平台暂时不可用），应提示稍后重试，不能当作“尚无概览”；最近一次修改 / 导入来自本地记录，不受影响
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SummaryUnavailable *bool `json:"SummaryUnavailable,omitnil,omitempty" name:"SummaryUnavailable"`
+
+	// 最近一次对话修改；没修改过不返回
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LatestEdit *MemoryEditStatus `json:"LatestEdit,omitnil,omitempty" name:"LatestEdit"`
+
+	// 最近一次导入；没导入过不返回
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LatestImport *MemoryImportStatus `json:"LatestImport,omitnil,omitempty" name:"LatestImport"`
+}
+
 type MessageEvent struct {
 	// <p>序号</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -3079,6 +4085,20 @@ type MessageEvent struct {
 	ToolCall *MessageEventToolCall `json:"ToolCall,omitnil,omitempty" name:"ToolCall"`
 }
 
+type MessageEventContentBlock struct {
+	// <p>内容块类型，用于区分文本和附件。</p><p>枚举值：</p><ul><li>TEXT： 文本内容块，使用 Text 字段。</li><li>ATTACHMENT： 附件内容块，使用 ArtifactId 和 FileName 字段。</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>文本内容块的文本；Type 为 TEXT 时用于按顺序展示用户输入。</p>
+	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
+
+	// <p>附件对应的会话物料 ID，Type 为 ATTACHMENT 时用于识别附件并获取下载链接。</p>
+	ArtifactId *string `json:"ArtifactId,omitnil,omitempty" name:"ArtifactId"`
+
+	// <p>附件展示文件名，Type 为 ATTACHMENT 时可用于展示文件控件。</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+}
+
 type MessageEventMessage struct {
 	// <p>文本内容</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -3087,6 +4107,9 @@ type MessageEventMessage struct {
 	// <p>Token用量</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TokenUsage *TokenUsage `json:"TokenUsage,omitnil,omitempty" name:"TokenUsage"`
+
+	// <p>用户消息的有序内容块列表，包含文本和附件。</p><p>按顺序渲染各内容块；Type 为 TEXT 时显示 Text，为 ATTACHMENT 时可根据 FileName 和 ArtifactId 显示附件控件。有内容块时避免重复渲染 Content；内容块缺省时回退显示 Content。旧消息只有文件名时不能从文本推断附件 ID。</p>
+	ContentBlockSet []*MessageEventContentBlock `json:"ContentBlockSet,omitnil,omitempty" name:"ContentBlockSet"`
 }
 
 type MessageEventToolCall struct {
@@ -3307,6 +4330,125 @@ func (r *ModifyAgentA2AConfigResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyAgentA2AConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAgentMemoryEvolutionChangeRequestParams struct {
+	// Agent 业务 ID
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// 进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+	EvolutionId *string `json:"EvolutionId,omitnil,omitempty" name:"EvolutionId"`
+
+	// 变更 ID（DescribeAgentMemoryEvolution 返回的 ChangeSet[].ChangeId）
+	ChangeId *string `json:"ChangeId,omitnil,omitempty" name:"ChangeId"`
+
+	// 新标题；未传不改；去除首尾空白后不能为空，最长 200 个字符
+	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
+
+	// 新正文；未传不改；不能为空，最长 10000 个字符
+	Body *string `json:"Body,omitnil,omitempty" name:"Body"`
+
+	// true 驳回本条（本轮不发布）；false 取消驳回；未传不改
+	Rejected *bool `json:"Rejected,omitnil,omitempty" name:"Rejected"`
+
+	// 驳回原因，只在 Rejected=true 时使用，最长 512 个字符（超出截断）
+	RejectReason *string `json:"RejectReason,omitnil,omitempty" name:"RejectReason"`
+
+	// 给本条变更下的冲突组选边；同一冲突组不能重复
+	ConflictDecisionSet []*MemoryConflictDecision `json:"ConflictDecisionSet,omitnil,omitempty" name:"ConflictDecisionSet"`
+}
+
+type ModifyAgentMemoryEvolutionChangeRequest struct {
+	*tchttp.BaseRequest
+	
+	// Agent 业务 ID
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// 进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+	EvolutionId *string `json:"EvolutionId,omitnil,omitempty" name:"EvolutionId"`
+
+	// 变更 ID（DescribeAgentMemoryEvolution 返回的 ChangeSet[].ChangeId）
+	ChangeId *string `json:"ChangeId,omitnil,omitempty" name:"ChangeId"`
+
+	// 新标题；未传不改；去除首尾空白后不能为空，最长 200 个字符
+	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
+
+	// 新正文；未传不改；不能为空，最长 10000 个字符
+	Body *string `json:"Body,omitnil,omitempty" name:"Body"`
+
+	// true 驳回本条（本轮不发布）；false 取消驳回；未传不改
+	Rejected *bool `json:"Rejected,omitnil,omitempty" name:"Rejected"`
+
+	// 驳回原因，只在 Rejected=true 时使用，最长 512 个字符（超出截断）
+	RejectReason *string `json:"RejectReason,omitnil,omitempty" name:"RejectReason"`
+
+	// 给本条变更下的冲突组选边；同一冲突组不能重复
+	ConflictDecisionSet []*MemoryConflictDecision `json:"ConflictDecisionSet,omitnil,omitempty" name:"ConflictDecisionSet"`
+}
+
+func (r *ModifyAgentMemoryEvolutionChangeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAgentMemoryEvolutionChangeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AgentId")
+	delete(f, "VersionId")
+	delete(f, "EvolutionId")
+	delete(f, "ChangeId")
+	delete(f, "Title")
+	delete(f, "Body")
+	delete(f, "Rejected")
+	delete(f, "RejectReason")
+	delete(f, "ConflictDecisionSet")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAgentMemoryEvolutionChangeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAgentMemoryEvolutionChangeResponseParams struct {
+	// 修正后的该条变更
+	Change *MemoryEvolutionChange `json:"Change,omitnil,omitempty" name:"Change"`
+
+	// 修正后这一轮仍未确认的冲突组数
+	UnconfirmedConflictGroupCount *int64 `json:"UnconfirmedConflictGroupCount,omitnil,omitempty" name:"UnconfirmedConflictGroupCount"`
+
+	// 修正后这一轮被单条驳回的变更数
+	RejectedChangeCount *int64 `json:"RejectedChangeCount,omitnil,omitempty" name:"RejectedChangeCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyAgentMemoryEvolutionChangeResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyAgentMemoryEvolutionChangeResponseParams `json:"Response"`
+}
+
+func (r *ModifyAgentMemoryEvolutionChangeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAgentMemoryEvolutionChangeResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -4194,5 +5336,119 @@ func (r *UnbindExternalAgentResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *UnbindExternalAgentResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type UploadHeader struct {
+	// <p>请求头名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>请求头取值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+// Predefined struct for user
+type UploadSessionAttachmentRequestParams struct {
+	// <p>目标会话 ID。内容、登记、确认三种模式都必须传。</p>
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// <p>文件名，含扩展名；服务端只取 basename，会剥掉路径。内容模式与登记模式必填，确认模式可省略。</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>文件原始字节的标准 Base64（去掉 data:...;base64, 前缀），空字符串表示空文件。仅内容模式使用：与 FileSize、ArtifactId 三者互斥。受云 API 请求包 10 MB 限制，原文件约 7.5 MB 以内；更大的文件改用 FileSize 登记直传。</p>
+	FileContent *string `json:"FileContent,omitnil,omitempty" name:"FileContent"`
+
+	// <p>登记模式必填：声明的文件字节数，必须与实际上传的字节数一致，也是直传 PUT 的长度约束。与 FileContent、ArtifactId 互斥。超过服务端上限返回 InvalidParameterValue.AttachmentTooLarge。</p>
+	FileSize *int64 `json:"FileSize,omitnil,omitempty" name:"FileSize"`
+
+	// <p>确认模式必填：登记步骤返回的产物 ID。确认成功后该 ID 才能随 ACP session/prompt 引用。与 FileContent、FileSize 互斥；同一 ID 可重复确认（幂等）。</p>
+	ArtifactId *string `json:"ArtifactId,omitnil,omitempty" name:"ArtifactId"`
+
+	// <p>文件 MIME 类型，未知时可省略，省略时按扩展名推断。登记模式下该值写入直传签名，PUT 时必须原样带上同一个值，否则存储拒绝。</p>
+	ContentType *string `json:"ContentType,omitnil,omitempty" name:"ContentType"`
+}
+
+type UploadSessionAttachmentRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>目标会话 ID。内容、登记、确认三种模式都必须传。</p>
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// <p>文件名，含扩展名；服务端只取 basename，会剥掉路径。内容模式与登记模式必填，确认模式可省略。</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>文件原始字节的标准 Base64（去掉 data:...;base64, 前缀），空字符串表示空文件。仅内容模式使用：与 FileSize、ArtifactId 三者互斥。受云 API 请求包 10 MB 限制，原文件约 7.5 MB 以内；更大的文件改用 FileSize 登记直传。</p>
+	FileContent *string `json:"FileContent,omitnil,omitempty" name:"FileContent"`
+
+	// <p>登记模式必填：声明的文件字节数，必须与实际上传的字节数一致，也是直传 PUT 的长度约束。与 FileContent、ArtifactId 互斥。超过服务端上限返回 InvalidParameterValue.AttachmentTooLarge。</p>
+	FileSize *int64 `json:"FileSize,omitnil,omitempty" name:"FileSize"`
+
+	// <p>确认模式必填：登记步骤返回的产物 ID。确认成功后该 ID 才能随 ACP session/prompt 引用。与 FileContent、FileSize 互斥；同一 ID 可重复确认（幂等）。</p>
+	ArtifactId *string `json:"ArtifactId,omitnil,omitempty" name:"ArtifactId"`
+
+	// <p>文件 MIME 类型，未知时可省略，省略时按扩展名推断。登记模式下该值写入直传签名，PUT 时必须原样带上同一个值，否则存储拒绝。</p>
+	ContentType *string `json:"ContentType,omitnil,omitempty" name:"ContentType"`
+}
+
+func (r *UploadSessionAttachmentRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UploadSessionAttachmentRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SessionId")
+	delete(f, "FileName")
+	delete(f, "FileContent")
+	delete(f, "FileSize")
+	delete(f, "ArtifactId")
+	delete(f, "ContentType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UploadSessionAttachmentRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UploadSessionAttachmentResponseParams struct {
+	// <p>会话产物 ID，随 ACP session/prompt 的 _meta[&quot;codebuddy.ai&quot;].artifactIds 下发；三种模式都会返回。</p>
+	ArtifactId *string `json:"ArtifactId,omitnil,omitempty" name:"ArtifactId"`
+
+	// <p>仅登记模式返回：COS 预签名上传地址。含签名凭据，禁止写日志或持久化。前端对该地址发 PUT，body 为文件本身。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UploadUrl *string `json:"UploadUrl,omitnil,omitempty" name:"UploadUrl"`
+
+	// <p>仅登记模式返回：PUT 必须原样携带的请求头。当前只含 Content-Type；Content-Length 由浏览器自动生成，其值必须等于登记时的 FileSize。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UploadHeaders []*UploadHeader `json:"UploadHeaders,omitnil,omitempty" name:"UploadHeaders"`
+
+	// <p>仅登记模式返回：UploadUrl 的失效时间，RFC3339 UTC，默认登记后 30 分钟。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UploadExpiredTime *string `json:"UploadExpiredTime,omitnil,omitempty" name:"UploadExpiredTime"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type UploadSessionAttachmentResponse struct {
+	*tchttp.BaseResponse
+	Response *UploadSessionAttachmentResponseParams `json:"Response"`
+}
+
+func (r *UploadSessionAttachmentResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UploadSessionAttachmentResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
