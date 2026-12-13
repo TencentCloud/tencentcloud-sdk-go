@@ -25,13 +25,13 @@ type CreateProductSecretRequestParams struct {
 	// <p>凭据名称，同一region内不可重复，最长128字节，使用字母、数字或者 - _ 的组合，第一个字符必须为字母或者数字。</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// <p>创建的云产品账号名称。</p><p>入参限制：账号名称的格式和长度限制以对应云产品为准，并需预留轮转账号名称所需的长度。</p>
+	// <p>创建的云产品账号名称。</p><p>入参限制：以字母开头，只能包含字母、数字和下划线；长度不能超过对应云产品账号名的最大长度，并需为轮转账号名预留 _r 后缀所占的 2 个字符。</p>
 	UserNamePrefix *string `json:"UserNamePrefix,omitnil,omitempty" name:"UserNamePrefix"`
 
 	// <p>凭据所绑定的云产品名称，如Mysql，可以通过DescribeSupportedProducts接口获取所支持的云产品名称。</p>
 	ProductName *string `json:"ProductName,omitnil,omitempty" name:"ProductName"`
 
-	// <p>云产品实例ID。</p>
+	// <p>云产品实例ID。</p><p>取值参考：</p><ul><li>DescribeInstanceInfo</li><li><a href="https://cloud.tencent.com/document/api/240/35769">DescribeDBInstances</a></li><li><a href="https://cloud.tencent.com/document/api/239/20018">DescribeInstances</a></li><li>DescribeInstances</li></ul><p>实例ID为凭据所绑定云产品的实例ID，请通过对应云产品的实例查询接口获取；PostgreSQL、TDSQL-C 等产品可在对应产品的控制台实例列表中查看。</p>
 	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
 	// <p>账号的域名，IP形式，支持填入%。</p>
@@ -58,7 +58,7 @@ type CreateProductSecretRequestParams struct {
 	// <p>轮转周期，以天为单位，默认为1天。</p>
 	RotationFrequency *int64 `json:"RotationFrequency,omitnil,omitempty" name:"RotationFrequency"`
 
-	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p>
+	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p><p>取值参考：DescribeClusters</p><p>可通过云加密机服务的 DescribeClusters 接口查询集群列表获取。</p>
 	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
 
 	// <p>账户备注</p>
@@ -80,13 +80,13 @@ type CreateProductSecretRequest struct {
 	// <p>凭据名称，同一region内不可重复，最长128字节，使用字母、数字或者 - _ 的组合，第一个字符必须为字母或者数字。</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// <p>创建的云产品账号名称。</p><p>入参限制：账号名称的格式和长度限制以对应云产品为准，并需预留轮转账号名称所需的长度。</p>
+	// <p>创建的云产品账号名称。</p><p>入参限制：以字母开头，只能包含字母、数字和下划线；长度不能超过对应云产品账号名的最大长度，并需为轮转账号名预留 _r 后缀所占的 2 个字符。</p>
 	UserNamePrefix *string `json:"UserNamePrefix,omitnil,omitempty" name:"UserNamePrefix"`
 
 	// <p>凭据所绑定的云产品名称，如Mysql，可以通过DescribeSupportedProducts接口获取所支持的云产品名称。</p>
 	ProductName *string `json:"ProductName,omitnil,omitempty" name:"ProductName"`
 
-	// <p>云产品实例ID。</p>
+	// <p>云产品实例ID。</p><p>取值参考：</p><ul><li>DescribeInstanceInfo</li><li><a href="https://cloud.tencent.com/document/api/240/35769">DescribeDBInstances</a></li><li><a href="https://cloud.tencent.com/document/api/239/20018">DescribeInstances</a></li><li>DescribeInstances</li></ul><p>实例ID为凭据所绑定云产品的实例ID，请通过对应云产品的实例查询接口获取；PostgreSQL、TDSQL-C 等产品可在对应产品的控制台实例列表中查看。</p>
 	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
 	// <p>账号的域名，IP形式，支持填入%。</p>
@@ -113,7 +113,7 @@ type CreateProductSecretRequest struct {
 	// <p>轮转周期，以天为单位，默认为1天。</p>
 	RotationFrequency *int64 `json:"RotationFrequency,omitnil,omitempty" name:"RotationFrequency"`
 
-	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p>
+	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p><p>取值参考：DescribeClusters</p><p>可通过云加密机服务的 DescribeClusters 接口查询集群列表获取。</p>
 	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
 
 	// <p>账户备注</p>
@@ -218,7 +218,7 @@ type CreateSSHKeyPairSecretRequestParams struct {
 	// <p>用户自定义输入的SSH密钥对的名称，可由数字，字母和下划线组成，只能以数字和字母开头，长度不超过25个字符。</p>
 	SSHKeyName *string `json:"SSHKeyName,omitnil,omitempty" name:"SSHKeyName"`
 
-	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p>
+	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p><p>取值参考：DescribeClusters</p><p>可通过云加密机服务的 DescribeClusters 接口查询集群列表获取。</p>
 	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
 
 	// <p>凭据加密类型</p><p>枚举值：</p><ul><li>0： KMS 密钥</li><li>1： 软件密钥</li></ul><p>默认值：0</p>
@@ -249,7 +249,7 @@ type CreateSSHKeyPairSecretRequest struct {
 	// <p>用户自定义输入的SSH密钥对的名称，可由数字，字母和下划线组成，只能以数字和字母开头，长度不超过25个字符。</p>
 	SSHKeyName *string `json:"SSHKeyName,omitnil,omitempty" name:"SSHKeyName"`
 
-	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p>
+	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p><p>取值参考：DescribeClusters</p><p>可通过云加密机服务的 DescribeClusters 接口查询集群列表获取。</p>
 	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
 
 	// <p>凭据加密类型</p><p>枚举值：</p><ul><li>0： KMS 密钥</li><li>1： 软件密钥</li></ul><p>默认值：0</p>
@@ -352,7 +352,7 @@ type CreateSecretRequestParams struct {
 	// <p>标签列表</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p>
+	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p><p>取值参考：DescribeClusters</p><p>可通过云加密机服务的 DescribeClusters 接口查询集群列表获取。</p>
 	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
 
 	// <p>凭据加密类型</p><p>枚举值：</p><ul><li>0： KMS 密钥加密</li><li>1： 软密钥加密</li></ul>
@@ -392,7 +392,7 @@ type CreateSecretRequest struct {
 	// <p>标签列表</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p>
+	// <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p><p>取值参考：DescribeClusters</p><p>可通过云加密机服务的 DescribeClusters 接口查询集群列表获取。</p>
 	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
 
 	// <p>凭据加密类型</p><p>枚举值：</p><ul><li>0： KMS 密钥加密</li><li>1： 软密钥加密</li></ul>
@@ -507,7 +507,7 @@ func (r *CreateServiceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateServiceResponseParams struct {
-	// <p>义SSM 服务资源 ID，供调用方保存并标识该服务资源。</p><p>参数格式：一期后付费为 ssm_ 加 AppId，如 ssm_1250000000。</p><p>默认值：留空。</p><p>返回时资源可能仍在发货，不代表服务已可用。</p>
+	// <p>SSM 服务资源 ID，供调用方保存并标识该服务资源。</p><p>参数格式：一期后付费为 ssm_ 加 AppId，如 ssm_1250000000。</p><p>默认值：留空。</p><p>返回时资源可能仍在发货，不代表服务已可用。</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
 	// <p>计费交易订单号，用于核对本次开通订单</p><p>参数格式：留空；不承诺固定长度或纯数字格式。</p><p>默认值：留空。</p><p>来自计费返回的订单号；订单形成不代表发货完成。</p>
@@ -541,7 +541,7 @@ type DeleteSecretRequestParams struct {
 	// <p>指定计划删除日期，单位（天），0（默认）表示立即删除， 1-30 表示预留的天数，超出该日期之后彻底删除。<br>当凭据类型为SSH密钥对凭据时，此字段只能取值只能为0。</p>
 	RecoveryWindowInDays *uint64 `json:"RecoveryWindowInDays,omitnil,omitempty" name:"RecoveryWindowInDays"`
 
-	// <p>当凭据类型为SSH密钥对凭据时，此字段有效，取值：<br>True -- 表示不仅仅清理此凭据中存储的SSH密钥信息，还会将SSH密钥对从CVM侧进行清理。注意，如果SSH密钥此时绑定了CVM实例，那么会清理失败。<br>False --  表示仅仅清理此凭据中存储的SSH密钥信息，不在CVM进侧进行清理。</p>
+	// <p>当凭据类型为SSH密钥对凭据时，此字段有效，取值：<br>True -- 表示不仅仅清理此凭据中存储的SSH密钥信息，还会将SSH密钥对从CVM侧进行清理。注意，如果SSH密钥此时绑定了CVM实例，那么会清理失败。<br>False --  表示仅仅清理此凭据中存储的SSH密钥信息，不在CVM侧进行清理。</p>
 	CleanSSHKey *bool `json:"CleanSSHKey,omitnil,omitempty" name:"CleanSSHKey"`
 
 	// <p>删除模式</p><p>枚举值：</p><ul><li>0： 仅删除凭据</li><li>1： 删除凭据和账号</li></ul><p>默认值为 0。值为 1 仅支持部分云产品凭据（SecretType 为 1 或 4）；PostgreSQL 和 MongoDB 不支持。对拟删除且非受保护的云账号，若被其他凭据引用会拒绝删除。</p>
@@ -560,7 +560,7 @@ type DeleteSecretRequest struct {
 	// <p>指定计划删除日期，单位（天），0（默认）表示立即删除， 1-30 表示预留的天数，超出该日期之后彻底删除。<br>当凭据类型为SSH密钥对凭据时，此字段只能取值只能为0。</p>
 	RecoveryWindowInDays *uint64 `json:"RecoveryWindowInDays,omitnil,omitempty" name:"RecoveryWindowInDays"`
 
-	// <p>当凭据类型为SSH密钥对凭据时，此字段有效，取值：<br>True -- 表示不仅仅清理此凭据中存储的SSH密钥信息，还会将SSH密钥对从CVM侧进行清理。注意，如果SSH密钥此时绑定了CVM实例，那么会清理失败。<br>False --  表示仅仅清理此凭据中存储的SSH密钥信息，不在CVM进侧进行清理。</p>
+	// <p>当凭据类型为SSH密钥对凭据时，此字段有效，取值：<br>True -- 表示不仅仅清理此凭据中存储的SSH密钥信息，还会将SSH密钥对从CVM侧进行清理。注意，如果SSH密钥此时绑定了CVM实例，那么会清理失败。<br>False --  表示仅仅清理此凭据中存储的SSH密钥信息，不在CVM侧进行清理。</p>
 	CleanSSHKey *bool `json:"CleanSSHKey,omitnil,omitempty" name:"CleanSSHKey"`
 
 	// <p>删除模式</p><p>枚举值：</p><ul><li>0： 仅删除凭据</li><li>1： 删除凭据和账号</li></ul><p>默认值为 0。值为 1 仅支持部分云产品凭据（SecretType 为 1 或 4）；PostgreSQL 和 MongoDB 不支持。对拟删除且非受保护的云账号，若被其他凭据引用会拒绝删除。</p>
@@ -806,7 +806,7 @@ func (r *DescribeRotationDetailRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRotationDetailResponseParams struct {
-	// <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
+	// <p>是否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
 	EnableRotation *bool `json:"EnableRotation,omitnil,omitempty" name:"EnableRotation"`
 
 	// <p>凭据配置的轮转周期。云产品凭据和访问密钥凭据以天为单位。</p>
@@ -964,7 +964,7 @@ type DescribeSecretResponseParams struct {
 	// <p>凭据状态：Enabled、Disabled、PendingDelete, Creating, Failed。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>删除日期，uinx 时间戳，非计划删除状态的凭据为0。</p>
+	// <p>删除日期，unix 时间戳，非计划删除状态的凭据为0。</p>
 	DeleteTime *uint64 `json:"DeleteTime,omitnil,omitempty" name:"DeleteTime"`
 
 	// <p>创建日期。</p>
@@ -1747,17 +1747,7 @@ func (r *ListSecretsResponse) FromJsonString(s string) error {
 }
 
 type ProductPrivilegeUnit struct {
-	// 权限名称，当前可选：
-	// GlobalPrivileges
-	// DatabasePrivileges
-	// TablePrivileges
-	// ColumnPrivileges
-	// 
-	// 当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；
-	// 
-	// 当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；
-	// 
-	// 当权限为ColumnPrivileges时，必须通过参数Database、TableName和CoulmnName指定数据库、数据库中的表名以及表中的列名。
+	// <p>权限名称。</p><p>权限名称，当前可选：<br>GlobalPrivileges<br>DatabasePrivileges<br>TablePrivileges<br>ColumnPrivileges</p><p>当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；</p><p>当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；</p><p>当权限为ColumnPrivileges时，必须通过参数Database、TableName和ColumnName指定数据库、数据库中的表名以及表中的列名。</p>
 	PrivilegeName *string `json:"PrivilegeName,omitnil,omitempty" name:"PrivilegeName"`
 
 	// 权限列表。
@@ -2040,13 +2030,13 @@ func (r *RotateProductSecretResponse) FromJsonString(s string) error {
 }
 
 type SecretAccount struct {
-
+	// <p>凭据拥有者账号的主账号 UIN。</p>
 	AccountUin *string `json:"AccountUin,omitnil,omitempty" name:"AccountUin"`
 
-
+	// <p>凭据拥有者账号的名称。</p><p>拥有者为请求者本人（单账号场景）时，没有名称数据来源，返回空字符串。</p>
 	AccountName *string `json:"AccountName,omitnil,omitempty" name:"AccountName"`
 
-
+	// <p>凭据拥有者账号的 AppID。</p>
 	AccountAppID *string `json:"AccountAppID,omitnil,omitempty" name:"AccountAppID"`
 }
 
@@ -2077,7 +2067,7 @@ type SecretMetadata struct {
 	// <p>创建者UIN</p>
 	CreateUin *uint64 `json:"CreateUin,omitnil,omitempty" name:"CreateUin"`
 
-	// <p>凭据状态：Enabled、Disabled、PendingDelete、Creating、Failed</p>
+	// <p>凭据状态，取值如下：</p><p>枚举值：</p><ul><li>Enabled： 凭据已启用</li><li>Disabled： 凭据已禁用</li><li>PendingDelete： 计划删除中</li><li>PendingCreate： 云产品凭据创建中</li><li>CreateFailed： 云产品凭据创建失败</li><li>Deleting： 云产品凭据异步删除中</li><li>DeleteFailed： 云产品凭据异步删除失败</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>凭据删除日期，对于status为PendingDelete 的有效，unix时间戳</p>
@@ -2092,7 +2082,7 @@ type SecretMetadata struct {
 	// <p>1:--开启轮转；0--禁止轮转</p>
 	RotationStatus *int64 `json:"RotationStatus,omitnil,omitempty" name:"RotationStatus"`
 
-	// <p>下一次轮转开始时间，uinx 时间戳</p>
+	// <p>下一次轮转开始时间，unix 时间戳</p>
 	NextRotationTime *uint64 `json:"NextRotationTime,omitnil,omitempty" name:"NextRotationTime"`
 
 	// <p>0 -- 用户自定义凭据；<br>1 -- 云产品凭据；<br>2 -- SSH密钥对凭据；<br>3 -- 云API密钥对凭据；<br>4 -- Redis类型凭据；</p>
@@ -2134,7 +2124,7 @@ type SecretMetadata struct {
 	// <p>所属者 UIN 字符串</p><p>用以兼容uint64,防止精度丢失</p>
 	TargetUinString *string `json:"TargetUinString,omitnil,omitempty" name:"TargetUinString"`
 
-
+	// <p>凭据归属账号信息</p>
 	Owner *SecretAccount `json:"Owner,omitnil,omitempty" name:"Owner"`
 }
 
@@ -2150,7 +2140,7 @@ type TagFilter struct {
 	// 标签键
 	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 
-	// 标签值
+	// <p>标签值。</p><p>标签值</p>
 	TagValue []*string `json:"TagValue,omitnil,omitempty" name:"TagValue"`
 }
 
@@ -2230,7 +2220,7 @@ type UpdateRotationStatusRequestParams struct {
 	// <p>云产品凭据名称。</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
+	// <p>是否开启轮转。</p><p>枚举值：</p><ul><li>true： 开启轮转</li><li>false： 禁止轮转</li></ul>
 	EnableRotation *bool `json:"EnableRotation,omitnil,omitempty" name:"EnableRotation"`
 
 	// <p>轮转周期，以天为单位。开启轮转时需传入符合该凭据类型要求的周期。</p>
@@ -2249,7 +2239,7 @@ type UpdateRotationStatusRequest struct {
 	// <p>云产品凭据名称。</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
+	// <p>是否开启轮转。</p><p>枚举值：</p><ul><li>true： 开启轮转</li><li>false： 禁止轮转</li></ul>
 	EnableRotation *bool `json:"EnableRotation,omitnil,omitempty" name:"EnableRotation"`
 
 	// <p>轮转周期，以天为单位。开启轮转时需传入符合该凭据类型要求的周期。</p>

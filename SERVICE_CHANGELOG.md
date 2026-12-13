@@ -1,4 +1,4 @@
-# Release v1.3.231
+# Release v1.3.232
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -271,6 +271,28 @@
 
 
 ## Agent 沙箱服务(ags) 版本：2025-09-20
+
+### 第 46 次发布
+
+发布时间：2026-12-14 01:05:02
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribePreCacheImageList](https://cloud.tencent.com/document/api/1814/139441)
+
+	* 新增入参：Limit, Offset
+
+
+修改数据结构：
+
+* [APIKeyInfo](https://cloud.tencent.com/document/api/1814/124823#APIKeyInfo)
+
+	* 新增成员：LastUsedAt
+
 
 ### 第 45 次发布
 
@@ -1661,6 +1683,22 @@
 
 ## 云安全中心(csip) 版本：2022-11-21
 
+### 第 126 次发布
+
+发布时间：2026-12-14 01:28:47
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [ModifyLogAnalysisAccessConfig](https://cloud.tencent.com/document/api/664/142282)
+
+新增数据结构：
+
+* [LogAccessSourceEntry](https://cloud.tencent.com/document/api/664/90825#LogAccessSourceEntry)
+
 ### 第 125 次发布
 
 发布时间：2026-12-11 01:29:07
@@ -1982,6 +2020,21 @@
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
 
+### 第 26 次发布
+
+发布时间：2026-12-14 01:42:48
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [GetQueryRunRsp](https://cloud.tencent.com/document/api/1835/138006#GetQueryRunRsp)
+
+	* <font color="#dd0000">**删除成员**：</font>DashBoardConf
+
+
 ### 第 25 次发布
 
 发布时间：2026-12-11 01:43:26
@@ -2283,6 +2336,25 @@
 
 
 ## 数据库智能管家 DBbrain(dbbrain) 版本：2019-10-16
+
+
+
+## 云数据库独享集群(dbdc) 版本：2020-10-29
+
+### 第 19 次发布
+
+发布时间：2026-12-14 01:45:19
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateDBCustomNodes](https://cloud.tencent.com/document/api/1322/132929)
+
+	* 新增入参：UserData
+
 
 
 
@@ -2635,6 +2707,38 @@
 
 
 ## Elasticsearch Service(es) 版本：2018-04-16
+
+### 第 116 次发布
+
+发布时间：2026-12-14 01:56:32
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [RestartInstance](https://cloud.tencent.com/document/api/845/30630)
+
+	* 新增入参：EnableGrayUpgrade, AcceptUnhealthyRisk
+
+* [UpgradeInstance](https://cloud.tencent.com/document/api/845/36270)
+
+	* 新增入参：EnableGrayUpgrade, AcceptUnhealthyRisk
+
+
+新增数据结构：
+
+* [GrayBatch](https://cloud.tencent.com/document/api/845/30634#GrayBatch)
+* [GrayNodeState](https://cloud.tencent.com/document/api/845/30634#GrayNodeState)
+* [GrayUpgradeOperation](https://cloud.tencent.com/document/api/845/30634#GrayUpgradeOperation)
+
+修改数据结构：
+
+* [Operation](https://cloud.tencent.com/document/api/845/30634#Operation)
+
+	* 新增成员：GrayUpgrade
+
 
 ### 第 115 次发布
 
@@ -3613,6 +3717,21 @@
 
 ## 流计算 Oceanus(oceanus) 版本：2019-04-22
 
+### 第 100 次发布
+
+发布时间：2026-12-14 02:23:08
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeJobSavepoint](https://cloud.tencent.com/document/api/849/74226)
+
+	* 新增入参：JobInstanceSerialId
+
+
 ### 第 99 次发布
 
 发布时间：2026-12-10 02:30:52
@@ -4050,6 +4169,48 @@
 
 
 
+## 短信(sms) 版本：2021-01-11
+
+### 第 10 次发布
+
+发布时间：2026-12-14 02:32:33
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [PullSmsSendStatus](https://cloud.tencent.com/document/api/382/52068#PullSmsSendStatus)
+
+	* 新增成员：SubError, SubErrorDesc
+
+* [SendRecord](https://cloud.tencent.com/document/api/382/52068#SendRecord)
+
+	* 新增成员：SubError, SubErrorDesc
+
+
+
+
+## 短信(sms) 版本：2019-07-11
+
+### 第 11 次发布
+
+发布时间：2026-12-14 02:32:22
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [PullSmsSendStatus](https://cloud.tencent.com/document/api/382/38779#PullSmsSendStatus)
+
+	* 新增成员：SubError, SubErrorDesc
+
+
+
+
 ## 凭据管理系统(ssm) 版本：2019-09-23
 
 ### 第 22 次发布
@@ -4189,6 +4350,40 @@
 
 
 ## 云开发 CloudBase(tcb) 版本：2018-06-08
+
+### 第 187 次发布
+
+发布时间：2026-12-14 02:36:39
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeEnvInfo](https://cloud.tencent.com/document/api/876/140606)
+
+	* 新增入参：EnvId
+
+
+新增数据结构：
+
+* [QpsConfig](https://cloud.tencent.com/document/api/876/34822#QpsConfig)
+
+修改数据结构：
+
+* [EnvBillingInfoItem](https://cloud.tencent.com/document/api/876/34822#EnvBillingInfoItem)
+
+	* 新增成员：EnvQps
+
+* [EnvInfo](https://cloud.tencent.com/document/api/876/34822#EnvInfo)
+
+	* 新增成员：PlatformId
+
+* [FunctionInfo](https://cloud.tencent.com/document/api/876/34822#FunctionInfo)
+
+	* 新增成员：Backend
+
 
 ### 第 186 次发布
 
@@ -4397,6 +4592,108 @@
 * [ReplicationPolicyInfo](https://cloud.tencent.com/document/api/1141/41603#ReplicationPolicyInfo)
 
 	* 新增成员：Deletion
+
+
+
+
+## 消息队列 TDMQ(tdmq) 版本：2020-02-17
+
+### 第 181 次发布
+
+发布时间：2026-12-11 12:07:59
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateRabbitMQPrometheusEndpoint](https://cloud.tencent.com/document/api/1179/142238)
+* [DeleteRabbitMQPrometheusEndpoint](https://cloud.tencent.com/document/api/1179/142237)
+* [DescribeRabbitMQPrometheusEndpoint](https://cloud.tencent.com/document/api/1179/142236)
+
+修改接口：
+
+* [CreateRocketMQVipInstance](https://cloud.tencent.com/document/api/1179/95721)
+
+	* 新增入参：BillingFlow, MaxTopicNum, PayMode, RenewFlag
+
+	* <font color="#dd0000">**修改入参**：</font>VpcInfo, ZoneIds, TimeSpan
+
+* [DescribeRocketMQMsg](https://cloud.tencent.com/document/api/1179/91055)
+
+	* 新增出参：DuplicateMessages, DuplicateMessagesCount
+
+* [DescribeRocketMQMsgTrace](https://cloud.tencent.com/document/api/1179/97760)
+
+	* 新增入参：QueryDelayMessage, QueryRetryMessage
+
+* [ExportRocketMQMessageDetail](https://cloud.tencent.com/document/api/1179/103002)
+
+	* 新增入参：QueryRetryMessage, GroupId
+
+
+新增数据结构：
+
+* [DuplicateMsgItem](https://cloud.tencent.com/document/api/1179/46089#DuplicateMsgItem)
+* [RocketMQVpcInfo](https://cloud.tencent.com/document/api/1179/46089#RocketMQVpcInfo)
+* [RouterNetworkConnectConfig](https://cloud.tencent.com/document/api/1179/46089#RouterNetworkConnectConfig)
+
+<font color="#dd0000">**删除数据结构**：</font>
+
+* VpcConfig
+
+修改数据结构：
+
+* [PrometheusEndpointInfo](https://cloud.tencent.com/document/api/1179/46089#PrometheusEndpointInfo)
+
+	* <font color="#dd0000">**修改成员**：</font>PrometheusEndpointStatus, VpcPrometheusEndpoint, NodePrometheusAddress, VpcEndpointInfo
+
+* [PulsarProClusterInfo](https://cloud.tencent.com/document/api/1179/46089#PulsarProClusterInfo)
+
+	* 新增成员：PayMode
+
+* [PulsarProClusterSpecInfo](https://cloud.tencent.com/document/api/1179/46089#PulsarProClusterSpecInfo)
+
+	* 新增成员：TopicsPartitionsUsed, TopicsUsed, MaxTopicsUpperBound
+
+* [RocketMQClusterInfo](https://cloud.tencent.com/document/api/1179/46089#RocketMQClusterInfo)
+
+	* 新增成员：PayMode
+
+	* <font color="#dd0000">**修改成员**：</font>Vpcs
+
+* [RocketMQGroupConfig](https://cloud.tencent.com/document/api/1179/46089#RocketMQGroupConfig)
+
+	* 新增成员：TagList
+
+* [RocketMQMsgLog](https://cloud.tencent.com/document/api/1179/46089#RocketMQMsgLog)
+
+	* 新增成员：EnterDeadLetterTime
+
+* [RocketMQRouterRuleInfo](https://cloud.tencent.com/document/api/1179/46089#RocketMQRouterRuleInfo)
+
+	* 新增成员：SourceNetworkConnectConfig, TargetNetworkConnectConfig
+
+* [RocketMQTopicConfig](https://cloud.tencent.com/document/api/1179/46089#RocketMQTopicConfig)
+
+	* 新增成员：TagList
+
+* [RouterRocketMQSource](https://cloud.tencent.com/document/api/1179/46089#RouterRocketMQSource)
+
+	* 新增成员：AliYunServerlessPublicEndpoint, PayloadSql
+
+* [RouterRocketMQTarget](https://cloud.tencent.com/document/api/1179/46089#RouterRocketMQTarget)
+
+	* 新增成员：AliYunServerlessPublicEndpoint
+
+* [RouterTencentMQTTSource](https://cloud.tencent.com/document/api/1179/46089#RouterTencentMQTTSource)
+
+	* 新增成员：PayloadSql
+
+* [RouterTencentRocketMQSource](https://cloud.tencent.com/document/api/1179/46089#RouterTencentRocketMQSource)
+
+	* 新增成员：PayloadSql
 
 
 
@@ -5513,6 +5810,34 @@
 
 
 ## 云点播(vod) 版本：2018-07-17
+
+### 第 302 次发布
+
+发布时间：2026-12-14 02:59:23
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [AigcImageTaskSvgUsage](https://cloud.tencent.com/document/api/266/31773#AigcImageTaskSvgUsage)
+* [AigcImageTaskUsage](https://cloud.tencent.com/document/api/266/31773#AigcImageTaskUsage)
+
+修改数据结构：
+
+* [AdaptiveDynamicStreamingTaskInput](https://cloud.tencent.com/document/api/266/31773#AdaptiveDynamicStreamingTaskInput)
+
+	* 新增成员：OutputObjectPath
+
+* [AigcImageTaskOutput](https://cloud.tencent.com/document/api/266/31773#AigcImageTaskOutput)
+
+	* 新增成员：Usage, SvgUsage
+
+* [TranscodeTaskInput](https://cloud.tencent.com/document/api/266/31773#TranscodeTaskInput)
+
+	* 新增成员：OutputObjectPath
+
 
 ### 第 301 次发布
 

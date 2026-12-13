@@ -616,6 +616,12 @@ type CreateCloneInstanceRequestParams struct {
 	// <p>源实例id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
+	// <p>存储节点CPU核数</p>
+	StorageNodeCpu *int64 `json:"StorageNodeCpu,omitnil,omitempty" name:"StorageNodeCpu"`
+
+	// <p>存储节点内存大小</p>
+	StorageNodeMem *int64 `json:"StorageNodeMem,omitnil,omitempty" name:"StorageNodeMem"`
+
 	// <p>实例名称，要求长度1-60，允许包含中文、英文大小写、数字、-、_</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
@@ -624,12 +630,6 @@ type CreateCloneInstanceRequestParams struct {
 
 	// <p>备份回档名称</p>
 	BackupName *string `json:"BackupName,omitnil,omitempty" name:"BackupName"`
-
-	// <p>存储节点CPU核数</p>
-	StorageNodeCpu *int64 `json:"StorageNodeCpu,omitnil,omitempty" name:"StorageNodeCpu"`
-
-	// <p>存储节点内存大小</p>
-	StorageNodeMem *int64 `json:"StorageNodeMem,omitnil,omitempty" name:"StorageNodeMem"`
 
 	// <p>创建版本</p>
 	CreateVersion *string `json:"CreateVersion,omitnil,omitempty" name:"CreateVersion"`
@@ -683,6 +683,12 @@ type CreateCloneInstanceRequest struct {
 	// <p>源实例id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
+	// <p>存储节点CPU核数</p>
+	StorageNodeCpu *int64 `json:"StorageNodeCpu,omitnil,omitempty" name:"StorageNodeCpu"`
+
+	// <p>存储节点内存大小</p>
+	StorageNodeMem *int64 `json:"StorageNodeMem,omitnil,omitempty" name:"StorageNodeMem"`
+
 	// <p>实例名称，要求长度1-60，允许包含中文、英文大小写、数字、-、_</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
@@ -691,12 +697,6 @@ type CreateCloneInstanceRequest struct {
 
 	// <p>备份回档名称</p>
 	BackupName *string `json:"BackupName,omitnil,omitempty" name:"BackupName"`
-
-	// <p>存储节点CPU核数</p>
-	StorageNodeCpu *int64 `json:"StorageNodeCpu,omitnil,omitempty" name:"StorageNodeCpu"`
-
-	// <p>存储节点内存大小</p>
-	StorageNodeMem *int64 `json:"StorageNodeMem,omitnil,omitempty" name:"StorageNodeMem"`
 
 	// <p>创建版本</p>
 	CreateVersion *string `json:"CreateVersion,omitnil,omitempty" name:"CreateVersion"`
@@ -745,11 +745,11 @@ func (r *CreateCloneInstanceRequest) FromJsonString(s string) error {
 	delete(f, "Disk")
 	delete(f, "StorageNodeNum")
 	delete(f, "InstanceId")
+	delete(f, "StorageNodeCpu")
+	delete(f, "StorageNodeMem")
 	delete(f, "InstanceName")
 	delete(f, "ResourceTags")
 	delete(f, "BackupName")
-	delete(f, "StorageNodeCpu")
-	delete(f, "StorageNodeMem")
 	delete(f, "CreateVersion")
 	delete(f, "Vport")
 	delete(f, "RecoverTime")

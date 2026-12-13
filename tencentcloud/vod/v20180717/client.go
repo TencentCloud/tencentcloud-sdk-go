@@ -1440,6 +1440,7 @@ func NewCreateAigcVideoRedrawTaskResponse() (response *CreateAigcVideoRedrawTask
 //  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
 //  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
 func (c *Client) CreateAigcVideoRedrawTask(request *CreateAigcVideoRedrawTaskRequest) (response *CreateAigcVideoRedrawTaskResponse, err error) {
     return c.CreateAigcVideoRedrawTaskWithContext(context.Background(), request)
 }
@@ -1458,6 +1459,7 @@ func (c *Client) CreateAigcVideoRedrawTask(request *CreateAigcVideoRedrawTaskReq
 //  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
 //  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
 func (c *Client) CreateAigcVideoRedrawTaskWithContext(ctx context.Context, request *CreateAigcVideoRedrawTaskRequest) (response *CreateAigcVideoRedrawTaskResponse, err error) {
     if request == nil {
         request = NewCreateAigcVideoRedrawTaskRequest()
@@ -1508,6 +1510,7 @@ func NewCreateAigcVideoTaskResponse() (response *CreateAigcVideoTaskResponse) {
 //  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
 //  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
 func (c *Client) CreateAigcVideoTask(request *CreateAigcVideoTaskRequest) (response *CreateAigcVideoTaskResponse, err error) {
     return c.CreateAigcVideoTaskWithContext(context.Background(), request)
 }
@@ -1526,6 +1529,7 @@ func (c *Client) CreateAigcVideoTask(request *CreateAigcVideoTaskRequest) (respo
 //  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
 //  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
 func (c *Client) CreateAigcVideoTaskWithContext(ctx context.Context, request *CreateAigcVideoTaskRequest) (response *CreateAigcVideoTaskResponse, err error) {
     if request == nil {
         request = NewCreateAigcVideoTaskRequest()
@@ -5025,6 +5029,8 @@ func NewDeleteMediaResponse() (response *DeleteMediaResponse) {
 //
 // * 注意：原文件删除后，无法发起转码、微信发布等任何视频处理操作。
 //
+// * 注意：删除媒体会刷新该媒体及其视频处理文件的 URL（原始文件、如转码视频、雪碧图、截图、微信发布视频等），每天最多刷新100000个URL，超过该配额会刷新失败，此时可以正常访问被删除媒体未被刷新的资源。（每天100000个URL的配额和RefreshUrlCache接口、ForbidMediaDistribution接口共用）
+//
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_INVALIDVODUSER = "FailedOperation.InvalidVodUser"
@@ -5041,6 +5047,8 @@ func (c *Client) DeleteMedia(request *DeleteMediaRequest) (response *DeleteMedia
 // * 可单独删除指定 ID 的视频文件下的原文件、转码视频、微信发布视频等；
 //
 // * 注意：原文件删除后，无法发起转码、微信发布等任何视频处理操作。
+//
+// * 注意：删除媒体会刷新该媒体及其视频处理文件的 URL（原始文件、如转码视频、雪碧图、截图、微信发布视频等），每天最多刷新100000个URL，超过该配额会刷新失败，此时可以正常访问被删除媒体未被刷新的资源。（每天100000个URL的配额和RefreshUrlCache接口、ForbidMediaDistribution接口共用）
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -11709,7 +11717,7 @@ func NewModifyAigcQuotaResponse() (response *ModifyAigcQuotaResponse) {
 //
 // 
 //
-// 由于AGC内客生成为异步任务，无法获取实时用量数据，因此配额限制存在一定误差，无法实现与设置额度完全精准的控制。
+// 由于 AIGC 内容生成为异步任务，无法获取实时用量数据，因此配额限制存在一定误差，无法实现与设置额度完全精准的控制。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
@@ -11724,7 +11732,7 @@ func (c *Client) ModifyAigcQuota(request *ModifyAigcQuotaRequest) (response *Mod
 //
 // 
 //
-// 由于AGC内客生成为异步任务，无法获取实时用量数据，因此配额限制存在一定误差，无法实现与设置额度完全精准的控制。
+// 由于 AIGC 内容生成为异步任务，无法获取实时用量数据，因此配额限制存在一定误差，无法实现与设置额度完全精准的控制。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"

@@ -1383,7 +1383,7 @@ func NewGetServiceStatusResponse() (response *GetServiceStatusResponse) {
 }
 
 // GetServiceStatus
-// 该接口用户获取用户SecretsManager服务开通状态。
+// 该接口用于获取用户SecretsManager服务开通状态。
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
@@ -1393,7 +1393,7 @@ func (c *Client) GetServiceStatus(request *GetServiceStatusRequest) (response *G
 }
 
 // GetServiceStatus
-// 该接口用户获取用户SecretsManager服务开通状态。
+// 该接口用于获取用户SecretsManager服务开通状态。
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"

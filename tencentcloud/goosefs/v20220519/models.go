@@ -3198,20 +3198,20 @@ type LinuxNodeAttribute struct {
 
 // Predefined struct for user
 type ListClustersRequestParams struct {
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页的数量
+	// <p>每页的数量</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type ListClustersRequest struct {
 	*tchttp.BaseRequest
 	
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页的数量
+	// <p>每页的数量</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -3237,10 +3237,10 @@ func (r *ListClustersRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ListClustersResponseParams struct {
-	// 总共的文件系统数量
+	// <p>总共的文件系统数量</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 集群基本字段列表
+	// <p>集群基本字段列表</p>
 	ClusterInfoList []*ClusterInfo `json:"ClusterInfoList,omitnil,omitempty" name:"ClusterInfoList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

@@ -6685,12 +6685,15 @@ func (r *DescribeEnvAccountCircleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeEnvInfoRequestParams struct {
-
+	// <p>环境Id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
 }
 
 type DescribeEnvInfoRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>环境Id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
 }
 
 func (r *DescribeEnvInfoRequest) ToJsonString() string {
@@ -6705,7 +6708,7 @@ func (r *DescribeEnvInfoRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "EnvId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEnvInfoRequest has unknown keys!", "")
 	}
@@ -9486,6 +9489,9 @@ type EnvBillingInfoItem struct {
 
 	// <p>是否已激活，可取值：yes/no。</p>
 	EnvActivated *string `json:"EnvActivated,omitnil,omitempty" name:"EnvActivated"`
+
+	// <p>环境QPS配置信息</p>
+	EnvQps *QpsConfig `json:"EnvQps,omitnil,omitempty" name:"EnvQps"`
 }
 
 type EnvInfo struct {
@@ -9508,12 +9514,15 @@ type EnvInfo struct {
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>数据库列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
 	Databases []*DatabasesInfo `json:"Databases,omitnil,omitempty" name:"Databases"`
 
 	// <p>存储列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
 	Storages []*StorageInfo `json:"Storages,omitnil,omitempty" name:"Storages"`
 
 	// <p>函数列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
 	Functions []*FunctionInfo `json:"Functions,omitnil,omitempty" name:"Functions"`
 
 	// <p>tcb产品套餐ID，参考DescribePackages接口的返回值。</p>
@@ -9523,9 +9532,11 @@ type EnvInfo struct {
 	PackageName *string `json:"PackageName,omitnil,omitempty" name:"PackageName"`
 
 	// <p>云日志服务列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
 	LogServices []*LogServiceInfo `json:"LogServices,omitnil,omitempty" name:"LogServices"`
 
 	// <p>静态资源信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
 	StaticStorages []*StaticStorageInfo `json:"StaticStorages,omitnil,omitempty" name:"StaticStorages"`
 
 	// <p>是否到期自动降为免费版</p>
@@ -9544,9 +9555,11 @@ type EnvInfo struct {
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
 	// <p>环境标签列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
 	// <p>自定义日志服务</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
 	CustomLogServices []*ClsInfo `json:"CustomLogServices,omitnil,omitempty" name:"CustomLogServices"`
 
 	// <p>环境类型：baas, run, hoting, weda</p>
@@ -9569,6 +9582,9 @@ type EnvInfo struct {
 
 	// <p>pg信息</p>
 	PostgreSQL []*PostgreSQLInfo `json:"PostgreSQL,omitnil,omitempty" name:"PostgreSQL"`
+
+	// <p>平台版套餐id</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
 }
 
 type EnvPkgCreditsUsage struct {
@@ -9782,12 +9798,14 @@ type FunctionEnvironment struct {
 }
 
 type FunctionInfo struct {
-	// 命名空间
+	// <p>命名空间</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 所属地域。
-	// 当前支持ap-shanghai
+	// <p>所属地域。<br>当前支持ap-shanghai</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>backend</p>
+	Backend *string `json:"Backend,omitnil,omitempty" name:"Backend"`
 }
 
 type FunctionLayer struct {
@@ -10886,22 +10904,22 @@ type LogResObject struct {
 }
 
 type LogServiceInfo struct {
-	// log名
+	// <p>log名</p>
 	LogsetName *string `json:"LogsetName,omitnil,omitempty" name:"LogsetName"`
 
-	// log-id
+	// <p>log-id</p>
 	LogsetId *string `json:"LogsetId,omitnil,omitempty" name:"LogsetId"`
 
-	// topic名
+	// <p>topic名</p>
 	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
 
-	// topic-id
+	// <p>topic-id</p>
 	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
 
-	// cls日志所属地域
+	// <p>cls日志所属地域</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// topic保存时长 默认7天
+	// <p>topic保存时长 默认7天</p>
 	Period *int64 `json:"Period,omitnil,omitempty" name:"Period"`
 }
 
@@ -14001,6 +14019,14 @@ func (r *PushPGUserMigrationsResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *PushPGUserMigrationsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type QpsConfig struct {
+
+	QpsQuota *int64 `json:"QpsQuota,omitnil,omitempty" name:"QpsQuota"`
+
+
+	QpsCustomLimit *int64 `json:"QpsCustomLimit,omitnil,omitempty" name:"QpsCustomLimit"`
 }
 
 // Predefined struct for user

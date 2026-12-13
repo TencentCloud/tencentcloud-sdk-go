@@ -42,14 +42,14 @@ type AlarmPolicy struct {
 
 // Predefined struct for user
 type DescribeHSMBySubnetIdRequestParams struct {
-	// Subnet标识符
+	// <p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 }
 
 type DescribeHSMBySubnetIdRequest struct {
 	*tchttp.BaseRequest
 	
-	// Subnet标识符
+	// <p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 }
 
@@ -74,10 +74,10 @@ func (r *DescribeHSMBySubnetIdRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeHSMBySubnetIdResponseParams struct {
-	// HSM数量
+	// <p>HSM数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 作为查询条件的SubnetId
+	// <p>SubnetId，可通过子网控制台查看。</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -162,32 +162,32 @@ func (r *DescribeHSMByVpcIdResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSubnetRequestParams struct {
-	// 返回数量。Limit需要在[1, 100]之间。
+	// <p>返回数量。Limit需要在[1, 100]之间。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量。偏移量最小为0。
+	// <p>偏移量。偏移量最小为0。</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 查询指定VpcId下的子网信息。
+	// <p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 过滤条件
+	// <p>过滤条件</p>
 	SearchWord *string `json:"SearchWord,omitnil,omitempty" name:"SearchWord"`
 }
 
 type DescribeSubnetRequest struct {
 	*tchttp.BaseRequest
 	
-	// 返回数量。Limit需要在[1, 100]之间。
+	// <p>返回数量。Limit需要在[1, 100]之间。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量。偏移量最小为0。
+	// <p>偏移量。偏移量最小为0。</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 查询指定VpcId下的子网信息。
+	// <p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 过滤条件
+	// <p>过滤条件</p>
 	SearchWord *string `json:"SearchWord,omitnil,omitempty" name:"SearchWord"`
 }
 
@@ -215,10 +215,10 @@ func (r *DescribeSubnetRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSubnetResponseParams struct {
-	// 返回的子网数量。
+	// <p>返回的子网数量。</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 返回的子网实例列表。
+	// <p>返回的子网实例列表。</p>
 	SubnetList []*Subnet `json:"SubnetList,omitnil,omitempty" name:"SubnetList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -243,14 +243,14 @@ func (r *DescribeSubnetResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSupportedHsmRequestParams struct {
-	// Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM
+	// <p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p>
 	HsmType *string `json:"HsmType,omitnil,omitempty" name:"HsmType"`
 }
 
 type DescribeSupportedHsmRequest struct {
 	*tchttp.BaseRequest
 	
-	// Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM
+	// <p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p>
 	HsmType *string `json:"HsmType,omitnil,omitempty" name:"HsmType"`
 }
 
@@ -275,7 +275,7 @@ func (r *DescribeSupportedHsmRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSupportedHsmResponseParams struct {
-	// 当前地域所支持的设备列表
+	// <p>当前地域所支持的设备列表</p>
 	DeviceTypes []*DeviceInfo `json:"DeviceTypes,omitnil,omitempty" name:"DeviceTypes"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -888,50 +888,50 @@ type HsmInfo struct {
 
 // Predefined struct for user
 type InquiryPriceBuyVsmRequestParams struct {
-	// 需购买实例的数量
+	// <p>需购买实例的数量</p>
 	GoodsNum *int64 `json:"GoodsNum,omitnil,omitempty" name:"GoodsNum"`
 
-	// 付费模式：0表示按需计费/后付费，1表示预付费
+	// <p>付费模式：0表示按需计费/后付费，1表示预付费</p>
 	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+	// <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p>
 	TimeSpan *string `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
 
-	// 商品的时间单位，m表示月，y表示年
+	// <p>商品的时间单位，m表示月，y表示年</p>
 	TimeUnit *string `json:"TimeUnit,omitnil,omitempty" name:"TimeUnit"`
 
-	// 默认为CREATE，可选RENEW
+	// <p>默认为CREATE，可选RENEW</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM
+	// <p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p>
 	HsmType *string `json:"HsmType,omitnil,omitempty" name:"HsmType"`
 
-	// 货币类型，默认为CNY
+	// <p>货币类型，默认为CNY</p>
 	Currency *string `json:"Currency,omitnil,omitempty" name:"Currency"`
 }
 
 type InquiryPriceBuyVsmRequest struct {
 	*tchttp.BaseRequest
 	
-	// 需购买实例的数量
+	// <p>需购买实例的数量</p>
 	GoodsNum *int64 `json:"GoodsNum,omitnil,omitempty" name:"GoodsNum"`
 
-	// 付费模式：0表示按需计费/后付费，1表示预付费
+	// <p>付费模式：0表示按需计费/后付费，1表示预付费</p>
 	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+	// <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p>
 	TimeSpan *string `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
 
-	// 商品的时间单位，m表示月，y表示年
+	// <p>商品的时间单位，m表示月，y表示年</p>
 	TimeUnit *string `json:"TimeUnit,omitnil,omitempty" name:"TimeUnit"`
 
-	// 默认为CREATE，可选RENEW
+	// <p>默认为CREATE，可选RENEW</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM
+	// <p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p>
 	HsmType *string `json:"HsmType,omitnil,omitempty" name:"HsmType"`
 
-	// 货币类型，默认为CNY
+	// <p>货币类型，默认为CNY</p>
 	Currency *string `json:"Currency,omitnil,omitempty" name:"Currency"`
 }
 
@@ -962,19 +962,19 @@ func (r *InquiryPriceBuyVsmRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type InquiryPriceBuyVsmResponseParams struct {
-	// 原始总金额，浮点型参数，精确到小数点后两位，如：2000.99
+	// <p>原始总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
 	TotalCost *float64 `json:"TotalCost,omitnil,omitempty" name:"TotalCost"`
 
-	// 购买的实例数量
+	// <p>购买的实例数量</p>
 	GoodsNum *int64 `json:"GoodsNum,omitnil,omitempty" name:"GoodsNum"`
 
-	// 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+	// <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格</p>
 	TimeSpan *string `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
 
-	// 商品的时间单位，m表示月，y表示年
+	// <p>商品的时间单位，m表示月，y表示年</p>
 	TimeUnit *string `json:"TimeUnit,omitnil,omitempty" name:"TimeUnit"`
 
-	// 应付总金额，浮点型参数，精确到小数点后两位，如：2000.99
+	// <p>应付总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
 	OriginalCost *float64 `json:"OriginalCost,omitnil,omitempty" name:"OriginalCost"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -999,38 +999,38 @@ func (r *InquiryPriceBuyVsmResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAlarmEventRequestParams struct {
-	// 告警事件，支持CPU、MEM、TCP
+	// <p>告警事件，支持CPU、MEM、TCP，ClusterSync</p>
 	Event *string `json:"Event,omitnil,omitempty" name:"Event"`
 
-	// 告警阈值
+	// <p>告警阈值</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 告警状态，0表示停用，1表示启动
+	// <p>告警状态，0表示停用，1表示启动</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警
+	// <p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警
+	// <p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 }
 
 type ModifyAlarmEventRequest struct {
 	*tchttp.BaseRequest
 	
-	// 告警事件，支持CPU、MEM、TCP
+	// <p>告警事件，支持CPU、MEM、TCP，ClusterSync</p>
 	Event *string `json:"Event,omitnil,omitempty" name:"Event"`
 
-	// 告警阈值
+	// <p>告警阈值</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 告警状态，0表示停用，1表示启动
+	// <p>告警状态，0表示停用，1表示启动</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警
+	// <p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警
+	// <p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 }
 
@@ -1081,56 +1081,50 @@ func (r *ModifyAlarmEventResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyVsmAttributesRequestParams struct {
-	// 资源Id
+	// <p>资源Id</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// UpdateResourceName-修改资源名称,
-	// UpdateSgIds-修改安全组名称,
-	// UpdateNetWork-修改网络,
-	// Default-默认不修改
+	// <p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p>
 	Type []*string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 资源名称
+	// <p>资源名称</p>
 	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
 
-	// 安全组Id
+	// <p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p>
 	SgIds []*string `json:"SgIds,omitnil,omitempty" name:"SgIds"`
 
-	// 虚拟专网Id
+	// <p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 子网Id
+	// <p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 告警开关，0表示关闭告警，1表示启用告警
+	// <p>告警开关，0表示关闭告警，1表示启用告警</p>
 	AlarmStatus *int64 `json:"AlarmStatus,omitnil,omitempty" name:"AlarmStatus"`
 }
 
 type ModifyVsmAttributesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 资源Id
+	// <p>资源Id</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// UpdateResourceName-修改资源名称,
-	// UpdateSgIds-修改安全组名称,
-	// UpdateNetWork-修改网络,
-	// Default-默认不修改
+	// <p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p>
 	Type []*string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 资源名称
+	// <p>资源名称</p>
 	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
 
-	// 安全组Id
+	// <p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p>
 	SgIds []*string `json:"SgIds,omitnil,omitempty" name:"SgIds"`
 
-	// 虚拟专网Id
+	// <p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 子网Id
+	// <p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 告警开关，0表示关闭告警，1表示启用告警
+	// <p>告警开关，0表示关闭告警，1表示启用告警</p>
 	AlarmStatus *int64 `json:"AlarmStatus,omitnil,omitempty" name:"AlarmStatus"`
 }
 
@@ -1325,10 +1319,10 @@ type Tag struct {
 }
 
 type TagFilter struct {
-	// 标签键
+	// <p>标签键</p>
 	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 
-	// 标签值
+	// <p>标签值</p>
 	TagValue []*string `json:"TagValue,omitnil,omitempty" name:"TagValue"`
 }
 

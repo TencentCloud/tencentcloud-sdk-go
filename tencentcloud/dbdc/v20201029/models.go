@@ -498,6 +498,9 @@ type CreateDBCustomNodesRequestParams struct {
 
 	// <p>置放群组ID</p><p>入参限制：仅支持指定一个</p>
 	DisasterRecoverGroupIds []*string `json:"DisasterRecoverGroupIds,omitnil,omitempty" name:"DisasterRecoverGroupIds"`
+
+	// <p>提供给节点使用的用户数据，使用该参数需要开白名单</p><p>入参限制：需要以 base64 方式编码，支持的最大数据大小为 16KB</p>
+	UserData *string `json:"UserData,omitnil,omitempty" name:"UserData"`
 }
 
 type CreateDBCustomNodesRequest struct {
@@ -568,6 +571,9 @@ type CreateDBCustomNodesRequest struct {
 
 	// <p>置放群组ID</p><p>入参限制：仅支持指定一个</p>
 	DisasterRecoverGroupIds []*string `json:"DisasterRecoverGroupIds,omitnil,omitempty" name:"DisasterRecoverGroupIds"`
+
+	// <p>提供给节点使用的用户数据，使用该参数需要开白名单</p><p>入参限制：需要以 base64 方式编码，支持的最大数据大小为 16KB</p>
+	UserData *string `json:"UserData,omitnil,omitempty" name:"UserData"`
 }
 
 func (r *CreateDBCustomNodesRequest) ToJsonString() string {
@@ -604,6 +610,7 @@ func (r *CreateDBCustomNodesRequest) FromJsonString(s string) error {
 	delete(f, "DryRun")
 	delete(f, "SecurityGroupIds")
 	delete(f, "DisasterRecoverGroupIds")
+	delete(f, "UserData")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateDBCustomNodesRequest has unknown keys!", "")
 	}

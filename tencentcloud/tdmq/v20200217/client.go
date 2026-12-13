@@ -717,6 +717,64 @@ func (c *Client) CreateRabbitMQBindingWithContext(ctx context.Context, request *
     return
 }
 
+func NewCreateRabbitMQPrometheusEndpointRequest() (request *CreateRabbitMQPrometheusEndpointRequest) {
+    request = &CreateRabbitMQPrometheusEndpointRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tdmq", APIVersion, "CreateRabbitMQPrometheusEndpoint")
+    
+    
+    return
+}
+
+func NewCreateRabbitMQPrometheusEndpointResponse() (response *CreateRabbitMQPrometheusEndpointResponse) {
+    response = &CreateRabbitMQPrometheusEndpointResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateRabbitMQPrometheusEndpoint
+// 创建 RabbitMQ Prometheus 接入点，用于为实例开启 VPC 内的 Prometheus 监控数据采集端点。仅支持 VPC 网络类型。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) CreateRabbitMQPrometheusEndpoint(request *CreateRabbitMQPrometheusEndpointRequest) (response *CreateRabbitMQPrometheusEndpointResponse, err error) {
+    return c.CreateRabbitMQPrometheusEndpointWithContext(context.Background(), request)
+}
+
+// CreateRabbitMQPrometheusEndpoint
+// 创建 RabbitMQ Prometheus 接入点，用于为实例开启 VPC 内的 Prometheus 监控数据采集端点。仅支持 VPC 网络类型。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) CreateRabbitMQPrometheusEndpointWithContext(ctx context.Context, request *CreateRabbitMQPrometheusEndpointRequest) (response *CreateRabbitMQPrometheusEndpointResponse, err error) {
+    if request == nil {
+        request = NewCreateRabbitMQPrometheusEndpointRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tdmq", APIVersion, "CreateRabbitMQPrometheusEndpoint")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateRabbitMQPrometheusEndpoint require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateRabbitMQPrometheusEndpointResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateRabbitMQUserRequest() (request *CreateRabbitMQUserRequest) {
     request = &CreateRabbitMQUserRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1390,8 +1448,18 @@ func NewCreateRocketMQRouterRuleResponse() (response *CreateRocketMQRouterRuleRe
 // 创建RocketMQ Router规则
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_ROLENOSYNCPERMISSION = "FailedOperation.RoleNoSyncPermission"
+//  FAILEDOPERATION_ROUTERCLUSTERACCESS = "FailedOperation.RouterClusterAccess"
+//  FAILEDOPERATION_ROUTERDEPENDENCY = "FailedOperation.RouterDependency"
+//  FAILEDOPERATION_ROUTERPAYLOADSQL = "FailedOperation.RouterPayloadSql"
 //  FAILEDOPERATION_ROUTERRULE = "FailedOperation.RouterRule"
+//  INTERNALERROR_ROUTER = "InternalError.Router"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_ROUTERVPCNETWORK = "InvalidParameter.RouterVpcNetwork"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) CreateRocketMQRouterRule(request *CreateRocketMQRouterRuleRequest) (response *CreateRocketMQRouterRuleResponse, err error) {
     return c.CreateRocketMQRouterRuleWithContext(context.Background(), request)
 }
@@ -1400,8 +1468,18 @@ func (c *Client) CreateRocketMQRouterRule(request *CreateRocketMQRouterRuleReque
 // 创建RocketMQ Router规则
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_ROLENOSYNCPERMISSION = "FailedOperation.RoleNoSyncPermission"
+//  FAILEDOPERATION_ROUTERCLUSTERACCESS = "FailedOperation.RouterClusterAccess"
+//  FAILEDOPERATION_ROUTERDEPENDENCY = "FailedOperation.RouterDependency"
+//  FAILEDOPERATION_ROUTERPAYLOADSQL = "FailedOperation.RouterPayloadSql"
 //  FAILEDOPERATION_ROUTERRULE = "FailedOperation.RouterRule"
+//  INTERNALERROR_ROUTER = "InternalError.Router"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_ROUTERVPCNETWORK = "InvalidParameter.RouterVpcNetwork"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) CreateRocketMQRouterRuleWithContext(ctx context.Context, request *CreateRocketMQRouterRuleRequest) (response *CreateRocketMQRouterRuleResponse, err error) {
     if request == nil {
         request = NewCreateRocketMQRouterRuleRequest()
@@ -1818,6 +1896,7 @@ func NewCreateTopicResponse() (response *CreateTopicResponse) {
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_ACKTIME = "InvalidParameterValue.AckTime"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMS = "InvalidParameterValue.InvalidParams"
+//  LIMITEXCEEDED_CLUSTERTOTALPARTITIONS = "LimitExceeded.ClusterTotalPartitions"
 //  LIMITEXCEEDED_TOPICS = "LimitExceeded.Topics"
 //  MISSINGPARAMETER_NEEDMOREPARAMS = "MissingParameter.NeedMoreParams"
 //  RESOURCEINUSE = "ResourceInUse"
@@ -1850,6 +1929,7 @@ func (c *Client) CreateTopic(request *CreateTopicRequest) (response *CreateTopic
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_ACKTIME = "InvalidParameterValue.AckTime"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMS = "InvalidParameterValue.InvalidParams"
+//  LIMITEXCEEDED_CLUSTERTOTALPARTITIONS = "LimitExceeded.ClusterTotalPartitions"
 //  LIMITEXCEEDED_TOPICS = "LimitExceeded.Topics"
 //  MISSINGPARAMETER_NEEDMOREPARAMS = "MissingParameter.NeedMoreParams"
 //  RESOURCEINUSE = "ResourceInUse"
@@ -2415,6 +2495,64 @@ func (c *Client) DeleteRabbitMQPermissionWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewDeleteRabbitMQPermissionResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteRabbitMQPrometheusEndpointRequest() (request *DeleteRabbitMQPrometheusEndpointRequest) {
+    request = &DeleteRabbitMQPrometheusEndpointRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tdmq", APIVersion, "DeleteRabbitMQPrometheusEndpoint")
+    
+    
+    return
+}
+
+func NewDeleteRabbitMQPrometheusEndpointResponse() (response *DeleteRabbitMQPrometheusEndpointResponse) {
+    response = &DeleteRabbitMQPrometheusEndpointResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteRabbitMQPrometheusEndpoint
+// 删除 RabbitMQ Prometheus 接入点。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DeleteRabbitMQPrometheusEndpoint(request *DeleteRabbitMQPrometheusEndpointRequest) (response *DeleteRabbitMQPrometheusEndpointResponse, err error) {
+    return c.DeleteRabbitMQPrometheusEndpointWithContext(context.Background(), request)
+}
+
+// DeleteRabbitMQPrometheusEndpoint
+// 删除 RabbitMQ Prometheus 接入点。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DeleteRabbitMQPrometheusEndpointWithContext(ctx context.Context, request *DeleteRabbitMQPrometheusEndpointRequest) (response *DeleteRabbitMQPrometheusEndpointResponse, err error) {
+    if request == nil {
+        request = NewDeleteRabbitMQPrometheusEndpointRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tdmq", APIVersion, "DeleteRabbitMQPrometheusEndpoint")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteRabbitMQPrometheusEndpoint require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteRabbitMQPrometheusEndpointResponse()
     err = c.Send(request, response)
     return
 }
@@ -4753,6 +4891,64 @@ func (c *Client) DescribeRabbitMQPermissionWithContext(ctx context.Context, requ
     request.SetContext(ctx)
     
     response = NewDescribeRabbitMQPermissionResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeRabbitMQPrometheusEndpointRequest() (request *DescribeRabbitMQPrometheusEndpointRequest) {
+    request = &DescribeRabbitMQPrometheusEndpointRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tdmq", APIVersion, "DescribeRabbitMQPrometheusEndpoint")
+    
+    
+    return
+}
+
+func NewDescribeRabbitMQPrometheusEndpointResponse() (response *DescribeRabbitMQPrometheusEndpointResponse) {
+    response = &DescribeRabbitMQPrometheusEndpointResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeRabbitMQPrometheusEndpoint
+// 查询 RabbitMQ Prometheus 接入点状态与详情。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeRabbitMQPrometheusEndpoint(request *DescribeRabbitMQPrometheusEndpointRequest) (response *DescribeRabbitMQPrometheusEndpointResponse, err error) {
+    return c.DescribeRabbitMQPrometheusEndpointWithContext(context.Background(), request)
+}
+
+// DescribeRabbitMQPrometheusEndpoint
+// 查询 RabbitMQ Prometheus 接入点状态与详情。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeRabbitMQPrometheusEndpointWithContext(ctx context.Context, request *DescribeRabbitMQPrometheusEndpointRequest) (response *DescribeRabbitMQPrometheusEndpointResponse, err error) {
+    if request == nil {
+        request = NewDescribeRabbitMQPrometheusEndpointRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tdmq", APIVersion, "DescribeRabbitMQPrometheusEndpoint")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeRabbitMQPrometheusEndpoint require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeRabbitMQPrometheusEndpointResponse()
     err = c.Send(request, response)
     return
 }
@@ -8526,6 +8722,7 @@ func NewModifyTopicResponse() (response *ModifyTopicResponse) {
 //  FAILEDOPERATION_UPDATETOPIC = "FailedOperation.UpdateTopic"
 //  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMS = "InvalidParameterValue.InvalidParams"
+//  LIMITEXCEEDED_CLUSTERTOTALPARTITIONS = "LimitExceeded.ClusterTotalPartitions"
 //  MISSINGPARAMETER_NEEDMOREPARAMS = "MissingParameter.NeedMoreParams"
 //  RESOURCENOTFOUND_CLUSTER = "ResourceNotFound.Cluster"
 //  RESOURCENOTFOUND_TOPIC = "ResourceNotFound.Topic"
@@ -8547,6 +8744,7 @@ func (c *Client) ModifyTopic(request *ModifyTopicRequest) (response *ModifyTopic
 //  FAILEDOPERATION_UPDATETOPIC = "FailedOperation.UpdateTopic"
 //  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMS = "InvalidParameterValue.InvalidParams"
+//  LIMITEXCEEDED_CLUSTERTOTALPARTITIONS = "LimitExceeded.ClusterTotalPartitions"
 //  MISSINGPARAMETER_NEEDMOREPARAMS = "MissingParameter.NeedMoreParams"
 //  RESOURCENOTFOUND_CLUSTER = "ResourceNotFound.Cluster"
 //  RESOURCENOTFOUND_TOPIC = "ResourceNotFound.Topic"
@@ -8867,6 +9065,8 @@ func NewResetRocketMQConsumerOffSetResponse() (response *ResetRocketMQConsumerOf
 //  INVALIDPARAMETER = "InvalidParameter"
 //  RESOURCEINUSE = "ResourceInUse"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_RETRYTOPIC = "ResourceNotFound.RetryTopic"
+//  RESOURCENOTFOUND_TOPIC = "ResourceNotFound.Topic"
 func (c *Client) ResetRocketMQConsumerOffSet(request *ResetRocketMQConsumerOffSetRequest) (response *ResetRocketMQConsumerOffSetResponse, err error) {
     return c.ResetRocketMQConsumerOffSetWithContext(context.Background(), request)
 }
@@ -8882,6 +9082,8 @@ func (c *Client) ResetRocketMQConsumerOffSet(request *ResetRocketMQConsumerOffSe
 //  INVALIDPARAMETER = "InvalidParameter"
 //  RESOURCEINUSE = "ResourceInUse"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_RETRYTOPIC = "ResourceNotFound.RetryTopic"
+//  RESOURCENOTFOUND_TOPIC = "ResourceNotFound.Topic"
 func (c *Client) ResetRocketMQConsumerOffSetWithContext(ctx context.Context, request *ResetRocketMQConsumerOffSetRequest) (response *ResetRocketMQConsumerOffSetResponse, err error) {
     if request == nil {
         request = NewResetRocketMQConsumerOffSetRequest()

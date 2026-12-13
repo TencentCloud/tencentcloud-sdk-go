@@ -196,6 +196,9 @@ type AdaptiveDynamicStreamingTaskInput struct {
 
 	// <p>第三方DRM加密信息。暂不支持任务流的方式使用第三方DRM信息发起任务。</p>
 	DrmInfo *ThirdPartyDrmInfo `json:"DrmInfo,omitnil,omitempty" name:"DrmInfo"`
+
+	// <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+	OutputObjectPath *string `json:"OutputObjectPath,omitnil,omitempty" name:"OutputObjectPath"`
 }
 
 type AdaptiveDynamicStreamingTemplate struct {
@@ -2433,6 +2436,12 @@ type AigcImageTaskInputFileInfo struct {
 type AigcImageTaskOutput struct {
 	// <p>AIGC 生图任务的输出文件信息。</p>
 	FileInfos []*AigcImageTaskOutputFileInfo `json:"FileInfos,omitnil,omitempty" name:"FileInfos"`
+
+	// <p>AIGC 生图任务的用量。</p>
+	Usage *AigcImageTaskUsage `json:"Usage,omitnil,omitempty" name:"Usage"`
+
+	// <p>AIGC 生图任务的AVG用量。</p>
+	SvgUsage *AigcImageTaskSvgUsage `json:"SvgUsage,omitnil,omitempty" name:"SvgUsage"`
 }
 
 type AigcImageTaskOutputFileInfo struct {
@@ -2461,11 +2470,39 @@ type AigcImageTaskOutputFileInfo struct {
 	MetaData *MediaMetaData `json:"MetaData,omitnil,omitempty" name:"MetaData"`
 }
 
+type AigcImageTaskSvgUsage struct {
+	// <p>本次任务输入 Token 数</p>
+	InputTokens *int64 `json:"InputTokens,omitnil,omitempty" name:"InputTokens"`
+
+	// <p>本次任务使用的模型名称</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>本次任务输出 Token 数</p>
+	OutputTokens *int64 `json:"OutputTokens,omitnil,omitempty" name:"OutputTokens"`
+
+	// <p>本次任务思考 Token 数</p>
+	ReasoningTokens *int64 `json:"ReasoningTokens,omitnil,omitempty" name:"ReasoningTokens"`
+
+	// <p>本次任务总 Token 数</p>
+	TotalTokens *int64 `json:"TotalTokens,omitnil,omitempty" name:"TotalTokens"`
+}
+
+type AigcImageTaskUsage struct {
+	// <p>输入文本的 Token 数目。</p>
+	InputTextTokens *int64 `json:"InputTextTokens,omitnil,omitempty" name:"InputTextTokens"`
+
+	// <p>输入图片的 Token 数目</p>
+	InputImageTokens *int64 `json:"InputImageTokens,omitnil,omitempty" name:"InputImageTokens"`
+
+	// <p>输出图片的 Token 数目</p>
+	OutputImageTokens *int64 `json:"OutputImageTokens,omitnil,omitempty" name:"OutputImageTokens"`
+}
+
 type AigcModelQuota struct {
 	// <p>模型名称。</p>
 	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
-	// <p>任务的配额数。</p><p>单位：张/秒。</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
+	// <p>任务的配额数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
 	QuotaLimit *uint64 `json:"QuotaLimit,omitnil,omitempty" name:"QuotaLimit"`
 
 	// <p>模型版本。</p>
@@ -2482,7 +2519,7 @@ type AigcModelQuotaWithUsage struct {
 	// <p>任务的配额数。</p><p>单位：张/秒。</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
 	QuotaLimit *uint64 `json:"QuotaLimit,omitnil,omitempty" name:"QuotaLimit"`
 
-	// <p>已经使用的用量数</p><p>单位：</p><ul><li>当QuotaLimit=Image时，单位为张</li><li>当QuotaLimit=Video时，单位为秒</li></ul>
+	// <p>已经使用的用量数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
 	Usage *uint64 `json:"Usage,omitnil,omitempty" name:"Usage"`
 }
 
@@ -2884,7 +2921,7 @@ type AigcVideoTaskOutput struct {
 	// <p>任务类型为 Procedure 的任务 ID。若发起<a href="https://cloud.tencent.com/document/product/266/126239">创建 AIGC 生视频任务</a>时指定了任务流模板(Procedure)，当该任务流模板指定了 MediaProcessTask、AiAnalysisTask、AiRecognitionTask 中的一个或多个时发起该任务。</p>
 	ProcedureTaskIds []*string `json:"ProcedureTaskIds,omitnil,omitempty" name:"ProcedureTaskIds"`
 
-	// <p>输入视频时长。</p>
+	// <p>输入视频时长，单位：秒。</p>
 	TotalInputVideoDuration *uint64 `json:"TotalInputVideoDuration,omitnil,omitempty" name:"TotalInputVideoDuration"`
 
 	// <p>AIGC 生视频任务的用量信息。</p>
@@ -2939,7 +2976,7 @@ type AigcVideoTaskUsage struct {
 	// <p>输出视频时长。</p><p>单位：秒。</p><p>所有模型版本取值均有效。</p>
 	OutputSeconds *int64 `json:"OutputSeconds,omitnil,omitempty" name:"OutputSeconds"`
 
-	// <p>输入输出总时长。</p><p>默认值：秒。</p><p> 仅使用 Hailuo(H3/H3-Max)、wand-vega-video(1.0-lite/1.0-pro/1.5-pro)、Wan(3.0/3.0-prime) 时取值有效。</p>
+	// <p>输入输出总时长，单位：秒。</p><p>默认值：秒。</p><p> 仅使用 Hailuo(H3/H3-Max)、wand-vega-video(1.0-lite/1.0-pro/1.5-pro)、Wan(3.0/3.0-prime) 时取值有效。</p>
 	TotalSeconds *int64 `json:"TotalSeconds,omitnil,omitempty" name:"TotalSeconds"`
 }
 
@@ -3181,10 +3218,10 @@ type AreaCLSTargetInfo struct {
 	// <li>ap-singapore：新加坡。</li>
 	CLSRegion *string `json:"CLSRegion,omitnil,omitempty" name:"CLSRegion"`
 
-	// 投递的目标主题 ID。
+	// <p>投递的目标日志主题 ID，可在 CLS 控制台的主题列表查看，或通过 CLS 查询日志主题接口（DescribeTopics）获取。</p>
 	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
 
-	// 投递的目标集 ID。
+	// <p>投递的目标日志集 ID，可在 CLS 控制台的日志集列表查看，或通过 CLS 查询日志集接口（DescribeLogsets）获取。</p>
 	LogsetId *string `json:"LogsetId,omitnil,omitempty" name:"LogsetId"`
 
 	// 日志投递状态。
@@ -5464,7 +5501,7 @@ type CreateAigcAdvancedCustomElementRequestParams struct {
 	// <p>主体参考方式。通过视频定制的主体和通过图片定制的主体的可用范围不同。</p><p>枚举值：</p><ul><li>video_refer： 视频角色主体，此时将参考element_video_list定义主体外表。</li><li>image_refer： 多图主体，此时将参考element_image_list定义主体外表。</li></ul>
 	ReferenceType *string `json:"ReferenceType,omitnil,omitempty" name:"ReferenceType"`
 
-	// <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。</li></ul>
+	// <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
 	ElementVoiceId *string `json:"ElementVoiceId,omitnil,omitempty" name:"ElementVoiceId"`
 
 	// <p>主体参考视频，可通过视频设定主体及其细节。</p><ul><li>可上传有声视频，有声视频包含人声则触发音色定制（定制+入音色库+与主体绑定）</li><li>参考视频时当前参数必填，参考图片时当前参数无效</li><li>用key:value承载，如下：<br><pre><code>{  &quot;refer_videos&quot;:[    {      &quot;video_url&quot;:&quot;video_url_1&quot;    }  ]}</code></pre>● 视频格式仅支持MP4/MOV<br>● 仅支持时长介于3s～8s之间、宽高比例需为16:9或9:16的1080P视频<br>● 至多仅支持上传1段视频，视频大小不超过200MB<br>● video_url参数值不得为空</li></ul>
@@ -5504,7 +5541,7 @@ type CreateAigcAdvancedCustomElementRequest struct {
 	// <p>主体参考方式。通过视频定制的主体和通过图片定制的主体的可用范围不同。</p><p>枚举值：</p><ul><li>video_refer： 视频角色主体，此时将参考element_video_list定义主体外表。</li><li>image_refer： 多图主体，此时将参考element_image_list定义主体外表。</li></ul>
 	ReferenceType *string `json:"ReferenceType,omitnil,omitempty" name:"ReferenceType"`
 
-	// <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。</li></ul>
+	// <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
 	ElementVoiceId *string `json:"ElementVoiceId,omitnil,omitempty" name:"ElementVoiceId"`
 
 	// <p>主体参考视频，可通过视频设定主体及其细节。</p><ul><li>可上传有声视频，有声视频包含人声则触发音色定制（定制+入音色库+与主体绑定）</li><li>参考视频时当前参数必填，参考图片时当前参数无效</li><li>用key:value承载，如下：<br><pre><code>{  &quot;refer_videos&quot;:[    {      &quot;video_url&quot;:&quot;video_url_1&quot;    }  ]}</code></pre>● 视频格式仅支持MP4/MOV<br>● 仅支持时长介于3s～8s之间、宽高比例需为16:9或9:16的1080P视频<br>● 至多仅支持上传1段视频，视频大小不超过200MB<br>● video_url参数值不得为空</li></ul>
@@ -6100,7 +6137,7 @@ type CreateAigcCustomVoiceRequestParams struct {
 	// <p>音色数据文件获取链接，支持 .mp3 / .wav / .mp4 / .mov 格式的音视频文件。音频中人声需干净无杂音，有且只能有一种人声，时长不短于 5 秒且不长于 30 秒。</p>
 	VoiceUrl *string `json:"VoiceUrl,omitnil,omitempty" name:"VoiceUrl"`
 
-	// <p>历史作品 ID，可通过引用历史作品提供音频素材。</p>
+	// <p>历史作品 ID，可通过引用历史作品提供音频素材。<br>历史作品的 VideoId 即该作品的媒体文件 ID，可在云点播控制台的媒资列表中查看。</p>
 	VideoId *string `json:"VideoId,omitnil,omitempty" name:"VideoId"`
 
 	// <p>若已开通海外自定义音色库，可传入<code>True</code>使用海外自定义音色库。</p><p>枚举值：</p><ul><li>True： 使用海外自定义音色库。</li><li>False： 不使用海外自定义音色库。</li></ul>
@@ -6128,7 +6165,7 @@ type CreateAigcCustomVoiceRequest struct {
 	// <p>音色数据文件获取链接，支持 .mp3 / .wav / .mp4 / .mov 格式的音视频文件。音频中人声需干净无杂音，有且只能有一种人声，时长不短于 5 秒且不长于 30 秒。</p>
 	VoiceUrl *string `json:"VoiceUrl,omitnil,omitempty" name:"VoiceUrl"`
 
-	// <p>历史作品 ID，可通过引用历史作品提供音频素材。</p>
+	// <p>历史作品 ID，可通过引用历史作品提供音频素材。<br>历史作品的 VideoId 即该作品的媒体文件 ID，可在云点播控制台的媒资列表中查看。</p>
 	VideoId *string `json:"VideoId,omitnil,omitempty" name:"VideoId"`
 
 	// <p>若已开通海外自定义音色库，可传入<code>True</code>使用海外自定义音色库。</p><p>枚举值：</p><ul><li>True： 使用海外自定义音色库。</li><li>False： 不使用海外自定义音色库。</li></ul>
@@ -6683,7 +6720,7 @@ type CreateAigcSubjectRequestParams struct {
 	// <p>视频参考支持上传 1 个主体视频</p><ul><li>注1：仅参考生viduq2-pro模型支持使用视频主体</li><li>注2：最多支持上传 1个5秒 的视频</li><li>注3：视频支持 mp4、avi、mov格式</li><li>注4：视频像素不能小于 128*128，且比例需要小于1:4或者4:1，且大小不超过100M。</li></ul>
 	SubjectVideos []*string `json:"SubjectVideos,omitnil,omitempty" name:"SubjectVideos"`
 
-	// <p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id</li></ul>
+	// <p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
 	VoiceId *string `json:"VoiceId,omitnil,omitempty" name:"VoiceId"`
 
 	// <p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
@@ -6711,7 +6748,7 @@ type CreateAigcSubjectRequest struct {
 	// <p>视频参考支持上传 1 个主体视频</p><ul><li>注1：仅参考生viduq2-pro模型支持使用视频主体</li><li>注2：最多支持上传 1个5秒 的视频</li><li>注3：视频支持 mp4、avi、mov格式</li><li>注4：视频像素不能小于 128*128，且比例需要小于1:4或者4:1，且大小不超过100M。</li></ul>
 	SubjectVideos []*string `json:"SubjectVideos,omitnil,omitempty" name:"SubjectVideos"`
 
-	// <p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id</li></ul>
+	// <p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
 	VoiceId *string `json:"VoiceId,omitnil,omitempty" name:"VoiceId"`
 
 	// <p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
@@ -6921,7 +6958,7 @@ type CreateAigcVideoTaskRequestParams struct {
 	// <p>模型版本。取值：<br>当 ModelName 是 Hailuo，可选值为 02、2.3、2.3-fast、H3、H3_regen、H3-Max；<br>当 ModelName 是 Kling，可选值为 1.6、2.0、2.1、2.5、2.6、O1、3.0、3.0-Omni、3.0-turbo、scene；<br>当 ModelName 是 Vidu，可选值为 q2、q2-pro、q2-turbo、q3、q3-pro、q3-turbo、q3-mix、q3-drama、q3-ad、scene、avatar-q2-pro、avatar-q2-turbo、lip-sync；<br>当 ModelName 是 GV，可选值为 3.1、3.1-fast、3.1-lite、omni；<br>当 ModelName 是 OS，可选值为 2.0；<br>当 ModelName 是 Hunyuan，可选值为 1.5、3d_2.0；<br>当 ModelName 是 Mingmou，可选值为 1.0；<br>当 ModelName 是 PixVerse，可选值为 v5.6、v6、c1；</p>
 	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
 
-	// <p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。x0b</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>
+	// <p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>
 	FileInfos []*AigcVideoTaskInputFileInfo `json:"FileInfos,omitnil,omitempty" name:"FileInfos"`
 
 	// <p>主体输入信息。</p>
@@ -6982,7 +7019,7 @@ type CreateAigcVideoTaskRequest struct {
 	// <p>模型版本。取值：<br>当 ModelName 是 Hailuo，可选值为 02、2.3、2.3-fast、H3、H3_regen、H3-Max；<br>当 ModelName 是 Kling，可选值为 1.6、2.0、2.1、2.5、2.6、O1、3.0、3.0-Omni、3.0-turbo、scene；<br>当 ModelName 是 Vidu，可选值为 q2、q2-pro、q2-turbo、q3、q3-pro、q3-turbo、q3-mix、q3-drama、q3-ad、scene、avatar-q2-pro、avatar-q2-turbo、lip-sync；<br>当 ModelName 是 GV，可选值为 3.1、3.1-fast、3.1-lite、omni；<br>当 ModelName 是 OS，可选值为 2.0；<br>当 ModelName 是 Hunyuan，可选值为 1.5、3d_2.0；<br>当 ModelName 是 Mingmou，可选值为 1.0；<br>当 ModelName 是 PixVerse，可选值为 v5.6、v6、c1；</p>
 	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
 
-	// <p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。x0b</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>
+	// <p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>
 	FileInfos []*AigcVideoTaskInputFileInfo `json:"FileInfos,omitnil,omitempty" name:"FileInfos"`
 
 	// <p>主体输入信息。</p>
@@ -7829,10 +7866,10 @@ type CreateEnhanceMediaTemplateRequestParams struct {
 	// 模板描述信息，长度限制：256 个字符。
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 音画质重生视频控制控制信息。
+	// <p>音画质重生视频控制信息。</p>
 	RebuildVideoInfo *RebuildVideoInfo `json:"RebuildVideoInfo,omitnil,omitempty" name:"RebuildVideoInfo"`
 
-	// 音画质重生音频控制控制信息。
+	// <p>音画质重生音频控制信息。</p>
 	RebuildAudioInfo *RebuildAudioInfo `json:"RebuildAudioInfo,omitnil,omitempty" name:"RebuildAudioInfo"`
 
 	// 输出目标视频控制信息。
@@ -7869,10 +7906,10 @@ type CreateEnhanceMediaTemplateRequest struct {
 	// 模板描述信息，长度限制：256 个字符。
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 音画质重生视频控制控制信息。
+	// <p>音画质重生视频控制信息。</p>
 	RebuildVideoInfo *RebuildVideoInfo `json:"RebuildVideoInfo,omitnil,omitempty" name:"RebuildVideoInfo"`
 
-	// 音画质重生音频控制控制信息。
+	// <p>音画质重生音频控制信息。</p>
 	RebuildAudioInfo *RebuildAudioInfo `json:"RebuildAudioInfo,omitnil,omitempty" name:"RebuildAudioInfo"`
 
 	// 输出目标视频控制信息。
@@ -9167,10 +9204,10 @@ type CreateRebuildMediaTemplateRequestParams struct {
 	// 模板描述。
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 音画质重生视频控制控制信息。
+	// <p>音画质重生视频控制信息。</p>
 	RebuildVideoInfo *RebuildVideoInfo `json:"RebuildVideoInfo,omitnil,omitempty" name:"RebuildVideoInfo"`
 
-	// 音画质重生音频控制控制信息。
+	// <p>音画质重生音频控制信息。</p>
 	RebuildAudioInfo *RebuildAudioInfo `json:"RebuildAudioInfo,omitnil,omitempty" name:"RebuildAudioInfo"`
 
 	// 输出目标视频控制信息。
@@ -9207,10 +9244,10 @@ type CreateRebuildMediaTemplateRequest struct {
 	// 模板描述。
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 音画质重生视频控制控制信息。
+	// <p>音画质重生视频控制信息。</p>
 	RebuildVideoInfo *RebuildVideoInfo `json:"RebuildVideoInfo,omitnil,omitempty" name:"RebuildVideoInfo"`
 
-	// 音画质重生音频控制控制信息。
+	// <p>音画质重生音频控制信息。</p>
 	RebuildAudioInfo *RebuildAudioInfo `json:"RebuildAudioInfo,omitnil,omitempty" name:"RebuildAudioInfo"`
 
 	// 输出目标视频控制信息。
@@ -13569,7 +13606,7 @@ type DescribeAigcQuotasRequestParams struct {
 	// <p>仅当QuotaType=Text时有效，用于选择需要进行配额限制ApiToken</p>
 	ApiToken *string `json:"ApiToken,omitnil,omitempty" name:"ApiToken"`
 
-	// <p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。</p><p>取值范围：[1, 100]</p><p>默认值：10</p>
+	// <p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。<br>填 0 或不填时默认返回 10 条。</p><p>取值范围：[0, 100]</p><p>默认值：10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>分页返回的起始偏移量，默认值：0。将返回第 Offset 到第 Offset+Limit-1 条。</p><p>默认值：0</p>
@@ -13588,7 +13625,7 @@ type DescribeAigcQuotasRequest struct {
 	// <p>仅当QuotaType=Text时有效，用于选择需要进行配额限制ApiToken</p>
 	ApiToken *string `json:"ApiToken,omitnil,omitempty" name:"ApiToken"`
 
-	// <p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。</p><p>取值范围：[1, 100]</p><p>默认值：10</p>
+	// <p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。<br>填 0 或不填时默认返回 10 条。</p><p>取值范围：[0, 100]</p><p>默认值：10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>分页返回的起始偏移量，默认值：0。将返回第 Offset 到第 Offset+Limit-1 条。</p><p>默认值：0</p>
@@ -16984,7 +17021,7 @@ type DescribeProcedureTemplatesRequestParams struct {
 	// <p>返回记录条数，默认值：10，最大值：100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>指定字段对返回结果进行生序或者降序Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>
+	// <p>指定字段对返回结果进行升序或者降序。Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>
 	SortBy []*SortBy `json:"SortBy,omitnil,omitempty" name:"SortBy"`
 }
 
@@ -17006,7 +17043,7 @@ type DescribeProcedureTemplatesRequest struct {
 	// <p>返回记录条数，默认值：10，最大值：100。</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>指定字段对返回结果进行生序或者降序Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>
+	// <p>指定字段对返回结果进行升序或者降序。Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>
 	SortBy []*SortBy `json:"SortBy,omitnil,omitempty" name:"SortBy"`
 }
 
@@ -18720,8 +18757,7 @@ func (r *DescribeTranscodeTemplatesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeVodDomainsRequestParams struct {
-	// 域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：
-	// <li>域名个数度最大为 20。</li>
+	// <p>域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：</p><li>域名个数最大为 20。</li>
 	Domains []*string `json:"Domains,omitnil,omitempty" name:"Domains"`
 
 	// 分页拉取的最大返回结果数。默认值：20。
@@ -18737,8 +18773,7 @@ type DescribeVodDomainsRequestParams struct {
 type DescribeVodDomainsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：
-	// <li>域名个数度最大为 20。</li>
+	// <p>域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：</p><li>域名个数最大为 20。</li>
 	Domains []*string `json:"Domains,omitnil,omitempty" name:"Domains"`
 
 	// 分页拉取的最大返回结果数。默认值：20。
@@ -22054,7 +22089,7 @@ type ListFilesRequestParams struct {
 	// 一个字符的分隔符，用于对对象键进行分组。所有对象键中从 prefix 或从头（如未指定 prefix）到首个 delimiter 之间相同的部分将作为 CommonPrefixes 下的一个 Prefix 节点。被分组的对象键不再出现在后续对象列表中。
 	Delimiter *string `json:"Delimiter,omitnil,omitempty" name:"Delimiter"`
 
-	// ys 	 单次返回最大的条目数量，默认值为100，最小为1，最大为100。
+	// <p>单次返回最大的条目数量，默认值为100，最小为1，最大为100。</p>
 	MaxKeys *int64 `json:"MaxKeys,omitnil,omitempty" name:"MaxKeys"`
 
 	// 起始对象键标记
@@ -22076,7 +22111,7 @@ type ListFilesRequest struct {
 	// 一个字符的分隔符，用于对对象键进行分组。所有对象键中从 prefix 或从头（如未指定 prefix）到首个 delimiter 之间相同的部分将作为 CommonPrefixes 下的一个 Prefix 节点。被分组的对象键不再出现在后续对象列表中。
 	Delimiter *string `json:"Delimiter,omitnil,omitempty" name:"Delimiter"`
 
-	// ys 	 单次返回最大的条目数量，默认值为100，最小为1，最大为100。
+	// <p>单次返回最大的条目数量，默认值为100，最小为1，最大为100。</p>
 	MaxKeys *int64 `json:"MaxKeys,omitnil,omitempty" name:"MaxKeys"`
 
 	// 起始对象键标记
@@ -22193,7 +22228,7 @@ type LiveRealTimeClipRequestParams struct {
 	// <p>剪辑的直播流信息：</p><li>默认剪辑直播原始流。</li><li>当StreamInfo中指定的Type为Transcoding，则剪辑TemplateId对应的直播转码流。</li>
 	StreamInfo *LiveRealTimeClipStreamInfo `json:"StreamInfo,omitnil,omitempty" name:"StreamInfo"`
 
-	// <p>系统保留字段，请勿填写。</p>
+	// <p>系统保留字段。</p>
 	ExtInfo *string `json:"ExtInfo,omitnil,omitempty" name:"ExtInfo"`
 }
 
@@ -22239,7 +22274,7 @@ type LiveRealTimeClipRequest struct {
 	// <p>剪辑的直播流信息：</p><li>默认剪辑直播原始流。</li><li>当StreamInfo中指定的Type为Transcoding，则剪辑TemplateId对应的直播转码流。</li>
 	StreamInfo *LiveRealTimeClipStreamInfo `json:"StreamInfo,omitnil,omitempty" name:"StreamInfo"`
 
-	// <p>系统保留字段，请勿填写。</p>
+	// <p>系统保留字段。</p>
 	ExtInfo *string `json:"ExtInfo,omitnil,omitempty" name:"ExtInfo"`
 }
 
@@ -22423,7 +22458,7 @@ type MPSAiAnalysisTaskInput struct {
 	// <p>视频内容分析模板 ID。</p>
 	Definition *uint64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// <p>扩展参数，其值为序列化的 json字符串。注意：此参数为定制需求参数，参考如下：<a href="https://cloud.tencent.com/document/product/862/101530">智能檫除</a><a href="https://cloud.tencent.com/document/product/862/112098">智能拆条</a><a href="https://cloud.tencent.com/document/product/862/107280">高光集锦</a><a href="https://cloud.tencent.com/document/product/862/112112">智能横转竖</a></p>
+	// <p>扩展参数，其值为序列化的 json字符串。注意：此参数为定制需求参数，参考如下：<a href="https://cloud.tencent.com/document/product/862/101530">智能擦除</a><a href="https://cloud.tencent.com/document/product/862/112098">智能拆条</a><a href="https://cloud.tencent.com/document/product/862/107280">高光集锦</a><a href="https://cloud.tencent.com/document/product/862/112112">智能横转竖</a></p>
 	ExtendedParameter *string `json:"ExtendedParameter,omitnil,omitempty" name:"ExtendedParameter"`
 }
 
@@ -22538,12 +22573,7 @@ type MPSEraseTimeArea struct {
 }
 
 type MPSOutputFile struct {
-	// 文件类型。用于标识 MPS 视频处理任务执行结果中的特定返回文件。
-	// 取值：<li>AiAnalysis.DeLogo.Video: 智能擦除任务中产生的擦除后视频文件，默认以原文件类型存储；</li><li>AiAnalysis.DeLogo.OriginSubtitle: 智能擦除任务中基于画面提取的字幕文件；</li><li>AiAnalysis.DeLogo.TranslateSubtitle: 智能擦除任务中基于画面提取的字幕翻译文件。</li><li>MediaProcess.Transcode.Video: 音视频增强任务中增强后的音视频文件，默认以转码文件类型存储。</li>
-	// <li>AiAnalysis.HorizontalToVerticalTask.Video: 横转竖任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-	// <li>AiAnalysis.VideoRemakeTaskk.Video: 智能去重任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-	// <li>AiAnalysis.SegmentTask.Video: 智能拆条任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-	// <li>SmartErase.Video: 智能擦除任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
+	// <p>文件类型。用于标识 MPS 视频处理任务执行结果中的特定返回文件。<br>取值：<li>AiAnalysis.DeLogo.Video: 智能擦除任务中产生的擦除后视频文件，默认以原文件类型存储；</li><li>AiAnalysis.DeLogo.OriginSubtitle: 智能擦除任务中基于画面提取的字幕文件；</li><li>AiAnalysis.DeLogo.TranslateSubtitle: 智能擦除任务中基于画面提取的字幕翻译文件。</li><li>MediaProcess.Transcode.Video: 音视频增强任务中增强后的音视频文件，默认以转码文件类型存储。</li></p><li>AiAnalysis.HorizontalToVerticalTask.Video: 横转竖任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>AiAnalysis.VideoRemakeTask.Video: 智能去重任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>AiAnalysis.SegmentTask.Video: 智能拆条任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>SmartErase.Video: 智能擦除任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
 	FileType *string `json:"FileType,omitnil,omitempty" name:"FileType"`
 
 	// 存储形式。用于表示该结果文件的存储形式，取值有：<li> Permanent：永久存储；</li><li> Temporary：临时存储。</li>
@@ -22933,13 +22963,13 @@ type MPSSubtitleBoardConfig struct {
 	// <p>字幕压制模块背景配置开关，0关闭，1开启，默认0</p>
 	SubtitleBoardConfigSwitch *int64 `json:"SubtitleBoardConfigSwitch,omitnil,omitempty" name:"SubtitleBoardConfigSwitch"`
 
-	// <p>字幕背景底板的x轴坐标位置；支持像素和百分比格式： - 像素：Npx，N范围：[-4096,4096]。 - 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。 默认值：0px。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+	// <p>字幕背景底板的x轴坐标位置，取值为整数，单位由 BoardXUnit 指定： - 当 BoardXUnit 为 0（默认，像素）时，取值即像素值，范围为 [-4096,4096]。 - 当 BoardXUnit 为 1（百分比）时，取值表示源视频宽度的百分比，范围为 [-100,100]，例如 10 表示字幕背景底板 x 坐标为源视频宽度的 10%。 默认值：0。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 	BoardX *int64 `json:"BoardX,omitnil,omitempty" name:"BoardX"`
 
 	// <p>BoardX单位, 0 像素，1百分比，默认为0，像素</p>
 	BoardXUnit *int64 `json:"BoardXUnit,omitnil,omitempty" name:"BoardXUnit"`
 
-	// <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式： - 像素：Npx，N范围：[0,4096]。 - 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。 不传表示不开启字幕背景底板。 注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+	// <p>字幕背景底板的y轴坐标位置，取值为整数，单位由 BoardYUnit 指定： - 当 BoardYUnit 为 0（默认，像素）时，取值即像素值，范围为 [0,4096]。 - 当 BoardYUnit 为 1（百分比）时，取值表示源视频高度的百分比，范围为 [0,100]，例如 10 表示字幕背景底板 y 坐标为源视频高度的 10%。 不传表示不开启字幕背景底板。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 	BoardY *int64 `json:"BoardY,omitnil,omitempty" name:"BoardY"`
 
 	// <p>BoardY单位, 0 像素，1百分比，默认为0，像素</p>
@@ -22971,7 +23001,7 @@ type MPSSubtitleEmbedConfig struct {
 	// <p>自定义字体文件url地址</p>
 	FontPath *string `json:"FontPath,omitnil,omitempty" name:"FontPath"`
 
-	// <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>
+	// <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>
 	FontSize *int64 `json:"FontSize,omitnil,omitempty" name:"FontSize"`
 
 	// <p>FontSize单位, 0 像素，1百分比，默认为0，像素</p>
@@ -22983,13 +23013,13 @@ type MPSSubtitleEmbedConfig struct {
 	// <p>文字透明度，取值范围：(0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：1。
 	FontAlpha *float64 `json:"FontAlpha,omitnil,omitempty" name:"FontAlpha"`
 
-	// <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分百：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+	// <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分比：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 	PosX *int64 `json:"PosX,omitnil,omitempty" name:"PosX"`
 
 	// <p>PosX单位, 0 像素，1百分比，默认为0，像素</p>
 	PosXUnit *int64 `json:"PosXUnit,omitnil,omitempty" name:"PosXUnit"`
 
-	// <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+	// <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 	PosY *int64 `json:"PosY,omitnil,omitempty" name:"PosY"`
 
 	// <p>PosY单位, 0 像素，1百分比，默认为0，像素</p>
@@ -25389,10 +25419,10 @@ type ModifyEnhanceMediaTemplateRequestParams struct {
 	// 模板描述信息，长度限制：256 个字符。
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 音画质重生视频控制控制信息。
+	// <p>音画质重生视频控制信息。</p>
 	RebuildVideoInfo *RebuildVideoInfo `json:"RebuildVideoInfo,omitnil,omitempty" name:"RebuildVideoInfo"`
 
-	// 音画质重生音频控制控制信息。
+	// <p>音画质重生音频控制信息。</p>
 	RebuildAudioInfo *RebuildAudioInfo `json:"RebuildAudioInfo,omitnil,omitempty" name:"RebuildAudioInfo"`
 
 	// 输出目标视频控制信息。
@@ -25432,10 +25462,10 @@ type ModifyEnhanceMediaTemplateRequest struct {
 	// 模板描述信息，长度限制：256 个字符。
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 音画质重生视频控制控制信息。
+	// <p>音画质重生视频控制信息。</p>
 	RebuildVideoInfo *RebuildVideoInfo `json:"RebuildVideoInfo,omitnil,omitempty" name:"RebuildVideoInfo"`
 
-	// 音画质重生音频控制控制信息。
+	// <p>音画质重生音频控制信息。</p>
 	RebuildAudioInfo *RebuildAudioInfo `json:"RebuildAudioInfo,omitnil,omitempty" name:"RebuildAudioInfo"`
 
 	// 输出目标视频控制信息。
@@ -28611,7 +28641,7 @@ type PlayerConfig struct {
 	// <p>允许输出的雪碧图模板 ID。</p>
 	ImageSpriteDefinition *uint64 `json:"ImageSpriteDefinition,omitnil,omitempty" name:"ImageSpriteDefinition"`
 
-	// <p>播放器对不于不同分辨率的子流展示名字。</p>
+	// <p>播放器对于不同分辨率的子流展示名字。</p>
 	ResolutionNameSet []*ResolutionNameInfo `json:"ResolutionNameSet,omitnil,omitempty" name:"ResolutionNameSet"`
 
 	// <p>播放器配置创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
@@ -29739,7 +29769,7 @@ type ProcessMediaRequestParams struct {
 	// <p>FileID为空时有效，拉取Url生成新媒资产生新FileID，媒体处理产物将作为新媒资的附属产物。</p><p>注意：新媒资会产生存储费用</p>
 	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
 
-	// <p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅支持TranscodeTask转码任务输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>
+	// <p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅TranscodeTask转码任务和AdaptiveDynamicStreamingTask自适应码流任务支持输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>
 	OutputAsIndependentMedia *string `json:"OutputAsIndependentMedia,omitnil,omitempty" name:"OutputAsIndependentMedia"`
 }
 
@@ -29785,7 +29815,7 @@ type ProcessMediaRequest struct {
 	// <p>FileID为空时有效，拉取Url生成新媒资产生新FileID，媒体处理产物将作为新媒资的附属产物。</p><p>注意：新媒资会产生存储费用</p>
 	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
 
-	// <p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅支持TranscodeTask转码任务输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>
+	// <p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅TranscodeTask转码任务和AdaptiveDynamicStreamingTask自适应码流任务支持输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>
 	OutputAsIndependentMedia *string `json:"OutputAsIndependentMedia,omitnil,omitempty" name:"OutputAsIndependentMedia"`
 }
 
@@ -32517,19 +32547,16 @@ type RoundPlayInfo struct {
 }
 
 type RoundPlayListItemInfo struct {
-	// 媒体文件标识。
+	// <p>媒体文件标识。</p>
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// 播放的音视频类型，可选值：
-	// <li>Transcode：转码输出；转码输出会有多个模版，必须指定 Definition 字段</li>
-	// <li>Original：原始音视频。</li>
-	// Type 对应的格式必须为 HLS 格式。
+	// <p>播放的音视频类型，Type 对应的格式必须为 HLS 格式。</p><p>枚举值：</p><ul><li>Transcode： 转码输出；转码输出会有多个模版，必须指定 Definition。 字段</li><li>Original： 原始音视频。</li><li>JustInTimeTranscode： 即时转码。</li></ul>
 	AudioVideoType *string `json:"AudioVideoType,omitnil,omitempty" name:"AudioVideoType"`
 
-	// 播放节目的 ID，由系统分配。
+	// <p>播放节目的 ID，由系统分配。</p>
 	ItemId *string `json:"ItemId,omitnil,omitempty" name:"ItemId"`
 
-	// 指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。
+	// <p>指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。</p>
 	Definition *int64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 }
 
@@ -34143,12 +34170,7 @@ type StickerTrackItem struct {
 	// <li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
 	Width *string `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// 贴图的高度。支持 %、px 两种格式：
-	// <li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li>
-	// <li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Hieght 为 100 像素。</li>
-	// <li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li>
-	// <li>当 Width 为空，Height 非空，则 Width 按比例缩放</li>
-	// <li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
+	// <p>贴图的高度。支持 %、px 两种格式：</p><li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li><li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Height 为 100 像素。</li><li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li><li>当 Width 为空，Height 非空，则 Width 按比例缩放</li><li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
 	Height *string `json:"Height,omitnil,omitempty" name:"Height"`
 
 	// 对贴图进行的操作，如图像旋转等。
@@ -34199,46 +34221,36 @@ type StorageStatData struct {
 }
 
 type SubAppIdInfo struct {
-	// 子应用 ID。
+	// <p>子应用 ID。</p>
 	SubAppId *uint64 `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
-	// 子应用名称。
+	// <p>子应用名称。</p>
 	SubAppIdName *string `json:"SubAppIdName,omitnil,omitempty" name:"SubAppIdName"`
 
-	// 子应用简介。
+	// <p>子应用简介。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 子应用创建时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+	// <p>子应用创建时间，采用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 子应用状态，有效值：
-	// <li>On：启用；</li>
-	// <li>Off：停用。</li>
-	// <li>Destroying：销毁中。</li>
-	// <li>Destroyed：销毁完成。</li>
+	// <p>子应用状态，有效值：</p><li>On：启用；</li><li>Off：停用。</li><li>Destroying：销毁中。</li><li>Destroyed：销毁完成。</li>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。
+	// <p>子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 此应用的模式，可选值为：
-	// - fileid：仅FileID模式
-	// - - fileid+path：FileID & Path模式
-	// 留空时默认选择仅FileID模式
+	// <p>此应用的模式，可选值为：</p><ul><li>fileid：仅FileID模式</li><li><ul><li>fileid+path：FileID &amp; Path模式<br>留空时默认选择仅FileID模式</li></ul></li></ul>
 	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// 子应用已启用的存储地域。
+	// <p>子应用已启用的存储地域。</p>
 	StorageRegions []*string `json:"StorageRegions,omitnil,omitempty" name:"StorageRegions"`
 
-	// 子应用绑定的tag。
+	// <p>子应用绑定的tag。</p>
 	Tags []*ResourceTag `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type SubtitleFormatsOperation struct {
-	// 操作类型，取值范围：
-	// <li>add：添加 Formats 指定的格式列表；</li>
-	// <li>delete：删除 Formats 指定的格式列表；<l/i>
-	// <li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
+	// <p>操作类型，取值范围：</p><li>add：添加 Formats 指定的格式列表；</li><li>delete：删除 Formats 指定的格式列表；</li><li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
 	// 字幕格式列表，取值范围：
@@ -34389,8 +34401,7 @@ type TEHDConfig struct {
 	// 极速高清类型，可选值：<li>TEHD-100 表示极速高清-100;</li> <li>OFF 表示关闭极速高清。</li>不填表示 OFF。
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 视频码率上限，当 Type 指定了极速高清类型时有效。
-	// 不填或填0表示由云点播自动设置码率上限。
+	// <p>视频码率上限，单位：kbps。当 Type 指定了极速高清类型时有效。<br>不填或填 0 表示由云点播自动设置码率上限。</p>
 	MaxVideoBitrate *uint64 `json:"MaxVideoBitrate,omitnil,omitempty" name:"MaxVideoBitrate"`
 }
 
@@ -34398,7 +34409,7 @@ type TEHDConfigForUpdate struct {
 	// 极速高清类型，可选值：<li>TEHD-100 表示极速高清-100;</li> <li>OFF 表示关闭极速高清。</li>不填表示不修改。
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 视频码率上限，不填代表不修改。
+	// <p>视频码率上限，单位：kbps。不填代表不修改。</p>
 	MaxVideoBitrate *uint64 `json:"MaxVideoBitrate,omitnil,omitempty" name:"MaxVideoBitrate"`
 }
 
@@ -35119,6 +35130,9 @@ type TranscodeTaskInput struct {
 
 	// <p>字幕压制信息列表。最大可支持 2 个。</p>
 	SubtitleInfoSet []*SubtitleInfoInput `json:"SubtitleInfoSet,omitnil,omitempty" name:"SubtitleInfoSet"`
+
+	// <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+	OutputObjectPath *string `json:"OutputObjectPath,omitnil,omitempty" name:"OutputObjectPath"`
 }
 
 type TranscodeTemplate struct {
@@ -35157,7 +35171,7 @@ type TranscodeTemplate struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EnhanceConfig *EnhanceConfig `json:"EnhanceConfig,omitnil,omitempty" name:"EnhanceConfig"`
 
-	// <p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式板。</li>
+	// <p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式。</li>
 	ContainerType *string `json:"ContainerType,omitnil,omitempty" name:"ContainerType"`
 
 	// <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
@@ -35546,11 +35560,7 @@ type VerifyDomainRecordRequestParams struct {
 	// <b>点播[应用](/document/product/266/14574) ID。从2024年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b>	
 	SubAppId *uint64 `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
-	// 验证方式：
-	// <li>dns：DNS 解析验证；</li>
-	// <li>fIle：文件验证。</li>
-	// 
-	// 默认值：dns。
+	// <p>验证方式：</p><li>dns：DNS 解析验证；</li><li>file：文件验证。</li><p>默认值：dns。</p>
 	VerifyType *string `json:"VerifyType,omitnil,omitempty" name:"VerifyType"`
 }
 
@@ -35563,11 +35573,7 @@ type VerifyDomainRecordRequest struct {
 	// <b>点播[应用](/document/product/266/14574) ID。从2024年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b>	
 	SubAppId *uint64 `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
-	// 验证方式：
-	// <li>dns：DNS 解析验证；</li>
-	// <li>fIle：文件验证。</li>
-	// 
-	// 默认值：dns。
+	// <p>验证方式：</p><li>dns：DNS 解析验证；</li><li>file：文件验证。</li><p>默认值：dns。</p>
 	VerifyType *string `json:"VerifyType,omitnil,omitempty" name:"VerifyType"`
 }
 

@@ -6291,6 +6291,33 @@ type GpuInfo struct {
 	GpuType *string `json:"GpuType,omitnil,omitempty" name:"GpuType"`
 }
 
+type GrayBatch struct {
+	// <p>灰度批次</p>
+	BatchIndex *int64 `json:"BatchIndex,omitnil,omitempty" name:"BatchIndex"`
+
+	// <p>节点灰度状态</p>
+	Nodes []*GrayNodeState `json:"Nodes,omitnil,omitempty" name:"Nodes"`
+}
+
+type GrayNodeState struct {
+	// <p>节点ID</p>
+	NodeId *string `json:"NodeId,omitnil,omitempty" name:"NodeId"`
+
+	// <p>节点灰度状态</p><p>枚举值：</p><ul><li>todo： 待开始</li><li>running： 进行中</li><li>done： 已完成</li><li>failed： 失败</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type GrayUpgradeOperation struct {
+	// <p>灰度升级流程状态</p><p>枚举值：</p><ul><li>rolling： 滚动中</li><li>waiting_decision： 待决策</li><li>rolling_back： 回滚中</li><li>succeeded： 已成功</li><li>rolled_back： 已回滚</li><li>failed： 失败</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>灰度流程当前节点可执行动作</p><p>枚举值：</p><ul><li>continue： 继续</li><li>replace： 下线并补扩恢复</li><li>pause： 暂停</li></ul>
+	AvailableActions []*string `json:"AvailableActions,omitnil,omitempty" name:"AvailableActions"`
+
+	// <p>灰度批次详情</p>
+	Batches []*GrayBatch `json:"Batches,omitnil,omitempty" name:"Batches"`
+}
+
 type IndexMetaField struct {
 	// <p>索引类型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -8281,6 +8308,9 @@ type Operation struct {
 
 	// <p>流程异常原因</p>
 	SuspendedReason *string `json:"SuspendedReason,omitnil,omitempty" name:"SuspendedReason"`
+
+	// <p>灰度升级详情</p>
+	GrayUpgrade *GrayUpgradeOperation `json:"GrayUpgrade,omitnil,omitempty" name:"GrayUpgrade"`
 }
 
 type OperationDetail struct {
@@ -8855,6 +8885,12 @@ type RestartInstanceRequestParams struct {
 
 	// <p>重启时选择是否升级内核patch版本</p>
 	UpgradeKernel *bool `json:"UpgradeKernel,omitnil,omitempty" name:"UpgradeKernel"`
+
+	// <p>是否启用灰度升级功能</p>
+	EnableGrayUpgrade *bool `json:"EnableGrayUpgrade,omitnil,omitempty" name:"EnableGrayUpgrade"`
+
+	// <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+	AcceptUnhealthyRisk *bool `json:"AcceptUnhealthyRisk,omitnil,omitempty" name:"AcceptUnhealthyRisk"`
 }
 
 type RestartInstanceRequest struct {
@@ -8871,6 +8907,12 @@ type RestartInstanceRequest struct {
 
 	// <p>重启时选择是否升级内核patch版本</p>
 	UpgradeKernel *bool `json:"UpgradeKernel,omitnil,omitempty" name:"UpgradeKernel"`
+
+	// <p>是否启用灰度升级功能</p>
+	EnableGrayUpgrade *bool `json:"EnableGrayUpgrade,omitnil,omitempty" name:"EnableGrayUpgrade"`
+
+	// <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+	AcceptUnhealthyRisk *bool `json:"AcceptUnhealthyRisk,omitnil,omitempty" name:"AcceptUnhealthyRisk"`
 }
 
 func (r *RestartInstanceRequest) ToJsonString() string {
@@ -8889,6 +8931,8 @@ func (r *RestartInstanceRequest) FromJsonString(s string) error {
 	delete(f, "ForceRestart")
 	delete(f, "RestartMode")
 	delete(f, "UpgradeKernel")
+	delete(f, "EnableGrayUpgrade")
+	delete(f, "AcceptUnhealthyRisk")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RestartInstanceRequest has unknown keys!", "")
 	}
@@ -11625,87 +11669,99 @@ func (r *UpdateServerlessSpaceResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpgradeInstanceRequestParams struct {
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 目标ES版本，支持：”6.4.3“, "6.8.2"，"7.5.1", "7.10.1", "7.14.2"
+	// <p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p>
 	EsVersion *string `json:"EsVersion,omitnil,omitempty" name:"EsVersion"`
 
-	// 是否只做升级检查，默认值为false
+	// <p>是否只做升级检查，默认值为false</p>
 	CheckOnly *bool `json:"CheckOnly,omitnil,omitempty" name:"CheckOnly"`
 
-	// 目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic
+	// <p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p>
 	LicenseType *string `json:"LicenseType,omitnil,omitempty" name:"LicenseType"`
 
-	// 6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li>
+	// <p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p>
 	BasicSecurityType *uint64 `json:"BasicSecurityType,omitnil,omitempty" name:"BasicSecurityType"`
 
-	// 升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale
+	// <p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p>
 	UpgradeMode *string `json:"UpgradeMode,omitnil,omitempty" name:"UpgradeMode"`
 
-	// 升级版本前是否对集群进行备份，默认不备份
+	// <p>升级版本前是否对集群进行备份，默认不备份</p>
 	CosBackup *bool `json:"CosBackup,omitnil,omitempty" name:"CosBackup"`
 
-	// 滚动模式时，是否跳过检查，进行强制重启。默认值为false
+	// <p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p>
 	SkipCheckForceRestart *bool `json:"SkipCheckForceRestart,omitnil,omitempty" name:"SkipCheckForceRestart"`
 
-	// cvm延迟上架参数
+	// <p>cvm延迟上架参数</p>
 	CvmDelayOnlineTime *uint64 `json:"CvmDelayOnlineTime,omitnil,omitempty" name:"CvmDelayOnlineTime"`
 
-	// 分片迁移并发数
+	// <p>分片迁移并发数</p>
 	ShardAllocationConcurrents *uint64 `json:"ShardAllocationConcurrents,omitnil,omitempty" name:"ShardAllocationConcurrents"`
 
-	// 分片迁移并发速度
+	// <p>分片迁移并发速度</p>
 	ShardAllocationBytes *uint64 `json:"ShardAllocationBytes,omitnil,omitempty" name:"ShardAllocationBytes"`
 
-	// 是否开启置放群组异步任务
+	// <p>是否开启置放群组异步任务</p>
 	EnableScheduleRecoverGroup *bool `json:"EnableScheduleRecoverGroup,omitnil,omitempty" name:"EnableScheduleRecoverGroup"`
 
-	// 置放群组异步任务时间段
+	// <p>置放群组异步任务时间段</p>
 	EnableScheduleOperationDuration *EnableScheduleOperationDuration `json:"EnableScheduleOperationDuration,omitnil,omitempty" name:"EnableScheduleOperationDuration"`
+
+	// <p>是否启用灰度升级功能</p>
+	EnableGrayUpgrade *bool `json:"EnableGrayUpgrade,omitnil,omitempty" name:"EnableGrayUpgrade"`
+
+	// <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+	AcceptUnhealthyRisk *bool `json:"AcceptUnhealthyRisk,omitnil,omitempty" name:"AcceptUnhealthyRisk"`
 }
 
 type UpgradeInstanceRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 目标ES版本，支持：”6.4.3“, "6.8.2"，"7.5.1", "7.10.1", "7.14.2"
+	// <p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p>
 	EsVersion *string `json:"EsVersion,omitnil,omitempty" name:"EsVersion"`
 
-	// 是否只做升级检查，默认值为false
+	// <p>是否只做升级检查，默认值为false</p>
 	CheckOnly *bool `json:"CheckOnly,omitnil,omitempty" name:"CheckOnly"`
 
-	// 目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic
+	// <p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p>
 	LicenseType *string `json:"LicenseType,omitnil,omitempty" name:"LicenseType"`
 
-	// 6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li>
+	// <p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p>
 	BasicSecurityType *uint64 `json:"BasicSecurityType,omitnil,omitempty" name:"BasicSecurityType"`
 
-	// 升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale
+	// <p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p>
 	UpgradeMode *string `json:"UpgradeMode,omitnil,omitempty" name:"UpgradeMode"`
 
-	// 升级版本前是否对集群进行备份，默认不备份
+	// <p>升级版本前是否对集群进行备份，默认不备份</p>
 	CosBackup *bool `json:"CosBackup,omitnil,omitempty" name:"CosBackup"`
 
-	// 滚动模式时，是否跳过检查，进行强制重启。默认值为false
+	// <p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p>
 	SkipCheckForceRestart *bool `json:"SkipCheckForceRestart,omitnil,omitempty" name:"SkipCheckForceRestart"`
 
-	// cvm延迟上架参数
+	// <p>cvm延迟上架参数</p>
 	CvmDelayOnlineTime *uint64 `json:"CvmDelayOnlineTime,omitnil,omitempty" name:"CvmDelayOnlineTime"`
 
-	// 分片迁移并发数
+	// <p>分片迁移并发数</p>
 	ShardAllocationConcurrents *uint64 `json:"ShardAllocationConcurrents,omitnil,omitempty" name:"ShardAllocationConcurrents"`
 
-	// 分片迁移并发速度
+	// <p>分片迁移并发速度</p>
 	ShardAllocationBytes *uint64 `json:"ShardAllocationBytes,omitnil,omitempty" name:"ShardAllocationBytes"`
 
-	// 是否开启置放群组异步任务
+	// <p>是否开启置放群组异步任务</p>
 	EnableScheduleRecoverGroup *bool `json:"EnableScheduleRecoverGroup,omitnil,omitempty" name:"EnableScheduleRecoverGroup"`
 
-	// 置放群组异步任务时间段
+	// <p>置放群组异步任务时间段</p>
 	EnableScheduleOperationDuration *EnableScheduleOperationDuration `json:"EnableScheduleOperationDuration,omitnil,omitempty" name:"EnableScheduleOperationDuration"`
+
+	// <p>是否启用灰度升级功能</p>
+	EnableGrayUpgrade *bool `json:"EnableGrayUpgrade,omitnil,omitempty" name:"EnableGrayUpgrade"`
+
+	// <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+	AcceptUnhealthyRisk *bool `json:"AcceptUnhealthyRisk,omitnil,omitempty" name:"AcceptUnhealthyRisk"`
 }
 
 func (r *UpgradeInstanceRequest) ToJsonString() string {
@@ -11733,6 +11789,8 @@ func (r *UpgradeInstanceRequest) FromJsonString(s string) error {
 	delete(f, "ShardAllocationBytes")
 	delete(f, "EnableScheduleRecoverGroup")
 	delete(f, "EnableScheduleOperationDuration")
+	delete(f, "EnableGrayUpgrade")
+	delete(f, "AcceptUnhealthyRisk")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpgradeInstanceRequest has unknown keys!", "")
 	}

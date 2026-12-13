@@ -1618,6 +1618,57 @@ func (r *CreateRabbitMQBindingResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateRabbitMQPrometheusEndpointRequestParams struct {
+
+}
+
+type CreateRabbitMQPrometheusEndpointRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *CreateRabbitMQPrometheusEndpointRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateRabbitMQPrometheusEndpointRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateRabbitMQPrometheusEndpointRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateRabbitMQPrometheusEndpointResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateRabbitMQPrometheusEndpointResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateRabbitMQPrometheusEndpointResponseParams `json:"Response"`
+}
+
+func (r *CreateRabbitMQPrometheusEndpointResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateRabbitMQPrometheusEndpointResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateRabbitMQUserRequestParams struct {
 	// <p>实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
@@ -2252,62 +2303,62 @@ func (r *CreateRocketMQGroupResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateRocketMQGroupV2RequestParams struct {
-	// 消费组名称
+	// <p>消费组名称</p>
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 
-	// 消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+	// <p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 是否开启消费
+	// <p>是否开启消费</p>
 	ReadEnable *bool `json:"ReadEnable,omitnil,omitempty" name:"ReadEnable"`
 
-	// 是否开启广播消费
+	// <p>是否开启广播消费</p>
 	BroadcastEnable *bool `json:"BroadcastEnable,omitnil,omitempty" name:"BroadcastEnable"`
 
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// Group类型（TCP/HTTP）
+	// <p>Group类型（TCP/HTTP）</p>
 	GroupType *string `json:"GroupType,omitnil,omitempty" name:"GroupType"`
 
-	// Group最大重试次数
+	// <p>Group最大重试次数</p>
 	RetryMaxTimes *uint64 `json:"RetryMaxTimes,omitnil,omitempty" name:"RetryMaxTimes"`
 
-	// 标签列表
+	// <p>标签列表</p>
 	TagList []*Tag `json:"TagList,omitnil,omitempty" name:"TagList"`
 }
 
 type CreateRocketMQGroupV2Request struct {
 	*tchttp.BaseRequest
 	
-	// 消费组名称
+	// <p>消费组名称</p>
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 
-	// 消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+	// <p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 是否开启消费
+	// <p>是否开启消费</p>
 	ReadEnable *bool `json:"ReadEnable,omitnil,omitempty" name:"ReadEnable"`
 
-	// 是否开启广播消费
+	// <p>是否开启广播消费</p>
 	BroadcastEnable *bool `json:"BroadcastEnable,omitnil,omitempty" name:"BroadcastEnable"`
 
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// Group类型（TCP/HTTP）
+	// <p>Group类型（TCP/HTTP）</p>
 	GroupType *string `json:"GroupType,omitnil,omitempty" name:"GroupType"`
 
-	// Group最大重试次数
+	// <p>Group最大重试次数</p>
 	RetryMaxTimes *uint64 `json:"RetryMaxTimes,omitnil,omitempty" name:"RetryMaxTimes"`
 
-	// 标签列表
+	// <p>标签列表</p>
 	TagList []*Tag `json:"TagList,omitnil,omitempty" name:"TagList"`
 }
 
@@ -2796,50 +2847,50 @@ func (r *CreateRocketMQTopicResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateRocketMQTopicV2RequestParams struct {
-	// 主题名称
+	// <p>主题名称</p>
 	Topic *string `json:"Topic,omitnil,omitempty" name:"Topic"`
 
-	// 主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。
+	// <p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+	// <p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 分区数，全局顺序无效
+	// <p>分区数，全局顺序无效</p>
 	PartitionNum *int64 `json:"PartitionNum,omitnil,omitempty" name:"PartitionNum"`
 
-	// 标签列表
+	// <p>标签列表</p>
 	TagList []*Tag `json:"TagList,omitnil,omitempty" name:"TagList"`
 }
 
 type CreateRocketMQTopicV2Request struct {
 	*tchttp.BaseRequest
 	
-	// 主题名称
+	// <p>主题名称</p>
 	Topic *string `json:"Topic,omitnil,omitempty" name:"Topic"`
 
-	// 主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。
+	// <p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+	// <p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 分区数，全局顺序无效
+	// <p>分区数，全局顺序无效</p>
 	PartitionNum *int64 `json:"PartitionNum,omitnil,omitempty" name:"PartitionNum"`
 
-	// 标签列表
+	// <p>标签列表</p>
 	TagList []*Tag `json:"TagList,omitnil,omitempty" name:"TagList"`
 }
 
@@ -2892,87 +2943,113 @@ func (r *CreateRocketMQTopicV2Response) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateRocketMQVipInstanceRequestParams struct {
-	// 实例名称
+	// <p>实例名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4
+	// <p>VPC信息</p>
+	VpcInfo *RocketMQVpcInfo `json:"VpcInfo,omitnil,omitempty" name:"VpcInfo"`
+
+	// <p>集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4</p>
 	Spec *string `json:"Spec,omitnil,omitempty" name:"Spec"`
 
-	// 单节点存储空间，GB为单位，最低200GB
+	// <p>单节点存储空间，GB为单位，最低100GB</p>
 	StorageSize *int64 `json:"StorageSize,omitnil,omitempty" name:"StorageSize"`
 
-	// 节点部署的区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网
+	// <p>节点部署的可用区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网</p>
 	ZoneIds []*string `json:"ZoneIds,omitnil,omitempty" name:"ZoneIds"`
 
-	// VPC信息
-	VpcInfo *VpcInfo `json:"VpcInfo,omitnil,omitempty" name:"VpcInfo"`
-
-	// 购买时长，月为单位
-	TimeSpan *int64 `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
-
-	// 节点数量，创建专享集群时必填
-	NodeCount *int64 `json:"NodeCount,omitnil,omitempty" name:"NodeCount"`
-
-	// 通用集群规格标识，新购通用集群时必填，从 [DescribeRocketMQGeneralSKUs](https://cloud.tencent.com/document/api/1179/127066) 接口返回的 [GeneralSKU](https://cloud.tencent.com/document/api/1179/46089#GeneralSKU) 字段获取。
+	// <p>通用集群规格标识，新购通用集群时必填，从 <a href="https://cloud.tencent.com/document/api/1179/127066">DescribeRocketMQGeneralSKUs</a> 接口返回的 <a href="https://cloud.tencent.com/document/api/1179/46089#GeneralSKU">GeneralSKU</a> 字段获取。</p>
 	GeneralSkuCode *string `json:"GeneralSkuCode,omitnil,omitempty" name:"GeneralSkuCode"`
 
-	// 是否用于迁移上云，默认为false
-	SupportsMigrateToCloud *bool `json:"SupportsMigrateToCloud,omitnil,omitempty" name:"SupportsMigrateToCloud"`
+	// <p>节点数量，创建专享集群时必填</p>
+	NodeCount *int64 `json:"NodeCount,omitnil,omitempty" name:"NodeCount"`
 
-	// 是否开启公网
+	// <p>是否开启公网</p>
 	EnablePublic *bool `json:"EnablePublic,omitnil,omitempty" name:"EnablePublic"`
 
-	// 公网带宽，在开启公网情况下为必传字段
+	// <p>公网带宽，在开启公网情况下为必传字段</p>
 	Bandwidth *int64 `json:"Bandwidth,omitnil,omitempty" name:"Bandwidth"`
 
-	// 公网白名单
+	// <p>公网白名单</p>
 	IpRules []*PublicAccessRule `json:"IpRules,omitnil,omitempty" name:"IpRules"`
 
-	// 标签
+	// <p>公网是否按流量计费</p>
+	BillingFlow *bool `json:"BillingFlow,omitnil,omitempty" name:"BillingFlow"`
+
+	// <p>最大topic数量</p>
+	MaxTopicNum *int64 `json:"MaxTopicNum,omitnil,omitempty" name:"MaxTopicNum"`
+
+	// <p>计费模式</p><p>枚举值：</p><ul><li>POSTPAID： 后付费</li><li>PREPAID： 预付费</li></ul>
+	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
+
+	// <p>购买时长，月为单位</p>
+	TimeSpan *int64 `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
+
+	// <p>是否自动续费</p>
+	RenewFlag *int64 `json:"RenewFlag,omitnil,omitempty" name:"RenewFlag"`
+
+	// <p>标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>是否用于迁移上云，默认为false</p>
+	//
+	// Deprecated: SupportsMigrateToCloud is deprecated.
+	SupportsMigrateToCloud *bool `json:"SupportsMigrateToCloud,omitnil,omitempty" name:"SupportsMigrateToCloud"`
 }
 
 type CreateRocketMQVipInstanceRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例名称
+	// <p>实例名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4
+	// <p>VPC信息</p>
+	VpcInfo *RocketMQVpcInfo `json:"VpcInfo,omitnil,omitempty" name:"VpcInfo"`
+
+	// <p>集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4</p>
 	Spec *string `json:"Spec,omitnil,omitempty" name:"Spec"`
 
-	// 单节点存储空间，GB为单位，最低200GB
+	// <p>单节点存储空间，GB为单位，最低100GB</p>
 	StorageSize *int64 `json:"StorageSize,omitnil,omitempty" name:"StorageSize"`
 
-	// 节点部署的区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网
+	// <p>节点部署的可用区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网</p>
 	ZoneIds []*string `json:"ZoneIds,omitnil,omitempty" name:"ZoneIds"`
 
-	// VPC信息
-	VpcInfo *VpcInfo `json:"VpcInfo,omitnil,omitempty" name:"VpcInfo"`
-
-	// 购买时长，月为单位
-	TimeSpan *int64 `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
-
-	// 节点数量，创建专享集群时必填
-	NodeCount *int64 `json:"NodeCount,omitnil,omitempty" name:"NodeCount"`
-
-	// 通用集群规格标识，新购通用集群时必填，从 [DescribeRocketMQGeneralSKUs](https://cloud.tencent.com/document/api/1179/127066) 接口返回的 [GeneralSKU](https://cloud.tencent.com/document/api/1179/46089#GeneralSKU) 字段获取。
+	// <p>通用集群规格标识，新购通用集群时必填，从 <a href="https://cloud.tencent.com/document/api/1179/127066">DescribeRocketMQGeneralSKUs</a> 接口返回的 <a href="https://cloud.tencent.com/document/api/1179/46089#GeneralSKU">GeneralSKU</a> 字段获取。</p>
 	GeneralSkuCode *string `json:"GeneralSkuCode,omitnil,omitempty" name:"GeneralSkuCode"`
 
-	// 是否用于迁移上云，默认为false
-	SupportsMigrateToCloud *bool `json:"SupportsMigrateToCloud,omitnil,omitempty" name:"SupportsMigrateToCloud"`
+	// <p>节点数量，创建专享集群时必填</p>
+	NodeCount *int64 `json:"NodeCount,omitnil,omitempty" name:"NodeCount"`
 
-	// 是否开启公网
+	// <p>是否开启公网</p>
 	EnablePublic *bool `json:"EnablePublic,omitnil,omitempty" name:"EnablePublic"`
 
-	// 公网带宽，在开启公网情况下为必传字段
+	// <p>公网带宽，在开启公网情况下为必传字段</p>
 	Bandwidth *int64 `json:"Bandwidth,omitnil,omitempty" name:"Bandwidth"`
 
-	// 公网白名单
+	// <p>公网白名单</p>
 	IpRules []*PublicAccessRule `json:"IpRules,omitnil,omitempty" name:"IpRules"`
 
-	// 标签
+	// <p>公网是否按流量计费</p>
+	BillingFlow *bool `json:"BillingFlow,omitnil,omitempty" name:"BillingFlow"`
+
+	// <p>最大topic数量</p>
+	MaxTopicNum *int64 `json:"MaxTopicNum,omitnil,omitempty" name:"MaxTopicNum"`
+
+	// <p>计费模式</p><p>枚举值：</p><ul><li>POSTPAID： 后付费</li><li>PREPAID： 预付费</li></ul>
+	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
+
+	// <p>购买时长，月为单位</p>
+	TimeSpan *int64 `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
+
+	// <p>是否自动续费</p>
+	RenewFlag *int64 `json:"RenewFlag,omitnil,omitempty" name:"RenewFlag"`
+
+	// <p>标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>是否用于迁移上云，默认为false</p>
+	SupportsMigrateToCloud *bool `json:"SupportsMigrateToCloud,omitnil,omitempty" name:"SupportsMigrateToCloud"`
 }
 
 func (r *CreateRocketMQVipInstanceRequest) ToJsonString() string {
@@ -2988,18 +3065,22 @@ func (r *CreateRocketMQVipInstanceRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "Name")
+	delete(f, "VpcInfo")
 	delete(f, "Spec")
 	delete(f, "StorageSize")
 	delete(f, "ZoneIds")
-	delete(f, "VpcInfo")
-	delete(f, "TimeSpan")
-	delete(f, "NodeCount")
 	delete(f, "GeneralSkuCode")
-	delete(f, "SupportsMigrateToCloud")
+	delete(f, "NodeCount")
 	delete(f, "EnablePublic")
 	delete(f, "Bandwidth")
 	delete(f, "IpRules")
+	delete(f, "BillingFlow")
+	delete(f, "MaxTopicNum")
+	delete(f, "PayMode")
+	delete(f, "TimeSpan")
+	delete(f, "RenewFlag")
 	delete(f, "Tags")
+	delete(f, "SupportsMigrateToCloud")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateRocketMQVipInstanceRequest has unknown keys!", "")
 	}
@@ -3008,7 +3089,7 @@ func (r *CreateRocketMQVipInstanceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateRocketMQVipInstanceResponseParams struct {
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3895,26 +3976,26 @@ func (r *DeleteRabbitMQBindingResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteRabbitMQPermissionRequestParams struct {
-	// 实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询。
+	// <p>实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 用户名，形如 admin。有效的 User 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。
+	// <p>用户名，形如 admin。有效的 User 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。</p>
 	User *string `json:"User,omitnil,omitempty" name:"User"`
 
-	// VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。
+	// <p>VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。</p>
 	VirtualHost *string `json:"VirtualHost,omitnil,omitempty" name:"VirtualHost"`
 }
 
 type DeleteRabbitMQPermissionRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询。
+	// <p>实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 用户名，形如 admin。有效的 User 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。
+	// <p>用户名，形如 admin。有效的 User 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。</p>
 	User *string `json:"User,omitnil,omitempty" name:"User"`
 
-	// VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。
+	// <p>VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。</p>
 	VirtualHost *string `json:"VirtualHost,omitnil,omitempty" name:"VirtualHost"`
 }
 
@@ -3958,6 +4039,57 @@ func (r *DeleteRabbitMQPermissionResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteRabbitMQPermissionResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteRabbitMQPrometheusEndpointRequestParams struct {
+
+}
+
+type DeleteRabbitMQPrometheusEndpointRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DeleteRabbitMQPrometheusEndpointRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteRabbitMQPrometheusEndpointRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteRabbitMQPrometheusEndpointRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteRabbitMQPrometheusEndpointResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteRabbitMQPrometheusEndpointResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteRabbitMQPrometheusEndpointResponseParams `json:"Response"`
+}
+
+func (r *DeleteRabbitMQPrometheusEndpointResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteRabbitMQPrometheusEndpointResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -7260,6 +7392,57 @@ func (r *DescribeRabbitMQPermissionResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeRabbitMQPrometheusEndpointRequestParams struct {
+
+}
+
+type DescribeRabbitMQPrometheusEndpointRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DescribeRabbitMQPrometheusEndpointRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeRabbitMQPrometheusEndpointRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeRabbitMQPrometheusEndpointRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeRabbitMQPrometheusEndpointResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeRabbitMQPrometheusEndpointResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeRabbitMQPrometheusEndpointResponseParams `json:"Response"`
+}
+
+func (r *DescribeRabbitMQPrometheusEndpointResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeRabbitMQPrometheusEndpointResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeRabbitMQQueueDetailRequestParams struct {
 	// 实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
@@ -7819,58 +8002,50 @@ func (r *DescribeRabbitMQVipInstancesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRabbitMQVirtualHostRequestParams struct {
-	// 集群实例Id
+	// <p>集群实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// vhost名,不传则查询全部
+	// <p>vhost名,不传则查询全部</p>
 	VirtualHost *string `json:"VirtualHost,omitnil,omitempty" name:"VirtualHost"`
 
-	// 分页Offset
+	// <p>分页Offset</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 分页Limit
+	// <p>分页Limit</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+	// <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
 	Filters *Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 排序依据的字段：
-	// MessageHeapCount - 消息堆积数；
-	// MessageRateInOut - 生产消费速率之和；
-	// MessageRateIn - 生产速率；
-	// MessageRateOut - 消费速率；
+	// <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
 	SortElement *string `json:"SortElement,omitnil,omitempty" name:"SortElement"`
 
-	// 排序顺序，ascend 或 descend
+	// <p>排序顺序，ascend 或 descend</p>
 	SortOrder *string `json:"SortOrder,omitnil,omitempty" name:"SortOrder"`
 }
 
 type DescribeRabbitMQVirtualHostRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群实例Id
+	// <p>集群实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// vhost名,不传则查询全部
+	// <p>vhost名,不传则查询全部</p>
 	VirtualHost *string `json:"VirtualHost,omitnil,omitempty" name:"VirtualHost"`
 
-	// 分页Offset
+	// <p>分页Offset</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 分页Limit
+	// <p>分页Limit</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+	// <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
 	Filters *Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 排序依据的字段：
-	// MessageHeapCount - 消息堆积数；
-	// MessageRateInOut - 生产消费速率之和；
-	// MessageRateIn - 生产速率；
-	// MessageRateOut - 消费速率；
+	// <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
 	SortElement *string `json:"SortElement,omitnil,omitempty" name:"SortElement"`
 
-	// 排序顺序，ascend 或 descend
+	// <p>排序顺序，ascend 或 descend</p>
 	SortOrder *string `json:"SortOrder,omitnil,omitempty" name:"SortOrder"`
 }
 
@@ -7901,10 +8076,10 @@ func (r *DescribeRabbitMQVirtualHostRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRabbitMQVirtualHostResponseParams struct {
-	// 返回vhost数量
+	// <p>返回vhost数量</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// vhost详情列表
+	// <p>vhost详情列表</p>
 	VirtualHostList []*RabbitMQVirtualHostInfo `json:"VirtualHostList,omitnil,omitempty" name:"VirtualHostList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -8865,6 +9040,14 @@ type DescribeRocketMQMsgResponseParams struct {
 	// <p>消费组消费情况列表总数</p>
 	MessageTracksCount *int64 `json:"MessageTracksCount,omitnil,omitempty" name:"MessageTracksCount"`
 
+	// <p>同 UniqKey/MsgId 命中的其它消息列表（不含主消息本身）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DuplicateMessages []*DuplicateMsgItem `json:"DuplicateMessages,omitnil,omitempty" name:"DuplicateMessages"`
+
+	// <p>同 UniqKey/MsgId 命中的其它消息总条数，为 0 时表示没有重复消息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DuplicateMessagesCount *int64 `json:"DuplicateMessagesCount,omitnil,omitempty" name:"DuplicateMessagesCount"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -8887,53 +9070,65 @@ func (r *DescribeRocketMQMsgResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRocketMQMsgTraceRequestParams struct {
-	// 集群id
+	// <p>集群id</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 命名空间，4.x 通用集群命名空间固定为: tdmq_default
+	// <p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
 	EnvironmentId *string `json:"EnvironmentId,omitnil,omitempty" name:"EnvironmentId"`
 
-	// 主题，rocketmq查询死信时值为groupId
+	// <p>主题，rocketmq查询死信时值为groupId</p>
 	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
 
-	// 消息id
+	// <p>消息id</p>
 	MsgId *string `json:"MsgId,omitnil,omitempty" name:"MsgId"`
 
-	// 消费组、订阅
+	// <p>消费组、订阅</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 查询死信时该值为true
+	// <p>查询死信时该值为true</p>
 	//
 	// Deprecated: QueryDLQMsg is deprecated.
 	QueryDLQMsg *bool `json:"QueryDLQMsg,omitnil,omitempty" name:"QueryDLQMsg"`
 
-	// 查询死信时该值为true
+	// <p>查询死信时该值为true</p>
 	QueryDeadLetterMessage *string `json:"QueryDeadLetterMessage,omitnil,omitempty" name:"QueryDeadLetterMessage"`
+
+	// <p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul>
+	QueryDelayMessage *bool `json:"QueryDelayMessage,omitnil,omitempty" name:"QueryDelayMessage"`
+
+	// <p>是否为重试消息</p>
+	QueryRetryMessage *bool `json:"QueryRetryMessage,omitnil,omitempty" name:"QueryRetryMessage"`
 }
 
 type DescribeRocketMQMsgTraceRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群id
+	// <p>集群id</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 命名空间，4.x 通用集群命名空间固定为: tdmq_default
+	// <p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
 	EnvironmentId *string `json:"EnvironmentId,omitnil,omitempty" name:"EnvironmentId"`
 
-	// 主题，rocketmq查询死信时值为groupId
+	// <p>主题，rocketmq查询死信时值为groupId</p>
 	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
 
-	// 消息id
+	// <p>消息id</p>
 	MsgId *string `json:"MsgId,omitnil,omitempty" name:"MsgId"`
 
-	// 消费组、订阅
+	// <p>消费组、订阅</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 查询死信时该值为true
+	// <p>查询死信时该值为true</p>
 	QueryDLQMsg *bool `json:"QueryDLQMsg,omitnil,omitempty" name:"QueryDLQMsg"`
 
-	// 查询死信时该值为true
+	// <p>查询死信时该值为true</p>
 	QueryDeadLetterMessage *string `json:"QueryDeadLetterMessage,omitnil,omitempty" name:"QueryDeadLetterMessage"`
+
+	// <p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul>
+	QueryDelayMessage *bool `json:"QueryDelayMessage,omitnil,omitempty" name:"QueryDelayMessage"`
+
+	// <p>是否为重试消息</p>
+	QueryRetryMessage *bool `json:"QueryRetryMessage,omitnil,omitempty" name:"QueryRetryMessage"`
 }
 
 func (r *DescribeRocketMQMsgTraceRequest) ToJsonString() string {
@@ -8955,6 +9150,8 @@ func (r *DescribeRocketMQMsgTraceRequest) FromJsonString(s string) error {
 	delete(f, "GroupName")
 	delete(f, "QueryDLQMsg")
 	delete(f, "QueryDeadLetterMessage")
+	delete(f, "QueryDelayMessage")
+	delete(f, "QueryRetryMessage")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeRocketMQMsgTraceRequest has unknown keys!", "")
 	}
@@ -8963,10 +9160,10 @@ func (r *DescribeRocketMQMsgTraceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRocketMQMsgTraceResponseParams struct {
-	// 轨迹详情列表
+	// <p>轨迹详情列表</p>
 	Result []*TraceResult `json:"Result,omitnil,omitempty" name:"Result"`
 
-	// 消息轨迹页展示的topic名称
+	// <p>消息轨迹页展示的topic名称</p>
 	ShowTopicName *string `json:"ShowTopicName,omitnil,omitempty" name:"ShowTopicName"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -10885,6 +11082,28 @@ type DimensionOpt struct {
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
+type DuplicateMsgItem struct {
+	// 消息体
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Body *string `json:"Body,omitnil,omitempty" name:"Body"`
+
+	// 详情参数
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Properties *string `json:"Properties,omitnil,omitempty" name:"Properties"`
+
+	// 生产时间
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProduceTime *string `json:"ProduceTime,omitnil,omitempty" name:"ProduceTime"`
+
+	// 消息ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MsgId *string `json:"MsgId,omitnil,omitempty" name:"MsgId"`
+
+	// 生产者地址
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProducerAddr *string `json:"ProducerAddr,omitnil,omitempty" name:"ProducerAddr"`
+}
+
 type Environment struct {
 	// 命名空间名称
 	EnvironmentId *string `json:"EnvironmentId,omitnil,omitempty" name:"EnvironmentId"`
@@ -11021,47 +11240,57 @@ func (r *ExecuteDisasterRecoveryResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ExportRocketMQMessageDetailRequestParams struct {
-	// 集群id
+	// <p>集群id</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 应用命名空间
+	// <p>应用命名空间</p>
 	EnvironmentId *string `json:"EnvironmentId,omitnil,omitempty" name:"EnvironmentId"`
 
-	// Topic名称
-	// 如果是死信消息 isDlqMsg=true
+	// <p>Topic名称<br>如果是死信消息 isDlqMsg=true</p>
 	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
 
-	// 消息id
+	// <p>消息id</p>
 	MsgId *string `json:"MsgId,omitnil,omitempty" name:"MsgId"`
 
-	// 是否包含消息体
+	// <p>是否包含消息体</p>
 	IncludeMsgBody *bool `json:"IncludeMsgBody,omitnil,omitempty" name:"IncludeMsgBody"`
 
-	// 是否死信消息
+	// <p>是否死信消息</p>
 	DeadLetterMsg *bool `json:"DeadLetterMsg,omitnil,omitempty" name:"DeadLetterMsg"`
+
+	// <p>是否为重试消息</p>
+	QueryRetryMessage *bool `json:"QueryRetryMessage,omitnil,omitempty" name:"QueryRetryMessage"`
+
+	// <p>导出重试消息时，对应的消费组名称</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 }
 
 type ExportRocketMQMessageDetailRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群id
+	// <p>集群id</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 应用命名空间
+	// <p>应用命名空间</p>
 	EnvironmentId *string `json:"EnvironmentId,omitnil,omitempty" name:"EnvironmentId"`
 
-	// Topic名称
-	// 如果是死信消息 isDlqMsg=true
+	// <p>Topic名称<br>如果是死信消息 isDlqMsg=true</p>
 	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
 
-	// 消息id
+	// <p>消息id</p>
 	MsgId *string `json:"MsgId,omitnil,omitempty" name:"MsgId"`
 
-	// 是否包含消息体
+	// <p>是否包含消息体</p>
 	IncludeMsgBody *bool `json:"IncludeMsgBody,omitnil,omitempty" name:"IncludeMsgBody"`
 
-	// 是否死信消息
+	// <p>是否死信消息</p>
 	DeadLetterMsg *bool `json:"DeadLetterMsg,omitnil,omitempty" name:"DeadLetterMsg"`
+
+	// <p>是否为重试消息</p>
+	QueryRetryMessage *bool `json:"QueryRetryMessage,omitnil,omitempty" name:"QueryRetryMessage"`
+
+	// <p>导出重试消息时，对应的消费组名称</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 }
 
 func (r *ExportRocketMQMessageDetailRequest) ToJsonString() string {
@@ -11082,6 +11311,8 @@ func (r *ExportRocketMQMessageDetailRequest) FromJsonString(s string) error {
 	delete(f, "MsgId")
 	delete(f, "IncludeMsgBody")
 	delete(f, "DeadLetterMsg")
+	delete(f, "QueryRetryMessage")
+	delete(f, "GroupId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ExportRocketMQMessageDetailRequest has unknown keys!", "")
 	}
@@ -11090,47 +11321,46 @@ func (r *ExportRocketMQMessageDetailRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ExportRocketMQMessageDetailResponseParams struct {
-	// 消息id
+	// <p>消息id</p>
 	MsgId *string `json:"MsgId,omitnil,omitempty" name:"MsgId"`
 
-	// 消息生成时间戳
+	// <p>消息生成时间戳</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	BornTimestamp *int64 `json:"BornTimestamp,omitnil,omitempty" name:"BornTimestamp"`
 
-	// 消息存储时间戳
+	// <p>消息存储时间戳</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	StoreTimestamp *int64 `json:"StoreTimestamp,omitnil,omitempty" name:"StoreTimestamp"`
 
-	// 消息生产客户端地址
+	// <p>消息生产客户端地址</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	BornHost *string `json:"BornHost,omitnil,omitempty" name:"BornHost"`
 
-	// 消息Tag
+	// <p>消息Tag</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MsgTag *string `json:"MsgTag,omitnil,omitempty" name:"MsgTag"`
 
-	// 消息Key
+	// <p>消息Key</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MsgKey *string `json:"MsgKey,omitnil,omitempty" name:"MsgKey"`
 
-	// 消息属性
+	// <p>消息属性</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Properties *string `json:"Properties,omitnil,omitempty" name:"Properties"`
 
-	// 消息重试次数
+	// <p>消息重试次数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ReConsumeTimes *uint64 `json:"ReConsumeTimes,omitnil,omitempty" name:"ReConsumeTimes"`
 
-	// Base64编码格式字符串
+	// <p>Base64编码格式字符串</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MsgBody *string `json:"MsgBody,omitnil,omitempty" name:"MsgBody"`
 
-	// 消息内容的CRC32 Code
+	// <p>消息内容的CRC32 Code</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MsgBodyCRC *int64 `json:"MsgBodyCRC,omitnil,omitempty" name:"MsgBodyCRC"`
 
-	// 消息体大小（单位K）
-	// 当大于2048时不返回消息
+	// <p>消息体大小（单位K）<br>当大于2048时不返回消息</p>
 	MsgBodySize *uint64 `json:"MsgBodySize,omitnil,omitempty" name:"MsgBodySize"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -13869,6 +14099,9 @@ type PulsarProClusterInfo struct {
 
 	// <p>是否开启磁盘自动扩容。枚举值：0-关闭，1-开启</p>
 	AutoExpansionEnabled *int64 `json:"AutoExpansionEnabled,omitnil,omitempty" name:"AutoExpansionEnabled"`
+
+	// <p>付费类型，0：按量 ，1：包年包月</p><p>枚举值：</p><ul><li>1： 包年包月</li></ul>
+	PayMode *uint64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 }
 
 type PulsarProClusterSpecInfo struct {
@@ -13912,6 +14145,15 @@ type PulsarProClusterSpecInfo struct {
 
 	// <p>当前集群可使用的全量TPS，包括弹性TPS</p>
 	TotalTps *int64 `json:"TotalTps,omitnil,omitempty" name:"TotalTps"`
+
+	// <p>集群当前已使用的总分区数</p>
+	TopicsPartitionsUsed *int64 `json:"TopicsPartitionsUsed,omitnil,omitempty" name:"TopicsPartitionsUsed"`
+
+	// <p>主题已使用数</p>
+	TopicsUsed *int64 `json:"TopicsUsed,omitnil,omitempty" name:"TopicsUsed"`
+
+	// <p>主题可调整上限</p>
+	MaxTopicsUpperBound *int64 `json:"MaxTopicsUpperBound,omitnil,omitempty" name:"MaxTopicsUpperBound"`
 }
 
 type PulsarProInstance struct {
@@ -15169,7 +15411,7 @@ type RocketMQClusterInfo struct {
 
 	// <p>VPC信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
-	Vpcs []*VpcConfig `json:"Vpcs,omitnil,omitempty" name:"Vpcs"`
+	Vpcs []*RocketMQVpcInfo `json:"Vpcs,omitnil,omitempty" name:"Vpcs"`
 
 	// <p>是否为专享实例</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -15258,6 +15500,9 @@ type RocketMQClusterInfo struct {
 	// <p>是否开启自动创建消费组</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AutoCreateConsumeGroupEnabled *bool `json:"AutoCreateConsumeGroupEnabled,omitnil,omitempty" name:"AutoCreateConsumeGroupEnabled"`
+
+	// <p>付费模式</p><p>枚举值：</p><ul><li>后付费： 0</li><li>预付费： 1</li></ul>
+	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 }
 
 type RocketMQClusterRecentStats struct {
@@ -15393,25 +15638,26 @@ type RocketMQGroup struct {
 }
 
 type RocketMQGroupConfig struct {
-	// 命名空间
+	// <p>命名空间</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 消费组名称
+	// <p>消费组名称</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 是否开启广播消费
+	// <p>是否开启广播消费</p>
 	ConsumeBroadcastEnable *bool `json:"ConsumeBroadcastEnable,omitnil,omitempty" name:"ConsumeBroadcastEnable"`
 
-	// 是否开启消费
+	// <p>是否开启消费</p>
 	ConsumeEnable *bool `json:"ConsumeEnable,omitnil,omitempty" name:"ConsumeEnable"`
 
-	// 备注信息
+	// <p>备注信息</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 协议类型，支持以下枚举值
-	// TCP;
-	// HTTP;
+	// <p>协议类型，支持以下枚举值<br>TCP;<br>HTTP;</p>
 	ConsumerGroupType *string `json:"ConsumerGroupType,omitnil,omitempty" name:"ConsumerGroupType"`
+
+	// <p>绑定的标签列表</p>
+	TagList []*Tag `json:"TagList,omitnil,omitempty" name:"TagList"`
 }
 
 type RocketMQInstanceConfig struct {
@@ -15521,33 +15767,37 @@ type RocketMQMigrationTopicDistribution struct {
 }
 
 type RocketMQMsgLog struct {
-	// 消息id
+	// <p>消息id</p>
 	MsgId *string `json:"MsgId,omitnil,omitempty" name:"MsgId"`
 
-	// 消息tag
+	// <p>消息tag</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MsgTag *string `json:"MsgTag,omitnil,omitempty" name:"MsgTag"`
 
-	// 消息key
+	// <p>消息key</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MsgKey *string `json:"MsgKey,omitnil,omitempty" name:"MsgKey"`
 
-	// 客户端地址
+	// <p>客户端地址</p>
 	ProducerAddr *string `json:"ProducerAddr,omitnil,omitempty" name:"ProducerAddr"`
 
-	// 消息发送时间
+	// <p>消息发送时间</p>
 	ProduceTime *string `json:"ProduceTime,omitnil,omitempty" name:"ProduceTime"`
 
-	// pulsar消息id
+	// <p>pulsar消息id</p>
 	PulsarMsgId *string `json:"PulsarMsgId,omitnil,omitempty" name:"PulsarMsgId"`
 
-	// 死信重发次数
+	// <p>死信重发次数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DeadLetterResendTimes *int64 `json:"DeadLetterResendTimes,omitnil,omitempty" name:"DeadLetterResendTimes"`
 
-	// 死信重发成功次数
+	// <p>死信重发成功次数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ResendSuccessCount *int64 `json:"ResendSuccessCount,omitnil,omitempty" name:"ResendSuccessCount"`
+
+	// <p>消息进入死信队列的时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EnterDeadLetterTime *string `json:"EnterDeadLetterTime,omitnil,omitempty" name:"EnterDeadLetterTime"`
 }
 
 type RocketMQNamespace struct {
@@ -15636,6 +15886,12 @@ type RocketMQRouterRuleInfo struct {
 
 	// <p>腾讯云 MQTT 目标集群信息</p>
 	TenMQTTTarget *RouterTencentMQTTTarget `json:"TenMQTTTarget,omitnil,omitempty" name:"TenMQTTTarget"`
+
+	// <p>源的网络连接配置</p>
+	SourceNetworkConnectConfig *RouterNetworkConnectConfig `json:"SourceNetworkConnectConfig,omitnil,omitempty" name:"SourceNetworkConnectConfig"`
+
+	// <p>目标的网络连接配置</p>
+	TargetNetworkConnectConfig *RouterNetworkConnectConfig `json:"TargetNetworkConnectConfig,omitnil,omitempty" name:"TargetNetworkConnectConfig"`
 }
 
 type RocketMQSubscription struct {
@@ -15763,24 +16019,23 @@ type RocketMQTopic struct {
 }
 
 type RocketMQTopicConfig struct {
-	// 命名空间
+	// <p>命名空间</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 主题名称
+	// <p>主题名称</p>
 	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
 
-	// 主题类型：
-	// Normal，普通
-	// PartitionedOrder, 分区顺序
-	// Transaction，事务消息
-	// DelayScheduled，延迟/定时消息
+	// <p>主题类型：<br>Normal，普通<br>PartitionedOrder, 分区顺序<br>Transaction，事务消息<br>DelayScheduled，延迟/定时消息</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 分区个数
+	// <p>分区个数</p>
 	Partitions *int64 `json:"Partitions,omitnil,omitempty" name:"Partitions"`
 
-	// 备注信息
+	// <p>备注信息</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>绑定的标签列表</p>
+	TagList []*Tag `json:"TagList,omitnil,omitempty" name:"TagList"`
 }
 
 type RocketMQTopicDistribution struct {
@@ -15848,6 +16103,17 @@ type RocketMQVipInstance struct {
 
 	// <p>销毁时间</p>
 	DestroyTime *uint64 `json:"DestroyTime,omitnil,omitempty" name:"DestroyTime"`
+}
+
+type RocketMQVpcInfo struct {
+	// <p>vpc信息</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>子网信息</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>VPC 名称</p>
+	VpcName *string `json:"VpcName,omitnil,omitempty" name:"VpcName"`
 }
 
 type Role struct {
@@ -15938,6 +16204,28 @@ type RouterMessageServiceTarget struct {
 	Topic *string `json:"Topic,omitnil,omitempty" name:"Topic"`
 }
 
+type RouterNetworkConnectConfig struct {
+	// <p>网络连接方式。<br>VPC：私有网络<br>PUBLIC：公网<br>VGW：专线</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NetworkConnectType *string `json:"NetworkConnectType,omitnil,omitempty" name:"NetworkConnectType"`
+
+	// <p>VPC ID，网络连接方式为 VPC 时必填</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>子网 ID，网络连接方式为 VPC 时必填</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>专线类型，网络连接方式为专线时必填。<br>CCN：云联网<br>DCG：专线网关</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VgwType *string `json:"VgwType,omitnil,omitempty" name:"VgwType"`
+
+	// <p>云联网 ID 或专线网关 ID，网络连接方式为专线时必填</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExtraNetworkId *string `json:"ExtraNetworkId,omitnil,omitempty" name:"ExtraNetworkId"`
+}
+
 type RouterRocketMQSource struct {
 	// <p>access key</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -15978,6 +16266,14 @@ type RouterRocketMQSource struct {
 	// <p>消费者并发数，0 ～ 100</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SourceConsumeConcurrentThreadCount *int64 `json:"SourceConsumeConcurrentThreadCount,omitnil,omitempty" name:"SourceConsumeConcurrentThreadCount"`
+
+	// <p>是否使用阿里云 5.x Serverless 接入</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AliYunServerlessPublicEndpoint *bool `json:"AliYunServerlessPublicEndpoint,omitnil,omitempty" name:"AliYunServerlessPublicEndpoint"`
+
+	// <p>消息体过滤与转换表达式</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PayloadSql *string `json:"PayloadSql,omitnil,omitempty" name:"PayloadSql"`
 }
 
 type RouterRocketMQTarget struct {
@@ -16004,6 +16300,10 @@ type RouterRocketMQTarget struct {
 	// <p>生产者并发数，可以不用填，可以在规则创建后修改</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TargetProduceConcurrentThreadCount *int64 `json:"TargetProduceConcurrentThreadCount,omitnil,omitempty" name:"TargetProduceConcurrentThreadCount"`
+
+	// <p>是否使用阿里云 5.x Serverless 接入</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AliYunServerlessPublicEndpoint *bool `json:"AliYunServerlessPublicEndpoint,omitnil,omitempty" name:"AliYunServerlessPublicEndpoint"`
 }
 
 type RouterTencentMQTTSource struct {
@@ -16038,6 +16338,10 @@ type RouterTencentMQTTSource struct {
 	// <p>MQTT集群接入点信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Endpoint *string `json:"Endpoint,omitnil,omitempty" name:"Endpoint"`
+
+	// <p>消息体过滤与转换表达式</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PayloadSql *string `json:"PayloadSql,omitnil,omitempty" name:"PayloadSql"`
 }
 
 type RouterTencentMQTTTarget struct {
@@ -16118,6 +16422,10 @@ type RouterTencentRocketMQSource struct {
 	// <p>选择腾讯云版RockeMQ类型后，RoleName对应的SecretKey值</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SecretKey *string `json:"SecretKey,omitnil,omitempty" name:"SecretKey"`
+
+	// <p>消息体过滤与转换表达式</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PayloadSql *string `json:"PayloadSql,omitnil,omitempty" name:"PayloadSql"`
 }
 
 type RouterTencentRocketMQTarget struct {
@@ -17202,14 +17510,6 @@ type VpcBindRecord struct {
 	// 说明，128个字符以内
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
-}
-
-type VpcConfig struct {
-	// vpc的id
-	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
-
-	// 子网id
-	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 }
 
 type VpcEndpointInfo struct {

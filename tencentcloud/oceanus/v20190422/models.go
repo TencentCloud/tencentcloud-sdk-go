@@ -3324,43 +3324,45 @@ func (r *DescribeJobRuntimeInfoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeJobSavepointRequestParams struct {
-	// 作业 SerialId
+	// <p>作业 SerialId</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
-	// 分页参数，单页总数
+	// <p>分页参数，单页总数</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 分页参数，偏移量
+	// <p>分页参数，偏移量</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
-	// 2 是checkpoint
-	// 1 是触发savepoint
-	// 3 停止触发的savepoint
+	// <p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p>
 	RecordTypes []*int64 `json:"RecordTypes,omitnil,omitempty" name:"RecordTypes"`
+
+	// <p>实例id</p>
+	JobInstanceSerialId *string `json:"JobInstanceSerialId,omitnil,omitempty" name:"JobInstanceSerialId"`
 }
 
 type DescribeJobSavepointRequest struct {
 	*tchttp.BaseRequest
 	
-	// 作业 SerialId
+	// <p>作业 SerialId</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
-	// 分页参数，单页总数
+	// <p>分页参数，单页总数</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 分页参数，偏移量
+	// <p>分页参数，偏移量</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 工作空间 SerialId
+	// <p>工作空间 SerialId</p>
 	WorkSpaceId *string `json:"WorkSpaceId,omitnil,omitempty" name:"WorkSpaceId"`
 
-	// 2 是checkpoint
-	// 1 是触发savepoint
-	// 3 停止触发的savepoint
+	// <p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p>
 	RecordTypes []*int64 `json:"RecordTypes,omitnil,omitempty" name:"RecordTypes"`
+
+	// <p>实例id</p>
+	JobInstanceSerialId *string `json:"JobInstanceSerialId,omitnil,omitempty" name:"JobInstanceSerialId"`
 }
 
 func (r *DescribeJobSavepointRequest) ToJsonString() string {
@@ -3380,6 +3382,7 @@ func (r *DescribeJobSavepointRequest) FromJsonString(s string) error {
 	delete(f, "Offset")
 	delete(f, "WorkSpaceId")
 	delete(f, "RecordTypes")
+	delete(f, "JobInstanceSerialId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeJobSavepointRequest has unknown keys!", "")
 	}
@@ -3388,19 +3391,19 @@ func (r *DescribeJobSavepointRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeJobSavepointResponseParams struct {
-	// 快照列表总数
+	// <p>快照列表总数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TotalNumber *int64 `json:"TotalNumber,omitnil,omitempty" name:"TotalNumber"`
 
-	// 快照列表
+	// <p>快照列表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Savepoint []*Savepoint `json:"Savepoint,omitnil,omitempty" name:"Savepoint"`
 
-	// 进行中的快照列表
+	// <p>进行中的快照列表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	RunningSavepoint []*Savepoint `json:"RunningSavepoint,omitnil,omitempty" name:"RunningSavepoint"`
 
-	// 进行中的快照列表总数
+	// <p>进行中的快照列表总数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	RunningTotalNumber *int64 `json:"RunningTotalNumber,omitnil,omitempty" name:"RunningTotalNumber"`
 

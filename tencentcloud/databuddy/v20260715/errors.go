@@ -242,6 +242,9 @@ const (
 	// 参数 <parameter> 不能为 null。
 	INVALIDPARAMETERVALUE_PARAMNULLERROR = "InvalidParameterValue.ParamNullError"
 
+	// 调度时间范围 派生预览实例数超过上限 50，请缩小时间范围或增大周期步长
+	INVALIDPARAMETERVALUE_SCHEDULEDTIMECONFIGPREVIEWOVERFLOW = "InvalidParameterValue.ScheduledTimeConfigPreviewOverflow"
+
 	// 指定的标签不存在
 	INVALIDPARAMETERVALUE_TAGNOTEXIST = "InvalidParameterValue.TagNotExist"
 

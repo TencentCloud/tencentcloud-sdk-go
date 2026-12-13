@@ -443,7 +443,7 @@ func NewModifyIncrementalMigrationStrategyResponse() (response *ModifyIncrementa
 }
 
 // ModifyIncrementalMigrationStrategy
-// 创建增量迁移策略。
+// 修改增量迁移策略。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_BUCKETIDNOTMATCH = "FailedOperation.BucketIdNotMatch"
@@ -457,7 +457,7 @@ func (c *Client) ModifyIncrementalMigrationStrategy(request *ModifyIncrementalMi
 }
 
 // ModifyIncrementalMigrationStrategy
-// 创建增量迁移策略。
+// 修改增量迁移策略。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_BUCKETIDNOTMATCH = "FailedOperation.BucketIdNotMatch"

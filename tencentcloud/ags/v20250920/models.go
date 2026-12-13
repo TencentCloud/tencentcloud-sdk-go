@@ -21,20 +21,23 @@ import (
 )
 
 type APIKeyInfo struct {
-	// API密钥名称
+	// <p>API密钥名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// API密钥ID
+	// <p>API密钥ID</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// 密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE
+	// <p>密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 隐藏部分字符的API密钥，方便用户辨认
+	// <p>隐藏部分字符的API密钥，方便用户辨认</p>
 	MaskedKey *string `json:"MaskedKey,omitnil,omitempty" name:"MaskedKey"`
 
-	// API密钥创建时间
+	// <p>API密钥创建时间</p>
 	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
+
+	// <p>API密钥最后使用时间</p><p>参数格式：遵循RFC3339规范的UTC时间格式，例如2025-09-12T09:05:00Z</p><p>密钥从未使用过时不返回该字段；使用时间异步聚合更新，存在分钟级延迟。</p>
+	LastUsedAt *string `json:"LastUsedAt,omitnil,omitempty" name:"LastUsedAt"`
 }
 
 type AccountQuotaOverview struct {
@@ -3736,6 +3739,12 @@ type DescribePreCacheImageListRequestParams struct {
 
 	// <p>默认 false；仅控制是否返回精确总数</p>
 	NeedTotalCount *bool `json:"NeedTotalCount,omitnil,omitempty" name:"NeedTotalCount"`
+
+	// <p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>偏移量</p><p>默认值：0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
 type DescribePreCacheImageListRequest struct {
@@ -3752,6 +3761,12 @@ type DescribePreCacheImageListRequest struct {
 
 	// <p>默认 false；仅控制是否返回精确总数</p>
 	NeedTotalCount *bool `json:"NeedTotalCount,omitnil,omitempty" name:"NeedTotalCount"`
+
+	// <p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>偏移量</p><p>默认值：0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
 func (r *DescribePreCacheImageListRequest) ToJsonString() string {
@@ -3770,6 +3785,8 @@ func (r *DescribePreCacheImageListRequest) FromJsonString(s string) error {
 	delete(f, "MaxResults")
 	delete(f, "NextToken")
 	delete(f, "NeedTotalCount")
+	delete(f, "Limit")
+	delete(f, "Offset")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePreCacheImageListRequest has unknown keys!", "")
 	}

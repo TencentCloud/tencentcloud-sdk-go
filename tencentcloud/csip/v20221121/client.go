@@ -46851,6 +46851,60 @@ func (c *Client) ModifyImageVulWhitelistWithContext(ctx context.Context, request
     return
 }
 
+func NewModifyLogAnalysisAccessConfigRequest() (request *ModifyLogAnalysisAccessConfigRequest) {
+    request = &ModifyLogAnalysisAccessConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisAccessConfig")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisAccessConfigResponse() (response *ModifyLogAnalysisAccessConfigResponse) {
+    response = &ModifyLogAnalysisAccessConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisAccessConfig
+// 修改日志接入概览信息
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyLogAnalysisAccessConfig(request *ModifyLogAnalysisAccessConfigRequest) (response *ModifyLogAnalysisAccessConfigResponse, err error) {
+    return c.ModifyLogAnalysisAccessConfigWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisAccessConfig
+// 修改日志接入概览信息
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyLogAnalysisAccessConfigWithContext(ctx context.Context, request *ModifyLogAnalysisAccessConfigRequest) (response *ModifyLogAnalysisAccessConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisAccessConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisAccessConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisAccessConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisAccessConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyLogAnalysisCLSDeliveryDetailRequest() (request *ModifyLogAnalysisCLSDeliveryDetailRequest) {
     request = &ModifyLogAnalysisCLSDeliveryDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},

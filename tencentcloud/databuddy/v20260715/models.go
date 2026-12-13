@@ -6209,10 +6209,6 @@ type GetQueryRunRsp struct {
 	// <p>执行开始时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// <p>Dashboard 配置</p>
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	DashBoardConf *string `json:"DashBoardConf,omitnil,omitempty" name:"DashBoardConf"`
-
 	// <p>结果数据</p>
 	Data *string `json:"Data,omitnil,omitempty" name:"Data"`
 
@@ -13270,7 +13266,7 @@ type RunActionBrief struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	OpStatus *bool `json:"OpStatus,omitnil,omitempty" name:"OpStatus"`
 
-	// 工作流运行ID。重跑 / 终止场景返回被操作的运行ID；运行工作流场景为空
+	// 工作流运行ID。运行工作流场景为本次新创建的运行ID；重跑 / 终止场景为被操作的运行ID
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	WorkflowRunId *string `json:"WorkflowRunId,omitnil,omitempty" name:"WorkflowRunId"`
 }

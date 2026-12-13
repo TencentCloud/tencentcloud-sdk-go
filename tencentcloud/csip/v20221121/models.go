@@ -61474,6 +61474,11 @@ type Location struct {
 	City *string `json:"City,omitnil,omitempty" name:"City"`
 }
 
+type LogAccessSourceEntry struct {
+	// <p>日志过期时间。为空表示未过期</p><p>参数格式：YYYY-DD-MM hh:mm:ss</p>
+	LogExpireTime *string `json:"LogExpireTime,omitnil,omitempty" name:"LogExpireTime"`
+}
+
 type LogAnalysisDeliveryCategory struct {
 	// <p>产品名称</p>
 	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
@@ -69590,6 +69595,70 @@ func (r *ModifyImageVulWhitelistResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyImageVulWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLogAnalysisAccessConfigRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>日志接入配置信息列表</p>
+	LogAccessChangeList []*LogAccessSourceEntry `json:"LogAccessChangeList,omitnil,omitempty" name:"LogAccessChangeList"`
+}
+
+type ModifyLogAnalysisAccessConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>日志接入配置信息列表</p>
+	LogAccessChangeList []*LogAccessSourceEntry `json:"LogAccessChangeList,omitnil,omitempty" name:"LogAccessChangeList"`
+}
+
+func (r *ModifyLogAnalysisAccessConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLogAnalysisAccessConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "LogAccessChangeList")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLogAnalysisAccessConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLogAnalysisAccessConfigResponseParams struct {
+	// <p>修改结果信息</p>
+	ReturnMessage *string `json:"ReturnMessage,omitnil,omitempty" name:"ReturnMessage"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyLogAnalysisAccessConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyLogAnalysisAccessConfigResponseParams `json:"Response"`
+}
+
+func (r *ModifyLogAnalysisAccessConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLogAnalysisAccessConfigResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

@@ -35,13 +35,13 @@ type CaptchaOperDataInterceptUnit struct {
 }
 
 type CaptchaOperDataLoadTimeUnit struct {
-	// 时间
+	// <p>时间</p>
 	DateKey *string `json:"DateKey,omitnil,omitempty" name:"DateKey"`
 
-	// Market加载时间
+	// <p>Market加载时间</p><p>单位：毫秒</p>
 	MarketLoadTime *float64 `json:"MarketLoadTime,omitnil,omitempty" name:"MarketLoadTime"`
 
-	// AppId加载时间
+	// <p>AppId加载时间</p><p>单位：毫秒</p>
 	AppIdLoadTime *float64 `json:"AppIdLoadTime,omitnil,omitempty" name:"AppIdLoadTime"`
 }
 
@@ -72,13 +72,13 @@ type CaptchaOperDataTryTimesDistributeUnit struct {
 }
 
 type CaptchaOperDataTryTimesUnit struct {
-	// 时间
+	// <p>时间</p>
 	DateKey *string `json:"DateKey,omitnil,omitempty" name:"DateKey"`
 
-	// 平均尝试次数
+	// <p>平均尝试次数</p>
 	CntPerPass []*float64 `json:"CntPerPass,omitnil,omitempty" name:"CntPerPass"`
 
-	// market平均尝试次数
+	// <p>market平均尝试次数</p>
 	MarketCntPerPass *float64 `json:"MarketCntPerPass,omitnil,omitempty" name:"MarketCntPerPass"`
 }
 
@@ -152,14 +152,14 @@ type CaptchaUserAllAppId struct {
 
 // Predefined struct for user
 type DescribeCaptchaAppIdInfoRequestParams struct {
-	// 验证码应用注册APPID
+	// <p>验证码应用注册APPID</p>
 	CaptchaAppId *uint64 `json:"CaptchaAppId,omitnil,omitempty" name:"CaptchaAppId"`
 }
 
 type DescribeCaptchaAppIdInfoRequest struct {
 	*tchttp.BaseRequest
 	
-	// 验证码应用注册APPID
+	// <p>验证码应用注册APPID</p>
 	CaptchaAppId *uint64 `json:"CaptchaAppId,omitnil,omitempty" name:"CaptchaAppId"`
 }
 
@@ -184,50 +184,50 @@ func (r *DescribeCaptchaAppIdInfoRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCaptchaAppIdInfoResponseParams struct {
-	// 界面风格
+	// <p>界面风格</p>
 	SchemeColor *string `json:"SchemeColor,omitnil,omitempty" name:"SchemeColor"`
 
-	// 语言
+	// <p>语言</p>
 	Language *int64 `json:"Language,omitnil,omitempty" name:"Language"`
 
-	// 场景
+	// <p>场景</p>
 	SceneType *int64 `json:"SceneType,omitnil,omitempty" name:"SceneType"`
 
-	// 防控风险等级
+	// <p>防控风险等级</p>
 	EvilInterceptGrade *int64 `json:"EvilInterceptGrade,omitnil,omitempty" name:"EvilInterceptGrade"`
 
-	// 智能验证
+	// <p>智能验证</p>
 	SmartVerify *int64 `json:"SmartVerify,omitnil,omitempty" name:"SmartVerify"`
 
-	// 智能引擎
+	// <p>智能引擎</p>
 	SmartEngine *int64 `json:"SmartEngine,omitnil,omitempty" name:"SmartEngine"`
 
-	// 验证码类型
+	// <p>验证码类型</p>
 	CapType *int64 `json:"CapType,omitnil,omitempty" name:"CapType"`
 
-	// 应用名称
+	// <p>应用名称</p>
 	AppName *string `json:"AppName,omitnil,omitempty" name:"AppName"`
 
-	// 域名限制
+	// <p>域名限制</p>
 	DomainLimit *string `json:"DomainLimit,omitnil,omitempty" name:"DomainLimit"`
 
-	// 邮件告警
+	// <p>邮件告警</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MailAlarm []*string `json:"MailAlarm,omitnil,omitempty" name:"MailAlarm"`
 
-	// 流量控制
+	// <p>流量控制</p>
 	TrafficThreshold *int64 `json:"TrafficThreshold,omitnil,omitempty" name:"TrafficThreshold"`
 
-	// 加密key
+	// <p>加密key</p>
 	EncryptKey *string `json:"EncryptKey,omitnil,omitempty" name:"EncryptKey"`
 
-	// 是否全屏
+	// <p>是否全屏</p>
 	TopFullScreen *int64 `json:"TopFullScreen,omitnil,omitempty" name:"TopFullScreen"`
 
-	// 成功返回0 其它失败
+	// <p>成功返回0 其它失败</p>
 	CaptchaCode *int64 `json:"CaptchaCode,omitnil,omitempty" name:"CaptchaCode"`
 
-	// 返回操作信息
+	// <p>返回操作信息</p>
 	CaptchaMsg *string `json:"CaptchaMsg,omitnil,omitempty" name:"CaptchaMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -694,62 +694,62 @@ func (r *DescribeCaptchaMiniOperDataResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCaptchaMiniResultRequestParams struct {
-	// 固定填值：9
+	// <p>固定填值：9</p>
 	CaptchaType *uint64 `json:"CaptchaType,omitnil,omitempty" name:"CaptchaType"`
 
-	// 验证码返回给用户的票据
+	// <p>验证码返回给用户的票据</p>
 	Ticket *string `json:"Ticket,omitnil,omitempty" name:"Ticket"`
 
-	// 业务侧获取到的验证码使用者的外网IP
+	// <p>业务侧获取到的验证码使用者的外网IP</p>
 	UserIp *string `json:"UserIp,omitnil,omitempty" name:"UserIp"`
 
-	// 验证码应用ID。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到CaptchaAppId。
+	// <p>验证码应用ID。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到CaptchaAppId。</p>
 	CaptchaAppId *uint64 `json:"CaptchaAppId,omitnil,omitempty" name:"CaptchaAppId"`
 
-	// 验证码应用密钥。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。
+	// <p>验证码应用密钥。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。</p>
 	AppSecretKey *string `json:"AppSecretKey,omitnil,omitempty" name:"AppSecretKey"`
 
-	// 业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据
+	// <p>业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据</p>
 	BusinessId *uint64 `json:"BusinessId,omitnil,omitempty" name:"BusinessId"`
 
-	// 场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据
+	// <p>场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据</p>
 	SceneId *uint64 `json:"SceneId,omitnil,omitempty" name:"SceneId"`
 
-	// mac 地址或设备唯一标识
+	// <p>mac 地址或设备唯一标识</p>
 	MacAddress *string `json:"MacAddress,omitnil,omitempty" name:"MacAddress"`
 
-	// 手机设备号
+	// <p>手机设备号</p>
 	Imei *string `json:"Imei,omitnil,omitempty" name:"Imei"`
 }
 
 type DescribeCaptchaMiniResultRequest struct {
 	*tchttp.BaseRequest
 	
-	// 固定填值：9
+	// <p>固定填值：9</p>
 	CaptchaType *uint64 `json:"CaptchaType,omitnil,omitempty" name:"CaptchaType"`
 
-	// 验证码返回给用户的票据
+	// <p>验证码返回给用户的票据</p>
 	Ticket *string `json:"Ticket,omitnil,omitempty" name:"Ticket"`
 
-	// 业务侧获取到的验证码使用者的外网IP
+	// <p>业务侧获取到的验证码使用者的外网IP</p>
 	UserIp *string `json:"UserIp,omitnil,omitempty" name:"UserIp"`
 
-	// 验证码应用ID。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到CaptchaAppId。
+	// <p>验证码应用ID。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到CaptchaAppId。</p>
 	CaptchaAppId *uint64 `json:"CaptchaAppId,omitnil,omitempty" name:"CaptchaAppId"`
 
-	// 验证码应用密钥。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。
+	// <p>验证码应用密钥。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。</p>
 	AppSecretKey *string `json:"AppSecretKey,omitnil,omitempty" name:"AppSecretKey"`
 
-	// 业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据
+	// <p>业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据</p>
 	BusinessId *uint64 `json:"BusinessId,omitnil,omitempty" name:"BusinessId"`
 
-	// 场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据
+	// <p>场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据</p>
 	SceneId *uint64 `json:"SceneId,omitnil,omitempty" name:"SceneId"`
 
-	// mac 地址或设备唯一标识
+	// <p>mac 地址或设备唯一标识</p>
 	MacAddress *string `json:"MacAddress,omitnil,omitempty" name:"MacAddress"`
 
-	// 手机设备号
+	// <p>手机设备号</p>
 	Imei *string `json:"Imei,omitnil,omitempty" name:"Imei"`
 }
 
@@ -782,20 +782,10 @@ func (r *DescribeCaptchaMiniResultRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCaptchaMiniResultResponseParams struct {
-	// 1     ticket verification succeeded     票据验证成功
-	// 7     CaptchaAppId does not match     票据与验证码应用APPID不匹配
-	// 8     ticket expired     票据超时
-	// 10    ticket format error     票据格式不正确
-	// 15    ticket decryption failed     票据解密失败
-	// 16    CaptchaAppId wrong format     检查验证码应用APPID错误
-	// 21    (1)ticket error     票据验证错误 (2)diff 一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理
-	// 25    invalid ticket     无效票据
-	// 26    system internal error     系统内部错误
-	// 31    UnauthorizedOperation.Unauthorized   无有效套餐包/账户已欠费
-	// 100   param err     参数校验错误
+	// <p>1     ticket verification succeeded     票据验证成功<br>7     CaptchaAppId does not match     票据与验证码应用APPID不匹配<br>8     ticket expired     票据超时<br>10    ticket format error     票据格式不正确<br>15    ticket decryption failed     票据解密失败<br>16    CaptchaAppId wrong format     检查验证码应用APPID错误<br>21    (1)ticket error     票据验证错误 (2)diff 一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理<br>25    invalid ticket     无效票据<br>26    system internal error     系统内部错误<br>31    UnauthorizedOperation.Unauthorized   无有效套餐包/账户已欠费<br>100   param err     参数校验错误</p>
 	CaptchaCode *int64 `json:"CaptchaCode,omitnil,omitempty" name:"CaptchaCode"`
 
-	// 状态描述及验证错误信息
+	// <p>状态描述及验证错误信息</p>
 	CaptchaMsg *string `json:"CaptchaMsg,omitnil,omitempty" name:"CaptchaMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -820,74 +810,74 @@ func (r *DescribeCaptchaMiniResultResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCaptchaMiniRiskResultRequestParams struct {
-	// 固定填值：9（滑块验证码）
+	// <p>固定填值：9（滑块验证码）</p>
 	CaptchaType *uint64 `json:"CaptchaType,omitnil,omitempty" name:"CaptchaType"`
 
-	// 验证码返回给用户的票据
+	// <p>验证码返回给用户的票据</p>
 	Ticket *string `json:"Ticket,omitnil,omitempty" name:"Ticket"`
 
-	// 业务侧获取到的验证码使用者的外网IP
+	// <p>业务侧获取到的验证码使用者的外网IP</p>
 	UserIp *string `json:"UserIp,omitnil,omitempty" name:"UserIp"`
 
-	// 验证码应用APPID
+	// <p>验证码应用APPID</p>
 	CaptchaAppId *uint64 `json:"CaptchaAppId,omitnil,omitempty" name:"CaptchaAppId"`
 
-	// 用于服务器端校验验证码票据的验证密钥，请妥善保密，请勿泄露给第三方
+	// <p>用于服务器端校验验证码票据的验证密钥，请妥善保密，请勿泄露给第三方</p>
 	AppSecretKey *string `json:"AppSecretKey,omitnil,omitempty" name:"AppSecretKey"`
 
-	// 业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据
+	// <p>业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据</p>
 	BusinessId *uint64 `json:"BusinessId,omitnil,omitempty" name:"BusinessId"`
 
-	// 场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据
+	// <p>场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据</p>
 	SceneId *uint64 `json:"SceneId,omitnil,omitempty" name:"SceneId"`
 
-	// mac 地址或设备唯一标识
+	// <p>mac 地址或设备唯一标识</p>
 	MacAddress *string `json:"MacAddress,omitnil,omitempty" name:"MacAddress"`
 
-	// 手机设备号
+	// <p>手机设备号</p>
 	Imei *string `json:"Imei,omitnil,omitempty" name:"Imei"`
 
-	// 验证场景：1 活动防刷场景，2 登录保护场景，3 注册保护场景。根据需求选择场景参数。
+	// <p>验证场景：1 活动防刷场景，2 登录保护场景，3 注册保护场景。根据需求选择场景参数。</p>
 	SceneCode *int64 `json:"SceneCode,omitnil,omitempty" name:"SceneCode"`
 
-	// 用户操作来源的微信开放账号
+	// <p>用户操作来源的微信开放账号</p>
 	WeChatOpenId *string `json:"WeChatOpenId,omitnil,omitempty" name:"WeChatOpenId"`
 }
 
 type DescribeCaptchaMiniRiskResultRequest struct {
 	*tchttp.BaseRequest
 	
-	// 固定填值：9（滑块验证码）
+	// <p>固定填值：9（滑块验证码）</p>
 	CaptchaType *uint64 `json:"CaptchaType,omitnil,omitempty" name:"CaptchaType"`
 
-	// 验证码返回给用户的票据
+	// <p>验证码返回给用户的票据</p>
 	Ticket *string `json:"Ticket,omitnil,omitempty" name:"Ticket"`
 
-	// 业务侧获取到的验证码使用者的外网IP
+	// <p>业务侧获取到的验证码使用者的外网IP</p>
 	UserIp *string `json:"UserIp,omitnil,omitempty" name:"UserIp"`
 
-	// 验证码应用APPID
+	// <p>验证码应用APPID</p>
 	CaptchaAppId *uint64 `json:"CaptchaAppId,omitnil,omitempty" name:"CaptchaAppId"`
 
-	// 用于服务器端校验验证码票据的验证密钥，请妥善保密，请勿泄露给第三方
+	// <p>用于服务器端校验验证码票据的验证密钥，请妥善保密，请勿泄露给第三方</p>
 	AppSecretKey *string `json:"AppSecretKey,omitnil,omitempty" name:"AppSecretKey"`
 
-	// 业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据
+	// <p>业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据</p>
 	BusinessId *uint64 `json:"BusinessId,omitnil,omitempty" name:"BusinessId"`
 
-	// 场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据
+	// <p>场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据</p>
 	SceneId *uint64 `json:"SceneId,omitnil,omitempty" name:"SceneId"`
 
-	// mac 地址或设备唯一标识
+	// <p>mac 地址或设备唯一标识</p>
 	MacAddress *string `json:"MacAddress,omitnil,omitempty" name:"MacAddress"`
 
-	// 手机设备号
+	// <p>手机设备号</p>
 	Imei *string `json:"Imei,omitnil,omitempty" name:"Imei"`
 
-	// 验证场景：1 活动防刷场景，2 登录保护场景，3 注册保护场景。根据需求选择场景参数。
+	// <p>验证场景：1 活动防刷场景，2 登录保护场景，3 注册保护场景。根据需求选择场景参数。</p>
 	SceneCode *int64 `json:"SceneCode,omitnil,omitempty" name:"SceneCode"`
 
-	// 用户操作来源的微信开放账号
+	// <p>用户操作来源的微信开放账号</p>
 	WeChatOpenId *string `json:"WeChatOpenId,omitnil,omitempty" name:"WeChatOpenId"`
 }
 
@@ -922,24 +912,13 @@ func (r *DescribeCaptchaMiniRiskResultRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCaptchaMiniRiskResultResponseParams struct {
-	// 1 ticket verification succeeded 票据验证成功
-	// 7 CaptchaAppId does not match 票据与验证码应用APPID不匹配
-	// 8 ticket expired 票据超时
-	// 10 ticket format error 票据格式不正确
-	// 15 ticket decryption failed 票据解密失败
-	// 16 CaptchaAppId wrong format 检查验证码应用APPID错误
-	// 21 ticket error 票据验证错误
-	// 25 bad visitor 策略拦截
-	// 26 system internal error 系统内部错误
-	// 100 param err 参数校验错误
+	// <p>1 ticket verification succeeded 票据验证成功<br>7 CaptchaAppId does not match 票据与验证码应用APPID不匹配<br>8 ticket expired 票据超时<br>10 ticket format error 票据格式不正确<br>15 ticket decryption failed 票据解密失败<br>16 CaptchaAppId wrong format 检查验证码应用APPID错误<br>21 ticket error 票据验证错误<br>25 bad visitor 策略拦截<br>26 system internal error 系统内部错误<br>100 param err 参数校验错误</p>
 	CaptchaCode *int64 `json:"CaptchaCode,omitnil,omitempty" name:"CaptchaCode"`
 
-	// 状态描述及验证错误信息
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>状态描述及验证错误信息<br>注意：此字段可能返回 null，表示取不到有效值。</p>
 	CaptchaMsg *string `json:"CaptchaMsg,omitnil,omitempty" name:"CaptchaMsg"`
 
-	// 拦截策略返回信息
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>拦截策略返回信息<br>注意：此字段可能返回 null，表示取不到有效值。</p>
 	ManageMarketingRiskValue *OutputManageMarketingRiskValue `json:"ManageMarketingRiskValue,omitnil,omitempty" name:"ManageMarketingRiskValue"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1048,74 +1027,74 @@ func (r *DescribeCaptchaOperDataResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCaptchaRceResultRequestParams struct {
-	// 固定填值：9。
+	// <p>固定填值：9。</p>
 	CaptchaType *uint64 `json:"CaptchaType,omitnil,omitempty" name:"CaptchaType"`
 
-	// 前端回调函数返回的用户验证票据
+	// <p>前端回调函数返回的用户验证票据</p>
 	Ticket *string `json:"Ticket,omitnil,omitempty" name:"Ticket"`
 
-	// 业务侧获取到的验证码使用者的外网IP
+	// <p>业务侧获取到的验证码使用者的外网IP</p>
 	UserIp *string `json:"UserIp,omitnil,omitempty" name:"UserIp"`
 
-	// 前端回调函数返回的随机字符串
+	// <p>前端回调函数返回的随机字符串</p>
 	Randstr *string `json:"Randstr,omitnil,omitempty" name:"Randstr"`
 
-	// 验证码应用ID。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到CaptchaAppId。
+	// <p>验证码应用ID。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到CaptchaAppId。</p>
 	CaptchaAppId *uint64 `json:"CaptchaAppId,omitnil,omitempty" name:"CaptchaAppId"`
 
-	// 验证码应用密钥。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。
+	// <p>验证码应用密钥。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。</p>
 	AppSecretKey *string `json:"AppSecretKey,omitnil,omitempty" name:"AppSecretKey"`
 
-	// 预留字段
+	// <p>预留字段</p>
 	BusinessId *uint64 `json:"BusinessId,omitnil,omitempty" name:"BusinessId"`
 
-	// 预留字段
+	// <p>预留字段</p>
 	SceneId *uint64 `json:"SceneId,omitnil,omitempty" name:"SceneId"`
 
-	// mac 地址或设备唯一标识
+	// <p>mac 地址或设备唯一标识</p>
 	MacAddress *string `json:"MacAddress,omitnil,omitempty" name:"MacAddress"`
 
-	// 手机设备号
+	// <p>手机设备号</p>
 	Imei *string `json:"Imei,omitnil,omitempty" name:"Imei"`
 
-	// 是否返回前端获取验证码时间，取值1：需要返回
+	// <p>是否返回前端获取验证码时间，取值1：需要返回</p>
 	NeedGetCaptchaTime *int64 `json:"NeedGetCaptchaTime,omitnil,omitempty" name:"NeedGetCaptchaTime"`
 }
 
 type DescribeCaptchaRceResultRequest struct {
 	*tchttp.BaseRequest
 	
-	// 固定填值：9。
+	// <p>固定填值：9。</p>
 	CaptchaType *uint64 `json:"CaptchaType,omitnil,omitempty" name:"CaptchaType"`
 
-	// 前端回调函数返回的用户验证票据
+	// <p>前端回调函数返回的用户验证票据</p>
 	Ticket *string `json:"Ticket,omitnil,omitempty" name:"Ticket"`
 
-	// 业务侧获取到的验证码使用者的外网IP
+	// <p>业务侧获取到的验证码使用者的外网IP</p>
 	UserIp *string `json:"UserIp,omitnil,omitempty" name:"UserIp"`
 
-	// 前端回调函数返回的随机字符串
+	// <p>前端回调函数返回的随机字符串</p>
 	Randstr *string `json:"Randstr,omitnil,omitempty" name:"Randstr"`
 
-	// 验证码应用ID。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到CaptchaAppId。
+	// <p>验证码应用ID。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到CaptchaAppId。</p>
 	CaptchaAppId *uint64 `json:"CaptchaAppId,omitnil,omitempty" name:"CaptchaAppId"`
 
-	// 验证码应用密钥。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。
+	// <p>验证码应用密钥。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。</p>
 	AppSecretKey *string `json:"AppSecretKey,omitnil,omitempty" name:"AppSecretKey"`
 
-	// 预留字段
+	// <p>预留字段</p>
 	BusinessId *uint64 `json:"BusinessId,omitnil,omitempty" name:"BusinessId"`
 
-	// 预留字段
+	// <p>预留字段</p>
 	SceneId *uint64 `json:"SceneId,omitnil,omitempty" name:"SceneId"`
 
-	// mac 地址或设备唯一标识
+	// <p>mac 地址或设备唯一标识</p>
 	MacAddress *string `json:"MacAddress,omitnil,omitempty" name:"MacAddress"`
 
-	// 手机设备号
+	// <p>手机设备号</p>
 	Imei *string `json:"Imei,omitnil,omitempty" name:"Imei"`
 
-	// 是否返回前端获取验证码时间，取值1：需要返回
+	// <p>是否返回前端获取验证码时间，取值1：需要返回</p>
 	NeedGetCaptchaTime *int64 `json:"NeedGetCaptchaTime,omitnil,omitempty" name:"NeedGetCaptchaTime"`
 }
 
@@ -1150,38 +1129,29 @@ func (r *DescribeCaptchaRceResultRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCaptchaRceResultResponseParams struct {
-	// 1 OK 验证通过
-	// 7 captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致
-	// 8 ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验
-	// 9 ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验
-	// 15 decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致
-	// 16 appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保障CaptchaAppId是从验证码控制台【验证管理】->【基础配置】中获取
-	// 21 diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。
-	// 100 appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】>【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成
+	// <p>状态码</p><p>枚举值：</p><ul><li>1： OK 验证通过</li><li>7： captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致</li><li>8： ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验</li><li>9： ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验</li><li>15： decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致</li><li>16： appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保证CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取</li><li>21： diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。</li><li>100： appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</li></ul>
 	CaptchaCode *int64 `json:"CaptchaCode,omitnil,omitempty" name:"CaptchaCode"`
 
-	// 状态描述及验证错误信息
+	// <p>状态描述及验证错误信息</p>
 	CaptchaMsg *string `json:"CaptchaMsg,omitnil,omitempty" name:"CaptchaMsg"`
 
-	// 无感验证模式下，该参数返回验证结果：
-	// EvilLevel=0 请求无恶意
-	// EvilLevel=100 请求有恶意
+	// <p>无感验证模式下，该参数返回验证结果：<br>EvilLevel=0 请求无恶意<br>EvilLevel=100 请求有恶意</p>
 	EvilLevel *int64 `json:"EvilLevel,omitnil,omitempty" name:"EvilLevel"`
 
-	// 前端获取验证码时间，时间戳格式
+	// <p>前端获取验证码时间，时间戳格式</p>
 	GetCaptchaTime *int64 `json:"GetCaptchaTime,omitnil,omitempty" name:"GetCaptchaTime"`
 
-	// 拦截类型
+	// <p>拦截类型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EvilBitmap *int64 `json:"EvilBitmap,omitnil,omitempty" name:"EvilBitmap"`
 
-	// 提交验证码时间
+	// <p>提交验证码时间</p>
 	SubmitCaptchaTime *int64 `json:"SubmitCaptchaTime,omitnil,omitempty" name:"SubmitCaptchaTime"`
 
-	// rce检测结果
+	// <p>rce检测结果</p>
 	RceResult *RceResult `json:"RceResult,omitnil,omitempty" name:"RceResult"`
 
-	// 设备风险大类
+	// <p>设备风险大类</p>
 	DeviceRiskCategory *string `json:"DeviceRiskCategory,omitnil,omitempty" name:"DeviceRiskCategory"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1308,7 +1278,7 @@ func (r *DescribeCaptchaResultRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCaptchaResultResponseParams struct {
-	// <p>1 OK 验证通过<br>7 captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致<br>8 ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验<br>9 ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验<br>15 decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致<br>16 appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保障CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取<br>21 diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。<br>100 appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</p>
+	// <p>状态码</p><p>枚举值：</p><ul><li>1： OK 验证通过</li><li>7： captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致</li><li>8： ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验</li><li>9： ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验</li><li>15： decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致</li><li>16： appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保证CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取</li><li>21： diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。</li><li>100： appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</li></ul>
 	CaptchaCode *int64 `json:"CaptchaCode,omitnil,omitempty" name:"CaptchaCode"`
 
 	// <p>状态描述及验证错误信息</p>
@@ -1459,13 +1429,13 @@ func (r *DescribeCaptchaUserAllAppIdRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCaptchaUserAllAppIdResponseParams struct {
-	// 用户注册的所有Appid和应用名称
+	// <p>用户注册的所有Appid和应用名称</p>
 	Data []*CaptchaUserAllAppId `json:"Data,omitnil,omitempty" name:"Data"`
 
-	// 成功返回 0  其它失败
+	// <p>成功返回 0  其它失败</p>
 	CaptchaCode *int64 `json:"CaptchaCode,omitnil,omitempty" name:"CaptchaCode"`
 
-	// 返回操作信息
+	// <p>返回操作信息</p>
 	CaptchaMsg *string `json:"CaptchaMsg,omitnil,omitempty" name:"CaptchaMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1829,78 +1799,49 @@ type InterceptPerTrendObj struct {
 }
 
 type OutputManageMarketingRiskValue struct {
-	// 账号 ID。对应输入参数： AccountType 是 1 时，对应 QQ 的 OpenID。
-	// AccountType 是 2 时，对应微信的 OpenID/UnionID。
-	// AccountType 是 4 时，对应手机号。
-	// AccountType 是 8 时，对应 imei、idfa、imeiMD5 或者 idfaMD5。
-	// AccountType 是 0 时，对应账号信息。
-	// AccountType 是 10004 时，对应手机号的 MD5。
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>账号 ID。对应输入参数： AccountType 是 1 时，对应 QQ 的 OpenID。<br>AccountType 是 2 时，对应微信的 OpenID/UnionID。<br>AccountType 是 4 时，对应手机号。<br>AccountType 是 8 时，对应 imei、idfa、imeiMD5 或者 idfaMD5。<br>AccountType 是 0 时，对应账号信息。<br>AccountType 是 10004 时，对应手机号的 MD5。<br>注意：此字段可能返回 null，表示取不到有效值。</p>
 	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
 
-	// 操作时间戳，单位秒（对应输入参数）。 
+	// <p>操作时间戳，单位秒（对应输入参数）。</p>
 	PostTime *int64 `json:"PostTime,omitnil,omitempty" name:"PostTime"`
 
-	// 对应输入参数，AccountType 是 QQ 或微信开放账号时，用于标识 QQ 或微信用户登录 后关联业务自身的账号 ID。
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>对应输入参数，AccountType 是 QQ 或微信开放账号时，用于标识 QQ 或微信用户登录 后关联业务自身的账号 ID。<br>注意：此字段可能返回 null，表示取不到有效值。</p>
 	AssociateAccount *string `json:"AssociateAccount,omitnil,omitempty" name:"AssociateAccount"`
 
-	// 业务详情
+	// <p>业务详情</p>
 	UserIp *string `json:"UserIp,omitnil,omitempty" name:"UserIp"`
 
-	// 风险值 pass : 无恶意
-	// review：需要人工审核
-	// reject：拒绝，高风险恶意
+	// <p>风险值 pass : 无恶意<br>review：需要人工审核<br>reject：拒绝，高风险恶意</p>
 	RiskLevel *string `json:"RiskLevel,omitnil,omitempty" name:"RiskLevel"`
 
-	// 风险类型，请查看下面详细说明 
-	// 账号风险	
-	//         账号信用低	1	账号近期存在因恶意被处罚历史，网络低活跃，被举报等因素
-	// 	疑似 低活跃账号	11	账号活跃度与正常用户有差异
-	// 	垃圾账号	2	疑似批量注册小号，近期存在严重违规或大量举报
-	// 	疑似小号	21	账号有疑似线上养号，小号等行为
-	// 	疑似 违规账号	22	账号曾有违规行为、曾被举报过、曾因违规被处罚过等
-	// 	无效账号	3	送检账号参数无法成功解析，请检查微信 openid 是否有
-	// 	黑名单	4	该账号在业务侧有过拉黑记录
-	// 	白名单 	5	业务自行有添加过白名单记录
-	// 行为风险	
-	//         批量操作	101	存在 ip/设备/环境等因素的聚集性异常
-	// 	疑似 IP 属性聚集 	1011	出现 IP 聚集
-	// 	疑似 设备属性聚集 	1012	出现设备聚集
-	// 	自动机 	103	疑似自动机批量请求
-	// 	微信登录态无效 	104	检查 wxtoken 参数，是否已经失效
-	// 环境风险	
-	//         环境异常 	201	操作 ip/设备/环境存在异常。当前 ip 为非常用 ip 或恶意 ip 段
-	// 	疑似 非常用IP请求 	2011	当前请求 IP 非该账号常用 IP
-	// 	疑似 IP 异常 	2012	使用 idc 机房 ip 或 使用代理 ip 或 使用恶意 ip 
-	// 	非公网有效 ip 	205	传进来的 IP 地址为内网 ip 地址或者 ip 保留地
+	// <p>风险类型，请查看下面详细说明<br>账号风险<br>        账号信用低    1    账号近期存在因恶意被处罚历史，网络低活跃，被举报等因素<br>    疑似 低活跃账号    11    账号活跃度与正常用户有差异<br>    垃圾账号    2    疑似批量注册小号，近期存在严重违规或大量举报<br>    疑似小号    21    账号有疑似线上养号，小号等行为<br>    疑似 违规账号    22    账号曾有违规行为、曾被举报过、曾因违规被处罚过等<br>    无效账号    3    送检账号参数无法成功解析，请检查微信 openid 是否有<br>    黑名单    4    该账号在业务侧有过拉黑记录<br>    白名单     5    业务自行有添加过白名单记录<br>行为风险<br>        批量操作    101    存在 ip/设备/环境等因素的聚集性异常<br>    疑似 IP 属性聚集     1011    出现 IP 聚集<br>    疑似 设备属性聚集     1012    出现设备聚集<br>    自动机     103    疑似自动机批量请求<br>    微信登录态无效     104    检查 wxtoken 参数，是否已经失效<br>环境风险<br>        环境异常     201    操作 ip/设备/环境存在异常。当前 ip 为非常用 ip 或恶意 ip 段<br>    疑似 非常用IP请求     2011    当前请求 IP 非该账号常用 IP<br>    疑似 IP 异常     2012    使用 idc 机房 ip 或 使用代理 ip 或 使用恶意 ip<br>    非公网有效 ip     205    传进来的 IP 地址为内网 ip 地址或者 ip 保留地</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	RiskType []*int64 `json:"RiskType,omitnil,omitempty" name:"RiskType"`
 }
 
 type RceResult struct {
-	// 用户ID
+	// <p>用户ID</p>
 	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
 
-	// 操作时间戳
+	// <p>操作时间戳</p>
 	PostTime *int64 `json:"PostTime,omitnil,omitempty" name:"PostTime"`
 
-	// 业务参数
+	// <p>业务参数</p>
 	AssociateAccount *string `json:"AssociateAccount,omitnil,omitempty" name:"AssociateAccount"`
 
-	// 用户Ip
+	// <p>用户Ip</p>
 	UserIp *string `json:"UserIp,omitnil,omitempty" name:"UserIp"`
 
-	// 风险等级
+	// <p>风险等级</p>
 	RiskLevel *string `json:"RiskLevel,omitnil,omitempty" name:"RiskLevel"`
 
-	// 风险类型
+	// <p>风险类型</p>
 	RiskType []*int64 `json:"RiskType,omitnil,omitempty" name:"RiskType"`
 
-	// 设备唯一ID
+	// <p>设备唯一ID</p>
 	ConstId *string `json:"ConstId,omitnil,omitempty" name:"ConstId"`
 
-	// 风险扩展参数
+	// <p>风险扩展参数</p>
 	RiskInformation *string `json:"RiskInformation,omitnil,omitempty" name:"RiskInformation"`
 }
 
@@ -1961,86 +1902,86 @@ type TicketThroughUnit struct {
 
 // Predefined struct for user
 type UpdateCaptchaAppIdInfoRequestParams struct {
-	// 验证码应用ID
+	// <p>验证码应用ID</p>
 	CaptchaAppId *int64 `json:"CaptchaAppId,omitnil,omitempty" name:"CaptchaAppId"`
 
-	// 应用名
+	// <p>应用名</p>
 	AppName *string `json:"AppName,omitnil,omitempty" name:"AppName"`
 
-	// 域名限制
+	// <p>域名限制</p>
 	DomainLimit *string `json:"DomainLimit,omitnil,omitempty" name:"DomainLimit"`
 
-	// 场景类型
+	// <p>场景类型</p>
 	SceneType *int64 `json:"SceneType,omitnil,omitempty" name:"SceneType"`
 
-	// 验证码类型
+	// <p>验证码类型</p>
 	CapType *int64 `json:"CapType,omitnil,omitempty" name:"CapType"`
 
-	// 风险级别
+	// <p>风险级别</p>
 	EvilInterceptGrade *int64 `json:"EvilInterceptGrade,omitnil,omitempty" name:"EvilInterceptGrade"`
 
-	// 智能检测
+	// <p>智能检测</p>
 	SmartVerify *int64 `json:"SmartVerify,omitnil,omitempty" name:"SmartVerify"`
 
-	// 开启智能引擎
+	// <p>开启智能引擎</p>
 	SmartEngine *int64 `json:"SmartEngine,omitnil,omitempty" name:"SmartEngine"`
 
-	// web风格
+	// <p>web风格</p>
 	SchemeColor *string `json:"SchemeColor,omitnil,omitempty" name:"SchemeColor"`
 
-	// 语言
+	// <p>语言</p>
 	CaptchaLanguage *int64 `json:"CaptchaLanguage,omitnil,omitempty" name:"CaptchaLanguage"`
 
-	// 告警邮箱
+	// <p>告警邮箱</p>
 	MailAlarm *string `json:"MailAlarm,omitnil,omitempty" name:"MailAlarm"`
 
-	// 是否全屏
+	// <p>是否全屏</p>
 	TopFullScreen *int64 `json:"TopFullScreen,omitnil,omitempty" name:"TopFullScreen"`
 
-	// 流量限制
+	// <p>流量限制</p>
 	TrafficThreshold *int64 `json:"TrafficThreshold,omitnil,omitempty" name:"TrafficThreshold"`
 }
 
 type UpdateCaptchaAppIdInfoRequest struct {
 	*tchttp.BaseRequest
 	
-	// 验证码应用ID
+	// <p>验证码应用ID</p>
 	CaptchaAppId *int64 `json:"CaptchaAppId,omitnil,omitempty" name:"CaptchaAppId"`
 
-	// 应用名
+	// <p>应用名</p>
 	AppName *string `json:"AppName,omitnil,omitempty" name:"AppName"`
 
-	// 域名限制
+	// <p>域名限制</p>
 	DomainLimit *string `json:"DomainLimit,omitnil,omitempty" name:"DomainLimit"`
 
-	// 场景类型
+	// <p>场景类型</p>
 	SceneType *int64 `json:"SceneType,omitnil,omitempty" name:"SceneType"`
 
-	// 验证码类型
+	// <p>验证码类型</p>
 	CapType *int64 `json:"CapType,omitnil,omitempty" name:"CapType"`
 
-	// 风险级别
+	// <p>风险级别</p>
 	EvilInterceptGrade *int64 `json:"EvilInterceptGrade,omitnil,omitempty" name:"EvilInterceptGrade"`
 
-	// 智能检测
+	// <p>智能检测</p>
 	SmartVerify *int64 `json:"SmartVerify,omitnil,omitempty" name:"SmartVerify"`
 
-	// 开启智能引擎
+	// <p>开启智能引擎</p>
 	SmartEngine *int64 `json:"SmartEngine,omitnil,omitempty" name:"SmartEngine"`
 
-	// web风格
+	// <p>web风格</p>
 	SchemeColor *string `json:"SchemeColor,omitnil,omitempty" name:"SchemeColor"`
 
-	// 语言
+	// <p>语言</p>
 	CaptchaLanguage *int64 `json:"CaptchaLanguage,omitnil,omitempty" name:"CaptchaLanguage"`
 
-	// 告警邮箱
+	// <p>告警邮箱</p>
 	MailAlarm *string `json:"MailAlarm,omitnil,omitempty" name:"MailAlarm"`
 
-	// 是否全屏
+	// <p>是否全屏</p>
 	TopFullScreen *int64 `json:"TopFullScreen,omitnil,omitempty" name:"TopFullScreen"`
 
-	// 流量限制
+	// <p>流量限制</p>
 	TrafficThreshold *int64 `json:"TrafficThreshold,omitnil,omitempty" name:"TrafficThreshold"`
 }
 
@@ -2077,10 +2018,10 @@ func (r *UpdateCaptchaAppIdInfoRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCaptchaAppIdInfoResponseParams struct {
-	// 返回码 0 成功，其它失败
+	// <p>返回码 0 成功，其它失败</p>
 	CaptchaCode *int64 `json:"CaptchaCode,omitnil,omitempty" name:"CaptchaCode"`
 
-	// 返回操作信息
+	// <p>返回操作信息</p>
 	CaptchaMsg *string `json:"CaptchaMsg,omitnil,omitempty" name:"CaptchaMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

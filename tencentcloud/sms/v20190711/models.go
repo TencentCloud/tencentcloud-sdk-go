@@ -1096,30 +1096,35 @@ func (r *PullSmsReplyStatusResponse) FromJsonString(s string) error {
 }
 
 type PullSmsSendStatus struct {
-	// 用户实际接收到短信的时间。
+	// <p>用户实际接收到短信的时间。</p>
 	UserReceiveTime *string `json:"UserReceiveTime,omitnil,omitempty" name:"UserReceiveTime"`
 
-	// 用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。
+	// <p>用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。</p>
 	UserReceiveUnixTime *uint64 `json:"UserReceiveUnixTime,omitnil,omitempty" name:"UserReceiveUnixTime"`
 
-	// 国家（或地区）码。
+	// <p>国家（或地区）码。</p>
 	NationCode *string `json:"NationCode,omitnil,omitempty" name:"NationCode"`
 
-	// 手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。
+	// <p>手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。</p>
 	PurePhoneNumber *string `json:"PurePhoneNumber,omitnil,omitempty" name:"PurePhoneNumber"`
 
-	// 手机号码，普通格式，示例如：18501234444。
+	// <p>手机号码，普通格式，示例如：18501234444。</p>
 	PhoneNumber *string `json:"PhoneNumber,omitnil,omitempty" name:"PhoneNumber"`
 
-	// 本次发送标识 ID。
+	// <p>本次发送标识 ID。</p>
 	SerialNo *string `json:"SerialNo,omitnil,omitempty" name:"SerialNo"`
 
-	// 实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。
-	// 注：仅当运营商有返回短信接收状态时回包中才会有状态数据。
+	// <p>实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。<br>注：仅当运营商有返回短信接收状态时回包中才会有状态数据。</p>
 	ReportStatus *string `json:"ReportStatus,omitnil,omitempty" name:"ReportStatus"`
 
-	// 用户接收短信状态描述。
+	// <p>用户接收短信状态描述。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+	SubError *string `json:"SubError,omitnil,omitempty" name:"SubError"`
+
+	// <p>子错误码对应的失败原因描述</p>
+	SubErrorDesc *string `json:"SubErrorDesc,omitnil,omitempty" name:"SubErrorDesc"`
 }
 
 // Predefined struct for user
