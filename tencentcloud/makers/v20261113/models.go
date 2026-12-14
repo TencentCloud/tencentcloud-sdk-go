@@ -892,6 +892,210 @@ func (r *CreateDeploymentResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateEnvironmentRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>环境名称，2~32 个字符</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>环境标识，2~32 个字符，仅支持字母、数字和中划线，且必须以字母或数字开头和结尾；项目内唯一（不区分大小写）。不传时由 Name 自动生成</p>
+	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
+
+	// <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；不能与项目内其他环境的分支规则重叠。不传默认为空</p>
+	Branches []*string `json:"Branches,omitnil,omitempty" name:"Branches"`
+
+	// <p>推送关联分支时是否自动部署，默认 false</p>
+	AutoDeploy *bool `json:"AutoDeploy,omitnil,omitempty" name:"AutoDeploy"`
+
+	// <p>环境专属环境变量，创建后作用域固定为当前环境</p>
+	EnvVars []*EnvironmentVariableInput `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
+}
+
+type CreateEnvironmentRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>环境名称，2~32 个字符</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>环境标识，2~32 个字符，仅支持字母、数字和中划线，且必须以字母或数字开头和结尾；项目内唯一（不区分大小写）。不传时由 Name 自动生成</p>
+	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
+
+	// <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；不能与项目内其他环境的分支规则重叠。不传默认为空</p>
+	Branches []*string `json:"Branches,omitnil,omitempty" name:"Branches"`
+
+	// <p>推送关联分支时是否自动部署，默认 false</p>
+	AutoDeploy *bool `json:"AutoDeploy,omitnil,omitempty" name:"AutoDeploy"`
+
+	// <p>环境专属环境变量，创建后作用域固定为当前环境</p>
+	EnvVars []*EnvironmentVariableInput `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
+}
+
+func (r *CreateEnvironmentRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEnvironmentRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "ProjectId")
+	delete(f, "Name")
+	delete(f, "Slug")
+	delete(f, "Branches")
+	delete(f, "AutoDeploy")
+	delete(f, "EnvVars")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateEnvironmentRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEnvironmentResponseParams struct {
+	// <p>创建成功的环境标识</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateEnvironmentResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateEnvironmentResponseParams `json:"Response"`
+}
+
+func (r *CreateEnvironmentResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEnvironmentResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEventSubscriptionsRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>订阅的事件类型列表，至少 1 个。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+	EventTypes []*string `json:"EventTypes,omitnil,omitempty" name:"EventTypes"`
+
+	// <p>通知方式。取值：webhook（Webhook 推送）、internal（站内信）</p>
+	NotificationType *string `json:"NotificationType,omitnil,omitempty" name:"NotificationType"`
+
+	// <p>订阅的项目 ID 列表，单个 ID 长度 6~64。不传表示订阅站点下全部项目（含后续新建项目）</p>
+	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
+
+	// <p>Webhook 推送地址，必须以 http:// 或 https:// 开头，最长 500 个字符。NotificationType 为 webhook 时必填</p>
+	TargetUrl *string `json:"TargetUrl,omitnil,omitempty" name:"TargetUrl"`
+
+	// <p>Webhook 鉴权 Token，长度 8~128，推送时携带供接收方校验来源。不传时自动生成并在出参中返回</p>
+	WebhookToken *string `json:"WebhookToken,omitnil,omitempty" name:"WebhookToken"`
+
+	// <p>是否启用订阅，默认 true</p>
+	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
+}
+
+type CreateEventSubscriptionsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>订阅的事件类型列表，至少 1 个。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+	EventTypes []*string `json:"EventTypes,omitnil,omitempty" name:"EventTypes"`
+
+	// <p>通知方式。取值：webhook（Webhook 推送）、internal（站内信）</p>
+	NotificationType *string `json:"NotificationType,omitnil,omitempty" name:"NotificationType"`
+
+	// <p>订阅的项目 ID 列表，单个 ID 长度 6~64。不传表示订阅站点下全部项目（含后续新建项目）</p>
+	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
+
+	// <p>Webhook 推送地址，必须以 http:// 或 https:// 开头，最长 500 个字符。NotificationType 为 webhook 时必填</p>
+	TargetUrl *string `json:"TargetUrl,omitnil,omitempty" name:"TargetUrl"`
+
+	// <p>Webhook 鉴权 Token，长度 8~128，推送时携带供接收方校验来源。不传时自动生成并在出参中返回</p>
+	WebhookToken *string `json:"WebhookToken,omitnil,omitempty" name:"WebhookToken"`
+
+	// <p>是否启用订阅，默认 true</p>
+	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
+}
+
+func (r *CreateEventSubscriptionsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEventSubscriptionsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "EventTypes")
+	delete(f, "NotificationType")
+	delete(f, "ProjectIds")
+	delete(f, "TargetUrl")
+	delete(f, "WebhookToken")
+	delete(f, "IsActive")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateEventSubscriptionsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateEventSubscriptionsResponseParams struct {
+	// <p>订阅 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SubscriptionId *string `json:"SubscriptionId,omitnil,omitempty" name:"SubscriptionId"`
+
+	// <p>Webhook 鉴权 Token。请妥善保存，查询接口不会再返回</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	WebhookToken *string `json:"WebhookToken,omitnil,omitempty" name:"WebhookToken"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateEventSubscriptionsResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateEventSubscriptionsResponseParams `json:"Response"`
+}
+
+func (r *CreateEventSubscriptionsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateEventSubscriptionsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateProjectRequestParams struct {
 	// <p>Makers 站点 ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -1449,6 +1653,135 @@ func (r *DeleteDatabaseResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteDatabaseResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEnvironmentRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>要删除的环境标识（不区分大小写）</p>
+	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
+}
+
+type DeleteEnvironmentRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>要删除的环境标识（不区分大小写）</p>
+	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
+}
+
+func (r *DeleteEnvironmentRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEnvironmentRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "ProjectId")
+	delete(f, "Slug")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteEnvironmentRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEnvironmentResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteEnvironmentResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteEnvironmentResponseParams `json:"Response"`
+}
+
+func (r *DeleteEnvironmentResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEnvironmentResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEventSubscriptionsRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>要删除的订阅 ID 列表，每项为数字字符串，最多 100 个</p>
+	SubscriptionIds []*string `json:"SubscriptionIds,omitnil,omitempty" name:"SubscriptionIds"`
+}
+
+type DeleteEventSubscriptionsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>要删除的订阅 ID 列表，每项为数字字符串，最多 100 个</p>
+	SubscriptionIds []*string `json:"SubscriptionIds,omitnil,omitempty" name:"SubscriptionIds"`
+}
+
+func (r *DeleteEventSubscriptionsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEventSubscriptionsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "SubscriptionIds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteEventSubscriptionsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEventSubscriptionsResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteEventSubscriptionsResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteEventSubscriptionsResponseParams `json:"Response"`
+}
+
+func (r *DeleteEventSubscriptionsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEventSubscriptionsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -2975,6 +3308,110 @@ func (r *DescribeEnvironmentsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeEventSubscriptionsRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>页码，从 1 开始</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页条数，取值 1~100</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>按项目 ID 筛选，返回订阅了该项目或订阅了全部项目的记录</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>按事件类型筛选，返回包含该事件类型的订阅。取值同 CreateEventSubscriptions 的 EventTypes</p>
+	EventType *string `json:"EventType,omitnil,omitempty" name:"EventType"`
+
+	// <p>按通知方式筛选。取值：webhook（Webhook 推送）、internal（站内信）</p>
+	NotificationType *string `json:"NotificationType,omitnil,omitempty" name:"NotificationType"`
+
+	// <p>按启用状态筛选</p>
+	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
+}
+
+type DescribeEventSubscriptionsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>页码，从 1 开始</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>每页条数，取值 1~100</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>按项目 ID 筛选，返回订阅了该项目或订阅了全部项目的记录</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>按事件类型筛选，返回包含该事件类型的订阅。取值同 CreateEventSubscriptions 的 EventTypes</p>
+	EventType *string `json:"EventType,omitnil,omitempty" name:"EventType"`
+
+	// <p>按通知方式筛选。取值：webhook（Webhook 推送）、internal（站内信）</p>
+	NotificationType *string `json:"NotificationType,omitnil,omitempty" name:"NotificationType"`
+
+	// <p>按启用状态筛选</p>
+	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
+}
+
+func (r *DescribeEventSubscriptionsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEventSubscriptionsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "PageNumber")
+	delete(f, "PageSize")
+	delete(f, "ProjectId")
+	delete(f, "EventType")
+	delete(f, "NotificationType")
+	delete(f, "IsActive")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEventSubscriptionsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEventSubscriptionsResponseParams struct {
+	// <p>符合条件的订阅总数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>订阅列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SubscriptionList []*EventSubscription `json:"SubscriptionList,omitnil,omitempty" name:"SubscriptionList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEventSubscriptionsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEventSubscriptionsResponseParams `json:"Response"`
+}
+
+func (r *DescribeEventSubscriptionsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEventSubscriptionsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeProjectDatabasesRequestParams struct {
 	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -3833,6 +4270,58 @@ type EnvironmentEnvVar struct {
 	Env []*string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
+type EnvironmentVariableInput struct {
+	// <p>环境变量 ID。仅 ModifyEnvironment 使用：传入已有变量的 ID 表示按 ID 修改该变量（可改 Key）；CreateEnvironment 忽略此字段</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>变量名，最长 255 个字符，同一请求内不可重复</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>变量值，最长 1000 个字符</p>
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// <p>备注，最长 255 个字符</p>
+	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
+}
+
+type EventSubscription struct {
+	// <p>订阅 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SubscriptionId *string `json:"SubscriptionId,omitnil,omitempty" name:"SubscriptionId"`
+
+	// <p>站点 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>订阅的项目 ID 列表；为 null 表示订阅站点下全部项目</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
+
+	// <p>订阅的事件类型列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EventTypes []*string `json:"EventTypes,omitnil,omitempty" name:"EventTypes"`
+
+	// <p>通知方式：webhook（Webhook 推送）、internal（站内信）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NotificationType *string `json:"NotificationType,omitnil,omitempty" name:"NotificationType"`
+
+	// <p>Webhook 推送地址；非 webhook 方式为 null</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TargetUrl *string `json:"TargetUrl,omitnil,omitempty" name:"TargetUrl"`
+
+	// <p>是否启用</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
+
+	// <p>创建时间，ISO 8601 格式（UTC）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
+
+	// <p>更新时间，ISO 8601 格式（UTC）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
+}
+
 // Predefined struct for user
 type ExecuteDatabaseStatementRequestParams struct {
 	// <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p>
@@ -4104,6 +4593,202 @@ func (r *ModifyDatabaseBindingResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyDatabaseBindingResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEnvironmentRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>要修改的环境标识（不区分大小写），内置环境为 Production、Preview</p>
+	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
+
+	// <p>环境名称，2~32 个字符；内置环境不允许修改</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；传入即整体替换，不能与项目内其他环境重叠</p>
+	Branches []*string `json:"Branches,omitnil,omitempty" name:"Branches"`
+
+	// <p>推送关联分支时是否自动部署；对 Production 环境不生效</p>
+	AutoDeploy *bool `json:"AutoDeploy,omitnil,omitempty" name:"AutoDeploy"`
+
+	// <p>环境专属环境变量。不传则保持不变；传入（包括空数组）则全量替换：未出现在列表中的变量会被删除，新 Key 会新增</p>
+	EnvVars []*EnvironmentVariableInput `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
+}
+
+type ModifyEnvironmentRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>项目 ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>要修改的环境标识（不区分大小写），内置环境为 Production、Preview</p>
+	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
+
+	// <p>环境名称，2~32 个字符；内置环境不允许修改</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；传入即整体替换，不能与项目内其他环境重叠</p>
+	Branches []*string `json:"Branches,omitnil,omitempty" name:"Branches"`
+
+	// <p>推送关联分支时是否自动部署；对 Production 环境不生效</p>
+	AutoDeploy *bool `json:"AutoDeploy,omitnil,omitempty" name:"AutoDeploy"`
+
+	// <p>环境专属环境变量。不传则保持不变；传入（包括空数组）则全量替换：未出现在列表中的变量会被删除，新 Key 会新增</p>
+	EnvVars []*EnvironmentVariableInput `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
+}
+
+func (r *ModifyEnvironmentRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEnvironmentRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "ProjectId")
+	delete(f, "Slug")
+	delete(f, "Name")
+	delete(f, "Branches")
+	delete(f, "AutoDeploy")
+	delete(f, "EnvVars")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyEnvironmentRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEnvironmentResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyEnvironmentResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyEnvironmentResponseParams `json:"Response"`
+}
+
+func (r *ModifyEnvironmentResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEnvironmentResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEventSubscriptionsRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>要修改的订阅 ID，即 CreateEventSubscriptions / DescribeEventSubscriptions 返回的 SubscriptionId</p>
+	SubscriptionId *string `json:"SubscriptionId,omitnil,omitempty" name:"SubscriptionId"`
+
+	// <p>订阅的项目 ID 列表，单个 ID 长度 6~64。传入即整体替换，不传则保持不变</p>
+	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
+
+	// <p>订阅的事件类型列表，传入时至少 1 个，整体替换；不传则保持不变。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+	EventTypes []*string `json:"EventTypes,omitnil,omitempty" name:"EventTypes"`
+
+	// <p>Webhook 推送地址，最长 500 个字符；不传则保持不变</p>
+	TargetUrl *string `json:"TargetUrl,omitnil,omitempty" name:"TargetUrl"`
+
+	// <p>Webhook 鉴权 Token，长度 8~128；不传则保持不变</p>
+	WebhookToken *string `json:"WebhookToken,omitnil,omitempty" name:"WebhookToken"`
+
+	// <p>是否启用订阅；不传则保持不变</p>
+	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
+}
+
+type ModifyEventSubscriptionsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>要修改的订阅 ID，即 CreateEventSubscriptions / DescribeEventSubscriptions 返回的 SubscriptionId</p>
+	SubscriptionId *string `json:"SubscriptionId,omitnil,omitempty" name:"SubscriptionId"`
+
+	// <p>订阅的项目 ID 列表，单个 ID 长度 6~64。传入即整体替换，不传则保持不变</p>
+	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
+
+	// <p>订阅的事件类型列表，传入时至少 1 个，整体替换；不传则保持不变。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+	EventTypes []*string `json:"EventTypes,omitnil,omitempty" name:"EventTypes"`
+
+	// <p>Webhook 推送地址，最长 500 个字符；不传则保持不变</p>
+	TargetUrl *string `json:"TargetUrl,omitnil,omitempty" name:"TargetUrl"`
+
+	// <p>Webhook 鉴权 Token，长度 8~128；不传则保持不变</p>
+	WebhookToken *string `json:"WebhookToken,omitnil,omitempty" name:"WebhookToken"`
+
+	// <p>是否启用订阅；不传则保持不变</p>
+	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
+}
+
+func (r *ModifyEventSubscriptionsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEventSubscriptionsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "SubscriptionId")
+	delete(f, "ProjectIds")
+	delete(f, "EventTypes")
+	delete(f, "TargetUrl")
+	delete(f, "WebhookToken")
+	delete(f, "IsActive")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyEventSubscriptionsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEventSubscriptionsResponseParams struct {
+	// <p>被修改的订阅 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SubscriptionId *string `json:"SubscriptionId,omitnil,omitempty" name:"SubscriptionId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyEventSubscriptionsResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyEventSubscriptionsResponseParams `json:"Response"`
+}
+
+func (r *ModifyEventSubscriptionsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEventSubscriptionsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

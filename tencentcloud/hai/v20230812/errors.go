@@ -253,4 +253,10 @@ const (
 
 	// UnsupportedOperation.PostpaidByHourNotSupportRenew
 	UNSUPPORTEDOPERATION_POSTPAIDBYHOURNOTSUPPORTRENEW = "UnsupportedOperation.PostpaidByHourNotSupportRenew"
+
+	// 按天预付费实例不支持自动续费
+	UNSUPPORTEDOPERATION_PREPAIDBYDAYNOTSUPPORTAUTORENEW = "UnsupportedOperation.PrepaidByDayNotSupportAutoRenew"
+
+	// UnsupportedOperation.ServiceNotPrepaid
+	UNSUPPORTEDOPERATION_SERVICENOTPREPAID = "UnsupportedOperation.ServiceNotPrepaid"
 )

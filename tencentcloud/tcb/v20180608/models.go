@@ -1028,6 +1028,9 @@ func (r *CheckTcbServiceResponse) FromJsonString(s string) error {
 type CloudAppFilter struct {
 	// <p>云应用过滤列表</p>
 	ServiceNameList []*string `json:"ServiceNameList,omitnil,omitempty" name:"ServiceNameList"`
+
+	// <p>同时过滤多种类型资源</p>
+	DeployTypes []*string `json:"DeployTypes,omitnil,omitempty" name:"DeployTypes"`
 }
 
 type CloudAppLinkService struct {

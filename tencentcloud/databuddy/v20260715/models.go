@@ -22,21 +22,33 @@ import (
 
 // Predefined struct for user
 type AddConsoleUsersRequestParams struct {
-	// <p>用户 UIN 列表，单次最多100个</p>
+	// <p>角色 ID 列表，可通过 ListConsoleRoles 接口获取</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul>
+	RoleIds []*string `json:"RoleIds,omitnil,omitempty" name:"RoleIds"`
+
+	// <p>用户 UIN 列表，单次最多100个，与 UserNames 二选一必传，同时传入或均不传入将返回错误。仅支持添加 CAM 中已存在的账号。</p>
 	UserUins []*string `json:"UserUins,omitnil,omitempty" name:"UserUins"`
 
-	// <p>角色 ID 列表</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul><p>可通过 ListConsoleRoles 接口获取</p>
-	RoleIds []*string `json:"RoleIds,omitnil,omitempty" name:"RoleIds"`
+	// <p>要创建的角色SSO账号名列表，与 UserUins 二选一必传，同时传入或均不传入将返回错误</p><p>入参限制：字母、数字以及 +=,.@-_ 字符，最长 64 个字符</p>
+	UserNames []*string `json:"UserNames,omitnil,omitempty" name:"UserNames"`
+
+	// <p>Cam角色ID</p><p>身份提供商类型为SAML，且支持控制台登录的角色ID，您可以调用GetRole接口获取Role id：https://cloud.tencent.com/document/product/598/36221</p>
+	CamRoleId *string `json:"CamRoleId,omitnil,omitempty" name:"CamRoleId"`
 }
 
 type AddConsoleUsersRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>用户 UIN 列表，单次最多100个</p>
+	// <p>角色 ID 列表，可通过 ListConsoleRoles 接口获取</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul>
+	RoleIds []*string `json:"RoleIds,omitnil,omitempty" name:"RoleIds"`
+
+	// <p>用户 UIN 列表，单次最多100个，与 UserNames 二选一必传，同时传入或均不传入将返回错误。仅支持添加 CAM 中已存在的账号。</p>
 	UserUins []*string `json:"UserUins,omitnil,omitempty" name:"UserUins"`
 
-	// <p>角色 ID 列表</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul><p>可通过 ListConsoleRoles 接口获取</p>
-	RoleIds []*string `json:"RoleIds,omitnil,omitempty" name:"RoleIds"`
+	// <p>要创建的角色SSO账号名列表，与 UserUins 二选一必传，同时传入或均不传入将返回错误</p><p>入参限制：字母、数字以及 +=,.@-_ 字符，最长 64 个字符</p>
+	UserNames []*string `json:"UserNames,omitnil,omitempty" name:"UserNames"`
+
+	// <p>Cam角色ID</p><p>身份提供商类型为SAML，且支持控制台登录的角色ID，您可以调用GetRole接口获取Role id：https://cloud.tencent.com/document/product/598/36221</p>
+	CamRoleId *string `json:"CamRoleId,omitnil,omitempty" name:"CamRoleId"`
 }
 
 func (r *AddConsoleUsersRequest) ToJsonString() string {
@@ -51,8 +63,10 @@ func (r *AddConsoleUsersRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "UserUins")
 	delete(f, "RoleIds")
+	delete(f, "UserUins")
+	delete(f, "UserNames")
+	delete(f, "CamRoleId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddConsoleUsersRequest has unknown keys!", "")
 	}
@@ -85,7 +99,7 @@ func (r *AddConsoleUsersResponse) FromJsonString(s string) error {
 }
 
 type AddConsoleUsersRsp struct {
-	// 操作是否成功
+	// <p>操作是否成功</p>
 	Status *bool `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
@@ -10421,9 +10435,6 @@ type ListTagsRequestParams struct {
 	// <p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
 	Types []*int64 `json:"Types,omitnil,omitempty" name:"Types"`
 
-	// <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
-	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
-
 	// <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
 	OrderBy []*string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
@@ -10467,9 +10478,6 @@ type ListTagsRequest struct {
 	// <p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
 	Types []*int64 `json:"Types,omitnil,omitempty" name:"Types"`
 
-	// <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
-	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
-
 	// <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
 	OrderBy []*string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
@@ -10512,7 +10520,6 @@ func (r *ListTagsRequest) FromJsonString(s string) error {
 	delete(f, "TagNames")
 	delete(f, "Control")
 	delete(f, "Types")
-	delete(f, "KeyWord")
 	delete(f, "OrderBy")
 	delete(f, "SourceTypes")
 	delete(f, "SecurityTypes")

@@ -1619,12 +1619,27 @@ func (r *CreateRabbitMQBindingResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateRabbitMQPrometheusEndpointRequestParams struct {
+	// <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
+	// <p>私有网络 VPC ID</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>子网 ID</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 }
 
 type CreateRabbitMQPrometheusEndpointRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>私有网络 VPC ID</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>子网 ID</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 }
 
 func (r *CreateRabbitMQPrometheusEndpointRequest) ToJsonString() string {
@@ -1639,7 +1654,9 @@ func (r *CreateRabbitMQPrometheusEndpointRequest) FromJsonString(s string) error
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "InstanceId")
+	delete(f, "VpcId")
+	delete(f, "SubnetId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateRabbitMQPrometheusEndpointRequest has unknown keys!", "")
 	}
@@ -1648,6 +1665,17 @@ func (r *CreateRabbitMQPrometheusEndpointRequest) FromJsonString(s string) error
 
 // Predefined struct for user
 type CreateRabbitMQPrometheusEndpointResponseParams struct {
+	// <p>接入点状态。取值：CREATING（创建中）、ON（已开启）、CREATE_FAILURE（创建失败）</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>失败原因（仅 Status 为 CREATE_FAILURE 时存在）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorMessage *string `json:"ErrorMessage,omitnil,omitempty" name:"ErrorMessage"`
+
+	// <p>接入点详情（仅 Status 为 ON 时存在，幂等复用场景）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PrometheusEndpointInfo *PrometheusEndpointInfo `json:"PrometheusEndpointInfo,omitnil,omitempty" name:"PrometheusEndpointInfo"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -4044,12 +4072,33 @@ func (r *DeleteRabbitMQPermissionResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteRabbitMQPrometheusEndpointRequestParams struct {
+	// <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
+	// <p>私有网络 VPC ID</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>子网 ID</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>接入点端点地址，格式为 &lt;IP&gt;:&lt;Port&gt;，例如 10.0.0.1:15692</p>
+	VpcEndpoint *string `json:"VpcEndpoint,omitnil,omitempty" name:"VpcEndpoint"`
 }
 
 type DeleteRabbitMQPrometheusEndpointRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>私有网络 VPC ID</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>子网 ID</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>接入点端点地址，格式为 &lt;IP&gt;:&lt;Port&gt;，例如 10.0.0.1:15692</p>
+	VpcEndpoint *string `json:"VpcEndpoint,omitnil,omitempty" name:"VpcEndpoint"`
 }
 
 func (r *DeleteRabbitMQPrometheusEndpointRequest) ToJsonString() string {
@@ -4064,7 +4113,10 @@ func (r *DeleteRabbitMQPrometheusEndpointRequest) FromJsonString(s string) error
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "InstanceId")
+	delete(f, "VpcId")
+	delete(f, "SubnetId")
+	delete(f, "VpcEndpoint")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteRabbitMQPrometheusEndpointRequest has unknown keys!", "")
 	}
@@ -4073,6 +4125,9 @@ func (r *DeleteRabbitMQPrometheusEndpointRequest) FromJsonString(s string) error
 
 // Predefined struct for user
 type DeleteRabbitMQPrometheusEndpointResponseParams struct {
+	// <p>处理说明信息</p>
+	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -7393,12 +7448,15 @@ func (r *DescribeRabbitMQPermissionResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRabbitMQPrometheusEndpointRequestParams struct {
-
+	// <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type DescribeRabbitMQPrometheusEndpointRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *DescribeRabbitMQPrometheusEndpointRequest) ToJsonString() string {
@@ -7413,7 +7471,7 @@ func (r *DescribeRabbitMQPrometheusEndpointRequest) FromJsonString(s string) err
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeRabbitMQPrometheusEndpointRequest has unknown keys!", "")
 	}
@@ -7422,6 +7480,17 @@ func (r *DescribeRabbitMQPrometheusEndpointRequest) FromJsonString(s string) err
 
 // Predefined struct for user
 type DescribeRabbitMQPrometheusEndpointResponseParams struct {
+	// <p>接入点状态。取值：CREATING（创建中）、ON（已开启）、OFF（已关闭）、CREATE_FAILURE（创建失败）</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>失败原因（仅 Status 为 CREATE_FAILURE 时存在）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorMessage *string `json:"ErrorMessage,omitnil,omitempty" name:"ErrorMessage"`
+
+	// <p>接入点详情（仅 Status 为 ON 时存在）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PrometheusEndpointInfo *PrometheusEndpointInfo `json:"PrometheusEndpointInfo,omitnil,omitempty" name:"PrometheusEndpointInfo"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }

@@ -359,6 +359,120 @@ func (c *Client) CreateDeploymentWithContext(ctx context.Context, request *Creat
     return
 }
 
+func NewCreateEnvironmentRequest() (request *CreateEnvironmentRequest) {
+    request = &CreateEnvironmentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CreateEnvironment")
+    
+    
+    return
+}
+
+func NewCreateEnvironmentResponse() (response *CreateEnvironmentResponse) {
+    response = &CreateEnvironmentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateEnvironment
+// 为项目创建自定义环境（Custom 类型）。可指定环境标识 Slug、关联 Git 分支、自动部署开关及环境专属环境变量。自定义环境数量受站点套餐限制，免费版不支持；分支规则不能与项目内其他环境重叠。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CreateEnvironment(request *CreateEnvironmentRequest) (response *CreateEnvironmentResponse, err error) {
+    return c.CreateEnvironmentWithContext(context.Background(), request)
+}
+
+// CreateEnvironment
+// 为项目创建自定义环境（Custom 类型）。可指定环境标识 Slug、关联 Git 分支、自动部署开关及环境专属环境变量。自定义环境数量受站点套餐限制，免费版不支持；分支规则不能与项目内其他环境重叠。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CreateEnvironmentWithContext(ctx context.Context, request *CreateEnvironmentRequest) (response *CreateEnvironmentResponse, err error) {
+    if request == nil {
+        request = NewCreateEnvironmentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CreateEnvironment")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateEnvironment require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateEnvironmentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateEventSubscriptionsRequest() (request *CreateEventSubscriptionsRequest) {
+    request = &CreateEventSubscriptionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CreateEventSubscriptions")
+    
+    
+    return
+}
+
+func NewCreateEventSubscriptionsResponse() (response *CreateEventSubscriptionsResponse) {
+    response = &CreateEventSubscriptionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateEventSubscriptions
+// 在站点下创建事件订阅，项目部署、项目变更、域名变更等事件发生时按通知方式推送。每个站点每种通知方式只能创建一个订阅。Webhook 方式需提供推送地址，推送时通过 WebhookToken 供接收方校验来源，未指定时自动生成。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+func (c *Client) CreateEventSubscriptions(request *CreateEventSubscriptionsRequest) (response *CreateEventSubscriptionsResponse, err error) {
+    return c.CreateEventSubscriptionsWithContext(context.Background(), request)
+}
+
+// CreateEventSubscriptions
+// 在站点下创建事件订阅，项目部署、项目变更、域名变更等事件发生时按通知方式推送。每个站点每种通知方式只能创建一个订阅。Webhook 方式需提供推送地址，推送时通过 WebhookToken 供接收方校验来源，未指定时自动生成。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+func (c *Client) CreateEventSubscriptionsWithContext(ctx context.Context, request *CreateEventSubscriptionsRequest) (response *CreateEventSubscriptionsResponse, err error) {
+    if request == nil {
+        request = NewCreateEventSubscriptionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CreateEventSubscriptions")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateEventSubscriptions require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateEventSubscriptionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateProjectRequest() (request *CreateProjectRequest) {
     request = &CreateProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -597,6 +711,120 @@ func (c *Client) DeleteDatabaseWithContext(ctx context.Context, request *DeleteD
     request.SetContext(ctx)
     
     response = NewDeleteDatabaseResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteEnvironmentRequest() (request *DeleteEnvironmentRequest) {
+    request = &DeleteEnvironmentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteEnvironment")
+    
+    
+    return
+}
+
+func NewDeleteEnvironmentResponse() (response *DeleteEnvironmentResponse) {
+    response = &DeleteEnvironmentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEnvironment
+// 删除项目的自定义环境，内置环境（Production、Preview）不可删除。删除后该环境下的部署记录归入 Preview 环境；仅作用于该环境的环境变量被删除，多环境共享的变量仅移除该环境作用域。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteEnvironment(request *DeleteEnvironmentRequest) (response *DeleteEnvironmentResponse, err error) {
+    return c.DeleteEnvironmentWithContext(context.Background(), request)
+}
+
+// DeleteEnvironment
+// 删除项目的自定义环境，内置环境（Production、Preview）不可删除。删除后该环境下的部署记录归入 Preview 环境；仅作用于该环境的环境变量被删除，多环境共享的变量仅移除该环境作用域。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteEnvironmentWithContext(ctx context.Context, request *DeleteEnvironmentRequest) (response *DeleteEnvironmentResponse, err error) {
+    if request == nil {
+        request = NewDeleteEnvironmentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteEnvironment")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEnvironment require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEnvironmentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteEventSubscriptionsRequest() (request *DeleteEventSubscriptionsRequest) {
+    request = &DeleteEventSubscriptionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteEventSubscriptions")
+    
+    
+    return
+}
+
+func NewDeleteEventSubscriptionsResponse() (response *DeleteEventSubscriptionsResponse) {
+    response = &DeleteEventSubscriptionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEventSubscriptions
+// 批量删除站点下的事件订阅，单次最多 100 个，重复 ID 自动去重。任一订阅不存在或不属于该站点时整批不删除并返回错误。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeleteEventSubscriptions(request *DeleteEventSubscriptionsRequest) (response *DeleteEventSubscriptionsResponse, err error) {
+    return c.DeleteEventSubscriptionsWithContext(context.Background(), request)
+}
+
+// DeleteEventSubscriptions
+// 批量删除站点下的事件订阅，单次最多 100 个，重复 ID 自动去重。任一订阅不存在或不属于该站点时整批不删除并返回错误。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeleteEventSubscriptionsWithContext(ctx context.Context, request *DeleteEventSubscriptionsRequest) (response *DeleteEventSubscriptionsResponse, err error) {
+    if request == nil {
+        request = NewDeleteEventSubscriptionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteEventSubscriptions")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEventSubscriptions require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEventSubscriptionsResponse()
     err = c.Send(request, response)
     return
 }
@@ -1587,6 +1815,60 @@ func (c *Client) DescribeEnvironmentsWithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeEventSubscriptionsRequest() (request *DescribeEventSubscriptionsRequest) {
+    request = &DescribeEventSubscriptionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeEventSubscriptions")
+    
+    
+    return
+}
+
+func NewDescribeEventSubscriptionsResponse() (response *DescribeEventSubscriptionsResponse) {
+    response = &DescribeEventSubscriptionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEventSubscriptions
+// 分页查询站点下的事件订阅，支持按项目、事件类型、通知方式和启用状态筛选，按订阅 ID 升序返回。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+func (c *Client) DescribeEventSubscriptions(request *DescribeEventSubscriptionsRequest) (response *DescribeEventSubscriptionsResponse, err error) {
+    return c.DescribeEventSubscriptionsWithContext(context.Background(), request)
+}
+
+// DescribeEventSubscriptions
+// 分页查询站点下的事件订阅，支持按项目、事件类型、通知方式和启用状态筛选，按订阅 ID 升序返回。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+func (c *Client) DescribeEventSubscriptionsWithContext(ctx context.Context, request *DescribeEventSubscriptionsRequest) (response *DescribeEventSubscriptionsResponse, err error) {
+    if request == nil {
+        request = NewDescribeEventSubscriptionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeEventSubscriptions")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEventSubscriptions require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEventSubscriptionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeProjectDatabasesRequest() (request *DescribeProjectDatabasesRequest) {
     request = &DescribeProjectDatabasesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2165,6 +2447,122 @@ func (c *Client) ModifyDatabaseBindingWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewModifyDatabaseBindingResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyEnvironmentRequest() (request *ModifyEnvironmentRequest) {
+    request = &ModifyEnvironmentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyEnvironment")
+    
+    
+    return
+}
+
+func NewModifyEnvironmentResponse() (response *ModifyEnvironmentResponse) {
+    response = &ModifyEnvironmentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyEnvironment
+// 修改项目环境的名称、关联分支、自动部署开关或环境专属环境变量，通过 ProjectId + Slug 定位环境，Slug 不可修改。内置环境（Production、Preview）不允许修改名称；Production 始终自动部署，AutoDeploy 对其不生效。传入 EnvVars 时全量替换该环境下可见的环境变量。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyEnvironment(request *ModifyEnvironmentRequest) (response *ModifyEnvironmentResponse, err error) {
+    return c.ModifyEnvironmentWithContext(context.Background(), request)
+}
+
+// ModifyEnvironment
+// 修改项目环境的名称、关联分支、自动部署开关或环境专属环境变量，通过 ProjectId + Slug 定位环境，Slug 不可修改。内置环境（Production、Preview）不允许修改名称；Production 始终自动部署，AutoDeploy 对其不生效。传入 EnvVars 时全量替换该环境下可见的环境变量。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyEnvironmentWithContext(ctx context.Context, request *ModifyEnvironmentRequest) (response *ModifyEnvironmentResponse, err error) {
+    if request == nil {
+        request = NewModifyEnvironmentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyEnvironment")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyEnvironment require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyEnvironmentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyEventSubscriptionsRequest() (request *ModifyEventSubscriptionsRequest) {
+    request = &ModifyEventSubscriptionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyEventSubscriptions")
+    
+    
+    return
+}
+
+func NewModifyEventSubscriptionsResponse() (response *ModifyEventSubscriptionsResponse) {
+    response = &ModifyEventSubscriptionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyEventSubscriptions
+// 修改站点下已有事件订阅的项目范围、事件类型、推送地址、鉴权 Token 或启用状态，通过 SubscriptionId 定位订阅，通知方式不可修改。未传入的字段保持不变，ProjectIds、EventTypes 传入即整体替换；至少需要传入一个可修改字段。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyEventSubscriptions(request *ModifyEventSubscriptionsRequest) (response *ModifyEventSubscriptionsResponse, err error) {
+    return c.ModifyEventSubscriptionsWithContext(context.Background(), request)
+}
+
+// ModifyEventSubscriptions
+// 修改站点下已有事件订阅的项目范围、事件类型、推送地址、鉴权 Token 或启用状态，通过 SubscriptionId 定位订阅，通知方式不可修改。未传入的字段保持不变，ProjectIds、EventTypes 传入即整体替换；至少需要传入一个可修改字段。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyEventSubscriptionsWithContext(ctx context.Context, request *ModifyEventSubscriptionsRequest) (response *ModifyEventSubscriptionsResponse, err error) {
+    if request == nil {
+        request = NewModifyEventSubscriptionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyEventSubscriptions")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyEventSubscriptions require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyEventSubscriptionsResponse()
     err = c.Send(request, response)
     return
 }

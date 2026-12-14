@@ -1,4 +1,4 @@
-# Release v1.3.232
+# Release v1.3.233
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -668,6 +668,25 @@
 * [ApmPrometheusRules](https://cloud.tencent.com/document/api/1463/64927#ApmPrometheusRules)
 
 	* 新增成员：AssociationId
+
+
+
+
+## 语音识别(asr) 版本：2019-06-14
+
+### 第 53 次发布
+
+发布时间：2026-12-15 01:10:17
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [TaskStatus](https://cloud.tencent.com/document/api/1093/37824#TaskStatus)
+
+	* 新增成员：LangType, EngineModelType
 
 
 
@@ -1385,6 +1404,41 @@
 
 ## 日志服务(cls) 版本：2020-10-16
 
+### 第 190 次发布
+
+发布时间：2026-12-15 01:26:05
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateCLSDeliverTask](https://cloud.tencent.com/document/api/614/138200)
+
+	* 新增入参：AppendFieldConfig
+
+* [ModifyCLSDeliverTask](https://cloud.tencent.com/document/api/614/138197)
+
+	* 新增入参：AppendFieldConfig
+
+
+新增数据结构：
+
+* [AppendFieldConfigInfo](https://cloud.tencent.com/document/api/614/56471#AppendFieldConfigInfo)
+* [CustomField](https://cloud.tencent.com/document/api/614/56471#CustomField)
+
+修改数据结构：
+
+* [CLSDeliverTaskInfo](https://cloud.tencent.com/document/api/614/56471#CLSDeliverTaskInfo)
+
+	* 新增成员：AppendFieldConfig
+
+* [DeliverRule](https://cloud.tencent.com/document/api/614/56471#DeliverRule)
+
+	* 新增成员：StartTime, EndTime
+
+
 ### 第 189 次发布
 
 发布时间：2026-12-08 01:42:54
@@ -1683,6 +1737,32 @@
 
 ## 云安全中心(csip) 版本：2022-11-21
 
+### 第 127 次发布
+
+发布时间：2026-12-15 01:30:11
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeAIAgentHostList](https://cloud.tencent.com/document/api/664/142321)
+* [DescribeAIAgentOverview](https://cloud.tencent.com/document/api/664/142320)
+
+新增数据结构：
+
+* [AIAgentAgentInfo](https://cloud.tencent.com/document/api/664/90825#AIAgentAgentInfo)
+* [AIAgentHost](https://cloud.tencent.com/document/api/664/90825#AIAgentHost)
+* [AIAgentHostSandbox](https://cloud.tencent.com/document/api/664/90825#AIAgentHostSandbox)
+* [AIAgentMachineInfo](https://cloud.tencent.com/document/api/664/90825#AIAgentMachineInfo)
+* [AIAgentStat](https://cloud.tencent.com/document/api/664/90825#AIAgentStat)
+* [CredStat](https://cloud.tencent.com/document/api/664/90825#CredStat)
+* [SandboxHostStat](https://cloud.tencent.com/document/api/664/90825#SandboxHostStat)
+* [SandboxStat](https://cloud.tencent.com/document/api/664/90825#SandboxStat)
+* [SkillHostStat](https://cloud.tencent.com/document/api/664/90825#SkillHostStat)
+* [SkillScanStat](https://cloud.tencent.com/document/api/664/90825#SkillScanStat)
+
 ### 第 126 次发布
 
 发布时间：2026-12-14 01:28:47
@@ -1938,6 +2018,18 @@
 
 ## TDSQL-C MySQL 版(cynosdb) 版本：2019-01-07
 
+### 第 208 次发布
+
+发布时间：2026-12-15 01:42:12
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [ModifySSL](https://cloud.tencent.com/document/api/1003/142322)
+
 ### 第 207 次发布
 
 发布时间：2026-12-08 02:17:21
@@ -2019,6 +2111,27 @@
 
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
+
+### 第 27 次发布
+
+发布时间：2026-12-15 01:44:30
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [AddConsoleUsers](https://cloud.tencent.com/document/api/1835/138510)
+
+	* 新增入参：UserNames, CamRoleId
+
+	* <font color="#dd0000">**修改入参**：</font>UserUins
+
+* [ListTags](https://cloud.tencent.com/document/api/1835/141497)
+
+	* <font color="#dd0000">**删除入参**：</font>KeyWord
+
 
 ### 第 26 次发布
 
@@ -2360,6 +2473,25 @@
 
 ## 数据湖计算 DLC(dlc) 版本：2021-01-25
 
+### 第 194 次发布
+
+发布时间：2026-12-15 01:48:34
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [DataEngineInfo](https://cloud.tencent.com/document/api/1342/53778#DataEngineInfo)
+
+	* 新增成员：EngineTenantType, SupportTccMultiTenant
+
+* [DatasourceConnectionInfo](https://cloud.tencent.com/document/api/1342/53778#DatasourceConnectionInfo)
+
+	* 新增成员：CatalogTenantType, SupportTccMultiTenant
+
+
 ### 第 193 次发布
 
 发布时间：2026-12-11 01:47:27
@@ -2602,6 +2734,82 @@
 
 
 ## 弹性 MapReduce(emr) 版本：2019-01-03
+
+### 第 166 次发布
+
+发布时间：2026-12-15 01:57:16
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateCluster](https://cloud.tencent.com/document/api/589/83953)
+
+	* 新增入参：CFSVolumes, KdcSource, ExternalKdcInfo
+
+* [DescribeMetaDBInfo](https://cloud.tencent.com/document/api/589/137077)
+
+	* 新增出参：TCQASoftwareList
+
+* [InquiryPriceCreateInstance](https://cloud.tencent.com/document/api/589/33980)
+
+	* 新增入参：KdcSource, ExternalKdcInfo
+
+* [ModifySLInstance](https://cloud.tencent.com/document/api/589/110869)
+
+	* 新增入参：NodeType
+
+
+新增数据结构：
+
+* [CFSVolumeInfo](https://cloud.tencent.com/document/api/589/33981#CFSVolumeInfo)
+* [ExternalHdfsInfo](https://cloud.tencent.com/document/api/589/33981#ExternalHdfsInfo)
+* [ExternalHdfsNameNode](https://cloud.tencent.com/document/api/589/33981#ExternalHdfsNameNode)
+* [ExternalKdcInfo](https://cloud.tencent.com/document/api/589/33981#ExternalKdcInfo)
+* [ExternalZkInfo](https://cloud.tencent.com/document/api/589/33981#ExternalZkInfo)
+* [ServiceCredential](https://cloud.tencent.com/document/api/589/33981#ServiceCredential)
+* [TCQASoftware](https://cloud.tencent.com/document/api/589/33981#TCQASoftware)
+
+修改数据结构：
+
+* [AirflowGitCredentialInput](https://cloud.tencent.com/document/api/589/33981#AirflowGitCredentialInput)
+
+	* 新增成员：UserName
+
+* [ClusterInstancesInfo](https://cloud.tencent.com/document/api/589/33981#ClusterInstancesInfo)
+
+	* 新增成员：IsTerminateProtection, CFSVolumeList, SupportMultiDB, MetaDB, KdcSource
+
+* [CustomMetaDBInfo](https://cloud.tencent.com/document/api/589/33981#CustomMetaDBInfo)
+
+	* 新增成员：Clustertype
+
+* [FlowParamsDesc](https://cloud.tencent.com/document/api/589/33981#FlowParamsDesc)
+
+	* 新增成员：Tips
+
+* [ImageInfoV2](https://cloud.tencent.com/document/api/589/33981#ImageInfoV2)
+
+	* 新增成员：UserName
+
+* [NodeHardwareInfo](https://cloud.tencent.com/document/api/589/33981#NodeHardwareInfo)
+
+	* 新增成员：AutoScaleGroupName
+
+* [PreExecuteFileSetting](https://cloud.tencent.com/document/api/589/33981#PreExecuteFileSetting)
+
+	* 新增成员：NodeTypes, FailurePolicy
+
+* [StageInfoDetail](https://cloud.tencent.com/document/api/589/33981#StageInfoDetail)
+
+	* 新增成员：EndTime, StartTime
+
+* [UserInfoForUserManager](https://cloud.tencent.com/document/api/589/33981#UserInfoForUserManager)
+
+	* 新增成员：Password, Remark
+
 
 ### 第 165 次发布
 
@@ -2940,6 +3148,18 @@
 
 
 ## 高性能应用服务(hai) 版本：2023-08-12
+
+### 第 36 次发布
+
+发布时间：2026-12-15 02:03:53
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [UpdateInferServiceRenewFlag](https://cloud.tencent.com/document/api/1721/142323)
 
 ### 第 35 次发布
 
@@ -3288,6 +3508,29 @@
 
 
 ## Web 与 Agent 开发部署平台 Makers(makers) 版本：2026-11-13
+
+### 第 7 次发布
+
+发布时间：2026-12-15 02:17:37
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateEnvironment](https://cloud.tencent.com/document/api/1847/142326)
+* [CreateEventSubscriptions](https://cloud.tencent.com/document/api/1847/142331)
+* [DeleteEnvironment](https://cloud.tencent.com/document/api/1847/142325)
+* [DeleteEventSubscriptions](https://cloud.tencent.com/document/api/1847/142330)
+* [DescribeEventSubscriptions](https://cloud.tencent.com/document/api/1847/142329)
+* [ModifyEnvironment](https://cloud.tencent.com/document/api/1847/142324)
+* [ModifyEventSubscriptions](https://cloud.tencent.com/document/api/1847/142328)
+
+新增数据结构：
+
+* [EnvironmentVariableInput](https://cloud.tencent.com/document/api/1847/141002#EnvironmentVariableInput)
+* [EventSubscription](https://cloud.tencent.com/document/api/1847/141002#EventSubscription)
 
 ### 第 6 次发布
 
@@ -4351,6 +4594,21 @@
 
 ## 云开发 CloudBase(tcb) 版本：2018-06-08
 
+### 第 188 次发布
+
+发布时间：2026-12-15 02:38:47
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [CloudAppFilter](https://cloud.tencent.com/document/api/876/34822#CloudAppFilter)
+
+	* 新增成员：DeployTypes
+
+
 ### 第 187 次发布
 
 发布时间：2026-12-14 02:36:39
@@ -4597,6 +4855,35 @@
 
 
 ## 消息队列 TDMQ(tdmq) 版本：2020-02-17
+
+### 第 182 次发布
+
+发布时间：2026-12-15 02:45:00
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateRabbitMQPrometheusEndpoint](https://cloud.tencent.com/document/api/1179/142238)
+
+	* 新增入参：InstanceId, VpcId, SubnetId
+
+	* 新增出参：Status, ErrorMessage, PrometheusEndpointInfo
+
+* [DeleteRabbitMQPrometheusEndpoint](https://cloud.tencent.com/document/api/1179/142237)
+
+	* 新增入参：InstanceId, VpcId, SubnetId, VpcEndpoint
+
+	* 新增出参：Message
+
+* [DescribeRabbitMQPrometheusEndpoint](https://cloud.tencent.com/document/api/1179/142236)
+
+	* 新增入参：InstanceId
+
+	* 新增出参：Status, ErrorMessage, PrometheusEndpointInfo
+
 
 ### 第 181 次发布
 
@@ -5281,6 +5568,36 @@
 
 ## 容器服务(tke) 版本：2018-05-25
 
+### 第 243 次发布
+
+发布时间：2026-12-15 02:52:29
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateImageCache](https://cloud.tencent.com/document/api/457/70861)
+
+	* 新增入参：ImageCacheSizeRange
+
+* [UpdateImageCache](https://cloud.tencent.com/document/api/457/70857)
+
+	* 新增入参：ImageCacheSizeRange
+
+
+新增数据结构：
+
+* [ImageCacheSizeRange](https://cloud.tencent.com/document/api/457/31866#ImageCacheSizeRange)
+
+修改数据结构：
+
+* [ImageCache](https://cloud.tencent.com/document/api/457/31866#ImageCache)
+
+	* 新增成员：ImageCacheSizeRange, SnapshotDiskSize, SnapshotUsedSizeMiB
+
+
 ### 第 242 次发布
 
 发布时间：2026-11-26 03:09:30
@@ -5811,6 +6128,35 @@
 
 ## 云点播(vod) 版本：2018-07-17
 
+### 第 303 次发布
+
+发布时间：2026-12-15 03:01:34
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeTaskDetail](https://cloud.tencent.com/document/api/266/33431)
+
+	* 新增出参：VideoFaceSwapTask, VideoCharacterSwapTask
+
+
+新增数据结构：
+
+* [FaceSwapPerson](https://cloud.tencent.com/document/api/266/31773#FaceSwapPerson)
+* [VideoCharacterSwap](https://cloud.tencent.com/document/api/266/31773#VideoCharacterSwap)
+* [VideoCharacterSwapInput](https://cloud.tencent.com/document/api/266/31773#VideoCharacterSwapInput)
+* [VideoCharacterSwapOutput](https://cloud.tencent.com/document/api/266/31773#VideoCharacterSwapOutput)
+* [VideoCharacterSwapOutputConfig](https://cloud.tencent.com/document/api/266/31773#VideoCharacterSwapOutputConfig)
+* [VideoCharacterSwapOutputFileInfo](https://cloud.tencent.com/document/api/266/31773#VideoCharacterSwapOutputFileInfo)
+* [VideoFaceSwap](https://cloud.tencent.com/document/api/266/31773#VideoFaceSwap)
+* [VideoFaceSwapInput](https://cloud.tencent.com/document/api/266/31773#VideoFaceSwapInput)
+* [VideoFaceSwapOutput](https://cloud.tencent.com/document/api/266/31773#VideoFaceSwapOutput)
+* [VideoFaceSwapOutputConfig](https://cloud.tencent.com/document/api/266/31773#VideoFaceSwapOutputConfig)
+* [VideoFaceSwapOutputFileInfo](https://cloud.tencent.com/document/api/266/31773#VideoFaceSwapOutputFileInfo)
+
 ### 第 302 次发布
 
 发布时间：2026-12-14 02:59:23
@@ -6115,6 +6461,33 @@
 
 
 ## WorkBuddy Enterprise(workbuddyenterprise) 版本：2026-07-09
+
+### 第 14 次发布
+
+发布时间：2026-12-15 03:14:21
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateAgent](https://cloud.tencent.com/document/api/1831/138579)
+
+	* 新增入参：CapabilityIntro
+
+
+新增数据结构：
+
+* [CapabilityBlock](https://cloud.tencent.com/document/api/1831/138580#CapabilityBlock)
+* [CapabilityIntro](https://cloud.tencent.com/document/api/1831/138580#CapabilityIntro)
+
+修改数据结构：
+
+* [SkillItem](https://cloud.tencent.com/document/api/1831/138580#SkillItem)
+
+	* 新增成员：Status, ScanStatus
+
 
 ### 第 13 次发布
 

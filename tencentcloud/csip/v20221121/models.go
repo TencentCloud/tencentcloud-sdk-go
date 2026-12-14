@@ -20,6 +20,17 @@ import (
     "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/json"
 )
 
+type AIAgentAgentInfo struct {
+	// <p>AI Agent 名称，如 OpenClaw、ClaudeCode、Hermes</p>
+	AgentName *string `json:"AgentName,omitnil,omitempty" name:"AgentName"`
+
+	// <p>AI Agent 使用的模型列表</p>
+	AgentModel []*string `json:"AgentModel,omitnil,omitempty" name:"AgentModel"`
+
+	// <p>该 Agent 的发现时间（首次识别时间）</p>
+	IdentityTimeFirst *string `json:"IdentityTimeFirst,omitnil,omitempty" name:"IdentityTimeFirst"`
+}
+
 type AIAgentAsset struct {
 	// <p>ID 标识</p>
 	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
@@ -113,6 +124,90 @@ type AIAgentCredentialLocation struct {
 	DelegateID *int64 `json:"DelegateID,omitnil,omitempty" name:"DelegateID"`
 }
 
+type AIAgentHost struct {
+	// <p>主机 UUID</p>
+	UUID *string `json:"UUID,omitnil,omitempty" name:"UUID"`
+
+	// <p>实例 ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
+
+	// <p>实例名称</p>
+	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
+
+	// <p>该主机上的 AI Agent 列表</p>
+	AgentList []*AIAgentAgentInfo `json:"AgentList,omitnil,omitempty" name:"AgentList"`
+
+	// <p>主机元数据风险列表，主机上任一 Agent 命中即计入</p><p>枚举值：</p><ul><li>AK_TMP：元数据可获取临时密钥</li><li>USER_DATA：元数据可获取用户数据</li></ul>
+	MetadataRiskList []*string `json:"MetadataRiskList,omitnil,omitempty" name:"MetadataRiskList"`
+
+	// <p>首次识别时间</p>
+	IdentityTimeFirst *string `json:"IdentityTimeFirst,omitnil,omitempty" name:"IdentityTimeFirst"`
+
+	// <p>最近识别时间</p>
+	IdentityTimeLast *string `json:"IdentityTimeLast,omitnil,omitempty" name:"IdentityTimeLast"`
+
+	// <p>资产识别方式</p><p>枚举值：</p><ul><li>ASSET：资产识别</li><li>NETWORK：网络识别</li></ul>
+	IdentityMethod *string `json:"IdentityMethod,omitnil,omitempty" name:"IdentityMethod"`
+
+	// <p>该主机的沙箱信息：流量/命令沙箱插件状态与各模块统计</p>
+	SandboxStat *AIAgentHostSandbox `json:"SandboxStat,omitnil,omitempty" name:"SandboxStat"`
+
+	// <p>该主机的技能扫描统计</p>
+	SkillStat *SkillHostStat `json:"SkillStat,omitnil,omitempty" name:"SkillStat"`
+
+	// <p>主机付费版本</p><p>枚举值：</p><ul><li>空（付费版本不可知：云主机信息缺失）</li><li>BASIC：基础版</li><li>PRO：专业版</li><li>ULTIMATE：旗舰版</li><li>CHEAP_PRO：普惠版</li></ul>
+	PayStatus *string `json:"PayStatus,omitnil,omitempty" name:"PayStatus"`
+
+	// <p>主机基础信息，包括机器类型、IP、标签、主机唯一标识和地域</p>
+	MachineInfo *AIAgentMachineInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+}
+
+type AIAgentHostSandbox struct {
+	// <p>流量沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>
+	TrafficPluginInstallStatus *string `json:"TrafficPluginInstallStatus,omitnil,omitempty" name:"TrafficPluginInstallStatus"`
+
+	// <p>流量沙箱插件最近活跃时间</p>
+	TrafficPluginActivityTime *string `json:"TrafficPluginActivityTime,omitnil,omitempty" name:"TrafficPluginActivityTime"`
+
+	// <p>流量沙箱插件细分状态，安装失败时给出具体原因</p><p>枚举值：</p><ul><li>SUCCESS：成功</li><li>NOT_SUPPORT：cgroup/netns/内核不支持</li><li>CONTAINER_NOT_FOUND：容器未找到</li><li>REQUIRE_RESTART：需重启目标进程</li><li>CA_FAILED：CA 证书安装失败</li><li>EBPF_FAILED：eBPF 挂载失败</li><li>IPTABLE_FAILED：iptables 规则安装失败</li><li>REDIRECT_FAILED：重定向器失效</li></ul>
+	TrafficPluginStatus *string `json:"TrafficPluginStatus,omitnil,omitempty" name:"TrafficPluginStatus"`
+
+	// <p>流量沙箱插件状态文案（由细分状态按请求语言生成）</p>
+	TrafficPluginMessage *string `json:"TrafficPluginMessage,omitnil,omitempty" name:"TrafficPluginMessage"`
+
+	// <p>命令沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>
+	CommandPluginInstallStatus *string `json:"CommandPluginInstallStatus,omitnil,omitempty" name:"CommandPluginInstallStatus"`
+
+	// <p>流量沙箱自动 hook 开关，true：开启，false：关闭</p>
+	AutoHookEnable *bool `json:"AutoHookEnable,omitnil,omitempty" name:"AutoHookEnable"`
+
+	// <p>各沙箱模块统计（ACL/DLP/LLM_AUDIT）</p>
+	ModuleStat []*SandboxHostStat `json:"ModuleStat,omitnil,omitempty" name:"ModuleStat"`
+}
+
+type AIAgentMachineInfo struct {
+	// <p>机器所属专区类型</p><p>枚举值：</p><ul><li>CVM：云服务器</li><li>BM：黑石</li><li>ECM：边缘计算</li><li>LH：轻量应用服务器</li><li>EKS-NATIVE：TKE原生节点</li><li>Other：混合云专区</li></ul>
+	MachineType *string `json:"MachineType,omitnil,omitempty" name:"MachineType"`
+
+	// <p>主机 agent 状态</p><p>枚举值：</p><ul><li>在线： ONLINE</li><li>离线： OFFLINE</li><li>未安装： UNINSTALL</li></ul>
+	AgentStatus *string `json:"AgentStatus,omitnil,omitempty" name:"AgentStatus"`
+
+	// <p>公网 IP</p>
+	WanIP *string `json:"WanIP,omitnil,omitempty" name:"WanIP"`
+
+	// <p>内网 IP</p>
+	PrivateIP *string `json:"PrivateIP,omitnil,omitempty" name:"PrivateIP"`
+
+	// <p>资产标签列表，包含标签 ID、键值、中英文名称和颜色</p>
+	TagItems []*MiniTagItem `json:"TagItems,omitnil,omitempty" name:"TagItems"`
+
+	// <p>云主机唯一标识</p>
+	Quuid *string `json:"Quuid,omitnil,omitempty" name:"Quuid"`
+
+	// <p>地域数字 ID</p>
+	RegionId *int64 `json:"RegionId,omitnil,omitempty" name:"RegionId"`
+}
+
 type AIAgentSkillInfo struct {
 	// skill 名称
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
@@ -125,6 +220,14 @@ type AIAgentSkillInfo struct {
 
 	// skill 描述
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+}
+
+type AIAgentStat struct {
+	// <p>AI Agent 名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>该 AgentName 下的主机资产数</p>
+	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
 }
 
 type AIAnalysisSession struct {
@@ -15985,6 +16088,14 @@ type CreatedTaskItem struct {
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 }
 
+type CredStat struct {
+	// <p>未托管的凭据组数（按凭据指纹去重）</p>
+	LocalCount *int64 `json:"LocalCount,omitnil,omitempty" name:"LocalCount"`
+
+	// <p>已托管的凭据组数（按凭据指纹去重）</p>
+	EscrowCount *int64 `json:"EscrowCount,omitnil,omitempty" name:"EscrowCount"`
+}
+
 type CredentialEffectScope struct {
 	// 是否排除模式
 	// 枚举值：
@@ -19819,6 +19930,139 @@ func (r *DescribeAIAgentCredentialLocationListResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeAIAgentCredentialLocationListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIAgentHostListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeAIAgentHostListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选器</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeAIAgentHostListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIAgentHostListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAIAgentHostListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIAgentHostListResponseParams struct {
+	// <p>AI Agent 主机列表</p>
+	HostList []*AIAgentHost `json:"HostList,omitnil,omitempty" name:"HostList"`
+
+	// <p>主机总数</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAIAgentHostListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAIAgentHostListResponseParams `json:"Response"`
+}
+
+func (r *DescribeAIAgentHostListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIAgentHostListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIAgentOverviewRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeAIAgentOverviewRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeAIAgentOverviewRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIAgentOverviewRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAIAgentOverviewRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIAgentOverviewResponseParams struct {
+	// <p>AI Agent 资产统计列表（按主机资产 AgentName 分组）</p>
+	AIAgentStat []*AIAgentStat `json:"AIAgentStat,omitnil,omitempty" name:"AIAgentStat"`
+
+	// <p>沙箱模块统计列表（ACL/DLP/LLM_AUDIT），含规则开启数、主机生效覆盖、未处理告警与今日新增告警</p>
+	SandboxStat []*SandboxStat `json:"SandboxStat,omitnil,omitempty" name:"SandboxStat"`
+
+	// <p>技能扫描统计</p>
+	SkillScanStat *SkillScanStat `json:"SkillScanStat,omitnil,omitempty" name:"SkillScanStat"`
+
+	// <p>资产凭据统计（按凭据指纹去重的凭据组数）</p>
+	CredStat *CredStat `json:"CredStat,omitnil,omitempty" name:"CredStat"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAIAgentOverviewResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAIAgentOverviewResponseParams `json:"Response"`
+}
+
+func (r *DescribeAIAgentOverviewResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIAgentOverviewResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -75992,6 +76236,43 @@ type STSCredentialOutput struct {
 	SecretKey *string `json:"SecretKey,omitnil,omitempty" name:"SecretKey"`
 }
 
+type SandboxHostStat struct {
+	// <p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>该模块规则在本主机的生效状态</p><p>枚举值：</p><ul><li>ON：有已开启规则覆盖该主机</li><li>OFF：无已开启规则覆盖该主机</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>覆盖该主机的主机规则数（未删除，含已关闭）</p>
+	RuleCount *int64 `json:"RuleCount,omitnil,omitempty" name:"RuleCount"`
+
+	// <p>该主机的未处理告警数</p>
+	AlertCount *int64 `json:"AlertCount,omitnil,omitempty" name:"AlertCount"`
+}
+
+type SandboxStat struct {
+	// <p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>已开启规则数</p>
+	RuleEnabledCount *int64 `json:"RuleEnabledCount,omitnil,omitempty" name:"RuleEnabledCount"`
+
+	// <p>规则总数，即未删除的自定义规则数</p>
+	RuleCount *int64 `json:"RuleCount,omitnil,omitempty" name:"RuleCount"`
+
+	// <p>已生效资产数，即至少被该模块一条已开启的主机规则覆盖的主机数</p>
+	AssetEnabledCount *int64 `json:"AssetEnabledCount,omitnil,omitempty" name:"AssetEnabledCount"`
+
+	// <p>资产总数，即 AI Agent 主机数</p>
+	AssetCount *int64 `json:"AssetCount,omitnil,omitempty" name:"AssetCount"`
+
+	// <p>未处理告警数</p>
+	AlertCount *int64 `json:"AlertCount,omitnil,omitempty" name:"AlertCount"`
+
+	// <p>今日新增告警数，按告警首次产生时间统计</p>
+	AlertNewCount *int64 `json:"AlertNewCount,omitnil,omitempty" name:"AlertNewCount"`
+}
+
 // Predefined struct for user
 type ScanBaselineAssetItemListRequestParams struct {
 	// <p>基线策略类型。取值：</p><ul><li>SYSTEM：系统策略（CSIP 内置）</li><li>SELF：用户自定义策略</li></ul>
@@ -77084,6 +77365,11 @@ type SkillCapabilityTag struct {
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
+type SkillHostStat struct {
+	// <p>该主机的技能扫描未处理告警数</p>
+	AlertCount *int64 `json:"AlertCount,omitnil,omitempty" name:"AlertCount"`
+}
+
 type SkillRuleCatalogItem struct {
 	// 融合规则 ID
 	// 参数格式：形如 9xxxx
@@ -77232,6 +77518,17 @@ type SkillScanRuleHit struct {
 
 	// 风险发现描述
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+}
+
+type SkillScanStat struct {
+	// <p>技能扫描未处理告警数</p>
+	AlertCount *int64 `json:"AlertCount,omitnil,omitempty" name:"AlertCount"`
+
+	// <p>今日新增告警数，按告警首次产生时间统计</p>
+	AlertNewCount *int64 `json:"AlertNewCount,omitnil,omitempty" name:"AlertNewCount"`
+
+	// <p>AI Agent 主机总数</p>
+	AssetCount *int64 `json:"AssetCount,omitnil,omitempty" name:"AssetCount"`
 }
 
 type SkillScanTaskItem struct {

@@ -404,6 +404,9 @@ type AirflowGitCredentialInput struct {
 
 	// <p>用户凭证</p>
 	Token *string `json:"Token,omitnil,omitempty" name:"Token"`
+
+	// <p>用户名</p>
+	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 }
 
 type AirflowGitSource struct {
@@ -861,6 +864,20 @@ type CFSVolume struct {
 	SubPath *string `json:"SubPath,omitnil,omitempty" name:"SubPath"`
 }
 
+type CFSVolumeInfo struct {
+	// <p>cfs类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>cfs的id</p>
+	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
+
+	// <p>挂载的子目录</p>
+	SubPath *string `json:"SubPath,omitnil,omitempty" name:"SubPath"`
+
+	// <p>是否禁用cfs</p>
+	Disable *bool `json:"Disable,omitnil,omitempty" name:"Disable"`
+}
+
 type CLBSetting struct {
 	// CLB类型，PUBLIC_IP表示支持公网CLB和INTERNAL_IP表示支持内网CLB字段 
 	CLBType *string `json:"CLBType,omitnil,omitempty" name:"CLBType"`
@@ -1201,6 +1218,21 @@ type ClusterInstancesInfo struct {
 	// <p>元数据信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MetaDBGroupInfo []*CustomMetaDBInfo `json:"MetaDBGroupInfo,omitnil,omitempty" name:"MetaDBGroupInfo"`
+
+	// <p>是否开启实例保护</p>
+	IsTerminateProtection *bool `json:"IsTerminateProtection,omitnil,omitempty" name:"IsTerminateProtection"`
+
+	// <p>CFS挂载信息</p>
+	CFSVolumeList []*CFSVolumeInfo `json:"CFSVolumeList,omitnil,omitempty" name:"CFSVolumeList"`
+
+	// <p>集群是否支持多db场景</p>
+	SupportMultiDB *bool `json:"SupportMultiDB,omitnil,omitempty" name:"SupportMultiDB"`
+
+	// <p>元数据库信息</p>
+	MetaDB *string `json:"MetaDB,omitnil,omitempty" name:"MetaDB"`
+
+	// <p>KDC来源</p>
+	KdcSource *string `json:"KdcSource,omitnil,omitempty" name:"KdcSource"`
 }
 
 type ClusterRelationMeta struct {
@@ -1837,6 +1869,15 @@ type CreateClusterRequestParams struct {
 
 	// <p>自定义metadb数据</p>
 	MetaDBGroupInfo []*CustomMetaDBInfo `json:"MetaDBGroupInfo,omitnil,omitempty" name:"MetaDBGroupInfo"`
+
+	// <p>CFS信息</p>
+	CFSVolumes []*CFSVolume `json:"CFSVolumes,omitnil,omitempty" name:"CFSVolumes"`
+
+	// <p>kdc来源</p>
+	KdcSource *string `json:"KdcSource,omitnil,omitempty" name:"KdcSource"`
+
+	// <p>外部kdc信息</p>
+	ExternalKdcInfo *ExternalKdcInfo `json:"ExternalKdcInfo,omitnil,omitempty" name:"ExternalKdcInfo"`
 }
 
 type CreateClusterRequest struct {
@@ -1931,6 +1972,15 @@ type CreateClusterRequest struct {
 
 	// <p>自定义metadb数据</p>
 	MetaDBGroupInfo []*CustomMetaDBInfo `json:"MetaDBGroupInfo,omitnil,omitempty" name:"MetaDBGroupInfo"`
+
+	// <p>CFS信息</p>
+	CFSVolumes []*CFSVolume `json:"CFSVolumes,omitnil,omitempty" name:"CFSVolumes"`
+
+	// <p>kdc来源</p>
+	KdcSource *string `json:"KdcSource,omitnil,omitempty" name:"KdcSource"`
+
+	// <p>外部kdc信息</p>
+	ExternalKdcInfo *ExternalKdcInfo `json:"ExternalKdcInfo,omitnil,omitempty" name:"ExternalKdcInfo"`
 }
 
 func (r *CreateClusterRequest) ToJsonString() string {
@@ -1975,6 +2025,9 @@ func (r *CreateClusterRequest) FromJsonString(s string) error {
 	delete(f, "WebUiVersion")
 	delete(f, "EnableCbsSysEncryptFlag")
 	delete(f, "MetaDBGroupInfo")
+	delete(f, "CFSVolumes")
+	delete(f, "KdcSource")
+	delete(f, "ExternalKdcInfo")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateClusterRequest has unknown keys!", "")
 	}
@@ -2677,6 +2730,11 @@ type CustomMetaDBInfo struct {
 
 	// <p>CDBId</p>
 	LinkInstanceId *string `json:"LinkInstanceId,omitnil,omitempty" name:"LinkInstanceId"`
+
+
+	//
+	// Deprecated: Clustertype is deprecated.
+	Clustertype *string `json:"Clustertype,omitnil,omitempty" name:"Clustertype"`
 }
 
 type CustomMetaInfo struct {
@@ -6063,6 +6121,9 @@ type DescribeMetaDBInfoResponseParams struct {
 	// <p>自定义db数据</p>
 	MetaDBGroupInfo []*CustomMetaDBInfo `json:"MetaDBGroupInfo,omitnil,omitempty" name:"MetaDBGroupInfo"`
 
+	// <p>TCQA元数据信息</p>
+	TCQASoftwareList []*TCQASoftware `json:"TCQASoftwareList,omitnil,omitempty" name:"TCQASoftwareList"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -8530,6 +8591,57 @@ type ExternalAccess struct {
 	CLBServer *CLBSetting `json:"CLBServer,omitnil,omitempty" name:"CLBServer"`
 }
 
+type ExternalHdfsInfo struct {
+	// <p>是否依赖外部</p>
+	Depend *bool `json:"Depend,omitnil,omitempty" name:"Depend"`
+
+	// <p>namenode服务id</p>
+	NameService *string `json:"NameService,omitnil,omitempty" name:"NameService"`
+
+	// <p>namenode地址</p>
+	NameNodes []*ExternalHdfsNameNode `json:"NameNodes,omitnil,omitempty" name:"NameNodes"`
+}
+
+type ExternalHdfsNameNode struct {
+	// <p>namenode名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>rpc地址</p>
+	RpcAddress *string `json:"RpcAddress,omitnil,omitempty" name:"RpcAddress"`
+
+	// <p>http地址</p>
+	HttpAddress *string `json:"HttpAddress,omitnil,omitempty" name:"HttpAddress"`
+}
+
+type ExternalKdcInfo struct {
+	// <p>realm域名</p>
+	RealmName *string `json:"RealmName,omitnil,omitempty" name:"RealmName"`
+
+	// <p>kdc地址</p>
+	KdcHosts []*string `json:"KdcHosts,omitnil,omitempty" name:"KdcHosts"`
+
+	// <p>凭据模式</p>
+	CredentialMode *string `json:"CredentialMode,omitnil,omitempty" name:"CredentialMode"`
+
+	// <p>KAdmin地址</p>
+	KAdminHosts []*string `json:"KAdminHosts,omitnil,omitempty" name:"KAdminHosts"`
+
+	// <p>KAdmin的principal</p>
+	KAdminPrincipal *string `json:"KAdminPrincipal,omitnil,omitempty" name:"KAdminPrincipal"`
+
+	// <p>KAdmin密码</p>
+	KAdminPassword *string `json:"KAdminPassword,omitnil,omitempty" name:"KAdminPassword"`
+
+	// <p>凭据</p>
+	ServiceCredentials []*ServiceCredential `json:"ServiceCredentials,omitnil,omitempty" name:"ServiceCredentials"`
+
+	// <p>依赖HDFS服务</p>
+	DependServicesHDFS *ExternalHdfsInfo `json:"DependServicesHDFS,omitnil,omitempty" name:"DependServicesHDFS"`
+
+	// <p>依赖zookeeper服务</p>
+	DependServicesZooKeeper *ExternalZkInfo `json:"DependServicesZooKeeper,omitnil,omitempty" name:"DependServicesZooKeeper"`
+}
+
 type ExternalService struct {
 	// 共用组件类型，EMR/CUSTOM
 	ShareType *string `json:"ShareType,omitnil,omitempty" name:"ShareType"`
@@ -8542,6 +8654,14 @@ type ExternalService struct {
 
 	// 自定义参数集合
 	CustomServiceDefineList []*CustomServiceDefine `json:"CustomServiceDefineList,omitnil,omitempty" name:"CustomServiceDefineList"`
+}
+
+type ExternalZkInfo struct {
+	// <p>是否依赖外部</p>
+	Depend *bool `json:"Depend,omitnil,omitempty" name:"Depend"`
+
+	// <p>主机ip端口</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
 }
 
 type FairGlobalConfig struct {
@@ -8559,10 +8679,10 @@ type Filter struct {
 }
 
 type Filters struct {
-	// 字段名称
+	// <p>字段名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 过滤字段值
+	// <p>过滤字段值</p>
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
@@ -8586,11 +8706,14 @@ type FlowParam struct {
 }
 
 type FlowParamsDesc struct {
-	// 参数key
+	// <p>参数key</p>
 	PKey *string `json:"PKey,omitnil,omitempty" name:"PKey"`
 
-	// 参数value
+	// <p>参数value</p>
 	PValue *string `json:"PValue,omitnil,omitempty" name:"PValue"`
+
+	// <p>提示信息</p>
+	Tips *string `json:"Tips,omitnil,omitempty" name:"Tips"`
 }
 
 type GooseFSVolume struct {
@@ -8821,6 +8944,9 @@ type ImageInfoV2 struct {
 
 	// <p>镜像拉取策略</p>
 	ImagePullPolicy *string `json:"ImagePullPolicy,omitnil,omitempty" name:"ImagePullPolicy"`
+
+	// <p>用户名</p>
+	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 }
 
 type ImagePullSecret struct {
@@ -9085,6 +9211,12 @@ type InquiryPriceCreateInstanceRequestParams struct {
 
 	// <p>自定义db数据</p>
 	MetaDBGroupInfo []*CustomMetaDBInfo `json:"MetaDBGroupInfo,omitnil,omitempty" name:"MetaDBGroupInfo"`
+
+	// <p>kdc来源</p>
+	KdcSource *string `json:"KdcSource,omitnil,omitempty" name:"KdcSource"`
+
+	// <p>外部kdc信息</p>
+	ExternalKdcInfo *ExternalKdcInfo `json:"ExternalKdcInfo,omitnil,omitempty" name:"ExternalKdcInfo"`
 }
 
 type InquiryPriceCreateInstanceRequest struct {
@@ -9149,6 +9281,12 @@ type InquiryPriceCreateInstanceRequest struct {
 
 	// <p>自定义db数据</p>
 	MetaDBGroupInfo []*CustomMetaDBInfo `json:"MetaDBGroupInfo,omitnil,omitempty" name:"MetaDBGroupInfo"`
+
+	// <p>kdc来源</p>
+	KdcSource *string `json:"KdcSource,omitnil,omitempty" name:"KdcSource"`
+
+	// <p>外部kdc信息</p>
+	ExternalKdcInfo *ExternalKdcInfo `json:"ExternalKdcInfo,omitnil,omitempty" name:"ExternalKdcInfo"`
 }
 
 func (r *InquiryPriceCreateInstanceRequest) ToJsonString() string {
@@ -9183,6 +9321,8 @@ func (r *InquiryPriceCreateInstanceRequest) FromJsonString(s string) error {
 	delete(f, "DefaultMetaVersion")
 	delete(f, "NeedCdbAudit")
 	delete(f, "MetaDBGroupInfo")
+	delete(f, "KdcSource")
+	delete(f, "ExternalKdcInfo")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "InquiryPriceCreateInstanceRequest has unknown keys!", "")
 	}
@@ -11503,6 +11643,9 @@ type ModifySLInstanceRequestParams struct {
 
 	// <p>存储空间大小，需要是100的倍数，且不允许比当前存储空间小（只允许扩容）</p><p>单位：GB</p>
 	DiskSize *int64 `json:"DiskSize,omitnil,omitempty" name:"DiskSize"`
+
+	// <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 }
 
 type ModifySLInstanceRequest struct {
@@ -11522,6 +11665,9 @@ type ModifySLInstanceRequest struct {
 
 	// <p>存储空间大小，需要是100的倍数，且不允许比当前存储空间小（只允许扩容）</p><p>单位：GB</p>
 	DiskSize *int64 `json:"DiskSize,omitnil,omitempty" name:"DiskSize"`
+
+	// <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
+	NodeType *string `json:"NodeType,omitnil,omitempty" name:"NodeType"`
 }
 
 func (r *ModifySLInstanceRequest) ToJsonString() string {
@@ -11541,6 +11687,7 @@ func (r *ModifySLInstanceRequest) FromJsonString(s string) error {
 	delete(f, "NodeNum")
 	delete(f, "ClientToken")
 	delete(f, "DiskSize")
+	delete(f, "NodeType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifySLInstanceRequest has unknown keys!", "")
 	}
@@ -12381,6 +12528,9 @@ type NodeHardwareInfo struct {
 
 	// <p>是否已安装EMR Agent</p>
 	AgentInstalled *bool `json:"AgentInstalled,omitnil,omitempty" name:"AgentInstalled"`
+
+	// <p>弹性伸缩组名称</p>
+	AutoScaleGroupName *string `json:"AutoScaleGroupName,omitnil,omitempty" name:"AutoScaleGroupName"`
 }
 
 type NodeMark struct {
@@ -13272,44 +13422,50 @@ type PodVolume struct {
 }
 
 type PreExecuteFileSetting struct {
-	// 脚本在COS上路径
+	// <p>脚本在COS上路径</p>
 	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
 
-	// 执行脚本参数
+	// <p>执行脚本参数</p>
 	Args *string `json:"Args,omitnil,omitempty" name:"Args"`
 
-	// COS的Bucket名称
+	// <p>COS的Bucket名称</p>
 	Bucket *string `json:"Bucket,omitnil,omitempty" name:"Bucket"`
 
-	// COS的Region名称
+	// <p>COS的Region名称</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// COS的Domain数据
+	// <p>COS的Domain数据</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 执行顺序
+	// <p>执行顺序</p>
 	RunOrder *int64 `json:"RunOrder,omitnil,omitempty" name:"RunOrder"`
 
-	// resourceAfter 或 clusterAfter
+	// <p>resourceAfter（资源申请完成、主机初始化完成后）、clusterBefore（软件安装完成后、集群启动前）、clusterAfter（集群启动完成后）、serviceBefore（节点销毁（缩容）流程中）</p>
 	WhenRun *string `json:"WhenRun,omitnil,omitempty" name:"WhenRun"`
 
-	// 脚本文件名
+	// <p>脚本文件名</p>
 	CosFileName *string `json:"CosFileName,omitnil,omitempty" name:"CosFileName"`
 
-	// 脚本的cos地址
+	// <p>脚本的cos地址</p>
 	CosFileURI *string `json:"CosFileURI,omitnil,omitempty" name:"CosFileURI"`
 
-	// cos的SecretId
+	// <p>cos的SecretId</p>
 	CosSecretId *string `json:"CosSecretId,omitnil,omitempty" name:"CosSecretId"`
 
-	// Cos的SecretKey
+	// <p>Cos的SecretKey</p>
 	CosSecretKey *string `json:"CosSecretKey,omitnil,omitempty" name:"CosSecretKey"`
 
-	// cos的appid
+	// <p>cos的appid</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>节点类型</p>
+	NodeTypes []*string `json:"NodeTypes,omitnil,omitempty" name:"NodeTypes"`
+
+	// <p>脚本执行规则</p>
+	FailurePolicy *string `json:"FailurePolicy,omitnil,omitempty" name:"FailurePolicy"`
 }
 
 type PreExecuteFileSettings struct {
@@ -14770,6 +14926,23 @@ type ServiceBasicRestartInfo struct {
 	ComponentInfoList []*ComponentBasicRestartInfo `json:"ComponentInfoList,omitnil,omitempty" name:"ComponentInfoList"`
 }
 
+type ServiceCredential struct {
+	// <p>服务</p>
+	Service *string `json:"Service,omitnil,omitempty" name:"Service"`
+
+	// <p>principal名称</p>
+	Principal *string `json:"Principal,omitnil,omitempty" name:"Principal"`
+
+	// <p>keytab的下载地址</p>
+	KeyTabUrl *string `json:"KeyTabUrl,omitnil,omitempty" name:"KeyTabUrl"`
+
+	// <p>下载文件的md5</p>
+	KeyTabMd5 *string `json:"KeyTabMd5,omitnil,omitempty" name:"KeyTabMd5"`
+
+	// <p>服务的principal</p>
+	HttpPrincipal *string `json:"HttpPrincipal,omitnil,omitempty" name:"HttpPrincipal"`
+}
+
 type ServiceDeploy struct {
 	// <p>组件名称</p>
 	SoftwareName *string `json:"SoftwareName,omitnil,omitempty" name:"SoftwareName"`
@@ -15075,55 +15248,61 @@ type SparkQuery struct {
 }
 
 type StageInfoDetail struct {
-	// 步骤
+	// <p>步骤</p>
 	Stage *string `json:"Stage,omitnil,omitempty" name:"Stage"`
 
-	// 步骤名
+	// <p>步骤名</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 是否展示
+	// <p>是否展示</p>
 	IsShow *bool `json:"IsShow,omitnil,omitempty" name:"IsShow"`
 
-	// 是否子流程
+	// <p>是否子流程</p>
 	IsSubFlow *bool `json:"IsSubFlow,omitnil,omitempty" name:"IsSubFlow"`
 
-	// 子流程标签
+	// <p>子流程标签</p>
 	SubFlowFlag *string `json:"SubFlowFlag,omitnil,omitempty" name:"SubFlowFlag"`
 
-	// 步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败
+	// <p>步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 步骤运行状态描述
+	// <p>步骤运行状态描述</p>
 	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
 
-	// 运行进度
+	// <p>运行进度</p>
 	Progress *float64 `json:"Progress,omitnil,omitempty" name:"Progress"`
 
-	// 开始时间
+	// <p>结束时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Starttime *string `json:"Starttime,omitnil,omitempty" name:"Starttime"`
 
-	// 结束时间
+	// <p>开始时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Endtime *string `json:"Endtime,omitnil,omitempty" name:"Endtime"`
 
-	// 是否有详情信息
+	// <p>是否有详情信息</p>
 	HadWoodDetail *bool `json:"HadWoodDetail,omitnil,omitempty" name:"HadWoodDetail"`
 
-	// Wood子流程Id
+	// <p>Wood子流程Id</p>
 	WoodJobId *uint64 `json:"WoodJobId,omitnil,omitempty" name:"WoodJobId"`
 
-	// 多语言版本Key
+	// <p>多语言版本Key</p>
 	LanguageKey *string `json:"LanguageKey,omitnil,omitempty" name:"LanguageKey"`
 
-	// 如果stage失败，失败原因
+	// <p>如果stage失败，失败原因</p>
 	FailedReason *string `json:"FailedReason,omitnil,omitempty" name:"FailedReason"`
 
-	// 步骤耗时
+	// <p>步骤耗时</p>
 	TimeConsuming *string `json:"TimeConsuming,omitnil,omitempty" name:"TimeConsuming"`
 
-	// id，前端用
+	// <p>id，前端用</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>开始时间</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>结束时间</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 }
 
 type StarRocksQueryInfo struct {
@@ -15425,6 +15604,20 @@ func (r *SyncPodStateResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *SyncPodStateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type TCQASoftware struct {
+	// <p>软件名称</p>
+	SoftName *string `json:"SoftName,omitnil,omitempty" name:"SoftName"`
+
+	// <p>加速空间ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>加速空间名称</p>
+	SpaceName *string `json:"SpaceName,omitnil,omitempty" name:"SpaceName"`
+
+	// <p>容量大小</p>
+	Capacity *int64 `json:"Capacity,omitnil,omitempty" name:"Capacity"`
 }
 
 type TableSchemaItem struct {
@@ -16088,20 +16281,26 @@ type UserAndGroup struct {
 }
 
 type UserInfoForUserManager struct {
-	// 用户名
+	// <p>用户名</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// 用户所属的组
+	// <p>用户所属的组</p>
 	UserGroup *string `json:"UserGroup,omitnil,omitempty" name:"UserGroup"`
 
-	// 密码
+	// <p>密码</p>
 	PassWord *string `json:"PassWord,omitnil,omitempty" name:"PassWord"`
 
-	// 备注
+	// <p>备注</p>
 	ReMark *string `json:"ReMark,omitnil,omitempty" name:"ReMark"`
 
-	// 用户副组
+	// <p>用户副组</p>
 	Groups []*string `json:"Groups,omitnil,omitempty" name:"Groups"`
+
+	// <p>密码</p>
+	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 }
 
 type UserManagerFilter struct {

@@ -10618,252 +10618,258 @@ type DataEngineImageVersion struct {
 }
 
 type DataEngineInfo struct {
-	// DataEngine名称
+	// <p>DataEngine名称</p>
 	DataEngineName *string `json:"DataEngineName,omitnil,omitempty" name:"DataEngineName"`
 
-	// 引擎类型 spark/presto
+	// <p>引擎类型 spark/presto</p>
 	EngineType *string `json:"EngineType,omitnil,omitempty" name:"EngineType"`
 
-	// 集群资源类型 spark_private/presto_private/presto_cu/spark_cu
+	// <p>集群资源类型 spark_private/presto_private/presto_cu/spark_cu</p>
 	ClusterType *string `json:"ClusterType,omitnil,omitempty" name:"ClusterType"`
 
-	// 引用ID
+	// <p>引用ID</p>
 	QuotaId *string `json:"QuotaId,omitnil,omitempty" name:"QuotaId"`
 
-	// 数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中
+	// <p>数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中</p>
 	State *int64 `json:"State,omitnil,omitempty" name:"State"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreateTime *int64 `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 更新时间
+	// <p>更新时间</p>
 	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 集群规格
+	// <p>集群规格</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Size *int64 `json:"Size,omitnil,omitempty" name:"Size"`
 
-	// 计费模式 0共享模式 1按量计费 2包年包月
+	// <p>计费模式 0共享模式 1按量计费 2包年包月</p>
 	Mode *int64 `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// 最小集群数
+	// <p>最小集群数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MinClusters *int64 `json:"MinClusters,omitnil,omitempty" name:"MinClusters"`
 
-	// 最大集群数
+	// <p>最大集群数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MaxClusters *int64 `json:"MaxClusters,omitnil,omitempty" name:"MaxClusters"`
 
-	// 是否自动恢复
+	// <p>是否自动恢复</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AutoResume *bool `json:"AutoResume,omitnil,omitempty" name:"AutoResume"`
 
-	// 自动恢复时间
+	// <p>自动恢复时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SpendAfter *int64 `json:"SpendAfter,omitnil,omitempty" name:"SpendAfter"`
 
-	// 集群网段
+	// <p>集群网段</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CidrBlock *string `json:"CidrBlock,omitnil,omitempty" name:"CidrBlock"`
 
-	// 是否为默认引擎
+	// <p>是否为默认引擎</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DefaultDataEngine *bool `json:"DefaultDataEngine,omitnil,omitempty" name:"DefaultDataEngine"`
 
-	// 返回信息
+	// <p>返回信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
-	// 引擎id
+	// <p>引擎id</p>
 	DataEngineId *string `json:"DataEngineId,omitnil,omitempty" name:"DataEngineId"`
 
-	// 操作者
+	// <p>操作者</p>
 	SubAccountUin *string `json:"SubAccountUin,omitnil,omitempty" name:"SubAccountUin"`
 
-	// 到期时间
+	// <p>到期时间</p>
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
-	// 隔离时间
+	// <p>隔离时间</p>
 	IsolatedTime *string `json:"IsolatedTime,omitnil,omitempty" name:"IsolatedTime"`
 
-	// 冲正时间
+	// <p>冲正时间</p>
 	ReversalTime *string `json:"ReversalTime,omitnil,omitempty" name:"ReversalTime"`
 
-	// 用户名称
+	// <p>用户名称</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	UserAlias *string `json:"UserAlias,omitnil,omitempty" name:"UserAlias"`
 
-	// 标签对集合
+	// <p>标签对集合</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TagList []*TagInfo `json:"TagList,omitnil,omitempty" name:"TagList"`
 
-	// 引擎拥有的权限
+	// <p>引擎拥有的权限</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Permissions []*string `json:"Permissions,omitnil,omitempty" name:"Permissions"`
 
-	// 是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起
+	// <p>是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AutoSuspend *bool `json:"AutoSuspend,omitnil,omitempty" name:"AutoSuspend"`
 
-	// 定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）
+	// <p>定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CrontabResumeSuspend *int64 `json:"CrontabResumeSuspend,omitnil,omitempty" name:"CrontabResumeSuspend"`
 
-	// 定时启停策略，复杂类型：包含启停时间、挂起集群策略
+	// <p>定时启停策略，复杂类型：包含启停时间、挂起集群策略</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CrontabResumeSuspendStrategy *CrontabResumeSuspendStrategy `json:"CrontabResumeSuspendStrategy,omitnil,omitempty" name:"CrontabResumeSuspendStrategy"`
 
-	// 引擎执行任务类型，有效值：SQL/BATCH
+	// <p>引擎执行任务类型，有效值：SQL/BATCH</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EngineExecType *string `json:"EngineExecType,omitnil,omitempty" name:"EngineExecType"`
 
-	// 自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费
+	// <p>自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	RenewFlag *int64 `json:"RenewFlag,omitnil,omitempty" name:"RenewFlag"`
 
-	// 集群自动挂起时间
+	// <p>集群自动挂起时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AutoSuspendTime *int64 `json:"AutoSuspendTime,omitnil,omitempty" name:"AutoSuspendTime"`
 
-	// 网络连接配置
+	// <p>网络连接配置</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	NetworkConnectionSet []*NetworkConnection `json:"NetworkConnectionSet,omitnil,omitempty" name:"NetworkConnectionSet"`
 
-	// ui的跳转地址
+	// <p>ui的跳转地址</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	UiURL *string `json:"UiURL,omitnil,omitempty" name:"UiURL"`
 
-	// 引擎的资源类型
+	// <p>引擎的资源类型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// 集群镜像版本ID
+	// <p>集群镜像版本ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ImageVersionId *string `json:"ImageVersionId,omitnil,omitempty" name:"ImageVersionId"`
 
-	// 集群镜像小版本ID
+	// <p>集群镜像小版本ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ChildImageVersionId *string `json:"ChildImageVersionId,omitnil,omitempty" name:"ChildImageVersionId"`
 
-	// 集群镜像版本名字
+	// <p>集群镜像版本名字</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ImageVersionName *string `json:"ImageVersionName,omitnil,omitempty" name:"ImageVersionName"`
 
-	// 是否开启备集群
+	// <p>是否开启备集群</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	StartStandbyCluster *bool `json:"StartStandbyCluster,omitnil,omitempty" name:"StartStandbyCluster"`
 
-	// spark jar 包年包月集群是否开启弹性
+	// <p>spark jar 包年包月集群是否开启弹性</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ElasticSwitch *bool `json:"ElasticSwitch,omitnil,omitempty" name:"ElasticSwitch"`
 
-	// spark jar 包年包月集群弹性上限
+	// <p>spark jar 包年包月集群弹性上限</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ElasticLimit *int64 `json:"ElasticLimit,omitnil,omitempty" name:"ElasticLimit"`
 
-	// 是否为默认引擎
+	// <p>是否为默认引擎</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DefaultHouse *bool `json:"DefaultHouse,omitnil,omitempty" name:"DefaultHouse"`
 
-	// 单个集群任务最大并发数
+	// <p>单个集群任务最大并发数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MaxConcurrency *int64 `json:"MaxConcurrency,omitnil,omitempty" name:"MaxConcurrency"`
 
-	// 任务排队上限时间
+	// <p>任务排队上限时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TolerableQueueTime *int64 `json:"TolerableQueueTime,omitnil,omitempty" name:"TolerableQueueTime"`
 
-	// 用户appid
+	// <p>用户appid</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	UserAppId *int64 `json:"UserAppId,omitnil,omitempty" name:"UserAppId"`
 
-	// 用户uin
+	// <p>用户uin</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	UserUin *string `json:"UserUin,omitnil,omitempty" name:"UserUin"`
 
-	// SessionResourceTemplate
+	// <p>SessionResourceTemplate</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SessionResourceTemplate *SessionResourceTemplate `json:"SessionResourceTemplate,omitnil,omitempty" name:"SessionResourceTemplate"`
 
-	// 自动授权开关
+	// <p>自动授权开关</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AutoAuthorization *bool `json:"AutoAuthorization,omitnil,omitempty" name:"AutoAuthorization"`
 
-	// 引擎版本，支持Native/SuperSQL
+	// <p>引擎版本，支持Native/SuperSQL</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EngineGeneration *string `json:"EngineGeneration,omitnil,omitempty" name:"EngineGeneration"`
 
-	// 引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi
+	// <p>引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EngineTypeDetail *string `json:"EngineTypeDetail,omitnil,omitempty" name:"EngineTypeDetail"`
 
-	// 引擎网络ID
+	// <p>引擎网络ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EngineNetworkId *string `json:"EngineNetworkId,omitnil,omitempty" name:"EngineNetworkId"`
 
-	// 标准引擎关联的资源组个数
+	// <p>标准引擎关联的资源组个数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EngineResourceGroupCount *int64 `json:"EngineResourceGroupCount,omitnil,omitempty" name:"EngineResourceGroupCount"`
 
-	// 引擎当前使用量（Cu）
+	// <p>引擎当前使用量（Cu）</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EngineResourceUsedCU *int64 `json:"EngineResourceUsedCU,omitnil,omitempty" name:"EngineResourceUsedCU"`
 
-	// 引擎的访问信息
+	// <p>引擎的访问信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AccessInfos []*AccessInfo `json:"AccessInfos,omitnil,omitempty" name:"AccessInfos"`
 
-	// 引擎所在网络名称
+	// <p>引擎所在网络名称</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EngineNetworkName *string `json:"EngineNetworkName,omitnil,omitempty" name:"EngineNetworkName"`
 
-	// 是否使用预留池
+	// <p>是否使用预留池</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IsPoolMode *string `json:"IsPoolMode,omitnil,omitempty" name:"IsPoolMode"`
 
-	// 是否支持AI，false: 不支持；true：支持
+	// <p>是否支持AI，false: 不支持；true：支持</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IsSupportAI *bool `json:"IsSupportAI,omitnil,omitempty" name:"IsSupportAI"`
 
-	// 网关id
+	// <p>网关id</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
 
-	// 网关状态
+	// <p>网关状态</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	GatewayState *int64 `json:"GatewayState,omitnil,omitempty" name:"GatewayState"`
 
-	// 是否能执行AI任务
+	// <p>是否能执行AI任务</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IsAIGateway *bool `json:"IsAIGateway,omitnil,omitempty" name:"IsAIGateway"`
 
-	// 1:AI引擎，0:非AI引擎
+	// <p>1:AI引擎，0:非AI引擎</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IsAIEngine *int64 `json:"IsAIEngine,omitnil,omitempty" name:"IsAIEngine"`
 
-	// 引擎资源弹性伸缩策略
+	// <p>引擎资源弹性伸缩策略</p>
 	ScheduleElasticityConf *ScheduleElasticityConf `json:"ScheduleElasticityConf,omitnil,omitempty" name:"ScheduleElasticityConf"`
 
-	// GPU 信息
+	// <p>GPU 信息</p>
 	GPUInfo *GPUInfo `json:"GPUInfo,omitnil,omitempty" name:"GPUInfo"`
 
-	// GPU 使用量
+	// <p>GPU 使用量</p>
 	EngineResourceUsedGPU *int64 `json:"EngineResourceUsedGPU,omitnil,omitempty" name:"EngineResourceUsedGPU"`
 
-	// GPU 总规格
+	// <p>GPU 总规格</p>
 	GPUTotalSize *int64 `json:"GPUTotalSize,omitnil,omitempty" name:"GPUTotalSize"`
 
-	// GPU 机型
+	// <p>GPU 机型</p>
 	InstanceModel *string `json:"InstanceModel,omitnil,omitempty" name:"InstanceModel"`
 
-	// 节点数量
+	// <p>节点数量</p>
 	NodeNum *int64 `json:"NodeNum,omitnil,omitempty" name:"NodeNum"`
 
-	// 引擎规格，包含负载弹性或分时弹性
+	// <p>引擎规格，包含负载弹性或分时弹性</p>
 	SizeWithElastic *uint64 `json:"SizeWithElastic,omitnil,omitempty" name:"SizeWithElastic"`
 
-	// 最大弹性值，包含负载弹性或分时弹性
+	// <p>最大弹性值，包含负载弹性或分时弹性</p>
 	MaxElasticSize *uint64 `json:"MaxElasticSize,omitnil,omitempty" name:"MaxElasticSize"`
+
+	// <p>当前查询身份及地域的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+	EngineTenantType *int64 `json:"EngineTenantType,omitnil,omitempty" name:"EngineTenantType"`
+
+	// <p>是否支持多租</p>
+	SupportTccMultiTenant *bool `json:"SupportTccMultiTenant,omitnil,omitempty" name:"SupportTccMultiTenant"`
 }
 
 type DataEngineScaleInfo struct {
@@ -11170,65 +11176,71 @@ type DatasourceConnectionConfig struct {
 }
 
 type DatasourceConnectionInfo struct {
-	// 数据源数字Id
+	// <p>数据源数字Id</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 数据源字符串Id
+	// <p>数据源字符串Id</p>
 	DatasourceConnectionId *string `json:"DatasourceConnectionId,omitnil,omitempty" name:"DatasourceConnectionId"`
 
-	// 数据源名称
+	// <p>数据源名称</p>
 	DatasourceConnectionName *string `json:"DatasourceConnectionName,omitnil,omitempty" name:"DatasourceConnectionName"`
 
-	// 数据源描述
+	// <p>数据源描述</p>
 	DatasourceConnectionDesc *string `json:"DatasourceConnectionDesc,omitnil,omitempty" name:"DatasourceConnectionDesc"`
 
-	// 数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs
+	// <p>数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs</p>
 	DatasourceConnectionType *string `json:"DatasourceConnectionType,omitnil,omitempty" name:"DatasourceConnectionType"`
 
-	// 数据源属性
+	// <p>数据源属性</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DatasourceConnectionConfig *DatasourceConnectionConfig `json:"DatasourceConnectionConfig,omitnil,omitempty" name:"DatasourceConnectionConfig"`
 
-	// 数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）
+	// <p>数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）</p>
 	State *int64 `json:"State,omitnil,omitempty" name:"State"`
 
-	// 地域
+	// <p>地域</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// 用户AppId
+	// <p>用户AppId</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// 数据源创建时间
+	// <p>数据源创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 数据源最近一次更新时间
+	// <p>数据源最近一次更新时间</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 数据源同步失败原因
+	// <p>数据源同步失败原因</p>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
-	// 数据源绑定的计算引擎信息
+	// <p>数据源绑定的计算引擎信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DataEngines []*DataEngineInfo `json:"DataEngines,omitnil,omitempty" name:"DataEngines"`
 
-	// 创建人
+	// <p>创建人</p>
 	UserAlias *string `json:"UserAlias,omitnil,omitempty" name:"UserAlias"`
 
-	// 网络配置列表
+	// <p>网络配置列表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	NetworkConnectionSet []*NetworkConnection `json:"NetworkConnectionSet,omitnil,omitempty" name:"NetworkConnectionSet"`
 
-	// 连通性状态：0（未测试，默认）、1（正常）、2（失败）
+	// <p>连通性状态：0（未测试，默认）、1（正常）、2（失败）</p>
 	ConnectivityState *uint64 `json:"ConnectivityState,omitnil,omitempty" name:"ConnectivityState"`
 
-	// 连通性测试提示信息
+	// <p>连通性测试提示信息</p>
 	ConnectivityTips *string `json:"ConnectivityTips,omitnil,omitempty" name:"ConnectivityTips"`
 
-	// 自定义参数
+	// <p>自定义参数</p>
 	CustomConfig []*CustomConfig `json:"CustomConfig,omitnil,omitempty" name:"CustomConfig"`
 
-	// 是否允许回退
+	// <p>是否允许回退</p>
 	AllowRollback *bool `json:"AllowRollback,omitnil,omitempty" name:"AllowRollback"`
+
+	// <p>当前 Catalog 场景的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+	CatalogTenantType *int64 `json:"CatalogTenantType,omitnil,omitempty" name:"CatalogTenantType"`
+
+	// <p>是否支持多租</p>
+	SupportTccMultiTenant *bool `json:"SupportTccMultiTenant,omitnil,omitempty" name:"SupportTccMultiTenant"`
 }
 
 type DatasourceConnectionLocation struct {

@@ -11611,6 +11611,106 @@ func (c *Client) DescribeAIAgentCredentialLocationListWithContext(ctx context.Co
     return
 }
 
+func NewDescribeAIAgentHostListRequest() (request *DescribeAIAgentHostListRequest) {
+    request = &DescribeAIAgentHostListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeAIAgentHostList")
+    
+    
+    return
+}
+
+func NewDescribeAIAgentHostListResponse() (response *DescribeAIAgentHostListResponse) {
+    response = &DescribeAIAgentHostListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAIAgentHostList
+// 获取 AI Agent 主机列表，含主机标识、主机基础信息（机器类型、公网/内网 IP、标签、云主机唯一标识和地域）、主机上的 Agent 列表（名称/模型）、元数据风险、识别时间与识别方式、沙箱信息（插件状态、各模块规则生效状态/规则数/未处理告警数）、技能扫描未处理告警数与付费版本。筛选支持：InstanceID/InstanceId（精确）、InstanceName（模糊，按资产名搜索）、AgentName（精确，多值 OR）、Quuid（云主机唯一标识，多值 OR）、MachineType（机器类型，多值 OR）、Region（地域，精确）、TagList（资产标签名，多值 OR；出参为 TagItems 结构化标签列表）、PayStatus（付费版本，多值 OR，可选值与出参枚举一致：BASIC/PRO/ULTIMATE/CHEAP_PRO）；多维筛选之间为 AND
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeAIAgentHostList(request *DescribeAIAgentHostListRequest) (response *DescribeAIAgentHostListResponse, err error) {
+    return c.DescribeAIAgentHostListWithContext(context.Background(), request)
+}
+
+// DescribeAIAgentHostList
+// 获取 AI Agent 主机列表，含主机标识、主机基础信息（机器类型、公网/内网 IP、标签、云主机唯一标识和地域）、主机上的 Agent 列表（名称/模型）、元数据风险、识别时间与识别方式、沙箱信息（插件状态、各模块规则生效状态/规则数/未处理告警数）、技能扫描未处理告警数与付费版本。筛选支持：InstanceID/InstanceId（精确）、InstanceName（模糊，按资产名搜索）、AgentName（精确，多值 OR）、Quuid（云主机唯一标识，多值 OR）、MachineType（机器类型，多值 OR）、Region（地域，精确）、TagList（资产标签名，多值 OR；出参为 TagItems 结构化标签列表）、PayStatus（付费版本，多值 OR，可选值与出参枚举一致：BASIC/PRO/ULTIMATE/CHEAP_PRO）；多维筛选之间为 AND
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeAIAgentHostListWithContext(ctx context.Context, request *DescribeAIAgentHostListRequest) (response *DescribeAIAgentHostListResponse, err error) {
+    if request == nil {
+        request = NewDescribeAIAgentHostListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeAIAgentHostList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAIAgentHostList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAIAgentHostListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAIAgentOverviewRequest() (request *DescribeAIAgentOverviewRequest) {
+    request = &DescribeAIAgentOverviewRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeAIAgentOverview")
+    
+    
+    return
+}
+
+func NewDescribeAIAgentOverviewResponse() (response *DescribeAIAgentOverviewResponse) {
+    response = &DescribeAIAgentOverviewResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAIAgentOverview
+// 获取 AI Agent 概览统计数据，含 AI Agent 资产统计、沙箱模块规则开启/生效覆盖与告警统计、技能扫描告警统计、资产凭据统计
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeAIAgentOverview(request *DescribeAIAgentOverviewRequest) (response *DescribeAIAgentOverviewResponse, err error) {
+    return c.DescribeAIAgentOverviewWithContext(context.Background(), request)
+}
+
+// DescribeAIAgentOverview
+// 获取 AI Agent 概览统计数据，含 AI Agent 资产统计、沙箱模块规则开启/生效覆盖与告警统计、技能扫描告警统计、资产凭据统计
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeAIAgentOverviewWithContext(ctx context.Context, request *DescribeAIAgentOverviewRequest) (response *DescribeAIAgentOverviewResponse, err error) {
+    if request == nil {
+        request = NewDescribeAIAgentOverviewRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeAIAgentOverview")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAIAgentOverview require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAIAgentOverviewResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeAIAgentSkillListRequest() (request *DescribeAIAgentSkillListRequest) {
     request = &DescribeAIAgentSkillListRequest{
         BaseRequest: &tchttp.BaseRequest{},

@@ -650,6 +650,14 @@ type ApiKeyListItem struct {
 	UpdateTime *uint64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }
 
+type AppendFieldConfigInfo struct {
+	// <p>系统来源字段，系统自动获取对应值。可选值：uin、region、topic_id、logset_id</p>
+	SourceFields []*string `json:"SourceFields,omitnil,omitempty" name:"SourceFields"`
+
+	// <p>自定义字段键值对。</p><p>入参限制：最多可以创建5个自定义字段键值对；自定义字段名非空、同一任务内不重复、不得与已选来源字段 Key 重复。</p>
+	CustomFields []*CustomField `json:"CustomFields,omitnil,omitempty" name:"CustomFields"`
+}
+
 // Predefined struct for user
 type ApplyConfigToMachineGroupRequestParams struct {
 	// 采集配置ID
@@ -796,6 +804,9 @@ type CLSDeliverTaskInfo struct {
 
 	// <p>更新时间</p><p>单位：秒级时间戳</p>
 	UpdateTime *uint64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>日志附加信息配置</p>
+	AppendFieldConfig *AppendFieldConfigInfo `json:"AppendFieldConfig,omitnil,omitempty" name:"AppendFieldConfig"`
 }
 
 type CallBackInfo struct {
@@ -2644,6 +2655,9 @@ type CreateCLSDeliverTaskRequestParams struct {
 
 	// <p>是否开启投递服务日志。</p><p>枚举值：</p><ul><li>1： 关闭</li><li>2： 开启</li></ul><p>默认值：2</p>
 	HasServicesLog *uint64 `json:"HasServicesLog,omitnil,omitempty" name:"HasServicesLog"`
+
+	// <p>日志附加信息配置</p>
+	AppendFieldConfig *AppendFieldConfigInfo `json:"AppendFieldConfig,omitnil,omitempty" name:"AppendFieldConfig"`
 }
 
 type CreateCLSDeliverTaskRequest struct {
@@ -2666,6 +2680,9 @@ type CreateCLSDeliverTaskRequest struct {
 
 	// <p>是否开启投递服务日志。</p><p>枚举值：</p><ul><li>1： 关闭</li><li>2： 开启</li></ul><p>默认值：2</p>
 	HasServicesLog *uint64 `json:"HasServicesLog,omitnil,omitempty" name:"HasServicesLog"`
+
+	// <p>日志附加信息配置</p>
+	AppendFieldConfig *AppendFieldConfigInfo `json:"AppendFieldConfig,omitnil,omitempty" name:"AppendFieldConfig"`
 }
 
 func (r *CreateCLSDeliverTaskRequest) ToJsonString() string {
@@ -2686,6 +2703,7 @@ func (r *CreateCLSDeliverTaskRequest) FromJsonString(s string) error {
 	delete(f, "DeliverRule")
 	delete(f, "Compliance")
 	delete(f, "HasServicesLog")
+	delete(f, "AppendFieldConfig")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCLSDeliverTaskRequest has unknown keys!", "")
 	}
@@ -7192,6 +7210,14 @@ type CsvInfo struct {
 	NonExistingField *string `json:"NonExistingField,omitnil,omitempty" name:"NonExistingField"`
 }
 
+type CustomField struct {
+	// <p>自定义字段键</p><p>入参限制：不能以“source_”开头；不能为空字符串；长度最多为64</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>自定义字段值</p><p>入参限制：长度最多为128；不能为空字符串</p>
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
 type CustomKmsInfo struct {
 	// <p>KMS支持的地域，详见 腾讯云-密钥管理系统 官方文档</p><p>参数格式：ap-guangzhou</p>
 	KmsRegion *string `json:"KmsRegion,omitnil,omitempty" name:"KmsRegion"`
@@ -10183,8 +10209,14 @@ type DeliverConfig struct {
 }
 
 type DeliverRule struct {
-	// <p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul><p>本次仅支持3新增数据。后续支持： 2自定义时间范围和1历史+新增数据</p>
+	// <p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul>
 	DataScope *uint64 `json:"DataScope,omitnil,omitempty" name:"DataScope"`
+
+	// <p>开始时间</p><p>单位：秒级时间戳</p><p>DataScope为1、2时必填；DataScope为3时不填写</p>
+	StartTime *uint64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间，不填则持续投递</p><p>单位：秒级时间戳</p><p>DataScope为2时必填；DataScope为1、3时不填写</p>
+	EndTime *uint64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 }
 
 type Delta struct {
@@ -19424,6 +19456,9 @@ type ModifyCLSDeliverTaskRequestParams struct {
 
 	// <p>是否开启投递服务日志。</p><p>枚举值：</p><ul><li>1： 关闭</li><li>2： 开启</li></ul>
 	HasServicesLog *uint64 `json:"HasServicesLog,omitnil,omitempty" name:"HasServicesLog"`
+
+	// <p>日志附加信息配置</p>
+	AppendFieldConfig *AppendFieldConfigInfo `json:"AppendFieldConfig,omitnil,omitempty" name:"AppendFieldConfig"`
 }
 
 type ModifyCLSDeliverTaskRequest struct {
@@ -19449,6 +19484,9 @@ type ModifyCLSDeliverTaskRequest struct {
 
 	// <p>是否开启投递服务日志。</p><p>枚举值：</p><ul><li>1： 关闭</li><li>2： 开启</li></ul>
 	HasServicesLog *uint64 `json:"HasServicesLog,omitnil,omitempty" name:"HasServicesLog"`
+
+	// <p>日志附加信息配置</p>
+	AppendFieldConfig *AppendFieldConfigInfo `json:"AppendFieldConfig,omitnil,omitempty" name:"AppendFieldConfig"`
 }
 
 func (r *ModifyCLSDeliverTaskRequest) ToJsonString() string {
@@ -19470,6 +19508,7 @@ func (r *ModifyCLSDeliverTaskRequest) FromJsonString(s string) error {
 	delete(f, "DeliverRule")
 	delete(f, "Enable")
 	delete(f, "HasServicesLog")
+	delete(f, "AppendFieldConfig")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCLSDeliverTaskRequest has unknown keys!", "")
 	}

@@ -3858,103 +3858,105 @@ func (r *CreateGlobalMaintenanceWindowAndExclusionsResponse) FromJsonString(s st
 
 // Predefined struct for user
 type CreateImageCacheRequestParams struct {
-	// 用于制作镜像缓存的容器镜像列表
+	// <p>用于制作镜像缓存的容器镜像列表</p>
 	Images []*string `json:"Images,omitnil,omitempty" name:"Images"`
 
-	// 实例所属子网 ID
+	// <p>实例所属子网 ID</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 实例所属 VPC ID
+	// <p>实例所属 VPC ID</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 镜像缓存名称
+	// <p>镜像缓存名称</p>
 	ImageCacheName *string `json:"ImageCacheName,omitnil,omitempty" name:"ImageCacheName"`
 
-	// 安全组 ID
+	// <p>安全组 ID</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// 镜像仓库凭证数组
+	// <p>镜像仓库凭证数组</p>
 	ImageRegistryCredentials []*ImageRegistryCredential `json:"ImageRegistryCredentials,omitnil,omitempty" name:"ImageRegistryCredentials"`
 
-	// 用来绑定容器实例的已有EIP
+	// <p>用来绑定容器实例的已有EIP</p>
 	ExistedEipId *string `json:"ExistedEipId,omitnil,omitempty" name:"ExistedEipId"`
 
-	// 是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥
+	// <p>是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥</p>
 	AutoCreateEip *bool `json:"AutoCreateEip,omitnil,omitempty" name:"AutoCreateEip"`
 
-	// 自动创建EIP的可选参数。若传此参数，则会自动创建EIP。
-	// 另外此参数和ExistedEipIds互斥
+	// <p>自动创建EIP的可选参数。若传此参数，则会自动创建EIP。<br>另外此参数和ExistedEipIds互斥</p>
 	AutoCreateEipAttribute *EipAttribute `json:"AutoCreateEipAttribute,omitnil,omitempty" name:"AutoCreateEipAttribute"`
 
-	// 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+	// <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
 	ImageCacheSize *uint64 `json:"ImageCacheSize,omitnil,omitempty" name:"ImageCacheSize"`
 
-	// 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+	// <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
 	RetentionDays *uint64 `json:"RetentionDays,omitnil,omitempty" name:"RetentionDays"`
 
-	// 指定拉取镜像仓库的镜像时不校验证书。如["harbor.example.com"]。
+	// <p>指定拉取镜像仓库的镜像时不校验证书。如[&quot;harbor.example.com&quot;]。</p>
 	RegistrySkipVerifyList []*string `json:"RegistrySkipVerifyList,omitnil,omitempty" name:"RegistrySkipVerifyList"`
 
-	// 指定拉取镜像仓库的镜像时使用 HTTP 协议。如["harbor.example.com"]。
+	// <p>指定拉取镜像仓库的镜像时使用 HTTP 协议。如[&quot;harbor.example.com&quot;]。</p>
 	RegistryHttpEndPointList []*string `json:"RegistryHttpEndPointList,omitnil,omitempty" name:"RegistryHttpEndPointList"`
 
-	// 自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：
-	// "nameserver 4.4.4.4\nnameserver 8.8.8.8"
+	// <p>自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：<br>&quot;nameserver 4.4.4.4\nnameserver 8.8.8.8&quot;</p>
 	ResolveConfig *string `json:"ResolveConfig,omitnil,omitempty" name:"ResolveConfig"`
 
-	// 腾讯云标签
+	// <p>腾讯云标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>镜像缓存盘的动态容量区间</p>
+	ImageCacheSizeRange *ImageCacheSizeRange `json:"ImageCacheSizeRange,omitnil,omitempty" name:"ImageCacheSizeRange"`
 }
 
 type CreateImageCacheRequest struct {
 	*tchttp.BaseRequest
 	
-	// 用于制作镜像缓存的容器镜像列表
+	// <p>用于制作镜像缓存的容器镜像列表</p>
 	Images []*string `json:"Images,omitnil,omitempty" name:"Images"`
 
-	// 实例所属子网 ID
+	// <p>实例所属子网 ID</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 实例所属 VPC ID
+	// <p>实例所属 VPC ID</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 镜像缓存名称
+	// <p>镜像缓存名称</p>
 	ImageCacheName *string `json:"ImageCacheName,omitnil,omitempty" name:"ImageCacheName"`
 
-	// 安全组 ID
+	// <p>安全组 ID</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// 镜像仓库凭证数组
+	// <p>镜像仓库凭证数组</p>
 	ImageRegistryCredentials []*ImageRegistryCredential `json:"ImageRegistryCredentials,omitnil,omitempty" name:"ImageRegistryCredentials"`
 
-	// 用来绑定容器实例的已有EIP
+	// <p>用来绑定容器实例的已有EIP</p>
 	ExistedEipId *string `json:"ExistedEipId,omitnil,omitempty" name:"ExistedEipId"`
 
-	// 是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥
+	// <p>是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥</p>
 	AutoCreateEip *bool `json:"AutoCreateEip,omitnil,omitempty" name:"AutoCreateEip"`
 
-	// 自动创建EIP的可选参数。若传此参数，则会自动创建EIP。
-	// 另外此参数和ExistedEipIds互斥
+	// <p>自动创建EIP的可选参数。若传此参数，则会自动创建EIP。<br>另外此参数和ExistedEipIds互斥</p>
 	AutoCreateEipAttribute *EipAttribute `json:"AutoCreateEipAttribute,omitnil,omitempty" name:"AutoCreateEipAttribute"`
 
-	// 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+	// <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
 	ImageCacheSize *uint64 `json:"ImageCacheSize,omitnil,omitempty" name:"ImageCacheSize"`
 
-	// 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+	// <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
 	RetentionDays *uint64 `json:"RetentionDays,omitnil,omitempty" name:"RetentionDays"`
 
-	// 指定拉取镜像仓库的镜像时不校验证书。如["harbor.example.com"]。
+	// <p>指定拉取镜像仓库的镜像时不校验证书。如[&quot;harbor.example.com&quot;]。</p>
 	RegistrySkipVerifyList []*string `json:"RegistrySkipVerifyList,omitnil,omitempty" name:"RegistrySkipVerifyList"`
 
-	// 指定拉取镜像仓库的镜像时使用 HTTP 协议。如["harbor.example.com"]。
+	// <p>指定拉取镜像仓库的镜像时使用 HTTP 协议。如[&quot;harbor.example.com&quot;]。</p>
 	RegistryHttpEndPointList []*string `json:"RegistryHttpEndPointList,omitnil,omitempty" name:"RegistryHttpEndPointList"`
 
-	// 自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：
-	// "nameserver 4.4.4.4\nnameserver 8.8.8.8"
+	// <p>自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：<br>&quot;nameserver 4.4.4.4\nnameserver 8.8.8.8&quot;</p>
 	ResolveConfig *string `json:"ResolveConfig,omitnil,omitempty" name:"ResolveConfig"`
 
-	// 腾讯云标签
+	// <p>腾讯云标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>镜像缓存盘的动态容量区间</p>
+	ImageCacheSizeRange *ImageCacheSizeRange `json:"ImageCacheSizeRange,omitnil,omitempty" name:"ImageCacheSizeRange"`
 }
 
 func (r *CreateImageCacheRequest) ToJsonString() string {
@@ -3984,6 +3986,7 @@ func (r *CreateImageCacheRequest) FromJsonString(s string) error {
 	delete(f, "RegistryHttpEndPointList")
 	delete(f, "ResolveConfig")
 	delete(f, "Tags")
+	delete(f, "ImageCacheSizeRange")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateImageCacheRequest has unknown keys!", "")
 	}
@@ -3992,7 +3995,7 @@ func (r *CreateImageCacheRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateImageCacheResponseParams struct {
-	// 镜像缓存Id
+	// <p>镜像缓存Id</p>
 	ImageCacheId *string `json:"ImageCacheId,omitnil,omitempty" name:"ImageCacheId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -17620,56 +17623,59 @@ type IPAddress struct {
 }
 
 type ImageCache struct {
-	// 镜像缓存Id
+	// <p>镜像缓存Id</p>
 	ImageCacheId *string `json:"ImageCacheId,omitnil,omitempty" name:"ImageCacheId"`
 
-	// 镜像缓存名称
+	// <p>镜像缓存名称</p>
 	ImageCacheName *string `json:"ImageCacheName,omitnil,omitempty" name:"ImageCacheName"`
 
-	// 镜像缓存大小。单位：GiB
+	// <p>镜像缓存大小。单位：GiB</p>
 	ImageCacheSize *uint64 `json:"ImageCacheSize,omitnil,omitempty" name:"ImageCacheSize"`
 
-	// 镜像缓存包含的镜像列表
+	// <p>镜像缓存包含的镜像列表</p>
 	Images []*string `json:"Images,omitnil,omitempty" name:"Images"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreationTime *string `json:"CreationTime,omitnil,omitempty" name:"CreationTime"`
 
-	// 到期时间
+	// <p>到期时间</p>
 	ExpireDateTime *string `json:"ExpireDateTime,omitnil,omitempty" name:"ExpireDateTime"`
 
-	// 镜像缓存事件信息
+	// <p>镜像缓存事件信息</p>
 	Events []*ImageCacheEvent `json:"Events,omitnil,omitempty" name:"Events"`
 
-	// 最新一次匹配到镜像缓存的时间
+	// <p>最新一次匹配到镜像缓存的时间</p>
 	LastMatchedTime *string `json:"LastMatchedTime,omitnil,omitempty" name:"LastMatchedTime"`
 
-	// 镜像缓存对应的快照Id
+	// <p>镜像缓存对应的快照Id</p>
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
-	// 镜像缓存状态，可能取值：
-	// Pending：创建中
-	// Ready：创建完成
-	// Failed：创建失败
-	// Updating：更新中
-	// UpdateFailed：更新失败
-	// 只有状态为Ready时，才能正常使用镜像缓存
+	// <p>镜像缓存状态，可能取值：<br>Pending：创建中<br>Ready：创建完成<br>Failed：创建失败<br>Updating：更新中<br>UpdateFailed：更新失败<br>只有状态为Ready时，才能正常使用镜像缓存</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+	// <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
 	RetentionDays *uint64 `json:"RetentionDays,omitnil,omitempty" name:"RetentionDays"`
 
-	// 镜像拉取凭证
+	// <p>镜像拉取凭证</p>
 	ImageRegistryCredentials []*ImageRegistryCredential `json:"ImageRegistryCredentials,omitnil,omitempty" name:"ImageRegistryCredentials"`
 
-	// 腾讯云标签
+	// <p>腾讯云标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 镜像缓存类型
+	// <p>镜像缓存类型</p>
 	ImageCacheType *string `json:"ImageCacheType,omitnil,omitempty" name:"ImageCacheType"`
 
-	// 镜像缓存所属snapshotter类型
+	// <p>镜像缓存所属snapshotter类型</p>
 	Snapshotter *string `json:"Snapshotter,omitnil,omitempty" name:"Snapshotter"`
+
+	// <p>镜像缓存盘的动态容量区间</p>
+	ImageCacheSizeRange *ImageCacheSizeRange `json:"ImageCacheSizeRange,omitnil,omitempty" name:"ImageCacheSizeRange"`
+
+	// <p>SnapshotId 对应的源盘容量</p><p>单位：GiB</p>
+	SnapshotDiskSize *uint64 `json:"SnapshotDiskSize,omitnil,omitempty" name:"SnapshotDiskSize"`
+
+	// <p>SnapshotId 对应的快照实际占用量</p><p>单位：MiB</p>
+	SnapshotUsedSizeMiB *uint64 `json:"SnapshotUsedSizeMiB,omitnil,omitempty" name:"SnapshotUsedSizeMiB"`
 }
 
 type ImageCacheEvent struct {
@@ -17690,6 +17696,17 @@ type ImageCacheEvent struct {
 
 	// 事件最后一次出现时间
 	LastTimestamp *string `json:"LastTimestamp,omitnil,omitempty" name:"LastTimestamp"`
+}
+
+type ImageCacheSizeRange struct {
+	// <p>动态扩容镜像缓存盘下限</p>
+	Min *uint64 `json:"Min,omitnil,omitempty" name:"Min"`
+
+	// <p>动态扩容镜像缓存盘最大值</p>
+	Max *uint64 `json:"Max,omitnil,omitempty" name:"Max"`
+
+	// <p>动态扩容镜像缓存盘每次扩容大小</p>
+	Step *uint64 `json:"Step,omitnil,omitempty" name:"Step"`
 }
 
 type ImageInstance struct {
@@ -24571,57 +24588,63 @@ func (r *UpdateEdgeClusterVersionResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateImageCacheRequestParams struct {
-	// 镜像缓存ID
+	// <p>镜像缓存ID</p>
 	ImageCacheId *string `json:"ImageCacheId,omitnil,omitempty" name:"ImageCacheId"`
 
-	// 镜像缓存名称
+	// <p>镜像缓存名称</p>
 	ImageCacheName *string `json:"ImageCacheName,omitnil,omitempty" name:"ImageCacheName"`
 
-	// 镜像仓库凭证数组
+	// <p>镜像仓库凭证数组</p>
 	ImageRegistryCredentials []*ImageRegistryCredential `json:"ImageRegistryCredentials,omitnil,omitempty" name:"ImageRegistryCredentials"`
 
-	// 用于制作镜像缓存的容器镜像列表
+	// <p>用于制作镜像缓存的容器镜像列表</p>
 	Images []*string `json:"Images,omitnil,omitempty" name:"Images"`
 
-	// 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+	// <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
 	ImageCacheSize *uint64 `json:"ImageCacheSize,omitnil,omitempty" name:"ImageCacheSize"`
 
-	// 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+	// <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
 	RetentionDays *uint64 `json:"RetentionDays,omitnil,omitempty" name:"RetentionDays"`
 
-	// 安全组Id
+	// <p>安全组Id</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// 腾讯云标签
+	// <p>腾讯云标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>镜像缓存盘的动态容量区间</p>
+	ImageCacheSizeRange *ImageCacheSizeRange `json:"ImageCacheSizeRange,omitnil,omitempty" name:"ImageCacheSizeRange"`
 }
 
 type UpdateImageCacheRequest struct {
 	*tchttp.BaseRequest
 	
-	// 镜像缓存ID
+	// <p>镜像缓存ID</p>
 	ImageCacheId *string `json:"ImageCacheId,omitnil,omitempty" name:"ImageCacheId"`
 
-	// 镜像缓存名称
+	// <p>镜像缓存名称</p>
 	ImageCacheName *string `json:"ImageCacheName,omitnil,omitempty" name:"ImageCacheName"`
 
-	// 镜像仓库凭证数组
+	// <p>镜像仓库凭证数组</p>
 	ImageRegistryCredentials []*ImageRegistryCredential `json:"ImageRegistryCredentials,omitnil,omitempty" name:"ImageRegistryCredentials"`
 
-	// 用于制作镜像缓存的容器镜像列表
+	// <p>用于制作镜像缓存的容器镜像列表</p>
 	Images []*string `json:"Images,omitnil,omitempty" name:"Images"`
 
-	// 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+	// <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
 	ImageCacheSize *uint64 `json:"ImageCacheSize,omitnil,omitempty" name:"ImageCacheSize"`
 
-	// 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+	// <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
 	RetentionDays *uint64 `json:"RetentionDays,omitnil,omitempty" name:"RetentionDays"`
 
-	// 安全组Id
+	// <p>安全组Id</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// 腾讯云标签
+	// <p>腾讯云标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>镜像缓存盘的动态容量区间</p>
+	ImageCacheSizeRange *ImageCacheSizeRange `json:"ImageCacheSizeRange,omitnil,omitempty" name:"ImageCacheSizeRange"`
 }
 
 func (r *UpdateImageCacheRequest) ToJsonString() string {
@@ -24644,6 +24667,7 @@ func (r *UpdateImageCacheRequest) FromJsonString(s string) error {
 	delete(f, "RetentionDays")
 	delete(f, "SecurityGroupIds")
 	delete(f, "Tags")
+	delete(f, "ImageCacheSizeRange")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateImageCacheRequest has unknown keys!", "")
 	}

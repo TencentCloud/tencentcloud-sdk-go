@@ -1729,6 +1729,70 @@ func (c *Client) TerminateInstancesWithContext(ctx context.Context, request *Ter
     return
 }
 
+func NewUpdateInferServiceRenewFlagRequest() (request *UpdateInferServiceRenewFlagRequest) {
+    request = &UpdateInferServiceRenewFlagRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("hai", APIVersion, "UpdateInferServiceRenewFlag")
+    
+    
+    return
+}
+
+func NewUpdateInferServiceRenewFlagResponse() (response *UpdateInferServiceRenewFlagResponse) {
+    response = &UpdateInferServiceRenewFlagResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UpdateInferServiceRenewFlag
+// 修改包年包月推理服务自动续费开关。POSTPAID 服务返回 ServiceNotPrepaid。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETERVALUE_INVALIDCLUSTERIDMALFORMED = "InvalidParameterValue.InvalidClusterIdMalformed"
+//  INVALIDPARAMETERVALUE_INVALIDSERVICEIDMALFORMED = "InvalidParameterValue.InvalidServiceIdMalformed"
+//  INVALIDPARAMETERVALUE_INVALIDTEMPLATEIDMALFORMED = "InvalidParameterValue.InvalidTemplateIdMalformed"
+//  INVALIDPARAMETERVALUE_SERVICEIDNOTFOUND = "InvalidParameterValue.ServiceIdNotFound"
+//  INVALIDPARAMETERVALUE_TEMPLATEIDNOTFOUND = "InvalidParameterValue.TemplateIdNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  UNSUPPORTEDOPERATION_PREPAIDBYDAYNOTSUPPORTAUTORENEW = "UnsupportedOperation.PrepaidByDayNotSupportAutoRenew"
+//  UNSUPPORTEDOPERATION_SERVICENOTPREPAID = "UnsupportedOperation.ServiceNotPrepaid"
+func (c *Client) UpdateInferServiceRenewFlag(request *UpdateInferServiceRenewFlagRequest) (response *UpdateInferServiceRenewFlagResponse, err error) {
+    return c.UpdateInferServiceRenewFlagWithContext(context.Background(), request)
+}
+
+// UpdateInferServiceRenewFlag
+// 修改包年包月推理服务自动续费开关。POSTPAID 服务返回 ServiceNotPrepaid。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETERVALUE_INVALIDCLUSTERIDMALFORMED = "InvalidParameterValue.InvalidClusterIdMalformed"
+//  INVALIDPARAMETERVALUE_INVALIDSERVICEIDMALFORMED = "InvalidParameterValue.InvalidServiceIdMalformed"
+//  INVALIDPARAMETERVALUE_INVALIDTEMPLATEIDMALFORMED = "InvalidParameterValue.InvalidTemplateIdMalformed"
+//  INVALIDPARAMETERVALUE_SERVICEIDNOTFOUND = "InvalidParameterValue.ServiceIdNotFound"
+//  INVALIDPARAMETERVALUE_TEMPLATEIDNOTFOUND = "InvalidParameterValue.TemplateIdNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+//  UNSUPPORTEDOPERATION_PREPAIDBYDAYNOTSUPPORTAUTORENEW = "UnsupportedOperation.PrepaidByDayNotSupportAutoRenew"
+//  UNSUPPORTEDOPERATION_SERVICENOTPREPAID = "UnsupportedOperation.ServiceNotPrepaid"
+func (c *Client) UpdateInferServiceRenewFlagWithContext(ctx context.Context, request *UpdateInferServiceRenewFlagRequest) (response *UpdateInferServiceRenewFlagResponse, err error) {
+    if request == nil {
+        request = NewUpdateInferServiceRenewFlagRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "hai", APIVersion, "UpdateInferServiceRenewFlag")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UpdateInferServiceRenewFlag require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUpdateInferServiceRenewFlagResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewUpdateServiceConfigsRequest() (request *UpdateServiceConfigsRequest) {
     request = &UpdateServiceConfigsRequest{
         BaseRequest: &tchttp.BaseRequest{},

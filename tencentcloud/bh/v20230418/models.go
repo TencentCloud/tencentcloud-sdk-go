@@ -256,114 +256,112 @@ type AccountGroup struct {
 }
 
 type Acl struct {
-	// 访问权限ID
+	// <p>访问权限ID</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 访问权限名称
+	// <p>访问权限名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 是否开启磁盘映射
+	// <p>是否开启磁盘映射</p>
 	AllowDiskRedirect *bool `json:"AllowDiskRedirect,omitnil,omitempty" name:"AllowDiskRedirect"`
 
-	// 是否开启剪贴板文件上行
+	// <p>是否开启剪贴板文件上行</p>
 	AllowClipFileUp *bool `json:"AllowClipFileUp,omitnil,omitempty" name:"AllowClipFileUp"`
 
-	// 是否开启剪贴板文件下行
+	// <p>是否开启剪贴板文件下行</p>
 	AllowClipFileDown *bool `json:"AllowClipFileDown,omitnil,omitempty" name:"AllowClipFileDown"`
 
-	// 是否开启剪贴板文本（目前含图片）上行
+	// <p>是否开启剪贴板文本（目前含图片）上行</p>
 	AllowClipTextUp *bool `json:"AllowClipTextUp,omitnil,omitempty" name:"AllowClipTextUp"`
 
-	// 是否开启剪贴板文本（目前含图片）下行
+	// <p>是否开启剪贴板文本（目前含图片）下行</p>
 	AllowClipTextDown *bool `json:"AllowClipTextDown,omitnil,omitempty" name:"AllowClipTextDown"`
 
-	// 是否开启文件传输上传
+	// <p>是否开启文件传输上传</p>
 	AllowFileUp *bool `json:"AllowFileUp,omitnil,omitempty" name:"AllowFileUp"`
 
-	// 文件传输上传大小限制（预留参数，暂未启用）
+	// <p>文件传输上传大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
 	MaxFileUpSize *uint64 `json:"MaxFileUpSize,omitnil,omitempty" name:"MaxFileUpSize"`
 
-	// 是否开启文件传输下载
+	// <p>是否开启文件传输下载</p>
 	AllowFileDown *bool `json:"AllowFileDown,omitnil,omitempty" name:"AllowFileDown"`
 
-	// 文件传输下载大小限制（预留参数，暂未启用）
+	// <p>文件传输下载大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
 	MaxFileDownSize *uint64 `json:"MaxFileDownSize,omitnil,omitempty" name:"MaxFileDownSize"`
 
-	// 是否允许任意账号登录
+	// <p>是否允许任意账号登录</p>
 	AllowAnyAccount *bool `json:"AllowAnyAccount,omitnil,omitempty" name:"AllowAnyAccount"`
 
-	// 关联的用户列表
+	// <p>关联的用户列表</p>
 	UserSet []*User `json:"UserSet,omitnil,omitempty" name:"UserSet"`
 
-	// 关联的用户组列表
+	// <p>关联的用户组列表</p>
 	UserGroupSet []*Group `json:"UserGroupSet,omitnil,omitempty" name:"UserGroupSet"`
 
-	// 关联的资产列表
+	// <p>关联的资产列表</p>
 	DeviceSet []*Device `json:"DeviceSet,omitnil,omitempty" name:"DeviceSet"`
 
-	// 关联的资产组列表
+	// <p>关联的资产组列表</p>
 	DeviceGroupSet []*Group `json:"DeviceGroupSet,omitnil,omitempty" name:"DeviceGroupSet"`
 
-	// 关联的账号列表
+	// <p>关联的账号列表</p>
 	AccountSet []*string `json:"AccountSet,omitnil,omitempty" name:"AccountSet"`
 
-	// 关联的高危命令模板列表
+	// <p>关联的高危命令模板列表</p>
 	CmdTemplateSet []*CmdTemplate `json:"CmdTemplateSet,omitnil,omitempty" name:"CmdTemplateSet"`
 
-	// 是否开启 RDP 磁盘映射文件上传
+	// <p>是否开启 RDP 磁盘映射文件上传</p>
 	AllowDiskFileUp *bool `json:"AllowDiskFileUp,omitnil,omitempty" name:"AllowDiskFileUp"`
 
-	// 是否开启 RDP 磁盘映射文件下载
+	// <p>是否开启 RDP 磁盘映射文件下载</p>
 	AllowDiskFileDown *bool `json:"AllowDiskFileDown,omitnil,omitempty" name:"AllowDiskFileDown"`
 
-	// 是否开启 rz sz 文件上传
+	// <p>是否开启 rz sz 文件上传</p>
 	AllowShellFileUp *bool `json:"AllowShellFileUp,omitnil,omitempty" name:"AllowShellFileUp"`
 
-	// 是否开启 rz sz 文件下载
+	// <p>是否开启 rz sz 文件下载</p>
 	AllowShellFileDown *bool `json:"AllowShellFileDown,omitnil,omitempty" name:"AllowShellFileDown"`
 
-	// 是否开启 SFTP 文件删除
+	// <p>是否开启 SFTP 文件删除</p>
 	AllowFileDel *bool `json:"AllowFileDel,omitnil,omitempty" name:"AllowFileDel"`
 
-	// 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-	// 生效、失效时间不填则访问权限长期有效
+	// <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
 	ValidateFrom *string `json:"ValidateFrom,omitnil,omitempty" name:"ValidateFrom"`
 
-	// 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-	// 生效、失效时间不填则访问权限长期有效
+	// <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
 	ValidateTo *string `json:"ValidateTo,omitnil,omitempty" name:"ValidateTo"`
 
-	// 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+	// <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 所属部门的信息
+	// <p>所属部门的信息</p>
 	Department *Department `json:"Department,omitnil,omitempty" name:"Department"`
 
-	// 是否允许使用访问串，默认允许
+	// <p>是否允许使用访问串，默认允许</p>
 	AllowAccessCredential *bool `json:"AllowAccessCredential,omitnil,omitempty" name:"AllowAccessCredential"`
 
-	// 关联的数据库高危命令列表
+	// <p>关联的数据库高危命令列表</p>
 	ACTemplateSet []*ACTemplate `json:"ACTemplateSet,omitnil,omitempty" name:"ACTemplateSet"`
 
-	// 关联的白命令命令
+	// <p>关联的白命令命令</p>
 	WhiteCmds []*string `json:"WhiteCmds,omitnil,omitempty" name:"WhiteCmds"`
 
-	// 是否允许记录键盘
+	// <p>是否允许记录键盘</p>
 	AllowKeyboardLogger *bool `json:"AllowKeyboardLogger,omitnil,omitempty" name:"AllowKeyboardLogger"`
 
-	// 关联的应用资产列表
+	// <p>关联的应用资产列表</p>
 	AppAssetSet []*AppAsset `json:"AppAssetSet,omitnil,omitempty" name:"AppAssetSet"`
 
-	// 权限类型 0-默认普通权限 1-工单权限,2-权限工单权限
+	// <p>权限类型 0-默认普通权限 1-工单权限,2-权限工单权限</p>
 	AclType *uint64 `json:"AclType,omitnil,omitempty" name:"AclType"`
 
-	// 权限所属工单id
+	// <p>权限所属工单id</p>
 	TicketId *string `json:"TicketId,omitnil,omitempty" name:"TicketId"`
 
-	// 权限所属工单名称
+	// <p>权限所属工单名称</p>
 	TicketName *string `json:"TicketName,omitnil,omitempty" name:"TicketName"`
 
-	// 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+	// <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
 	MaxAccessCredentialDuration *uint64 `json:"MaxAccessCredentialDuration,omitnil,omitempty" name:"MaxAccessCredentialDuration"`
 }
 
@@ -829,26 +827,26 @@ type AuthModeSetting struct {
 
 // Predefined struct for user
 type BindDeviceAccountKubeconfigRequestParams struct {
-	// 容器账号Id
+	// <p>容器账号Id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 容器账号凭据
+	// <p>容器账号凭据</p>
 	Kubeconfig *string `json:"Kubeconfig,omitnil,omitempty" name:"Kubeconfig"`
 
-	// 托管维度。1-集群
+	// <p>托管维度（未使用）</p>
 	ManageDimension *uint64 `json:"ManageDimension,omitnil,omitempty" name:"ManageDimension"`
 }
 
 type BindDeviceAccountKubeconfigRequest struct {
 	*tchttp.BaseRequest
 	
-	// 容器账号Id
+	// <p>容器账号Id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 容器账号凭据
+	// <p>容器账号凭据</p>
 	Kubeconfig *string `json:"Kubeconfig,omitnil,omitempty" name:"Kubeconfig"`
 
-	// 托管维度。1-集群
+	// <p>托管维度（未使用）</p>
 	ManageDimension *uint64 `json:"ManageDimension,omitnil,omitempty" name:"ManageDimension"`
 }
 
@@ -1496,192 +1494,188 @@ func (r *CreateAccessWhiteListRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAclRequestParams struct {
-	// 权限名称，最大32字符，不能包含空白字符
+	// <p>权限名称，最大32字符，不能包含空白字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 是否开启磁盘映射
+	// <p>是否开启磁盘映射</p>
 	AllowDiskRedirect *bool `json:"AllowDiskRedirect,omitnil,omitempty" name:"AllowDiskRedirect"`
 
-	// 是否允许任意账号登录
+	// <p>是否允许任意账号登录</p>
 	AllowAnyAccount *bool `json:"AllowAnyAccount,omitnil,omitempty" name:"AllowAnyAccount"`
 
-	// 是否开启剪贴板文件上行
+	// <p>是否开启剪贴板文件上行</p>
 	AllowClipFileUp *bool `json:"AllowClipFileUp,omitnil,omitempty" name:"AllowClipFileUp"`
 
-	// 是否开启剪贴板文件下行
+	// <p>是否开启剪贴板文件下行</p>
 	AllowClipFileDown *bool `json:"AllowClipFileDown,omitnil,omitempty" name:"AllowClipFileDown"`
 
-	// 是否开启剪贴板文本（含图片）上行
+	// <p>是否开启剪贴板文本（含图片）上行</p>
 	AllowClipTextUp *bool `json:"AllowClipTextUp,omitnil,omitempty" name:"AllowClipTextUp"`
 
-	// 是否开启剪贴板文本（含图片）下行
+	// <p>是否开启剪贴板文本（含图片）下行</p>
 	AllowClipTextDown *bool `json:"AllowClipTextDown,omitnil,omitempty" name:"AllowClipTextDown"`
 
-	// 是否开启 SFTP 文件上传
+	// <p>是否开启 SFTP 文件上传</p>
 	AllowFileUp *bool `json:"AllowFileUp,omitnil,omitempty" name:"AllowFileUp"`
 
-	// 文件传输上传大小限制（预留参数，目前暂未使用）
+	// <p>文件传输上传大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
 	MaxFileUpSize *uint64 `json:"MaxFileUpSize,omitnil,omitempty" name:"MaxFileUpSize"`
 
-	// 是否开启 SFTP 文件下载
+	// <p>是否开启 SFTP 文件下载</p>
 	AllowFileDown *bool `json:"AllowFileDown,omitnil,omitempty" name:"AllowFileDown"`
 
-	// 文件传输下载大小限制（预留参数，目前暂未使用）
+	// <p>文件传输下载大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
 	MaxFileDownSize *uint64 `json:"MaxFileDownSize,omitnil,omitempty" name:"MaxFileDownSize"`
 
-	// 关联的用户ID集合
+	// <p>关联的用户ID集合</p>
 	UserIdSet []*uint64 `json:"UserIdSet,omitnil,omitempty" name:"UserIdSet"`
 
-	// 关联的用户组ID
+	// <p>关联的用户组ID</p>
 	UserGroupIdSet []*uint64 `json:"UserGroupIdSet,omitnil,omitempty" name:"UserGroupIdSet"`
 
-	// 关联的资产ID集合
+	// <p>关联的资产ID集合</p>
 	DeviceIdSet []*uint64 `json:"DeviceIdSet,omitnil,omitempty" name:"DeviceIdSet"`
 
-	// 关联的应用资产ID集合
+	// <p>关联的应用资产ID集合</p>
 	AppAssetIdSet []*uint64 `json:"AppAssetIdSet,omitnil,omitempty" name:"AppAssetIdSet"`
 
-	// 关联的资产组ID
+	// <p>关联的资产组ID</p>
 	DeviceGroupIdSet []*uint64 `json:"DeviceGroupIdSet,omitnil,omitempty" name:"DeviceGroupIdSet"`
 
-	// 关联的账号
+	// <p>关联的账号</p>
 	AccountSet []*string `json:"AccountSet,omitnil,omitempty" name:"AccountSet"`
 
-	// 关联的高危命令模板ID
+	// <p>关联的高危命令模板ID</p>
 	CmdTemplateIdSet []*uint64 `json:"CmdTemplateIdSet,omitnil,omitempty" name:"CmdTemplateIdSet"`
 
-	// 关联高危DB模板ID
+	// <p>关联高危DB模板ID</p>
 	ACTemplateIdSet []*string `json:"ACTemplateIdSet,omitnil,omitempty" name:"ACTemplateIdSet"`
 
-	// 是否开启rdp磁盘映射文件上传
+	// <p>是否开启rdp磁盘映射文件上传</p>
 	AllowDiskFileUp *bool `json:"AllowDiskFileUp,omitnil,omitempty" name:"AllowDiskFileUp"`
 
-	// 是否开启rdp磁盘映射文件下载
+	// <p>是否开启rdp磁盘映射文件下载</p>
 	AllowDiskFileDown *bool `json:"AllowDiskFileDown,omitnil,omitempty" name:"AllowDiskFileDown"`
 
-	// 是否开启rz sz文件上传
+	// <p>是否开启rz sz文件上传</p>
 	AllowShellFileUp *bool `json:"AllowShellFileUp,omitnil,omitempty" name:"AllowShellFileUp"`
 
-	// 是否开启rz sz文件下载
+	// <p>是否开启rz sz文件下载</p>
 	AllowShellFileDown *bool `json:"AllowShellFileDown,omitnil,omitempty" name:"AllowShellFileDown"`
 
-	// 是否开启 SFTP 文件删除
+	// <p>是否开启 SFTP 文件删除</p>
 	AllowFileDel *bool `json:"AllowFileDel,omitnil,omitempty" name:"AllowFileDel"`
 
-	// 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-	// 生效、失效时间不填则访问权限长期有效
+	// <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
 	ValidateFrom *string `json:"ValidateFrom,omitnil,omitempty" name:"ValidateFrom"`
 
-	// 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-	// 生效、失效时间不填则访问权限长期有效
+	// <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
 	ValidateTo *string `json:"ValidateTo,omitnil,omitempty" name:"ValidateTo"`
 
-	// 访问权限所属部门的ID
+	// <p>访问权限所属部门的ID</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 
-	// 是否允许使用访问串，默认允许
+	// <p>是否允许使用访问串，默认允许</p>
 	AllowAccessCredential *bool `json:"AllowAccessCredential,omitnil,omitempty" name:"AllowAccessCredential"`
 
-	// 是否允许键盘记录
+	// <p>是否允许键盘记录</p>
 	AllowKeyboardLogger *bool `json:"AllowKeyboardLogger,omitnil,omitempty" name:"AllowKeyboardLogger"`
 
-	// 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+	// <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
 	MaxAccessCredentialDuration *uint64 `json:"MaxAccessCredentialDuration,omitnil,omitempty" name:"MaxAccessCredentialDuration"`
 }
 
 type CreateAclRequest struct {
 	*tchttp.BaseRequest
 	
-	// 权限名称，最大32字符，不能包含空白字符
+	// <p>权限名称，最大32字符，不能包含空白字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 是否开启磁盘映射
+	// <p>是否开启磁盘映射</p>
 	AllowDiskRedirect *bool `json:"AllowDiskRedirect,omitnil,omitempty" name:"AllowDiskRedirect"`
 
-	// 是否允许任意账号登录
+	// <p>是否允许任意账号登录</p>
 	AllowAnyAccount *bool `json:"AllowAnyAccount,omitnil,omitempty" name:"AllowAnyAccount"`
 
-	// 是否开启剪贴板文件上行
+	// <p>是否开启剪贴板文件上行</p>
 	AllowClipFileUp *bool `json:"AllowClipFileUp,omitnil,omitempty" name:"AllowClipFileUp"`
 
-	// 是否开启剪贴板文件下行
+	// <p>是否开启剪贴板文件下行</p>
 	AllowClipFileDown *bool `json:"AllowClipFileDown,omitnil,omitempty" name:"AllowClipFileDown"`
 
-	// 是否开启剪贴板文本（含图片）上行
+	// <p>是否开启剪贴板文本（含图片）上行</p>
 	AllowClipTextUp *bool `json:"AllowClipTextUp,omitnil,omitempty" name:"AllowClipTextUp"`
 
-	// 是否开启剪贴板文本（含图片）下行
+	// <p>是否开启剪贴板文本（含图片）下行</p>
 	AllowClipTextDown *bool `json:"AllowClipTextDown,omitnil,omitempty" name:"AllowClipTextDown"`
 
-	// 是否开启 SFTP 文件上传
+	// <p>是否开启 SFTP 文件上传</p>
 	AllowFileUp *bool `json:"AllowFileUp,omitnil,omitempty" name:"AllowFileUp"`
 
-	// 文件传输上传大小限制（预留参数，目前暂未使用）
+	// <p>文件传输上传大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
 	MaxFileUpSize *uint64 `json:"MaxFileUpSize,omitnil,omitempty" name:"MaxFileUpSize"`
 
-	// 是否开启 SFTP 文件下载
+	// <p>是否开启 SFTP 文件下载</p>
 	AllowFileDown *bool `json:"AllowFileDown,omitnil,omitempty" name:"AllowFileDown"`
 
-	// 文件传输下载大小限制（预留参数，目前暂未使用）
+	// <p>文件传输下载大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
 	MaxFileDownSize *uint64 `json:"MaxFileDownSize,omitnil,omitempty" name:"MaxFileDownSize"`
 
-	// 关联的用户ID集合
+	// <p>关联的用户ID集合</p>
 	UserIdSet []*uint64 `json:"UserIdSet,omitnil,omitempty" name:"UserIdSet"`
 
-	// 关联的用户组ID
+	// <p>关联的用户组ID</p>
 	UserGroupIdSet []*uint64 `json:"UserGroupIdSet,omitnil,omitempty" name:"UserGroupIdSet"`
 
-	// 关联的资产ID集合
+	// <p>关联的资产ID集合</p>
 	DeviceIdSet []*uint64 `json:"DeviceIdSet,omitnil,omitempty" name:"DeviceIdSet"`
 
-	// 关联的应用资产ID集合
+	// <p>关联的应用资产ID集合</p>
 	AppAssetIdSet []*uint64 `json:"AppAssetIdSet,omitnil,omitempty" name:"AppAssetIdSet"`
 
-	// 关联的资产组ID
+	// <p>关联的资产组ID</p>
 	DeviceGroupIdSet []*uint64 `json:"DeviceGroupIdSet,omitnil,omitempty" name:"DeviceGroupIdSet"`
 
-	// 关联的账号
+	// <p>关联的账号</p>
 	AccountSet []*string `json:"AccountSet,omitnil,omitempty" name:"AccountSet"`
 
-	// 关联的高危命令模板ID
+	// <p>关联的高危命令模板ID</p>
 	CmdTemplateIdSet []*uint64 `json:"CmdTemplateIdSet,omitnil,omitempty" name:"CmdTemplateIdSet"`
 
-	// 关联高危DB模板ID
+	// <p>关联高危DB模板ID</p>
 	ACTemplateIdSet []*string `json:"ACTemplateIdSet,omitnil,omitempty" name:"ACTemplateIdSet"`
 
-	// 是否开启rdp磁盘映射文件上传
+	// <p>是否开启rdp磁盘映射文件上传</p>
 	AllowDiskFileUp *bool `json:"AllowDiskFileUp,omitnil,omitempty" name:"AllowDiskFileUp"`
 
-	// 是否开启rdp磁盘映射文件下载
+	// <p>是否开启rdp磁盘映射文件下载</p>
 	AllowDiskFileDown *bool `json:"AllowDiskFileDown,omitnil,omitempty" name:"AllowDiskFileDown"`
 
-	// 是否开启rz sz文件上传
+	// <p>是否开启rz sz文件上传</p>
 	AllowShellFileUp *bool `json:"AllowShellFileUp,omitnil,omitempty" name:"AllowShellFileUp"`
 
-	// 是否开启rz sz文件下载
+	// <p>是否开启rz sz文件下载</p>
 	AllowShellFileDown *bool `json:"AllowShellFileDown,omitnil,omitempty" name:"AllowShellFileDown"`
 
-	// 是否开启 SFTP 文件删除
+	// <p>是否开启 SFTP 文件删除</p>
 	AllowFileDel *bool `json:"AllowFileDel,omitnil,omitempty" name:"AllowFileDel"`
 
-	// 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-	// 生效、失效时间不填则访问权限长期有效
+	// <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
 	ValidateFrom *string `json:"ValidateFrom,omitnil,omitempty" name:"ValidateFrom"`
 
-	// 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-	// 生效、失效时间不填则访问权限长期有效
+	// <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
 	ValidateTo *string `json:"ValidateTo,omitnil,omitempty" name:"ValidateTo"`
 
-	// 访问权限所属部门的ID
+	// <p>访问权限所属部门的ID</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 
-	// 是否允许使用访问串，默认允许
+	// <p>是否允许使用访问串，默认允许</p>
 	AllowAccessCredential *bool `json:"AllowAccessCredential,omitnil,omitempty" name:"AllowAccessCredential"`
 
-	// 是否允许键盘记录
+	// <p>是否允许键盘记录</p>
 	AllowKeyboardLogger *bool `json:"AllowKeyboardLogger,omitnil,omitempty" name:"AllowKeyboardLogger"`
 
-	// 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+	// <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
 	MaxAccessCredentialDuration *uint64 `json:"MaxAccessCredentialDuration,omitnil,omitempty" name:"MaxAccessCredentialDuration"`
 }
 
@@ -1735,7 +1729,7 @@ func (r *CreateAclRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAclResponseParams struct {
-	// 新建成功的访问权限ID
+	// <p>新建成功的访问权限ID</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2339,7 +2333,7 @@ type CreateResourceRequestParams struct {
 	// <p>部署堡垒机的SubnetId</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// <p>资源类型。取值:standard/pro</p>
+	// <p>资源类型</p><p>枚举值：</p><ul><li>free： 免费版</li><li>standard： 标准版</li><li>pro： 专业版</li><li>gm： 国密版</li></ul>
 	ResourceEdition *string `json:"ResourceEdition,omitnil,omitempty" name:"ResourceEdition"`
 
 	// <p>资源节点数</p>
@@ -2388,7 +2382,7 @@ type CreateResourceRequest struct {
 	// <p>部署堡垒机的SubnetId</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// <p>资源类型。取值:standard/pro</p>
+	// <p>资源类型</p><p>枚举值：</p><ul><li>free： 免费版</li><li>standard： 标准版</li><li>pro： 专业版</li><li>gm： 国密版</li></ul>
 	ResourceEdition *string `json:"ResourceEdition,omitnil,omitempty" name:"ResourceEdition"`
 
 	// <p>资源节点数</p>
@@ -2645,20 +2639,20 @@ func (r *CreateUserDirectoryResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateUserGroupRequestParams struct {
-	// 用户组名，最大长度32字符
+	// <p>用户组名，最大长度32字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 用户组所属部门的ID，如：1.2.3
+	// <p>用户组所属部门的ID，如：1.2.3</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 }
 
 type CreateUserGroupRequest struct {
 	*tchttp.BaseRequest
 	
-	// 用户组名，最大长度32字符
+	// <p>用户组名，最大长度32字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 用户组所属部门的ID，如：1.2.3
+	// <p>用户组所属部门的ID，如：1.2.3</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 }
 
@@ -2684,7 +2678,7 @@ func (r *CreateUserGroupRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateUserGroupResponseParams struct {
-	// 新建成功的用户组ID
+	// <p>新建成功的用户组ID</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2709,72 +2703,68 @@ func (r *CreateUserGroupResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateUserRequestParams struct {
-	// 用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符
+	// <p>用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// 用户姓名，最大长度20个字符，不能包含空白字符
+	// <p>用户姓名，最大长度20个字符，不能包含空白字符</p>
 	RealName *string `json:"RealName,omitnil,omitempty" name:"RealName"`
 
-	// 按照"国家地区代码|手机号"的格式输入，如: "+86|xxxxxxxx"。手机号和邮箱参数至少传一项
+	// <p>按照&quot;国家地区代码|手机号&quot;的格式输入，如: &quot;+86|xxxxxxxx&quot;。手机号和邮箱参数至少传一项</p>
 	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
 
-	// 电子邮件。手机号和邮箱参数至少传一项
+	// <p>电子邮件。手机号和邮箱参数至少传一项</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
 
-	// 用户生效时间，如:"2021-09-22T00:00:00+00:00"
-	// 生效、失效时间不填则用户长期有效
+	// <p>用户生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
 	ValidateFrom *string `json:"ValidateFrom,omitnil,omitempty" name:"ValidateFrom"`
 
-	// 用户失效时间，如:"2021-09-23T00:00:00+00:00"
-	// 生效、失效时间不填则用户长期有效
+	// <p>用户失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
 	ValidateTo *string `json:"ValidateTo,omitnil,omitempty" name:"ValidateTo"`
 
-	// 所属用户组ID集合
+	// <p>所属用户组ID集合</p>
 	GroupIdSet []*uint64 `json:"GroupIdSet,omitnil,omitempty" name:"GroupIdSet"`
 
-	// 认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0
+	// <p>认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0</p>
 	AuthType *uint64 `json:"AuthType,omitnil,omitempty" name:"AuthType"`
 
-	// 访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问
+	// <p>访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问</p>
 	ValidateTime *string `json:"ValidateTime,omitnil,omitempty" name:"ValidateTime"`
 
-	// 所属部门ID，如：“1.2.3”
+	// <p>所属部门ID，如：“1.2.3”</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 }
 
 type CreateUserRequest struct {
 	*tchttp.BaseRequest
 	
-	// 用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符
+	// <p>用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// 用户姓名，最大长度20个字符，不能包含空白字符
+	// <p>用户姓名，最大长度20个字符，不能包含空白字符</p>
 	RealName *string `json:"RealName,omitnil,omitempty" name:"RealName"`
 
-	// 按照"国家地区代码|手机号"的格式输入，如: "+86|xxxxxxxx"。手机号和邮箱参数至少传一项
+	// <p>按照&quot;国家地区代码|手机号&quot;的格式输入，如: &quot;+86|xxxxxxxx&quot;。手机号和邮箱参数至少传一项</p>
 	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
 
-	// 电子邮件。手机号和邮箱参数至少传一项
+	// <p>电子邮件。手机号和邮箱参数至少传一项</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
 
-	// 用户生效时间，如:"2021-09-22T00:00:00+00:00"
-	// 生效、失效时间不填则用户长期有效
+	// <p>用户生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
 	ValidateFrom *string `json:"ValidateFrom,omitnil,omitempty" name:"ValidateFrom"`
 
-	// 用户失效时间，如:"2021-09-23T00:00:00+00:00"
-	// 生效、失效时间不填则用户长期有效
+	// <p>用户失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
 	ValidateTo *string `json:"ValidateTo,omitnil,omitempty" name:"ValidateTo"`
 
-	// 所属用户组ID集合
+	// <p>所属用户组ID集合</p>
 	GroupIdSet []*uint64 `json:"GroupIdSet,omitnil,omitempty" name:"GroupIdSet"`
 
-	// 认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0
+	// <p>认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0</p>
 	AuthType *uint64 `json:"AuthType,omitnil,omitempty" name:"AuthType"`
 
-	// 访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问
+	// <p>访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问</p>
 	ValidateTime *string `json:"ValidateTime,omitnil,omitempty" name:"ValidateTime"`
 
-	// 所属部门ID，如：“1.2.3”
+	// <p>所属部门ID，如：“1.2.3”</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 }
 
@@ -2808,7 +2798,7 @@ func (r *CreateUserRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateUserResponseParams struct {
-	// 新建用户的ID
+	// <p>新建用户的ID</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3944,86 +3934,86 @@ func (r *DescribeAccountGroupsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAclsRequestParams struct {
-	// 访问权限ID集合
+	// <p>访问权限ID集合</p>
 	IdSet []*uint64 `json:"IdSet,omitnil,omitempty" name:"IdSet"`
 
-	// 访问权限名称，模糊查询，最长64字符
+	// <p>访问权限名称，模糊查询，最长64字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 分页偏移位置，默认值为0
+	// <p>分页偏移位置，默认值为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页条目数量，默认20，最大500
+	// <p>每页条目数量，默认20，最大500</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 是否根据Name进行精确查询，默认值false
+	// <p>是否根据Name进行精确查询，默认值false</p>
 	Exact *bool `json:"Exact,omitnil,omitempty" name:"Exact"`
 
-	// 有访问权限的用户ID集合
+	// <p>有访问权限的用户ID集合</p>
 	AuthorizedUserIdSet []*uint64 `json:"AuthorizedUserIdSet,omitnil,omitempty" name:"AuthorizedUserIdSet"`
 
-	// 有访问权限的资产ID集合
+	// <p>有访问权限的资产ID集合</p>
 	AuthorizedDeviceIdSet []*uint64 `json:"AuthorizedDeviceIdSet,omitnil,omitempty" name:"AuthorizedDeviceIdSet"`
 
-	// 有访问权限的应用资产ID集合
+	// <p>有访问权限的应用资产ID集合</p>
 	AuthorizedAppAssetIdSet []*uint64 `json:"AuthorizedAppAssetIdSet,omitnil,omitempty" name:"AuthorizedAppAssetIdSet"`
 
-	// 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+	// <p>访问权限状态</p><p>枚举值：</p><ul><li>0： 所有状态</li><li>1： 已生效</li><li>2： 未生效</li><li>3： 已过期</li></ul><p>默认值：0</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+	// <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
 	StatusSet []*uint64 `json:"StatusSet,omitnil,omitempty" name:"StatusSet"`
 
-	// 部门ID，用于过滤属于某个部门的访问权限
+	// <p>部门ID，用于过滤属于某个部门的访问权限</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 
-	// 是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素
+	// <p>是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素</p>
 	ExactAccount *bool `json:"ExactAccount,omitnil,omitempty" name:"ExactAccount"`
 
-	// 过滤数组
+	// <p>过滤数组</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
 type DescribeAclsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 访问权限ID集合
+	// <p>访问权限ID集合</p>
 	IdSet []*uint64 `json:"IdSet,omitnil,omitempty" name:"IdSet"`
 
-	// 访问权限名称，模糊查询，最长64字符
+	// <p>访问权限名称，模糊查询，最长64字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 分页偏移位置，默认值为0
+	// <p>分页偏移位置，默认值为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页条目数量，默认20，最大500
+	// <p>每页条目数量，默认20，最大500</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 是否根据Name进行精确查询，默认值false
+	// <p>是否根据Name进行精确查询，默认值false</p>
 	Exact *bool `json:"Exact,omitnil,omitempty" name:"Exact"`
 
-	// 有访问权限的用户ID集合
+	// <p>有访问权限的用户ID集合</p>
 	AuthorizedUserIdSet []*uint64 `json:"AuthorizedUserIdSet,omitnil,omitempty" name:"AuthorizedUserIdSet"`
 
-	// 有访问权限的资产ID集合
+	// <p>有访问权限的资产ID集合</p>
 	AuthorizedDeviceIdSet []*uint64 `json:"AuthorizedDeviceIdSet,omitnil,omitempty" name:"AuthorizedDeviceIdSet"`
 
-	// 有访问权限的应用资产ID集合
+	// <p>有访问权限的应用资产ID集合</p>
 	AuthorizedAppAssetIdSet []*uint64 `json:"AuthorizedAppAssetIdSet,omitnil,omitempty" name:"AuthorizedAppAssetIdSet"`
 
-	// 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+	// <p>访问权限状态</p><p>枚举值：</p><ul><li>0： 所有状态</li><li>1： 已生效</li><li>2： 未生效</li><li>3： 已过期</li></ul><p>默认值：0</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+	// <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
 	StatusSet []*uint64 `json:"StatusSet,omitnil,omitempty" name:"StatusSet"`
 
-	// 部门ID，用于过滤属于某个部门的访问权限
+	// <p>部门ID，用于过滤属于某个部门的访问权限</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 
-	// 是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素
+	// <p>是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素</p>
 	ExactAccount *bool `json:"ExactAccount,omitnil,omitempty" name:"ExactAccount"`
 
-	// 过滤数组
+	// <p>过滤数组</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
@@ -4060,10 +4050,10 @@ func (r *DescribeAclsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAclsResponseParams struct {
-	// 访问权限总数
+	// <p>访问权限总数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 访问权限列表
+	// <p>访问权限列表</p>
 	AclSet []*Acl `json:"AclSet,omitnil,omitempty" name:"AclSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -4199,38 +4189,38 @@ func (r *DescribeAssetSyncStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeChangePwdTaskDetailRequestParams struct {
-	// 改密任务Id
+	// <p>改密任务Id</p>
 	OperationId *string `json:"OperationId,omitnil,omitempty" name:"OperationId"`
 
-	// 所属部门ID，如：“1.2.3”
+	// <p>所属部门ID</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 
-	// 过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。
+	// <p>过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页偏移位置，默认0
+	// <p>分页偏移位置，默认0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页条目。默认20
+	// <p>每页条目。默认20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type DescribeChangePwdTaskDetailRequest struct {
 	*tchttp.BaseRequest
 	
-	// 改密任务Id
+	// <p>改密任务Id</p>
 	OperationId *string `json:"OperationId,omitnil,omitempty" name:"OperationId"`
 
-	// 所属部门ID，如：“1.2.3”
+	// <p>所属部门ID</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 
-	// 过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。
+	// <p>过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页偏移位置，默认0
+	// <p>分页偏移位置，默认0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页条目。默认20
+	// <p>每页条目。默认20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -4259,10 +4249,10 @@ func (r *DescribeChangePwdTaskDetailRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeChangePwdTaskDetailResponseParams struct {
-	// 总数
+	// <p>总数</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 任务详情
+	// <p>任务详情</p>
 	Details []*ChangePwdTaskDetail `json:"Details,omitnil,omitempty" name:"Details"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -4524,38 +4514,38 @@ func (r *DescribeDepartmentsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDeviceAccountsRequestParams struct {
-	// 主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数
+	// <p>主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数</p>
 	IdSet []*uint64 `json:"IdSet,omitnil,omitempty" name:"IdSet"`
 
-	// 主机账号名，模糊查询，不能单独出现，必须于DeviceId一起提交
+	// <p>主机账号名</p><p>模糊查询，不能单独出现，必须与入参 DeviceId 一起提交</p>
 	Account *string `json:"Account,omitnil,omitempty" name:"Account"`
 
-	// 主机ID，未使用IdSet时必须携带
+	// <p>主机ID，未使用IdSet时必须携带</p>
 	DeviceId *uint64 `json:"DeviceId,omitnil,omitempty" name:"DeviceId"`
 
-	// 分页偏移位置，默认值为0
+	// <p>分页偏移位置，默认值为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页条目数量，默认20
+	// <p>每页条目数量，默认20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type DescribeDeviceAccountsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数
+	// <p>主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数</p>
 	IdSet []*uint64 `json:"IdSet,omitnil,omitempty" name:"IdSet"`
 
-	// 主机账号名，模糊查询，不能单独出现，必须于DeviceId一起提交
+	// <p>主机账号名</p><p>模糊查询，不能单独出现，必须与入参 DeviceId 一起提交</p>
 	Account *string `json:"Account,omitnil,omitempty" name:"Account"`
 
-	// 主机ID，未使用IdSet时必须携带
+	// <p>主机ID，未使用IdSet时必须携带</p>
 	DeviceId *uint64 `json:"DeviceId,omitnil,omitempty" name:"DeviceId"`
 
-	// 分页偏移位置，默认值为0
+	// <p>分页偏移位置，默认值为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页条目数量，默认20
+	// <p>每页条目数量，默认20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -4584,10 +4574,10 @@ func (r *DescribeDeviceAccountsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDeviceAccountsResponseParams struct {
-	// 记录总数
+	// <p>记录总数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 账号信息列表
+	// <p>账号信息列表</p>
 	DeviceAccountSet []*DeviceAccount `json:"DeviceAccountSet,omitnil,omitempty" name:"DeviceAccountSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -5009,7 +4999,7 @@ type DescribeDevicesRequestParams struct {
 	// <p>可提供按照多种类型过滤, 1 - Linux, 2 - Windows, 3 - MySQL, 4 - SQLServer</p>
 	KindSet []*uint64 `json:"KindSet,omitnil,omitempty" name:"KindSet"`
 
-	// <p>资产是否包含托管账号。1，包含；0，不包含</p>
+	// <p>资产是否包含托管账号。1，包含；0，不包含</p><p>已废弃</p>
 	ManagedAccount *string `json:"ManagedAccount,omitnil,omitempty" name:"ManagedAccount"`
 
 	// <p>过滤条件，可按照部门ID进行过滤</p>
@@ -5067,7 +5057,7 @@ type DescribeDevicesRequest struct {
 	// <p>可提供按照多种类型过滤, 1 - Linux, 2 - Windows, 3 - MySQL, 4 - SQLServer</p>
 	KindSet []*uint64 `json:"KindSet,omitnil,omitempty" name:"KindSet"`
 
-	// <p>资产是否包含托管账号。1，包含；0，不包含</p>
+	// <p>资产是否包含托管账号。1，包含；0，不包含</p><p>已废弃</p>
 	ManagedAccount *string `json:"ManagedAccount,omitnil,omitempty" name:"ManagedAccount"`
 
 	// <p>过滤条件，可按照部门ID进行过滤</p>
@@ -5158,26 +5148,26 @@ func (r *DescribeDevicesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDomainsRequestParams struct {
-	// 每页条目数量，默认20，最大500
+	// <p>每页条目数量，默认20，最大500</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 过滤数组
+	// <p>条件过滤</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页偏移位置，默认值为0
+	// <p>分页偏移位置，默认值为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
 type DescribeDomainsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 每页条目数量，默认20，最大500
+	// <p>每页条目数量，默认20，最大500</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 过滤数组
+	// <p>条件过滤</p>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 分页偏移位置，默认值为0
+	// <p>分页偏移位置，默认值为0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
@@ -5204,10 +5194,10 @@ func (r *DescribeDomainsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDomainsResponseParams struct {
-	// 网络域总数
+	// <p>网络域总数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 网络域列表
+	// <p>网络域列表</p>
 	DomainSet []*Domain `json:"DomainSet,omitnil,omitempty" name:"DomainSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -5710,7 +5700,7 @@ type DescribeResourcesRequestParams struct {
 	// <p>地域码, 如: ap-guangzhou</p>
 	ApCode *string `json:"ApCode,omitnil,omitempty" name:"ApCode"`
 
-	// <p>按照堡垒机开通的 VPC 实例ID查询</p>
+	// <p>堡垒机开通时指定的VPC ID</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
 	// <p>资源ID集合，当传入ID集合时忽略 ApCode 和 VpcId</p>
@@ -5729,7 +5719,7 @@ type DescribeResourcesRequest struct {
 	// <p>地域码, 如: ap-guangzhou</p>
 	ApCode *string `json:"ApCode,omitnil,omitempty" name:"ApCode"`
 
-	// <p>按照堡垒机开通的 VPC 实例ID查询</p>
+	// <p>堡垒机开通时指定的VPC ID</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
 	// <p>资源ID集合，当传入ID集合时忽略 ApCode 和 VpcId</p>
@@ -6824,31 +6814,31 @@ func (r *DisableWebAccessResponse) FromJsonString(s string) error {
 }
 
 type Domain struct {
-	// 自增id
+	// <p>自增id</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 网络域id
+	// <p>网络域id</p>
 	DomainId *string `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 
-	// 网络域名称
+	// <p>网络域名称</p>
 	DomainName *string `json:"DomainName,omitnil,omitempty" name:"DomainName"`
 
-	// 堡垒机id
+	// <p>堡垒机id</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// ip，网段
+	// <p>ip或网段</p><p>参数格式：ip：192.168.0.1；网段 192.168.0.0/24</p>
 	WhiteIpSet []*string `json:"WhiteIpSet,omitnil,omitempty" name:"WhiteIpSet"`
 
-	// 是否启用  默认 1启用 0禁用
+	// <p>是否启用  默认 1启用 0禁用</p>
 	Enabled *uint64 `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 
-	// 状态 0-已断开  1-已连接
+	// <p>状态 0-已断开  1-已连接</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 网络域创建时间
+	// <p>网络域创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 是否资源默认网络域 1-资源默认网络域 0-用户添加网络域
+	// <p>是否资源默认网络域 1-资源默认网络域 0-用户添加网络域</p>
 	Default *uint64 `json:"Default,omitnil,omitempty" name:"Default"`
 }
 
@@ -6965,7 +6955,7 @@ type EnableIntranetAccessRequestParams struct {
 	// <p>堡垒机实例id</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// <p>开通内网访问的vpc id</p>
+	// <p>开通内网访问的vpc id</p><p>vpc id 通过 vpc 接口 DescribeVpcs 查询获取</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
 	// <p>vpc名称</p>
@@ -6995,7 +6985,7 @@ type EnableIntranetAccessRequest struct {
 	// <p>堡垒机实例id</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// <p>开通内网访问的vpc id</p>
+	// <p>开通内网访问的vpc id</p><p>vpc id 通过 vpc 接口 DescribeVpcs 查询获取</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
 	// <p>vpc名称</p>
@@ -7283,86 +7273,86 @@ func (r *ImportExternalDeviceResponse) FromJsonString(s string) error {
 }
 
 type LDAPSetting struct {
-	// 是否开启LDAP认证，false-不开启，true-开启
+	// <p>是否开启LDAP认证，false-不开启，true-开启</p>
 	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
 
-	// 服务器地址
+	// <p>服务器地址</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 备用服务器地址
+	// <p>备用服务器地址</p>
 	IpBackup *string `json:"IpBackup,omitnil,omitempty" name:"IpBackup"`
 
-	// 服务端口
+	// <p>服务端口</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 是否开启SSL，false-不开启，true-开启
+	// <p>是否开启SSL，false-不开启，true-开启</p>
 	EnableSSL *bool `json:"EnableSSL,omitnil,omitempty" name:"EnableSSL"`
 
-	// Base DN
+	// <p>Base DN</p>
 	BaseDN *string `json:"BaseDN,omitnil,omitempty" name:"BaseDN"`
 
-	// 管理员账号
+	// <p>管理员账号</p>
 	AdminAccount *string `json:"AdminAccount,omitnil,omitempty" name:"AdminAccount"`
 
-	// 用户属性
+	// <p>用户属性</p>
 	AttributeUser *string `json:"AttributeUser,omitnil,omitempty" name:"AttributeUser"`
 
-	// 用户名属性
+	// <p>用户名属性</p>
 	AttributeUserName *string `json:"AttributeUserName,omitnil,omitempty" name:"AttributeUserName"`
 
-	// 自动同步，false-不开启，true-开启
+	// <p>自动同步，false-不开启，true-开启</p>
 	AutoSync *bool `json:"AutoSync,omitnil,omitempty" name:"AutoSync"`
 
-	// 覆盖用户信息，false-不开启，true-开启
+	// <p>覆盖用户信息，false-不开启，true-开启</p>
 	Overwrite *bool `json:"Overwrite,omitnil,omitempty" name:"Overwrite"`
 
-	// 同步周期，30～60000之间的整数
+	// <p>同步周期，30～60000之间的整数</p>
 	SyncPeriod *uint64 `json:"SyncPeriod,omitnil,omitempty" name:"SyncPeriod"`
 
-	// 是否同步全部，false-不开启，true-开启
+	// <p>是否同步全部，false-不开启，true-开启</p>
 	SyncAll *bool `json:"SyncAll,omitnil,omitempty" name:"SyncAll"`
 
-	// 同步OU列表
+	// <p>同步OU列表</p>
 	SyncUnitSet []*string `json:"SyncUnitSet,omitnil,omitempty" name:"SyncUnitSet"`
 
-	// 组织单元属性
+	// <p>组织单元属性</p>
 	AttributeUnit *string `json:"AttributeUnit,omitnil,omitempty" name:"AttributeUnit"`
 
-	// 用户姓名属性
+	// <p>用户姓名属性</p>
 	AttributeRealName *string `json:"AttributeRealName,omitnil,omitempty" name:"AttributeRealName"`
 
-	// 手机号属性
+	// <p>手机号属性</p>
 	AttributePhone *string `json:"AttributePhone,omitnil,omitempty" name:"AttributePhone"`
 
-	// 邮箱属性
+	// <p>邮箱属性</p>
 	AttributeEmail *string `json:"AttributeEmail,omitnil,omitempty" name:"AttributeEmail"`
 
-	// 请求LDAP服务的堡垒机实例
+	// <p>请求LDAP服务的堡垒机实例</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// 网络域Id
+	// <p>网络域Id</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DomainId *string `json:"DomainId,omitnil,omitempty" name:"DomainId"`
 }
 
 type LoginEvent struct {
-	// 用户名
+	// <p>用户名</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// 姓名
+	// <p>姓名</p>
 	RealName *string `json:"RealName,omitnil,omitempty" name:"RealName"`
 
-	// 操作时间
+	// <p>操作时间</p>
 	Time *string `json:"Time,omitnil,omitempty" name:"Time"`
 
-	// 来源IP
+	// <p>来源IP</p>
 	SourceIp *string `json:"SourceIp,omitnil,omitempty" name:"SourceIp"`
 
-	// 登录入口：1-字符界面,2-图形界面，3-web页面, 4-API
+	// <p>登录入口：1-字符界面,2-图形界面，3-web页面, 4-API</p>
 	Entry *uint64 `json:"Entry,omitnil,omitempty" name:"Entry"`
 
-	// 操作结果，1-成功，2-失败
+	// <p>操作结果</p><p>枚举值：</p><ul><li>1： 成功</li><li>2： 失败</li><li>3： 失败（账号已锁定）</li></ul>
 	Result *uint64 `json:"Result,omitnil,omitempty" name:"Result"`
 }
 
@@ -7388,14 +7378,14 @@ type LoginSetting struct {
 
 // Predefined struct for user
 type ModifyAccessWhiteListAutoStatusRequestParams struct {
-	// true：放开自动添加IP；false：不放开自动添加IP
+	// <p>是否放开自动添加IP</p><p>枚举值：</p><ul><li>true： 放开</li><li>false： 不放开</li></ul>
 	AllowAuto *bool `json:"AllowAuto,omitnil,omitempty" name:"AllowAuto"`
 }
 
 type ModifyAccessWhiteListAutoStatusRequest struct {
 	*tchttp.BaseRequest
 	
-	// true：放开自动添加IP；false：不放开自动添加IP
+	// <p>是否放开自动添加IP</p><p>枚举值：</p><ul><li>true： 放开</li><li>false： 不放开</li></ul>
 	AllowAuto *bool `json:"AllowAuto,omitnil,omitempty" name:"AllowAuto"`
 }
 
@@ -7564,198 +7554,194 @@ func (r *ModifyAccessWhiteListStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAclRequestParams struct {
-	// 访问权限名称，最大32字符，不能包含空白字符
+	// <p>访问权限名称，最大32字符，不能包含空白字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 是否开启磁盘映射
+	// <p>是否开启磁盘映射</p>
 	AllowDiskRedirect *bool `json:"AllowDiskRedirect,omitnil,omitempty" name:"AllowDiskRedirect"`
 
-	// 是否允许任意账号登录
+	// <p>是否允许任意账号登录</p>
 	AllowAnyAccount *bool `json:"AllowAnyAccount,omitnil,omitempty" name:"AllowAnyAccount"`
 
-	// 访问权限ID
+	// <p>访问权限ID</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 是否开启剪贴板文件上行，不传时默认为false
+	// <p>是否开启剪贴板文件上行，不传时默认为false</p>
 	AllowClipFileUp *bool `json:"AllowClipFileUp,omitnil,omitempty" name:"AllowClipFileUp"`
 
-	// 是否开启剪贴板文件下行，不传时默认为false
+	// <p>是否开启剪贴板文件下行，不传时默认为false</p>
 	AllowClipFileDown *bool `json:"AllowClipFileDown,omitnil,omitempty" name:"AllowClipFileDown"`
 
-	// 是否开启剪贴板文本（含图片）上行，不传时默认为false
+	// <p>是否开启剪贴板文本（含图片）上行，不传时默认为false</p>
 	AllowClipTextUp *bool `json:"AllowClipTextUp,omitnil,omitempty" name:"AllowClipTextUp"`
 
-	// 是否开启剪贴板文本（含图片）下行，不传时默认为false
+	// <p>是否开启剪贴板文本（含图片）下行，不传时默认为false</p>
 	AllowClipTextDown *bool `json:"AllowClipTextDown,omitnil,omitempty" name:"AllowClipTextDown"`
 
-	// 是否开启文件传输上传，不传时默认为false
+	// <p>是否开启文件传输上传，不传时默认为false</p>
 	AllowFileUp *bool `json:"AllowFileUp,omitnil,omitempty" name:"AllowFileUp"`
 
-	// 文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0
+	// <p>文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
 	MaxFileUpSize *uint64 `json:"MaxFileUpSize,omitnil,omitempty" name:"MaxFileUpSize"`
 
-	// 是否开启文件传输下载，不传时默认为false
+	// <p>是否开启文件传输下载，不传时默认为false</p>
 	AllowFileDown *bool `json:"AllowFileDown,omitnil,omitempty" name:"AllowFileDown"`
 
-	// 文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0
+	// <p>文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
 	MaxFileDownSize *uint64 `json:"MaxFileDownSize,omitnil,omitempty" name:"MaxFileDownSize"`
 
-	// 关联的用户ID
+	// <p>关联的用户ID</p>
 	UserIdSet []*uint64 `json:"UserIdSet,omitnil,omitempty" name:"UserIdSet"`
 
-	// 关联的用户组ID
+	// <p>关联的用户组ID</p>
 	UserGroupIdSet []*uint64 `json:"UserGroupIdSet,omitnil,omitempty" name:"UserGroupIdSet"`
 
-	// 关联的资产ID
+	// <p>关联的资产ID</p>
 	DeviceIdSet []*uint64 `json:"DeviceIdSet,omitnil,omitempty" name:"DeviceIdSet"`
 
-	// 关联的应用资产ID集合，不传时表示不选择任何应用资产
+	// <p>关联的应用资产ID集合，不传时表示不选择任何应用资产</p>
 	AppAssetIdSet []*uint64 `json:"AppAssetIdSet,omitnil,omitempty" name:"AppAssetIdSet"`
 
-	// 关联的资产组ID，不传时表示不选择任何资产组
+	// <p>关联的资产组ID，不传时表示不选择任何资产组</p>
 	DeviceGroupIdSet []*uint64 `json:"DeviceGroupIdSet,omitnil,omitempty" name:"DeviceGroupIdSet"`
 
-	// 关联的资产账号，不传时表示不选择任何资产账号
+	// <p>关联的资产账号，不传时表示不选择任何资产账号</p>
 	AccountSet []*string `json:"AccountSet,omitnil,omitempty" name:"AccountSet"`
 
-	// 关联的高危命令模板ID，不传时表示不选择任何模板
+	// <p>关联的高危命令模板ID，不传时表示不选择任何模板</p>
 	CmdTemplateIdSet []*uint64 `json:"CmdTemplateIdSet,omitnil,omitempty" name:"CmdTemplateIdSet"`
 
-	// 关联高危DB模板ID，不传时表示不选择任何模板
+	// <p>关联高危DB模板ID，不传时表示不选择任何模板</p>
 	ACTemplateIdSet []*string `json:"ACTemplateIdSet,omitnil,omitempty" name:"ACTemplateIdSet"`
 
-	// 是否开启 RDP 磁盘映射文件上传，不传时默认为false
+	// <p>是否开启 RDP 磁盘映射文件上传，不传时默认为false</p>
 	AllowDiskFileUp *bool `json:"AllowDiskFileUp,omitnil,omitempty" name:"AllowDiskFileUp"`
 
-	// 是否开启 RDP 磁盘映射文件下载，不传时默认为false
+	// <p>是否开启 RDP 磁盘映射文件下载，不传时默认为false</p>
 	AllowDiskFileDown *bool `json:"AllowDiskFileDown,omitnil,omitempty" name:"AllowDiskFileDown"`
 
-	// 是否开启rz sz文件上传，不传时默认为false
+	// <p>是否开启rz sz文件上传，不传时默认为false</p>
 	AllowShellFileUp *bool `json:"AllowShellFileUp,omitnil,omitempty" name:"AllowShellFileUp"`
 
-	// 是否开启rz sz文件下载，不传时默认为false
+	// <p>是否开启rz sz文件下载，不传时默认为false</p>
 	AllowShellFileDown *bool `json:"AllowShellFileDown,omitnil,omitempty" name:"AllowShellFileDown"`
 
-	// 是否开启 SFTP 文件删除，不传时默认为false
+	// <p>是否开启 SFTP 文件删除，不传时默认为false</p>
 	AllowFileDel *bool `json:"AllowFileDel,omitnil,omitempty" name:"AllowFileDel"`
 
-	// 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-	// 生效、失效时间不填则访问权限长期有效
+	// <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
 	ValidateFrom *string `json:"ValidateFrom,omitnil,omitempty" name:"ValidateFrom"`
 
-	// 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-	// 生效、失效时间不填则访问权限长期有效
+	// <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
 	ValidateTo *string `json:"ValidateTo,omitnil,omitempty" name:"ValidateTo"`
 
-	// 权限所属部门的ID，如：1.2.3
+	// <p>权限所属部门的ID，如：1.2.3</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 
-	// 是否允许使用访问串，不传时默认为true
+	// <p>是否允许使用访问串，不传时默认为true</p>
 	AllowAccessCredential *bool `json:"AllowAccessCredential,omitnil,omitempty" name:"AllowAccessCredential"`
 
-	// 是否允许键盘记录，不传时默认为false
+	// <p>是否允许键盘记录，不传时默认为false</p>
 	AllowKeyboardLogger *bool `json:"AllowKeyboardLogger,omitnil,omitempty" name:"AllowKeyboardLogger"`
 
-	// 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数
+	// <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数</p>
 	MaxAccessCredentialDuration *uint64 `json:"MaxAccessCredentialDuration,omitnil,omitempty" name:"MaxAccessCredentialDuration"`
 }
 
 type ModifyAclRequest struct {
 	*tchttp.BaseRequest
 	
-	// 访问权限名称，最大32字符，不能包含空白字符
+	// <p>访问权限名称，最大32字符，不能包含空白字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 是否开启磁盘映射
+	// <p>是否开启磁盘映射</p>
 	AllowDiskRedirect *bool `json:"AllowDiskRedirect,omitnil,omitempty" name:"AllowDiskRedirect"`
 
-	// 是否允许任意账号登录
+	// <p>是否允许任意账号登录</p>
 	AllowAnyAccount *bool `json:"AllowAnyAccount,omitnil,omitempty" name:"AllowAnyAccount"`
 
-	// 访问权限ID
+	// <p>访问权限ID</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 是否开启剪贴板文件上行，不传时默认为false
+	// <p>是否开启剪贴板文件上行，不传时默认为false</p>
 	AllowClipFileUp *bool `json:"AllowClipFileUp,omitnil,omitempty" name:"AllowClipFileUp"`
 
-	// 是否开启剪贴板文件下行，不传时默认为false
+	// <p>是否开启剪贴板文件下行，不传时默认为false</p>
 	AllowClipFileDown *bool `json:"AllowClipFileDown,omitnil,omitempty" name:"AllowClipFileDown"`
 
-	// 是否开启剪贴板文本（含图片）上行，不传时默认为false
+	// <p>是否开启剪贴板文本（含图片）上行，不传时默认为false</p>
 	AllowClipTextUp *bool `json:"AllowClipTextUp,omitnil,omitempty" name:"AllowClipTextUp"`
 
-	// 是否开启剪贴板文本（含图片）下行，不传时默认为false
+	// <p>是否开启剪贴板文本（含图片）下行，不传时默认为false</p>
 	AllowClipTextDown *bool `json:"AllowClipTextDown,omitnil,omitempty" name:"AllowClipTextDown"`
 
-	// 是否开启文件传输上传，不传时默认为false
+	// <p>是否开启文件传输上传，不传时默认为false</p>
 	AllowFileUp *bool `json:"AllowFileUp,omitnil,omitempty" name:"AllowFileUp"`
 
-	// 文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0
+	// <p>文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
 	MaxFileUpSize *uint64 `json:"MaxFileUpSize,omitnil,omitempty" name:"MaxFileUpSize"`
 
-	// 是否开启文件传输下载，不传时默认为false
+	// <p>是否开启文件传输下载，不传时默认为false</p>
 	AllowFileDown *bool `json:"AllowFileDown,omitnil,omitempty" name:"AllowFileDown"`
 
-	// 文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0
+	// <p>文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
 	MaxFileDownSize *uint64 `json:"MaxFileDownSize,omitnil,omitempty" name:"MaxFileDownSize"`
 
-	// 关联的用户ID
+	// <p>关联的用户ID</p>
 	UserIdSet []*uint64 `json:"UserIdSet,omitnil,omitempty" name:"UserIdSet"`
 
-	// 关联的用户组ID
+	// <p>关联的用户组ID</p>
 	UserGroupIdSet []*uint64 `json:"UserGroupIdSet,omitnil,omitempty" name:"UserGroupIdSet"`
 
-	// 关联的资产ID
+	// <p>关联的资产ID</p>
 	DeviceIdSet []*uint64 `json:"DeviceIdSet,omitnil,omitempty" name:"DeviceIdSet"`
 
-	// 关联的应用资产ID集合，不传时表示不选择任何应用资产
+	// <p>关联的应用资产ID集合，不传时表示不选择任何应用资产</p>
 	AppAssetIdSet []*uint64 `json:"AppAssetIdSet,omitnil,omitempty" name:"AppAssetIdSet"`
 
-	// 关联的资产组ID，不传时表示不选择任何资产组
+	// <p>关联的资产组ID，不传时表示不选择任何资产组</p>
 	DeviceGroupIdSet []*uint64 `json:"DeviceGroupIdSet,omitnil,omitempty" name:"DeviceGroupIdSet"`
 
-	// 关联的资产账号，不传时表示不选择任何资产账号
+	// <p>关联的资产账号，不传时表示不选择任何资产账号</p>
 	AccountSet []*string `json:"AccountSet,omitnil,omitempty" name:"AccountSet"`
 
-	// 关联的高危命令模板ID，不传时表示不选择任何模板
+	// <p>关联的高危命令模板ID，不传时表示不选择任何模板</p>
 	CmdTemplateIdSet []*uint64 `json:"CmdTemplateIdSet,omitnil,omitempty" name:"CmdTemplateIdSet"`
 
-	// 关联高危DB模板ID，不传时表示不选择任何模板
+	// <p>关联高危DB模板ID，不传时表示不选择任何模板</p>
 	ACTemplateIdSet []*string `json:"ACTemplateIdSet,omitnil,omitempty" name:"ACTemplateIdSet"`
 
-	// 是否开启 RDP 磁盘映射文件上传，不传时默认为false
+	// <p>是否开启 RDP 磁盘映射文件上传，不传时默认为false</p>
 	AllowDiskFileUp *bool `json:"AllowDiskFileUp,omitnil,omitempty" name:"AllowDiskFileUp"`
 
-	// 是否开启 RDP 磁盘映射文件下载，不传时默认为false
+	// <p>是否开启 RDP 磁盘映射文件下载，不传时默认为false</p>
 	AllowDiskFileDown *bool `json:"AllowDiskFileDown,omitnil,omitempty" name:"AllowDiskFileDown"`
 
-	// 是否开启rz sz文件上传，不传时默认为false
+	// <p>是否开启rz sz文件上传，不传时默认为false</p>
 	AllowShellFileUp *bool `json:"AllowShellFileUp,omitnil,omitempty" name:"AllowShellFileUp"`
 
-	// 是否开启rz sz文件下载，不传时默认为false
+	// <p>是否开启rz sz文件下载，不传时默认为false</p>
 	AllowShellFileDown *bool `json:"AllowShellFileDown,omitnil,omitempty" name:"AllowShellFileDown"`
 
-	// 是否开启 SFTP 文件删除，不传时默认为false
+	// <p>是否开启 SFTP 文件删除，不传时默认为false</p>
 	AllowFileDel *bool `json:"AllowFileDel,omitnil,omitempty" name:"AllowFileDel"`
 
-	// 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-	// 生效、失效时间不填则访问权限长期有效
+	// <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
 	ValidateFrom *string `json:"ValidateFrom,omitnil,omitempty" name:"ValidateFrom"`
 
-	// 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-	// 生效、失效时间不填则访问权限长期有效
+	// <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
 	ValidateTo *string `json:"ValidateTo,omitnil,omitempty" name:"ValidateTo"`
 
-	// 权限所属部门的ID，如：1.2.3
+	// <p>权限所属部门的ID，如：1.2.3</p>
 	DepartmentId *string `json:"DepartmentId,omitnil,omitempty" name:"DepartmentId"`
 
-	// 是否允许使用访问串，不传时默认为true
+	// <p>是否允许使用访问串，不传时默认为true</p>
 	AllowAccessCredential *bool `json:"AllowAccessCredential,omitnil,omitempty" name:"AllowAccessCredential"`
 
-	// 是否允许键盘记录，不传时默认为false
+	// <p>是否允许键盘记录，不传时默认为false</p>
 	AllowKeyboardLogger *bool `json:"AllowKeyboardLogger,omitnil,omitempty" name:"AllowKeyboardLogger"`
 
-	// 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数
+	// <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数</p>
 	MaxAccessCredentialDuration *uint64 `json:"MaxAccessCredentialDuration,omitnil,omitempty" name:"MaxAccessCredentialDuration"`
 }
 
@@ -8443,7 +8429,7 @@ type ModifyLDAPSettingRequestParams struct {
 	// <p>覆盖用户信息，false-不开启，true-开启</p>
 	Overwrite *bool `json:"Overwrite,omitnil,omitempty" name:"Overwrite"`
 
-	// <p>同步周期，30～60000之间的整数</p>
+	// <p>同步周期</p><p>取值范围：[30, 60000]</p><p>单位：分</p>
 	SyncPeriod *uint64 `json:"SyncPeriod,omitnil,omitempty" name:"SyncPeriod"`
 
 	// <p>是否同步全部，false-不开启，true-开启</p>
@@ -8510,7 +8496,7 @@ type ModifyLDAPSettingRequest struct {
 	// <p>覆盖用户信息，false-不开启，true-开启</p>
 	Overwrite *bool `json:"Overwrite,omitnil,omitempty" name:"Overwrite"`
 
-	// <p>同步周期，30～60000之间的整数</p>
+	// <p>同步周期</p><p>取值范围：[30, 60000]</p><p>单位：分</p>
 	SyncPeriod *uint64 `json:"SyncPeriod,omitnil,omitempty" name:"SyncPeriod"`
 
 	// <p>是否同步全部，false-不开启，true-开启</p>
@@ -9316,31 +9302,31 @@ type OperationEvent struct {
 }
 
 type OperationTask struct {
-	// 运维任务主键ID
+	// <p>运维任务主键ID</p>
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 运维任务ID
+	// <p>运维任务ID</p>
 	OperationId *string `json:"OperationId,omitnil,omitempty" name:"OperationId"`
 
-	// 运维任务名称
+	// <p>运维任务名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 创建用户
+	// <p>创建用户</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// 运维人员姓名
+	// <p>运维人员姓名</p>
 	RealName *string `json:"RealName,omitnil,omitempty" name:"RealName"`
 
-	// 任务类型，1 - 手工执行任务， 2 - 周期性任务
+	// <p>任务类型，1 - 手工执行任务， 2 - 周期性任务</p>
 	Type *uint64 `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 周期性任务执行间隔，单位天
+	// <p>周期性任务执行间隔时间</p><p>单位：天</p>
 	Period *uint64 `json:"Period,omitnil,omitempty" name:"Period"`
 
-	// 执行账户
+	// <p>下次执行时间</p>
 	NextTime *string `json:"NextTime,omitnil,omitempty" name:"NextTime"`
 
-	// 下一次执行时间
+	// <p>首次执行时间</p>
 	FirstTime *string `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
 }
 
@@ -9849,10 +9835,10 @@ type ResourceDeployZone struct {
 }
 
 type RunChangePwdTaskDetail struct {
-	// 资产id
+	// <p>资产id</p>
 	DeviceId *uint64 `json:"DeviceId,omitnil,omitempty" name:"DeviceId"`
 
-	// 资产账号
+	// <p>资产账号</p>
 	Account *string `json:"Account,omitnil,omitempty" name:"Account"`
 }
 
@@ -10373,7 +10359,7 @@ type SearchCommandResult struct {
 	// <p>设备部门名称</p>
 	DeviceDepartmentName *string `json:"DeviceDepartmentName,omitnil,omitempty" name:"DeviceDepartmentName"`
 
-	// <p>会话大小</p>
+	// <p>会话大小</p><p>单位：Byte</p>
 	Size *uint64 `json:"Size,omitnil,omitempty" name:"Size"`
 
 	// <p>签名值</p>
@@ -10385,7 +10371,7 @@ type SearchCommandResult struct {
 
 // Predefined struct for user
 type SearchFileBySidRequestParams struct {
-	// <p>若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话</p>
+	// <p>会话Id</p><p>若该字段设置值，则其他入参字段不作为搜索依据，仅按照Id值作为唯一过滤条件搜索会话信息</p>
 	Sid *string `json:"Sid,omitnil,omitempty" name:"Sid"`
 
 	// <p>是否创建审计日志,通过查看按钮调用时为true,其他为false</p>
@@ -10413,7 +10399,7 @@ type SearchFileBySidRequestParams struct {
 type SearchFileBySidRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话</p>
+	// <p>会话Id</p><p>若该字段设置值，则其他入参字段不作为搜索依据，仅按照Id值作为唯一过滤条件搜索会话信息</p>
 	Sid *string `json:"Sid,omitnil,omitempty" name:"Sid"`
 
 	// <p>是否创建审计日志,通过查看按钮调用时为true,其他为false</p>
@@ -10523,7 +10509,7 @@ type SearchFileBySidResult struct {
 	// <p>method为重命名、移动文件时代表移动后的新位置.其他情况为null</p>
 	FileNew *string `json:"FileNew,omitnil,omitempty" name:"FileNew"`
 
-	// <p>method为上传文件、下载文件、删除文件时显示文件大小。其他情况为null</p>
+	// <p>文件大小</p><p>单位：Byte</p><p>仅method为上传文件、下载文件、删除文件时显示文件大小。其他情况为0</p>
 	Size *int64 `json:"Size,omitnil,omitempty" name:"Size"`
 
 	// <p>堡垒机拦截情况, 1-已放行，  2-已阻断</p>
@@ -10738,7 +10724,7 @@ type SearchFileResult struct {
 	// <p>协议</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
-	// <p>文件大小</p>
+	// <p>文件大小</p><p>单位：Byte</p>
 	Size *uint64 `json:"Size,omitnil,omitempty" name:"Size"`
 
 	// <p>复核时间</p>
@@ -10864,122 +10850,122 @@ func (r *SearchSessionCommandResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type SearchSessionRequestParams struct {
-	// 内部Ip
+	// <p>内部Ip</p>
 	PrivateIp *string `json:"PrivateIp,omitnil,omitempty" name:"PrivateIp"`
 
-	// 外部Ip
+	// <p>外部Ip</p>
 	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
 
-	// 用户名，长度不超过20
+	// <p>用户名，长度不超过20</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// 账号，长度不超过64
+	// <p>账号，长度不超过64</p>
 	Account *string `json:"Account,omitnil,omitempty" name:"Account"`
 
-	// 来源Ip
+	// <p>来源Ip</p>
 	FromIp *string `json:"FromIp,omitnil,omitempty" name:"FromIp"`
 
-	// 搜索区间的开始时间。若入参是Id，则非必传，否则为必传。
+	// <p>搜索区间的开始时间。若入参是Id，则非必传，否则为必传。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 搜索区间的结束时间
+	// <p>搜索区间的结束时间</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。
+	// <p>会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。</p>
 	Kind *uint64 `json:"Kind,omitnil,omitempty" name:"Kind"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 分页的页内记录数，默认为20，最大200
+	// <p>分页的页内记录数，默认为20，最大200</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 姓名，长度不超过20
+	// <p>姓名，长度不超过20</p>
 	RealName *string `json:"RealName,omitnil,omitempty" name:"RealName"`
 
-	// 主机名，长度不超过64
+	// <p>主机名，长度不超过64</p>
 	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
 
-	// 状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话
+	// <p>状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 状态，1为活跃，2为结束，3为强制离线
+	// <p>状态，1为活跃，2为结束，3为强制离线</p>
 	StatusSet []*uint64 `json:"StatusSet,omitnil,omitempty" name:"StatusSet"`
 
-	// 若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话
+	// <p>会话Id</p><p>若该字段有设置值，则其他入参字段不作为搜索依据，仅按照入参Id作为过滤条件搜索会话</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 应用资产类型, 1-web
+	// <p>应用资产类型, 1-web</p>
 	AppAssetKindSet []*uint64 `json:"AppAssetKindSet,omitnil,omitempty" name:"AppAssetKindSet"`
 
-	// 应用资产Url
+	// <p>应用资产Url</p>
 	AppAssetUrl *string `json:"AppAssetUrl,omitnil,omitempty" name:"AppAssetUrl"`
 
-	// 资产类型
+	// <p>资产类型</p>
 	DeviceKind *string `json:"DeviceKind,omitnil,omitempty" name:"DeviceKind"`
 
-	// 资产类型 Linux, EKS,TKE
+	// <p>资产类型 Linux, EKS,TKE</p>
 	DeviceKindSet []*string `json:"DeviceKindSet,omitnil,omitempty" name:"DeviceKindSet"`
 }
 
 type SearchSessionRequest struct {
 	*tchttp.BaseRequest
 	
-	// 内部Ip
+	// <p>内部Ip</p>
 	PrivateIp *string `json:"PrivateIp,omitnil,omitempty" name:"PrivateIp"`
 
-	// 外部Ip
+	// <p>外部Ip</p>
 	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
 
-	// 用户名，长度不超过20
+	// <p>用户名，长度不超过20</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// 账号，长度不超过64
+	// <p>账号，长度不超过64</p>
 	Account *string `json:"Account,omitnil,omitempty" name:"Account"`
 
-	// 来源Ip
+	// <p>来源Ip</p>
 	FromIp *string `json:"FromIp,omitnil,omitempty" name:"FromIp"`
 
-	// 搜索区间的开始时间。若入参是Id，则非必传，否则为必传。
+	// <p>搜索区间的开始时间。若入参是Id，则非必传，否则为必传。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 搜索区间的结束时间
+	// <p>搜索区间的结束时间</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。
+	// <p>会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。</p>
 	Kind *uint64 `json:"Kind,omitnil,omitempty" name:"Kind"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 分页的页内记录数，默认为20，最大200
+	// <p>分页的页内记录数，默认为20，最大200</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 姓名，长度不超过20
+	// <p>姓名，长度不超过20</p>
 	RealName *string `json:"RealName,omitnil,omitempty" name:"RealName"`
 
-	// 主机名，长度不超过64
+	// <p>主机名，长度不超过64</p>
 	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
 
-	// 状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话
+	// <p>状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 状态，1为活跃，2为结束，3为强制离线
+	// <p>状态，1为活跃，2为结束，3为强制离线</p>
 	StatusSet []*uint64 `json:"StatusSet,omitnil,omitempty" name:"StatusSet"`
 
-	// 若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话
+	// <p>会话Id</p><p>若该字段有设置值，则其他入参字段不作为搜索依据，仅按照入参Id作为过滤条件搜索会话</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 应用资产类型, 1-web
+	// <p>应用资产类型, 1-web</p>
 	AppAssetKindSet []*uint64 `json:"AppAssetKindSet,omitnil,omitempty" name:"AppAssetKindSet"`
 
-	// 应用资产Url
+	// <p>应用资产Url</p>
 	AppAssetUrl *string `json:"AppAssetUrl,omitnil,omitempty" name:"AppAssetUrl"`
 
-	// 资产类型
+	// <p>资产类型</p>
 	DeviceKind *string `json:"DeviceKind,omitnil,omitempty" name:"DeviceKind"`
 
-	// 资产类型 Linux, EKS,TKE
+	// <p>资产类型 Linux, EKS,TKE</p>
 	DeviceKindSet []*string `json:"DeviceKindSet,omitnil,omitempty" name:"DeviceKindSet"`
 }
 
@@ -11022,10 +11008,10 @@ func (r *SearchSessionRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type SearchSessionResponseParams struct {
-	// 记录数
+	// <p>记录数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 会话信息列表
+	// <p>会话信息列表</p>
 	SessionSet []*SessionResult `json:"SessionSet,omitnil,omitempty" name:"SessionSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -11293,91 +11279,91 @@ type SecuritySetting struct {
 }
 
 type SessionResult struct {
-	// 用户名
+	// <p>用户名</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// 姓名
+	// <p>姓名</p>
 	RealName *string `json:"RealName,omitnil,omitempty" name:"RealName"`
 
-	// 主机账号
+	// <p>主机账号</p>
 	Account *string `json:"Account,omitnil,omitempty" name:"Account"`
 
-	// 开始时间
+	// <p>开始时间</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 结束时间
+	// <p>结束时间</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 会话大小
+	// <p>会话大小</p><p>单位：Byte</p>
 	Size *uint64 `json:"Size,omitnil,omitempty" name:"Size"`
 
-	// 设备ID
+	// <p>设备ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 设备名
+	// <p>设备名</p>
 	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
 
-	// 内部Ip
+	// <p>内部Ip</p>
 	PrivateIp *string `json:"PrivateIp,omitnil,omitempty" name:"PrivateIp"`
 
-	// 外部Ip
+	// <p>外部Ip</p>
 	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
 
-	// 来源Ip
+	// <p>来源Ip</p>
 	FromIp *string `json:"FromIp,omitnil,omitempty" name:"FromIp"`
 
-	// 会话持续时长
+	// <p>会话持续时长</p><p>单位：秒</p>
 	Duration *float64 `json:"Duration,omitnil,omitempty" name:"Duration"`
 
-	// 该会话内命令数量 ，搜索图形会话时该字段无意义
+	// <p>该会话内命令数量 ，搜索图形会话时该字段无意义</p>
 	Count *uint64 `json:"Count,omitnil,omitempty" name:"Count"`
 
-	// 该会话内高危命令数，搜索图形时该字段无意义
+	// <p>该会话内高危命令数，搜索图形时该字段无意义</p>
 	DangerCount *uint64 `json:"DangerCount,omitnil,omitempty" name:"DangerCount"`
 
-	// 会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误
+	// <p>会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 会话Id
+	// <p>会话Id</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 设备所属的地域
+	// <p>设备所属的地域</p>
 	ApCode *string `json:"ApCode,omitnil,omitempty" name:"ApCode"`
 
-	// 会话协议
+	// <p>会话协议</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
-	// 应用资产类型：1-web
+	// <p>应用资产类型：1-web</p>
 	AppAssetKind *uint64 `json:"AppAssetKind,omitnil,omitempty" name:"AppAssetKind"`
 
-	// 应用资产url
+	// <p>应用资产url</p>
 	AppAssetUrl *string `json:"AppAssetUrl,omitnil,omitempty" name:"AppAssetUrl"`
 
-	// 回放类型 默认0, 1-rfb 2-mp4 3-ssh
+	// <p>回放类型 默认0, 1-rfb 2-mp4 3-ssh</p>
 	ReplayType *uint64 `json:"ReplayType,omitnil,omitempty" name:"ReplayType"`
 
-	// 会话资产类型
+	// <p>会话资产类型</p>
 	DeviceKind *string `json:"DeviceKind,omitnil,omitempty" name:"DeviceKind"`
 
-	// K8S集群命名空间
+	// <p>K8S集群命名空间</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// K8S集群工作负载
+	// <p>K8S集群工作负载</p>
 	Workload *string `json:"Workload,omitnil,omitempty" name:"Workload"`
 
-	// K8S集群容器名称
+	// <p>K8S集群容器名称</p>
 	PodName *string `json:"PodName,omitnil,omitempty" name:"PodName"`
 
-	// 访问方式 1-直链 2-客户端 3-web 大部分情况下是2
+	// <p>访问方式 1-直链 2-客户端 3-web 大部分情况下是2</p>
 	Mode *uint64 `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// 是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断
+	// <p>是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断</p>
 	DisableMonitor *int64 `json:"DisableMonitor,omitnil,omitempty" name:"DisableMonitor"`
 
-	// 实时入带宽，单位Mbps
+	// <p>实时入带宽，单位Mbps</p>
 	RealTimeBandwidthIn *float64 `json:"RealTimeBandwidthIn,omitnil,omitempty" name:"RealTimeBandwidthIn"`
 
-	// 实时出带宽，单位Mbps
+	// <p>实时出带宽，单位Mbps</p>
 	RealTimeBandwidthOut *float64 `json:"RealTimeBandwidthOut,omitnil,omitempty" name:"RealTimeBandwidthOut"`
 }
 

@@ -349,6 +349,31 @@ type BuiltinModel struct {
 	AgentCount *int64 `json:"AgentCount,omitnil,omitempty" name:"AgentCount"`
 }
 
+type CapabilityBlock struct {
+	// <p>块类型：text / image / video，其他取值拒绝</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>文字块正文；Type=text 时必填，最多 2000 字符，不得携带 URL/Poster</p>
+	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
+
+	// <p>Url</p>
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
+
+	// <p>图片替代文本 / 视频标题，最多 120 字符</p>
+	Alt *string `json:"Alt,omitnil,omitempty" name:"Alt"`
+
+	// <p>视频封面；Type=video 时 URL 与 Poster 至少一个，只有 Poster 表示仅封面预览</p>
+	Poster *string `json:"Poster,omitnil,omitempty" name:"Poster"`
+
+	// <p>视频时长（秒），仅展示用，0 表示未知，不能为负</p>
+	DurationSeconds *int64 `json:"DurationSeconds,omitnil,omitempty" name:"DurationSeconds"`
+}
+
+type CapabilityIntro struct {
+	// <p>有序内容块，顺序即展示顺序；最多 8 块，图片块 ≤6，视频块 ≤1，序列化后不超过 32 KB</p>
+	Blocks []*CapabilityBlock `json:"Blocks,omitnil,omitempty" name:"Blocks"`
+}
+
 type ChatEndpoint struct {
 	// 接入点类型：PUBLIC（公网）/ PRIVATE（私网，预留）
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -750,6 +775,9 @@ type CreateAgentRequestParams struct {
 
 	// <p>记忆开关</p>
 	MemoryEnabled *bool `json:"MemoryEnabled,omitnil,omitempty" name:"MemoryEnabled"`
+
+	// <p>能力介绍（Agent 级属性，不跟版本）。结构为有序块数组 {Blocks:[...]}；缺省 / null / Blocks 为空数组 = 未配置，读侧回退 Description。最多 8 块、图片块 ≤6、视频块 ≤1、序列化后 ≤32 KB；图片/视频地址必须是 DescribeUploadCredential（Kind=PUBLIC）返回的 PublicUrl 前缀下的 http(s) 地址，否则返回 InvalidParameter.CapabilityIntro</p>
+	CapabilityIntro *CapabilityIntro `json:"CapabilityIntro,omitnil,omitempty" name:"CapabilityIntro"`
 }
 
 type CreateAgentRequest struct {
@@ -778,6 +806,9 @@ type CreateAgentRequest struct {
 
 	// <p>记忆开关</p>
 	MemoryEnabled *bool `json:"MemoryEnabled,omitnil,omitempty" name:"MemoryEnabled"`
+
+	// <p>能力介绍（Agent 级属性，不跟版本）。结构为有序块数组 {Blocks:[...]}；缺省 / null / Blocks 为空数组 = 未配置，读侧回退 Description。最多 8 块、图片块 ≤6、视频块 ≤1、序列化后 ≤32 KB；图片/视频地址必须是 DescribeUploadCredential（Kind=PUBLIC）返回的 PublicUrl 前缀下的 http(s) 地址，否则返回 InvalidParameter.CapabilityIntro</p>
+	CapabilityIntro *CapabilityIntro `json:"CapabilityIntro,omitnil,omitempty" name:"CapabilityIntro"`
 }
 
 func (r *CreateAgentRequest) ToJsonString() string {
@@ -800,6 +831,7 @@ func (r *CreateAgentRequest) FromJsonString(s string) error {
 	delete(f, "ConnectorSet")
 	delete(f, "AccountId")
 	delete(f, "MemoryEnabled")
+	delete(f, "CapabilityIntro")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAgentRequest has unknown keys!", "")
 	}
@@ -5117,7 +5149,7 @@ type SkillCounts struct {
 }
 
 type SkillItem struct {
-	// 技能来源：BUILTIN（内置）/ CUSTOM（自建）/ AUTHORIZED（企业授权）
+	// <p>技能来源：builtin、custom</p>
 	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
 
 	// <p>slug（仅 custom 返回）</p>
@@ -5145,11 +5177,17 @@ type SkillItem struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SkillVersion *string `json:"SkillVersion,omitnil,omitempty" name:"SkillVersion"`
 
-	// 创建时间，RFC3339 UTC 格式（如 2026-08-11T09:23:10Z）
+	// <p>创建时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 更新时间，RFC3339 UTC 格式（如 2026-09-15T06:51:26Z）
+	// <p>更新时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>启停状态：enabled、disabled</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>扫描状态</p><p>枚举值：</p><ul><li>CHECKING： 检查中</li><li>INVALID： 失效</li><li>READY： 已准备</li></ul>
+	ScanStatus *string `json:"ScanStatus,omitnil,omitempty" name:"ScanStatus"`
 }
 
 type TargetOptions struct {
