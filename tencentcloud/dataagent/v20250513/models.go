@@ -242,6 +242,18 @@ type ChatAIRequestParams struct {
 
 	// <p>版本信息</p>
 	ArchVersion *string `json:"ArchVersion,omitnil,omitempty" name:"ArchVersion"`
+
+	// <p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p>
+	ClientRequestId *string `json:"ClientRequestId,omitnil,omitempty" name:"ClientRequestId"`
+
+	// <p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul>
+	Operation *string `json:"Operation,omitnil,omitempty" name:"Operation"`
+
+	// <p>目标排队消息 ID，run_now 必填</p>
+	QueueId *string `json:"QueueId,omitnil,omitempty" name:"QueueId"`
+
+	// <p>立即执行幂等键，重试保持不变，run_now 必填</p>
+	CommandId *string `json:"CommandId,omitnil,omitempty" name:"CommandId"`
 }
 
 type ChatAIRequest struct {
@@ -279,6 +291,18 @@ type ChatAIRequest struct {
 
 	// <p>版本信息</p>
 	ArchVersion *string `json:"ArchVersion,omitnil,omitempty" name:"ArchVersion"`
+
+	// <p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p>
+	ClientRequestId *string `json:"ClientRequestId,omitnil,omitempty" name:"ClientRequestId"`
+
+	// <p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul>
+	Operation *string `json:"Operation,omitnil,omitempty" name:"Operation"`
+
+	// <p>目标排队消息 ID，run_now 必填</p>
+	QueueId *string `json:"QueueId,omitnil,omitempty" name:"QueueId"`
+
+	// <p>立即执行幂等键，重试保持不变，run_now 必填</p>
+	CommandId *string `json:"CommandId,omitnil,omitempty" name:"CommandId"`
 }
 
 func (r *ChatAIRequest) ToJsonString() string {
@@ -304,6 +328,10 @@ func (r *ChatAIRequest) FromJsonString(s string) error {
 	delete(f, "OldRecordId")
 	delete(f, "KnowledgeBaseIds")
 	delete(f, "ArchVersion")
+	delete(f, "ClientRequestId")
+	delete(f, "Operation")
+	delete(f, "QueueId")
+	delete(f, "CommandId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ChatAIRequest has unknown keys!", "")
 	}
@@ -1960,21 +1988,33 @@ type SessionTargetInfo struct {
 
 // Predefined struct for user
 type StopChatAIRequestParams struct {
-	// 会话ID
+	// <p>会话ID</p>
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>项目id</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>指定停止某个 Run；省略时停止当前活动 Run</p>
+	RunId *string `json:"RunId,omitnil,omitempty" name:"RunId"`
 }
 
 type StopChatAIRequest struct {
 	*tchttp.BaseRequest
 	
-	// 会话ID
+	// <p>会话ID</p>
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>项目id</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>指定停止某个 Run；省略时停止当前活动 Run</p>
+	RunId *string `json:"RunId,omitnil,omitempty" name:"RunId"`
 }
 
 func (r *StopChatAIRequest) ToJsonString() string {
@@ -1991,6 +2031,8 @@ func (r *StopChatAIRequest) FromJsonString(s string) error {
 	}
 	delete(f, "SessionId")
 	delete(f, "InstanceId")
+	delete(f, "ProjectId")
+	delete(f, "RunId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StopChatAIRequest has unknown keys!", "")
 	}
@@ -1999,7 +2041,7 @@ func (r *StopChatAIRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type StopChatAIResponseParams struct {
-	// 会话
+	// <p>会话</p>
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

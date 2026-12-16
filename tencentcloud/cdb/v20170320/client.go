@@ -7855,6 +7855,64 @@ func (c *Client) IsolateDBInstanceWithContext(ctx context.Context, request *Isol
     return
 }
 
+func NewLockAccountRequest() (request *LockAccountRequest) {
+    request = &LockAccountRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cdb", APIVersion, "LockAccount")
+    
+    
+    return
+}
+
+func NewLockAccountResponse() (response *LockAccountResponse) {
+    response = &LockAccountResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// LockAccount
+// 本接口（LockAccount）用于锁定云数据库MySQL账号。锁定后账号无法登录，并自动断开主实例所有存量连接。然后尝试依次断开RO、DR的存量链接。仅本地盘实例（MySQL 5.7/8.0/8.4）支持。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_RESPONSEVALUEERROR = "FailedOperation.ResponseValueError"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUEERROR = "InvalidParameterValue.InvalidParameterValueError"
+//  OPERATIONDENIED_INSTTYPENOTSUPPORT = "OperationDenied.InstTypeNotSupport"
+//  OPERATIONDENIED_OPERATIONDENIEDERROR = "OperationDenied.OperationDeniedError"
+//  RESOURCENOTFOUND_CDBINSTANCENOTFOUNDERROR = "ResourceNotFound.CdbInstanceNotFoundError"
+func (c *Client) LockAccount(request *LockAccountRequest) (response *LockAccountResponse, err error) {
+    return c.LockAccountWithContext(context.Background(), request)
+}
+
+// LockAccount
+// 本接口（LockAccount）用于锁定云数据库MySQL账号。锁定后账号无法登录，并自动断开主实例所有存量连接。然后尝试依次断开RO、DR的存量链接。仅本地盘实例（MySQL 5.7/8.0/8.4）支持。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_RESPONSEVALUEERROR = "FailedOperation.ResponseValueError"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUEERROR = "InvalidParameterValue.InvalidParameterValueError"
+//  OPERATIONDENIED_INSTTYPENOTSUPPORT = "OperationDenied.InstTypeNotSupport"
+//  OPERATIONDENIED_OPERATIONDENIEDERROR = "OperationDenied.OperationDeniedError"
+//  RESOURCENOTFOUND_CDBINSTANCENOTFOUNDERROR = "ResourceNotFound.CdbInstanceNotFoundError"
+func (c *Client) LockAccountWithContext(ctx context.Context, request *LockAccountRequest) (response *LockAccountResponse, err error) {
+    if request == nil {
+        request = NewLockAccountRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cdb", APIVersion, "LockAccount")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("LockAccount require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewLockAccountResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyAccountDescriptionRequest() (request *ModifyAccountDescriptionRequest) {
     request = &ModifyAccountDescriptionRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -11931,6 +11989,64 @@ func (c *Client) SwitchForUpgradeWithContext(ctx context.Context, request *Switc
     request.SetContext(ctx)
     
     response = NewSwitchForUpgradeResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewUnlockAccountRequest() (request *UnlockAccountRequest) {
+    request = &UnlockAccountRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cdb", APIVersion, "UnlockAccount")
+    
+    
+    return
+}
+
+func NewUnlockAccountResponse() (response *UnlockAccountResponse) {
+    response = &UnlockAccountResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UnlockAccount
+// 本接口（UnlockAccount）用于解锁云数据库MySQL账号。解锁后账号恢复正常登录。仅本地盘实例（MySQL 5.7/8.0/8.4）支持
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_RESPONSEVALUEERROR = "FailedOperation.ResponseValueError"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUEERROR = "InvalidParameterValue.InvalidParameterValueError"
+//  OPERATIONDENIED_INSTTYPENOTSUPPORT = "OperationDenied.InstTypeNotSupport"
+//  OPERATIONDENIED_OPERATIONDENIEDERROR = "OperationDenied.OperationDeniedError"
+//  RESOURCENOTFOUND_CDBINSTANCENOTFOUNDERROR = "ResourceNotFound.CdbInstanceNotFoundError"
+func (c *Client) UnlockAccount(request *UnlockAccountRequest) (response *UnlockAccountResponse, err error) {
+    return c.UnlockAccountWithContext(context.Background(), request)
+}
+
+// UnlockAccount
+// 本接口（UnlockAccount）用于解锁云数据库MySQL账号。解锁后账号恢复正常登录。仅本地盘实例（MySQL 5.7/8.0/8.4）支持
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_RESPONSEVALUEERROR = "FailedOperation.ResponseValueError"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUEERROR = "InvalidParameterValue.InvalidParameterValueError"
+//  OPERATIONDENIED_INSTTYPENOTSUPPORT = "OperationDenied.InstTypeNotSupport"
+//  OPERATIONDENIED_OPERATIONDENIEDERROR = "OperationDenied.OperationDeniedError"
+//  RESOURCENOTFOUND_CDBINSTANCENOTFOUNDERROR = "ResourceNotFound.CdbInstanceNotFoundError"
+func (c *Client) UnlockAccountWithContext(ctx context.Context, request *UnlockAccountRequest) (response *UnlockAccountResponse, err error) {
+    if request == nil {
+        request = NewUnlockAccountRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cdb", APIVersion, "UnlockAccount")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UnlockAccount require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUnlockAccountResponse()
     err = c.Send(request, response)
     return
 }

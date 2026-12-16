@@ -3777,6 +3777,60 @@ func (c *Client) DeleteCloudStorageEventWithContext(ctx context.Context, request
     return
 }
 
+func NewDeleteCloudStorageVideoRequest() (request *DeleteCloudStorageVideoRequest) {
+    request = &DeleteCloudStorageVideoRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("iotexplorer", APIVersion, "DeleteCloudStorageVideo")
+    
+    
+    return
+}
+
+func NewDeleteCloudStorageVideoResponse() (response *DeleteCloudStorageVideoResponse) {
+    response = &DeleteCloudStorageVideoResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteCloudStorageVideo
+// 删除云存视频
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DeleteCloudStorageVideo(request *DeleteCloudStorageVideoRequest) (response *DeleteCloudStorageVideoResponse, err error) {
+    return c.DeleteCloudStorageVideoWithContext(context.Background(), request)
+}
+
+// DeleteCloudStorageVideo
+// 删除云存视频
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DeleteCloudStorageVideoWithContext(ctx context.Context, request *DeleteCloudStorageVideoRequest) (response *DeleteCloudStorageVideoResponse, err error) {
+    if request == nil {
+        request = NewDeleteCloudStorageVideoRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "iotexplorer", APIVersion, "DeleteCloudStorageVideo")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteCloudStorageVideo require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteCloudStorageVideoResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteDeviceRequest() (request *DeleteDeviceRequest) {
     request = &DeleteDeviceRequest{
         BaseRequest: &tchttp.BaseRequest{},

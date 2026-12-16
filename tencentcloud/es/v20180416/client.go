@@ -6337,6 +6337,152 @@ func (c *Client) UpdateRequestTargetNodeTypesWithContext(ctx context.Context, re
     return
 }
 
+func NewUpdateServerlessDiRequest() (request *UpdateServerlessDiRequest) {
+    request = &UpdateServerlessDiRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("es", APIVersion, "UpdateServerlessDi")
+    
+    
+    return
+}
+
+func NewUpdateServerlessDiResponse() (response *UpdateServerlessDiResponse) {
+    response = &UpdateServerlessDiResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UpdateServerlessDi
+// 更新serverless数据接入
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnAuthorizedOperation"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CLUSTERRESOURCELIMITERROR = "FailedOperation.ClusterResourceLimitError"
+//  FAILEDOPERATION_DISKCOUNTPARAMERROR = "FailedOperation.DiskCountParamError"
+//  FAILEDOPERATION_ERRORCLUSTERSTATE = "FailedOperation.ErrorClusterState"
+//  FAILEDOPERATION_ERRORCLUSTERSTATECLOSE = "FailedOperation.ErrorClusterStateClose"
+//  FAILEDOPERATION_ERRORCLUSTERSTATENOREPLICATION = "FailedOperation.ErrorClusterStateNoReplication"
+//  FAILEDOPERATION_ERRORCLUSTERSTATEUNHEALTH = "FailedOperation.ErrorClusterStateUnhealth"
+//  FAILEDOPERATION_NOPAYMENT = "FailedOperation.NoPayment"
+//  FAILEDOPERATION_NOTAUTHENTICATED = "FailedOperation.NotAuthenticated"
+//  FAILEDOPERATION_UNSUPPORTEDLOCALDISKROLLUPSCALEUPORDOWN = "FailedOperation.UnsupportedLocalDiskRollUpScaleUpOrDown"
+//  FAILEDOPERATION_UNSUPPORTEDRESETNODETYPEANDSCALEOUTDISK = "FailedOperation.UnsupportedResetNodeTypeAndScaleOutDisk"
+//  FAILEDOPERATION_UNSUPPORTEDRESTSCALEDOWNANDMODIFYDISK = "FailedOperation.UnsupportedRestScaleDownAndModifyDisk"
+//  FAILEDOPERATION_UNSUPPORTEDREVERSEREGULATIONNODETYPEANDDISK = "FailedOperation.UnsupportedReverseRegulationNodeTypeAndDisk"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INDEXNAMEEXIST = "InvalidParameter.IndexNameExist"
+//  INVALIDPARAMETER_INDEXNAMEINVALID = "InvalidParameter.IndexNameInvalid"
+//  INVALIDPARAMETER_SPACENAMEEXIST = "InvalidParameter.SpaceNameExist"
+//  INVALIDPARAMETER_SPACENAMEINVALID = "InvalidParameter.SpaceNameInvalid"
+//  INVALIDPARAMETER_UNSUPPORTDISKSIZE = "InvalidParameter.UnsupportDiskSize"
+//  INVALIDPARAMETER_UNSUPPORTNODETYPETOOHIGH = "InvalidParameter.UnsupportNodeTypeTooHigh"
+//  INVALIDPARAMETER_UNSUPPORTNODETYPETOOLOW = "InvalidParameter.UnsupportNodeTypeTooLow"
+//  INVALIDPARAMETER_UNSUPPORTREADRATE = "InvalidParameter.UnsupportReadRate"
+//  INVALIDPARAMETER_UNSUPPORTWRITERATE = "InvalidParameter.UnsupportWriteRate"
+//  INVALIDPARAMETER_USERNAMEEXIST = "InvalidParameter.UsernameExist"
+//  INVALIDPARAMETER_USERNAMEINVALID = "InvalidParameter.UsernameInvalid"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_INDEXCOUNT = "LimitExceeded.IndexCount"
+//  LIMITEXCEEDED_INDEXCREATE = "LimitExceeded.IndexCreate"
+//  LIMITEXCEEDED_SPACECOUNT = "LimitExceeded.SpaceCount"
+//  LIMITEXCEEDED_SPACECREATE = "LimitExceeded.SpaceCreate"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_BALANCE = "ResourceInsufficient.Balance"
+//  RESOURCEINSUFFICIENT_HIDDENZONE = "ResourceInsufficient.HiddenZone"
+//  RESOURCEINSUFFICIENT_SUBNET = "ResourceInsufficient.Subnet"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) UpdateServerlessDi(request *UpdateServerlessDiRequest) (response *UpdateServerlessDiResponse, err error) {
+    return c.UpdateServerlessDiWithContext(context.Background(), request)
+}
+
+// UpdateServerlessDi
+// 更新serverless数据接入
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnAuthorizedOperation"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CLUSTERRESOURCELIMITERROR = "FailedOperation.ClusterResourceLimitError"
+//  FAILEDOPERATION_DISKCOUNTPARAMERROR = "FailedOperation.DiskCountParamError"
+//  FAILEDOPERATION_ERRORCLUSTERSTATE = "FailedOperation.ErrorClusterState"
+//  FAILEDOPERATION_ERRORCLUSTERSTATECLOSE = "FailedOperation.ErrorClusterStateClose"
+//  FAILEDOPERATION_ERRORCLUSTERSTATENOREPLICATION = "FailedOperation.ErrorClusterStateNoReplication"
+//  FAILEDOPERATION_ERRORCLUSTERSTATEUNHEALTH = "FailedOperation.ErrorClusterStateUnhealth"
+//  FAILEDOPERATION_NOPAYMENT = "FailedOperation.NoPayment"
+//  FAILEDOPERATION_NOTAUTHENTICATED = "FailedOperation.NotAuthenticated"
+//  FAILEDOPERATION_UNSUPPORTEDLOCALDISKROLLUPSCALEUPORDOWN = "FailedOperation.UnsupportedLocalDiskRollUpScaleUpOrDown"
+//  FAILEDOPERATION_UNSUPPORTEDRESETNODETYPEANDSCALEOUTDISK = "FailedOperation.UnsupportedResetNodeTypeAndScaleOutDisk"
+//  FAILEDOPERATION_UNSUPPORTEDRESTSCALEDOWNANDMODIFYDISK = "FailedOperation.UnsupportedRestScaleDownAndModifyDisk"
+//  FAILEDOPERATION_UNSUPPORTEDREVERSEREGULATIONNODETYPEANDDISK = "FailedOperation.UnsupportedReverseRegulationNodeTypeAndDisk"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INDEXNAMEEXIST = "InvalidParameter.IndexNameExist"
+//  INVALIDPARAMETER_INDEXNAMEINVALID = "InvalidParameter.IndexNameInvalid"
+//  INVALIDPARAMETER_SPACENAMEEXIST = "InvalidParameter.SpaceNameExist"
+//  INVALIDPARAMETER_SPACENAMEINVALID = "InvalidParameter.SpaceNameInvalid"
+//  INVALIDPARAMETER_UNSUPPORTDISKSIZE = "InvalidParameter.UnsupportDiskSize"
+//  INVALIDPARAMETER_UNSUPPORTNODETYPETOOHIGH = "InvalidParameter.UnsupportNodeTypeTooHigh"
+//  INVALIDPARAMETER_UNSUPPORTNODETYPETOOLOW = "InvalidParameter.UnsupportNodeTypeTooLow"
+//  INVALIDPARAMETER_UNSUPPORTREADRATE = "InvalidParameter.UnsupportReadRate"
+//  INVALIDPARAMETER_UNSUPPORTWRITERATE = "InvalidParameter.UnsupportWriteRate"
+//  INVALIDPARAMETER_USERNAMEEXIST = "InvalidParameter.UsernameExist"
+//  INVALIDPARAMETER_USERNAMEINVALID = "InvalidParameter.UsernameInvalid"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_INDEXCOUNT = "LimitExceeded.IndexCount"
+//  LIMITEXCEEDED_INDEXCREATE = "LimitExceeded.IndexCreate"
+//  LIMITEXCEEDED_SPACECOUNT = "LimitExceeded.SpaceCount"
+//  LIMITEXCEEDED_SPACECREATE = "LimitExceeded.SpaceCreate"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_BALANCE = "ResourceInsufficient.Balance"
+//  RESOURCEINSUFFICIENT_HIDDENZONE = "ResourceInsufficient.HiddenZone"
+//  RESOURCEINSUFFICIENT_SUBNET = "ResourceInsufficient.Subnet"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) UpdateServerlessDiWithContext(ctx context.Context, request *UpdateServerlessDiRequest) (response *UpdateServerlessDiResponse, err error) {
+    if request == nil {
+        request = NewUpdateServerlessDiRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "es", APIVersion, "UpdateServerlessDi")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UpdateServerlessDi require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUpdateServerlessDiResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewUpdateServerlessInstanceRequest() (request *UpdateServerlessInstanceRequest) {
     request = &UpdateServerlessInstanceRequest{
         BaseRequest: &tchttp.BaseRequest{},

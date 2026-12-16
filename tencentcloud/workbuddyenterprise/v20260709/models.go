@@ -900,6 +900,9 @@ type CreateAgentSessionRequestParams struct {
 
 	// <p>会话创建来源，仅用于监控统计，不参与鉴权。</p><p>page 表示页面端，adk 表示 ADK/API；不传或无法识别时统计为 unknown。</p>
 	MetricEntry *string `json:"MetricEntry,omitnil,omitempty" name:"MetricEntry"`
+
+	// 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+	SessionConfig *SessionConfig `json:"SessionConfig,omitnil,omitempty" name:"SessionConfig"`
 }
 
 type CreateAgentSessionRequest struct {
@@ -913,6 +916,9 @@ type CreateAgentSessionRequest struct {
 
 	// <p>会话创建来源，仅用于监控统计，不参与鉴权。</p><p>page 表示页面端，adk 表示 ADK/API；不传或无法识别时统计为 unknown。</p>
 	MetricEntry *string `json:"MetricEntry,omitnil,omitempty" name:"MetricEntry"`
+
+	// 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+	SessionConfig *SessionConfig `json:"SessionConfig,omitnil,omitempty" name:"SessionConfig"`
 }
 
 func (r *CreateAgentSessionRequest) ToJsonString() string {
@@ -930,6 +936,7 @@ func (r *CreateAgentSessionRequest) FromJsonString(s string) error {
 	delete(f, "AgentId")
 	delete(f, "VersionId")
 	delete(f, "MetricEntry")
+	delete(f, "SessionConfig")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAgentSessionRequest has unknown keys!", "")
 	}
@@ -5086,6 +5093,140 @@ type SessionArtifactDetail struct {
 
 	// <p>过期时间</p><p>参数格式：RFC3339 UTC</p>
 	ExpiredTime *string `json:"ExpiredTime,omitnil,omitempty" name:"ExpiredTime"`
+}
+
+type SessionConfig struct {
+	// 会话级 Skill 声明集合；不传=不动
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Skills *SessionConfigSkillSet `json:"Skills,omitnil,omitempty" name:"Skills"`
+
+	// 会话级专家声明集合；不传=不动
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Experts *SessionConfigExpertSet `json:"Experts,omitnil,omitempty" name:"Experts"`
+
+	// 会话级 MCP 声明集合（connectorId 简写或自定义 mcpJson）；不传=不动
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Mcp *SessionConfigMCPSet `json:"Mcp,omitnil,omitempty" name:"Mcp"`
+
+	// 会话级系统提示词调整；不传=不动
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SystemPrompt *SessionConfigSystemPrompt `json:"SystemPrompt,omitnil,omitempty" name:"SystemPrompt"`
+
+	// 会话级临时模型覆盖（单值，只有覆盖语义）；空串=不动
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// 会话级环境变量集合；不传=不动
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Envs *SessionConfigEnvSet `json:"Envs,omitnil,omitempty" name:"Envs"`
+}
+
+type SessionConfigEnv struct {
+	// 环境变量名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 环境变量值
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type SessionConfigEnvSet struct {
+	// append（默认）| override；env 仅同 key 覆盖
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// 环境变量条目列表；缺省=不动，[]=按 mode 执行
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Items []*SessionConfigEnv `json:"Items,omitnil,omitempty" name:"Items"`
+}
+
+type SessionConfigExpert struct {
+	// 专家标识（必填）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// 专家来源：market（市场/内置）| custom（本企业自建），空=market
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+}
+
+type SessionConfigExpertSet struct {
+	// append（默认）追加 | override 覆盖
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// 专家条目列表；缺省=不动，[]=按 mode 执行
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Items []*SessionConfigExpert `json:"Items,omitnil,omitempty" name:"Items"`
+}
+
+type SessionConfigMCP struct {
+	// 连接器 id（简写形态必填，与 mcpJson 互斥）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ConnectorId *string `json:"ConnectorId,omitnil,omitempty" name:"ConnectorId"`
+
+	// 条目名（自定义形态必填）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 自定义 MCP 配置原文（对象形态，≤64KB，{"mcpServers":{...}}）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	McpJson *SessionConfigMCPJson `json:"McpJson,omitnil,omitempty" name:"McpJson"`
+}
+
+type SessionConfigMCPJson struct {
+	// mcpServers 映射（JSON Map：key 为 server 名，value 为 {type,url,headers} 对象）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	McpServers *string `json:"McpServers,omitnil,omitempty" name:"McpServers"`
+}
+
+type SessionConfigMCPSet struct {
+	// append（默认）追加 | override 覆盖
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// MCP 条目列表；缺省=不动，[]=按 mode 执行
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Items []*SessionConfigMCP `json:"Items,omitnil,omitempty" name:"Items"`
+}
+
+type SessionConfigSkill struct {
+	// 资源来源：builtin（平台内置/市场）| custom（本企业自建）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// 资源标识（必填）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// 期望版本（可选，空=最新可用）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// 授权方企业 ID（仅 authorized 使用，本期保留字段）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AuthEnterpriseId *string `json:"AuthEnterpriseId,omitnil,omitempty" name:"AuthEnterpriseId"`
+}
+
+type SessionConfigSkillSet struct {
+	// append（默认）追加 | override 覆盖
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// Skill 条目列表；缺省=不动，[]=按 mode 执行
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Items []*SessionConfigSkill `json:"Items,omitnil,omitempty" name:"Items"`
+}
+
+type SessionConfigSystemPrompt struct {
+	// append（默认，拼在基础 SP 之后）| replace（整体替换基础 SP）
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// 追加或替换的内容
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 }
 
 type SessionItem struct {

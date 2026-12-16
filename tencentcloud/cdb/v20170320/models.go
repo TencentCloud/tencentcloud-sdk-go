@@ -54,6 +54,9 @@ type AccountInfo struct {
 
 	// <p>用户账号是否开启了密码轮转</p>
 	OpenCam *bool `json:"OpenCam,omitnil,omitempty" name:"OpenCam"`
+
+	// <p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p>
+	AccountLockStatus *string `json:"AccountLockStatus,omitnil,omitempty" name:"AccountLockStatus"`
 }
 
 // Predefined struct for user
@@ -11979,6 +11982,57 @@ type LocalBinlogConfigDefault struct {
 	MaxUsage *int64 `json:"MaxUsage,omitnil,omitempty" name:"MaxUsage"`
 }
 
+// Predefined struct for user
+type LockAccountRequestParams struct {
+
+}
+
+type LockAccountRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *LockAccountRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *LockAccountRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "LockAccountRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type LockAccountResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type LockAccountResponse struct {
+	*tchttp.BaseResponse
+	Response *LockAccountResponseParams `json:"Response"`
+}
+
+func (r *LockAccountResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *LockAccountResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type LogRuleTemplateInfo struct {
 	// 模板ID。
 	RuleTemplateId *string `json:"RuleTemplateId,omitnil,omitempty" name:"RuleTemplateId"`
@@ -17672,6 +17726,57 @@ type TimeIntervalStrategy struct {
 	// 结束扩容时间。
 	// 说明：此值的格式为 Integer 的时间戳（秒级）。
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+}
+
+// Predefined struct for user
+type UnlockAccountRequestParams struct {
+
+}
+
+type UnlockAccountRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *UnlockAccountRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UnlockAccountRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UnlockAccountRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UnlockAccountResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type UnlockAccountResponse struct {
+	*tchttp.BaseResponse
+	Response *UnlockAccountResponseParams `json:"Response"`
+}
+
+func (r *UnlockAccountResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UnlockAccountResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 type UpgradeAnalysisInstanceVersionInfo struct {

@@ -623,10 +623,10 @@ type Audit struct {
 }
 
 type AutoMlConf struct {
-	// 评估指标：acc/auc/f1/mse/mae/rmse
+	// 评估指标（必填）。取值范围随实验类型不同：CLASSIFICATION：auto/f1/log_loss/precision/accuracy/roc_auc/rmse/mae（默认 auto，等价 log_loss）；REGRESSION：auto/deviance/rmse/mae/r2/mse（默认 auto，等价 deviance）；FORECASTING：smape/mse/rmse/mae/mdape（默认 smape）
 	EvaluationMetric *string `json:"EvaluationMetric,omitnil,omitempty" name:"EvaluationMetric"`
 
-	// 搜索空间列表
+	// 搜索空间算法框架列表（必填）。取值范围随实验类型不同：CLASSIFICATION、REGRESSION：sklearn/xgboost/lightgbm；FORECASTING：Prophet/ARIMA/Deep-AR。未传或为空时默认使用该实验类型支持的全部算法
 	SearchSpace []*string `json:"SearchSpace,omitnil,omitempty" name:"SearchSpace"`
 
 	// 最大运行时间（分钟），默认60
@@ -1374,7 +1374,7 @@ type CreateConsoleGroupRsp struct {
 
 // Predefined struct for user
 type CreateExperimentRequestParams struct {
-	// <p>工作空间ID（必填），可通过 ListWorkspaces 接口获取</p>
+	// <p>工作空间ID（必填），可通过 ListWorkspaces 接口获取（返回 Items[].WorkspaceId）</p>
 	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
 
 	// <p>实验名称（必填），同一工作空间内唯一</p>
@@ -1386,26 +1386,26 @@ type CreateExperimentRequestParams struct {
 	// <p>实验描述（可选），建议长度不超过 1024 字符</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>Studio目录树文件夹节点ID，即实验所在的目录节点，可通过 ListFiles 接口获取</p>
+	// <p>Studio目录树文件夹节点ID（可选），即实验所在的目录节点，可通过 ListFiles 接口获取（返回 Items[].Node.FileId）</p>
 	StudioId *string `json:"StudioId,omitnil,omitempty" name:"StudioId"`
 
-	// <p>实验标签列表（可选），key/value 均为字符串</p>
+	// <p>实验标签列表（可选），由调用方自定义的 key/value 键值对（key、value 均为字符串），无需从其他接口获取；系统保留标签 key 会被忽略</p>
 	Tags []*ExperimentTag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等</p>
+	// <p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等。未传时默认值：MaxRuntimeMinutes=60、MaxRunCount=100、MaxConcurrency=1；EvaluationMetric 与 SearchSpace 默认值见字段说明</p>
 	AutoMlConf *AutoMlConf `json:"AutoMlConf,omitnil,omitempty" name:"AutoMlConf"`
 
-	// <p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式）与目标标签列</p>
+	// <p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式，可通过 ListCatalogs/ListSchemas/ListTables 接口获取）与目标标签列</p>
 	TrainingData *TrainingData `json:"TrainingData,omitnil,omitempty" name:"TrainingData"`
 
-	// <p>计算资源组ID（可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取</p>
+	// <p>计算资源组ID（Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时必填，其他类型可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取（返回 Resources[].BasicInfo.ResourceId）</p>
 	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
 }
 
 type CreateExperimentRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>工作空间ID（必填），可通过 ListWorkspaces 接口获取</p>
+	// <p>工作空间ID（必填），可通过 ListWorkspaces 接口获取（返回 Items[].WorkspaceId）</p>
 	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
 
 	// <p>实验名称（必填），同一工作空间内唯一</p>
@@ -1417,19 +1417,19 @@ type CreateExperimentRequest struct {
 	// <p>实验描述（可选），建议长度不超过 1024 字符</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>Studio目录树文件夹节点ID，即实验所在的目录节点，可通过 ListFiles 接口获取</p>
+	// <p>Studio目录树文件夹节点ID（可选），即实验所在的目录节点，可通过 ListFiles 接口获取（返回 Items[].Node.FileId）</p>
 	StudioId *string `json:"StudioId,omitnil,omitempty" name:"StudioId"`
 
-	// <p>实验标签列表（可选），key/value 均为字符串</p>
+	// <p>实验标签列表（可选），由调用方自定义的 key/value 键值对（key、value 均为字符串），无需从其他接口获取；系统保留标签 key 会被忽略</p>
 	Tags []*ExperimentTag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等</p>
+	// <p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等。未传时默认值：MaxRuntimeMinutes=60、MaxRunCount=100、MaxConcurrency=1；EvaluationMetric 与 SearchSpace 默认值见字段说明</p>
 	AutoMlConf *AutoMlConf `json:"AutoMlConf,omitnil,omitempty" name:"AutoMlConf"`
 
-	// <p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式）与目标标签列</p>
+	// <p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式，可通过 ListCatalogs/ListSchemas/ListTables 接口获取）与目标标签列</p>
 	TrainingData *TrainingData `json:"TrainingData,omitnil,omitempty" name:"TrainingData"`
 
-	// <p>计算资源组ID（可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取</p>
+	// <p>计算资源组ID（Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时必填，其他类型可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取（返回 Resources[].BasicInfo.ResourceId）</p>
 	ResourceGroupId *string `json:"ResourceGroupId,omitnil,omitempty" name:"ResourceGroupId"`
 }
 
@@ -4655,10 +4655,10 @@ type EntityTypeMeta struct {
 }
 
 type ExperimentTag struct {
-	// 标签键
+	// 标签键（调用方自定义，系统保留 key 会被忽略）
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
-	// 标签值
+	// 标签值（调用方自定义）
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
@@ -4801,16 +4801,16 @@ type ExpressionVO struct {
 }
 
 type FeatureLookup struct {
-	// 特征表全名
+	// 特征表全名（必填，三段式：catalog.schema.table_name），可通过 ListCatalogs、ListSchemas、ListTables 接口获取
 	TableName *string `json:"TableName,omitnil,omitempty" name:"TableName"`
 
-	// 关联键
+	// 关联键（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；事实表中用于 join 特征表 primary key 的列名；事实表与特征表 PK 列名一致时填一个，不一致时数量需与特征表 PK 一致
 	LookupKey []*string `json:"LookupKey,omitnil,omitempty" name:"LookupKey"`
 
-	// 时间戳关联键
+	// 时间戳关联键（可选，TimeSeries 特征表 / point-in-time join 时必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；时序预测场景下若不指定，运行时默认使用事实表的 TimestampColumn
 	TimestampLookupKey *string `json:"TimestampLookupKey,omitnil,omitempty" name:"TimestampLookupKey"`
 
-	// 特征列名列表
+	// 特征列名列表，列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
 	FeatureNames []*string `json:"FeatureNames,omitnil,omitempty" name:"FeatureNames"`
 }
 
@@ -5383,6 +5383,18 @@ type GetAnalysisSpaceRsp struct {
 	// <p>用户头像</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Avatar *string `json:"Avatar,omitnil,omitempty" name:"Avatar"`
+
+	// 健康度汇总（2026-11）；HealthStatus=UNCHECKED 表示从未成功检查过或结果已过期。
+	Health *AnalysisAgentHealth `json:"Health,omitnil,omitempty" name:"Health"`
+
+	// <p>数据资产准备状态：READY（就绪）/ PREPARING（准备中，不能对话、不能再次编辑资源）/ FAILED（准备失败，资源已回滚到提交前）</p>
+	PrepareStatus *string `json:"PrepareStatus,omitnil,omitempty" name:"PrepareStatus"`
+
+	// <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+	PrepareError *string `json:"PrepareError,omitnil,omitempty" name:"PrepareError"`
+
+	// <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。</p>
+	ReportStyle *string `json:"ReportStyle,omitnil,omitempty" name:"ReportStyle"`
 }
 
 // Predefined struct for user
@@ -7832,7 +7844,7 @@ func (r *KillWorkflowRunResponse) FromJsonString(s string) error {
 }
 
 type Label struct {
-	// 列名
+	// 列名，可通过 GetTable 接口获取（返回 Table.Columns[].Name）
 	ColumnName *string `json:"ColumnName,omitnil,omitempty" name:"ColumnName"`
 
 	// 缺失值填充
@@ -14491,6 +14503,15 @@ type TagItem struct {
 
 	// 关联的脱敏策略简要信息（仅Type=4时回填）
 	MaskPolicy *TagMaskPolicyBrief `json:"MaskPolicy,omitnil,omitempty" name:"MaskPolicy"`
+
+	// 是否已软删进回收站（v3.5 新增）；ListTags 恒返回 false（回收站不通过 OpenAPI 暴露）
+	IsDeleted *bool `json:"IsDeleted,omitnil,omitempty" name:"IsDeleted"`
+
+	// 删除人 UIN（仅 IsDeleted=true 时有值）
+	DeletedBy *string `json:"DeletedBy,omitnil,omitempty" name:"DeletedBy"`
+
+	// 删除时间（13 位毫秒时间戳，仅 IsDeleted=true 时有值；0 表示未知）
+	DeletedTime *string `json:"DeletedTime,omitnil,omitempty" name:"DeletedTime"`
 }
 
 type TagMaskPolicyBrief struct {
@@ -14686,22 +14707,22 @@ type TaskTypeProperty struct {
 }
 
 type TrainingData struct {
-	// Catalog名称
+	// Catalog名称（必填，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
 	Catalog *string `json:"Catalog,omitnil,omitempty" name:"Catalog"`
 
-	// Schema名称
+	// Schema名称（必填，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
 	Schema *string `json:"Schema,omitnil,omitempty" name:"Schema"`
 
-	// Table名称
+	// Table名称（必填，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
 	Table *string `json:"Table,omitnil,omitempty" name:"Table"`
 
-	// 目标标签列
+	// 目标标签列（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；分类为结果列、回归为标签列、时序预测为预测目标列
 	TargetLabel *Label `json:"TargetLabel,omitnil,omitempty" name:"TargetLabel"`
 
-	// 忽略的列
+	// 忽略的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
 	DiscardedLabels []*Label `json:"DiscardedLabels,omitnil,omitempty" name:"DiscardedLabels"`
 
-	// 预测列
+	// 时序预测 时间列（可选，仅预测类型需要），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
 	PredictionLabel *Label `json:"PredictionLabel,omitnil,omitempty" name:"PredictionLabel"`
 
 	// 时间间隔单位
@@ -14710,16 +14731,16 @@ type TrainingData struct {
 	// 时序步长
 	ForecastHorizon *int64 `json:"ForecastHorizon,omitnil,omitempty" name:"ForecastHorizon"`
 
-	// 结果集Catalog名称
+	// 结果集Catalog名称（可选，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
 	StorageCatalog *string `json:"StorageCatalog,omitnil,omitempty" name:"StorageCatalog"`
 
-	// 结果集Schema名称
+	// 结果集Schema名称（可选，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
 	StorageSchema *string `json:"StorageSchema,omitnil,omitempty" name:"StorageSchema"`
 
-	// 结果集Table名称
+	// 结果集Table名称（可选，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
 	StorageTable *string `json:"StorageTable,omitnil,omitempty" name:"StorageTable"`
 
-	// 选中的列
+	// 选中的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
 	SelectedLabels []*Label `json:"SelectedLabels,omitnil,omitempty" name:"SelectedLabels"`
 
 	// 特征查找配置

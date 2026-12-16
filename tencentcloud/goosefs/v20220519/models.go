@@ -1464,6 +1464,12 @@ type DataRepositoryTaskAttribute struct {
 	// <p>自定义数据源路径(暂时仅支持清单过滤使用)</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CustomSrcPath *string `json:"CustomSrcPath,omitnil,omitempty" name:"CustomSrcPath"`
+
+	// <p>每秒完成文件数（非实时速率）</p><p>单位：Count</p>
+	FilePerSec *uint64 `json:"FilePerSec,omitnil,omitempty" name:"FilePerSec"`
+
+	// <p>每秒完成字节数（非实时速率）</p><p>单位：B/s</p>
+	BytesPerSec *uint64 `json:"BytesPerSec,omitnil,omitempty" name:"BytesPerSec"`
 }
 
 // Predefined struct for user
@@ -2135,26 +2141,26 @@ func (r *DescribeDataRepositoryTaskStatusResponse) FromJsonString(s string) erro
 
 // Predefined struct for user
 type DescribeDataRepositoryTasksRequestParams struct {
-	// 文件系统ID
+	// <p>文件系统ID</p>
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 最大返回数量
+	// <p>最大返回数量</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type DescribeDataRepositoryTasksRequest struct {
 	*tchttp.BaseRequest
 	
-	// 文件系统ID
+	// <p>文件系统ID</p>
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 最大返回数量
+	// <p>最大返回数量</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -2181,10 +2187,10 @@ func (r *DescribeDataRepositoryTasksRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDataRepositoryTasksResponseParams struct {
-	// 数据流通任务列表
+	// <p>数据流动任务列表</p>
 	DataRepositoryTaskList []*DataRepositoryTaskAttribute `json:"DataRepositoryTaskList,omitnil,omitempty" name:"DataRepositoryTaskList"`
 
-	// 任务总数
+	// <p>任务总数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

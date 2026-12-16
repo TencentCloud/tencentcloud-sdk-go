@@ -50,6 +50,9 @@ const (
 	// 域名校验有误
 	FAILEDOPERATION_DOMAINNAMEVERIFICATIONERROR = "FailedOperation.DomainNameVerificationError"
 
+	// FailedOperation.GetlogReachLimit
+	FAILEDOPERATION_GETLOGREACHLIMIT = "FailedOperation.GetlogReachLimit"
+
 	// FailedOperation.InvalidContext
 	FAILEDOPERATION_INVALIDCONTEXT = "FailedOperation.InvalidContext"
 
@@ -61,6 +64,9 @@ const (
 
 	// FailedOperation.QueryError
 	FAILEDOPERATION_QUERYERROR = "FailedOperation.QueryError"
+
+	// FailedOperation.ReadQpsLimit
+	FAILEDOPERATION_READQPSLIMIT = "FailedOperation.ReadQpsLimit"
 
 	// 操作Redis数据库失败
 	FAILEDOPERATION_REDISOPERATIONFAILED = "FailedOperation.RedisOperationFailed"
@@ -92,11 +98,14 @@ const (
 	// 一次性删除数量达到上限
 	FAILEDOPERATION_THENUMBEROFONETIMEDELETIONSREACHEDTHEUPPERLIMIT = "FailedOperation.TheNumberOfOneTimeDeletionsReachedTheUpperLimit"
 
-	// FailedOperation.Timeout
-	FAILEDOPERATION_TIMEOUT = "FailedOperation.Timeout"
+	// 超时
+	FAILEDOPERATION_TIMEOUT = "FailedOperation.TimeOut"
 
 	// FailedOperation.TopicClosed
 	FAILEDOPERATION_TOPICCLOSED = "FailedOperation.TopicClosed"
+
+	// FailedOperation.TopicCreating
+	FAILEDOPERATION_TOPICCREATING = "FailedOperation.TopicCreating"
 
 	// FailedOperation.TopicIsolated
 	FAILEDOPERATION_TOPICISOLATED = "FailedOperation.TopicIsolated"

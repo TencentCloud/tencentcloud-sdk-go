@@ -5488,46 +5488,51 @@ type DiDataSourceTke struct {
 	InputPath *string `json:"InputPath,omitnil,omitempty" name:"InputPath"`
 }
 
+type DiSinkServerless struct {
+	// serverless实例ID
+	ServerlessId *string `json:"ServerlessId,omitnil,omitempty" name:"ServerlessId"`
+}
+
 type DiSourceCvm struct {
-	// 数据源所属vpc id，创建后不允许修改
+	// <p>数据源所属vpc id，创建后不允许修改</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// cvm列表
+	// <p>cvm列表</p>
 	CvmIds []*string `json:"CvmIds,omitnil,omitempty" name:"CvmIds"`
 
-	// 采集路径列表，支持通配符
+	// <p>采集路径列表，支持通配符</p>
 	LogPaths []*string `json:"LogPaths,omitnil,omitempty" name:"LogPaths"`
 }
 
 type DiSourceTke struct {
-	// 数据源所属vpc id，创建后不允许修改
+	// <p>数据源所属vpc id，创建后不允许修改</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// tke实例id，创建后不允许修改
+	// <p>tke实例id，创建后不允许修改</p>
 	TkeId *string `json:"TkeId,omitnil,omitempty" name:"TkeId"`
 
-	// tke包含的命名空间
+	// <p>tke包含的命名空间</p>
 	IncludeNamespaces []*string `json:"IncludeNamespaces,omitnil,omitempty" name:"IncludeNamespaces"`
 
-	// tke不包含的命名空间
+	// <p>tke不包含的命名空间</p>
 	ExcludeNamespaces []*string `json:"ExcludeNamespaces,omitnil,omitempty" name:"ExcludeNamespaces"`
 
-	// tke容器名称
+	// <p>tke容器名称</p>
 	ContainerName *string `json:"ContainerName,omitnil,omitempty" name:"ContainerName"`
 
-	// tke日志内容过滤
+	// <p>tke日志内容过滤</p>
 	LogFilters *string `json:"LogFilters,omitnil,omitempty" name:"LogFilters"`
 
-	// tke beats配置项
+	// <p>tke beats配置项</p>
 	ConfigContent *string `json:"ConfigContent,omitnil,omitempty" name:"ConfigContent"`
 
-	// tke pod标签
+	// <p>tke pod标签</p>
 	PodLabel []*DiSourceTkePodLabel `json:"PodLabel,omitnil,omitempty" name:"PodLabel"`
 
-	// /
+	// <p>/</p>
 	InputType *string `json:"InputType,omitnil,omitempty" name:"InputType"`
 
-	// tke 日志采集路径
+	// <p>tke 日志采集路径</p>
 	InputPath *string `json:"InputPath,omitnil,omitempty" name:"InputPath"`
 }
 
@@ -11493,6 +11498,88 @@ func (r *UpdateRequestTargetNodeTypesResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *UpdateRequestTargetNodeTypesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UpdateServerlessDiRequestParams struct {
+	// 数据接入id
+	DiId *string `json:"DiId,omitnil,omitempty" name:"DiId"`
+
+	// 变更cvm数据源配置
+	DiSourceCvm *DiSourceCvm `json:"DiSourceCvm,omitnil,omitempty" name:"DiSourceCvm"`
+
+	// 变更tke数据源配置
+	DiSourceTke *DiSourceTke `json:"DiSourceTke,omitnil,omitempty" name:"DiSourceTke"`
+
+	// 目的端serverless
+	DiSinkServerless *DiSinkServerless `json:"DiSinkServerless,omitnil,omitempty" name:"DiSinkServerless"`
+
+	// 目的端serverless索引id
+	ServerlessId *string `json:"ServerlessId,omitnil,omitempty" name:"ServerlessId"`
+}
+
+type UpdateServerlessDiRequest struct {
+	*tchttp.BaseRequest
+	
+	// 数据接入id
+	DiId *string `json:"DiId,omitnil,omitempty" name:"DiId"`
+
+	// 变更cvm数据源配置
+	DiSourceCvm *DiSourceCvm `json:"DiSourceCvm,omitnil,omitempty" name:"DiSourceCvm"`
+
+	// 变更tke数据源配置
+	DiSourceTke *DiSourceTke `json:"DiSourceTke,omitnil,omitempty" name:"DiSourceTke"`
+
+	// 目的端serverless
+	DiSinkServerless *DiSinkServerless `json:"DiSinkServerless,omitnil,omitempty" name:"DiSinkServerless"`
+
+	// 目的端serverless索引id
+	ServerlessId *string `json:"ServerlessId,omitnil,omitempty" name:"ServerlessId"`
+}
+
+func (r *UpdateServerlessDiRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateServerlessDiRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "DiId")
+	delete(f, "DiSourceCvm")
+	delete(f, "DiSourceTke")
+	delete(f, "DiSinkServerless")
+	delete(f, "ServerlessId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateServerlessDiRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UpdateServerlessDiResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type UpdateServerlessDiResponse struct {
+	*tchttp.BaseResponse
+	Response *UpdateServerlessDiResponseParams `json:"Response"`
+}
+
+func (r *UpdateServerlessDiResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateServerlessDiResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

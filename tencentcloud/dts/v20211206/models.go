@@ -178,16 +178,27 @@ type CompareDetailInfo struct {
 	InFlight *CompareTableInfo `json:"InFlight,omitnil,omitempty" name:"InFlight"`
 }
 
+type CompareKeyValuePairOpt struct {
+	// 选项key
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 选项value
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
 type CompareObject struct {
-	// 对象模式 整实例-all,部分对象-partial
+	// <p>对象模式 整实例-all,部分对象-partial</p>
 	ObjectMode *string `json:"ObjectMode,omitnil,omitempty" name:"ObjectMode"`
 
-	// 对象列表
+	// <p>对象列表</p>
 	ObjectItems []*CompareObjectItem `json:"ObjectItems,omitnil,omitempty" name:"ObjectItems"`
 
-	// 高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)
+	// <p>高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AdvancedObjects []*string `json:"AdvancedObjects,omitnil,omitempty" name:"AdvancedObjects"`
+
+	// <p>透传额外参数，支持redis链路在一致性校验时可设置迁移过滤规则的子集。透传示例：<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixCollect&quot;,    //需要校验的key前缀，集合元素必须小于等于配置迁移任务中PrefixCollect元素，若不传默认为PrefixCollect<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2"]&quot;    //key前缀值，值为array字符串<br>},<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixFilter&quot;,    //校验时需要过滤的key前缀，集合元素必须大于等于配置迁移任务中PrefixFilter元素，若不传默认为PrefixFilter<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2","prefix-3","prefix-4"]&quot;    //key前缀值，值为array字符串<br>}</p>
+	ExtraAttr []*CompareKeyValuePairOpt `json:"ExtraAttr,omitnil,omitempty" name:"ExtraAttr"`
 }
 
 type CompareObjectItem struct {

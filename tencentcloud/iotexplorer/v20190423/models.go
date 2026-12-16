@@ -5352,6 +5352,95 @@ func (r *DeleteCloudStorageEventResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DeleteCloudStorageVideoRequestParams struct {
+	// <p>产品id</p>
+	ProductId *string `json:"ProductId,omitnil,omitempty" name:"ProductId"`
+
+	// <p>设备名</p>
+	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
+
+	// <p>指定删除视频的开始时间</p><p>参数格式：秒级时间戳</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>指定删除视频的结束时间</p><p>参数格式：秒级时间戳</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>通道id</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>视频fileId,与时间范围(StartTIme/EndTime)二选一</p>
+	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
+}
+
+type DeleteCloudStorageVideoRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>产品id</p>
+	ProductId *string `json:"ProductId,omitnil,omitempty" name:"ProductId"`
+
+	// <p>设备名</p>
+	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
+
+	// <p>指定删除视频的开始时间</p><p>参数格式：秒级时间戳</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>指定删除视频的结束时间</p><p>参数格式：秒级时间戳</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>通道id</p>
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>视频fileId,与时间范围(StartTIme/EndTime)二选一</p>
+	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
+}
+
+func (r *DeleteCloudStorageVideoRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudStorageVideoRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ProductId")
+	delete(f, "DeviceName")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "ChannelId")
+	delete(f, "FileId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCloudStorageVideoRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudStorageVideoResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteCloudStorageVideoResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteCloudStorageVideoResponseParams `json:"Response"`
+}
+
+func (r *DeleteCloudStorageVideoResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudStorageVideoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteDeviceRequestParams struct {
 	// 产品ID。
 	ProductId *string `json:"ProductId,omitnil,omitempty" name:"ProductId"`

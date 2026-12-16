@@ -26791,6 +26791,9 @@ type TopicInfo struct {
 
 	// <p>如果有异步任务，任务成功后的新计费模式</p><p>枚举值：</p><ul><li>0： 按使用功能计费</li><li>1： 按原始日志量计费（目前仅面向少部分客户支持）</li></ul>
 	NewBillingMode *uint64 `json:"NewBillingMode,omitnil,omitempty" name:"NewBillingMode"`
+
+	// <p>是否开启查询记录日志</p>
+	EnableClsAuditLog *bool `json:"EnableClsAuditLog,omitnil,omitempty" name:"EnableClsAuditLog"`
 }
 
 type TopicPartitionInfo struct {

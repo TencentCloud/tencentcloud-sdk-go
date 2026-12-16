@@ -29,6 +29,9 @@ const (
 	// 操作未授权。
 	AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnAuthorizedOperation"
 
+	// DryRun 操作，代表请求将会是成功的，只是多传了 DryRun 参数。
+	DRYRUNOPERATION = "DryRunOperation"
+
 	// 操作失败。
 	FAILEDOPERATION = "FailedOperation"
 
@@ -55,6 +58,9 @@ const (
 
 	// 集群状态错误。
 	FAILEDOPERATION_ERRORCLUSTERSTATE = "FailedOperation.ErrorClusterState"
+
+	// 集群中索引处于关闭状态。
+	FAILEDOPERATION_ERRORCLUSTERSTATECLOSE = "FailedOperation.ErrorClusterStateClose"
 
 	// 集群索引没有副本存在。
 	FAILEDOPERATION_ERRORCLUSTERSTATENOREPLICATION = "FailedOperation.ErrorClusterStateNoReplication"
@@ -353,8 +359,26 @@ const (
 	// 空间名不合法。
 	INVALIDPARAMETER_SPACENAMEINVALID = "InvalidParameter.SpaceNameInvalid"
 
+	// 不支持的硬盘大小。
+	INVALIDPARAMETER_UNSUPPORTDISKSIZE = "InvalidParameter.UnsupportDiskSize"
+
+	// 数据太少了。
+	INVALIDPARAMETER_UNSUPPORTNODETYPETOOHIGH = "InvalidParameter.UnsupportNodeTypeTooHigh"
+
+	// 当前数据太多了。
+	INVALIDPARAMETER_UNSUPPORTNODETYPETOOLOW = "InvalidParameter.UnsupportNodeTypeTooLow"
+
+	// 不支持的写入速度。
+	INVALIDPARAMETER_UNSUPPORTREADRATE = "InvalidParameter.UnsupportReadRate"
+
+	// 不支持的写入速度。
+	INVALIDPARAMETER_UNSUPPORTWRITERATE = "InvalidParameter.UnsupportWriteRate"
+
 	// 用户名已存在。
 	INVALIDPARAMETER_USERNAMEEXIST = "InvalidParameter.UsernameExist"
+
+	// 用户名不合法。
+	INVALIDPARAMETER_USERNAMEINVALID = "InvalidParameter.UsernameInvalid"
 
 	// 参数取值错误。
 	INVALIDPARAMETERVALUE = "InvalidParameterValue"
@@ -466,6 +490,9 @@ const (
 
 	// 缺少参数错误。
 	MISSINGPARAMETER = "MissingParameter"
+
+	// 操作被拒绝。
+	OPERATIONDENIED = "OperationDenied"
 
 	// 地域错误
 	REGIONERROR = "RegionError"
@@ -586,6 +613,9 @@ const (
 
 	// 资源不可用。
 	RESOURCEUNAVAILABLE = "ResourceUnavailable"
+
+	// 资源售罄。
+	RESOURCESSOLDOUT = "ResourcesSoldOut"
 
 	// 未授权操作。
 	UNAUTHORIZEDOPERATION = "UnauthorizedOperation"

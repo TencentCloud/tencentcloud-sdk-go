@@ -19731,6 +19731,9 @@ type EventView struct {
 	// <p>标签</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Tags []*StringKeyValue `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>原始URL</p>
+	RawResourceUrl *string `json:"RawResourceUrl,omitnil,omitempty" name:"RawResourceUrl"`
 }
 
 type ExceptionBucket struct {
@@ -19875,6 +19878,9 @@ type ExplorationEventItem struct {
 
 	// <p>事件标签列表。APM 全链路时包含 Key=trace_id，Value 为 32 位 hex TraceId（不是整段 traceparent）。无标签时省略或空数组。</p>
 	Tags []*StringKeyValue `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>原始URL</p>
+	RawResourceUrl *string `json:"RawResourceUrl,omitnil,omitempty" name:"RawResourceUrl"`
 }
 
 type ExplorationExceptionStack struct {

@@ -4209,39 +4209,45 @@ func (r *DescribeRecordPlanResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRecordPlaybackUrlRequestParams struct {
-	// 设备通道ID
+	// <p>设备通道ID</p>
 	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
 
-	// 回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天
+	// <p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p>
 	StartTime *uint64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天
+	// <p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p>
 	EndTime *uint64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 是否获取内网地址
+	// <p>是否获取内网地址</p>
 	IsInternal *bool `json:"IsInternal,omitnil,omitempty" name:"IsInternal"`
 
-	// 云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放
+	// <p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p>
 	CorrectTimestamp *bool `json:"CorrectTimestamp,omitnil,omitempty" name:"CorrectTimestamp"`
+
+	// <p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p>
+	Scale *float64 `json:"Scale,omitnil,omitempty" name:"Scale"`
 }
 
 type DescribeRecordPlaybackUrlRequest struct {
 	*tchttp.BaseRequest
 	
-	// 设备通道ID
+	// <p>设备通道ID</p>
 	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
 
-	// 回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天
+	// <p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p>
 	StartTime *uint64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天
+	// <p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p>
 	EndTime *uint64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 是否获取内网地址
+	// <p>是否获取内网地址</p>
 	IsInternal *bool `json:"IsInternal,omitnil,omitempty" name:"IsInternal"`
 
-	// 云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放
+	// <p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p>
 	CorrectTimestamp *bool `json:"CorrectTimestamp,omitnil,omitempty" name:"CorrectTimestamp"`
+
+	// <p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p>
+	Scale *float64 `json:"Scale,omitnil,omitempty" name:"Scale"`
 }
 
 func (r *DescribeRecordPlaybackUrlRequest) ToJsonString() string {
@@ -4261,6 +4267,7 @@ func (r *DescribeRecordPlaybackUrlRequest) FromJsonString(s string) error {
 	delete(f, "EndTime")
 	delete(f, "IsInternal")
 	delete(f, "CorrectTimestamp")
+	delete(f, "Scale")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeRecordPlaybackUrlRequest has unknown keys!", "")
 	}
@@ -4269,7 +4276,7 @@ func (r *DescribeRecordPlaybackUrlRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRecordPlaybackUrlResponseParams struct {
-	// 返回结果
+	// <p>返回结果</p>
 	Data *RecordPlaybackUrl `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

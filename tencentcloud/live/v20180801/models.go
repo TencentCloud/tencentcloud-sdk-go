@@ -11441,6 +11441,80 @@ func (r *DescribeDeliverLogDownListResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeDomainBlackWhiteIpListRequestParams struct {
+	// 域名
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+}
+
+type DescribeDomainBlackWhiteIpListRequest struct {
+	*tchttp.BaseRequest
+	
+	// 域名
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+}
+
+func (r *DescribeDomainBlackWhiteIpListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDomainBlackWhiteIpListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Domain")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDomainBlackWhiteIpListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDomainBlackWhiteIpListResponseParams struct {
+	// 黑白名单标识。
+	// 1: 白名单。
+	// 2: 黑名单。
+	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// ip、ip段，逗号分隔。为空标识未配置。
+	Ips *string `json:"Ips,omitnil,omitempty" name:"Ips"`
+
+	// 调度状态：
+	// open 表示打开。
+	// stop 表示关闭。
+	Action *string `json:"Action,omitnil,omitempty" name:"Action"`
+
+	// 配置状态：
+	// on 表示开启状态。
+	// opening 表示正在开启。
+	// stopping 表示正在关闭。
+	// off 表示关闭状态。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDomainBlackWhiteIpListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDomainBlackWhiteIpListResponseParams `json:"Response"`
+}
+
+func (r *DescribeDomainBlackWhiteIpListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDomainBlackWhiteIpListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeGroupProIspPlayInfoListRequestParams struct {
 	// 起始时间点，
 	// 使用UTC格式时间，

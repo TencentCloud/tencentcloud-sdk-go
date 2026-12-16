@@ -845,6 +845,94 @@ func (c *Client) CreateCloudTranscriptionWithContext(ctx context.Context, reques
     return
 }
 
+func NewCreateImageModerationSyncRequest() (request *CreateImageModerationSyncRequest) {
+    request = &CreateImageModerationSyncRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("trtc", APIVersion, "CreateImageModerationSync")
+    
+    
+    return
+}
+
+func NewCreateImageModerationSyncResponse() (response *CreateImageModerationSyncResponse) {
+    response = &CreateImageModerationSyncResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateImageModerationSync
+// 图片同步内容理解接口
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  AUTHFAILURE_UNSUPPORTEDOPERATION = "AuthFailure.UnsupportedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CTUNSUPPORTMETHOD = "FailedOperation.CTUnsupportMethod"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CTINTERNALERROR = "InternalError.CTInternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_OUTOFRANGE = "InvalidParameter.OutOfRange"
+//  INVALIDPARAMETER_SDKAPPID = "InvalidParameter.SdkAppId"
+//  MISSINGPARAMETER = "MissingParameter"
+//  MISSINGPARAMETER_ASRLANG = "MissingParameter.ASRLang"
+//  MISSINGPARAMETER_ASRPARAM = "MissingParameter.AsrParam"
+//  MISSINGPARAMETER_REGION = "MissingParameter.Region"
+//  MISSINGPARAMETER_ROOMID = "MissingParameter.RoomId"
+//  MISSINGPARAMETER_SDKAPPID = "MissingParameter.SdkAppId"
+//  MISSINGPARAMETER_TRANSCRIPTIONPARAM = "MissingParameter.TranscriptionParam"
+//  MISSINGPARAMETER_USERID = "MissingParameter.UserId"
+//  MISSINGPARAMETER_USERSIG = "MissingParameter.UserSig"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) CreateImageModerationSync(request *CreateImageModerationSyncRequest) (response *CreateImageModerationSyncResponse, err error) {
+    return c.CreateImageModerationSyncWithContext(context.Background(), request)
+}
+
+// CreateImageModerationSync
+// 图片同步内容理解接口
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  AUTHFAILURE_UNSUPPORTEDOPERATION = "AuthFailure.UnsupportedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CTUNSUPPORTMETHOD = "FailedOperation.CTUnsupportMethod"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CTINTERNALERROR = "InternalError.CTInternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_OUTOFRANGE = "InvalidParameter.OutOfRange"
+//  INVALIDPARAMETER_SDKAPPID = "InvalidParameter.SdkAppId"
+//  MISSINGPARAMETER = "MissingParameter"
+//  MISSINGPARAMETER_ASRLANG = "MissingParameter.ASRLang"
+//  MISSINGPARAMETER_ASRPARAM = "MissingParameter.AsrParam"
+//  MISSINGPARAMETER_REGION = "MissingParameter.Region"
+//  MISSINGPARAMETER_ROOMID = "MissingParameter.RoomId"
+//  MISSINGPARAMETER_SDKAPPID = "MissingParameter.SdkAppId"
+//  MISSINGPARAMETER_TRANSCRIPTIONPARAM = "MissingParameter.TranscriptionParam"
+//  MISSINGPARAMETER_USERID = "MissingParameter.UserId"
+//  MISSINGPARAMETER_USERSIG = "MissingParameter.UserSig"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) CreateImageModerationSyncWithContext(ctx context.Context, request *CreateImageModerationSyncRequest) (response *CreateImageModerationSyncResponse, err error) {
+    if request == nil {
+        request = NewCreateImageModerationSyncRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "trtc", APIVersion, "CreateImageModerationSync")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateImageModerationSync require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateImageModerationSyncResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateLiveStreamModerationRequest() (request *CreateLiveStreamModerationRequest) {
     request = &CreateLiveStreamModerationRequest{
         BaseRequest: &tchttp.BaseRequest{},

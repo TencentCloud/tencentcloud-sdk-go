@@ -162,20 +162,20 @@ type AggrSoftDeviceRow struct {
 
 // Predefined struct for user
 type BindBusinessResourceConnectorGroupRequestParams struct {
-	// 要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递
+	// <p>要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递</p>
 	ServiceId *int64 `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
-	// 业务资源要绑定的连接器id
+	// <p>业务资源要绑定的连接器 ID，可通过查询连接器分组列表接口获取，或在控制台查看</p>
 	ConnectorGroupId *string `json:"ConnectorGroupId,omitnil,omitempty" name:"ConnectorGroupId"`
 }
 
 type BindBusinessResourceConnectorGroupRequest struct {
 	*tchttp.BaseRequest
 	
-	// 要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递
+	// <p>要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递</p>
 	ServiceId *int64 `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
-	// 业务资源要绑定的连接器id
+	// <p>业务资源要绑定的连接器 ID，可通过查询连接器分组列表接口获取，或在控制台查看</p>
 	ConnectorGroupId *string `json:"ConnectorGroupId,omitnil,omitempty" name:"ConnectorGroupId"`
 }
 
@@ -1666,7 +1666,7 @@ type DescribeAccountGroupsData struct {
 }
 
 type DescribeAccountGroupsPageResp struct {
-	// 账户分响应对象集合
+	// <p>账户分组响应对象集合</p>
 	Items []*DescribeAccountGroupsData `json:"Items,omitnil,omitempty" name:"Items"`
 
 	// 分页公共对象
@@ -1828,7 +1828,7 @@ type DescribeAccountResourcesItems struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 资源名称
+	// <p>所属资源组名称</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AreaName *string `json:"AreaName,omitnil,omitempty" name:"AreaName"`
 }
@@ -2932,32 +2932,7 @@ type DescribeDLPFileDetectTaskResult struct {
 	// 检测执行状态：0未执行 1等待执行 2执行中 3执行失败 4执行完成 
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	//     FileAbstract:文件摘要
-	//     FileAttr:文件属性
-	//     FileCategory:命中分级分类 array
-	//     FileContent:命中信息json(array)
-	// 	            RuleId:规则Id
-	// 				RuleName:规则名称
-	// 				RuleLevel:规则等级
-	// 				Hits：命中词库内容
-	// 				    LibraryId：词库Id
-	// 					LibraryType:词库类型
-	// 					LibraryName:词库名称
-	// 					Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型
-	// 					String  待匹配内容
-	// 					Content 命中内容
-	//                 HitsTotal 规则命中次数
-	//     FileMd5 文件ND5
-	//     FileName 文件名
-	//     FileSize 文件大小
-	//     FileType 文件后缀
-	//     FileTypeName 文件类型名称
-	//     FinalDataLevel 命中最高等级
-	//     NodeId 节点唯一Id
-	//     NodeIp 节点IP
-	//     NodeName 节点名称
-	//     OperateTime 文件操作时间
-	//     Url 文件下载Url
+	// <p>FileAbstract:文件摘要<br>    FileAttr:文件属性<br>    FileCategory:命中分级分类 array<br>    FileContent:命中信息json(array)<br>                RuleId:规则Id<br>                RuleName:规则名称<br>                RuleLevel:规则等级<br>                Hits：命中词库内容<br>                    LibraryId：词库Id<br>                    LibraryType:词库类型<br>                    LibraryName:词库名称<br>                    Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型<br>                    String  待匹配内容<br>                    Content 命中内容<br>                HitsTotal 规则命中次数<br>    FileMd5 文件MD5<br>    FileName 文件名<br>    FileSize 文件大小<br>    FileType 文件后缀<br>    FileTypeName 文件类型名称<br>    FinalDataLevel 命中最高等级<br>    NodeId 节点唯一Id<br>    NodeIp 节点IP<br>    NodeName 节点名称<br>    OperateTime 文件操作时间<br>    Url 文件下载Url</p>
 	DetectResult *string `json:"DetectResult,omitnil,omitempty" name:"DetectResult"`
 
 	// 检测执行状态描述
@@ -2966,7 +2941,7 @@ type DescribeDLPFileDetectTaskResult struct {
 
 // Predefined struct for user
 type DescribeDLPFileDetectTaskResultRequestParams struct {
-	// 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 
 	// 任务请求Id
@@ -2976,7 +2951,7 @@ type DescribeDLPFileDetectTaskResultRequestParams struct {
 type DescribeDLPFileDetectTaskResultRequest struct {
 	*tchttp.BaseRequest
 	
-	// 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 
 	// 任务请求Id
@@ -4818,7 +4793,7 @@ type DescribeVirtualAccountsData struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// <p>关联服务器名称(只支持32位)</p>
+	// <p>账户 ID（只支持 32 位）</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AccountId *uint64 `json:"AccountId,omitnil,omitempty" name:"AccountId"`
 
@@ -6600,7 +6575,7 @@ type ModifyVirtualDeviceGroupsRequestParams struct {
 	// 必填，操作的设备列表数据
 	DeviceList []*ModifyVirtualDeviceGroupsReqItem `json:"DeviceList,omitnil,omitempty" name:"DeviceList"`
 
-	// 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 
 	// 添加到的终端自定义分组id。和DeviceVirtualGroupIds互斥，必填其一，优先使用本参数
@@ -6619,7 +6594,7 @@ type ModifyVirtualDeviceGroupsRequest struct {
 	// 必填，操作的设备列表数据
 	DeviceList []*ModifyVirtualDeviceGroupsReqItem `json:"DeviceList,omitnil,omitempty" name:"DeviceList"`
 
-	// 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 
 	// 添加到的终端自定义分组id。和DeviceVirtualGroupIds互斥，必填其一，优先使用本参数
@@ -6793,28 +6768,22 @@ type RulePayload struct {
 }
 
 type RulePayloadItem struct {
-	// 字段Key
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>条件字段名，须为该接口条件字段声明中已注册的 Key；与 Option、Value 组成叶子条件，Groups 为空时生效，未注册会返回字段未注册错误</p>
 	FieldKey *string `json:"FieldKey,omitnil,omitempty" name:"FieldKey"`
 
-	// 选项（eq:等于,neq:不等于,like,nlike,gt:大于,lt:小于,egt:大于等于,elt:小于等于）
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>条件操作符。通用取值：eq、neq、like、nlike、ilike（包含文本，不区分大小写）、nilike、gt、lt、egt、elt、any（数组列）；like/ilike 按字面子串匹配，% 与 _ 会转义。具体字段可用操作符以该接口条件字段声明的子集为准，未声明的操作符会被拒绝</p>
 	Option *string `json:"Option,omitnil,omitempty" name:"Option"`
 
-	// 值
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>条件值列表，同一条件多个值之间按 OR 连接（等价 IN 语义）；为空时该条件被跳过；模糊匹配时自动包裹 % 并转义通配符</p>
 	Value []*string `json:"Value,omitnil,omitempty" name:"Value"`
 
-	// 嵌套条件组
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>嵌套条件组，递归引用本结构；非空时本节点为分组节点，组内条件由本节点的 RelateOption 连接，叶子节点传空数组</p>
 	Groups []*RulePayloadItem `json:"Groups,omitnil,omitempty" name:"Groups"`
 
-	// RelateOption 关系操作符（and/or），用于根级别条件关系
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>组内条件关系操作符，取值 and 或 or，用于当前节点下多个子条件（含嵌套组）的连接；子条件多于 1 个时必须显式指定</p>
 	RelateOption *string `json:"RelateOption,omitnil,omitempty" name:"RelateOption"`
 
-	// 值类型
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>条件值类型，取值 string、int、float、bool、json；用于条件值的校验与转换</p>
 	ValueType *string `json:"ValueType,omitnil,omitempty" name:"ValueType"`
 }
 

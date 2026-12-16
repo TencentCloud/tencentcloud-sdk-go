@@ -2060,6 +2060,9 @@ type CreateIntentRouterRequestParams struct {
 
 	// <p>意图路由使用决策模型配置</p>
 	DecisionModelConfig *IntentRouterDecisionModelConfig `json:"DecisionModelConfig,omitnil,omitempty" name:"DecisionModelConfig"`
+
+	// <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+	DecisionThreshold *float64 `json:"DecisionThreshold,omitnil,omitempty" name:"DecisionThreshold"`
 }
 
 type CreateIntentRouterRequest struct {
@@ -2079,6 +2082,9 @@ type CreateIntentRouterRequest struct {
 
 	// <p>意图路由使用决策模型配置</p>
 	DecisionModelConfig *IntentRouterDecisionModelConfig `json:"DecisionModelConfig,omitnil,omitempty" name:"DecisionModelConfig"`
+
+	// <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+	DecisionThreshold *float64 `json:"DecisionThreshold,omitnil,omitempty" name:"DecisionThreshold"`
 }
 
 func (r *CreateIntentRouterRequest) ToJsonString() string {
@@ -2098,6 +2104,7 @@ func (r *CreateIntentRouterRequest) FromJsonString(s string) error {
 	delete(f, "Tiers")
 	delete(f, "RouterDescribe")
 	delete(f, "DecisionModelConfig")
+	delete(f, "DecisionThreshold")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateIntentRouterRequest has unknown keys!", "")
 	}
@@ -10541,6 +10548,9 @@ type IntentRouterItem struct {
 
 	// <p>更新时间（ISO 8601格式）。</p>
 	UpdatedTime *string `json:"UpdatedTime,omitnil,omitempty" name:"UpdatedTime"`
+
+	// <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+	DecisionThreshold *float64 `json:"DecisionThreshold,omitnil,omitempty" name:"DecisionThreshold"`
 }
 
 type IntentRouterTierDictItem struct {
@@ -10558,8 +10568,11 @@ type IntentRouterTierItem struct {
 	// <p>该分层下的模型显示名称列表。</p>
 	Models []*string `json:"Models,omitnil,omitempty" name:"Models"`
 
-	// <p>Tier 标识。<br>枚举值：</p><ul><li>复杂度分层（4 个固定值，需全部包含）：SIMPLE、MEDIUM、COMPLEX、REASONING</li><li>default： 默认</li><li>general_chat： 通用对话</li><li>transformation_rewrite： 转换与改写</li><li>knowledge_qa： 知识问答</li><li>summarization： 摘要</li><li>extraction_structuring： 抽取与结构化输出</li><li>content_generation： 内容生成</li><li>coding_technical： 编码与技术</li><li>data_math_analysis： 数据、数学与分析</li><li>reasoning_planning： 推理与规划</li><li>tool_agentic_workflow： 工具与智能体工作流</li></ul>
+	// <p>Tier 标识。</p>
 	TierName *string `json:"TierName,omitnil,omitempty" name:"TierName"`
+
+	// <p>该 tier 的语义描述，作为 Jev 分类的依据。语义路由的非 default tier 必填；default tier 禁止传；</p>
+	TierDescription *string `json:"TierDescription,omitnil,omitempty" name:"TierDescription"`
 }
 
 type InternetAccessible struct {
@@ -12567,6 +12580,9 @@ type ModifyIntentRouterAttributeRequestParams struct {
 
 	// <p>意图路由使用决策模型配置</p>
 	DecisionModelConfig *IntentRouterDecisionModelConfig `json:"DecisionModelConfig,omitnil,omitempty" name:"DecisionModelConfig"`
+
+	// <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+	DecisionThreshold *float64 `json:"DecisionThreshold,omitnil,omitempty" name:"DecisionThreshold"`
 }
 
 type ModifyIntentRouterAttributeRequest struct {
@@ -12589,6 +12605,9 @@ type ModifyIntentRouterAttributeRequest struct {
 
 	// <p>意图路由使用决策模型配置</p>
 	DecisionModelConfig *IntentRouterDecisionModelConfig `json:"DecisionModelConfig,omitnil,omitempty" name:"DecisionModelConfig"`
+
+	// <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+	DecisionThreshold *float64 `json:"DecisionThreshold,omitnil,omitempty" name:"DecisionThreshold"`
 }
 
 func (r *ModifyIntentRouterAttributeRequest) ToJsonString() string {
@@ -12609,6 +12628,7 @@ func (r *ModifyIntentRouterAttributeRequest) FromJsonString(s string) error {
 	delete(f, "RouterDescribe")
 	delete(f, "Tiers")
 	delete(f, "DecisionModelConfig")
+	delete(f, "DecisionThreshold")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyIntentRouterAttributeRequest has unknown keys!", "")
 	}
@@ -17166,8 +17186,11 @@ type TierItem struct {
 	// <p>该分层下的模型显示名称列表。</p><p>至少包含一个模型，模型名称必须是已关联到该模型路由实例的模型。同一分层内不允许重复模型名称。</p>
 	Models []*string `json:"Models,omitnil,omitempty" name:"Models"`
 
-	// <p>Tier 标识。<br>枚举值：</p><ul><li>复杂度分层（4 个固定值，需全部包含）：SIMPLE、MEDIUM、COMPLEX、REASONING</li><li>default：默认</li><li>general_chat：通用对话</li><li>transformation_rewrite：转换与改写</li><li>knowledge_qa：知识问答</li><li>summarization：摘要</li><li>extraction_structuring：抽取与结构化输出</li><li>content_generation：内容生成</li><li>coding_technical：编码与技术</li><li>data_math_analysis：数据、数学与分析</li><li>reasoning_planning：推理与规划</li><li>tool_agentic_workflow：工具与智能体工作流</li></ul>
+	// <p>Tier 标识。</p>
 	TierName *string `json:"TierName,omitnil,omitempty" name:"TierName"`
+
+	// <p>该 tier 的语义描述，作为 Jev 分类的依据。语义路由的非 default tier 必填；default tier 禁止传；</p>
+	TierDescription *string `json:"TierDescription,omitnil,omitempty" name:"TierDescription"`
 }
 
 type TypeInfo struct {

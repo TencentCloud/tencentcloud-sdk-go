@@ -469,11 +469,12 @@ func NewCreateExperimentResponse() (response *CreateExperimentResponse) {
 }
 
 // CreateExperiment
-// 创建实验。实验是 MLflow 训练跟踪的容器，用于承载训练运行记录与已记录模型。支持 MACHINE_LEARNING/CLASSIFICATION/REGRESSION/FORECASTING/AGENT 五种类型；AutoML 类型（分类/回归/时序预测）需同时传入 AutoMlConf 与 TrainingData。
+// 创建实验。实验是 MLflow 训练跟踪的容器，用于承载训练运行记录与已记录模型。支持 MACHINE_LEARNING/CLASSIFICATION/REGRESSION/FORECASTING/AGENT 五种类型；AutoML 类型（分类/回归/时序预测）需同时传入 AutoMlConf、TrainingData 与 ResourceGroupId。
 //
 // 可能返回的错误码:
 //  AUTHFAILURE_HEADERINVALID = "AuthFailure.HeaderInvalid"
 //  AUTHFAILURE_JWTTOKENINVALID = "AuthFailure.JwtTokenInvalid"
+//  FAILEDOPERATION_AUTOMLWORKFLOWSTARTERROR = "FailedOperation.AutoMlWorkflowStartError"
 //  FAILEDOPERATION_MLFLOWFAILEDOPERATION = "FailedOperation.MlflowFailedOperation"
 //  INTERNALERROR_MLFLOWINTERNALERROR = "InternalError.MlflowInternalError"
 //  INTERNALERROR_MLFLOWSERVERNOTFOUND = "InternalError.MlflowServerNotFound"
@@ -485,11 +486,12 @@ func (c *Client) CreateExperiment(request *CreateExperimentRequest) (response *C
 }
 
 // CreateExperiment
-// 创建实验。实验是 MLflow 训练跟踪的容器，用于承载训练运行记录与已记录模型。支持 MACHINE_LEARNING/CLASSIFICATION/REGRESSION/FORECASTING/AGENT 五种类型；AutoML 类型（分类/回归/时序预测）需同时传入 AutoMlConf 与 TrainingData。
+// 创建实验。实验是 MLflow 训练跟踪的容器，用于承载训练运行记录与已记录模型。支持 MACHINE_LEARNING/CLASSIFICATION/REGRESSION/FORECASTING/AGENT 五种类型；AutoML 类型（分类/回归/时序预测）需同时传入 AutoMlConf、TrainingData 与 ResourceGroupId。
 //
 // 可能返回的错误码:
 //  AUTHFAILURE_HEADERINVALID = "AuthFailure.HeaderInvalid"
 //  AUTHFAILURE_JWTTOKENINVALID = "AuthFailure.JwtTokenInvalid"
+//  FAILEDOPERATION_AUTOMLWORKFLOWSTARTERROR = "FailedOperation.AutoMlWorkflowStartError"
 //  FAILEDOPERATION_MLFLOWFAILEDOPERATION = "FailedOperation.MlflowFailedOperation"
 //  INTERNALERROR_MLFLOWINTERNALERROR = "InternalError.MlflowInternalError"
 //  INTERNALERROR_MLFLOWSERVERNOTFOUND = "InternalError.MlflowServerNotFound"
@@ -552,6 +554,7 @@ func NewCreateFileResponse() (response *CreateFileResponse) {
 // 可能返回的错误码:
 //  AUTHFAILURE_HEADERINVALID = "AuthFailure.HeaderInvalid"
 //  AUTHFAILURE_JWTTOKENINVALID = "AuthFailure.JwtTokenInvalid"
+//  FAILEDOPERATION_AUTOMLWORKFLOWSTARTERROR = "FailedOperation.AutoMlWorkflowStartError"
 //  FAILEDOPERATION_MLFLOWFAILEDOPERATION = "FailedOperation.MlflowFailedOperation"
 //  INTERNALERROR_MLFLOWINTERNALERROR = "InternalError.MlflowInternalError"
 //  INTERNALERROR_MLFLOWSERVERNOTFOUND = "InternalError.MlflowServerNotFound"
@@ -582,6 +585,7 @@ func (c *Client) CreateFile(request *CreateFileRequest) (response *CreateFileRes
 // 可能返回的错误码:
 //  AUTHFAILURE_HEADERINVALID = "AuthFailure.HeaderInvalid"
 //  AUTHFAILURE_JWTTOKENINVALID = "AuthFailure.JwtTokenInvalid"
+//  FAILEDOPERATION_AUTOMLWORKFLOWSTARTERROR = "FailedOperation.AutoMlWorkflowStartError"
 //  FAILEDOPERATION_MLFLOWFAILEDOPERATION = "FailedOperation.MlflowFailedOperation"
 //  INTERNALERROR_MLFLOWINTERNALERROR = "InternalError.MlflowInternalError"
 //  INTERNALERROR_MLFLOWSERVERNOTFOUND = "InternalError.MlflowServerNotFound"
@@ -630,6 +634,7 @@ func NewCreateFolderResponse() (response *CreateFolderResponse) {
 // 可能返回的错误码:
 //  AUTHFAILURE_HEADERINVALID = "AuthFailure.HeaderInvalid"
 //  AUTHFAILURE_JWTTOKENINVALID = "AuthFailure.JwtTokenInvalid"
+//  FAILEDOPERATION_AUTOMLWORKFLOWSTARTERROR = "FailedOperation.AutoMlWorkflowStartError"
 //  FAILEDOPERATION_MLFLOWFAILEDOPERATION = "FailedOperation.MlflowFailedOperation"
 //  INTERNALERROR_MLFLOWINTERNALERROR = "InternalError.MlflowInternalError"
 //  INTERNALERROR_MLFLOWSERVERNOTFOUND = "InternalError.MlflowServerNotFound"
@@ -646,6 +651,7 @@ func (c *Client) CreateFolder(request *CreateFolderRequest) (response *CreateFol
 // 可能返回的错误码:
 //  AUTHFAILURE_HEADERINVALID = "AuthFailure.HeaderInvalid"
 //  AUTHFAILURE_JWTTOKENINVALID = "AuthFailure.JwtTokenInvalid"
+//  FAILEDOPERATION_AUTOMLWORKFLOWSTARTERROR = "FailedOperation.AutoMlWorkflowStartError"
 //  FAILEDOPERATION_MLFLOWFAILEDOPERATION = "FailedOperation.MlflowFailedOperation"
 //  INTERNALERROR_MLFLOWINTERNALERROR = "InternalError.MlflowInternalError"
 //  INTERNALERROR_MLFLOWSERVERNOTFOUND = "InternalError.MlflowServerNotFound"

@@ -235,6 +235,18 @@ type AddShellScriptTaskRequestParams struct {
 
 	// <p>单节点的任务超时时间</p>
 	TimeOut *int64 `json:"TimeOut,omitnil,omitempty" name:"TimeOut"`
+
+	// <p>周期任务设置</p>
+	Cycle *Cycle `json:"Cycle,omitnil,omitempty" name:"Cycle"`
+
+	// <p>周期开始时间</p>
+	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
+
+	// <p>周期结束时间</p>
+	EndDate *string `json:"EndDate,omitnil,omitempty" name:"EndDate"`
+
+	// <p>周期任务/单次任务</p><p>枚举值：</p><ul><li>0： 单次任务</li><li>1： 周期任务</li></ul>
+	ExecuteType *int64 `json:"ExecuteType,omitnil,omitempty" name:"ExecuteType"`
 }
 
 type AddShellScriptTaskRequest struct {
@@ -254,6 +266,18 @@ type AddShellScriptTaskRequest struct {
 
 	// <p>单节点的任务超时时间</p>
 	TimeOut *int64 `json:"TimeOut,omitnil,omitempty" name:"TimeOut"`
+
+	// <p>周期任务设置</p>
+	Cycle *Cycle `json:"Cycle,omitnil,omitempty" name:"Cycle"`
+
+	// <p>周期开始时间</p>
+	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
+
+	// <p>周期结束时间</p>
+	EndDate *string `json:"EndDate,omitnil,omitempty" name:"EndDate"`
+
+	// <p>周期任务/单次任务</p><p>枚举值：</p><ul><li>0： 单次任务</li><li>1： 周期任务</li></ul>
+	ExecuteType *int64 `json:"ExecuteType,omitnil,omitempty" name:"ExecuteType"`
 }
 
 func (r *AddShellScriptTaskRequest) ToJsonString() string {
@@ -273,6 +297,10 @@ func (r *AddShellScriptTaskRequest) FromJsonString(s string) error {
 	delete(f, "CustomTaskName")
 	delete(f, "ShellFileList")
 	delete(f, "TimeOut")
+	delete(f, "Cycle")
+	delete(f, "StartDate")
+	delete(f, "EndDate")
+	delete(f, "ExecuteType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddShellScriptTaskRequest has unknown keys!", "")
 	}
@@ -283,6 +311,9 @@ func (r *AddShellScriptTaskRequest) FromJsonString(s string) error {
 type AddShellScriptTaskResponseParams struct {
 	// <p>流程ID</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
+
+	// <p>周期任务id</p>
+	ScheduleId *string `json:"ScheduleId,omitnil,omitempty" name:"ScheduleId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -2754,6 +2785,20 @@ type CustomServiceDefine struct {
 
 	// 自定义参数value
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type Cycle struct {
+	// <p>周期类型</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Unit *int64 `json:"Unit,omitnil,omitempty" name:"Unit"`
+
+	// <p>执行天数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Days []*int64 `json:"Days,omitnil,omitempty" name:"Days"`
+
+	// <p>执行时间</p><p>参数格式：hh-mm-ss</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Time *string `json:"Time,omitnil,omitempty" name:"Time"`
 }
 
 type DAGInfo struct {

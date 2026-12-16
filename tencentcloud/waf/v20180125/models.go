@@ -1949,10 +1949,10 @@ type AfterPayInstanceInfo struct {
 }
 
 type AnonymousInfo struct {
-	// 操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)
+	// <p>操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)</p>
 	Operations []*string `json:"Operations,omitnil,omitempty" name:"Operations"`
 
-	// 条件列表
+	// <p>条件列表</p>
 	Conditions []*ConditionInfo `json:"Conditions,omitnil,omitempty" name:"Conditions"`
 }
 
@@ -2479,16 +2479,16 @@ type AreaBanRule struct {
 }
 
 type AttackLogInfo struct {
-	// 攻击日志的详情内容
+	// <p>攻击日志的详情内容</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 
-	// CLS返回内容
+	// <p>日志文件名称</p>
 	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
 
-	// CLS返回内容
+	// <p>日志来源</p>
 	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
 
-	// CLS返回内容
+	// <p>日志时间</p>
 	TimeStamp *string `json:"TimeStamp,omitnil,omitempty" name:"TimeStamp"`
 }
 
@@ -5874,14 +5874,14 @@ func (r *DeleteBatchCustomWhiteRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteBatchIpAccessControlRequestParams struct {
-	// 规则ID列表，支持批量删除
+	// 规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看
 	Ids []*uint64 `json:"Ids,omitnil,omitempty" name:"Ids"`
 }
 
 type DeleteBatchIpAccessControlRequest struct {
 	*tchttp.BaseRequest
 	
-	// 规则ID列表，支持批量删除
+	// 规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看
 	Ids []*uint64 `json:"Ids,omitnil,omitempty" name:"Ids"`
 }
 
@@ -6052,7 +6052,7 @@ func (r *DeleteCCRuleRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteCCRuleResponseParams struct {
-	// 一般为null
+	// 删除结果信息，正常情况下为null
 	Data *string `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 操作的规则Id
@@ -6083,7 +6083,7 @@ type DeleteCustomRuleRequestParams struct {
 	// 删除的域名
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 删除的规则ID
+	// 删除的规则ID，可通过查询自定义规则列表接口（DescribeCustomRuleList）获取或在控制台查看
 	// 说明：支持批量删除，多个规则ID用英文逗号分隔
 	// 与DomainRuleIdList二选一，优先使用DomainRuleIdList
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
@@ -6102,7 +6102,7 @@ type DeleteCustomRuleRequest struct {
 	// 删除的域名
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 删除的规则ID
+	// 删除的规则ID，可通过查询自定义规则列表接口（DescribeCustomRuleList）获取或在控制台查看
 	// 说明：支持批量删除，多个规则ID用英文逗号分隔
 	// 与DomainRuleIdList二选一，优先使用DomainRuleIdList
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
@@ -6267,7 +6267,7 @@ func (r *DeleteDomainWhiteRulesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteDomainWhiteRulesResponseParams struct {
-	// 出参
+	// 删除结果信息，正常情况下为null
 	Data *string `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -6507,7 +6507,7 @@ type DeleteIpAccessControlV2RequestParams struct {
 	// 是否删除对应的域名下的所有黑/白IP名单，true表示全部删除，false表示只删除指定IP名单，批量防护不支持
 	DeleteAll *bool `json:"DeleteAll,omitnil,omitempty" name:"DeleteAll"`
 
-	// 数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则
+	// 数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
 	// IP黑白名单类型，40为IP白名单，42为IP黑名单，在DeleteAll为true的时候必传此参数
@@ -6526,7 +6526,7 @@ type DeleteIpAccessControlV2Request struct {
 	// 是否删除对应的域名下的所有黑/白IP名单，true表示全部删除，false表示只删除指定IP名单，批量防护不支持
 	DeleteAll *bool `json:"DeleteAll,omitnil,omitempty" name:"DeleteAll"`
 
-	// 数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则
+	// 数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
 	// IP黑白名单类型，40为IP白名单，42为IP黑名单，在DeleteAll为true的时候必传此参数
@@ -7056,7 +7056,7 @@ type DeleteSessionRequestParams struct {
 	// 域名
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// clb-waf 或者 sprta-waf
+	// clb-waf 或者 sparta-waf
 	Edition *string `json:"Edition,omitnil,omitempty" name:"Edition"`
 
 	// 要删除的SessionID
@@ -7069,7 +7069,7 @@ type DeleteSessionRequest struct {
 	// 域名
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// clb-waf 或者 sprta-waf
+	// clb-waf 或者 sparta-waf
 	Edition *string `json:"Edition,omitnil,omitempty" name:"Edition"`
 
 	// 要删除的SessionID
@@ -9185,7 +9185,7 @@ func (r *DescribeBatchCustomRuleListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBatchCustomRuleListResponseParams struct {
-	// 操作成功
+	// 批量自定义规则列表数据
 	Data *BatchCustomRuleListData `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -16543,7 +16543,7 @@ type FreshAntiFakeUrlRequestParams struct {
 	// 域名
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// Id
+	// 防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 }
 
@@ -16553,7 +16553,7 @@ type FreshAntiFakeUrlRequest struct {
 	// 域名
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// Id
+	// 防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 }
 
@@ -17906,7 +17906,7 @@ type IpAccessControlItem struct {
 	// 生效状态
 	ValidStatus *int64 `json:"ValidStatus,omitnil,omitempty" name:"ValidStatus"`
 
-	// 55000001
+	// 黑白名单规则ID
 	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
 	// IP列表
@@ -18914,7 +18914,7 @@ type ModifyAntiFakeUrlStatusRequestParams struct {
 	// 域名
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 防篡改规则状态，0表示关闭，1表示开启
+	// 防篡改规则状态，0或2表示关闭，1或3表示开启
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// Id列表
@@ -18927,7 +18927,7 @@ type ModifyAntiFakeUrlStatusRequest struct {
 	// 域名
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 防篡改规则状态，0表示关闭，1表示开启
+	// 防篡改规则状态，0或2表示关闭，1或3表示开启
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// Id列表
@@ -19781,7 +19781,7 @@ func (r *ModifyAttackWhiteRuleRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAttackWhiteRuleResponseParams struct {
-	// 规则总数
+	// 被修改的规则ID
 	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -22185,7 +22185,7 @@ type ModifyIpAccessControlRequestParams struct {
 	// WAF实例类型，sparta-waf表示SAAS型WAF，clb-waf表示负载均衡型WAF
 	Edition *string `json:"Edition,omitnil,omitempty" name:"Edition"`
 
-	// 是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空
+	// 数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
 	// 备注
@@ -22223,7 +22223,7 @@ type ModifyIpAccessControlRequest struct {
 	// WAF实例类型，sparta-waf表示SAAS型WAF，clb-waf表示负载均衡型WAF
 	Edition *string `json:"Edition,omitnil,omitempty" name:"Edition"`
 
-	// 是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空
+	// 数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
 	// 备注
@@ -27148,91 +27148,84 @@ type TopicExtendInfo struct {
 }
 
 type TopicInfo struct {
-	// 日志集ID
+	// <p>日志集ID</p>
 	LogsetId *string `json:"LogsetId,omitnil,omitempty" name:"LogsetId"`
 
-	// 主题ID
+	// <p>主题ID</p>
 	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
 
-	// 主题名称
+	// <p>主题名称</p>
 	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
 
-	// 主题分区个数
+	// <p>主题分区个数</p>
 	PartitionCount *int64 `json:"PartitionCount,omitnil,omitempty" name:"PartitionCount"`
 
-	// 主题是否开启索引（主题类型需为日志主题）
+	// <p>主题是否开启索引（主题类型需为日志主题）</p>
 	Index *bool `json:"Index,omitnil,omitempty" name:"Index"`
 
-	// 云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE
+	// <p>云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AssumerName *string `json:"AssumerName,omitnil,omitempty" name:"AssumerName"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 主题是否开启采集，true：开启采集；false：关闭采集。
-	// 创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。
-	// 控制台目前不支持修改此参数。
+	// <p>主题是否开启采集，true：开启采集；false：关闭采集。<br>创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。<br>控制台目前不支持修改此参数。</p>
 	Status *bool `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 主题绑定的标签信息
+	// <p>主题绑定的标签信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 该主题是否开启自动分裂
+	// <p>该主题是否开启自动分裂</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AutoSplit *bool `json:"AutoSplit,omitnil,omitempty" name:"AutoSplit"`
 
-	// 若开启自动分裂的话，该主题能够允许的最大分区数
+	// <p>若开启自动分裂的话，该主题能够允许的最大分区数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MaxSplitPartitions *int64 `json:"MaxSplitPartitions,omitnil,omitempty" name:"MaxSplitPartitions"`
 
-	// 主题的存储类型
+	// <p>主题的存储类型</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
 
-	// 生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存
+	// <p>生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Period *int64 `json:"Period,omitnil,omitempty" name:"Period"`
 
-	// 云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。
+	// <p>云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SubAssumerName *string `json:"SubAssumerName,omitnil,omitempty" name:"SubAssumerName"`
 
-	// 主题描述
+	// <p>主题描述</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Describes *string `json:"Describes,omitnil,omitempty" name:"Describes"`
 
-	// 开启日志沉降，标准存储的生命周期， hotPeriod < Period。
-	// 标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）
-	// HotPeriod=0为没有开启日志沉降。
+	// <p>开启日志沉降，标准存储的生命周期， hotPeriod &lt; Period。<br>标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）<br>HotPeriod=0为没有开启日志沉降。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	HotPeriod *uint64 `json:"HotPeriod,omitnil,omitempty" name:"HotPeriod"`
 
-	// 主题类型。
-	// - 0: 日志主题 
-	// - 1: 指标主题
+	// <p>主题类型。</p><ul><li>0: 日志主题 </li><li>1: 指标主题</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	BizType *uint64 `json:"BizType,omitnil,omitempty" name:"BizType"`
 
-	// 免鉴权开关。 false：关闭； true：开启。
-	// 开启后将支持指定操作匿名访问该日志主题。详情请参见[日志主题](https://cloud.tencent.com/document/product/614/41035)。
+	// <p>免鉴权开关。 false：关闭； true：开启。<br>开启后将支持指定操作匿名访问该日志主题。详情请参见<a href="https://cloud.tencent.com/document/product/614/41035">日志主题</a>。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IsWebTracking *bool `json:"IsWebTracking,omitnil,omitempty" name:"IsWebTracking"`
 
-	// 日志主题扩展信息
+	// <p>日志主题扩展信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Extends *TopicExtendInfo `json:"Extends,omitnil,omitempty" name:"Extends"`
 
-	// 异步迁移任务ID
+	// <p>异步迁移任务ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TopicAsyncTaskID *string `json:"TopicAsyncTaskID,omitnil,omitempty" name:"TopicAsyncTaskID"`
 
-	// 异步迁移状态
+	// <p>异步迁移状态</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MigrationStatus *uint64 `json:"MigrationStatus,omitnil,omitempty" name:"MigrationStatus"`
 
-	// 异步迁移完成后，预计生效日期
+	// <p>异步迁移完成后，预计生效日期</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EffectiveDate *string `json:"EffectiveDate,omitnil,omitempty" name:"EffectiveDate"`
 }
@@ -27650,7 +27643,7 @@ type UpsertCCAutoStatusRequestParams struct {
 	// 状态值
 	Value *int64 `json:"Value,omitnil,omitempty" name:"Value"`
 
-	// 版本：clb-waf, spart-waf
+	// 版本：clb-waf, sparta-waf
 	Edition *string `json:"Edition,omitnil,omitempty" name:"Edition"`
 }
 
@@ -27663,7 +27656,7 @@ type UpsertCCAutoStatusRequest struct {
 	// 状态值
 	Value *int64 `json:"Value,omitnil,omitempty" name:"Value"`
 
-	// 版本：clb-waf, spart-waf
+	// 版本：clb-waf, sparta-waf
 	Edition *string `json:"Edition,omitnil,omitempty" name:"Edition"`
 }
 
@@ -27790,13 +27783,13 @@ type UpsertCCRuleRequestParams struct {
 	// 规则来源
 	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
 
-	// forever
+	// 定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行）
 	JobType *string `json:"JobType,omitnil,omitempty" name:"JobType"`
 
-	// 无
+	// 定时或周期任务时间配置
 	JobDateTime *JobDateTime `json:"JobDateTime,omitnil,omitempty" name:"JobDateTime"`
 
-	// 0
+	// 规则过期时间（秒级Unix时间戳），0表示永不过期
 	ExpireTime *uint64 `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
 	// 有效性
@@ -27881,13 +27874,13 @@ type UpsertCCRuleRequest struct {
 	// 规则来源
 	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
 
-	// forever
+	// 定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行）
 	JobType *string `json:"JobType,omitnil,omitempty" name:"JobType"`
 
-	// 无
+	// 定时或周期任务时间配置
 	JobDateTime *JobDateTime `json:"JobDateTime,omitnil,omitempty" name:"JobDateTime"`
 
-	// 0
+	// 规则过期时间（秒级Unix时间戳），0表示永不过期
 	ExpireTime *uint64 `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
 	// 有效性

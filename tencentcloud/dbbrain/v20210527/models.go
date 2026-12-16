@@ -6661,6 +6661,256 @@ func (r *DescribeNoPrimaryKeyTablesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type DescribeProcessListMongodbParams struct {
+	// <p>线程的ID，用于筛选线程列表。</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>线程的操作主机地址，用于筛选线程列表。</p>
+	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>线程的操作数据库，用于筛选线程列表，如果是多个使用 &#39;,&#39; 分割。</p>
+	Db *string `json:"Db,omitnil,omitempty" name:"Db"`
+
+	// <p>命令过滤条件（本地扩展参数，非 v1 官方入参）。</p>
+	Command *string `json:"Command,omitnil,omitempty" name:"Command"`
+
+	// <p>线程的操作时长最小值，单位秒，用于筛选操作时长大于该值的线程列表。</p>
+	Time *int64 `json:"Time,omitnil,omitempty" name:"Time"`
+
+	// <p>命令类型，如果是多个使用 &#39;,&#39; 分割。</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+type DescribeProcessListMysqlParams struct {
+	// <p>用户名过滤条件。</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>主机地址过滤条件。</p>
+	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>数据库名过滤条件。</p>
+	Db *string `json:"Db,omitnil,omitempty" name:"Db"`
+
+	// <p>命令过滤条件，支持 &quot;Not Sleep&quot; 表示非睡眠连接。</p>
+	Command *string `json:"Command,omitnil,omitempty" name:"Command"`
+
+	// <p>执行时间阈值（秒）过滤条件。</p>
+	Time *int64 `json:"Time,omitnil,omitempty" name:"Time"`
+
+	// <p>会话ID过滤条件。</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>会话状态过滤条件。</p>
+	State *string `json:"State,omitnil,omitempty" name:"State"`
+
+	// <p>SQL信息过滤条件。</p>
+	Info *string `json:"Info,omitnil,omitempty" name:"Info"`
+
+	// <p>会话统计维度，目前仅支持 SqlTag。示例：[{&quot;Dimension&quot;:&quot;SqlTag&quot;,&quot;Data&quot;:[&quot;p=position&quot;,&quot;c=idCard&quot;]}]。</p>
+	StatDimensions []*StatDimension `json:"StatDimensions,omitnil,omitempty" name:"StatDimensions"`
+}
+
+type DescribeProcessListPostgresParams struct {
+	// <p>会话状态过滤条件。</p>
+	State *string `json:"State,omitnil,omitempty" name:"State"`
+
+	// <p>进程ID过滤条件。</p>
+	Pid *int64 `json:"Pid,omitnil,omitempty" name:"Pid"`
+
+	// <p>主机地址过滤条件。</p>
+	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>数据库名过滤条件。</p>
+	DbName *string `json:"DbName,omitnil,omitempty" name:"DbName"`
+
+	// <p>用户名过滤条件。</p>
+	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
+
+	// <p>SQL信息过滤条件。</p>
+	Info *string `json:"Info,omitnil,omitempty" name:"Info"`
+
+	// <p>应用名过滤条件。</p>
+	AppName *string `json:"AppName,omitnil,omitempty" name:"AppName"`
+
+	// <p>语句开始时间过滤条件。</p>
+	StatementStart *string `json:"StatementStart,omitnil,omitempty" name:"StatementStart"`
+}
+
+type DescribeProcessListRedisParams struct {
+	// <p>偏移量，默认为0。</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+type DescribeProcessListSqlServerParams struct {
+	// <p>会话ID过滤条件。</p>
+	SessionId *int64 `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// <p>主机名过滤条件，模糊匹配。</p>
+	HostName *string `json:"HostName,omitnil,omitempty" name:"HostName"`
+
+	// <p>登录名过滤条件。</p>
+	LoginName *string `json:"LoginName,omitnil,omitempty" name:"LoginName"`
+
+	// <p>数据库名过滤条件。</p>
+	DbName *string `json:"DbName,omitnil,omitempty" name:"DbName"`
+
+	// <p>会话状态过滤条件，如 running / sleeping / suspended。</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>命令类型过滤条件，支持 &quot;Not Sleep&quot; 表示非睡眠连接。</p>
+	Command *string `json:"Command,omitnil,omitempty" name:"Command"`
+
+	// <p>SQL 文本模糊过滤条件。</p>
+	SqlText *string `json:"SqlText,omitnil,omitempty" name:"SqlText"`
+
+	// <p>执行时长阈值（秒）过滤条件，仅返回执行时长不小于该值的会话。</p>
+	Time *int64 `json:"Time,omitnil,omitempty" name:"Time"`
+}
+
+// Predefined struct for user
+type DescribeProcessListV2RequestParams struct {
+	// <p>服务产品类型，支持值包括：mysql（云数据库 MySQL）、cynosdb（云原生数据库 CynosDB）、tdstore（TDSQL TDStore）、postgres（云数据库 PostgreSQL）、mongodb（云数据库 MongoDB）、redis（云数据库 Redis）。</p>
+	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
+
+	// <p>实例ID。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>实例节点ID。</p>
+	InstanceNodeId *string `json:"InstanceNodeId,omitnil,omitempty" name:"InstanceNodeId"`
+
+	// <p>节点ID列表。</p>
+	NodeIds []*string `json:"NodeIds,omitnil,omitempty" name:"NodeIds"`
+
+	// <p>查询数目，默认为20。</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>是否返回统计信息。</p>
+	Statistics *bool `json:"Statistics,omitnil,omitempty" name:"Statistics"`
+
+	// <p>MySQL系列产品(mysql, cynosdb, dcdb, mariadb, tdstore, dbbrain-mysql)特有参数。</p>
+	Mysql *DescribeProcessListMysqlParams `json:"Mysql,omitnil,omitempty" name:"Mysql"`
+
+	// <p>MongoDB特有参数。</p>
+	Mongodb *DescribeProcessListMongodbParams `json:"Mongodb,omitnil,omitempty" name:"Mongodb"`
+
+	// <p>PostgreSQL特有参数。</p>
+	Postgres *DescribeProcessListPostgresParams `json:"Postgres,omitnil,omitempty" name:"Postgres"`
+
+	// <p>Redis特有参数。</p>
+	Redis *DescribeProcessListRedisParams `json:"Redis,omitnil,omitempty" name:"Redis"`
+
+	// <p>SQL Server特有参数。</p>
+	Sqlserver *DescribeProcessListSqlServerParams `json:"Sqlserver,omitnil,omitempty" name:"Sqlserver"`
+}
+
+type DescribeProcessListV2Request struct {
+	*tchttp.BaseRequest
+	
+	// <p>服务产品类型，支持值包括：mysql（云数据库 MySQL）、cynosdb（云原生数据库 CynosDB）、tdstore（TDSQL TDStore）、postgres（云数据库 PostgreSQL）、mongodb（云数据库 MongoDB）、redis（云数据库 Redis）。</p>
+	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
+
+	// <p>实例ID。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>实例节点ID。</p>
+	InstanceNodeId *string `json:"InstanceNodeId,omitnil,omitempty" name:"InstanceNodeId"`
+
+	// <p>节点ID列表。</p>
+	NodeIds []*string `json:"NodeIds,omitnil,omitempty" name:"NodeIds"`
+
+	// <p>查询数目，默认为20。</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>是否返回统计信息。</p>
+	Statistics *bool `json:"Statistics,omitnil,omitempty" name:"Statistics"`
+
+	// <p>MySQL系列产品(mysql, cynosdb, dcdb, mariadb, tdstore, dbbrain-mysql)特有参数。</p>
+	Mysql *DescribeProcessListMysqlParams `json:"Mysql,omitnil,omitempty" name:"Mysql"`
+
+	// <p>MongoDB特有参数。</p>
+	Mongodb *DescribeProcessListMongodbParams `json:"Mongodb,omitnil,omitempty" name:"Mongodb"`
+
+	// <p>PostgreSQL特有参数。</p>
+	Postgres *DescribeProcessListPostgresParams `json:"Postgres,omitnil,omitempty" name:"Postgres"`
+
+	// <p>Redis特有参数。</p>
+	Redis *DescribeProcessListRedisParams `json:"Redis,omitnil,omitempty" name:"Redis"`
+
+	// <p>SQL Server特有参数。</p>
+	Sqlserver *DescribeProcessListSqlServerParams `json:"Sqlserver,omitnil,omitempty" name:"Sqlserver"`
+}
+
+func (r *DescribeProcessListV2Request) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeProcessListV2Request) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Product")
+	delete(f, "InstanceId")
+	delete(f, "InstanceNodeId")
+	delete(f, "NodeIds")
+	delete(f, "Limit")
+	delete(f, "Statistics")
+	delete(f, "Mysql")
+	delete(f, "Mongodb")
+	delete(f, "Postgres")
+	delete(f, "Redis")
+	delete(f, "Sqlserver")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeProcessListV2Request has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeProcessListV2ResponseParams struct {
+	// <p>MySQL系列产品（mysql/cynosdb/tdstore/dcdb/mariadb）的会话列表结果。当产品为 mysql/cynosdb/tdstore/dcdb/mariadb 时返回。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MysqlResult *MysqlProcessResult `json:"MysqlResult,omitnil,omitempty" name:"MysqlResult"`
+
+	// <p>MongoDB产品的会话列表结果。当产品为 mongodb 时返回。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MongodbResult *MongodbProcessResult `json:"MongodbResult,omitnil,omitempty" name:"MongodbResult"`
+
+	// <p>PostgreSQL产品的会话列表结果。当产品为 postgres 时返回。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PostgresResult *PostgresProcessResult `json:"PostgresResult,omitnil,omitempty" name:"PostgresResult"`
+
+	// <p>Redis产品的会话列表结果。当产品为 redis 时返回。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RedisResult *RedisProcessResult `json:"RedisResult,omitnil,omitempty" name:"RedisResult"`
+
+	// <p>SQL Server产品的会话列表结果。当产品为 sqlserver 时返回。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SqlserverResult *SqlServerProcessResult `json:"SqlserverResult,omitnil,omitempty" name:"SqlserverResult"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeProcessListV2Response struct {
+	*tchttp.BaseResponse
+	Response *DescribeProcessListV2ResponseParams `json:"Response"`
+}
+
+func (r *DescribeProcessListV2Response) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeProcessListV2Response) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 // Predefined struct for user
 type DescribeProxyProcessStatisticsRequestParams struct {
 	// 实例 ID。可通过 [DescribeDiagDBInstances](https://cloud.tencent.com/document/api/1130/57798) 接口获取。
@@ -9412,6 +9662,10 @@ type DescribeTopSpaceSchemasV2ResponseParams struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MongodbObjects []*MongoDBSchemaSpaceItem `json:"MongodbObjects,omitnil,omitempty" name:"MongodbObjects"`
 
+	// <p>SQL Server 产品库级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构，库级查询额外返回 LogLength（日志空间，MB）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SqlServerObjects []*SqlServerSpaceObjectItem `json:"SqlServerObjects,omitnil,omitempty" name:"SqlServerObjects"`
+
 	// <p>数据采集时间戳（秒）。</p>
 	Timestamp *int64 `json:"Timestamp,omitnil,omitempty" name:"Timestamp"`
 
@@ -9697,6 +9951,10 @@ type DescribeTopSpaceTablesV2ResponseParams struct {
 	// <p>MongoDB 产品表级（集合级）空间对象列表。当产品为 mongodb 时返回。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MongodbObjects []*MongoDBTableSpaceItem `json:"MongodbObjects,omitnil,omitempty" name:"MongodbObjects"`
+
+	// <p>SQL Server 产品表级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构（TableName 为库内限定名 schema.table）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SqlServerObjects []*SqlServerSpaceObjectItem `json:"SqlServerObjects,omitnil,omitempty" name:"SqlServerObjects"`
 
 	// <p>数据采集时间戳（秒）。</p>
 	Timestamp *int64 `json:"Timestamp,omitnil,omitempty" name:"Timestamp"`
@@ -11132,6 +11390,12 @@ type MongoDBTableSpaceItem struct {
 	Collection *MongoCollectionDetail `json:"Collection,omitnil,omitempty" name:"Collection"`
 }
 
+type MongodbProcessResult struct {
+	// <p>会话列表数据。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProcessList *MongoDBProcessList `json:"ProcessList,omitnil,omitempty" name:"ProcessList"`
+}
+
 type MongodbSpaceObjectItem struct {
 	// <p>集合级空间明细数组。每项含顶层标识字段（AppId/InstanceId/Db/Timestamp/SizeOnDisk）与嵌套 Collection 明细。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -11210,6 +11474,62 @@ type MySqlProcess struct {
 	SqlType *string `json:"SqlType,omitnil,omitempty" name:"SqlType"`
 }
 
+type MySqlProcessItem struct {
+	// <p>线程ID。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
+
+	// <p>线程的操作账号名。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>线程的操作主机地址。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>线程的操作数据库。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DB *string `json:"DB,omitnil,omitempty" name:"DB"`
+
+	// <p>线程的操作状态。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	State *string `json:"State,omitnil,omitempty" name:"State"`
+
+	// <p>线程的执行类型。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Command *string `json:"Command,omitnil,omitempty" name:"Command"`
+
+	// <p>线程的操作时长，单位秒。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Time *string `json:"Time,omitnil,omitempty" name:"Time"`
+
+	// <p>线程的操作语句。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Info *string `json:"Info,omitnil,omitempty" name:"Info"`
+
+	// <p>SQL 类型。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SqlType *string `json:"SqlType,omitnil,omitempty" name:"SqlType"`
+
+	// <p>节点ID（仅 TDStore 产品返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NodeId *string `json:"NodeId,omitnil,omitempty" name:"NodeId"`
+}
+
+type MysqlProcessResult struct {
+	// <p>实时线程列表。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProcessList []*MySqlProcessItem `json:"ProcessList,omitnil,omitempty" name:"ProcessList"`
+
+	// <p>SQL 会话统计信息。仅当请求参数中包含 StatDimensions 时可能返回。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Statistics []*ProcessStatisticInfo `json:"Statistics,omitnil,omitempty" name:"Statistics"`
+
+	// <p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProcessStatistics *ProcessStatistics `json:"ProcessStatistics,omitnil,omitempty" name:"ProcessStatistics"`
+}
+
 type MysqlSpaceObjectItem struct {
 	// <p>数据库名。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -11254,6 +11574,20 @@ type MysqlSpaceObjectItem struct {
 	// <p>物理文件大小（MB）。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PhysicalFileSize *float64 `json:"PhysicalFileSize,omitnil,omitempty" name:"PhysicalFileSize"`
+}
+
+type NodeStatItem struct {
+	// <p>节点ID。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NodeId *string `json:"NodeId,omitnil,omitempty" name:"NodeId"`
+
+	// <p>总数。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
+
+	// <p>活跃数。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Running *int64 `json:"Running,omitnil,omitempty" name:"Running"`
 }
 
 // Predefined struct for user
@@ -11355,6 +11689,72 @@ type OwnerItem struct {
 	SessionId *int64 `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 }
 
+type PostgresProcessItem struct {
+	// <p>进程ID（后端进程 pid）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PID *string `json:"PID,omitnil,omitempty" name:"PID"`
+
+	// <p>客户端 IP。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>客户端端口。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ClientPort *string `json:"ClientPort,omitnil,omitempty" name:"ClientPort"`
+
+	// <p>数据库名。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DB *string `json:"DB,omitnil,omitempty" name:"DB"`
+
+	// <p>用户名。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>SQL 语句。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Info *string `json:"Info,omitnil,omitempty" name:"Info"`
+
+	// <p>应用名。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AppName *string `json:"AppName,omitnil,omitempty" name:"AppName"`
+
+	// <p>语句开始时间。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StatementStart *string `json:"StatementStart,omitnil,omitempty" name:"StatementStart"`
+
+	// <p>会话状态。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	State *string `json:"State,omitnil,omitempty" name:"State"`
+
+	// <p>SQL ID（模板 ID）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SqlId *string `json:"SqlId,omitnil,omitempty" name:"SqlId"`
+
+	// <p>运行时间，单位秒。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimeSec *string `json:"TimeSec,omitnil,omitempty" name:"TimeSec"`
+}
+
+type PostgresProcessList struct {
+	// <p>列名字段。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Names []*string `json:"Names,omitnil,omitempty" name:"Names"`
+
+	// <p>接口返回数据详情。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Data []*PostgresProcessItem `json:"Data,omitnil,omitempty" name:"Data"`
+}
+
+type PostgresProcessResult struct {
+	// <p>会话列表数据。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProcessList *PostgresProcessList `json:"ProcessList,omitnil,omitempty" name:"ProcessList"`
+
+	// <p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProcessStatistics *ProcessStatistics `json:"ProcessStatistics,omitnil,omitempty" name:"ProcessStatistics"`
+}
+
 type PostgresSpaceObjectItem struct {
 	// <p>数据库名（PostgreSQL 顶层 catalog）。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -11433,6 +11833,38 @@ type ProcessStatistic struct {
 
 	// 总活跃连接数。
 	ActiveConnSum *int64 `json:"ActiveConnSum,omitnil,omitempty" name:"ActiveConnSum"`
+}
+
+type ProcessStatisticInfo struct {
+	// <p>统计分析的维度，如 SqlTag。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Dimension *string `json:"Dimension,omitnil,omitempty" name:"Dimension"`
+
+	// <p>统计分析的维度下的统计数据详情。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Data []*StatisticDataInfo `json:"Data,omitnil,omitempty" name:"Data"`
+}
+
+type ProcessStatistics struct {
+	// <p>按用户维度的统计列表。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UserStatistics []*StatItem `json:"UserStatistics,omitnil,omitempty" name:"UserStatistics"`
+
+	// <p>按主机维度的统计列表。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HostStatistics []*StatItem `json:"HostStatistics,omitnil,omitempty" name:"HostStatistics"`
+
+	// <p>按数据库维度的统计列表。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DBStatistics []*StatItem `json:"DBStatistics,omitnil,omitempty" name:"DBStatistics"`
+
+	// <p>按SQL模板维度的统计列表。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SqlTplStatistics []*SqlTplStatItem `json:"SqlTplStatistics,omitnil,omitempty" name:"SqlTplStatistics"`
+
+	// <p>按节点维度的统计列表（仅TDStore产品返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NodeStatistics []*NodeStatItem `json:"NodeStatistics,omitnil,omitempty" name:"NodeStatistics"`
 }
 
 type ProfileInfo struct {
@@ -11613,6 +12045,58 @@ type RedisPreKeySpaceData struct {
 
 	// 最大元素长度。
 	MaxElementSize *int64 `json:"MaxElementSize,omitnil,omitempty" name:"MaxElementSize"`
+}
+
+type RedisProcessItem struct {
+	// <p>会话 ID。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>访问来源，IP 地址和端口号。格式：IP:Port。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Address *string `json:"Address,omitnil,omitempty" name:"Address"`
+
+	// <p>文件描述符。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FileDescriptor *int64 `json:"FileDescriptor,omitnil,omitempty" name:"FileDescriptor"`
+
+	// <p>会话名称，使用 CLIENT SETNAME 命令设置。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>最后一次执行的命令。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LastCommand *string `json:"LastCommand,omitnil,omitempty" name:"LastCommand"`
+
+	// <p>会话存活时间，单位：秒。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Age *int64 `json:"Age,omitnil,omitempty" name:"Age"`
+
+	// <p>最后一次执行命令后空闲的时间，单位：秒。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Idle *int64 `json:"Idle,omitnil,omitempty" name:"Idle"`
+
+	// <p>会话所属的 Proxy 节点 ID（仅在 proxy 模式下返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProxyId *string `json:"ProxyId,omitnil,omitempty" name:"ProxyId"`
+
+	// <p>会话所属的 Node 节点 ID（仅在直连模式下返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NodeId *string `json:"NodeId,omitnil,omitempty" name:"NodeId"`
+}
+
+type RedisProcessResult struct {
+	// <p>实时会话详情列表。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Processes []*RedisProcessItem `json:"Processes,omitnil,omitempty" name:"Processes"`
+
+	// <p>该实例的 Proxy 节点数量，可用于分页查询（仅在 proxy 模式下返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProxyCount *int64 `json:"ProxyCount,omitnil,omitempty" name:"ProxyCount"`
+
+	// <p>该实例的 Node 节点数量，可用于分页查询（仅在直连模式下返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NodeCount *int64 `json:"NodeCount,omitnil,omitempty" name:"NodeCount"`
 }
 
 type SQLFilter struct {
@@ -11977,55 +12461,176 @@ type SqlExplainTableRefV2 struct {
 	TableSchema *string `json:"TableSchema,omitnil,omitempty" name:"TableSchema"`
 }
 
+type SqlServerProcessItem struct {
+	// <p>会话ID。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
+
+	// <p>登录用户名。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>客户端主机名或 IP。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>所在数据库。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DB *string `json:"DB,omitnil,omitempty" name:"DB"`
+
+	// <p>命令类型。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Command *string `json:"Command,omitnil,omitempty" name:"Command"`
+
+	// <p>会话状态，如 running / sleeping / suspended。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	State *string `json:"State,omitnil,omitempty" name:"State"`
+
+	// <p>运行时间，单位秒。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimeSec *string `json:"TimeSec,omitnil,omitempty" name:"TimeSec"`
+
+	// <p>当前执行的 SQL 文本。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Info *string `json:"Info,omitnil,omitempty" name:"Info"`
+}
+
+type SqlServerProcessList struct {
+	// <p>列名字段。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Names []*string `json:"Names,omitnil,omitempty" name:"Names"`
+
+	// <p>接口返回数据详情。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Data []*SqlServerProcessItem `json:"Data,omitnil,omitempty" name:"Data"`
+}
+
+type SqlServerProcessResult struct {
+	// <p>会话列表数据。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProcessList *SqlServerProcessList `json:"ProcessList,omitnil,omitempty" name:"ProcessList"`
+
+	// <p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProcessStatistics *ProcessStatistics `json:"ProcessStatistics,omitnil,omitempty" name:"ProcessStatistics"`
+}
+
 type SqlServerSpaceObjectItem struct {
-	// <p>数据库名。</p>
+	// 数据库名。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TableSchema *string `json:"TableSchema,omitnil,omitempty" name:"TableSchema"`
 
-	// <p>表名（库内限定名 schema.table，如 dbo.users）。</p>
+	// 表名（Level=TABLE 时返回），库内限定名 schema.table。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TableName *string `json:"TableName,omitnil,omitempty" name:"TableName"`
 
-	// <p>存储引擎标识，固定为 SqlServer。</p>
+	// 存储引擎标识（Level=TABLE 时返回），固定为 SqlServer。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Engine *string `json:"Engine,omitnil,omitempty" name:"Engine"`
 
-	// <p>表状态（仅单表查询 DescribeTableSpaceDataV2 返回；取值：-1 表示库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。</p>
+	// 表状态（仅单表查询返回；取值：-1 库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TableStatus *int64 `json:"TableStatus,omitnil,omitempty" name:"TableStatus"`
 
-	// <p>行数。</p>
+	// 行数。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TableRows *int64 `json:"TableRows,omitnil,omitempty" name:"TableRows"`
 
-	// <p>总使用空间（MB）。</p>
+	// 总使用空间（MB）。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TotalLength *float64 `json:"TotalLength,omitnil,omitempty" name:"TotalLength"`
 
-	// <p>数据空间（MB）。</p>
+	// 数据空间（MB）。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DataLength *float64 `json:"DataLength,omitnil,omitempty" name:"DataLength"`
 
-	// <p>索引空间（MB）。</p>
+	// 索引空间（MB）。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IndexLength *float64 `json:"IndexLength,omitnil,omitempty" name:"IndexLength"`
 
-	// <p>碎片空间（MB），对应保留空洞 reserved-used。</p>
+	// 日志空间（MB），SQL Server 库级查询独有指标；恒等式：DataLength + LogLength = TotalLength。
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LogLength *float64 `json:"LogLength,omitnil,omitempty" name:"LogLength"`
+
+	// 碎片空间（MB），对应保留空洞 reserved-used。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DataFree *float64 `json:"DataFree,omitnil,omitempty" name:"DataFree"`
 }
 
+type SqlTplStatItem struct {
+	// <p>SQL模板。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SqlTpl *string `json:"SqlTpl,omitnil,omitempty" name:"SqlTpl"`
+
+	// <p>SQL类型。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SqlType *string `json:"SqlType,omitnil,omitempty" name:"SqlType"`
+
+	// <p>SQL示例。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SqlExample *string `json:"SqlExample,omitnil,omitempty" name:"SqlExample"`
+
+	// <p>Schema示例。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SchemaExample *string `json:"SchemaExample,omitnil,omitempty" name:"SchemaExample"`
+
+	// <p>总数。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
+
+	// <p>活跃数。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Running *int64 `json:"Running,omitnil,omitempty" name:"Running"`
+
+	// <p>总执行时间。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimeSum *int64 `json:"TimeSum,omitnil,omitempty" name:"TimeSum"`
+
+	// <p>最大执行时间。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimeMax *int64 `json:"TimeMax,omitnil,omitempty" name:"TimeMax"`
+
+	// <p>平均执行时间。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimeAvg *int64 `json:"TimeAvg,omitnil,omitempty" name:"TimeAvg"`
+}
+
 type StatDimension struct {
-	// 维度名称，目前仅支持：SqlTag。
+	// <p>维度名称，目前仅支持：SqlTag。</p>
 	Dimension *string `json:"Dimension,omitnil,omitempty" name:"Dimension"`
 
-	// SQL 标签过滤与统计信息
-	// 示例：
-	// 
-	// 示例 1：[p=position] 统计包含 p=position 标签的 SQL 会话。
-	// 示例 2：[p] 统计包含 p 标签的 SQL 会话。
-	// 示例 3：[p=position, c=idCard] 统计同时包含 p=position 标签和 c=idCard 标签的 SQL 会话。
+	// <p>SQL 标签过滤与统计信息。示例：[&quot;p=position&quot;,&quot;c=idCard&quot;]。</p>
 	Data []*string `json:"Data,omitnil,omitempty" name:"Data"`
+}
+
+type StatItem struct {
+	// <p>用户名（按用户维度统计时返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>主机地址（按主机维度统计时返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>数据库名（按数据库维度统计时返回）。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DB *string `json:"DB,omitnil,omitempty" name:"DB"`
+
+	// <p>总数。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
+
+	// <p>活跃数。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Running *int64 `json:"Running,omitnil,omitempty" name:"Running"`
+
+	// <p>总执行时间。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimeSum *int64 `json:"TimeSum,omitnil,omitempty" name:"TimeSum"`
+
+	// <p>平均执行时间。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TimeAvg *int64 `json:"TimeAvg,omitnil,omitempty" name:"TimeAvg"`
 }
 
 type StatisticDataInfo struct {

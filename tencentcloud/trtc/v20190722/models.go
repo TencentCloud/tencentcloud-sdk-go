@@ -172,6 +172,9 @@ type AsrParam struct {
 	// <p>转录服务使用的模型类型。示例值&quot;bigmodel-zh&quot;。语音转文本不同套餐版本支持的语言如下：</p><ol><li>V2版本(优先推荐)</li></ol><p>&quot;bigmodel-xxx&quot; ：大模型引擎，推荐使用。&quot;xxx&quot;填写具体语言，例如&quot;bigmodel-zh&quot;。&quot;xxx&quot;可以填写中文 (&quot;zh&quot;)，英语 (&quot;en&quot;)，粤语 (&quot;yue&quot;)，阿拉伯语 (&quot;ar&quot;)，德语 (&quot;de&quot;)，法语 (&quot;fr&quot;)，西班牙语 (&quot;es&quot;)，葡萄牙语 (&quot;pt&quot;)，印度尼西亚语 (&quot;id&quot;)，意大利语 (&quot;it&quot;)，韩语 (&quot;ko&quot;)，俄语 (&quot;ru&quot;)，泰语 (&quot;th&quot;)，越南语 (&quot;vi&quot;)，日语 (&quot;ja&quot;)，土耳其语 (&quot;tr&quot;)，印地语 (&quot;hi&quot;)，马来语 (&quot;ms&quot;)，荷兰语 (&quot;nl&quot;)，瑞典语 (&quot;sv&quot;)，丹麦语 (&quot;da&quot;)，芬兰语 (&quot;fi&quot;)，波兰语 (&quot;pl&quot;)，捷克语 (&quot;cs&quot;)，菲律宾语 (&quot;fil&quot;)，波斯语 (&quot;fa&quot;)，希腊语 (&quot;el&quot;)，匈牙利语 (&quot;hu&quot;)，马其顿语 (&quot;mk&quot;)，罗马尼亚语 (&quot;ro&quot;)。</p><ol start="2"><li>V1版本(旧版)</li></ol><p>标准语言引擎：</p><ul><li>&quot;16k_zh_large&quot;: 16k 大模型引擎，同时支持中文、英文、多种中文方言口音等语言的识别。</li><li>&quot;16k_zh_en&quot;: 最新 16k 中英大模型引擎，同时支持中文、英语、多种中文方言口音的识别，对中英混说场景识别更优。</li></ul><p>高级语言引擎：</p><ul><li>&quot;zh-yue&quot;: 中文粤语</li><li>&quot;vi&quot;: 越南语</li><li>&quot;ja&quot;: 日语</li><li>&quot;ko&quot;: 韩语</li><li>&quot;id&quot;: 印度尼西亚语</li><li>&quot;th&quot;: 泰语</li><li>&quot;pt&quot;: 葡萄牙语</li><li>&quot;tr&quot;: 土耳其语</li><li>&quot;ar&quot;: 阿拉伯语</li><li>&quot;es&quot;: 西班牙语</li><li>&quot;hi&quot;: 印地语</li><li>&quot;fr&quot;: 法语</li><li>&quot;ms&quot;: 马来语</li><li>&quot;fil&quot;: 菲律宾语</li><li>&quot;de&quot;: 德语</li><li>&quot;it&quot;: 意大利语</li><li>&quot;ru&quot;: 俄语</li><li>&quot;sv&quot;: 瑞典语</li><li>&quot;da&quot;: 丹麦语</li><li>&quot;no&quot;: 挪威语</li></ul><p>注意：<br>如果缺少满足您需求的语言，请联系我们技术人员。</p>
 	Lang *string `json:"Lang,omitnil,omitempty" name:"Lang"`
 
+	// <p>ASR模型类型。ASR模型高级参数，使用请联系我们技术人员。</p>
+	ModelType *string `json:"ModelType,omitnil,omitempty" name:"ModelType"`
+
 	// <p>语音识别vad的时间，范围为240-2000，默认为1000，单位为ms。更小的值会让语音识别分句更快。<br>示例值：1000</p>
 	VadSilenceTime *uint64 `json:"VadSilenceTime,omitnil,omitempty" name:"VadSilenceTime"`
 
@@ -192,6 +195,9 @@ type AsrParam struct {
 
 	// <p>是否过滤句末的句号（目前仅支持填写基础语言引擎和标准语言引擎），范围为[0, 1]，默认值为 0。<br>0：不过滤句末的句号；1：过滤句末的句号。</p>
 	FilterPunc *uint64 `json:"FilterPunc,omitnil,omitempty" name:"FilterPunc"`
+
+	// <p>ASR模型扩展参数。</p>
+	AsrExtendParams *string `json:"AsrExtendParams,omitnil,omitempty" name:"AsrExtendParams"`
 }
 
 type AsyncTTSSegmentResult struct {
@@ -1307,6 +1313,135 @@ func (r *CreateCloudTranscriptionResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateCloudTranscriptionResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageModerationSyncRequestParams struct {
+	// <p>sdkappid app账号</p>
+	Sdkappid *uint64 `json:"Sdkappid,omitnil,omitempty" name:"Sdkappid"`
+
+	// <p>BizType为策略的具体的编号, GME业务 2_2_3_sdkappid</p>
+	BizType *string `json:"BizType,omitnil,omitempty" name:"BizType"`
+
+	// <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
+	DataId *string `json:"DataId,omitnil,omitempty" name:"DataId"`
+
+	// <p>图片格式： jpg/jpeg/png/bmp/webp/gif/tiff/heic</p>
+	FileFormat *string `json:"FileFormat,omitnil,omitempty" name:"FileFormat"`
+
+	// <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符 示例值：file_name</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>数据Base64编码，图片内容； 支持范围：文件大小不能超过5M</p>
+	FileContent *string `json:"FileContent,omitnil,omitempty" name:"FileContent"`
+
+	// <p>图片资源访问链接，与FileContent参数必须二选一输入； 支持范围及格式：同FileContent；</p>
+	FileUrl *string `json:"FileUrl,omitnil,omitempty" name:"FileUrl"`
+}
+
+type CreateImageModerationSyncRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>sdkappid app账号</p>
+	Sdkappid *uint64 `json:"Sdkappid,omitnil,omitempty" name:"Sdkappid"`
+
+	// <p>BizType为策略的具体的编号, GME业务 2_2_3_sdkappid</p>
+	BizType *string `json:"BizType,omitnil,omitempty" name:"BizType"`
+
+	// <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
+	DataId *string `json:"DataId,omitnil,omitempty" name:"DataId"`
+
+	// <p>图片格式： jpg/jpeg/png/bmp/webp/gif/tiff/heic</p>
+	FileFormat *string `json:"FileFormat,omitnil,omitempty" name:"FileFormat"`
+
+	// <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符 示例值：file_name</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>数据Base64编码，图片内容； 支持范围：文件大小不能超过5M</p>
+	FileContent *string `json:"FileContent,omitnil,omitempty" name:"FileContent"`
+
+	// <p>图片资源访问链接，与FileContent参数必须二选一输入； 支持范围及格式：同FileContent；</p>
+	FileUrl *string `json:"FileUrl,omitnil,omitempty" name:"FileUrl"`
+}
+
+func (r *CreateImageModerationSyncRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageModerationSyncRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Sdkappid")
+	delete(f, "BizType")
+	delete(f, "DataId")
+	delete(f, "FileFormat")
+	delete(f, "FileName")
+	delete(f, "FileContent")
+	delete(f, "FileUrl")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateImageModerationSyncRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageModerationSyncResponseParams struct {
+	// <p>返回传入的DataId</p>
+	DataId *string `json:"DataId,omitnil,omitempty" name:"DataId"`
+
+	// <p>审核返回的任务id</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>文件名</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>1：语音。 2：图片。</p>
+	MediaType *int64 `json:"MediaType,omitnil,omitempty" name:"MediaType"`
+
+	// <p>0：建议通过。 1 ：建议人工重新内容识别。 2：建议屏蔽。</p>
+	Suggest *int64 `json:"Suggest,omitnil,omitempty" name:"Suggest"`
+
+	// <p>置信度分数，取值范围：0（置信度最低）-100（置信度最高 ），越高代表越有可能属于当前返回的标签。 实例值：100</p>
+	Rate *int64 `json:"Rate,omitnil,omitempty" name:"Rate"`
+
+	// <p>Normal：正常文本  Ad:广告 Porn：色情 Abuse：谩骂 Illegal: 违禁 Polity: 涉政 Terror: 暴恐 Sexy: 性感 Moan: 呻吟/娇喘 QRCode: 二维码 Custom: 自定义</p>
+	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
+
+	// <p>子标签</p>
+	SubLabel *string `json:"SubLabel,omitnil,omitempty" name:"SubLabel"`
+
+	// <p>图片链接地址</p>
+	Image *string `json:"Image,omitnil,omitempty" name:"Image"`
+
+	// <p>图片ocr识别文字</p>
+	ImageOcr *string `json:"ImageOcr,omitnil,omitempty" name:"ImageOcr"`
+
+	// <p>审核明细</p>
+	CheckDetail []*ModerationCheckDetail `json:"CheckDetail,omitnil,omitempty" name:"CheckDetail"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateImageModerationSyncResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateImageModerationSyncResponseParams `json:"Response"`
+}
+
+func (r *CreateImageModerationSyncResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageModerationSyncResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

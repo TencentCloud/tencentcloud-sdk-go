@@ -427,6 +427,62 @@ func (c *Client) CheckFreeCertificateVerificationWithContext(ctx context.Context
     return
 }
 
+func NewCheckResourceRequest() (request *CheckResourceRequest) {
+    request = &CheckResourceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "CheckResource")
+    
+    
+    return
+}
+
+func NewCheckResourceResponse() (response *CheckResourceResponse) {
+    response = &CheckResourceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CheckResource
+// 检查资源是否存在
+//
+// 可能返回的错误码:
+//  INTERNALERROR_PROXYSERVER = "InternalError.ProxyServer"
+//  UNAUTHORIZEDOPERATION_CAMUNAUTHORIZED = "UnauthorizedOperation.CamUnauthorized"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNAUTHORIZEDOPERATION_UNKNOWN = "UnauthorizedOperation.Unknown"
+func (c *Client) CheckResource(request *CheckResourceRequest) (response *CheckResourceResponse, err error) {
+    return c.CheckResourceWithContext(context.Background(), request)
+}
+
+// CheckResource
+// 检查资源是否存在
+//
+// 可能返回的错误码:
+//  INTERNALERROR_PROXYSERVER = "InternalError.ProxyServer"
+//  UNAUTHORIZEDOPERATION_CAMUNAUTHORIZED = "UnauthorizedOperation.CamUnauthorized"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNAUTHORIZEDOPERATION_UNKNOWN = "UnauthorizedOperation.Unknown"
+func (c *Client) CheckResourceWithContext(ctx context.Context, request *CheckResourceRequest) (response *CheckResourceResponse, err error) {
+    if request == nil {
+        request = NewCheckResourceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "CheckResource")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CheckResource require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCheckResourceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewConfirmMultiPathGatewayOriginACLRequest() (request *ConfirmMultiPathGatewayOriginACLRequest) {
     request = &ConfirmMultiPathGatewayOriginACLRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2579,6 +2635,68 @@ func (c *Client) CreateLogAnalysisDownloadTaskWithContext(ctx context.Context, r
     return
 }
 
+func NewCreateLogStoreRequest() (request *CreateLogStoreRequest) {
+    request = &CreateLogStoreRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "CreateLogStore")
+    
+    
+    return
+}
+
+func NewCreateLogStoreResponse() (response *CreateLogStoreResponse) {
+    response = &CreateLogStoreResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLogStore
+// 通过本接口创建 EdgeOne 日志库，创建时需要指定站点（`ZoneId`）、数据地区（`Area`）、日志类型（`LogType`）和日志留存时长（`RetentionDays`），创建成功会返回日志集 ID（`LogStoreId`）。
+//
+// 同一 `ZoneId` 在同一 `LogType` + `Area` 组合下，只允许创建一个日志库。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_LOADBALANCERBINDORIGINGROUPINVALID = "InvalidParameter.LoadBalancerBindOriginGroupInvalid"
+//  INVALIDPARAMETER_LOADBALANCERNAMEREPEATED = "InvalidParameter.LoadBalancerNameRepeated"
+//  INVALIDPARAMETER_ORIGINGROUPTYPECANNOTMATCHLBTYPE = "InvalidParameter.OriginGroupTypeCanNotMatchLBType"
+//  INVALIDPARAMETER_SOMEORIGINGROUPNOTEXIST = "InvalidParameter.SomeOriginGroupNotExist"
+//  LIMITEXCEEDED_LOADBALANCINGCOUNTLIMITEXCEEDED = "LimitExceeded.LoadBalancingCountLimitExceeded"
+func (c *Client) CreateLogStore(request *CreateLogStoreRequest) (response *CreateLogStoreResponse, err error) {
+    return c.CreateLogStoreWithContext(context.Background(), request)
+}
+
+// CreateLogStore
+// 通过本接口创建 EdgeOne 日志库，创建时需要指定站点（`ZoneId`）、数据地区（`Area`）、日志类型（`LogType`）和日志留存时长（`RetentionDays`），创建成功会返回日志集 ID（`LogStoreId`）。
+//
+// 同一 `ZoneId` 在同一 `LogType` + `Area` 组合下，只允许创建一个日志库。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_LOADBALANCERBINDORIGINGROUPINVALID = "InvalidParameter.LoadBalancerBindOriginGroupInvalid"
+//  INVALIDPARAMETER_LOADBALANCERNAMEREPEATED = "InvalidParameter.LoadBalancerNameRepeated"
+//  INVALIDPARAMETER_ORIGINGROUPTYPECANNOTMATCHLBTYPE = "InvalidParameter.OriginGroupTypeCanNotMatchLBType"
+//  INVALIDPARAMETER_SOMEORIGINGROUPNOTEXIST = "InvalidParameter.SomeOriginGroupNotExist"
+//  LIMITEXCEEDED_LOADBALANCINGCOUNTLIMITEXCEEDED = "LimitExceeded.LoadBalancingCountLimitExceeded"
+func (c *Client) CreateLogStoreWithContext(ctx context.Context, request *CreateLogStoreRequest) (response *CreateLogStoreResponse, err error) {
+    if request == nil {
+        request = NewCreateLogStoreRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "CreateLogStore")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLogStore require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLogStoreResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateMultiPathGatewayRequest() (request *CreateMultiPathGatewayRequest) {
     request = &CreateMultiPathGatewayRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -3159,13 +3277,13 @@ func NewCreateRealtimeLogDeliveryTaskResponse() (response *CreateRealtimeLogDeli
 //
 // 
 //
-// 当 `TaskType` 为 `log_analysis` 时：
+// 当 `TaskType` 为 `log_analysis` 或 `edgeone_logstore` 时：
 //
 // 
 //
 // - 仅支持 `LogType` 为 `l7-access-logs` 或 `web-attack`。
 //
-// - 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务。
+// - 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务，`log_analysis`  与 `edgeone_logstore` 两种类型互斥。
 //
 // 
 //
@@ -3219,13 +3337,13 @@ func (c *Client) CreateRealtimeLogDeliveryTask(request *CreateRealtimeLogDeliver
 //
 // 
 //
-// 当 `TaskType` 为 `log_analysis` 时：
+// 当 `TaskType` 为 `log_analysis` 或 `edgeone_logstore` 时：
 //
 // 
 //
 // - 仅支持 `LogType` 为 `l7-access-logs` 或 `web-attack`。
 //
-// - 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务。
+// - 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务，`log_analysis`  与 `edgeone_logstore` 两种类型互斥。
 //
 // 
 //
@@ -5609,6 +5727,70 @@ func (c *Client) DeleteLoadBalancerWithContext(ctx context.Context, request *Del
     request.SetContext(ctx)
     
     response = NewDeleteLoadBalancerResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteLogStoreRequest() (request *DeleteLogStoreRequest) {
+    request = &DeleteLogStoreRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "DeleteLogStore")
+    
+    
+    return
+}
+
+func NewDeleteLogStoreResponse() (response *DeleteLogStoreResponse) {
+    response = &DeleteLogStoreResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteLogStore
+// 通过本接口删除 EdgeOne 日志库。通过传入  `ZoneId + LogStoreId` 删除指定日志库。
+//
+// 删除时会检查待删除的日志库  `LogStore.DataSources` 中是否还存在数据来源，若存在会拒绝删除并返回 `ResourceInUse.LogStoreInUse` 。
+//
+// 若需要删除存在数据来源的日志库，需要先进行数据来源清理，可根据 `LogStore.DataSources` 中的信息，通过 `DescribeRealtimeLogDeliveryTasks` 接口找到对应的实时日志推送任务，删除推送任务或者修改推送任务目的地。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINL4PROXY = "InvalidParameter.LoadBalancerUsedInL4Proxy"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINL7DOMAIN = "InvalidParameter.LoadBalancerUsedInL7Domain"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINRULEENGINE = "InvalidParameter.LoadBalancerUsedInRuleEngine"
+func (c *Client) DeleteLogStore(request *DeleteLogStoreRequest) (response *DeleteLogStoreResponse, err error) {
+    return c.DeleteLogStoreWithContext(context.Background(), request)
+}
+
+// DeleteLogStore
+// 通过本接口删除 EdgeOne 日志库。通过传入  `ZoneId + LogStoreId` 删除指定日志库。
+//
+// 删除时会检查待删除的日志库  `LogStore.DataSources` 中是否还存在数据来源，若存在会拒绝删除并返回 `ResourceInUse.LogStoreInUse` 。
+//
+// 若需要删除存在数据来源的日志库，需要先进行数据来源清理，可根据 `LogStore.DataSources` 中的信息，通过 `DescribeRealtimeLogDeliveryTasks` 接口找到对应的实时日志推送任务，删除推送任务或者修改推送任务目的地。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINL4PROXY = "InvalidParameter.LoadBalancerUsedInL4Proxy"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINL7DOMAIN = "InvalidParameter.LoadBalancerUsedInL7Domain"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINRULEENGINE = "InvalidParameter.LoadBalancerUsedInRuleEngine"
+func (c *Client) DeleteLogStoreWithContext(ctx context.Context, request *DeleteLogStoreRequest) (response *DeleteLogStoreResponse, err error) {
+    if request == nil {
+        request = NewDeleteLogStoreRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "DeleteLogStore")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteLogStore require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteLogStoreResponse()
     err = c.Send(request, response)
     return
 }
@@ -9347,6 +9529,58 @@ func (c *Client) DescribeLogAnalysisStatisticsWithContext(ctx context.Context, r
     request.SetContext(ctx)
     
     response = NewDescribeLogAnalysisStatisticsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogStoresRequest() (request *DescribeLogStoresRequest) {
+    request = &DescribeLogStoresRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "DescribeLogStores")
+    
+    
+    return
+}
+
+func NewDescribeLogStoresResponse() (response *DescribeLogStoresResponse) {
+    response = &DescribeLogStoresResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogStores
+// 通过本接口查询 EdgeOne 日志库列表，支持通过日志库 ID（log-store-id）, 日志类型（log-type）， 数据区域（area）等多个查询条件进行数据过滤，查询支持分页。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_REALTIMELOGLOGANALYSISNOTSUPPORT = "FailedOperation.RealtimeLogLogAnalysisNotSupport"
+//  INVALIDPARAMETER_INVALIDLOGANALYSISCONDITION = "InvalidParameter.InvalidLogAnalysisCondition"
+func (c *Client) DescribeLogStores(request *DescribeLogStoresRequest) (response *DescribeLogStoresResponse, err error) {
+    return c.DescribeLogStoresWithContext(context.Background(), request)
+}
+
+// DescribeLogStores
+// 通过本接口查询 EdgeOne 日志库列表，支持通过日志库 ID（log-store-id）, 日志类型（log-type）， 数据区域（area）等多个查询条件进行数据过滤，查询支持分页。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_REALTIMELOGLOGANALYSISNOTSUPPORT = "FailedOperation.RealtimeLogLogAnalysisNotSupport"
+//  INVALIDPARAMETER_INVALIDLOGANALYSISCONDITION = "InvalidParameter.InvalidLogAnalysisCondition"
+func (c *Client) DescribeLogStoresWithContext(ctx context.Context, request *DescribeLogStoresRequest) (response *DescribeLogStoresResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogStoresRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "DescribeLogStores")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogStores require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogStoresResponse()
     err = c.Send(request, response)
     return
 }
@@ -15073,6 +15307,66 @@ func (c *Client) ModifyLoadBalancerWithContext(ctx context.Context, request *Mod
     request.SetContext(ctx)
     
     response = NewModifyLoadBalancerResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLogStoreRequest() (request *ModifyLogStoreRequest) {
+    request = &ModifyLogStoreRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "ModifyLogStore")
+    
+    
+    return
+}
+
+func NewModifyLogStoreResponse() (response *ModifyLogStoreResponse) {
+    response = &ModifyLogStoreResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogStore
+// 通过本接口修改日志库。
+//
+// 根据站点ID （ZoneId）和日志库 ID（LogStoreId）可指定修改对应日志库的配置，待修改的日志库 ID 可通过 `DescribeLogStores` 接口进行查询。
+//
+// 当前可支持修改日志库内日志留存时长（RetentionDays）。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_LOADBALANCERBINDL4NOTINSTABLESTATUS = "InvalidParameter.LoadBalancerBindL4NotInStableStatus"
+//  INVALIDPARAMETER_LOADBALANCERBINDL7NOTINSTABLESTATUS = "InvalidParameter.LoadBalancerBindL7NotInStableStatus"
+func (c *Client) ModifyLogStore(request *ModifyLogStoreRequest) (response *ModifyLogStoreResponse, err error) {
+    return c.ModifyLogStoreWithContext(context.Background(), request)
+}
+
+// ModifyLogStore
+// 通过本接口修改日志库。
+//
+// 根据站点ID （ZoneId）和日志库 ID（LogStoreId）可指定修改对应日志库的配置，待修改的日志库 ID 可通过 `DescribeLogStores` 接口进行查询。
+//
+// 当前可支持修改日志库内日志留存时长（RetentionDays）。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_LOADBALANCERBINDL4NOTINSTABLESTATUS = "InvalidParameter.LoadBalancerBindL4NotInStableStatus"
+//  INVALIDPARAMETER_LOADBALANCERBINDL7NOTINSTABLESTATUS = "InvalidParameter.LoadBalancerBindL7NotInStableStatus"
+func (c *Client) ModifyLogStoreWithContext(ctx context.Context, request *ModifyLogStoreRequest) (response *ModifyLogStoreResponse, err error) {
+    if request == nil {
+        request = NewModifyLogStoreRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "ModifyLogStore")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogStore require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogStoreResponse()
     err = c.Send(request, response)
     return
 }

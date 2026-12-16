@@ -2353,6 +2353,9 @@ type HPCCluster struct {
 
 	// <p>消息</p>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
+
+	// <p>是否开启删除保护</p>
+	DeleteProtected *bool `json:"DeleteProtected,omitnil,omitempty" name:"DeleteProtected"`
 }
 
 type HPCDisk struct {

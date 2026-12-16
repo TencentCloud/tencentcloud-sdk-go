@@ -16561,6 +16561,78 @@ func (c *Client) VerifyDomainRecordWithContext(ctx context.Context, request *Ver
     return
 }
 
+func NewVideoCharacterSwapRequest() (request *VideoCharacterSwapRequest) {
+    request = &VideoCharacterSwapRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("vod", APIVersion, "VideoCharacterSwap")
+    
+    
+    return
+}
+
+func NewVideoCharacterSwapResponse() (response *VideoCharacterSwapResponse) {
+    response = &VideoCharacterSwapResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// VideoCharacterSwap
+// 该接口用于视频重制，接口调用会产生实际费用。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_INVALIDVODUSER = "FailedOperation.InvalidVodUser"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE_FILEID = "InvalidParameterValue.FileId"
+//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
+//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
+//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
+//  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
+func (c *Client) VideoCharacterSwap(request *VideoCharacterSwapRequest) (response *VideoCharacterSwapResponse, err error) {
+    return c.VideoCharacterSwapWithContext(context.Background(), request)
+}
+
+// VideoCharacterSwap
+// 该接口用于视频重制，接口调用会产生实际费用。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_INVALIDVODUSER = "FailedOperation.InvalidVodUser"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE_FILEID = "InvalidParameterValue.FileId"
+//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
+//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
+//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
+//  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
+func (c *Client) VideoCharacterSwapWithContext(ctx context.Context, request *VideoCharacterSwapRequest) (response *VideoCharacterSwapResponse, err error) {
+    if request == nil {
+        request = NewVideoCharacterSwapRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "vod", APIVersion, "VideoCharacterSwap")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("VideoCharacterSwap require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewVideoCharacterSwapResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewVideoDepthEstimationRequest() (request *VideoDepthEstimationRequest) {
     request = &VideoDepthEstimationRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -16623,6 +16695,78 @@ func (c *Client) VideoDepthEstimationWithContext(ctx context.Context, request *V
     request.SetContext(ctx)
     
     response = NewVideoDepthEstimationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewVideoFaceSwapRequest() (request *VideoFaceSwapRequest) {
+    request = &VideoFaceSwapRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("vod", APIVersion, "VideoFaceSwap")
+    
+    
+    return
+}
+
+func NewVideoFaceSwapResponse() (response *VideoFaceSwapResponse) {
+    response = &VideoFaceSwapResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// VideoFaceSwap
+// 该接口用于视频形象重制，接口调用会产生实际费用。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_INVALIDVODUSER = "FailedOperation.InvalidVodUser"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE_FILEID = "InvalidParameterValue.FileId"
+//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
+//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
+//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
+//  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
+func (c *Client) VideoFaceSwap(request *VideoFaceSwapRequest) (response *VideoFaceSwapResponse, err error) {
+    return c.VideoFaceSwapWithContext(context.Background(), request)
+}
+
+// VideoFaceSwap
+// 该接口用于视频形象重制，接口调用会产生实际费用。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_INVALIDVODUSER = "FailedOperation.InvalidVodUser"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE_FILEID = "InvalidParameterValue.FileId"
+//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
+//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
+//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
+//  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
+func (c *Client) VideoFaceSwapWithContext(ctx context.Context, request *VideoFaceSwapRequest) (response *VideoFaceSwapResponse, err error) {
+    if request == nil {
+        request = NewVideoFaceSwapRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "vod", APIVersion, "VideoFaceSwap")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("VideoFaceSwap require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewVideoFaceSwapResponse()
     err = c.Send(request, response)
     return
 }

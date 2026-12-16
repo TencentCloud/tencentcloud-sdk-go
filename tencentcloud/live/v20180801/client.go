@@ -9239,6 +9239,68 @@ func (c *Client) DescribeDeliverLogDownListWithContext(ctx context.Context, requ
     return
 }
 
+func NewDescribeDomainBlackWhiteIpListRequest() (request *DescribeDomainBlackWhiteIpListRequest) {
+    request = &DescribeDomainBlackWhiteIpListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DescribeDomainBlackWhiteIpList")
+    
+    
+    return
+}
+
+func NewDescribeDomainBlackWhiteIpListResponse() (response *DescribeDomainBlackWhiteIpListResponse) {
+    response = &DescribeDomainBlackWhiteIpListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDomainBlackWhiteIpList
+// 获取播放域名，ip 访问控制，黑白名单信息。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_DOMAINDISABLED = "ResourceNotFound.DomainDisabled"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+func (c *Client) DescribeDomainBlackWhiteIpList(request *DescribeDomainBlackWhiteIpListRequest) (response *DescribeDomainBlackWhiteIpListResponse, err error) {
+    return c.DescribeDomainBlackWhiteIpListWithContext(context.Background(), request)
+}
+
+// DescribeDomainBlackWhiteIpList
+// 获取播放域名，ip 访问控制，黑白名单信息。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_CALLOTHERSVRFAILED = "FailedOperation.CallOtherSvrFailed"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_DOMAINDISABLED = "ResourceNotFound.DomainDisabled"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+func (c *Client) DescribeDomainBlackWhiteIpListWithContext(ctx context.Context, request *DescribeDomainBlackWhiteIpListRequest) (response *DescribeDomainBlackWhiteIpListResponse, err error) {
+    if request == nil {
+        request = NewDescribeDomainBlackWhiteIpListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DescribeDomainBlackWhiteIpList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDomainBlackWhiteIpList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDomainBlackWhiteIpListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeGroupProIspPlayInfoListRequest() (request *DescribeGroupProIspPlayInfoListRequest) {
     request = &DescribeGroupProIspPlayInfoListRequest{
         BaseRequest: &tchttp.BaseRequest{},

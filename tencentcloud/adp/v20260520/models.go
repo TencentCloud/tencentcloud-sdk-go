@@ -17070,7 +17070,7 @@ type TimeRange struct {
 }
 
 type TimerPushConfig struct {
-	// <p>枚举值:<br>| uint | 描述 |<br>| --- | --- |<br>| 0 |  |<br>| 1 | 不推送 |<br>| 2 | 微信公众号 |<br>| 3 | 企业微信 AI 机器人 |</p>
+	// <p>枚举值:<br>| uint | 描述 |<br>| --- | --- |<br>| 0 |  |<br>| 1 | 不推送 |<br>| 2 | 微信公众号 |<br>| 3 | 企业微信 AI 机器人 |<br>| 4 | 企业微信 webhook 推送机器人 |<br>| 5 | 钉钉机器人 |<br>| 6 | 飞书机器人 |</p>
 	PushChannel *int64 `json:"PushChannel,omitnil,omitempty" name:"PushChannel"`
 
 	// <p>推送会话ID</p>

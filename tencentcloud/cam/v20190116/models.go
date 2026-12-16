@@ -840,11 +840,11 @@ type CreateMessageReceiverRequestParams struct {
 	// <p>消息接收人的用户名</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>手机号国际区号，国内为86</p>
-	CountryCode *string `json:"CountryCode,omitnil,omitempty" name:"CountryCode"`
-
 	// <p>邮箱，例如：57<strong>*</strong>@qq.com</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
+
+	// <p>手机号国际区号，国内为86</p>
+	CountryCode *string `json:"CountryCode,omitnil,omitempty" name:"CountryCode"`
 
 	// <p>手机号码, 例如：132****2492</p>
 	PhoneNumber *string `json:"PhoneNumber,omitnil,omitempty" name:"PhoneNumber"`
@@ -859,11 +859,11 @@ type CreateMessageReceiverRequest struct {
 	// <p>消息接收人的用户名</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>手机号国际区号，国内为86</p>
-	CountryCode *string `json:"CountryCode,omitnil,omitempty" name:"CountryCode"`
-
 	// <p>邮箱，例如：57<strong>*</strong>@qq.com</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
+
+	// <p>手机号国际区号，国内为86</p>
+	CountryCode *string `json:"CountryCode,omitnil,omitempty" name:"CountryCode"`
 
 	// <p>手机号码, 例如：132****2492</p>
 	PhoneNumber *string `json:"PhoneNumber,omitnil,omitempty" name:"PhoneNumber"`
@@ -885,8 +885,8 @@ func (r *CreateMessageReceiverRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "Name")
-	delete(f, "CountryCode")
 	delete(f, "Email")
+	delete(f, "CountryCode")
 	delete(f, "PhoneNumber")
 	delete(f, "Remark")
 	if len(f) > 0 {
