@@ -2264,14 +2264,14 @@ func (r *DescribeTokenPlanPersonalPackageResponse) FromJsonString(s string) erro
 
 // Predefined struct for user
 type DescribeTokenPlanRequestParams struct {
-	// 套餐 ID。可通过 DescribeTokenPlanList 接口获取。
+	// <p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p>
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
 }
 
 type DescribeTokenPlanRequest struct {
 	*tchttp.BaseRequest
 	
-	// 套餐 ID。可通过 DescribeTokenPlanList 接口获取。
+	// <p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p>
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
 }
 
@@ -2296,53 +2296,65 @@ func (r *DescribeTokenPlanRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeTokenPlanResponseParams struct {
-	// 套餐 ID。
+	// <p>套餐 ID。</p>
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
 
-	// 套餐名称。
+	// <p>套餐名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 主账号 APP ID。
+	// <p>主账号 APP ID。</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// 主账号 UIN。
+	// <p>主账号 UIN。</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// 状态。取值：enable（启用）、disable（停用）。
+	// <p>状态。取值：enable（启用）、disable（停用）。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。
+	// <p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
 	StopReason *string `json:"StopReason,omitnil,omitempty" name:"StopReason"`
 
-	// 可创建APIKey 上限。
+	// <p>可创建APIKey 上限。</p>
 	ApiKeyMax *int64 `json:"ApiKeyMax,omitnil,omitempty" name:"ApiKeyMax"`
 
-	// 云计费预付费资源包 ID。
+	// <p>云计费预付费资源包 ID。</p>
 	PrepayResourceID *string `json:"PrepayResourceID,omitnil,omitempty" name:"PrepayResourceID"`
 
-	// 创建人，子账号创建的套餐将展示子账号UIN。
+	// <p>创建人，子账号创建的套餐将展示子账号UIN。</p>
 	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
 
-	// 创建时间。
+	// <p>创建时间。</p>
 	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
 
-	// 更新时间。
+	// <p>更新时间。</p>
 	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
 
-	// 套餐包基本信息
+	// <p>套餐包基本信息</p>
 	PackageInfo *TokenPlanPackageInfo `json:"PackageInfo,omitnil,omitempty" name:"PackageInfo"`
 
-	// 自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。
+	// <p>自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。</p>
 	AutoRenewFlag *int64 `json:"AutoRenewFlag,omitnil,omitempty" name:"AutoRenewFlag"`
 
-	// 当前已创建的 API Key 数量
+	// <p>降配预检信息</p>
+	DowngradeSpec *TokenPlanDowngradeSpec `json:"DowngradeSpec,omitnil,omitempty" name:"DowngradeSpec"`
+
+	// <p>当前已创建的 API Key 数量</p>
 	ApiKeyCount *int64 `json:"ApiKeyCount,omitnil,omitempty" name:"ApiKeyCount"`
 
-	// 当前周期 Token 用量明细
+	// <p>当前周期 Token 用量明细</p>
 	TokenSummary *TokenSummary `json:"TokenSummary,omitnil,omitempty" name:"TokenSummary"`
 
-	// 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+	// <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
 	ProductType *string `json:"ProductType,omitnil,omitempty" name:"ProductType"`
+
+	// <p>套餐规格规则状态。取值：locked（已锁定，用 SpecChargeMin／SpecChargeStep 选档）、legacy（未记录规则，沿用账号配置）、error（读取失败，不得回退账号配置）。</p><p>枚举值：</p><ul><li>locked： 已锁定，用 SpecChargeMin／SpecChargeStep 选档</li><li>legacy： 未记录规则，沿用账号配置</li><li>error： 读取失败，不得回退账号配置</li></ul>
+	SpecRuleStatus *string `json:"SpecRuleStatus,omitnil,omitempty" name:"SpecRuleStatus"`
+
+	// <p>套餐购买时可锁定的最低规格，即该套餐可购买的最低积分额度。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+	SpecChargeMin *int64 `json:"SpecChargeMin,omitnil,omitempty" name:"SpecChargeMin"`
+
+	// <p>套餐购买时刻锁定的递增步长，即相邻两个合法档位之间的积分差值。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+	SpecChargeStep *int64 `json:"SpecChargeStep,omitnil,omitempty" name:"SpecChargeStep"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -3495,21 +3507,21 @@ func (r *RenewTokenPlanTeamOrderResponse) FromJsonString(s string) error {
 }
 
 type RequestFilter struct {
-	// 过滤字段名称。
+	// <p>过滤字段名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。
+	// <p>过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。</p>
 	Op *string `json:"Op,omitnil,omitempty" name:"Op"`
 
-	// 过滤值列表。最多支持 10 个。
+	// <p>过滤值列表。最多支持 10 个。</p>
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
 type RequestSort struct {
-	// 排序字段名称。
+	// <p>排序字段名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 排序方向。取值：ASC（升序）、DESC（降序）。
+	// <p>排序方向。取值：ASC（升序）、DESC（降序）。</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 }
 
@@ -3649,6 +3661,20 @@ type TokenPlanApiKeyListItem struct {
 
 	// <p>是否开启超额按量计费。开启后，若 APIKey 用量达到总额度上限，并且使用的模型已开启按量计费，将自动切换至按量计费模式；未开启时用量达上限后调用报错。</p>
 	OverageEnabled *bool `json:"OverageEnabled,omitnil,omitempty" name:"OverageEnabled"`
+}
+
+type TokenPlanDowngradeSpec struct {
+	// <p>是否可降配</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>最低可降配（步长归整后）的套餐规格，不可降配时为 0。套餐类型为专业套餐（enterprise），单位取值为积分；轻享套餐（enterprise-auto），单位取值为 tokens。</p>
+	MinDowngradeSpec *int64 `json:"MinDowngradeSpec,omitnil,omitempty" name:"MinDowngradeSpec"`
+
+	// <p>降配预检结果原因说明</p>
+	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
+
+	// <p>不可降配原因码列表</p>
+	ReasonCodes []*int64 `json:"ReasonCodes,omitnil,omitempty" name:"ReasonCodes"`
 }
 
 type TokenPlanListItem struct {

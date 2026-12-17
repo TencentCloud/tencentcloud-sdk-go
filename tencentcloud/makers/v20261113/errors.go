@@ -44,11 +44,20 @@ const (
 	// 超过配额限制。
 	LIMITEXCEEDED = "LimitExceeded"
 
+	// KV 存储容量已达上限，暂时禁止写入。
+	LIMITEXCEEDED_CREATEKVSTORAGEQUOTAEXCEEDED = "LimitExceeded.CreateKvStorageQuotaExceeded"
+
+	// KV 操作次数达到配额上限或操作被禁用。
+	LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+
 	// 当前套餐不支持该操作，或已达到套餐配额上限。
 	LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 
 	// OperationDenied.DatabaseAccessNotApproved
 	OPERATIONDENIED_DATABASEACCESSNOTAPPROVED = "OperationDenied.DatabaseAccessNotApproved"
+
+	// 请求的次数超过了频率限制。
+	REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
 
 	// ResourceInUse.Alias
 	RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
@@ -58,6 +67,9 @@ const (
 
 	// ResourceInUse.DatabaseName
 	RESOURCEINUSE_DATABASENAME = "ResourceInUse.DatabaseName"
+
+	// KV 命名空间仍存在项目绑定，无法删除。
+	RESOURCEINUSE_KVNAMESPACEBOUND = "ResourceInUse.KVNamespaceBound"
 
 	// 资源不存在。
 	RESOURCENOTFOUND = "ResourceNotFound"

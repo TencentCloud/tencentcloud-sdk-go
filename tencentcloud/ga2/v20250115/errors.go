@@ -23,9 +23,6 @@ const (
 	// 创建该端口段所需资源不足。
 	FAILEDOPERATION_INSUFFICIENTRESOURCES = "FailedOperation.InsufficientResources"
 
-	// 七层监听器不支持携带参数`%(value)s` 。
-	INVALIDPARAMETER_APPLICATIONLAYERLISTENERCANNOTCARRYPARAMETERS = "InvalidParameter.ApplicationLayerListenerCannotCarryParameters"
-
 	// 终端节点组配置为关闭健康检查，禁止携带参数 `%(parameter)s`。
 	INVALIDPARAMETER_DISABLEHEALTHCHECKNOTCARRYPARAMETERS = "InvalidParameter.DisableHealthCheckNotCarryParameters"
 
@@ -220,6 +217,9 @@ const (
 
 	// 当前账号不支持此操作。
 	UNSUPPORTEDOPERATION_CURRENTACCOUNTNOTALLOWED = "UnsupportedOperation.CurrentAccountNotAllowed"
+
+	// 请先同意授权访问云服务器资源。
+	UNSUPPORTEDOPERATION_CVMENDPOINTNOTAUTHORIZATION = "UnsupportedOperation.CvmEndpointNotAuthorization"
 
 	// 默认证书不允许操作。
 	UNSUPPORTEDOPERATION_DEFAULTCERTIFICATESOPERATE = "UnsupportedOperation.DefaultCertificatesOperate"

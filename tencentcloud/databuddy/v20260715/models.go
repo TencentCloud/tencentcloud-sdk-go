@@ -929,6 +929,111 @@ type CommonTagInfo struct {
 	Deleted *bool `json:"Deleted,omitnil,omitempty" name:"Deleted"`
 }
 
+type ComputeAccessInfo struct {
+	// 接入连接详情
+	AccessConnectionDetail *string `json:"AccessConnectionDetail,omitnil,omitempty" name:"AccessConnectionDetail"`
+
+	// 接入方式类型。枚举值：0（未指定）、1（引擎 JDBC 连接）、2（引擎 ODBC 连接）
+	AccessType *int64 `json:"AccessType,omitnil,omitempty" name:"AccessType"`
+}
+
+type ComputeBasicInfo struct {
+	// 集群类型（引擎内核类型）。枚举值：SPARK（Spark 集群）、RAY（Ray 集群）、Flink（实时集群）、DORIS（TCHouse-D 集群）
+	ClusterType *string `json:"ClusterType,omitnil,omitempty" name:"ClusterType"`
+
+	// <p>引擎 ID</p>
+	EngineId *string `json:"EngineId,omitnil,omitempty" name:"EngineId"`
+
+	// 根据计算资源状态映射的执行可用状态。枚举值：0 不可用、1 可用
+	ExecAvailableStatus *int64 `json:"ExecAvailableStatus,omitnil,omitempty" name:"ExecAvailableStatus"`
+
+	// <p>[已废弃，请使用 ComputeResourceId]（原描述：资源 ID）</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>资源名称</p>
+	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
+
+	// 资源状态。枚举值：1 待创建、2 创建中、3 运行中、4 已停止、5 停止中、6 启动中、7 更新中、8 删除中、9 已删除、10 隔离中、11 已隔离、13 失败、14 续费中、15 待支付（12 未使用）
+	ResourceStatus *int64 `json:"ResourceStatus,omitnil,omitempty" name:"ResourceStatus"`
+
+	// 资源类型。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）
+	ResourceType *int64 `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>Flink SQL 任务开关状态（仅实时集群 ClusterType=Flink 有意义；值域与 Oceanus ClusterSession.Status 对齐）。0-未指定；1-未开启；2-开启中；3-已开启（可承接 Flink SQL 查询）；4-开启失败；5-关闭中。上游筛选口径：ResourceType=4 且 ClusterType=Flink 且 FlinkSQLStatus=3</p>
+	FlinkSQLStatus *int64 `json:"FlinkSQLStatus,omitnil,omitempty" name:"FlinkSQLStatus"`
+
+	// 计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值
+	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
+
+	// 计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）
+	BillType *string `json:"BillType,omitnil,omitempty" name:"BillType"`
+}
+
+type ComputeConfig struct {
+	// <p>是否开启自动启停（默认 true）</p>
+	AutoStartStop *bool `json:"AutoStartStop,omitnil,omitempty" name:"AutoStartStop"`
+
+	// <p>自动停止时间（秒），开启 AutoStartStop 后生效，集群空闲超过该时长自动挂起，传引擎时按分钟换算</p>
+	AutoStopSeconds *int64 `json:"AutoStopSeconds,omitnil,omitempty" name:"AutoStopSeconds"`
+
+	// <p>集群类型（引擎内核类型），仅 ResourceType=3（交互式集群）等支持集群类型的场景生效。枚举值：SPARK（Spark 集群，默认）、RAY（Ray 集群，DLC Serverless Ray）、Flink（Flink 实时集群）、DORIS（Doris 集群，TCHouse-D）。不传默认 SPARK；平台集群（ResourceType=1）不支持此参数，列表集群类型显示为空</p>
+	ClusterType *string `json:"ClusterType,omitnil,omitempty" name:"ClusterType"`
+
+	// <p>计算类型：枚举值 1-CPU（默认）、2-GPU；取值 2 时需同时传 InstanceType 和 InstanceCount</p>
+	ComputeType *int64 `json:"ComputeType,omitnil,omitempty" name:"ComputeType"`
+
+	// <p>扩展信息（JSON 字符串）</p>
+	Ext *string `json:"Ext,omitnil,omitempty" name:"Ext"`
+
+	// <p>GPU 机器数量，范围 [1, 50]</p>
+	InstanceCount *int64 `json:"InstanceCount,omitnil,omitempty" name:"InstanceCount"`
+
+	// <p>GPU 机器规格，如 GN10X.2XLARGE40</p>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>是否支持机器学习：true-支持，false-不支持（默认 false）</p>
+	MLEnabled *bool `json:"MLEnabled,omitnil,omitempty" name:"MLEnabled"`
+
+	// <p>最大 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1，且 max_cu &gt;= min_cu）</p>
+	MaxCU *int64 `json:"MaxCU,omitnil,omitempty" name:"MaxCU"`
+
+	// <p>数据分析型：单实例最大并发数（可选，最小 1，最大 512，步长 1，默认 32）</p>
+	MaxConcurrency *int64 `json:"MaxConcurrency,omitnil,omitempty" name:"MaxConcurrency"`
+
+	// <p>数据分析型: 实例个数，可选，最小 1，最大 200，步长 1</p>
+	MaxInstances *int64 `json:"MaxInstances,omitnil,omitempty" name:"MaxInstances"`
+
+	// <p>最小 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1）</p>
+	MinCU *int64 `json:"MinCU,omitnil,omitempty" name:"MinCU"`
+
+	// <p>交互式集群：最小实例数</p>
+	MinInstances *int64 `json:"MinInstances,omitnil,omitempty" name:"MinInstances"`
+
+	// <p>数据分析型：单实例配额（CU，可选，最小 1，最大 256，步长 1）</p>
+	SingleInstanceQuota *int64 `json:"SingleInstanceQuota,omitnil,omitempty" name:"SingleInstanceQuota"`
+
+	// <p>规格标识</p>
+	Spec *string `json:"Spec,omitnil,omitempty" name:"Spec"`
+
+	// <p>规格快照（JSON 字符串）</p>
+	SpecSnapshot *string `json:"SpecSnapshot,omitnil,omitempty" name:"SpecSnapshot"`
+
+	// <p>子网 ID</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>VPC ID</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>计算资源id</p>
+	BoundResourceId *string `json:"BoundResourceId,omitnil,omitempty" name:"BoundResourceId"`
+
+	// <p>已绑定的计算资源 ID（规范命名，替代已废弃的 BoundResourceId）；空表示未绑定；与 BoundResourceId 双写同值</p>
+	BoundComputeResourceId *string `json:"BoundComputeResourceId,omitnil,omitempty" name:"BoundComputeResourceId"`
+
+	// <p>可用区</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+}
+
 type ConsoleGroupInfo struct {
 	// 用户组 ID
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
@@ -1294,6 +1399,134 @@ type CreateCatalogRsp struct {
 
 	// 采集任务是否正常配置：仅确认任务已持久化时为 true；未开启、创建失败或无法确认时为 false。不包含首次执行结果，目录创建结果不受该字段影响。
 	MetaCollectTaskConfigured *bool `json:"MetaCollectTaskConfigured,omitnil,omitempty" name:"MetaCollectTaskConfigured"`
+}
+
+// Predefined struct for user
+type CreateComputeRequestParams struct {
+	// <p>工作空间 ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>计算资源名称，字母、数字、下划线，最大 128 字符</p>
+	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
+
+	// 计算资源类型，必填，无默认值，需显式指定下列取值之一。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）。需创建带引擎内核的集群（如 Spark）请传 3，并配合 Config.ClusterType 字段
+	ResourceType *int64 `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// 计费模式。枚举值：postpaid（按量计费，默认值）、prepaid（包年包月）。规则：取值 prepaid 时必须同时传 PayInfo（TimeSpan 取 1~120）；取值 postpaid 时不应传 PayInfo；不传默认 postpaid
+	BillType *string `json:"BillType,omitnil,omitempty" name:"BillType"`
+
+	// <p>资源配置信息</p>
+	Config *ComputeConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// 资源创建方式，可选，不传默认为 0。枚举值：0（未指定）、1（仅创建，集群创建后不自动启动）、2（创建并启动，集群创建后自动拉起）。0 与 1 行为一致，均为仅创建；ResourceType=2（作业集群）时后端强制按 2 处理，此参数不生效
+	CreateType *int64 `json:"CreateType,omitnil,omitempty" name:"CreateType"`
+
+	// <p>描述信息，最大 300 字符，可选</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 引擎 ID，仅包年包月（BillType=prepaid）场景需要传入：Ray 集群传在 DLC 购买页预创建的引擎 ID，TCHouse-D（ClusterType=DORIS）集群传在 TCHouse-D 购买页预生成的集群 ID；按量计费（postpaid）场景无需传入，由平台自动创建引擎
+	EngineId *string `json:"EngineId,omitnil,omitempty" name:"EngineId"`
+
+	// 引擎镜像版本，可选。对应引擎镜像 ID，如 "Standard-S 1.1"、"Ai-Universal"。不传默认使用最新版本；传入时需在配置的镜像列表中存在，否则报错
+	EngineVersion *string `json:"EngineVersion,omitnil,omitempty" name:"EngineVersion"`
+
+	// 付费信息，仅 BillType=prepaid（包年包月）时必填，postpaid 时不应传。TimeSpan：购买时长，必填，1~120；TimeUnit：时长单位，m-月（默认）、y-年；AutoRenew：续费方式，0-手动续费（默认）、1-自动续费、2-明确不续费
+	PayInfo *PayInfoOpenAPI `json:"PayInfo,omitnil,omitempty" name:"PayInfo"`
+}
+
+type CreateComputeRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间 ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>计算资源名称，字母、数字、下划线，最大 128 字符</p>
+	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
+
+	// 计算资源类型，必填，无默认值，需显式指定下列取值之一。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）。需创建带引擎内核的集群（如 Spark）请传 3，并配合 Config.ClusterType 字段
+	ResourceType *int64 `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// 计费模式。枚举值：postpaid（按量计费，默认值）、prepaid（包年包月）。规则：取值 prepaid 时必须同时传 PayInfo（TimeSpan 取 1~120）；取值 postpaid 时不应传 PayInfo；不传默认 postpaid
+	BillType *string `json:"BillType,omitnil,omitempty" name:"BillType"`
+
+	// <p>资源配置信息</p>
+	Config *ComputeConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// 资源创建方式，可选，不传默认为 0。枚举值：0（未指定）、1（仅创建，集群创建后不自动启动）、2（创建并启动，集群创建后自动拉起）。0 与 1 行为一致，均为仅创建；ResourceType=2（作业集群）时后端强制按 2 处理，此参数不生效
+	CreateType *int64 `json:"CreateType,omitnil,omitempty" name:"CreateType"`
+
+	// <p>描述信息，最大 300 字符，可选</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 引擎 ID，仅包年包月（BillType=prepaid）场景需要传入：Ray 集群传在 DLC 购买页预创建的引擎 ID，TCHouse-D（ClusterType=DORIS）集群传在 TCHouse-D 购买页预生成的集群 ID；按量计费（postpaid）场景无需传入，由平台自动创建引擎
+	EngineId *string `json:"EngineId,omitnil,omitempty" name:"EngineId"`
+
+	// 引擎镜像版本，可选。对应引擎镜像 ID，如 "Standard-S 1.1"、"Ai-Universal"。不传默认使用最新版本；传入时需在配置的镜像列表中存在，否则报错
+	EngineVersion *string `json:"EngineVersion,omitnil,omitempty" name:"EngineVersion"`
+
+	// 付费信息，仅 BillType=prepaid（包年包月）时必填，postpaid 时不应传。TimeSpan：购买时长，必填，1~120；TimeUnit：时长单位，m-月（默认）、y-年；AutoRenew：续费方式，0-手动续费（默认）、1-自动续费、2-明确不续费
+	PayInfo *PayInfoOpenAPI `json:"PayInfo,omitnil,omitempty" name:"PayInfo"`
+}
+
+func (r *CreateComputeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateComputeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "WorkspaceId")
+	delete(f, "ResourceName")
+	delete(f, "ResourceType")
+	delete(f, "BillType")
+	delete(f, "Config")
+	delete(f, "CreateType")
+	delete(f, "Description")
+	delete(f, "EngineId")
+	delete(f, "EngineVersion")
+	delete(f, "PayInfo")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateComputeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateComputeResponseParams struct {
+	// <p>创建计算资源返回结果</p>
+	Data *CreateComputeRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateComputeResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateComputeResponseParams `json:"Response"`
+}
+
+func (r *CreateComputeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateComputeResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type CreateComputeRsp struct {
+	// [已废弃，请使用 ComputeResourceId] 创建成功返回的计算资源 ID；与 ComputeResourceId 双写同值
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// 创建成功返回的计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值
+	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
 }
 
 // Predefined struct for user
@@ -5566,6 +5799,114 @@ type GetCatalogRsp struct {
 	// catalog详情
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Catalog *Catalog `json:"Catalog,omitnil,omitempty" name:"Catalog"`
+}
+
+// Predefined struct for user
+type GetComputeRequestParams struct {
+	// 工作空间 ID
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
+}
+
+type GetComputeRequest struct {
+	*tchttp.BaseRequest
+	
+	// 工作空间 ID
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
+}
+
+func (r *GetComputeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *GetComputeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "WorkspaceId")
+	delete(f, "ComputeResourceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "GetComputeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type GetComputeResponseParams struct {
+	// 查询计算资源详情返回结果
+	Data *GetComputeRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type GetComputeResponse struct {
+	*tchttp.BaseResponse
+	Response *GetComputeResponseParams `json:"Response"`
+}
+
+func (r *GetComputeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *GetComputeResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type GetComputeRsp struct {
+	// 接入信息列表
+	AccessInfos []*ComputeAccessInfo `json:"AccessInfos,omitnil,omitempty" name:"AccessInfos"`
+
+	// 基本信息
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BasicInfo *ComputeBasicInfo `json:"BasicInfo,omitnil,omitempty" name:"BasicInfo"`
+
+	// 计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）
+	BillType *string `json:"BillType,omitnil,omitempty" name:"BillType"`
+
+	// 资源能力列表：当前调用者对该计算资源拥有的操作能力，由平台 ACL 权限按最高档位收敛后返回。取值：read（查看资源）、read1（备用查看标识，历史兼容字段，始终与 read 成对返回、语义相同且无独立业务含义，调用方按 read 判断即可）、edit（编辑资源配置）、delete（删除资源）、manage（管理资源，含授权、变配与绑定）、run（启动资源）、stop（停止资源）、use（使用资源提交任务）。返回规则：MANAGE 档返回 read/read1/delete/edit/manage/run/stop/use 共 8 项；EDIT 档返回 read/read1/edit/run/stop/use；USE 档返回 read/read1/use；VIEW 档返回 read/read1；无查看权限时 GetCompute 直接返回权限错误，不返回空列表
+	Capabilities []*string `json:"Capabilities,omitnil,omitempty" name:"Capabilities"`
+
+	// 创建时间，Unix 时间戳（毫秒）
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 创建者
+	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
+
+	// 描述信息
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 引擎 ID
+	EngineId *string `json:"EngineId,omitnil,omitempty" name:"EngineId"`
+
+	// 引擎地域
+	EngineRegion *string `json:"EngineRegion,omitnil,omitempty" name:"EngineRegion"`
+
+	// 到期时间，Unix 时间戳（毫秒）
+	ExpirationTime *string `json:"ExpirationTime,omitnil,omitempty" name:"ExpirationTime"`
+
+	// 付费信息
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PayInfo *PayInfoOpenAPI `json:"PayInfo,omitnil,omitempty" name:"PayInfo"`
+
+	// 资源配置信息
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ResourceConfig *ComputeConfig `json:"ResourceConfig,omitnil,omitempty" name:"ResourceConfig"`
+
+	// 更新时间，Unix 时间戳（毫秒）
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }
 
 // Predefined struct for user
@@ -12166,13 +12507,16 @@ type NameIdentifier struct {
 	// <p>TCLAKE Catalog取值：（注册中0，待测试1，连接成功2，连接失败3，删除中4，已删除5）<br>SETATS Catalog取值：（Creating=30, Available=31, Deleted=32, Scaling=33, Isolated=34, Failed=35，未知=0）</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 数据源连接ID（仅 CONNECTION 来源时返回）
+	// <p>数据源连接ID（仅 CONNECTION 来源时返回）</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ConnectionId *string `json:"ConnectionId,omitnil,omitempty" name:"ConnectionId"`
 
-	// 数据源连接名称（仅CatalogSource=CONNECTION）
+	// <p>数据源连接名称（仅CatalogSource=CONNECTION）</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ConnectionName *string `json:"ConnectionName,omitnil,omitempty" name:"ConnectionName"`
+
+	// <p>数据源类型（仅 CONNECTION 来源时返回）</p>
+	ConnectionType *string `json:"ConnectionType,omitnil,omitempty" name:"ConnectionType"`
 }
 
 type NodeDataVO struct {
@@ -12356,6 +12700,17 @@ type Partitioning struct {
 
 	// 截断分区策略
 	TruncatePartitioning *TruncatePartitioning `json:"TruncatePartitioning,omitnil,omitempty" name:"TruncatePartitioning"`
+}
+
+type PayInfoOpenAPI struct {
+	// 自动续费。枚举值：0-手动续费（默认）、1-自动续费、2-明确不续费；后付费无需续费，固定 0
+	AutoRenew *int64 `json:"AutoRenew,omitnil,omitempty" name:"AutoRenew"`
+
+	// 购买/续费时长，包年包月必填，最少 1，最长 120
+	TimeSpan *int64 `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
+
+	// 时长单位。枚举值：m（月，默认）、y（年）；实时集群包年包月仅接受 m 或 y
+	TimeUnit *string `json:"TimeUnit,omitnil,omitempty" name:"TimeUnit"`
 }
 
 type PermissionDetail struct {
@@ -15053,6 +15408,103 @@ func (r *UpdateCatalogResponse) FromJsonString(s string) error {
 type UpdateCatalogRsp struct {
 	// 是否成功
 	Result *bool `json:"Result,omitnil,omitempty" name:"Result"`
+}
+
+// Predefined struct for user
+type UpdateComputeRequestParams struct {
+	// <p>工作空间 ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
+
+	// <p>资源配置信息</p>
+	Config *ComputeConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// <p>描述信息</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>计算资源名称</p>
+	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
+
+	// <p>更新字段掩码，空列表表示全量更新，包含 &quot;Config&quot; 触发引擎变配</p>
+	UpdateFields []*string `json:"UpdateFields,omitnil,omitempty" name:"UpdateFields"`
+}
+
+type UpdateComputeRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间 ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
+
+	// <p>资源配置信息</p>
+	Config *ComputeConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// <p>描述信息</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>计算资源名称</p>
+	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
+
+	// <p>更新字段掩码，空列表表示全量更新，包含 &quot;Config&quot; 触发引擎变配</p>
+	UpdateFields []*string `json:"UpdateFields,omitnil,omitempty" name:"UpdateFields"`
+}
+
+func (r *UpdateComputeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateComputeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "WorkspaceId")
+	delete(f, "ComputeResourceId")
+	delete(f, "Config")
+	delete(f, "Description")
+	delete(f, "ResourceName")
+	delete(f, "UpdateFields")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateComputeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UpdateComputeResponseParams struct {
+	// <p>更新计算资源返回结果</p>
+	Data *UpdateComputeRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type UpdateComputeResponse struct {
+	*tchttp.BaseResponse
+	Response *UpdateComputeResponseParams `json:"Response"`
+}
+
+func (r *UpdateComputeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateComputeResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type UpdateComputeRsp struct {
+	// 操作是否成功
+	Status *bool `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 // Predefined struct for user

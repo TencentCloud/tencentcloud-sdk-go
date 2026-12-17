@@ -109,6 +109,70 @@ func (c *Client) BindDatabaseWithContext(ctx context.Context, request *BindDatab
     return
 }
 
+func NewBindKVNamespaceToProjectRequest() (request *BindKVNamespaceToProjectRequest) {
+    request = &BindKVNamespaceToProjectRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "BindKVNamespaceToProject")
+    
+    
+    return
+}
+
+func NewBindKVNamespaceToProjectResponse() (response *BindKVNamespaceToProjectResponse) {
+    response = &BindKVNamespaceToProjectResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BindKVNamespaceToProject
+// 将当前账号和站点下的新 KV 命名空间按变量名绑定到同站点的存活项目；不接受旧 KV 命名空间。成功时无业务返回字段。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) BindKVNamespaceToProject(request *BindKVNamespaceToProjectRequest) (response *BindKVNamespaceToProjectResponse, err error) {
+    return c.BindKVNamespaceToProjectWithContext(context.Background(), request)
+}
+
+// BindKVNamespaceToProject
+// 将当前账号和站点下的新 KV 命名空间按变量名绑定到同站点的存活项目；不接受旧 KV 命名空间。成功时无业务返回字段。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) BindKVNamespaceToProjectWithContext(ctx context.Context, request *BindKVNamespaceToProjectRequest) (response *BindKVNamespaceToProjectResponse, err error) {
+    if request == nil {
+        request = NewBindKVNamespaceToProjectRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "BindKVNamespaceToProject")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BindKVNamespaceToProject require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBindKVNamespaceToProjectResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewBlockProjectRequest() (request *BlockProjectRequest) {
     request = &BlockProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -473,6 +537,68 @@ func (c *Client) CreateEventSubscriptionsWithContext(ctx context.Context, reques
     return
 }
 
+func NewCreateKVNamespaceRequest() (request *CreateKVNamespaceRequest) {
+    request = &CreateKVNamespaceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CreateKVNamespace")
+    
+    
+    return
+}
+
+func NewCreateKVNamespaceResponse() (response *CreateKVNamespaceResponse) {
+    response = &CreateKVNamespaceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateKVNamespace
+// 在显式指定的站点创建新 KV 命名空间，返回其 NamespaceId；创建时不可传入 NamespaceId。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CreateKVNamespace(request *CreateKVNamespaceRequest) (response *CreateKVNamespaceResponse, err error) {
+    return c.CreateKVNamespaceWithContext(context.Background(), request)
+}
+
+// CreateKVNamespace
+// 在显式指定的站点创建新 KV 命名空间，返回其 NamespaceId；创建时不可传入 NamespaceId。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CreateKVNamespaceWithContext(ctx context.Context, request *CreateKVNamespaceRequest) (response *CreateKVNamespaceResponse, err error) {
+    if request == nil {
+        request = NewCreateKVNamespaceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CreateKVNamespace")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateKVNamespace require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateKVNamespaceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateProjectRequest() (request *CreateProjectRequest) {
     request = &CreateProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -825,6 +951,134 @@ func (c *Client) DeleteEventSubscriptionsWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewDeleteEventSubscriptionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteKVNamespaceRequest() (request *DeleteKVNamespaceRequest) {
+    request = &DeleteKVNamespaceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteKVNamespace")
+    
+    
+    return
+}
+
+func NewDeleteKVNamespaceResponse() (response *DeleteKVNamespaceResponse) {
+    response = &DeleteKVNamespaceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteKVNamespace
+// 删除指定站点内已无项目绑定的新 KV 命名空间。仍被任何项目绑定时返回 ResourceInUse.KVNamespaceBound，须先解除全部绑定；不支持 Force 参数，不级联解绑。命名空间不存在时返回错误，不按删除成功处理。成功时无业务返回字段。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE_KVNAMESPACEBOUND = "ResourceInUse.KVNamespaceBound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DeleteKVNamespace(request *DeleteKVNamespaceRequest) (response *DeleteKVNamespaceResponse, err error) {
+    return c.DeleteKVNamespaceWithContext(context.Background(), request)
+}
+
+// DeleteKVNamespace
+// 删除指定站点内已无项目绑定的新 KV 命名空间。仍被任何项目绑定时返回 ResourceInUse.KVNamespaceBound，须先解除全部绑定；不支持 Force 参数，不级联解绑。命名空间不存在时返回错误，不按删除成功处理。成功时无业务返回字段。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE_KVNAMESPACEBOUND = "ResourceInUse.KVNamespaceBound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DeleteKVNamespaceWithContext(ctx context.Context, request *DeleteKVNamespaceRequest) (response *DeleteKVNamespaceResponse, err error) {
+    if request == nil {
+        request = NewDeleteKVNamespaceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteKVNamespace")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteKVNamespace require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteKVNamespaceResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteKVRecordRequest() (request *DeleteKVRecordRequest) {
+    request = &DeleteKVRecordRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteKVRecord")
+    
+    
+    return
+}
+
+func NewDeleteKVRecordResponse() (response *DeleteKVRecordResponse) {
+    response = &DeleteKVRecordResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteKVRecord
+// 按完整键名删除单条记录，成功时无业务返回字段。已确认键不存在也视为成功；命名空间不存在、无权限或服务出错不视为成功。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DeleteKVRecord(request *DeleteKVRecordRequest) (response *DeleteKVRecordResponse, err error) {
+    return c.DeleteKVRecordWithContext(context.Background(), request)
+}
+
+// DeleteKVRecord
+// 按完整键名删除单条记录，成功时无业务返回字段。已确认键不存在也视为成功；命名空间不存在、无权限或服务出错不视为成功。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DeleteKVRecordWithContext(ctx context.Context, request *DeleteKVRecordRequest) (response *DeleteKVRecordResponse, err error) {
+    if request == nil {
+        request = NewDeleteKVRecordRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteKVRecord")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteKVRecord require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteKVRecordResponse()
     err = c.Send(request, response)
     return
 }
@@ -1869,6 +2123,260 @@ func (c *Client) DescribeEventSubscriptionsWithContext(ctx context.Context, requ
     return
 }
 
+func NewDescribeKVBindingsRequest() (request *DescribeKVBindingsRequest) {
+    request = &DescribeKVBindingsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeKVBindings")
+    
+    
+    return
+}
+
+func NewDescribeKVBindingsResponse() (response *DescribeKVBindingsResponse) {
+    response = &DescribeKVBindingsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeKVBindings
+// 查询当前账号在指定站点的新 KV 项目绑定。省略所有过滤条件时列出本站新 KV 的绑定；同时传入 NamespaceId 和 ProjectId 时取交集。按 ProjectId 查询时，项目校验可能返回 ResourceNotFound。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVBindings(request *DescribeKVBindingsRequest) (response *DescribeKVBindingsResponse, err error) {
+    return c.DescribeKVBindingsWithContext(context.Background(), request)
+}
+
+// DescribeKVBindings
+// 查询当前账号在指定站点的新 KV 项目绑定。省略所有过滤条件时列出本站新 KV 的绑定；同时传入 NamespaceId 和 ProjectId 时取交集。按 ProjectId 查询时，项目校验可能返回 ResourceNotFound。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVBindingsWithContext(ctx context.Context, request *DescribeKVBindingsRequest) (response *DescribeKVBindingsResponse, err error) {
+    if request == nil {
+        request = NewDescribeKVBindingsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeKVBindings")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeKVBindings require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeKVBindingsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeKVKeysRequest() (request *DescribeKVKeysRequest) {
+    request = &DescribeKVKeysRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeKVKeys")
+    
+    
+    return
+}
+
+func NewDescribeKVKeysResponse() (response *DescribeKVKeysResponse) {
+    response = &DescribeKVKeysResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeKVKeys
+// 在指定命名空间内分页列出键名，可按前缀过滤；不返回值。NextCursor 为空字符串时停止翻页。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVKeys(request *DescribeKVKeysRequest) (response *DescribeKVKeysResponse, err error) {
+    return c.DescribeKVKeysWithContext(context.Background(), request)
+}
+
+// DescribeKVKeys
+// 在指定命名空间内分页列出键名，可按前缀过滤；不返回值。NextCursor 为空字符串时停止翻页。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVKeysWithContext(ctx context.Context, request *DescribeKVKeysRequest) (response *DescribeKVKeysResponse, err error) {
+    if request == nil {
+        request = NewDescribeKVKeysRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeKVKeys")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeKVKeys require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeKVKeysResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeKVNamespacesRequest() (request *DescribeKVNamespacesRequest) {
+    request = &DescribeKVNamespacesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeKVNamespaces")
+    
+    
+    return
+}
+
+func NewDescribeKVNamespacesResponse() (response *DescribeKVNamespacesResponse) {
+    response = &DescribeKVNamespacesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeKVNamespaces
+// 查询当前账号在指定站点的新 KV 命名空间。省略所有过滤条件时列出本站新 KV；同时传入 NamespaceId 和 Name 时取交集，Name 精确相等，不支持 LIKE 模糊匹配。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVNamespaces(request *DescribeKVNamespacesRequest) (response *DescribeKVNamespacesResponse, err error) {
+    return c.DescribeKVNamespacesWithContext(context.Background(), request)
+}
+
+// DescribeKVNamespaces
+// 查询当前账号在指定站点的新 KV 命名空间。省略所有过滤条件时列出本站新 KV；同时传入 NamespaceId 和 Name 时取交集，Name 精确相等，不支持 LIKE 模糊匹配。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVNamespacesWithContext(ctx context.Context, request *DescribeKVNamespacesRequest) (response *DescribeKVNamespacesResponse, err error) {
+    if request == nil {
+        request = NewDescribeKVNamespacesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeKVNamespaces")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeKVNamespaces require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeKVNamespacesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeKVRecordRequest() (request *DescribeKVRecordRequest) {
+    request = &DescribeKVRecordRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeKVRecord")
+    
+    
+    return
+}
+
+func NewDescribeKVRecordResponse() (response *DescribeKVRecordResponse) {
+    response = &DescribeKVRecordResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeKVRecord
+// 按完整键名读取单条记录。仅确认键不存在时返回 Found=false、Value=null；无权限、命名空间不存在或服务出错均不算缺键。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVRecord(request *DescribeKVRecordRequest) (response *DescribeKVRecordResponse, err error) {
+    return c.DescribeKVRecordWithContext(context.Background(), request)
+}
+
+// DescribeKVRecord
+// 按完整键名读取单条记录。仅确认键不存在时返回 Found=false、Value=null；无权限、命名空间不存在或服务出错均不算缺键。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVRecordWithContext(ctx context.Context, request *DescribeKVRecordRequest) (response *DescribeKVRecordResponse, err error) {
+    if request == nil {
+        request = NewDescribeKVRecordRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeKVRecord")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeKVRecord require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeKVRecordResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeProjectDatabasesRequest() (request *DescribeProjectDatabasesRequest) {
     request = &DescribeProjectDatabasesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2749,6 +3257,72 @@ func (c *Client) ModifyZoneCustomDomainEnvWithContext(ctx context.Context, reque
     return
 }
 
+func NewPutKVRecordRequest() (request *PutKVRecordRequest) {
+    request = &PutKVRecordRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "PutKVRecord")
+    
+    
+    return
+}
+
+func NewPutKVRecordResponse() (response *PutKVRecordResponse) {
+    response = &PutKVRecordResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// PutKVRecord
+// 写入单条文本记录；键已存在时覆盖其值。不支持设置过期时间。存储容量限制只阻止写入；同时达到写操作配额时优先返回 LimitExceeded.CreateKvStorageQuotaExceeded。成功时无业务返回字段。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_CREATEKVSTORAGEQUOTAEXCEEDED = "LimitExceeded.CreateKvStorageQuotaExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) PutKVRecord(request *PutKVRecordRequest) (response *PutKVRecordResponse, err error) {
+    return c.PutKVRecordWithContext(context.Background(), request)
+}
+
+// PutKVRecord
+// 写入单条文本记录；键已存在时覆盖其值。不支持设置过期时间。存储容量限制只阻止写入；同时达到写操作配额时优先返回 LimitExceeded.CreateKvStorageQuotaExceeded。成功时无业务返回字段。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_CREATEKVSTORAGEQUOTAEXCEEDED = "LimitExceeded.CreateKvStorageQuotaExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) PutKVRecordWithContext(ctx context.Context, request *PutKVRecordRequest) (response *PutKVRecordResponse, err error) {
+    if request == nil {
+        request = NewPutKVRecordRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "PutKVRecord")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("PutKVRecord require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewPutKVRecordResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewRevealDatabaseCredentialRequest() (request *RevealDatabaseCredentialRequest) {
     request = &RevealDatabaseCredentialRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2977,6 +3551,70 @@ func (c *Client) UnbindDatabaseWithContext(ctx context.Context, request *UnbindD
     request.SetContext(ctx)
     
     response = NewUnbindDatabaseResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewUnbindKVNamespaceFromProjectRequest() (request *UnbindKVNamespaceFromProjectRequest) {
+    request = &UnbindKVNamespaceFromProjectRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "UnbindKVNamespaceFromProject")
+    
+    
+    return
+}
+
+func NewUnbindKVNamespaceFromProjectResponse() (response *UnbindKVNamespaceFromProjectResponse) {
+    response = &UnbindKVNamespaceFromProjectResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UnbindKVNamespaceFromProject
+// 解除指定站点内新 KV 命名空间与项目的绑定。两者均仍有效时，即使绑定已不存在，重复解绑也成功；项目校验可能返回 ResourceNotFound。解绑只修改管理面配置，不会实时撤销已部署版本的访问权；原部署需重新部署或刷新相关配置后才生效。成功时无业务返回字段。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) UnbindKVNamespaceFromProject(request *UnbindKVNamespaceFromProjectRequest) (response *UnbindKVNamespaceFromProjectResponse, err error) {
+    return c.UnbindKVNamespaceFromProjectWithContext(context.Background(), request)
+}
+
+// UnbindKVNamespaceFromProject
+// 解除指定站点内新 KV 命名空间与项目的绑定。两者均仍有效时，即使绑定已不存在，重复解绑也成功；项目校验可能返回 ResourceNotFound。解绑只修改管理面配置，不会实时撤销已部署版本的访问权；原部署需重新部署或刷新相关配置后才生效。成功时无业务返回字段。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) UnbindKVNamespaceFromProjectWithContext(ctx context.Context, request *UnbindKVNamespaceFromProjectRequest) (response *UnbindKVNamespaceFromProjectResponse, err error) {
+    if request == nil {
+        request = NewUnbindKVNamespaceFromProjectRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "UnbindKVNamespaceFromProject")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UnbindKVNamespaceFromProject require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUnbindKVNamespaceFromProjectResponse()
     err = c.Send(request, response)
     return
 }

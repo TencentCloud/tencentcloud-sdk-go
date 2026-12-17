@@ -20968,6 +20968,9 @@ type SSHConfig struct {
 	// <p>POD访问信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PodSSHInfo *PodSSHInfo `json:"PodSSHInfo,omitnil,omitempty" name:"PodSSHInfo"`
+
+	// <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
+	DisableSharedPublicAccess *bool `json:"DisableSharedPublicAccess,omitnil,omitempty" name:"DisableSharedPublicAccess"`
 }
 
 type SchedulePolicy struct {

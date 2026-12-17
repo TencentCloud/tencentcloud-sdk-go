@@ -296,6 +296,9 @@ const (
 	// 参数值错误: 资源标签值错误。
 	INVALIDPARAMETERVALUE_INVALIDRESOURCETAGS = "InvalidParameterValue.InvalidResourceTags"
 
+	// RuleDescription 含非法字符（仅允许中英文、数字、_、-）
+	INVALIDPARAMETERVALUE_INVALIDRULEDESCRIPTION = "InvalidParameterValue.InvalidRuleDescription"
+
 	// 读写权限设置错误。
 	INVALIDPARAMETERVALUE_INVALIDRWPERMISSION = "InvalidParameterValue.InvalidRwPermission"
 
@@ -430,6 +433,9 @@ const (
 
 	// 配额类型错误。
 	INVALIDPARAMETERVALUE_QUOTAUSERTYPEERROR = "InvalidParameterValue.QuotaUserTypeError"
+
+	// RuleDescription 超过 255 字符（按 UTF-8 字符数 mb_strlen
+	INVALIDPARAMETERVALUE_RULEDESCRIPTIONLIMITEXCEEDED = "InvalidParameterValue.RuleDescriptionLimitExceeded"
 
 	// 权限组规则和权限组不匹配。
 	INVALIDPARAMETERVALUE_RULENOTMATCHPGROUP = "InvalidParameterValue.RuleNotMatchPgroup"

@@ -462,8 +462,23 @@ type AuthConfig struct {
 	// <p>启用邮箱MagicLink</p>
 	ExternalEmailMagicLinkEnabled *bool `json:"ExternalEmailMagicLinkEnabled,omitnil,omitempty" name:"ExternalEmailMagicLinkEnabled"`
 
+	// <p>github OAuth client id</p>
+	ExternalGithubClientId *string `json:"ExternalGithubClientId,omitnil,omitempty" name:"ExternalGithubClientId"`
+
+	// <p>github 启用开关</p>
+	ExternalGithubEnabled *bool `json:"ExternalGithubEnabled,omitnil,omitempty" name:"ExternalGithubEnabled"`
+
+	// <p>github OAuth client secret(敏感)</p>
+	ExternalGithubSecret *string `json:"ExternalGithubSecret,omitnil,omitempty" name:"ExternalGithubSecret"`
+
 	// <p>启用手机号登录</p>
 	ExternalPhoneEnabled *bool `json:"ExternalPhoneEnabled,omitnil,omitempty" name:"ExternalPhoneEnabled"`
+
+	// <p>OAuth默认回调URL</p>
+	ExternalRedirectUrl *string `json:"ExternalRedirectUrl,omitnil,omitempty" name:"ExternalRedirectUrl"`
+
+	// <p>JWT过期时间(秒)</p>
+	JwtExp *int64 `json:"JwtExp,omitnil,omitempty" name:"JwtExp"`
 
 	// <p>允许未验证邮箱登录</p>
 	MailerAllowUnverifiedEmailSignIns *bool `json:"MailerAllowUnverifiedEmailSignIns,omitnil,omitempty" name:"MailerAllowUnverifiedEmailSignIns"`
@@ -479,6 +494,123 @@ type AuthConfig struct {
 
 	// <p>安全邮箱变更</p>
 	MailerSecureEmailChangeEnabled *bool `json:"MailerSecureEmailChangeEnabled,omitnil,omitempty" name:"MailerSecureEmailChangeEnabled"`
+
+	// <p>确认邮件主题</p>
+	MailerSubjectsConfirmation *string `json:"MailerSubjectsConfirmation,omitnil,omitempty" name:"MailerSubjectsConfirmation"`
+
+	// <p>邮箱变更邮件主题</p>
+	MailerSubjectsEmailChange *string `json:"MailerSubjectsEmailChange,omitnil,omitempty" name:"MailerSubjectsEmailChange"`
+
+	// <p>邀请邮件主题</p>
+	MailerSubjectsInvite *string `json:"MailerSubjectsInvite,omitnil,omitempty" name:"MailerSubjectsInvite"`
+
+	// <p>魔法链接邮件主题</p>
+	MailerSubjectsMagicLink *string `json:"MailerSubjectsMagicLink,omitnil,omitempty" name:"MailerSubjectsMagicLink"`
+
+	// <p>重认证邮件主题</p>
+	MailerSubjectsREAUTHENTICATION *string `json:"MailerSubjectsREAUTHENTICATION,omitnil,omitempty" name:"MailerSubjectsREAUTHENTICATION"`
+
+	// <p>密码恢复邮件主题</p>
+	MailerSubjectsRecovery *string `json:"MailerSubjectsRecovery,omitnil,omitempty" name:"MailerSubjectsRecovery"`
+
+	// <p>密码已变更通知邮件主题</p>
+	MailerSubjectsPasswordChangedNotification *string `json:"MailerSubjectsPasswordChangedNotification,omitnil,omitempty" name:"MailerSubjectsPasswordChangedNotification"`
+
+	// <p>邮箱已变更通知邮件主题</p>
+	MailerSubjectsEmailChangedNotification *string `json:"MailerSubjectsEmailChangedNotification,omitnil,omitempty" name:"MailerSubjectsEmailChangedNotification"`
+
+	// <p>手机号已变更通知邮件主题</p>
+	MailerSubjectsPhoneChangedNotification *string `json:"MailerSubjectsPhoneChangedNotification,omitnil,omitempty" name:"MailerSubjectsPhoneChangedNotification"`
+
+	// <p>身份已绑定通知邮件主题</p>
+	MailerSubjectsIdentityLinkedNotification *string `json:"MailerSubjectsIdentityLinkedNotification,omitnil,omitempty" name:"MailerSubjectsIdentityLinkedNotification"`
+
+	// <p>身份已解绑通知邮件主题</p>
+	MailerSubjectsIdentityUnLinkedNotification *string `json:"MailerSubjectsIdentityUnLinkedNotification,omitnil,omitempty" name:"MailerSubjectsIdentityUnLinkedNotification"`
+
+	// <p>MFA因子已绑定通知邮件主题</p>
+	MailerSubjectsMfaFactorEnrolledNotification *string `json:"MailerSubjectsMfaFactorEnrolledNotification,omitnil,omitempty" name:"MailerSubjectsMfaFactorEnrolledNotification"`
+
+	// <p>MFA因子已解绑通知邮件主题</p>
+	MailerSubjectsMfaFactorUnEnrolledNotification *string `json:"MailerSubjectsMfaFactorUnEnrolledNotification,omitnil,omitempty" name:"MailerSubjectsMfaFactorUnEnrolledNotification"`
+
+	// <p>确认邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_CONFIRMATION_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesConfirmationContent *string `json:"MailerTemplatesConfirmationContent,omitnil,omitempty" name:"MailerTemplatesConfirmationContent"`
+
+	// <p>邮箱变更邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesEmailChangeContent *string `json:"MailerTemplatesEmailChangeContent,omitnil,omitempty" name:"MailerTemplatesEmailChangeContent"`
+
+	// <p>邀请邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_INVITE_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesInviteContent *string `json:"MailerTemplatesInviteContent,omitnil,omitempty" name:"MailerTemplatesInviteContent"`
+
+	// <p>魔法链接邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MAGIC_LINK_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesMagicLinkContent *string `json:"MailerTemplatesMagicLinkContent,omitnil,omitempty" name:"MailerTemplatesMagicLinkContent"`
+
+	// <p>重认证邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_REAUTHENTICATION_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesREAUTHENTICATIONContent *string `json:"MailerTemplatesREAUTHENTICATIONContent,omitnil,omitempty" name:"MailerTemplatesREAUTHENTICATIONContent"`
+
+	// <p>密码恢复邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_RECOVERY_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesRecoveryContent *string `json:"MailerTemplatesRecoveryContent,omitnil,omitempty" name:"MailerTemplatesRecoveryContent"`
+
+	// <p>密码已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesPasswordChangedNotificationContent *string `json:"MailerTemplatesPasswordChangedNotificationContent,omitnil,omitempty" name:"MailerTemplatesPasswordChangedNotificationContent"`
+
+	// <p>邮箱已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesEmailChangedNotificationContent *string `json:"MailerTemplatesEmailChangedNotificationContent,omitnil,omitempty" name:"MailerTemplatesEmailChangedNotificationContent"`
+
+	// <p>手机号已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesPhoneChangedNotificationContent *string `json:"MailerTemplatesPhoneChangedNotificationContent,omitnil,omitempty" name:"MailerTemplatesPhoneChangedNotificationContent"`
+
+	// <p>身份已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesIdentityLinkedNotificationContent *string `json:"MailerTemplatesIdentityLinkedNotificationContent,omitnil,omitempty" name:"MailerTemplatesIdentityLinkedNotificationContent"`
+
+	// <p>身份已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesIdentityUnLinkedNotificationContent *string `json:"MailerTemplatesIdentityUnLinkedNotificationContent,omitnil,omitempty" name:"MailerTemplatesIdentityUnLinkedNotificationContent"`
+
+	// <p>MFA因子已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesMfaFactorEnrolledNotificationContent *string `json:"MailerTemplatesMfaFactorEnrolledNotificationContent,omitnil,omitempty" name:"MailerTemplatesMfaFactorEnrolledNotificationContent"`
+
+	// <p>MFA因子已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+	MailerTemplatesMfaFactorUnEnrolledNotificationContent *string `json:"MailerTemplatesMfaFactorUnEnrolledNotificationContent,omitnil,omitempty" name:"MailerTemplatesMfaFactorUnEnrolledNotificationContent"`
+
+	// <p>启用密码已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED)</p>
+	MailerNotificationsPasswordChangedEnabled *bool `json:"MailerNotificationsPasswordChangedEnabled,omitnil,omitempty" name:"MailerNotificationsPasswordChangedEnabled"`
+
+	// <p>启用邮箱已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_EMAIL_CHANGED_ENABLED)</p>
+	MailerNotificationsEmailChangedEnabled *bool `json:"MailerNotificationsEmailChangedEnabled,omitnil,omitempty" name:"MailerNotificationsEmailChangedEnabled"`
+
+	// <p>启用手机号已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PHONE_CHANGED_ENABLED)</p>
+	MailerNotificationsPhoneChangedEnabled *bool `json:"MailerNotificationsPhoneChangedEnabled,omitnil,omitempty" name:"MailerNotificationsPhoneChangedEnabled"`
+
+	// <p>启用身份已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_LINKED_ENABLED)</p>
+	MailerNotificationsIdentityLinkedEnabled *bool `json:"MailerNotificationsIdentityLinkedEnabled,omitnil,omitempty" name:"MailerNotificationsIdentityLinkedEnabled"`
+
+	// <p>启用身份已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_UNLINKED_ENABLED)</p>
+	MailerNotificationsIdentityUnLinkedEnabled *bool `json:"MailerNotificationsIdentityUnLinkedEnabled,omitnil,omitempty" name:"MailerNotificationsIdentityUnLinkedEnabled"`
+
+	// <p>启用MFA因子已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_ENROLLED_ENABLED)</p>
+	MailerNotificationsMfaFactorEnrolledEnabled *bool `json:"MailerNotificationsMfaFactorEnrolledEnabled,omitnil,omitempty" name:"MailerNotificationsMfaFactorEnrolledEnabled"`
+
+	// <p>启用MFA因子已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_UNENROLLED_ENABLED)</p>
+	MailerNotificationsMfaFactorUnEnrolledEnabled *bool `json:"MailerNotificationsMfaFactorUnEnrolledEnabled,omitnil,omitempty" name:"MailerNotificationsMfaFactorUnEnrolledEnabled"`
+
+	// <p>确认邮件回跳URL相对路径</p>
+	MailerUrlPathsConfirmation *string `json:"MailerUrlPathsConfirmation,omitnil,omitempty" name:"MailerUrlPathsConfirmation"`
+
+	// <p>邮箱变更邮件回跳URL相对路径</p>
+	MailerUrlPathsEmailChange *string `json:"MailerUrlPathsEmailChange,omitnil,omitempty" name:"MailerUrlPathsEmailChange"`
+
+	// <p>邀请邮件回跳URL相对路径</p>
+	MailerUrlPathsInvite *string `json:"MailerUrlPathsInvite,omitnil,omitempty" name:"MailerUrlPathsInvite"`
+
+	// <p>密码恢复邮件回跳URL相对路径</p>
+	MailerUrlPathsRecovery *string `json:"MailerUrlPathsRecovery,omitnil,omitempty" name:"MailerUrlPathsRecovery"`
+
+	// <p>密码最短长度</p>
+	PasswordMinLength *int64 `json:"PasswordMinLength,omitnil,omitempty" name:"PasswordMinLength"`
+
+	// <p>密码必需字符类别</p>
+	PasswordRequiredCharacters *string `json:"PasswordRequiredCharacters,omitnil,omitempty" name:"PasswordRequiredCharacters"`
 
 	// <p>匿名用户请求上限</p>
 	RateLimitAnonymousUsers *int64 `json:"RateLimitAnonymousUsers,omitnil,omitempty" name:"RateLimitAnonymousUsers"`
@@ -498,8 +630,41 @@ type AuthConfig struct {
 	// <p>5分钟verify上限</p>
 	RateLimitVerify *int64 `json:"RateLimitVerify,omitnil,omitempty" name:"RateLimitVerify"`
 
+	// <p>允许加密断言</p>
+	SamlAllowEncryptedAssertions *bool `json:"SamlAllowEncryptedAssertions,omitnil,omitempty" name:"SamlAllowEncryptedAssertions"`
+
+	// <p>启用SAML</p>
+	SamlEnabled *bool `json:"SamlEnabled,omitnil,omitempty" name:"SamlEnabled"`
+
+	// <p>SAML对外URL</p>
+	SamlExternalUrl *string `json:"SamlExternalUrl,omitnil,omitempty" name:"SamlExternalUrl"`
+
+	// <p>启用CAPTCHA</p>
+	SecurityCaptchaEnabled *bool `json:"SecurityCaptchaEnabled,omitnil,omitempty" name:"SecurityCaptchaEnabled"`
+
+	// <p>CAPTCHA提供商(hcaptcha/turnstile)</p>
+	SecurityCaptchaProvider *string `json:"SecurityCaptchaProvider,omitnil,omitempty" name:"SecurityCaptchaProvider"`
+
+	// <p>CAPTCHA密钥(敏感)</p>
+	SecurityCaptchaSecret *string `json:"SecurityCaptchaSecret,omitnil,omitempty" name:"SecurityCaptchaSecret"`
+
+	// <p>允许手动绑定identity</p>
+	SecurityManualLinkingEnabled *bool `json:"SecurityManualLinkingEnabled,omitnil,omitempty" name:"SecurityManualLinkingEnabled"`
+
+	// <p>refresh token复用窗口(秒)</p>
+	SecurityRefreshTokenReuseInterval *int64 `json:"SecurityRefreshTokenReuseInterval,omitnil,omitempty" name:"SecurityRefreshTokenReuseInterval"`
+
+	// <p>SecurityUpdatePwdReAuth</p>
+	SecurityUpdatePwdReAuth *bool `json:"SecurityUpdatePwdReAuth,omitnil,omitempty" name:"SecurityUpdatePwdReAuth"`
+
+	// <p>主站URL</p>
+	SiteUrl *string `json:"SiteUrl,omitnil,omitempty" name:"SiteUrl"`
+
 	// <p>是否免短信验证直接确认手机号</p>
 	SmsAUTOCONFIRM *bool `json:"SmsAUTOCONFIRM,omitnil,omitempty" name:"SmsAUTOCONFIRM"`
+
+	// <p>同一手机号最短发信间隔(秒)</p>
+	SmsMaxFrequency *int64 `json:"SmsMaxFrequency,omitnil,omitempty" name:"SmsMaxFrequency"`
 
 	// <p>短信OTP过期时间(秒)</p>
 	SmsOtpExp *int64 `json:"SmsOtpExp,omitnil,omitempty" name:"SmsOtpExp"`
@@ -679,17 +844,41 @@ type AuthUser struct {
 	// <p>用户首次确认时间</p>
 	ConfirmedAt *string `json:"ConfirmedAt,omitnil,omitempty" name:"ConfirmedAt"`
 
+	// <p>上次确认邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	ConfirmationSentAt *string `json:"ConfirmationSentAt,omitnil,omitempty" name:"ConfirmationSentAt"`
+
+	// <p>上次恢复邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	RecoverySentAt *string `json:"RecoverySentAt,omitnil,omitempty" name:"RecoverySentAt"`
+
+	// <p>上次邮箱变更邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	EmailChangeSentAt *string `json:"EmailChangeSentAt,omitnil,omitempty" name:"EmailChangeSentAt"`
+
 	// <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
 	AppMetadata *string `json:"AppMetadata,omitnil,omitempty" name:"AppMetadata"`
 
 	// <p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
 	UserMetadata *string `json:"UserMetadata,omitnil,omitempty" name:"UserMetadata"`
 
+	// <p>封禁截止时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	BannedUntil *string `json:"BannedUntil,omitnil,omitempty" name:"BannedUntil"`
+
+	// <p>是否匿名用户</p>
+	IsAnonymous *bool `json:"IsAnonymous,omitnil,omitempty" name:"IsAnonymous"`
+
+	// <p>是否SSO用户</p>
+	IsSsoUser *bool `json:"IsSsoUser,omitnil,omitempty" name:"IsSsoUser"`
+
 	// <p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
 	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
 
 	// <p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
 	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
+
+	// <p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	LastSignInAt *string `json:"LastSignInAt,omitnil,omitempty" name:"LastSignInAt"`
+
+	// <p>软删除时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+	DeletedAt *string `json:"DeletedAt,omitnil,omitempty" name:"DeletedAt"`
 
 	// <p>用户的身份（登录方式）列表，一个用户可绑定多个 identity。</p>
 	Identities []*AuthIdentity `json:"Identities,omitnil,omitempty" name:"Identities"`

@@ -8907,6 +8907,68 @@ func (c *Client) OpenLogWithContext(ctx context.Context, request *OpenLogRequest
     return
 }
 
+func NewPauseDBInstanceRequest() (request *PauseDBInstanceRequest) {
+    request = &PauseDBInstanceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("sqlserver", APIVersion, "PauseDBInstance")
+    
+    
+    return
+}
+
+func NewPauseDBInstanceResponse() (response *PauseDBInstanceResponse) {
+    response = &PauseDBInstanceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// PauseDBInstance
+// 暂停实例（单/批量合一，暂停计费 + 断流 + CVM关机 + HA排除）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  FAILEDOPERATION_NOTSUPPORT = "FailedOperation.NotSupport"
+//  INTERNALERROR_CREATEFLOWFAILED = "InternalError.CreateFlowFailed"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+func (c *Client) PauseDBInstance(request *PauseDBInstanceRequest) (response *PauseDBInstanceResponse, err error) {
+    return c.PauseDBInstanceWithContext(context.Background(), request)
+}
+
+// PauseDBInstance
+// 暂停实例（单/批量合一，暂停计费 + 断流 + CVM关机 + HA排除）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  FAILEDOPERATION_NOTSUPPORT = "FailedOperation.NotSupport"
+//  INTERNALERROR_CREATEFLOWFAILED = "InternalError.CreateFlowFailed"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+func (c *Client) PauseDBInstanceWithContext(ctx context.Context, request *PauseDBInstanceRequest) (response *PauseDBInstanceResponse, err error) {
+    if request == nil {
+        request = NewPauseDBInstanceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "sqlserver", APIVersion, "PauseDBInstance")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("PauseDBInstance require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewPauseDBInstanceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewQueryMigrationCheckProcessRequest() (request *QueryMigrationCheckProcessRequest) {
     request = &QueryMigrationCheckProcessRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -9699,6 +9761,66 @@ func (c *Client) StartBackupMigrationWithContext(ctx context.Context, request *S
     request.SetContext(ctx)
     
     response = NewStartBackupMigrationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewStartDBInstanceRequest() (request *StartDBInstanceRequest) {
+    request = &StartDBInstanceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("sqlserver", APIVersion, "StartDBInstance")
+    
+    
+    return
+}
+
+func NewStartDBInstanceResponse() (response *StartDBInstanceResponse) {
+    response = &StartDBInstanceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// StartDBInstance
+// 启动实例（单实例，恢复计费 + 恢复断流 + CVM开机 + 恢复HA拨测）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  INTERNALERROR_CREATEFLOWFAILED = "InternalError.CreateFlowFailed"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+func (c *Client) StartDBInstance(request *StartDBInstanceRequest) (response *StartDBInstanceResponse, err error) {
+    return c.StartDBInstanceWithContext(context.Background(), request)
+}
+
+// StartDBInstance
+// 启动实例（单实例，恢复计费 + 恢复断流 + CVM开机 + 恢复HA拨测）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  INTERNALERROR_CREATEFLOWFAILED = "InternalError.CreateFlowFailed"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+func (c *Client) StartDBInstanceWithContext(ctx context.Context, request *StartDBInstanceRequest) (response *StartDBInstanceResponse, err error) {
+    if request == nil {
+        request = NewStartDBInstanceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "sqlserver", APIVersion, "StartDBInstance")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("StartDBInstance require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewStartDBInstanceResponse()
     err = c.Send(request, response)
     return
 }

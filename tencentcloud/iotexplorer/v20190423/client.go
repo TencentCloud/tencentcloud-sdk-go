@@ -11814,9 +11814,12 @@ func NewInvokeAISearchServiceResponse() (response *InvokeAISearchServiceResponse
 // 视频语义搜索
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_SEEPREPAIDQUOTAEXHAUSTED = "FailedOperation.SeePrePaidQuotaExhausted"
+//  FAILEDOPERATION_SEEPREPAIDSUBSCRIPTIONISOLATED = "FailedOperation.SeePrePaidSubscriptionIsolated"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND_SEEPREPAIDSUBSCRIPTIONNOTEXIST = "ResourceNotFound.SeePrePaidSubscriptionNotExist"
 func (c *Client) InvokeAISearchService(request *InvokeAISearchServiceRequest) (response *InvokeAISearchServiceResponse, err error) {
     return c.InvokeAISearchServiceWithContext(context.Background(), request)
 }
@@ -11825,9 +11828,12 @@ func (c *Client) InvokeAISearchService(request *InvokeAISearchServiceRequest) (r
 // 视频语义搜索
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_SEEPREPAIDQUOTAEXHAUSTED = "FailedOperation.SeePrePaidQuotaExhausted"
+//  FAILEDOPERATION_SEEPREPAIDSUBSCRIPTIONISOLATED = "FailedOperation.SeePrePaidSubscriptionIsolated"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND_SEEPREPAIDSUBSCRIPTIONNOTEXIST = "ResourceNotFound.SeePrePaidSubscriptionNotExist"
 func (c *Client) InvokeAISearchServiceWithContext(ctx context.Context, request *InvokeAISearchServiceRequest) (response *InvokeAISearchServiceResponse, err error) {
     if request == nil {
         request = NewInvokeAISearchServiceRequest()

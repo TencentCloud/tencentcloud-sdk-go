@@ -9329,80 +9329,83 @@ func (r *CreateVpnGatewaySslServerResponse) FromJsonString(s string) error {
 }
 
 type CrossBorderCompliance struct {
-	// 服务商，可选值：`UNICOM`。
+	// <p>服务商，可选值：<code>UNICOM</code>。</p>
 	ServiceProvider *string `json:"ServiceProvider,omitnil,omitempty" name:"ServiceProvider"`
 
-	// 合规化审批单`ID`。
+	// <p>合规化审批单<code>ID</code>。</p>
 	ComplianceId *uint64 `json:"ComplianceId,omitnil,omitempty" name:"ComplianceId"`
 
-	// 公司全称。
+	// <p>公司全称。</p>
 	Company *string `json:"Company,omitnil,omitempty" name:"Company"`
 
-	// 统一社会信用代码。
+	// <p>统一社会信用代码。</p>
 	UniformSocialCreditCode *string `json:"UniformSocialCreditCode,omitnil,omitempty" name:"UniformSocialCreditCode"`
 
-	// 法定代表人。
+	// <p>法定代表人。</p>
 	LegalPerson *string `json:"LegalPerson,omitnil,omitempty" name:"LegalPerson"`
 
-	// 发证机关。
+	// <p>发证机关。</p>
 	IssuingAuthority *string `json:"IssuingAuthority,omitnil,omitempty" name:"IssuingAuthority"`
 
-	// 营业执照。
+	// <p>营业执照。</p>
 	BusinessLicense *string `json:"BusinessLicense,omitnil,omitempty" name:"BusinessLicense"`
 
-	// 营业执照住所。
+	// <p>营业执照住所。</p>
 	BusinessAddress *string `json:"BusinessAddress,omitnil,omitempty" name:"BusinessAddress"`
 
-	// 邮编。
+	// <p>邮编。</p>
 	PostCode *uint64 `json:"PostCode,omitnil,omitempty" name:"PostCode"`
 
-	// 经办人。
+	// <p>经办人。</p>
 	Manager *string `json:"Manager,omitnil,omitempty" name:"Manager"`
 
-	// 经办人身份证号。
+	// <p>经办人身份证号。</p>
 	ManagerId *string `json:"ManagerId,omitnil,omitempty" name:"ManagerId"`
 
-	// 经办人身份证。
+	// <p>经办人身份证。</p>
 	ManagerIdCard *string `json:"ManagerIdCard,omitnil,omitempty" name:"ManagerIdCard"`
 
-	// 经办人身份证地址。
+	// <p>经办人身份证地址。</p>
 	ManagerAddress *string `json:"ManagerAddress,omitnil,omitempty" name:"ManagerAddress"`
 
-	// 经办人联系电话。
+	// <p>经办人联系电话。</p>
 	ManagerTelephone *string `json:"ManagerTelephone,omitnil,omitempty" name:"ManagerTelephone"`
 
-	// 电子邮箱。
+	// <p>电子邮箱。</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
 
-	// 服务受理单。
+	// <p>服务受理单。</p>
 	ServiceHandlingForm *string `json:"ServiceHandlingForm,omitnil,omitempty" name:"ServiceHandlingForm"`
 
-	// 授权函。
+	// <p>授权函。</p>
 	AuthorizationLetter *string `json:"AuthorizationLetter,omitnil,omitempty" name:"AuthorizationLetter"`
 
-	// 信息安全承诺书。
+	// <p>信息安全承诺书。</p>
 	SafetyCommitment *string `json:"SafetyCommitment,omitnil,omitempty" name:"SafetyCommitment"`
 
-	// 服务开始时间。
+	// <p>服务开始时间。</p>
 	ServiceStartDate *string `json:"ServiceStartDate,omitnil,omitempty" name:"ServiceStartDate"`
 
-	// 服务截止时间。
+	// <p>服务截止时间。</p>
 	ServiceEndDate *string `json:"ServiceEndDate,omitnil,omitempty" name:"ServiceEndDate"`
 
-	// 状态。待审批：`PENDING`，已通过：`APPROVED`，已拒绝：`DENY`。
+	// <p>状态。待审批：<code>PENDING</code>，已通过：<code>APPROVED</code>，已拒绝：<code>DENY</code>。</p>
 	State *string `json:"State,omitnil,omitempty" name:"State"`
 
-	// 审批单创建时间。
+	// <p>审批单创建时间。</p>
 	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
-	// 法定代表人身份证号。
+	// <p>法定代表人身份证号。</p>
 	LegalPersonId *string `json:"LegalPersonId,omitnil,omitempty" name:"LegalPersonId"`
 
-	// 法定代表人身份证。
+	// <p>法定代表人身份证。</p>
 	LegalPersonIdCard *string `json:"LegalPersonIdCard,omitnil,omitempty" name:"LegalPersonIdCard"`
 
-	// 白名单开关是否开启
+	// <p>白名单开关是否开启</p>
 	WhiteListFlag *bool `json:"WhiteListFlag,omitnil,omitempty" name:"WhiteListFlag"`
+
+	// <p>账户类型</p><p>枚举值：</p><ul><li>DOMESTIC： 国内站</li><li>INTERNATIONAL： 国际站</li></ul>
+	AccountType *string `json:"AccountType,omitnil,omitempty" name:"AccountType"`
 }
 
 type CrossBorderFlowMonitorData struct {
@@ -14201,26 +14204,32 @@ func (r *DescribeCcnPolicyBasedRoutingNextHopResponse) FromJsonString(s string) 
 
 // Predefined struct for user
 type DescribeCcnPolicyBasedRoutingRuleRequestParams struct {
-	// 云联网 ID
+	// <p>云联网 ID</p>
 	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 
-	// 偏移量
+	// <p>过滤条件</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 返回数量
+	// <p>返回数量</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type DescribeCcnPolicyBasedRoutingRuleRequest struct {
 	*tchttp.BaseRequest
 	
-	// 云联网 ID
+	// <p>云联网 ID</p>
 	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 
-	// 偏移量
+	// <p>过滤条件</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 返回数量
+	// <p>返回数量</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -14237,6 +14246,7 @@ func (r *DescribeCcnPolicyBasedRoutingRuleRequest) FromJsonString(s string) erro
 		return err
 	}
 	delete(f, "CcnId")
+	delete(f, "Filters")
 	delete(f, "Offset")
 	delete(f, "Limit")
 	if len(f) > 0 {
@@ -14247,10 +14257,10 @@ func (r *DescribeCcnPolicyBasedRoutingRuleRequest) FromJsonString(s string) erro
 
 // Predefined struct for user
 type DescribeCcnPolicyBasedRoutingRuleResponseParams struct {
-	// 云联网策略路由下一跳信息
+	// <p>云联网策略路由下一跳信息</p>
 	CcnPolicyBasedRoutingRuleSet []*CcnPolicyBasedRoutingRule `json:"CcnPolicyBasedRoutingRuleSet,omitnil,omitempty" name:"CcnPolicyBasedRoutingRuleSet"`
 
-	// 符合条件的对象数
+	// <p>符合条件的对象数</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

@@ -143,6 +143,9 @@ const (
 	// InternalError.RuntimeCreateFailed
 	INTERNALERROR_RUNTIMECREATEFAILED = "InternalError.RuntimeCreateFailed"
 
+	// InternalError.SessionConfigFieldUnavailable
+	INTERNALERROR_SESSIONCONFIGFIELDUNAVAILABLE = "InternalError.SessionConfigFieldUnavailable"
+
 	// InternalError.SessionHistoryFailed
 	INTERNALERROR_SESSIONHISTORYFAILED = "InternalError.SessionHistoryFailed"
 
@@ -236,6 +239,15 @@ const (
 	// InvalidParameter.Pagination
 	INVALIDPARAMETER_PAGINATION = "InvalidParameter.Pagination"
 
+	// InvalidParameter.SessionConfigInvalid
+	INVALIDPARAMETER_SESSIONCONFIGINVALID = "InvalidParameter.SessionConfigInvalid"
+
+	// InvalidParameter.SessionConfigMCPConflict
+	INVALIDPARAMETER_SESSIONCONFIGMCPCONFLICT = "InvalidParameter.SessionConfigMCPConflict"
+
+	// InvalidParameter.SessionConfigModelUnavailable
+	INVALIDPARAMETER_SESSIONCONFIGMODELUNAVAILABLE = "InvalidParameter.SessionConfigModelUnavailable"
+
 	// InvalidParameter.SessionIDRequired
 	INVALIDPARAMETER_SESSIONIDREQUIRED = "InvalidParameter.SessionIDRequired"
 
@@ -319,6 +331,9 @@ const (
 
 	// ResourceNotFound.Session
 	RESOURCENOTFOUND_SESSION = "ResourceNotFound.Session"
+
+	// ResourceNotFound.SessionConfigResource
+	RESOURCENOTFOUND_SESSIONCONFIGRESOURCE = "ResourceNotFound.SessionConfigResource"
 
 	// ResourceNotFound.SessionNotFound
 	RESOURCENOTFOUND_SESSIONNOTFOUND = "ResourceNotFound.SessionNotFound"

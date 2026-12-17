@@ -11160,6 +11160,7 @@ func NewDescribePartitionMonitorOverviewResponse() (response *DescribePartitionM
 // 可能返回的错误码:
 //  FAILEDOPERATION_MONITORDISABLED = "FailedOperation.MonitorDisabled"
 //  FAILEDOPERATION_MONITORPROMETHEUSQUERYFAILED = "FailedOperation.MonitorPrometheusQueryFailed"
+//  FAILEDOPERATION_MONITORPROMETHEUSRATELIMITED = "FailedOperation.MonitorPrometheusRateLimited"
 //  INTERNALERROR = "InternalError"
 //  RESOURCENOTFOUND_MONITORPARTITION = "ResourceNotFound.MonitorPartition"
 //  RESOURCENOTFOUND_MONITORQUEUE = "ResourceNotFound.MonitorQueue"
@@ -11173,6 +11174,7 @@ func (c *Client) DescribePartitionMonitorOverview(request *DescribePartitionMoni
 // 可能返回的错误码:
 //  FAILEDOPERATION_MONITORDISABLED = "FailedOperation.MonitorDisabled"
 //  FAILEDOPERATION_MONITORPROMETHEUSQUERYFAILED = "FailedOperation.MonitorPrometheusQueryFailed"
+//  FAILEDOPERATION_MONITORPROMETHEUSRATELIMITED = "FailedOperation.MonitorPrometheusRateLimited"
 //  INTERNALERROR = "InternalError"
 //  RESOURCENOTFOUND_MONITORPARTITION = "ResourceNotFound.MonitorPartition"
 //  RESOURCENOTFOUND_MONITORQUEUE = "ResourceNotFound.MonitorQueue"

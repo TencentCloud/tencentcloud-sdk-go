@@ -140,33 +140,39 @@ func (r *AddExternalSAMLIdPCertificateResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type AddOrganizationMemberEmailRequestParams struct {
-	// 成员Uin。
+	// <p>成员Uin。</p>
 	MemberUin *int64 `json:"MemberUin,omitnil,omitempty" name:"MemberUin"`
 
-	// 邮箱地址。
+	// <p>邮箱地址。</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
 
-	// 国际区号。
+	// <p>国际区号。</p>
 	CountryCode *string `json:"CountryCode,omitnil,omitempty" name:"CountryCode"`
 
-	// 手机号。
+	// <p>手机号。</p>
 	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
+
+	// <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+	IsSyncReceiver *bool `json:"IsSyncReceiver,omitnil,omitempty" name:"IsSyncReceiver"`
 }
 
 type AddOrganizationMemberEmailRequest struct {
 	*tchttp.BaseRequest
 	
-	// 成员Uin。
+	// <p>成员Uin。</p>
 	MemberUin *int64 `json:"MemberUin,omitnil,omitempty" name:"MemberUin"`
 
-	// 邮箱地址。
+	// <p>邮箱地址。</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
 
-	// 国际区号。
+	// <p>国际区号。</p>
 	CountryCode *string `json:"CountryCode,omitnil,omitempty" name:"CountryCode"`
 
-	// 手机号。
+	// <p>手机号。</p>
 	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
+
+	// <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+	IsSyncReceiver *bool `json:"IsSyncReceiver,omitnil,omitempty" name:"IsSyncReceiver"`
 }
 
 func (r *AddOrganizationMemberEmailRequest) ToJsonString() string {
@@ -185,6 +191,7 @@ func (r *AddOrganizationMemberEmailRequest) FromJsonString(s string) error {
 	delete(f, "Email")
 	delete(f, "CountryCode")
 	delete(f, "Phone")
+	delete(f, "IsSyncReceiver")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddOrganizationMemberEmailRequest has unknown keys!", "")
 	}
@@ -193,7 +200,7 @@ func (r *AddOrganizationMemberEmailRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type AddOrganizationMemberEmailResponseParams struct {
-	// 绑定Id
+	// <p>绑定Id</p>
 	BindId *uint64 `json:"BindId,omitnil,omitempty" name:"BindId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -10800,39 +10807,45 @@ func (r *UpdateOrganizationIdentityResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateOrganizationMemberEmailBindRequestParams struct {
-	// 成员Uin。
+	// <p>成员Uin。</p>
 	MemberUin *int64 `json:"MemberUin,omitnil,omitempty" name:"MemberUin"`
 
-	// 绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取
+	// <p>绑定ID。可以通过<a href="https://cloud.tencent.com/document/product/850/93332">DescribeOrganizationMemberEmailBind</a>获取</p>
 	BindId *int64 `json:"BindId,omitnil,omitempty" name:"BindId"`
 
-	// 邮箱地址。
+	// <p>邮箱地址。</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
 
-	// 国际区号。
+	// <p>国际区号。</p>
 	CountryCode *string `json:"CountryCode,omitnil,omitempty" name:"CountryCode"`
 
-	// 手机号。
+	// <p>手机号。</p>
 	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
+
+	// <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+	IsSyncReceiver *bool `json:"IsSyncReceiver,omitnil,omitempty" name:"IsSyncReceiver"`
 }
 
 type UpdateOrganizationMemberEmailBindRequest struct {
 	*tchttp.BaseRequest
 	
-	// 成员Uin。
+	// <p>成员Uin。</p>
 	MemberUin *int64 `json:"MemberUin,omitnil,omitempty" name:"MemberUin"`
 
-	// 绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取
+	// <p>绑定ID。可以通过<a href="https://cloud.tencent.com/document/product/850/93332">DescribeOrganizationMemberEmailBind</a>获取</p>
 	BindId *int64 `json:"BindId,omitnil,omitempty" name:"BindId"`
 
-	// 邮箱地址。
+	// <p>邮箱地址。</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
 
-	// 国际区号。
+	// <p>国际区号。</p>
 	CountryCode *string `json:"CountryCode,omitnil,omitempty" name:"CountryCode"`
 
-	// 手机号。
+	// <p>手机号。</p>
 	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
+
+	// <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+	IsSyncReceiver *bool `json:"IsSyncReceiver,omitnil,omitempty" name:"IsSyncReceiver"`
 }
 
 func (r *UpdateOrganizationMemberEmailBindRequest) ToJsonString() string {
@@ -10852,6 +10865,7 @@ func (r *UpdateOrganizationMemberEmailBindRequest) FromJsonString(s string) erro
 	delete(f, "Email")
 	delete(f, "CountryCode")
 	delete(f, "Phone")
+	delete(f, "IsSyncReceiver")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateOrganizationMemberEmailBindRequest has unknown keys!", "")
 	}

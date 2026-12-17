@@ -254,7 +254,7 @@ type CreateForwardingPolicyRequestParams struct {
 	// <p>监听器ID。</p>
 	ListenerId *string `json:"ListenerId,omitnil,omitempty" name:"ListenerId"`
 
-	// <p>域名。</p><p>参数格式：格式，必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p><p>入参限制：长度范围是1-80。</p>
+	// <p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围是1-128</p>
 	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
 }
 
@@ -267,7 +267,7 @@ type CreateForwardingPolicyRequest struct {
 	// <p>监听器ID。</p>
 	ListenerId *string `json:"ListenerId,omitnil,omitempty" name:"ListenerId"`
 
-	// <p>域名。</p><p>参数格式：格式，必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p><p>入参限制：长度范围是1-80。</p>
+	// <p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围是1-128</p>
 	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
 }
 
@@ -340,10 +340,10 @@ type CreateForwardingRuleRequestParams struct {
 	// <p>回源Header信息。</p><p>数组长度最大不能超过5。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
 	OriginHeaders []*OriginHeader `json:"OriginHeaders,omitnil,omitempty" name:"OriginHeaders"`
 
-	// <p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+	// <p>是否开启回源sni。</p><p>默认值：True</p>
 	EnableOriginSni *bool `json:"EnableOriginSni,omitnil,omitempty" name:"EnableOriginSni"`
 
-	// <p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+	// <p>回源sni。长度不能超过80。</p><p>默认值：$host</p>
 	OriginSni *string `json:"OriginSni,omitnil,omitempty" name:"OriginSni"`
 
 	// <p>回源host。</p><p>入参限制：长度不超过80。</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
@@ -377,10 +377,10 @@ type CreateForwardingRuleRequest struct {
 	// <p>回源Header信息。</p><p>数组长度最大不能超过5。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
 	OriginHeaders []*OriginHeader `json:"OriginHeaders,omitnil,omitempty" name:"OriginHeaders"`
 
-	// <p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+	// <p>是否开启回源sni。</p><p>默认值：True</p>
 	EnableOriginSni *bool `json:"EnableOriginSni,omitnil,omitempty" name:"EnableOriginSni"`
 
-	// <p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+	// <p>回源sni。长度不能超过80。</p><p>默认值：$host</p>
 	OriginSni *string `json:"OriginSni,omitnil,omitempty" name:"OriginSni"`
 
 	// <p>回源host。</p><p>入参限制：长度不超过80。</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
@@ -702,7 +702,7 @@ type CreateGlobalAcceleratorRequestParams struct {
 	// <p>名称。</p><p>参数格式：以字母或中文开头，长度 2–128 个字符，支持字母、数字、中文、. - _</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>计费模式，PREPAID：表示预付费，即包年包月，POSTPAID：表示后付费，即按量计费。默认：POSTPAID。当前仅支持后付费。</p>
+	// <p>计费模式。</p><p>枚举值：</p><ul><li>POSTPAID： 按量计费。</li></ul><p>默认值：POSTPAID</p>
 	InstanceChargeType *string `json:"InstanceChargeType,omitnil,omitempty" name:"InstanceChargeType"`
 
 	// <p>描述信息。</p><p>参数格式：最大长度不超过100 个字符。</p>
@@ -724,7 +724,7 @@ type CreateGlobalAcceleratorRequest struct {
 	// <p>名称。</p><p>参数格式：以字母或中文开头，长度 2–128 个字符，支持字母、数字、中文、. - _</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>计费模式，PREPAID：表示预付费，即包年包月，POSTPAID：表示后付费，即按量计费。默认：POSTPAID。当前仅支持后付费。</p>
+	// <p>计费模式。</p><p>枚举值：</p><ul><li>POSTPAID： 按量计费。</li></ul><p>默认值：POSTPAID</p>
 	InstanceChargeType *string `json:"InstanceChargeType,omitnil,omitempty" name:"InstanceChargeType"`
 
 	// <p>描述信息。</p><p>参数格式：最大长度不超过100 个字符。</p>
@@ -877,10 +877,10 @@ type CreateListenerRequestParams struct {
 	// <p>描述信息，最大长度不能超过100个字符。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul>
+	// <p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul><p>默认值：Standard</p>
 	ListenerType *string `json:"ListenerType,omitnil,omitempty" name:"ListenerType"`
 
-	// <p>协议，默认为TCP。支持配置&#39;TCP&#39;, &#39;UDP&#39;, &#39;HTTP&#39;, &#39;HTTPS&#39;。</p>
+	// <p>协议。</p><p>枚举值：</p><ul><li>TCP： TCP</li><li>UDP： UDP</li><li>HTTP： HTTP</li><li>HTTPS： HTTPS</li></ul><p>默认值：TCP</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
 	// <p>连接空闲等待时间。</p><p>1、HTTP/HTTPS监听器，默认值为15，支持范围为1-60；<br>2、TCP监听器，默认值为900，支持范围为10-900；<br>3、UDP监听器，默认值为20，支持范围为10-20；</p>
@@ -889,7 +889,7 @@ type CreateListenerRequestParams struct {
 	// <p>四层获取源IP方式。</p><p>枚举值：</p><ul><li>TOA： TOA</li><li>ProxyProtocol： ProxyProtocol</li><li>ProxyProtocolV2： ProxyProtocolV2</li></ul><p>需要开启四层获取源IP方式，才填写此参数。</p>
 	GetRealIpType *string `json:"GetRealIpType,omitnil,omitempty" name:"GetRealIpType"`
 
-	// <p>是否开启会话保持。支持配置&#39;Open&#39;, &#39;Close&#39;。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>仅支持4层监听器 ，7层不支持修改</p>
+	// <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>默认值：Close</p>
 	ClientAffinity *string `json:"ClientAffinity,omitnil,omitempty" name:"ClientAffinity"`
 
 	// <p>请求超时时间。</p><p>取值范围：[1, 180]</p><p>默认值：60</p><p>当HTTPS监听器时才可配置此参数。</p>
@@ -929,10 +929,10 @@ type CreateListenerRequest struct {
 	// <p>描述信息，最大长度不能超过100个字符。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul>
+	// <p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul><p>默认值：Standard</p>
 	ListenerType *string `json:"ListenerType,omitnil,omitempty" name:"ListenerType"`
 
-	// <p>协议，默认为TCP。支持配置&#39;TCP&#39;, &#39;UDP&#39;, &#39;HTTP&#39;, &#39;HTTPS&#39;。</p>
+	// <p>协议。</p><p>枚举值：</p><ul><li>TCP： TCP</li><li>UDP： UDP</li><li>HTTP： HTTP</li><li>HTTPS： HTTPS</li></ul><p>默认值：TCP</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
 	// <p>连接空闲等待时间。</p><p>1、HTTP/HTTPS监听器，默认值为15，支持范围为1-60；<br>2、TCP监听器，默认值为900，支持范围为10-900；<br>3、UDP监听器，默认值为20，支持范围为10-20；</p>
@@ -941,7 +941,7 @@ type CreateListenerRequest struct {
 	// <p>四层获取源IP方式。</p><p>枚举值：</p><ul><li>TOA： TOA</li><li>ProxyProtocol： ProxyProtocol</li><li>ProxyProtocolV2： ProxyProtocolV2</li></ul><p>需要开启四层获取源IP方式，才填写此参数。</p>
 	GetRealIpType *string `json:"GetRealIpType,omitnil,omitempty" name:"GetRealIpType"`
 
-	// <p>是否开启会话保持。支持配置&#39;Open&#39;, &#39;Close&#39;。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>仅支持4层监听器 ，7层不支持修改</p>
+	// <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>默认值：Close</p>
 	ClientAffinity *string `json:"ClientAffinity,omitnil,omitempty" name:"ClientAffinity"`
 
 	// <p>请求超时时间。</p><p>取值范围：[1, 180]</p><p>默认值：60</p><p>当HTTPS监听器时才可配置此参数。</p>
@@ -1978,10 +1978,10 @@ type DescribeEndpointGroupsRequestParams struct {
 	// <p>全球加速实例ID。</p>
 	GlobalAcceleratorId *string `json:"GlobalAcceleratorId,omitnil,omitempty" name:"GlobalAcceleratorId"`
 
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量，默认为10，最大值为10。</p>
+	// <p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>过滤条件。  endpoint-group-id- String -（过滤条件）终端节点组实例ID。endpoint-group-type- String -（过滤条件）终端节点组实例类型。listener-id- String -（过滤条件）监听器实例ID。endpoint-group-name- String -（过滤条件）终端节点组名称。</p>
@@ -1994,10 +1994,10 @@ type DescribeEndpointGroupsRequest struct {
 	// <p>全球加速实例ID。</p>
 	GlobalAcceleratorId *string `json:"GlobalAcceleratorId,omitnil,omitempty" name:"GlobalAcceleratorId"`
 
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量，默认为10，最大值为10。</p>
+	// <p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>过滤条件。  endpoint-group-id- String -（过滤条件）终端节点组实例ID。endpoint-group-type- String -（过滤条件）终端节点组实例类型。listener-id- String -（过滤条件）监听器实例ID。endpoint-group-name- String -（过滤条件）终端节点组名称。</p>
@@ -2062,10 +2062,10 @@ type DescribeForwardingPolicyRequestParams struct {
 	// <p>监听器ID。</p>
 	ListenerId *string `json:"ListenerId,omitnil,omitempty" name:"ListenerId"`
 
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量，默认为20，最大值为200。</p>
+	// <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>过滤条件。<li>forwarding-policy-id - String -（过滤条件）策略ID。</li></p>
@@ -2081,10 +2081,10 @@ type DescribeForwardingPolicyRequest struct {
 	// <p>监听器ID。</p>
 	ListenerId *string `json:"ListenerId,omitnil,omitempty" name:"ListenerId"`
 
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量，默认为20，最大值为200。</p>
+	// <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>过滤条件。<li>forwarding-policy-id - String -（过滤条件）策略ID。</li></p>
@@ -2153,10 +2153,10 @@ type DescribeForwardingRuleRequestParams struct {
 	// <p>七层转发规则ID。</p>
 	ForwardingPolicyId *string `json:"ForwardingPolicyId,omitnil,omitempty" name:"ForwardingPolicyId"`
 
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量，默认为20，最大值为200。</p>
+	// <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>过滤条件。<li>forwarding-rule-id - String -（过滤条件）规则ID。</li></p>
@@ -2175,10 +2175,10 @@ type DescribeForwardingRuleRequest struct {
 	// <p>七层转发规则ID。</p>
 	ForwardingPolicyId *string `json:"ForwardingPolicyId,omitnil,omitempty" name:"ForwardingPolicyId"`
 
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量，默认为20，最大值为200。</p>
+	// <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>过滤条件。<li>forwarding-rule-id - String -（过滤条件）规则ID。</li></p>
@@ -2323,10 +2323,10 @@ type DescribeGlobalAcceleratorAclPoliciesRequestParams struct {
 	// <p>全球加速实例ID。</p>
 	GlobalAcceleratorId *string `json:"GlobalAcceleratorId,omitnil,omitempty" name:"GlobalAcceleratorId"`
 
-	// <p>偏移量。默认值为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量，默认值为20，最大值为200。</p>
+	// <p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p>
 	Limit *string `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -2336,10 +2336,10 @@ type DescribeGlobalAcceleratorAclPoliciesRequest struct {
 	// <p>全球加速实例ID。</p>
 	GlobalAcceleratorId *string `json:"GlobalAcceleratorId,omitnil,omitempty" name:"GlobalAcceleratorId"`
 
-	// <p>偏移量。默认值为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量，默认值为20，最大值为200。</p>
+	// <p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p>
 	Limit *string `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -2397,10 +2397,10 @@ type DescribeGlobalAcceleratorAclRulesRequestParams struct {
 	// <p>访问控制策略ID。</p>
 	GlobalAcceleratorAclPolicyId *string `json:"GlobalAcceleratorAclPolicyId,omitnil,omitempty" name:"GlobalAcceleratorAclPolicyId"`
 
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
+	// <p>返回数量</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>过滤条件。<li>global-accelerator-acl-rule-id - String -（过滤条件）ACL规则ID。</li></p>
@@ -2413,10 +2413,10 @@ type DescribeGlobalAcceleratorAclRulesRequest struct {
 	// <p>访问控制策略ID。</p>
 	GlobalAcceleratorAclPolicyId *string `json:"GlobalAcceleratorAclPolicyId,omitnil,omitempty" name:"GlobalAcceleratorAclPolicyId"`
 
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
+	// <p>返回数量</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>过滤条件。<li>global-accelerator-acl-rule-id - String -（过滤条件）ACL规则ID。</li></p>
@@ -2475,7 +2475,7 @@ func (r *DescribeGlobalAcceleratorAclRulesResponse) FromJsonString(s string) err
 
 // Predefined struct for user
 type DescribeGlobalAcceleratorsRequestParams struct {
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量。</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
 	// <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
@@ -2488,7 +2488,7 @@ type DescribeGlobalAcceleratorsRequestParams struct {
 type DescribeGlobalAcceleratorsRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量。</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
 	// <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
@@ -2552,7 +2552,7 @@ type DescribeListenersRequestParams struct {
 	// <p>全球加速实例ID。</p>
 	GlobalAcceleratorId *string `json:"GlobalAcceleratorId,omitnil,omitempty" name:"GlobalAcceleratorId"`
 
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
 	// <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
@@ -2568,7 +2568,7 @@ type DescribeListenersRequest struct {
 	// <p>全球加速实例ID。</p>
 	GlobalAcceleratorId *string `json:"GlobalAcceleratorId,omitnil,omitempty" name:"GlobalAcceleratorId"`
 
-	// <p>偏移量，默认为0。</p>
+	// <p>偏移量</p><p>默认值：0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
 	// <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
@@ -2685,8 +2685,28 @@ func (r *DescribeTaskResultResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type EndpointConfigurationInfo struct {
+	// <p>终端节点服务类型。</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名。</li><li>CustomPublicIp： 自定义公网IP。</li><li>VpcPrivateIp： 自定义私网IP。</li><li>CVM： 云服务器。</li><li>ENI： 弹性网卡。</li><li>CLB： 负载均衡。</li><li>COS： 对象存储。</li></ul>
+	EndpointType *string `json:"EndpointType,omitnil,omitempty" name:"EndpointType"`
+
+	// <p>域名。</p>
+	EndpointService *string `json:"EndpointService,omitnil,omitempty" name:"EndpointService"`
+
+	// <p>权重。</p>
+	Weight *uint64 `json:"Weight,omitnil,omitempty" name:"Weight"`
+
+	// <p>内网IP地址/域名</p>
+	EndpointPrivateAddress *string `json:"EndpointPrivateAddress,omitnil,omitempty" name:"EndpointPrivateAddress"`
+
+	// <p>VPC实例ID</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>VPC子网ID</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+}
+
 type EndpointConfigurations struct {
-	// <p>域名类型。可选值&#39;Domain&#39;, &#39;PublicIp&#39;。</p>
+	// <p>终端节点服务类型</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名</li><li>CustomPublicIp： 自定义公网IP</li><li>VpcPrivateIp： 自定义私网IP</li><li>CVM： CVM实例。</li><li>ENI： 弹性网卡</li><li>CLB： 负载均衡</li><li>COS： 对象存储</li></ul>
 	EndpointType *string `json:"EndpointType,omitnil,omitempty" name:"EndpointType"`
 
 	// <p>域名。</p>
@@ -2707,7 +2727,7 @@ type EndpointGroupConfiguration struct {
 	EndpointGroupRegion *string `json:"EndpointGroupRegion,omitnil,omitempty" name:"EndpointGroupRegion"`
 
 	// <p>终端节点配置。</p>
-	EndpointConfigurations []*EndpointConfigurations `json:"EndpointConfigurations,omitnil,omitempty" name:"EndpointConfigurations"`
+	EndpointConfigurations []*EndpointConfigurationInfo `json:"EndpointConfigurations,omitnil,omitempty" name:"EndpointConfigurations"`
 
 	// <p>检查协议。支持配置&#39;TCP&#39;, &#39;HTTP&#39;, &#39;PING&#39;, &#39;CUSTOM&#39;。</p><p>枚举值：</p><ul><li>TCP： 当终端节点组所在监听器协议是TCP时，可以选择检查协议为TCP。</li><li>HTTP： 当终端节点组所在监听器协议是HTTP或HTTPS时，可以选择检查协议为HTTP。</li><li>PING： 当终端节点组所在监听器协议是UDP时，可以选择检查协议为PING。</li><li>CUSTOM： 当终端节点组所在监听器协议是UDP或TCP时，可以选择检查协议为CUSTOM。</li><li>HTTPS： 当终端节点组所在监听器协议是HTTPS时，可以选择检查协议为HTTPS。</li></ul><p>当开启健康检查时此字段必传。</p>
 	CheckType *string `json:"CheckType,omitnil,omitempty" name:"CheckType"`
@@ -2903,7 +2923,7 @@ type ForwardingRuleSet struct {
 	// <p>回源Sni。</p>
 	OriginSni *string `json:"OriginSni,omitnil,omitempty" name:"OriginSni"`
 
-	// <p>回源Herder信息。</p>
+	// <p>回源Header信息。</p>
 	OriginHeaders []*OriginHeader `json:"OriginHeaders,omitnil,omitempty" name:"OriginHeaders"`
 
 	// <p>回源Host。</p>
@@ -2921,10 +2941,10 @@ type ForwardingRuleSet struct {
 	// <p>七层转发规则ID。</p>
 	ForwardingRuleId *string `json:"ForwardingRuleId,omitnil,omitempty" name:"ForwardingRuleId"`
 
-	// <p>源站响应头</p>
+	// <p>删除源站响应头</p>
 	HideResponseHeaders []*HideResponseHeaders `json:"HideResponseHeaders,omitnil,omitempty" name:"HideResponseHeaders"`
 
-	// <p>删除源站响应头</p>
+	// <p>源站响应头</p>
 	ResponseHeaders []*ResponseHeaders `json:"ResponseHeaders,omitnil,omitempty" name:"ResponseHeaders"`
 }
 
@@ -3034,6 +3054,9 @@ type GlobalAcceleratorSet struct {
 
 	// <p>标签信息。</p>
 	TagSet []*Tag `json:"TagSet,omitnil,omitempty" name:"TagSet"`
+
+	// <p>WAF防护地域类型</p><p>枚举值：</p><ul><li>0： 未关联</li><li>1： 中国大陆</li><li>2： 海外</li></ul>
+	WafProtectRegionType []*uint64 `json:"WafProtectRegionType,omitnil,omitempty" name:"WafProtectRegionType"`
 }
 
 type HideResponseHeaders struct {
@@ -3495,7 +3518,7 @@ type ModifyForwardingPolicyRequestParams struct {
 	// <p>策略ID。</p>
 	ForwardingPolicyId *string `json:"ForwardingPolicyId,omitnil,omitempty" name:"ForwardingPolicyId"`
 
-	// <p>域名。</p><p>入参限制：长度范围在1-80。</p><p>格式必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p>
+	// <p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围在1-128</p>
 	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
 }
 
@@ -3511,7 +3534,7 @@ type ModifyForwardingPolicyRequest struct {
 	// <p>策略ID。</p>
 	ForwardingPolicyId *string `json:"ForwardingPolicyId,omitnil,omitempty" name:"ForwardingPolicyId"`
 
-	// <p>域名。</p><p>入参限制：长度范围在1-80。</p><p>格式必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p>
+	// <p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围在1-128</p>
 	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
 }
 
@@ -4064,7 +4087,7 @@ type ModifyListenerRequestParams struct {
 	// <p>连接空闲等待时间。</p><p>1、HTTP/HTTPS监听器，支持范围为1-60；2、TCP监听器，支持范围为10-900；3、UDP监听器，支持范围为10-20；</p>
 	IdleTimeout *uint64 `json:"IdleTimeout,omitnil,omitempty" name:"IdleTimeout"`
 
-	// <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul><p>TCP/UDP监听器支持修改此参数。</p>
+	// <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul>
 	ClientAffinity *string `json:"ClientAffinity,omitnil,omitempty" name:"ClientAffinity"`
 
 	// <p>会话保持时间。</p><p>取值范围：[60, 3600]</p>
@@ -4113,7 +4136,7 @@ type ModifyListenerRequest struct {
 	// <p>连接空闲等待时间。</p><p>1、HTTP/HTTPS监听器，支持范围为1-60；2、TCP监听器，支持范围为10-900；3、UDP监听器，支持范围为10-20；</p>
 	IdleTimeout *uint64 `json:"IdleTimeout,omitnil,omitempty" name:"IdleTimeout"`
 
-	// <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul><p>TCP/UDP监听器支持修改此参数。</p>
+	// <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul>
 	ClientAffinity *string `json:"ClientAffinity,omitnil,omitempty" name:"ClientAffinity"`
 
 	// <p>会话保持时间。</p><p>取值范围：[60, 3600]</p>
@@ -4330,12 +4353,13 @@ type RuleAction struct {
 
 type RuleCondition struct {
 	// <p>七层转发规则条件类型</p><p>枚举值：</p><ul><li>Path： Path</li></ul>
-	// 注意：此字段可能返回 null，表示取不到有效值。
 	RuleConditionType *string `json:"RuleConditionType,omitnil,omitempty" name:"RuleConditionType"`
 
-	// <p>七层转发规则条件值</p><p>参数格式：格式必须满足正则表达：^[a-zA-Z0-9_.-/]{1,80}$</p><p>数组长度不能超过1。</p>
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>七层转发规则条件值</p><p>参数格式：当 PathMatchType 为 LEGACY 时，只允许大小写字母、数字及 $ - _ . + / &amp; ~ @ : 单引号；当 PathMatchType 为 REGEX 或 REGEX_IGNORE_CASE 时，为 PCRE 兼容的正则表达式（不带 ~ 前缀），只允许大小写字母、数字及 . - _ / = ? ~ ^ * $ : ( ) [ ] + | ! &amp; 单引号 @ 反斜杠；</p><p>入参限制：数组长度不能超过1</p>
 	RuleConditionValue []*string `json:"RuleConditionValue,omitnil,omitempty" name:"RuleConditionValue"`
+
+	// <p>七层转发规则路径匹配类型</p><p>枚举值：</p><ul><li>LEGACY： 精确匹配</li><li>REGEX： 正则匹配（区分大小写）</li><li>REGEX_IGNORE_CASE： 正则匹配（不区分大小写）</li></ul><p>默认值：LEGACY</p>
+	PathMatchType *string `json:"PathMatchType,omitnil,omitempty" name:"PathMatchType"`
 }
 
 type Tag struct {

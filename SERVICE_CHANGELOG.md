@@ -1,4 +1,4 @@
-# Release v1.3.234
+# Release v1.3.235
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -1093,6 +1093,40 @@
 
 ## 文件存储(cfs) 版本：2019-07-19
 
+### 第 63 次发布
+
+发布时间：2026-12-18 01:18:48
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateCfsRule](https://cloud.tencent.com/document/api/582/38160)
+
+	* 新增入参：RuleDescription
+
+	* 新增出参：RuleDescription
+
+* [UpdateCfsRule](https://cloud.tencent.com/document/api/582/38154)
+
+	* 新增入参：RuleDescription
+
+	* 新增出参：RuleDescription
+
+
+修改数据结构：
+
+* [InputPermissionGroupRules](https://cloud.tencent.com/document/api/582/38175#InputPermissionGroupRules)
+
+	* 新增成员：RuleDescription
+
+* [PGroupRuleInfo](https://cloud.tencent.com/document/api/582/38175#PGroupRuleInfo)
+
+	* 新增成员：RuleDescription
+
+
 ### 第 62 次发布
 
 发布时间：2026-12-01 01:21:57
@@ -1574,6 +1608,45 @@
 
 
 ## 云原生智能网关(cngw) 版本：2023-04-18
+
+### 第 19 次发布
+
+发布时间：2026-12-18 01:26:44
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateAIGWMAG](https://cloud.tencent.com/document/api/1826/142424)
+* [CreateCloudNativeAPIGatewayLLMModelPrice](https://cloud.tencent.com/document/api/1826/142429)
+* [DeleteAIGWMAG](https://cloud.tencent.com/document/api/1826/142423)
+* [DeleteCloudNativeAPIGatewayLLMModelPrice](https://cloud.tencent.com/document/api/1826/142428)
+* [DescribeAIGWLLMModelBillingCatalogs](https://cloud.tencent.com/document/api/1826/142427)
+* [DescribeAIGWMAG](https://cloud.tencent.com/document/api/1826/142422)
+* [DescribeAIGWMAGList](https://cloud.tencent.com/document/api/1826/142421)
+* [DescribeCloudNativeAPIGatewayLLMModelPriceList](https://cloud.tencent.com/document/api/1826/142426)
+* [ModifyAIGWMAG](https://cloud.tencent.com/document/api/1826/142420)
+* [ModifyCloudNativeAPIGatewayLLMModelPrice](https://cloud.tencent.com/document/api/1826/142425)
+
+新增数据结构：
+
+* [AIGWLLMModelBillingCatalog](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMModelBillingCatalog)
+* [AIGWLLMModelBillingCatalogsResult](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMModelBillingCatalogsResult)
+* [AIGWLLMModelBillingItemDefinition](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMModelBillingItemDefinition)
+* [AIGWLLMModelPrice](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMModelPrice)
+* [AIGWLLMModelPriceBillingItem](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMModelPriceBillingItem)
+* [AIGWLLMModelPriceCreationResult](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMModelPriceCreationResult)
+* [AIGWLLMModelPriceListResult](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMModelPriceListResult)
+* [AIGWLLMModelPriceProvider](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMModelPriceProvider)
+* [AIGWLLMModelPriceTier](https://cloud.tencent.com/document/api/1826/133161#AIGWLLMModelPriceTier)
+* [AIGWMAGDetail](https://cloud.tencent.com/document/api/1826/133161#AIGWMAGDetail)
+* [AIGWMAGInfo](https://cloud.tencent.com/document/api/1826/133161#AIGWMAGInfo)
+* [AIGWMAGList](https://cloud.tencent.com/document/api/1826/133161#AIGWMAGList)
+* [AIGWModelPriceDefaultPrice](https://cloud.tencent.com/document/api/1826/133161#AIGWModelPriceDefaultPrice)
+* [AIGWModelPriceTimePeriodItem](https://cloud.tencent.com/document/api/1826/133161#AIGWModelPriceTimePeriodItem)
+* [AIGWOfficialModelPriceItem](https://cloud.tencent.com/document/api/1826/133161#AIGWOfficialModelPriceItem)
 
 ### 第 18 次发布
 
@@ -2247,6 +2320,37 @@
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
 
+### 第 30 次发布
+
+发布时间：2026-12-18 01:42:48
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateCompute](https://cloud.tencent.com/document/api/1835/142433)
+* [GetCompute](https://cloud.tencent.com/document/api/1835/142432)
+* [UpdateCompute](https://cloud.tencent.com/document/api/1835/142431)
+
+新增数据结构：
+
+* [ComputeAccessInfo](https://cloud.tencent.com/document/api/1835/138006#ComputeAccessInfo)
+* [ComputeBasicInfo](https://cloud.tencent.com/document/api/1835/138006#ComputeBasicInfo)
+* [ComputeConfig](https://cloud.tencent.com/document/api/1835/138006#ComputeConfig)
+* [CreateComputeRsp](https://cloud.tencent.com/document/api/1835/138006#CreateComputeRsp)
+* [GetComputeRsp](https://cloud.tencent.com/document/api/1835/138006#GetComputeRsp)
+* [PayInfoOpenAPI](https://cloud.tencent.com/document/api/1835/138006#PayInfoOpenAPI)
+* [UpdateComputeRsp](https://cloud.tencent.com/document/api/1835/138006#UpdateComputeRsp)
+
+修改数据结构：
+
+* [NameIdentifier](https://cloud.tencent.com/document/api/1835/138006#NameIdentifier)
+
+	* 新增成员：ConnectionType
+
+
 ### 第 29 次发布
 
 发布时间：2026-12-17 01:52:47
@@ -2691,6 +2795,21 @@
 
 
 ## 数据湖计算 DLC(dlc) 版本：2021-01-25
+
+### 第 195 次发布
+
+发布时间：2026-12-18 01:46:49
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [UserInfo](https://cloud.tencent.com/document/api/1342/53778#UserInfo)
+
+	* 新增成员：PolicySetLength, WorkGroupSetLength
+
 
 ### 第 194 次发布
 
@@ -3366,6 +3485,33 @@
 
 ## 全球加速(ga2) 版本：2025-01-15
 
+### 第 17 次发布
+
+发布时间：2026-12-18 02:00:20
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [EndpointConfigurationInfo](https://cloud.tencent.com/document/api/1817/130045#EndpointConfigurationInfo)
+
+修改数据结构：
+
+* [EndpointGroupConfiguration](https://cloud.tencent.com/document/api/1817/130045#EndpointGroupConfiguration)
+
+	* <font color="#dd0000">**修改成员**：</font>EndpointConfigurations
+
+* [GlobalAcceleratorSet](https://cloud.tencent.com/document/api/1817/130045#GlobalAcceleratorSet)
+
+	* 新增成员：WafProtectRegionType
+
+* [RuleCondition](https://cloud.tencent.com/document/api/1817/130045#RuleCondition)
+
+	* 新增成员：PathMatchType
+
+
 ### 第 16 次发布
 
 发布时间：2026-11-25 01:54:36
@@ -3837,6 +3983,32 @@
 
 
 ## Web 与 Agent 开发部署平台 Makers(makers) 版本：2026-11-13
+
+### 第 8 次发布
+
+发布时间：2026-12-18 02:15:44
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [BindKVNamespaceToProject](https://cloud.tencent.com/document/api/1847/142444)
+* [CreateKVNamespace](https://cloud.tencent.com/document/api/1847/142443)
+* [DeleteKVNamespace](https://cloud.tencent.com/document/api/1847/142442)
+* [DeleteKVRecord](https://cloud.tencent.com/document/api/1847/142441)
+* [DescribeKVBindings](https://cloud.tencent.com/document/api/1847/142440)
+* [DescribeKVKeys](https://cloud.tencent.com/document/api/1847/142439)
+* [DescribeKVNamespaces](https://cloud.tencent.com/document/api/1847/142438)
+* [DescribeKVRecord](https://cloud.tencent.com/document/api/1847/142437)
+* [PutKVRecord](https://cloud.tencent.com/document/api/1847/142436)
+* [UnbindKVNamespaceFromProject](https://cloud.tencent.com/document/api/1847/142435)
+
+新增数据结构：
+
+* [KVBindingItem](https://cloud.tencent.com/document/api/1847/141002#KVBindingItem)
+* [KVNamespaceItem](https://cloud.tencent.com/document/api/1847/141002#KVNamespaceItem)
 
 ### 第 7 次发布
 
@@ -4428,6 +4600,21 @@
 
 ## 文字识别(ocr) 版本：2018-11-19
 
+### 第 289 次发布
+
+发布时间：2026-12-18 02:24:00
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [SubmitMultimodalDocParseJob](https://cloud.tencent.com/document/api/866/139312)
+
+	* 新增入参：MarkdownImageResponseType
+
+
 ### 第 288 次发布
 
 发布时间：2026-12-10 02:31:32
@@ -4562,6 +4749,25 @@
 
 ## 集团账号管理(organization) 版本：2021-03-31
 
+### 第 65 次发布
+
+发布时间：2026-12-18 02:25:26
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [AddOrganizationMemberEmail](https://cloud.tencent.com/document/api/850/93333)
+
+	* 新增入参：IsSyncReceiver
+
+* [UpdateOrganizationMemberEmailBind](https://cloud.tencent.com/document/api/850/93331)
+
+	* 新增入参：IsSyncReceiver
+
+
 ### 第 64 次发布
 
 发布时间：2026-11-25 02:20:18
@@ -4584,6 +4790,25 @@
 
 
 ## 集团账号管理(organization) 版本：2018-12-25
+
+
+
+## 云数据库 PostgreSQL(postgres) 版本：2017-03-12
+
+### 第 79 次发布
+
+发布时间：2026-12-18 02:26:44
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateInstances](https://cloud.tencent.com/document/api/409/56107)
+
+	* <font color="#dd0000">**修改入参**：</font>AdminName, AdminPassword
+
 
 
 
@@ -4821,6 +5046,23 @@
 
 
 
+## 云数据库 SQL Server(sqlserver) 版本：2018-03-28
+
+### 第 81 次发布
+
+发布时间：2026-12-18 02:32:40
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [PauseDBInstance](https://cloud.tencent.com/document/api/238/142446)
+* [StartDBInstance](https://cloud.tencent.com/document/api/238/142445)
+
+
+
 ## 凭据管理系统(ssm) 版本：2019-09-23
 
 ### 第 22 次发布
@@ -4960,6 +5202,25 @@
 
 
 ## 云开发 CloudBase(tcb) 版本：2018-06-08
+
+### 第 190 次发布
+
+发布时间：2026-12-18 02:36:19
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [AuthConfig](https://cloud.tencent.com/document/api/876/34822#AuthConfig)
+
+	* 新增成员：ExternalGithubClientId, ExternalGithubEnabled, ExternalGithubSecret, ExternalRedirectUrl, JwtExp, MailerSubjectsConfirmation, MailerSubjectsEmailChange, MailerSubjectsInvite, MailerSubjectsMagicLink, MailerSubjectsREAUTHENTICATION, MailerSubjectsRecovery, MailerSubjectsPasswordChangedNotification, MailerSubjectsEmailChangedNotification, MailerSubjectsPhoneChangedNotification, MailerSubjectsIdentityLinkedNotification, MailerSubjectsIdentityUnLinkedNotification, MailerSubjectsMfaFactorEnrolledNotification, MailerSubjectsMfaFactorUnEnrolledNotification, MailerTemplatesConfirmationContent, MailerTemplatesEmailChangeContent, MailerTemplatesInviteContent, MailerTemplatesMagicLinkContent, MailerTemplatesREAUTHENTICATIONContent, MailerTemplatesRecoveryContent, MailerTemplatesPasswordChangedNotificationContent, MailerTemplatesEmailChangedNotificationContent, MailerTemplatesPhoneChangedNotificationContent, MailerTemplatesIdentityLinkedNotificationContent, MailerTemplatesIdentityUnLinkedNotificationContent, MailerTemplatesMfaFactorEnrolledNotificationContent, MailerTemplatesMfaFactorUnEnrolledNotificationContent, MailerNotificationsPasswordChangedEnabled, MailerNotificationsEmailChangedEnabled, MailerNotificationsPhoneChangedEnabled, MailerNotificationsIdentityLinkedEnabled, MailerNotificationsIdentityUnLinkedEnabled, MailerNotificationsMfaFactorEnrolledEnabled, MailerNotificationsMfaFactorUnEnrolledEnabled, MailerUrlPathsConfirmation, MailerUrlPathsEmailChange, MailerUrlPathsInvite, MailerUrlPathsRecovery, PasswordMinLength, PasswordRequiredCharacters, SamlAllowEncryptedAssertions, SamlEnabled, SamlExternalUrl, SecurityCaptchaEnabled, SecurityCaptchaProvider, SecurityCaptchaSecret, SecurityManualLinkingEnabled, SecurityRefreshTokenReuseInterval, SecurityUpdatePwdReAuth, SiteUrl, SmsMaxFrequency
+
+* [AuthUser](https://cloud.tencent.com/document/api/876/34822#AuthUser)
+
+	* 新增成员：ConfirmationSentAt, RecoverySentAt, EmailChangeSentAt, BannedUntil, IsAnonymous, IsSsoUser, LastSignInAt, DeletedAt
+
 
 ### 第 189 次发布
 
@@ -5616,6 +5877,21 @@
 
 ## TI-ONE 训练平台(tione) 版本：2021-11-11
 
+### 第 154 次发布
+
+发布时间：2026-12-18 02:48:14
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [SSHConfig](https://cloud.tencent.com/document/api/851/75051#SSHConfig)
+
+	* 新增成员：DisableSharedPublicAccess
+
+
 ### 第 153 次发布
 
 发布时间：2026-12-10 02:57:15
@@ -6026,6 +6302,25 @@
 
 
 ## TokenHub(tokenhub) 版本：2026-03-22
+
+### 第 32 次发布
+
+发布时间：2026-12-18 02:52:39
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeTokenPlan](https://cloud.tencent.com/document/api/1823/132270)
+
+	* 新增出参：DowngradeSpec, SpecRuleStatus, SpecChargeMin, SpecChargeStep
+
+
+新增数据结构：
+
+* [TokenPlanDowngradeSpec](https://cloud.tencent.com/document/api/1823/132279#TokenPlanDowngradeSpec)
 
 ### 第 31 次发布
 
@@ -6719,6 +7014,28 @@
 
 ## 私有网络(vpc) 版本：2017-03-12
 
+### 第 319 次发布
+
+发布时间：2026-12-18 03:02:01
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeCcnPolicyBasedRoutingRule](https://cloud.tencent.com/document/api/215/128625)
+
+	* 新增入参：Filters
+
+
+修改数据结构：
+
+* [CrossBorderCompliance](https://cloud.tencent.com/document/api/215/15824#CrossBorderCompliance)
+
+	* 新增成员：AccountType
+
+
 ### 第 318 次发布
 
 发布时间：2026-12-17 03:30:32
@@ -6778,6 +7095,29 @@
 
 
 ## Web 应用防火墙(waf) 版本：2018-01-25
+
+### 第 175 次发布
+
+发布时间：2026-12-18 03:05:20
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [AddBlockPage](https://cloud.tencent.com/document/api/627/142452)
+* [AddResponsePage](https://cloud.tencent.com/document/api/627/142451)
+* [DeleteBlockPage](https://cloud.tencent.com/document/api/627/142450)
+* [DeleteResponsePage](https://cloud.tencent.com/document/api/627/142449)
+* [DescribeCustomPage](https://cloud.tencent.com/document/api/627/142448)
+* [DescribeCustomPageRule](https://cloud.tencent.com/document/api/627/142447)
+
+新增数据结构：
+
+* [CustomHeader](https://cloud.tencent.com/document/api/627/53609#CustomHeader)
+* [CustomPageItem](https://cloud.tencent.com/document/api/627/53609#CustomPageItem)
+* [CustomPageRuleItem](https://cloud.tencent.com/document/api/627/53609#CustomPageRuleItem)
 
 ### 第 174 次发布
 

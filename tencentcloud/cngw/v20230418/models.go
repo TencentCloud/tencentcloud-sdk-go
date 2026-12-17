@@ -627,6 +627,189 @@ type AIGWLLMIPRestrictionResult struct {
 	AddressList []*string `json:"AddressList,omitnil,omitempty" name:"AddressList"`
 }
 
+type AIGWLLMModelBillingCatalog struct {
+	// 目录稳定ID，新ID为32位无连字符UUID，客户端使用返回值。
+	CatalogId *string `json:"CatalogId,omitnil,omitempty" name:"CatalogId"`
+
+	// 目录版本，保存单价时原样提交。
+	CatalogVersion *uint64 `json:"CatalogVersion,omitnil,omitempty" name:"CatalogVersion"`
+
+	// 供应商type标识。
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// 模型ID。
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// 目录模型展示名。
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// 非Chat场景：Embedding / Rerank / Video / ASR / TTS / Image。
+	SceneType *string `json:"SceneType,omitnil,omitempty" name:"SceneType"`
+
+	// 可选计价单位数组，非空且不重复，仅包含同量纲已适配单位；创建单价选择一个PriceUnit提交。
+	PriceUnits []*string `json:"PriceUnits,omitnil,omitempty" name:"PriceUnits"`
+
+	// 操作展示信息，不参与计费选择。
+	SupportedOperations []*string `json:"SupportedOperations,omitnil,omitempty" name:"SupportedOperations"`
+
+	// 固定计费项定义，不返回Unit、Metric或Conditions。
+	PriceItemDefinitions []*AIGWLLMModelBillingItemDefinition `json:"PriceItemDefinitions,omitnil,omitempty" name:"PriceItemDefinitions"`
+
+	// 最低网关版本，本期多模态计价至少为3.9.9。
+	MinGatewayVersion *string `json:"MinGatewayVersion,omitnil,omitempty" name:"MinGatewayVersion"`
+
+	// 目录是否可用，当前只返回可用项。
+	Available *bool `json:"Available,omitnil,omitempty" name:"Available"`
+
+	// 不可用原因；当前会过滤不可用目录，此字段通常省略。
+	UnavailableReason *string `json:"UnavailableReason,omitnil,omitempty" name:"UnavailableReason"`
+}
+
+type AIGWLLMModelBillingCatalogsResult struct {
+	// 分页后的可用目录列表。
+	Items []*AIGWLLMModelBillingCatalog `json:"Items,omitnil,omitempty" name:"Items"`
+
+	// 分页前目录总数。
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+}
+
+type AIGWLLMModelBillingItemDefinition struct {
+	// 固定计费项编码。
+	ItemCode *string `json:"ItemCode,omitnil,omitempty" name:"ItemCode"`
+
+	// 计费项或固定档位的展示说明。
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+}
+
+type AIGWLLMModelPrice struct {
+	// <p>模型单价UUID</p>
+	ModelPriceId *string `json:"ModelPriceId,omitnil,omitempty" name:"ModelPriceId"`
+
+	// <p>模型供应商名称</p>
+	ProviderName *string `json:"ProviderName,omitnil,omitempty" name:"ProviderName"`
+
+	// <p>自定义模型供应商名称</p>
+	CustomProviderName *string `json:"CustomProviderName,omitnil,omitempty" name:"CustomProviderName"`
+
+	// <p>绑定的自定义供应商 ID。未绑定时不返回。</p>
+	CustomProviderId *string `json:"CustomProviderId,omitnil,omitempty" name:"CustomProviderId"`
+
+	// <p>模型名称</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>模型单价货币单位</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
+	Currency *string `json:"Currency,omitnil,omitempty" name:"Currency"`
+
+	// <p>模型输入单价</p>
+	InputPrice *string `json:"InputPrice,omitnil,omitempty" name:"InputPrice"`
+
+	// <p>模型输出单价</p>
+	OutputPrice *string `json:"OutputPrice,omitnil,omitempty" name:"OutputPrice"`
+
+	// <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+	PriceUnit *string `json:"PriceUnit,omitnil,omitempty" name:"PriceUnit"`
+
+	// <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价为 Fixed。</p>
+	PriceType *string `json:"PriceType,omitnil,omitempty" name:"PriceType"`
+
+	// <p>模型命中缓存输入单价</p>
+	CachedInputPrice *string `json:"CachedInputPrice,omitnil,omitempty" name:"CachedInputPrice"`
+
+	// <p>模型单价配置创建时间</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>模型单价配置更新时间</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>模型阶梯价配置</p>
+	Tiers []*AIGWLLMModelPriceTier `json:"Tiers,omitnil,omitempty" name:"Tiers"`
+
+	// <p>官方当前价格状态</p>
+	OfficialPriceStatus *AIGWOfficialModelPriceItem `json:"OfficialPriceStatus,omitnil,omitempty" name:"OfficialPriceStatus"`
+
+	// <p>额外参数</p>
+	ExtParams []*KeyValue `json:"ExtParams,omitnil,omitempty" name:"ExtParams"`
+
+	// <p>模型供应商</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>分时段计费单价配置</p>
+	TimePeriods []*AIGWModelPriceTimePeriodItem `json:"TimePeriods,omitnil,omitempty" name:"TimePeriods"`
+
+	// <p>分时段计价未命中任何时段时使用的默认价格</p>
+	DefaultPrice *AIGWModelPriceDefaultPrice `json:"DefaultPrice,omitnil,omitempty" name:"DefaultPrice"`
+
+	// <p>模型计价场景为 Chat、Embedding、Rerank、Video、ASR、TTS 或 Image。</p>
+	SceneType *string `json:"SceneType,omitnil,omitempty" name:"SceneType"`
+
+	// <p>模型单价绑定的计费目录 ID。</p>
+	CatalogId *string `json:"CatalogId,omitnil,omitempty" name:"CatalogId"`
+
+	// <p>模型单价绑定的计费目录版本。</p>
+	CatalogVersion *uint64 `json:"CatalogVersion,omitnil,omitempty" name:"CatalogVersion"`
+
+	// <p>已配置的计费项及单价，所有计费项共用 PriceUnit。</p>
+	PriceItems []*AIGWLLMModelPriceBillingItem `json:"PriceItems,omitnil,omitempty" name:"PriceItems"`
+
+	// <p>供应商 ID，优先返回绑定的自定义供应商 ID，否则返回目录 ID（查不到时省略）。</p>
+	ProviderId *string `json:"ProviderId,omitnil,omitempty" name:"ProviderId"`
+}
+
+type AIGWLLMModelPriceBillingItem struct {
+	// 目录返回的固定计费项编码，不支持自定义条件表达式。
+	ItemCode *string `json:"ItemCode,omitnil,omitempty" name:"ItemCode"`
+
+	// 非负十进制人民币单价字符串，最多8位整数和8位小数，允许零价，不支持科学计数法。
+	Price *string `json:"Price,omitnil,omitempty" name:"Price"`
+}
+
+type AIGWLLMModelPriceCreationResult struct {
+	// <p>创建模型单价配置是否成功</p><p>枚举值：</p><ul><li>true： 创建成功</li><li>false： 创建失败</li></ul>
+	Success *bool `json:"Success,omitnil,omitempty" name:"Success"`
+
+	// <p>模型单价Id</p>
+	ModelPriceId *string `json:"ModelPriceId,omitnil,omitempty" name:"ModelPriceId"`
+}
+
+type AIGWLLMModelPriceListResult struct {
+	// <p>模型单价配置列表</p>
+	DataList []*AIGWLLMModelPrice `json:"DataList,omitnil,omitempty" name:"DataList"`
+
+	// <p>当前筛选条件下分页前的供应商列表，按供应商类型升序。</p>
+	ProviderList []*AIGWLLMModelPriceProvider `json:"ProviderList,omitnil,omitempty" name:"ProviderList"`
+
+	// <p>记录总数</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+}
+
+type AIGWLLMModelPriceProvider struct {
+	// <p>供应商类型标识，如 openai。</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>供应商名称</p>
+	ProviderName *string `json:"ProviderName,omitnil,omitempty" name:"ProviderName"`
+}
+
+type AIGWLLMModelPriceTier struct {
+	// <p>阶梯价阶梯索引</p><p>取值范围：[1, 5]</p>
+	TierIndex *int64 `json:"TierIndex,omitnil,omitempty" name:"TierIndex"`
+
+	// <p>最小输入Token数</p>
+	MinPromptTokens *int64 `json:"MinPromptTokens,omitnil,omitempty" name:"MinPromptTokens"`
+
+	// <p>模型输入单价</p>
+	InputPrice *string `json:"InputPrice,omitnil,omitempty" name:"InputPrice"`
+
+	// <p>模型输出单价</p>
+	OutputPrice *string `json:"OutputPrice,omitnil,omitempty" name:"OutputPrice"`
+
+	// <p>最大输入Token数</p>
+	MaxPromptTokens *int64 `json:"MaxPromptTokens,omitnil,omitempty" name:"MaxPromptTokens"`
+
+	// <p>缓存命中模型输入单价</p>
+	CachedInputPrice *string `json:"CachedInputPrice,omitnil,omitempty" name:"CachedInputPrice"`
+}
+
 type AIGWLLMModelServiceSubRoute struct {
 	// <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
 	SelectedTypes []*string `json:"SelectedTypes,omitnil,omitempty" name:"SelectedTypes"`
@@ -822,6 +1005,51 @@ type AIGWLogDesensitizeConfig struct {
 
 	// <p>脱敏方向：Request、Response；为空时默认两者</p>
 	Scope []*string `json:"Scope,omitnil,omitempty" name:"Scope"`
+}
+
+type AIGWMAGDetail struct {
+	// <p>MAG 基础信息</p>
+	MagInfo *AIGWMAGInfo `json:"MagInfo,omitnil,omitempty" name:"MagInfo"`
+
+	// <p>引用该 MAG 的消费者组 ID 列表</p>
+	ReferencedByConsumerGroups []*string `json:"ReferencedByConsumerGroups,omitnil,omitempty" name:"ReferencedByConsumerGroups"`
+}
+
+type AIGWMAGInfo struct {
+	// <p>MAG ID</p>
+	MagId *string `json:"MagId,omitnil,omitempty" name:"MagId"`
+
+	// <p>MAG名字</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>MAG描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>模型列表</p>
+	ModelNames []*string `json:"ModelNames,omitnil,omitempty" name:"ModelNames"`
+
+	// <p>包含的模型数量</p>
+	ModelCount *uint64 `json:"ModelCount,omitnil,omitempty" name:"ModelCount"`
+
+	// <p>被引用的授权记录数</p>
+	ReferencedByCount *uint64 `json:"ReferencedByCount,omitnil,omitempty" name:"ReferencedByCount"`
+
+	// <p>创建时间</p>
+	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
+
+	// <p>修改时间</p>
+	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
+
+	// <p>模型 + 供应商明细</p>
+	AllowedModels []*AIGWAllowedModel `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
+}
+
+type AIGWMAGList struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>MAG列表</p>
+	MagList []*AIGWMAGInfo `json:"MagList,omitnil,omitempty" name:"MagList"`
 }
 
 type AIGWMCPRoute struct {
@@ -1201,6 +1429,43 @@ type AIGWModelNameRoute struct {
 	ModelNames []*string `json:"ModelNames,omitnil,omitempty" name:"ModelNames"`
 }
 
+type AIGWModelPriceDefaultPrice struct {
+	// <p>模型输入单价</p>
+	InputPrice *string `json:"InputPrice,omitnil,omitempty" name:"InputPrice"`
+
+	// <p>模型缓存命中输入单价</p>
+	CachedInputPrice *string `json:"CachedInputPrice,omitnil,omitempty" name:"CachedInputPrice"`
+
+	// <p>模型输出单价</p>
+	OutputPrice *string `json:"OutputPrice,omitnil,omitempty" name:"OutputPrice"`
+}
+
+type AIGWModelPriceTimePeriodItem struct {
+	// <p>时段序号，取值范围 1～10；在同一 <code>TimePeriods</code> 数组内必须从 1 连续编号。</p><p>取值范围：[1, 10]</p>
+	PeriodIndex *uint64 `json:"PeriodIndex,omitnil,omitempty" name:"PeriodIndex"`
+
+	// <p>计费时段展示名称，允许不同时段使用相同名称。</p>
+	PeriodName *string `json:"PeriodName,omitnil,omitempty" name:"PeriodName"`
+
+	// <p>适用日：<code>Everyday</code>（每天）、<code>Weekday</code>（周一至周五）或 <code>Weekend</code>（周六、周日）。按请求时间戳和实例时区判定。</p><p>枚举值：</p><ul><li>Everyday： 每天</li><li>Weekday： 工作日</li><li>Weekend： 周末</li></ul>
+	ApplicableDay *string `json:"ApplicableDay,omitnil,omitempty" name:"ApplicableDay"`
+
+	// <p>网关实例所在时区的开始时间，严格使用 <code>HH:MM</code> 格式，取值范围 <code>00:00</code>～<code>23:59</code>，包含该边界。</p><p>参数格式：HH:MM</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>网关实例所在时区的结束时间，严格使用 <code>HH:MM</code> 格式，取值范围 <code>00:00</code>～<code>23:59</code>，不包含该边界；<code>00:00</code>～<code>00:00</code> 表示全天，其他相同起止时间非法，早于开始时间表示跨零点。</p><p>参数格式：HH:MM</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>模型输入单价</p>
+	InputPrice *string `json:"InputPrice,omitnil,omitempty" name:"InputPrice"`
+
+	// <p>模型输出单价</p>
+	OutputPrice *string `json:"OutputPrice,omitnil,omitempty" name:"OutputPrice"`
+
+	// <p>缓存命中模型输入单价</p>
+	CachedInputPrice *string `json:"CachedInputPrice,omitnil,omitempty" name:"CachedInputPrice"`
+}
+
 type AIGWModelRewriteRule struct {
 	// <p>原始模型</p>
 	SourceModel *string `json:"SourceModel,omitnil,omitempty" name:"SourceModel"`
@@ -1331,6 +1596,35 @@ type AIGWOIDCCredentialConfig struct {
 
 	// <p>IdP 中该用户的 claim 值</p>
 	ConsumerClaimValue *string `json:"ConsumerClaimValue,omitnil,omitempty" name:"ConsumerClaimValue"`
+}
+
+type AIGWOfficialModelPriceItem struct {
+	// <p>单价类型</p><p>枚举值：</p><ul><li>Fixed： 固定价</li><li>Tiered： 阶梯价</li></ul>
+	PriceType *string `json:"PriceType,omitnil,omitempty" name:"PriceType"`
+
+	// <p>单价计量单位</p><p>枚举值：</p><ul><li>Per1KTokens： 每1千Tokens</li><li>Per1MTokens： 每1百万Tokens</li></ul>
+	PriceUnit *string `json:"PriceUnit,omitnil,omitempty" name:"PriceUnit"`
+
+	// <p>货币单位</p><p>枚举值：</p><ul><li>CNY： 人民币元</li></ul><p>当前仅支持CNY</p>
+	Currency *string `json:"Currency,omitnil,omitempty" name:"Currency"`
+
+	// <p>模型输入单价</p>
+	InputPrice *string `json:"InputPrice,omitnil,omitempty" name:"InputPrice"`
+
+	// <p>缓存命中模型输入单价</p>
+	CachedInputPrice *string `json:"CachedInputPrice,omitnil,omitempty" name:"CachedInputPrice"`
+
+	// <p>模型输出单价</p>
+	OutputPrice *string `json:"OutputPrice,omitnil,omitempty" name:"OutputPrice"`
+
+	// <p>阶梯价配置</p>
+	Tiers []*AIGWLLMModelPriceTier `json:"Tiers,omitnil,omitempty" name:"Tiers"`
+
+	// <p>分时段计费单价配置</p>
+	TimePeriods []*AIGWModelPriceTimePeriodItem `json:"TimePeriods,omitnil,omitempty" name:"TimePeriods"`
+
+	// <p>分时段计价未命中任何时段时使用的默认价格</p>
+	DefaultPrice *AIGWModelPriceDefaultPrice `json:"DefaultPrice,omitnil,omitempty" name:"DefaultPrice"`
 }
 
 type AIGWPriorityScheduleConfig struct {
@@ -3588,6 +3882,91 @@ type CreateAIGWCustomGuardrailPolicyResult struct {
 }
 
 // Predefined struct for user
+type CreateAIGWMAGRequestParams struct {
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MAG 名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>模型名称列表</p>
+	ModelNames []*string `json:"ModelNames,omitnil,omitempty" name:"ModelNames"`
+
+	// <p>描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>模型和供应商明细</p>
+	AllowedModels []*AIGWAllowedModel `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
+}
+
+type CreateAIGWMAGRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MAG 名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>模型名称列表</p>
+	ModelNames []*string `json:"ModelNames,omitnil,omitempty" name:"ModelNames"`
+
+	// <p>描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>模型和供应商明细</p>
+	AllowedModels []*AIGWAllowedModel `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
+}
+
+func (r *CreateAIGWMAGRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAIGWMAGRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Name")
+	delete(f, "ModelNames")
+	delete(f, "Description")
+	delete(f, "AllowedModels")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAIGWMAGRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAIGWMAGResponseParams struct {
+	// <p>创建结果。包含成功标识与新建资源 ID。</p>
+	Result *CNAPIGwCreateCommonResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateAIGWMAGResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateAIGWMAGResponseParams `json:"Response"`
+}
+
+func (r *CreateAIGWMAGResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAIGWMAGResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateCloudNativeAPIGatewayAIQuotaRequestParams struct {
 	// <p>网关实例 id</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -4236,6 +4615,189 @@ func (r *CreateCloudNativeAPIGatewayLLMModelAPIResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateCloudNativeAPIGatewayLLMModelAPIResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCloudNativeAPIGatewayLLMModelPriceRequestParams struct {
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型提供商的Type类型</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>模型名称</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+	PriceType *string `json:"PriceType,omitnil,omitempty" name:"PriceType"`
+
+	// <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+	PriceUnit *string `json:"PriceUnit,omitnil,omitempty" name:"PriceUnit"`
+
+	// <p>模型单价货币类型</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
+	Currency *string `json:"Currency,omitnil,omitempty" name:"Currency"`
+
+	// <p>自定义供应商名称</p>
+	CustomProviderName *string `json:"CustomProviderName,omitnil,omitempty" name:"CustomProviderName"`
+
+	// <p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+	CustomProviderId *string `json:"CustomProviderId,omitnil,omitempty" name:"CustomProviderId"`
+
+	// <p>模型输入单价</p>
+	InputPrice *string `json:"InputPrice,omitnil,omitempty" name:"InputPrice"`
+
+	// <p>模型输出单价</p>
+	OutputPrice *string `json:"OutputPrice,omitnil,omitempty" name:"OutputPrice"`
+
+	// <p>缓存命中模型输入单价</p>
+	CachedInputPrice *string `json:"CachedInputPrice,omitnil,omitempty" name:"CachedInputPrice"`
+
+	// <p>模型阶梯价</p>
+	Tiers []*AIGWLLMModelPriceTier `json:"Tiers,omitnil,omitempty" name:"Tiers"`
+
+	// <p>分时段计价配置</p>
+	TimePeriods []*AIGWModelPriceTimePeriodItem `json:"TimePeriods,omitnil,omitempty" name:"TimePeriods"`
+
+	// <p>分时段计价未命中任意时间段时的默认单价</p>
+	DefaultPrice *AIGWModelPriceDefaultPrice `json:"DefaultPrice,omitnil,omitempty" name:"DefaultPrice"`
+
+	// <p>额外参数</p>
+	ExtParams []*KeyValue `json:"ExtParams,omitnil,omitempty" name:"ExtParams"`
+
+	// <p>模型场景支持 Chat、Embedding、Rerank、Video、ASR、TTS、Image，多模态创建时使用目录返回的场景。</p>
+	SceneType *string `json:"SceneType,omitnil,omitempty" name:"SceneType"`
+
+	// <p>目录接口返回的稳定ID；新ID为32位无连字符UUID，兼容历史ID，上限64字符。多模态创建必填。</p>
+	CatalogId *string `json:"CatalogId,omitnil,omitempty" name:"CatalogId"`
+
+	// <p>启用中的目录版本，多模态创建时必填。</p>
+	CatalogVersion *uint64 `json:"CatalogVersion,omitnil,omitempty" name:"CatalogVersion"`
+
+	// <p>多模态创建时填写 1 至 256 个目录计费项及单价，序列化后最多 65535 字节。</p>
+	PriceItems []*AIGWLLMModelPriceBillingItem `json:"PriceItems,omitnil,omitempty" name:"PriceItems"`
+}
+
+type CreateCloudNativeAPIGatewayLLMModelPriceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型提供商的Type类型</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>模型名称</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+	PriceType *string `json:"PriceType,omitnil,omitempty" name:"PriceType"`
+
+	// <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+	PriceUnit *string `json:"PriceUnit,omitnil,omitempty" name:"PriceUnit"`
+
+	// <p>模型单价货币类型</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
+	Currency *string `json:"Currency,omitnil,omitempty" name:"Currency"`
+
+	// <p>自定义供应商名称</p>
+	CustomProviderName *string `json:"CustomProviderName,omitnil,omitempty" name:"CustomProviderName"`
+
+	// <p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+	CustomProviderId *string `json:"CustomProviderId,omitnil,omitempty" name:"CustomProviderId"`
+
+	// <p>模型输入单价</p>
+	InputPrice *string `json:"InputPrice,omitnil,omitempty" name:"InputPrice"`
+
+	// <p>模型输出单价</p>
+	OutputPrice *string `json:"OutputPrice,omitnil,omitempty" name:"OutputPrice"`
+
+	// <p>缓存命中模型输入单价</p>
+	CachedInputPrice *string `json:"CachedInputPrice,omitnil,omitempty" name:"CachedInputPrice"`
+
+	// <p>模型阶梯价</p>
+	Tiers []*AIGWLLMModelPriceTier `json:"Tiers,omitnil,omitempty" name:"Tiers"`
+
+	// <p>分时段计价配置</p>
+	TimePeriods []*AIGWModelPriceTimePeriodItem `json:"TimePeriods,omitnil,omitempty" name:"TimePeriods"`
+
+	// <p>分时段计价未命中任意时间段时的默认单价</p>
+	DefaultPrice *AIGWModelPriceDefaultPrice `json:"DefaultPrice,omitnil,omitempty" name:"DefaultPrice"`
+
+	// <p>额外参数</p>
+	ExtParams []*KeyValue `json:"ExtParams,omitnil,omitempty" name:"ExtParams"`
+
+	// <p>模型场景支持 Chat、Embedding、Rerank、Video、ASR、TTS、Image，多模态创建时使用目录返回的场景。</p>
+	SceneType *string `json:"SceneType,omitnil,omitempty" name:"SceneType"`
+
+	// <p>目录接口返回的稳定ID；新ID为32位无连字符UUID，兼容历史ID，上限64字符。多模态创建必填。</p>
+	CatalogId *string `json:"CatalogId,omitnil,omitempty" name:"CatalogId"`
+
+	// <p>启用中的目录版本，多模态创建时必填。</p>
+	CatalogVersion *uint64 `json:"CatalogVersion,omitnil,omitempty" name:"CatalogVersion"`
+
+	// <p>多模态创建时填写 1 至 256 个目录计费项及单价，序列化后最多 65535 字节。</p>
+	PriceItems []*AIGWLLMModelPriceBillingItem `json:"PriceItems,omitnil,omitempty" name:"PriceItems"`
+}
+
+func (r *CreateCloudNativeAPIGatewayLLMModelPriceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayLLMModelPriceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Provider")
+	delete(f, "ModelName")
+	delete(f, "PriceType")
+	delete(f, "PriceUnit")
+	delete(f, "Currency")
+	delete(f, "CustomProviderName")
+	delete(f, "CustomProviderId")
+	delete(f, "InputPrice")
+	delete(f, "OutputPrice")
+	delete(f, "CachedInputPrice")
+	delete(f, "Tiers")
+	delete(f, "TimePeriods")
+	delete(f, "DefaultPrice")
+	delete(f, "ExtParams")
+	delete(f, "SceneType")
+	delete(f, "CatalogId")
+	delete(f, "CatalogVersion")
+	delete(f, "PriceItems")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCloudNativeAPIGatewayLLMModelPriceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCloudNativeAPIGatewayLLMModelPriceResponseParams struct {
+	// <p>创建模型单价配置结果</p>
+	Result *AIGWLLMModelPriceCreationResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateCloudNativeAPIGatewayLLMModelPriceResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateCloudNativeAPIGatewayLLMModelPriceResponseParams `json:"Response"`
+}
+
+func (r *CreateCloudNativeAPIGatewayLLMModelPriceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayLLMModelPriceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -5951,6 +6513,67 @@ type DeleteAIGWCustomGuardrailPolicyResult struct {
 }
 
 // Predefined struct for user
+type DeleteAIGWMAGRequestParams struct {
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MAG ID</p>
+	MagId *string `json:"MagId,omitnil,omitempty" name:"MagId"`
+}
+
+type DeleteAIGWMAGRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MAG ID</p>
+	MagId *string `json:"MagId,omitnil,omitempty" name:"MagId"`
+}
+
+func (r *DeleteAIGWMAGRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteAIGWMAGRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "MagId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteAIGWMAGRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteAIGWMAGResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteAIGWMAGResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteAIGWMAGResponseParams `json:"Response"`
+}
+
+func (r *DeleteAIGWMAGResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteAIGWMAGResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteCloudNativeAPIGatewayAIQuotaRequestParams struct {
 	// <p>网关实例Id</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -6412,6 +7035,76 @@ func (r *DeleteCloudNativeAPIGatewayLLMModelAPIResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteCloudNativeAPIGatewayLLMModelAPIResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudNativeAPIGatewayLLMModelPriceRequestParams struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型价格ID</p>
+	//
+	// Deprecated: Id is deprecated.
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>模型单价配置UUID</p>
+	ModelPriceId *string `json:"ModelPriceId,omitnil,omitempty" name:"ModelPriceId"`
+}
+
+type DeleteCloudNativeAPIGatewayLLMModelPriceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型价格ID</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>模型单价配置UUID</p>
+	ModelPriceId *string `json:"ModelPriceId,omitnil,omitempty" name:"ModelPriceId"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayLLMModelPriceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayLLMModelPriceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Id")
+	delete(f, "ModelPriceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCloudNativeAPIGatewayLLMModelPriceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudNativeAPIGatewayLLMModelPriceResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteCloudNativeAPIGatewayLLMModelPriceResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteCloudNativeAPIGatewayLLMModelPriceResponseParams `json:"Response"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayLLMModelPriceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayLLMModelPriceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -7560,6 +8253,247 @@ func (r *DescribeAIGWLLMModelAPIIPRestrictionResponse) FromJsonString(s string) 
 }
 
 // Predefined struct for user
+type DescribeAIGWLLMModelBillingCatalogsRequestParams struct {
+	// <p>网关实例ID。</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>供应商type，最多64字符。</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>最多6项：Embedding / Rerank / Video / ASR / TTS / Image。</p>
+	SceneTypes []*string `json:"SceneTypes,omitnil,omitempty" name:"SceneTypes"`
+
+	// <p>按目录ID精确筛选，上限64字符，新ID为32位无连字符UUID。</p>
+	CatalogId *string `json:"CatalogId,omitnil,omitempty" name:"CatalogId"`
+
+	// <p>匹配模型ID及目录模型展示名，最多128字符。</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>每页条数，默认20，最大200。</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>分页偏移量，默认0。</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+type DescribeAIGWLLMModelBillingCatalogsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID。</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>供应商type，最多64字符。</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>最多6项：Embedding / Rerank / Video / ASR / TTS / Image。</p>
+	SceneTypes []*string `json:"SceneTypes,omitnil,omitempty" name:"SceneTypes"`
+
+	// <p>按目录ID精确筛选，上限64字符，新ID为32位无连字符UUID。</p>
+	CatalogId *string `json:"CatalogId,omitnil,omitempty" name:"CatalogId"`
+
+	// <p>匹配模型ID及目录模型展示名，最多128字符。</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>每页条数，默认20，最大200。</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>分页偏移量，默认0。</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+func (r *DescribeAIGWLLMModelBillingCatalogsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWLLMModelBillingCatalogsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Provider")
+	delete(f, "SceneTypes")
+	delete(f, "CatalogId")
+	delete(f, "Keyword")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAIGWLLMModelBillingCatalogsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIGWLLMModelBillingCatalogsResponseParams struct {
+	// <p>模型计费目录查询结果。</p>
+	Result *AIGWLLMModelBillingCatalogsResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAIGWLLMModelBillingCatalogsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAIGWLLMModelBillingCatalogsResponseParams `json:"Response"`
+}
+
+func (r *DescribeAIGWLLMModelBillingCatalogsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWLLMModelBillingCatalogsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIGWMAGListRequestParams struct {
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>每页条数</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>起始位置</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>过滤条件：支持 Name（MAG 名称）/ ModelName（模型名称，如 gpt-4o）/ Provider（供应商）</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+}
+
+type DescribeAIGWMAGListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>每页条数</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>起始位置</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>过滤条件：支持 Name（MAG 名称）/ ModelName（模型名称，如 gpt-4o）/ Provider（供应商）</p>
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+}
+
+func (r *DescribeAIGWMAGListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWMAGListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	delete(f, "Filters")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAIGWMAGListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIGWMAGListResponseParams struct {
+	// <p>分组列表</p>
+	Result *AIGWMAGList `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAIGWMAGListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAIGWMAGListResponseParams `json:"Response"`
+}
+
+func (r *DescribeAIGWMAGListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWMAGListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIGWMAGRequestParams struct {
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MAG ID</p>
+	MagId *string `json:"MagId,omitnil,omitempty" name:"MagId"`
+}
+
+type DescribeAIGWMAGRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MAG ID</p>
+	MagId *string `json:"MagId,omitnil,omitempty" name:"MagId"`
+}
+
+func (r *DescribeAIGWMAGRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWMAGRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "MagId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAIGWMAGRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAIGWMAGResponseParams struct {
+	// <p>MAG详情</p>
+	Result *AIGWMAGDetail `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAIGWMAGResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAIGWMAGResponseParams `json:"Response"`
+}
+
+func (r *DescribeAIGWMAGResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAIGWMAGResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeCNGWServicesWithRoutesRequestParams struct {
 	// <p>网关ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -8451,6 +9385,98 @@ func (r *DescribeCloudNativeAPIGatewayLLMModelAPIsResponse) ToJsonString() strin
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCloudNativeAPIGatewayLLMModelAPIsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayLLMModelPriceListRequestParams struct {
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 过滤条件，Name支持Provider、PriceType、PriceUnit、CustomProviderName、CustomProviderId、SceneType；SceneType仅作分类，不改变价格唯一身份。
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>模型服务/模型供应商 关键字模糊查询</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>分页查询限制</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>分页查询偏移量</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 是否仅返回可应用官方价的单价。可选且不设置默认值；显式传入优先于旧拼写OnlyAppliableOfficialPrice，包括false。
+	OnlyApplicableOfficialPrice *bool `json:"OnlyApplicableOfficialPrice,omitnil,omitempty" name:"OnlyApplicableOfficialPrice"`
+}
+
+type DescribeCloudNativeAPIGatewayLLMModelPriceListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 过滤条件，Name支持Provider、PriceType、PriceUnit、CustomProviderName、CustomProviderId、SceneType；SceneType仅作分类，不改变价格唯一身份。
+	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>模型服务/模型供应商 关键字模糊查询</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>分页查询限制</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>分页查询偏移量</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// 是否仅返回可应用官方价的单价。可选且不设置默认值；显式传入优先于旧拼写OnlyAppliableOfficialPrice，包括false。
+	OnlyApplicableOfficialPrice *bool `json:"OnlyApplicableOfficialPrice,omitnil,omitempty" name:"OnlyApplicableOfficialPrice"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayLLMModelPriceListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayLLMModelPriceListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Filters")
+	delete(f, "Keyword")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	delete(f, "OnlyApplicableOfficialPrice")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayLLMModelPriceListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayLLMModelPriceListResponseParams struct {
+	// <p>模型单价配置列表查询结果</p>
+	Result *AIGWLLMModelPriceListResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayLLMModelPriceListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayLLMModelPriceListResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayLLMModelPriceListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayLLMModelPriceListResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -10592,6 +11618,95 @@ func (r *ModifyAIGWLLMModelAPIIPRestrictionResponse) FromJsonString(s string) er
 }
 
 // Predefined struct for user
+type ModifyAIGWMAGRequestParams struct {
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MAG ID</p>
+	MagId *string `json:"MagId,omitnil,omitempty" name:"MagId"`
+
+	// <p>MAG名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>模型名称列表</p>
+	ModelNames []*string `json:"ModelNames,omitnil,omitempty" name:"ModelNames"`
+
+	// <p>MAG描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>模型和供应商明细</p>
+	AllowedModels []*AIGWAllowedModel `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
+}
+
+type ModifyAIGWMAGRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MAG ID</p>
+	MagId *string `json:"MagId,omitnil,omitempty" name:"MagId"`
+
+	// <p>MAG名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>模型名称列表</p>
+	ModelNames []*string `json:"ModelNames,omitnil,omitempty" name:"ModelNames"`
+
+	// <p>MAG描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>模型和供应商明细</p>
+	AllowedModels []*AIGWAllowedModel `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
+}
+
+func (r *ModifyAIGWMAGRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAIGWMAGRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "MagId")
+	delete(f, "Name")
+	delete(f, "ModelNames")
+	delete(f, "Description")
+	delete(f, "AllowedModels")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAIGWMAGRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAIGWMAGResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyAIGWMAGResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyAIGWMAGResponseParams `json:"Response"`
+}
+
+func (r *ModifyAIGWMAGResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAIGWMAGResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyCloudNativeAPIGatewayAIQuotaRequestParams struct {
 	// <p>网关实例Id</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -11168,6 +12283,202 @@ func (r *ModifyCloudNativeAPIGatewayLLMModelAPIResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyCloudNativeAPIGatewayLLMModelAPIResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCloudNativeAPIGatewayLLMModelPriceRequestParams struct {
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型单价配置Id</p>
+	//
+	// Deprecated: Id is deprecated.
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>模型单价配置UUID</p>
+	ModelPriceId *string `json:"ModelPriceId,omitnil,omitempty" name:"ModelPriceId"`
+
+	// <p>模型输入单价</p>
+	InputPrice *string `json:"InputPrice,omitnil,omitempty" name:"InputPrice"`
+
+	// <p>模型输出单价</p>
+	OutputPrice *string `json:"OutputPrice,omitnil,omitempty" name:"OutputPrice"`
+
+	// <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+	PriceType *string `json:"PriceType,omitnil,omitempty" name:"PriceType"`
+
+	// <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+	PriceUnit *string `json:"PriceUnit,omitnil,omitempty" name:"PriceUnit"`
+
+	// <p>货币单位，当前只支持CNY</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul>
+	Currency *string `json:"Currency,omitnil,omitempty" name:"Currency"`
+
+	// <p>模型命中缓存输入单价</p>
+	CachedInputPrice *string `json:"CachedInputPrice,omitnil,omitempty" name:"CachedInputPrice"`
+
+	// <p>模型阶梯价配置</p>
+	Tiers []*AIGWLLMModelPriceTier `json:"Tiers,omitnil,omitempty" name:"Tiers"`
+
+	// <p>模型供应商type</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>模型名称</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>自定义模型供应商名称</p>
+	CustomProviderName *string `json:"CustomProviderName,omitnil,omitempty" name:"CustomProviderName"`
+
+	// <p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+	CustomProviderId *string `json:"CustomProviderId,omitnil,omitempty" name:"CustomProviderId"`
+
+	// <p>额外信息列表</p>
+	ExtParams []*KeyValue `json:"ExtParams,omitnil,omitempty" name:"ExtParams"`
+
+	// <p>分时段计费单价配置</p>
+	TimePeriods []*AIGWModelPriceTimePeriodItem `json:"TimePeriods,omitnil,omitempty" name:"TimePeriods"`
+
+	// <p>分时段计费为命中任一时段时的默认单价</p>
+	DefaultPrice *AIGWModelPriceDefaultPrice `json:"DefaultPrice,omitnil,omitempty" name:"DefaultPrice"`
+
+	// <p>已有多模态单价的模型场景，传入时须与原值一致。</p>
+	SceneType *string `json:"SceneType,omitnil,omitempty" name:"SceneType"`
+
+	// <p>已有多模态单价绑定的目录 ID，传入时须与原值一致。</p>
+	CatalogId *string `json:"CatalogId,omitnil,omitempty" name:"CatalogId"`
+
+	// <p>已有多模态单价绑定的目录版本，传入时须与原值一致。</p>
+	CatalogVersion *uint64 `json:"CatalogVersion,omitnil,omitempty" name:"CatalogVersion"`
+
+	// <p>传入时用 1 至 256 个目录计费项完整替换原列表，序列化后最多 65535 字节。</p>
+	PriceItems []*AIGWLLMModelPriceBillingItem `json:"PriceItems,omitnil,omitempty" name:"PriceItems"`
+}
+
+type ModifyCloudNativeAPIGatewayLLMModelPriceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型单价配置Id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>模型单价配置UUID</p>
+	ModelPriceId *string `json:"ModelPriceId,omitnil,omitempty" name:"ModelPriceId"`
+
+	// <p>模型输入单价</p>
+	InputPrice *string `json:"InputPrice,omitnil,omitempty" name:"InputPrice"`
+
+	// <p>模型输出单价</p>
+	OutputPrice *string `json:"OutputPrice,omitnil,omitempty" name:"OutputPrice"`
+
+	// <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+	PriceType *string `json:"PriceType,omitnil,omitempty" name:"PriceType"`
+
+	// <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+	PriceUnit *string `json:"PriceUnit,omitnil,omitempty" name:"PriceUnit"`
+
+	// <p>货币单位，当前只支持CNY</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul>
+	Currency *string `json:"Currency,omitnil,omitempty" name:"Currency"`
+
+	// <p>模型命中缓存输入单价</p>
+	CachedInputPrice *string `json:"CachedInputPrice,omitnil,omitempty" name:"CachedInputPrice"`
+
+	// <p>模型阶梯价配置</p>
+	Tiers []*AIGWLLMModelPriceTier `json:"Tiers,omitnil,omitempty" name:"Tiers"`
+
+	// <p>模型供应商type</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>模型名称</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>自定义模型供应商名称</p>
+	CustomProviderName *string `json:"CustomProviderName,omitnil,omitempty" name:"CustomProviderName"`
+
+	// <p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+	CustomProviderId *string `json:"CustomProviderId,omitnil,omitempty" name:"CustomProviderId"`
+
+	// <p>额外信息列表</p>
+	ExtParams []*KeyValue `json:"ExtParams,omitnil,omitempty" name:"ExtParams"`
+
+	// <p>分时段计费单价配置</p>
+	TimePeriods []*AIGWModelPriceTimePeriodItem `json:"TimePeriods,omitnil,omitempty" name:"TimePeriods"`
+
+	// <p>分时段计费为命中任一时段时的默认单价</p>
+	DefaultPrice *AIGWModelPriceDefaultPrice `json:"DefaultPrice,omitnil,omitempty" name:"DefaultPrice"`
+
+	// <p>已有多模态单价的模型场景，传入时须与原值一致。</p>
+	SceneType *string `json:"SceneType,omitnil,omitempty" name:"SceneType"`
+
+	// <p>已有多模态单价绑定的目录 ID，传入时须与原值一致。</p>
+	CatalogId *string `json:"CatalogId,omitnil,omitempty" name:"CatalogId"`
+
+	// <p>已有多模态单价绑定的目录版本，传入时须与原值一致。</p>
+	CatalogVersion *uint64 `json:"CatalogVersion,omitnil,omitempty" name:"CatalogVersion"`
+
+	// <p>传入时用 1 至 256 个目录计费项完整替换原列表，序列化后最多 65535 字节。</p>
+	PriceItems []*AIGWLLMModelPriceBillingItem `json:"PriceItems,omitnil,omitempty" name:"PriceItems"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayLLMModelPriceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayLLMModelPriceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Id")
+	delete(f, "ModelPriceId")
+	delete(f, "InputPrice")
+	delete(f, "OutputPrice")
+	delete(f, "PriceType")
+	delete(f, "PriceUnit")
+	delete(f, "Currency")
+	delete(f, "CachedInputPrice")
+	delete(f, "Tiers")
+	delete(f, "Provider")
+	delete(f, "ModelName")
+	delete(f, "CustomProviderName")
+	delete(f, "CustomProviderId")
+	delete(f, "ExtParams")
+	delete(f, "TimePeriods")
+	delete(f, "DefaultPrice")
+	delete(f, "SceneType")
+	delete(f, "CatalogId")
+	delete(f, "CatalogVersion")
+	delete(f, "PriceItems")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCloudNativeAPIGatewayLLMModelPriceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCloudNativeAPIGatewayLLMModelPriceResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyCloudNativeAPIGatewayLLMModelPriceResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyCloudNativeAPIGatewayLLMModelPriceResponseParams `json:"Response"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayLLMModelPriceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayLLMModelPriceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

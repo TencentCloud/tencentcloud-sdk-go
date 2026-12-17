@@ -169,6 +169,7 @@ func NewCreateEndpointGroupResponse() (response *CreateEndpointGroupResponse) {
 //  MISSINGPARAMETER_ENABLEHEALTHCHECKPARAMETER = "MissingParameter.EnableHealthCheckParameter"
 //  MISSINGPARAMETER_ISPTYPE = "MissingParameter.IspType"
 //  UNSUPPORTEDOPERATION_CURRENTACCOUNTNOTALLOWED = "UnsupportedOperation.CurrentAccountNotAllowed"
+//  UNSUPPORTEDOPERATION_CVMENDPOINTNOTAUTHORIZATION = "UnsupportedOperation.CvmEndpointNotAuthorization"
 //  UNSUPPORTEDOPERATION_EXISTACCEPTACLPOLICY = "UnsupportedOperation.ExistAcceptAclPolicy"
 //  UNSUPPORTEDOPERATION_EXISTDROPACCEPTACLRULE = "UnsupportedOperation.ExistDropAcceptAclRule"
 //  UNSUPPORTEDOPERATION_HTTPVERSIONINCONSISTENT = "UnsupportedOperation.HttpVersionInconsistent"
@@ -221,6 +222,7 @@ func (c *Client) CreateEndpointGroup(request *CreateEndpointGroupRequest) (respo
 //  MISSINGPARAMETER_ENABLEHEALTHCHECKPARAMETER = "MissingParameter.EnableHealthCheckParameter"
 //  MISSINGPARAMETER_ISPTYPE = "MissingParameter.IspType"
 //  UNSUPPORTEDOPERATION_CURRENTACCOUNTNOTALLOWED = "UnsupportedOperation.CurrentAccountNotAllowed"
+//  UNSUPPORTEDOPERATION_CVMENDPOINTNOTAUTHORIZATION = "UnsupportedOperation.CvmEndpointNotAuthorization"
 //  UNSUPPORTEDOPERATION_EXISTACCEPTACLPOLICY = "UnsupportedOperation.ExistAcceptAclPolicy"
 //  UNSUPPORTEDOPERATION_EXISTDROPACCEPTACLRULE = "UnsupportedOperation.ExistDropAcceptAclRule"
 //  UNSUPPORTEDOPERATION_HTTPVERSIONINCONSISTENT = "UnsupportedOperation.HttpVersionInconsistent"
@@ -669,7 +671,6 @@ func NewCreateListenerResponse() (response *CreateListenerResponse) {
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_INSUFFICIENTRESOURCES = "FailedOperation.InsufficientResources"
-//  INVALIDPARAMETER_APPLICATIONLAYERLISTENERCANNOTCARRYPARAMETERS = "InvalidParameter.ApplicationLayerListenerCannotCarryParameters"
 //  INVALIDPARAMETER_HTTPLISTENERCANNOTCARRYPARAMETERS = "InvalidParameter.HttpListenerCannotCarryParameters"
 //  INVALIDPARAMETER_HTTPSLISTENERCANCARRYPARAMETERS = "InvalidParameter.HttpsListenerCanCarryParameters"
 //  INVALIDPARAMETER_SINGLEPORT = "InvalidParameter.SinglePort"
@@ -702,7 +703,6 @@ func (c *Client) CreateListener(request *CreateListenerRequest) (response *Creat
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_INSUFFICIENTRESOURCES = "FailedOperation.InsufficientResources"
-//  INVALIDPARAMETER_APPLICATIONLAYERLISTENERCANNOTCARRYPARAMETERS = "InvalidParameter.ApplicationLayerListenerCannotCarryParameters"
 //  INVALIDPARAMETER_HTTPLISTENERCANNOTCARRYPARAMETERS = "InvalidParameter.HttpListenerCannotCarryParameters"
 //  INVALIDPARAMETER_HTTPSLISTENERCANCARRYPARAMETERS = "InvalidParameter.HttpsListenerCanCarryParameters"
 //  INVALIDPARAMETER_SINGLEPORT = "InvalidParameter.SinglePort"
@@ -2185,6 +2185,7 @@ func NewModifyEndpointGroupResponse() (response *ModifyEndpointGroupResponse) {
 //  MISSINGPARAMETER_ENABLEHEALTHCHECKPARAMETER = "MissingParameter.EnableHealthCheckParameter"
 //  MISSINGPARAMETER_INTERNALNETWORKSOURCE = "MissingParameter.InternalNetworkSource"
 //  UNSUPPORTEDOPERATION_CURRENTACCOUNTNOTALLOWED = "UnsupportedOperation.CurrentAccountNotAllowed"
+//  UNSUPPORTEDOPERATION_CVMENDPOINTNOTAUTHORIZATION = "UnsupportedOperation.CvmEndpointNotAuthorization"
 //  UNSUPPORTEDOPERATION_HTTPVERSIONINCONSISTENT = "UnsupportedOperation.HttpVersionInconsistent"
 //  UNSUPPORTEDOPERATION_INSTANCENOTRUNNING = "UnsupportedOperation.InstanceNotRunning"
 //  UNSUPPORTEDOPERATION_INTERNALENDPOINTFEATURENOTENABLED = "UnsupportedOperation.InternalEndpointFeatureNotEnabled"
@@ -2225,6 +2226,7 @@ func (c *Client) ModifyEndpointGroup(request *ModifyEndpointGroupRequest) (respo
 //  MISSINGPARAMETER_ENABLEHEALTHCHECKPARAMETER = "MissingParameter.EnableHealthCheckParameter"
 //  MISSINGPARAMETER_INTERNALNETWORKSOURCE = "MissingParameter.InternalNetworkSource"
 //  UNSUPPORTEDOPERATION_CURRENTACCOUNTNOTALLOWED = "UnsupportedOperation.CurrentAccountNotAllowed"
+//  UNSUPPORTEDOPERATION_CVMENDPOINTNOTAUTHORIZATION = "UnsupportedOperation.CvmEndpointNotAuthorization"
 //  UNSUPPORTEDOPERATION_HTTPVERSIONINCONSISTENT = "UnsupportedOperation.HttpVersionInconsistent"
 //  UNSUPPORTEDOPERATION_INSTANCENOTRUNNING = "UnsupportedOperation.InstanceNotRunning"
 //  UNSUPPORTEDOPERATION_INTERNALENDPOINTFEATURENOTENABLED = "UnsupportedOperation.InternalEndpointFeatureNotEnabled"
@@ -2662,7 +2664,6 @@ func NewModifyListenerResponse() (response *ModifyListenerResponse) {
 // 修改监听器
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_APPLICATIONLAYERLISTENERCANNOTCARRYPARAMETERS = "InvalidParameter.ApplicationLayerListenerCannotCarryParameters"
 //  INVALIDPARAMETER_HTTPLISTENERCANNOTCARRYPARAMETERS = "InvalidParameter.HttpListenerCannotCarryParameters"
 //  INVALIDPARAMETER_HTTPSLISTENERCANCARRYPARAMETERS = "InvalidParameter.HttpsListenerCanCarryParameters"
 //  INVALIDPARAMETER_INPUTMUSTEXISTONE = "InvalidParameter.InputMustExistOne"
@@ -2691,7 +2692,6 @@ func (c *Client) ModifyListener(request *ModifyListenerRequest) (response *Modif
 // 修改监听器
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_APPLICATIONLAYERLISTENERCANNOTCARRYPARAMETERS = "InvalidParameter.ApplicationLayerListenerCannotCarryParameters"
 //  INVALIDPARAMETER_HTTPLISTENERCANNOTCARRYPARAMETERS = "InvalidParameter.HttpListenerCannotCarryParameters"
 //  INVALIDPARAMETER_HTTPSLISTENERCANCARRYPARAMETERS = "InvalidParameter.HttpsListenerCanCarryParameters"
 //  INVALIDPARAMETER_INPUTMUSTEXISTONE = "InvalidParameter.InputMustExistOne"

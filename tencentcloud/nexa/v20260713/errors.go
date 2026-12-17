@@ -35,6 +35,9 @@ const (
 	// 参数取值错误。
 	INVALIDPARAMETERVALUE = "InvalidParameterValue"
 
+	// 同名同主机账号已存在
+	INVALIDPARAMETERVALUE_ACCOUNTEXISTS = "InvalidParameterValue.AccountExists"
+
 	// InvalidParameterValue.AdminPassword
 	INVALIDPARAMETERVALUE_ADMINPASSWORD = "InvalidParameterValue.AdminPassword"
 

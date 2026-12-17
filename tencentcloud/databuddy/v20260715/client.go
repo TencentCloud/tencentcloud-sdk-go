@@ -387,6 +387,64 @@ func (c *Client) CreateCatalogWithContext(ctx context.Context, request *CreateCa
     return
 }
 
+func NewCreateComputeRequest() (request *CreateComputeRequest) {
+    request = &CreateComputeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "CreateCompute")
+    
+    
+    return
+}
+
+func NewCreateComputeResponse() (response *CreateComputeResponse) {
+    response = &CreateComputeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateCompute
+// 创建计算资源
+//
+// 可能返回的错误码:
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
+func (c *Client) CreateCompute(request *CreateComputeRequest) (response *CreateComputeResponse, err error) {
+    return c.CreateComputeWithContext(context.Background(), request)
+}
+
+// CreateCompute
+// 创建计算资源
+//
+// 可能返回的错误码:
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
+func (c *Client) CreateComputeWithContext(ctx context.Context, request *CreateComputeRequest) (response *CreateComputeResponse, err error) {
+    if request == nil {
+        request = NewCreateComputeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "CreateCompute")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateCompute require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateComputeResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateConsoleGroupRequest() (request *CreateConsoleGroupRequest) {
     request = &CreateConsoleGroupRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -410,13 +468,11 @@ func NewCreateConsoleGroupResponse() (response *CreateConsoleGroupResponse) {
 // 创建控制台用户组，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_DUPLICATEANACATALOG = "FailedOperation.DuplicateAnaCatalog"
-//  FAILEDOPERATION_DUPLICATEDEFAULTANACATALOG = "FailedOperation.DuplicateDefaultAnaCatalog"
 //  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
 //  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
-//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
-//  LIMITEXCEEDED_SETATSCATALOGLIMITEXCEEDED = "LimitExceeded.SetatsCatalogLimitExceeded"
-//  RESOURCEINUSE_CATALOGALREADYEXISTS = "ResourceInUse.CatalogAlreadyExists"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) CreateConsoleGroup(request *CreateConsoleGroupRequest) (response *CreateConsoleGroupResponse, err error) {
     return c.CreateConsoleGroupWithContext(context.Background(), request)
 }
@@ -425,13 +481,11 @@ func (c *Client) CreateConsoleGroup(request *CreateConsoleGroupRequest) (respons
 // 创建控制台用户组，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_DUPLICATEANACATALOG = "FailedOperation.DuplicateAnaCatalog"
-//  FAILEDOPERATION_DUPLICATEDEFAULTANACATALOG = "FailedOperation.DuplicateDefaultAnaCatalog"
 //  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
 //  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
-//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
-//  LIMITEXCEEDED_SETATSCATALOGLIMITEXCEEDED = "LimitExceeded.SetatsCatalogLimitExceeded"
-//  RESOURCEINUSE_CATALOGALREADYEXISTS = "ResourceInUse.CatalogAlreadyExists"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) CreateConsoleGroupWithContext(ctx context.Context, request *CreateConsoleGroupRequest) (response *CreateConsoleGroupResponse, err error) {
     if request == nil {
         request = NewCreateConsoleGroupRequest()
@@ -2899,6 +2953,62 @@ func (c *Client) GetCatalogWithContext(ctx context.Context, request *GetCatalogR
     return
 }
 
+func NewGetComputeRequest() (request *GetComputeRequest) {
+    request = &GetComputeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "GetCompute")
+    
+    
+    return
+}
+
+func NewGetComputeResponse() (response *GetComputeResponse) {
+    response = &GetComputeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// GetCompute
+// 查询计算资源详情
+//
+// 可能返回的错误码:
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
+func (c *Client) GetCompute(request *GetComputeRequest) (response *GetComputeResponse, err error) {
+    return c.GetComputeWithContext(context.Background(), request)
+}
+
+// GetCompute
+// 查询计算资源详情
+//
+// 可能返回的错误码:
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
+func (c *Client) GetComputeWithContext(ctx context.Context, request *GetComputeRequest) (response *GetComputeResponse, err error) {
+    if request == nil {
+        request = NewGetComputeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "GetCompute")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("GetCompute require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewGetComputeResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewGetFileRequest() (request *GetFileRequest) {
     request = &GetFileRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2956,8 +3066,10 @@ func NewGetFileResponse() (response *GetFileResponse) {
 // | `InternalError` | 1030900 | 服务内部异常 | 请携带 RequestId 联系支持 |
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
-//  RESOURCENOTFOUND_CATALOGNOTFOUND = "ResourceNotFound.CatalogNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) GetFile(request *GetFileRequest) (response *GetFileResponse, err error) {
     return c.GetFileWithContext(context.Background(), request)
 }
@@ -3000,8 +3112,10 @@ func (c *Client) GetFile(request *GetFileRequest) (response *GetFileResponse, er
 // | `InternalError` | 1030900 | 服务内部异常 | 请携带 RequestId 联系支持 |
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
-//  RESOURCENOTFOUND_CATALOGNOTFOUND = "ResourceNotFound.CatalogNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) GetFileWithContext(ctx context.Context, request *GetFileRequest) (response *GetFileResponse, err error) {
     if request == nil {
         request = NewGetFileRequest()
@@ -7265,6 +7379,64 @@ func (c *Client) UpdateCatalogWithContext(ctx context.Context, request *UpdateCa
     return
 }
 
+func NewUpdateComputeRequest() (request *UpdateComputeRequest) {
+    request = &UpdateComputeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "UpdateCompute")
+    
+    
+    return
+}
+
+func NewUpdateComputeResponse() (response *UpdateComputeResponse) {
+    response = &UpdateComputeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UpdateCompute
+// 更新计算资源
+//
+// 可能返回的错误码:
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
+func (c *Client) UpdateCompute(request *UpdateComputeRequest) (response *UpdateComputeResponse, err error) {
+    return c.UpdateComputeWithContext(context.Background(), request)
+}
+
+// UpdateCompute
+// 更新计算资源
+//
+// 可能返回的错误码:
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
+func (c *Client) UpdateComputeWithContext(ctx context.Context, request *UpdateComputeRequest) (response *UpdateComputeResponse, err error) {
+    if request == nil {
+        request = NewUpdateComputeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "UpdateCompute")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UpdateCompute require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUpdateComputeResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewUpdateConsoleGroupRequest() (request *UpdateConsoleGroupRequest) {
     request = &UpdateConsoleGroupRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -7288,16 +7460,11 @@ func NewUpdateConsoleGroupResponse() (response *UpdateConsoleGroupResponse) {
 // 修改控制台用户组，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateConsoleGroup(request *UpdateConsoleGroupRequest) (response *UpdateConsoleGroupResponse, err error) {
     return c.UpdateConsoleGroupWithContext(context.Background(), request)
 }
@@ -7306,16 +7473,11 @@ func (c *Client) UpdateConsoleGroup(request *UpdateConsoleGroupRequest) (respons
 // 修改控制台用户组，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateConsoleGroupWithContext(ctx context.Context, request *UpdateConsoleGroupRequest) (response *UpdateConsoleGroupResponse, err error) {
     if request == nil {
         request = NewUpdateConsoleGroupRequest()
@@ -7356,16 +7518,11 @@ func NewUpdateConsoleUsersResponse() (response *UpdateConsoleUsersResponse) {
 // 修改控制台用户角色，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateConsoleUsers(request *UpdateConsoleUsersRequest) (response *UpdateConsoleUsersResponse, err error) {
     return c.UpdateConsoleUsersWithContext(context.Background(), request)
 }
@@ -7374,16 +7531,11 @@ func (c *Client) UpdateConsoleUsers(request *UpdateConsoleUsersRequest) (respons
 // 修改控制台用户角色，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateConsoleUsersWithContext(ctx context.Context, request *UpdateConsoleUsersRequest) (response *UpdateConsoleUsersResponse, err error) {
     if request == nil {
         request = NewUpdateConsoleUsersRequest()
@@ -7424,16 +7576,11 @@ func NewUpdateEntityPermissionResponse() (response *UpdateEntityPermissionRespon
 // 批量更新实体操作权限
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateEntityPermission(request *UpdateEntityPermissionRequest) (response *UpdateEntityPermissionResponse, err error) {
     return c.UpdateEntityPermissionWithContext(context.Background(), request)
 }
@@ -7442,16 +7589,11 @@ func (c *Client) UpdateEntityPermission(request *UpdateEntityPermissionRequest) 
 // 批量更新实体操作权限
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateEntityPermissionWithContext(ctx context.Context, request *UpdateEntityPermissionRequest) (response *UpdateEntityPermissionResponse, err error) {
     if request == nil {
         request = NewUpdateEntityPermissionRequest()
@@ -7530,16 +7672,11 @@ func NewUpdateFileResponse() (response *UpdateFileResponse) {
 // | `InternalError` | 1030900 | 服务内部异常 | 请携带 RequestId 联系支持 |
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateFile(request *UpdateFileRequest) (response *UpdateFileResponse, err error) {
     return c.UpdateFileWithContext(context.Background(), request)
 }
@@ -7586,16 +7723,11 @@ func (c *Client) UpdateFile(request *UpdateFileRequest) (response *UpdateFileRes
 // | `InternalError` | 1030900 | 服务内部异常 | 请携带 RequestId 联系支持 |
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateFileWithContext(ctx context.Context, request *UpdateFileRequest) (response *UpdateFileResponse, err error) {
     if request == nil {
         request = NewUpdateFileRequest()
@@ -7636,16 +7768,11 @@ func NewUpdateFolderResponse() (response *UpdateFolderResponse) {
 // 更新文件夹（支持重命名+移动）
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateFolder(request *UpdateFolderRequest) (response *UpdateFolderResponse, err error) {
     return c.UpdateFolderWithContext(context.Background(), request)
 }
@@ -7654,16 +7781,11 @@ func (c *Client) UpdateFolder(request *UpdateFolderRequest) (response *UpdateFol
 // 更新文件夹（支持重命名+移动）
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateFolderWithContext(ctx context.Context, request *UpdateFolderRequest) (response *UpdateFolderResponse, err error) {
     if request == nil {
         request = NewUpdateFolderRequest()
@@ -7708,16 +7830,11 @@ func NewUpdateFunctionResponse() (response *UpdateFunctionResponse) {
 // 前置条件：函数必须存在
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateFunction(request *UpdateFunctionRequest) (response *UpdateFunctionResponse, err error) {
     return c.UpdateFunctionWithContext(context.Background(), request)
 }
@@ -7730,16 +7847,11 @@ func (c *Client) UpdateFunction(request *UpdateFunctionRequest) (response *Updat
 // 前置条件：函数必须存在
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
+//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
+//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
 func (c *Client) UpdateFunctionWithContext(ctx context.Context, request *UpdateFunctionRequest) (response *UpdateFunctionResponse, err error) {
     if request == nil {
         request = NewUpdateFunctionRequest()

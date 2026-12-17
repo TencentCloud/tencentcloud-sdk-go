@@ -284,6 +284,9 @@ const (
 	// 自定义规则CEL逻辑表达式语法错误
 	INVALIDPARAMETERVALUE_CELSYNTAXERR = "InvalidParameterValue.CELSyntaxErr"
 
+	// InvalidParameterValue.CustomHeaderKeyForbidden
+	INVALIDPARAMETERVALUE_CUSTOMHEADERKEYFORBIDDEN = "InvalidParameterValue.CustomHeaderKeyForbidden"
+
 	// InvalidRequest
 	INVALIDPARAMETERVALUE_INVALIDREQUEST = "InvalidParameterValue.InvalidRequest"
 

@@ -206,6 +206,81 @@ func (r *BindDatabaseResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type BindKVNamespaceToProjectRequestParams struct {
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>绑定变量名，1–63 位字母、数字或下划线，不能以数字开头；精确名称 MAKERS_KV_CACHE 为缓存保留名（区分大小写）</p>
+	VarName *string `json:"VarName,omitnil,omitempty" name:"VarName"`
+}
+
+type BindKVNamespaceToProjectRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>绑定变量名，1–63 位字母、数字或下划线，不能以数字开头；精确名称 MAKERS_KV_CACHE 为缓存保留名（区分大小写）</p>
+	VarName *string `json:"VarName,omitnil,omitempty" name:"VarName"`
+}
+
+func (r *BindKVNamespaceToProjectRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BindKVNamespaceToProjectRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "NamespaceId")
+	delete(f, "ProjectId")
+	delete(f, "VarName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "BindKVNamespaceToProjectRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BindKVNamespaceToProjectResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type BindKVNamespaceToProjectResponse struct {
+	*tchttp.BaseResponse
+	Response *BindKVNamespaceToProjectResponseParams `json:"Response"`
+}
+
+func (r *BindKVNamespaceToProjectResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BindKVNamespaceToProjectResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type BlobStoragePoint struct {
 	// <p>快照时间</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -1096,6 +1171,71 @@ func (r *CreateEventSubscriptionsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateKVNamespaceRequestParams struct {
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>命名空间名称，1–50 位 ASCII 字母、数字、下划线或短横线；短横线不能位于首尾，也不能连续</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type CreateKVNamespaceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>命名空间名称，1–50 位 ASCII 字母、数字、下划线或短横线；短横线不能位于首尾，也不能连续</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+func (r *CreateKVNamespaceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateKVNamespaceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "Name")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateKVNamespaceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateKVNamespaceResponseParams struct {
+	// <p>新创建命名空间的 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateKVNamespaceResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateKVNamespaceResponseParams `json:"Response"`
+}
+
+func (r *CreateKVNamespaceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateKVNamespaceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateProjectRequestParams struct {
 	// <p>Makers 站点 ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -1782,6 +1922,135 @@ func (r *DeleteEventSubscriptionsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteEventSubscriptionsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteKVNamespaceRequestParams struct {
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+}
+
+type DeleteKVNamespaceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+}
+
+func (r *DeleteKVNamespaceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteKVNamespaceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "NamespaceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteKVNamespaceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteKVNamespaceResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteKVNamespaceResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteKVNamespaceResponseParams `json:"Response"`
+}
+
+func (r *DeleteKVNamespaceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteKVNamespaceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteKVRecordRequestParams struct {
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+}
+
+type DeleteKVRecordRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+}
+
+func (r *DeleteKVRecordRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteKVRecordRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "NamespaceId")
+	delete(f, "Key")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteKVRecordRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteKVRecordResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteKVRecordResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteKVRecordResponseParams `json:"Response"`
+}
+
+func (r *DeleteKVRecordResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteKVRecordResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -3412,6 +3681,352 @@ func (r *DescribeEventSubscriptionsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeKVBindingsRequestParams struct {
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>精确筛选本站项目 ID，至少包含一个非空白字符</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeKVBindingsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>精确筛选本站项目 ID，至少包含一个非空白字符</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeKVBindingsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeKVBindingsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "NamespaceId")
+	delete(f, "ProjectId")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeKVBindingsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeKVBindingsResponseParams struct {
+	// <p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>本页的绑定列表；本页无结果时为空数组</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Bindings []*KVBindingItem `json:"Bindings,omitnil,omitempty" name:"Bindings"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeKVBindingsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeKVBindingsResponseParams `json:"Response"`
+}
+
+func (r *DescribeKVBindingsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeKVBindingsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeKVKeysRequestParams struct {
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>按键前缀过滤，不过滤时省略。提供时为 1–512 字节 UTF-8 文本，保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+	Prefix *string `json:"Prefix,omitnil,omitempty" name:"Prefix"`
+
+	// <p>不透明分页游标，1–4096 字节 UTF-8 文本，不允许未配对的 UTF-16 代理项。首页省略；后续页原样传入上页非空的 NextCursor，不要传空字符串</p>
+	Cursor *string `json:"Cursor,omitnil,omitempty" name:"Cursor"`
+
+	// <p>每页最多返回的键数；省略时为 20；范围 1–1000</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeKVKeysRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>按键前缀过滤，不过滤时省略。提供时为 1–512 字节 UTF-8 文本，保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+	Prefix *string `json:"Prefix,omitnil,omitempty" name:"Prefix"`
+
+	// <p>不透明分页游标，1–4096 字节 UTF-8 文本，不允许未配对的 UTF-16 代理项。首页省略；后续页原样传入上页非空的 NextCursor，不要传空字符串</p>
+	Cursor *string `json:"Cursor,omitnil,omitempty" name:"Cursor"`
+
+	// <p>每页最多返回的键数；省略时为 20；范围 1–1000</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeKVKeysRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeKVKeysRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "NamespaceId")
+	delete(f, "Prefix")
+	delete(f, "Cursor")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeKVKeysRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeKVKeysResponseParams struct {
+	// <p>匹配的键名列表，不含值；没有匹配项时为空数组</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Keys []*string `json:"Keys,omitnil,omitempty" name:"Keys"`
+
+	// <p>还有下一页时，作为下次请求的 Cursor 原样传入；末页为空字符串</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NextCursor *string `json:"NextCursor,omitnil,omitempty" name:"NextCursor"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeKVKeysResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeKVKeysResponseParams `json:"Response"`
+}
+
+func (r *DescribeKVKeysResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeKVKeysResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeKVNamespacesRequestParams struct {
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>按名称精确相等过滤，不支持 LIKE 模糊匹配。限 1–63 个 ASCII 字母、数字、下划线或短横线</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeKVNamespacesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>按名称精确相等过滤，不支持 LIKE 模糊匹配。限 1–63 个 ASCII 字母、数字、下划线或短横线</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeKVNamespacesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeKVNamespacesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "NamespaceId")
+	delete(f, "Name")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeKVNamespacesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeKVNamespacesResponseParams struct {
+	// <p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>本页的命名空间列表；本页无结果时为空数组</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Namespaces []*KVNamespaceItem `json:"Namespaces,omitnil,omitempty" name:"Namespaces"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeKVNamespacesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeKVNamespacesResponseParams `json:"Response"`
+}
+
+func (r *DescribeKVNamespacesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeKVNamespacesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeKVRecordRequestParams struct {
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+}
+
+type DescribeKVRecordRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+}
+
+func (r *DescribeKVRecordRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeKVRecordRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "NamespaceId")
+	delete(f, "Key")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeKVRecordRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeKVRecordResponseParams struct {
+	// <p>键存在时为 true；仅在已确认该键不存在时为 false</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Found *bool `json:"Found,omitnil,omitempty" name:"Found"`
+
+	// <p>键存在时为文本，空文本也算命中；仅在已确认缺键时为 null</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeKVRecordResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeKVRecordResponseParams `json:"Response"`
+}
+
+func (r *DescribeKVRecordResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeKVRecordResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeProjectDatabasesRequestParams struct {
 	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -4477,6 +5092,30 @@ type HstsConfig struct {
 	Preload *string `json:"Preload,omitnil,omitempty" name:"Preload"`
 }
 
+type KVBindingItem struct {
+	// <p>命名空间 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>项目 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>项目中绑定此命名空间的变量名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VarName *string `json:"VarName,omitnil,omitempty" name:"VarName"`
+}
+
+type KVNamespaceItem struct {
+	// <p>命名空间 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>命名空间名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
 type L7AnalysisDataItem struct {
 	// <p>各指标时序数据列表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -5318,6 +5957,81 @@ type ProjectFilter struct {
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
+// Predefined struct for user
+type PutKVRecordRequestParams struct {
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>非空 UTF-8 文本，1–1048576 字节（1 MiB）；不允许未配对的 UTF-16 代理项。直接提交文本，不做 Base64 编码</p>
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type PutKVRecordRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>非空 UTF-8 文本，1–1048576 字节（1 MiB）；不允许未配对的 UTF-16 代理项。直接提交文本，不做 Base64 编码</p>
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+func (r *PutKVRecordRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *PutKVRecordRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "NamespaceId")
+	delete(f, "Key")
+	delete(f, "Value")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "PutKVRecordRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type PutKVRecordResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type PutKVRecordResponse struct {
+	*tchttp.BaseResponse
+	Response *PutKVRecordResponseParams `json:"Response"`
+}
+
+func (r *PutKVRecordResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *PutKVRecordResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type Regions struct {
 	// <p>中国大陆地域</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -5689,6 +6403,74 @@ func (r *UnbindDatabaseResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *UnbindDatabaseResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UnbindKVNamespaceFromProjectRequestParams struct {
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+}
+
+type UnbindKVNamespaceFromProjectRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+}
+
+func (r *UnbindKVNamespaceFromProjectRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UnbindKVNamespaceFromProjectRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "NamespaceId")
+	delete(f, "ProjectId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UnbindKVNamespaceFromProjectRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UnbindKVNamespaceFromProjectResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type UnbindKVNamespaceFromProjectResponse struct {
+	*tchttp.BaseResponse
+	Response *UnbindKVNamespaceFromProjectResponseParams `json:"Response"`
+}
+
+func (r *UnbindKVNamespaceFromProjectResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UnbindKVNamespaceFromProjectResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

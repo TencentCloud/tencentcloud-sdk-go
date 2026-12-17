@@ -979,47 +979,45 @@ func (r *CreateCfsPGroupResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateCfsRuleRequestParams struct {
-	// 权限组 ID，可通过[DescribeCfsPGroups接口](https://cloud.tencent.com/document/api/582/38157)获取
+	// <p>权限组 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38157">DescribeCfsPGroups接口</a>获取</p>
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// 可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。
+	// <p>可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。</p>
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// 规则优先级，参数范围1-100。 其中 1 为最高，100为最低
+	// <p>规则优先级，参数范围1-100。 其中 1 为最高，100为最低</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 
-	// 读写权限, 值为 RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读
+	// <p>读写权限, 值为 RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读</p>
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// 用户权限，值为 all_squash、no_all_squash、root_squash、no_root_squash。默认值为root_squash
-	// all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-	// no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-	// root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-	// no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
+	// <p>用户权限，值为 all_squash、no_all_squash、root_squash、no_root_squash。默认值为root_squash<br>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
+
+	// <p>权限组规则备注说明。</p><p>入参限制：1-255个字符</p>
+	RuleDescription *string `json:"RuleDescription,omitnil,omitempty" name:"RuleDescription"`
 }
 
 type CreateCfsRuleRequest struct {
 	*tchttp.BaseRequest
 	
-	// 权限组 ID，可通过[DescribeCfsPGroups接口](https://cloud.tencent.com/document/api/582/38157)获取
+	// <p>权限组 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38157">DescribeCfsPGroups接口</a>获取</p>
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// 可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。
+	// <p>可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。</p>
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// 规则优先级，参数范围1-100。 其中 1 为最高，100为最低
+	// <p>规则优先级，参数范围1-100。 其中 1 为最高，100为最低</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 
-	// 读写权限, 值为 RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读
+	// <p>读写权限, 值为 RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读</p>
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// 用户权限，值为 all_squash、no_all_squash、root_squash、no_root_squash。默认值为root_squash
-	// all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-	// no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-	// root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-	// no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
+	// <p>用户权限，值为 all_squash、no_all_squash、root_squash、no_root_squash。默认值为root_squash<br>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
+
+	// <p>权限组规则备注说明。</p><p>入参限制：1-255个字符</p>
+	RuleDescription *string `json:"RuleDescription,omitnil,omitempty" name:"RuleDescription"`
 }
 
 func (r *CreateCfsRuleRequest) ToJsonString() string {
@@ -1039,6 +1037,7 @@ func (r *CreateCfsRuleRequest) FromJsonString(s string) error {
 	delete(f, "Priority")
 	delete(f, "RWPermission")
 	delete(f, "UserPermission")
+	delete(f, "RuleDescription")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCfsRuleRequest has unknown keys!", "")
 	}
@@ -1047,23 +1046,26 @@ func (r *CreateCfsRuleRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateCfsRuleResponseParams struct {
-	// 规则 ID
+	// <p>规则 ID</p>
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// 权限组 ID
+	// <p>权限组 ID</p>
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// 客户端 IP
+	// <p>客户端 IP</p>
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// 读写权限
+	// <p>读写权限</p>
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// 用户权限
+	// <p>用户权限</p>
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
 
-	// 优先级
+	// <p>优先级</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
+
+	// <p>权限组规则备注描述</p>
+	RuleDescription *string `json:"RuleDescription,omitnil,omitempty" name:"RuleDescription"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -4578,17 +4580,20 @@ type Filter struct {
 }
 
 type InputPermissionGroupRules struct {
-	// 允许访问的客户端IP
+	// <p>允许访问的客户端IP</p>
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// 读写权限, ro为只读，rw为读写
+	// <p>读写权限, ro为只读，rw为读写</p>
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// 用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。
+	// <p>用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。</p>
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
 
-	// 规则优先级，1-100。 其中 1 为最高，100为最低
+	// <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
 	Priority *uint64 `json:"Priority,omitnil,omitempty" name:"Priority"`
+
+	// <p>权限组规则备注</p><p>入参限制：1-255个字符</p>
+	RuleDescription *string `json:"RuleDescription,omitnil,omitempty" name:"RuleDescription"`
 }
 
 type LifecycleDataTaskInfo struct {
@@ -5390,23 +5395,23 @@ type PGroupInfo struct {
 }
 
 type PGroupRuleInfo struct {
-	// 规则ID
+	// <p>规则ID</p>
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// 允许访问的客户端IP
+	// <p>允许访问的客户端IP</p>
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// 读写权限, ro为只读，rw为读写
+	// <p>读写权限, ro为只读，rw为读写</p>
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-	// no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-	// root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-	// no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
+	// <p>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
 
-	// 规则优先级，1-100。 其中 1 为最高，100为最低
+	// <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
+
+	// <p>权限组规则备注描述</p><p>参数格式：1-255个字符</p>
+	RuleDescription *string `json:"RuleDescription,omitnil,omitempty" name:"RuleDescription"`
 }
 
 type PathInfo struct {
@@ -6477,53 +6482,51 @@ func (r *UpdateCfsPGroupResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCfsRuleRequestParams struct {
-	// 权限组 ID，可通过[DescribeCfsPGroups接口](https://cloud.tencent.com/document/api/582/38157)获取
+	// <p>权限组 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38157">DescribeCfsPGroups接口</a>获取</p>
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// 规则 ID，可通过[DescribeCfsRules](https://cloud.tencent.com/document/api/582/38156)接口获取
+	// <p>规则 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38156">DescribeCfsRules</a>接口获取</p>
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// 可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。
+	// <p>可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。</p>
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// 读写权限, 值为RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读
+	// <p>读写权限, 值为RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读</p>
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// 用户权限，值为all_squash、no_all_squash、root_squash、no_root_squash，默认值为root_squash
-	// all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-	// no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-	// root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-	// no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
+	// <p>用户权限，值为all_squash、no_all_squash、root_squash、no_root_squash，默认值为root_squash<br>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
 
-	// 规则优先级，参数范围1-100。 其中 1 为最高，100为最低，默认值为100
+	// <p>规则优先级，参数范围1-100。 其中 1 为最高，100为最低，默认值为100</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
+
+	// <p>权限组规则备注说明</p><p>入参限制：1-255个字符</p>
+	RuleDescription *string `json:"RuleDescription,omitnil,omitempty" name:"RuleDescription"`
 }
 
 type UpdateCfsRuleRequest struct {
 	*tchttp.BaseRequest
 	
-	// 权限组 ID，可通过[DescribeCfsPGroups接口](https://cloud.tencent.com/document/api/582/38157)获取
+	// <p>权限组 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38157">DescribeCfsPGroups接口</a>获取</p>
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// 规则 ID，可通过[DescribeCfsRules](https://cloud.tencent.com/document/api/582/38156)接口获取
+	// <p>规则 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38156">DescribeCfsRules</a>接口获取</p>
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// 可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。
+	// <p>可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。</p>
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// 读写权限, 值为RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读
+	// <p>读写权限, 值为RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读</p>
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// 用户权限，值为all_squash、no_all_squash、root_squash、no_root_squash，默认值为root_squash
-	// all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-	// no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-	// root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-	// no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
+	// <p>用户权限，值为all_squash、no_all_squash、root_squash、no_root_squash，默认值为root_squash<br>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
 
-	// 规则优先级，参数范围1-100。 其中 1 为最高，100为最低，默认值为100
+	// <p>规则优先级，参数范围1-100。 其中 1 为最高，100为最低，默认值为100</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
+
+	// <p>权限组规则备注说明</p><p>入参限制：1-255个字符</p>
+	RuleDescription *string `json:"RuleDescription,omitnil,omitempty" name:"RuleDescription"`
 }
 
 func (r *UpdateCfsRuleRequest) ToJsonString() string {
@@ -6544,6 +6547,7 @@ func (r *UpdateCfsRuleRequest) FromJsonString(s string) error {
 	delete(f, "RWPermission")
 	delete(f, "UserPermission")
 	delete(f, "Priority")
+	delete(f, "RuleDescription")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateCfsRuleRequest has unknown keys!", "")
 	}
@@ -6552,23 +6556,26 @@ func (r *UpdateCfsRuleRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCfsRuleResponseParams struct {
-	// 权限组 ID
+	// <p>权限组 ID</p>
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// 规则 ID
+	// <p>规则 ID</p>
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// 允许访问的客户端 IP 或者 IP 段
+	// <p>允许访问的客户端 IP 或者 IP 段</p>
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// 读写权限
+	// <p>读写权限</p>
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// 用户权限
+	// <p>用户权限</p>
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
 
-	// 优先级
+	// <p>优先级</p>
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
+
+	// <p>权限组规则备注描述</p>
+	RuleDescription *string `json:"RuleDescription,omitnil,omitempty" name:"RuleDescription"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
