@@ -60231,6 +60231,9 @@ type ImageAssociatedContainer struct {
 
 	// <p>集群唯一Id</p>
 	ClusterCaMd5 *string `json:"ClusterCaMd5,omitnil,omitempty" name:"ClusterCaMd5"`
+
+	// <p>容器资产状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Unknown： 未知</li></ul>
+	ContainerStatus *string `json:"ContainerStatus,omitnil,omitempty" name:"ContainerStatus"`
 }
 
 type ImageAssociatedHostAsset struct {

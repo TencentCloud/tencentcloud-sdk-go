@@ -2578,6 +2578,18 @@ type CreateAvatarEditingLiveRequestParams struct {
 
 	// <p>转推给cdn的url地址</p>
 	PublishCdnUrl *string `json:"PublishCdnUrl,omitnil,omitempty" name:"PublishCdnUrl"`
+
+	// <p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>编辑所需要的源图片</p>
+	ImageUrls []*string `json:"ImageUrls,omitnil,omitempty" name:"ImageUrls"`
+
+	// <p>想编辑的内容提示词</p>
+	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
+
+	// <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+	Enhance *string `json:"Enhance,omitnil,omitempty" name:"Enhance"`
 }
 
 type CreateAvatarEditingLiveRequest struct {
@@ -2594,6 +2606,18 @@ type CreateAvatarEditingLiveRequest struct {
 
 	// <p>转推给cdn的url地址</p>
 	PublishCdnUrl *string `json:"PublishCdnUrl,omitnil,omitempty" name:"PublishCdnUrl"`
+
+	// <p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>编辑所需要的源图片</p>
+	ImageUrls []*string `json:"ImageUrls,omitnil,omitempty" name:"ImageUrls"`
+
+	// <p>想编辑的内容提示词</p>
+	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
+
+	// <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+	Enhance *string `json:"Enhance,omitnil,omitempty" name:"Enhance"`
 }
 
 func (r *CreateAvatarEditingLiveRequest) ToJsonString() string {
@@ -2612,6 +2636,10 @@ func (r *CreateAvatarEditingLiveRequest) FromJsonString(s string) error {
 	delete(f, "ImageUrl")
 	delete(f, "EditingType")
 	delete(f, "PublishCdnUrl")
+	delete(f, "Model")
+	delete(f, "ImageUrls")
+	delete(f, "Prompt")
+	delete(f, "Enhance")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAvatarEditingLiveRequest has unknown keys!", "")
 	}
@@ -2660,13 +2688,16 @@ type CreateAvatarRealtimeSessionRequestParams struct {
 	// <p>各种编辑场景的参考图</p>
 	ImageUrl *string `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
 
-	// <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>
+	// <p>实时会话模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p><p>只V-avatar-s2支持</p>
 	ActionEnabled *bool `json:"ActionEnabled,omitnil,omitempty" name:"ActionEnabled"`
 
-	// <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>
+	// <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p><p>只V-avatar-s2模型支持</p>
 	ActionLibraryId *string `json:"ActionLibraryId,omitnil,omitempty" name:"ActionLibraryId"`
 
-	// <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>
+	// <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p><p>只V-avatar-s2模型支持</p>
 	Moderation *string `json:"Moderation,omitnil,omitempty" name:"Moderation"`
 
 	// <p>待机动作</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul>
@@ -2674,6 +2705,9 @@ type CreateAvatarRealtimeSessionRequestParams struct {
 
 	// <p>转推目标地址：把数字人画面推到客户自己直播账号的推流地址，只支持 rtmp</p>
 	PublishCdnUrl *string `json:"PublishCdnUrl,omitnil,omitempty" name:"PublishCdnUrl"`
+
+	// <p>实时会话数字人人设</p><p>只有V-avatar-s3模型支持</p>
+	Persona *string `json:"Persona,omitnil,omitempty" name:"Persona"`
 }
 
 type CreateAvatarRealtimeSessionRequest struct {
@@ -2685,13 +2719,16 @@ type CreateAvatarRealtimeSessionRequest struct {
 	// <p>各种编辑场景的参考图</p>
 	ImageUrl *string `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
 
-	// <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>
+	// <p>实时会话模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p><p>只V-avatar-s2支持</p>
 	ActionEnabled *bool `json:"ActionEnabled,omitnil,omitempty" name:"ActionEnabled"`
 
-	// <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>
+	// <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p><p>只V-avatar-s2模型支持</p>
 	ActionLibraryId *string `json:"ActionLibraryId,omitnil,omitempty" name:"ActionLibraryId"`
 
-	// <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>
+	// <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p><p>只V-avatar-s2模型支持</p>
 	Moderation *string `json:"Moderation,omitnil,omitempty" name:"Moderation"`
 
 	// <p>待机动作</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul>
@@ -2699,6 +2736,9 @@ type CreateAvatarRealtimeSessionRequest struct {
 
 	// <p>转推目标地址：把数字人画面推到客户自己直播账号的推流地址，只支持 rtmp</p>
 	PublishCdnUrl *string `json:"PublishCdnUrl,omitnil,omitempty" name:"PublishCdnUrl"`
+
+	// <p>实时会话数字人人设</p><p>只有V-avatar-s3模型支持</p>
+	Persona *string `json:"Persona,omitnil,omitempty" name:"Persona"`
 }
 
 func (r *CreateAvatarRealtimeSessionRequest) ToJsonString() string {
@@ -2715,11 +2755,13 @@ func (r *CreateAvatarRealtimeSessionRequest) FromJsonString(s string) error {
 	}
 	delete(f, "ChannelId")
 	delete(f, "ImageUrl")
+	delete(f, "Model")
 	delete(f, "ActionEnabled")
 	delete(f, "ActionLibraryId")
 	delete(f, "Moderation")
 	delete(f, "IdleMotionEnabled")
 	delete(f, "PublishCdnUrl")
+	delete(f, "Persona")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAvatarRealtimeSessionRequest has unknown keys!", "")
 	}
@@ -26177,6 +26219,18 @@ type SwitchAvatarEditingSceneRequestParams struct {
 
 	// <p>各种编辑场景的参考图</p>
 	ImageUrl *string `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
+
+	// <p>该接口支持的模型</p><p>枚举值：</p><ul><li>V-avatar-s3： avatar-s3</li><li>V-avatar-s2： avatar-s2</li></ul><p>默认值：V-avatar-s2</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>想编辑的内容提示词</p>
+	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
+
+	// <p>编辑所需要的源图片</p>
+	ImageUrls []*string `json:"ImageUrls,omitnil,omitempty" name:"ImageUrls"`
+
+	// <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+	Enhance *string `json:"Enhance,omitnil,omitempty" name:"Enhance"`
 }
 
 type SwitchAvatarEditingSceneRequest struct {
@@ -26190,6 +26244,18 @@ type SwitchAvatarEditingSceneRequest struct {
 
 	// <p>各种编辑场景的参考图</p>
 	ImageUrl *string `json:"ImageUrl,omitnil,omitempty" name:"ImageUrl"`
+
+	// <p>该接口支持的模型</p><p>枚举值：</p><ul><li>V-avatar-s3： avatar-s3</li><li>V-avatar-s2： avatar-s2</li></ul><p>默认值：V-avatar-s2</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>想编辑的内容提示词</p>
+	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
+
+	// <p>编辑所需要的源图片</p>
+	ImageUrls []*string `json:"ImageUrls,omitnil,omitempty" name:"ImageUrls"`
+
+	// <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+	Enhance *string `json:"Enhance,omitnil,omitempty" name:"Enhance"`
 }
 
 func (r *SwitchAvatarEditingSceneRequest) ToJsonString() string {
@@ -26207,6 +26273,10 @@ func (r *SwitchAvatarEditingSceneRequest) FromJsonString(s string) error {
 	delete(f, "ChannelId")
 	delete(f, "EditingType")
 	delete(f, "ImageUrl")
+	delete(f, "Model")
+	delete(f, "Prompt")
+	delete(f, "ImageUrls")
+	delete(f, "Enhance")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SwitchAvatarEditingSceneRequest has unknown keys!", "")
 	}
@@ -26220,6 +26290,12 @@ type SwitchAvatarEditingSceneResponseParams struct {
 
 	// <p>实时编辑会话ID</p>
 	LiveId *string `json:"LiveId,omitnil,omitempty" name:"LiveId"`
+
+	// <p>本次切换编辑场景的ID</p><p>用于查询编辑结果</p>
+	SwitchId *string `json:"SwitchId,omitnil,omitempty" name:"SwitchId"`
+
+	// <p>编辑状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`

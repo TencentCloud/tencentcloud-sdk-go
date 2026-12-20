@@ -2505,6 +2505,77 @@ type CreateSchemaRsp struct {
 	Schema *Schema `json:"Schema,omitnil,omitempty" name:"Schema"`
 }
 
+// Predefined struct for user
+type CreateSemanticModelRequestParams struct {
+	// <p>YAML</p>
+	YamlContent *string `json:"YamlContent,omitnil,omitempty" name:"YamlContent"`
+
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>异步开关,缺省false保持同步;true时始终返回TaskId+TaskStatus=RUNNING</p>
+	Async *bool `json:"Async,omitnil,omitempty" name:"Async"`
+}
+
+type CreateSemanticModelRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>YAML</p>
+	YamlContent *string `json:"YamlContent,omitnil,omitempty" name:"YamlContent"`
+
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>异步开关,缺省false保持同步;true时始终返回TaskId+TaskStatus=RUNNING</p>
+	Async *bool `json:"Async,omitnil,omitempty" name:"Async"`
+}
+
+func (r *CreateSemanticModelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateSemanticModelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "YamlContent")
+	delete(f, "WorkspaceId")
+	delete(f, "Async")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateSemanticModelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateSemanticModelResponseParams struct {
+	// <p>返回结果</p>
+	Data *YamlOpRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateSemanticModelResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateSemanticModelResponseParams `json:"Response"`
+}
+
+func (r *CreateSemanticModelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateSemanticModelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type CreateTagInfo struct {
 	// <p>标签名称（必填，最大长度255）</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
@@ -16611,6 +16682,84 @@ type UpdateSchemaRsp struct {
 type UpdateSecurityTypes struct {
 	// 安全规范列表（覆盖更新；空数组 = 显式清空）；取值范围：PII / GDPR / HIPAA / PCI-DSS / CCPA / PDPA
 	SecurityTypes []*string `json:"SecurityTypes,omitnil,omitempty" name:"SecurityTypes"`
+}
+
+// Predefined struct for user
+type UpdateSemanticModelRequestParams struct {
+	// <p>YAML</p>
+	YamlContent *string `json:"YamlContent,omitnil,omitempty" name:"YamlContent"`
+
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>异步开关,缺省false保持同步</p>
+	Async *bool `json:"Async,omitnil,omitempty" name:"Async"`
+
+	// <p>强制下线开关,缺省false保持存量校验;Async+Force可组合</p>
+	Force *bool `json:"Force,omitnil,omitempty" name:"Force"`
+}
+
+type UpdateSemanticModelRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>YAML</p>
+	YamlContent *string `json:"YamlContent,omitnil,omitempty" name:"YamlContent"`
+
+	// <p>工作空间ID</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>异步开关,缺省false保持同步</p>
+	Async *bool `json:"Async,omitnil,omitempty" name:"Async"`
+
+	// <p>强制下线开关,缺省false保持存量校验;Async+Force可组合</p>
+	Force *bool `json:"Force,omitnil,omitempty" name:"Force"`
+}
+
+func (r *UpdateSemanticModelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateSemanticModelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "YamlContent")
+	delete(f, "WorkspaceId")
+	delete(f, "Async")
+	delete(f, "Force")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateSemanticModelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UpdateSemanticModelResponseParams struct {
+	// <p>返回结果</p>
+	Data *YamlOpRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type UpdateSemanticModelResponse struct {
+	*tchttp.BaseResponse
+	Response *UpdateSemanticModelResponseParams `json:"Response"`
+}
+
+func (r *UpdateSemanticModelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateSemanticModelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user

@@ -97,40 +97,37 @@ type AcListsData struct {
 }
 
 type AccessInstanceInfo struct {
-	// 实例ID
-	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
-
-	// 实例类型VPC or DIRECTCONNECT等类型
-	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
-
-	// 实例所在地域
-	InstanceRegion *string `json:"InstanceRegion,omitnil,omitempty" name:"InstanceRegion"`
+	// 接入防火墙的网段列表
+	AccessCidrList []*string `json:"AccessCidrList,omitnil,omitempty" name:"AccessCidrList"`
 
 	// 接入防火墙的网段模式：0-不接入，1-接入实例关联的所有网段，2-接入用户自定义的网段
 	AccessCidrMode *int64 `json:"AccessCidrMode,omitnil,omitempty" name:"AccessCidrMode"`
 
-	// 接入防火墙的网段列表
-	AccessCidrList []*string `json:"AccessCidrList,omitnil,omitempty" name:"AccessCidrList"`
+	// 实例ID
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// 实例所在地域
+	InstanceRegion *string `json:"InstanceRegion,omitnil,omitempty" name:"InstanceRegion"`
+
+	// 实例类型VPC or DIRECTCONNECT等类型
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 }
 
 type AclRegInfo struct {
-	// 地域KEY
-	RegionCode *string `json:"RegionCode,omitnil,omitempty" name:"RegionCode"`
-
-	// 地域名称
-	RegionName *string `json:"RegionName,omitnil,omitempty" name:"RegionName"`
-
-	// 上级地域信息
-	Parent *string `json:"Parent,omitnil,omitempty" name:"Parent"`
-
-	// 中文拼音首字母
-	ZhKey *string `json:"ZhKey,omitnil,omitempty" name:"ZhKey"`
+	// 是否为地区
+	Area *int64 `json:"Area,omitnil,omitempty" name:"Area"`
 
 	// 英文首字母
 	EnKey *string `json:"EnKey,omitnil,omitempty" name:"EnKey"`
 
-	// 是否为地区
-	Area *int64 `json:"Area,omitnil,omitempty" name:"Area"`
+	// 是否支持旁路
+	ForBypass *int64 `json:"ForBypass,omitnil,omitempty" name:"ForBypass"`
+
+	// 是否支持NAT
+	ForNat *int64 `json:"ForNat,omitnil,omitempty" name:"ForNat"`
+
+	// 是否支持串行
+	ForSerial *int64 `json:"ForSerial,omitnil,omitempty" name:"ForSerial"`
 
 	// 是否为省份、城市
 	IsCity *int64 `json:"IsCity,omitnil,omitempty" name:"IsCity"`
@@ -138,14 +135,17 @@ type AclRegInfo struct {
 	// 序号
 	Num *int64 `json:"Num,omitnil,omitempty" name:"Num"`
 
-	// 是否支持旁路
-	ForBypass *int64 `json:"ForBypass,omitnil,omitempty" name:"ForBypass"`
+	// 上级地域信息
+	Parent *string `json:"Parent,omitnil,omitempty" name:"Parent"`
 
-	// 是否支持串行
-	ForSerial *int64 `json:"ForSerial,omitnil,omitempty" name:"ForSerial"`
+	// 地域KEY
+	RegionCode *string `json:"RegionCode,omitnil,omitempty" name:"RegionCode"`
 
-	// 是否支持NAT
-	ForNat *int64 `json:"ForNat,omitnil,omitempty" name:"ForNat"`
+	// 地域名称
+	RegionName *string `json:"RegionName,omitnil,omitempty" name:"RegionName"`
+
+	// 中文拼音首字母
+	ZhKey *string `json:"ZhKey,omitnil,omitempty" name:"ZhKey"`
 }
 
 // Predefined struct for user
@@ -560,29 +560,20 @@ type BetaInfoByACL struct {
 }
 
 type BlockIgnoreRule struct {
-	// 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
-	RuleType *int64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
+	// 规则类型：1封禁，2放通
+	Action *int64 `json:"Action,omitnil,omitempty" name:"Action"`
 
-	// 规则ip或白名单内容
-	Ioc *string `json:"Ioc,omitnil,omitempty" name:"Ioc"`
+	// 地理位置
+	Address *string `json:"Address,omitnil,omitempty" name:"Address"`
 
-	// 资产实例名称、自定义策略名称等
-	IocName *string `json:"IocName,omitnil,omitempty" name:"IocName"`
+	// 备注
+	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 白名单信息
-	IocInfo *string `json:"IocInfo,omitnil,omitempty" name:"IocInfo"`
+	// 国家
+	Country *string `json:"Country,omitnil,omitempty" name:"Country"`
 
-	// 域名
-	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
-
-	// IP
-	IP *string `json:"IP,omitnil,omitempty" name:"IP"`
-
-	// 危险等级
-	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
-
-	// 来源事件名称
-	EventName *string `json:"EventName,omitnil,omitempty" name:"EventName"`
+	// 自定义规则细节
+	CustomRule *CustomWhiteRule `json:"CustomRule,omitnil,omitempty" name:"CustomRule"`
 
 	// 方向：1入站，0出站
 	Direction *int64 `json:"Direction,omitnil,omitempty" name:"Direction"`
@@ -590,59 +581,59 @@ type BlockIgnoreRule struct {
 	// 所有方向聚合成字符串
 	DirectionList *string `json:"DirectionList,omitnil,omitempty" name:"DirectionList"`
 
-	// 协议
-	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
-
-	// 地理位置
-	Address *string `json:"Address,omitnil,omitempty" name:"Address"`
-
-	// 规则类型：1封禁，2放通
-	Action *int64 `json:"Action,omitnil,omitempty" name:"Action"`
-
-	// 规则生效开始时间
-	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+	// 域名
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
 	// 规则生效结束时间
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
+	// 来源事件名称
+	EventName *string `json:"EventName,omitnil,omitempty" name:"EventName"`
+
+	// 1 border 2 nat 4 vpc 8 border-serial
+	FwType *int64 `json:"FwType,omitnil,omitempty" name:"FwType"`
+
+	// IP
+	IP *string `json:"IP,omitnil,omitempty" name:"IP"`
+
 	// 忽略原因
 	IgnoreReason *string `json:"IgnoreReason,omitnil,omitempty" name:"IgnoreReason"`
 
-	// 安全事件来源
-	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+	// 规则ip或白名单内容
+	Ioc *string `json:"Ioc,omitnil,omitempty" name:"Ioc"`
 
-	// 规则id
-	UniqueId *string `json:"UniqueId,omitnil,omitempty" name:"UniqueId"`
+	// 白名单信息
+	IocInfo *string `json:"IocInfo,omitnil,omitempty" name:"IocInfo"`
 
-	// 规则命中次数
-	MatchTimes *int64 `json:"MatchTimes,omitnil,omitempty" name:"MatchTimes"`
-
-	// 国家
-	Country *string `json:"Country,omitnil,omitempty" name:"Country"`
-
-	// 备注
-	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
+	// 资产实例名称、自定义策略名称等
+	IocName *string `json:"IocName,omitnil,omitempty" name:"IocName"`
 
 	// 上次命中时间
 	LastHitTime *string `json:"LastHitTime,omitnil,omitempty" name:"LastHitTime"`
 
-	// 自定义规则细节
-	CustomRule *CustomWhiteRule `json:"CustomRule,omitnil,omitempty" name:"CustomRule"`
+	// 危险等级
+	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
 
-	// 1 border 2 nat 4 vpc 8 border-serial
-	FwType *int64 `json:"FwType,omitnil,omitempty" name:"FwType"`
+	// 规则命中次数
+	MatchTimes *int64 `json:"MatchTimes,omitnil,omitempty" name:"MatchTimes"`
+
+	// 协议
+	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
+
+	// 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+	RuleType *int64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
+
+	// 安全事件来源
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// 规则生效开始时间
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// 规则id
+	UniqueId *string `json:"UniqueId,omitnil,omitempty" name:"UniqueId"`
 }
 
 type BlockInfo struct {
-	// 源IP
-	SrcIP *string `json:"SrcIP,omitnil,omitempty" name:"SrcIP"`
-
-	// 目的ip
-	DstIP *string `json:"DstIP,omitnil,omitempty" name:"DstIP"`
-
-	// 端口
-	DstPort *string `json:"DstPort,omitnil,omitempty" name:"DstPort"`
-
 	// appid信息
 	AppID *string `json:"AppID,omitnil,omitempty" name:"AppID"`
 
@@ -652,47 +643,30 @@ type BlockInfo struct {
 	// 资产名称
 	AssetName *string `json:"AssetName,omitnil,omitempty" name:"AssetName"`
 
-	// 地域
-	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
-
-	// 最晚时间
-	MaxDate *string `json:"MaxDate,omitnil,omitempty" name:"MaxDate"`
-
-	// 最近时间
-	MinDate *string `json:"MinDate,omitnil,omitempty" name:"MinDate"`
-
-	// 方向  1入站 0出战
-	Direction *int64 `json:"Direction,omitnil,omitempty" name:"Direction"`
-
-	// 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
-	BlockSource *int64 `json:"BlockSource,omitnil,omitempty" name:"BlockSource"`
-
-	// 国加
-	Country *string `json:"Country,omitnil,omitempty" name:"Country"`
-
-	// 次数
-	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
-
 	// 拦截频率
 	AvgCount *float64 `json:"AvgCount,omitnil,omitempty" name:"AvgCount"`
-
-	// 置顶位
-	IsTop *int64 `json:"IsTop,omitnil,omitempty" name:"IsTop"`
-
-	// 记录唯一标识
-	UniqueId *string `json:"UniqueId,omitnil,omitempty" name:"UniqueId"`
-
-	// 1是 0不是
-	ByPass *int64 `json:"ByPass,omitnil,omitempty" name:"ByPass"`
 
 	// 1是 0不是
 	Block *int64 `json:"Block,omitnil,omitempty" name:"Block"`
 
-	// 1是 0不是
-	Ignore *int64 `json:"Ignore,omitnil,omitempty" name:"Ignore"`
+	// 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
+	BlockSource *int64 `json:"BlockSource,omitnil,omitempty" name:"BlockSource"`
 
-	// WhiteTag信息
-	WhiteTag *string `json:"WhiteTag,omitnil,omitempty" name:"WhiteTag"`
+	// 1是 0不是
+	ByPass *int64 `json:"ByPass,omitnil,omitempty" name:"ByPass"`
+
+	// 次数
+	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
+
+	// 国家
+	Country *string `json:"Country,omitnil,omitempty" name:"Country"`
+
+	// 方向 1入站 0出站
+	Direction *int64 `json:"Direction,omitnil,omitempty" name:"Direction"`
+
+	// 域名
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
 	// vpc间防火墙日志，目的资产id
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -702,13 +676,11 @@ type BlockInfo struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	DstAssetName *string `json:"DstAssetName,omitnil,omitempty" name:"DstAssetName"`
 
-	// vpc间防火墙日志，源VPC id
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	SrcVpc *string `json:"SrcVpc,omitnil,omitempty" name:"SrcVpc"`
+	// 目的ip
+	DstIP *string `json:"DstIP,omitnil,omitempty" name:"DstIP"`
 
-	// vpc间防火墙日志，源VPC名称
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	SrcVpcName *string `json:"SrcVpcName,omitnil,omitempty" name:"SrcVpcName"`
+	// 端口
+	DstPort *string `json:"DstPort,omitnil,omitempty" name:"DstPort"`
 
 	// vpc间防火墙日志，目的VPC id
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -726,20 +698,48 @@ type BlockInfo struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EdgeName *string `json:"EdgeName,omitnil,omitempty" name:"EdgeName"`
 
-	// 日志来源 move：vpc间防火墙
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	LogSource *string `json:"LogSource,omitnil,omitempty" name:"LogSource"`
+	// 是否加入隔离列表，1是 0不是
+	Hide *int64 `json:"Hide,omitnil,omitempty" name:"Hide"`
+
+	// 1是 0不是
+	Ignore *int64 `json:"Ignore,omitnil,omitempty" name:"Ignore"`
+
+	// 置顶位
+	IsTop *int64 `json:"IsTop,omitnil,omitempty" name:"IsTop"`
 
 	// 是否加入隔离列表，1是 0不是
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Isolate *int64 `json:"Isolate,omitnil,omitempty" name:"Isolate"`
 
-	// 是否加入隔离列表，1是 0不是
-	Hide *int64 `json:"Hide,omitnil,omitempty" name:"Hide"`
-
-	// 域名
+	// 日志来源 move：vpc间防火墙
 	// 注意：此字段可能返回 null，表示取不到有效值。
-	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+	LogSource *string `json:"LogSource,omitnil,omitempty" name:"LogSource"`
+
+	// 最晚时间
+	MaxDate *string `json:"MaxDate,omitnil,omitempty" name:"MaxDate"`
+
+	// 最近时间
+	MinDate *string `json:"MinDate,omitnil,omitempty" name:"MinDate"`
+
+	// 源IP
+	SrcIP *string `json:"SrcIP,omitnil,omitempty" name:"SrcIP"`
+
+	// vpc间防火墙日志，源VPC id
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SrcVpc *string `json:"SrcVpc,omitnil,omitempty" name:"SrcVpc"`
+
+	// vpc间防火墙日志，源VPC名称
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SrcVpcName *string `json:"SrcVpcName,omitnil,omitempty" name:"SrcVpcName"`
+
+	// 记录唯一标识
+	UniqueId *string `json:"UniqueId,omitnil,omitempty" name:"UniqueId"`
+
+	// WhiteTag信息
+	WhiteTag *string `json:"WhiteTag,omitnil,omitempty" name:"WhiteTag"`
+
+	// 地域
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 }
 
 type CcnAssociatedInstance struct {
@@ -790,23 +790,23 @@ type CfwInsStatus struct {
 	// <p>防火墙实例id</p>
 	CfwInsId *string `json:"CfwInsId,omitnil,omitempty" name:"CfwInsId"`
 
+	// <p>实例名称</p>
+	CfwInsName *string `json:"CfwInsName,omitnil,omitempty" name:"CfwInsName"`
+
+	// <p>事件时间</p>
+	EventTime *string `json:"EventTime,omitnil,omitempty" name:"EventTime"`
+
 	// <p>防火墙类型，nat：nat防火墙；ew：vpc间防火墙</p>
 	FwType *string `json:"FwType,omitnil,omitempty" name:"FwType"`
+
+	// <p>恢复时间</p>
+	RecoverTime *string `json:"RecoverTime,omitnil,omitempty" name:"RecoverTime"`
 
 	// <p>实例所属地域</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
 	// <p>实例运行状态，Running：正常运行；BypassAutoFix：bypass修复；Updating：升级中；Expand：扩容中；BypassManual：手动触发bypass中；BypassAuto：自动触发bypass中；BypassTcDrop：丢包触发bypass中</p><p>枚举值：</p><ul><li>Running： 正常运行</li><li>BypassAutoFix： 自动bypass已修复</li><li>Updating： 实例升级中</li><li>Expand： 实例扩容中</li><li>BypassManual： 手动触发bypass中</li><li>BypassAuto： 自动触发bypass中</li><li>BypassTcDrop： 丢包触发bypass中</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
-
-	// <p>事件时间</p>
-	EventTime *string `json:"EventTime,omitnil,omitempty" name:"EventTime"`
-
-	// <p>恢复时间</p>
-	RecoverTime *string `json:"RecoverTime,omitnil,omitempty" name:"RecoverTime"`
-
-	// <p>实例名称</p>
-	CfwInsName *string `json:"CfwInsName,omitnil,omitempty" name:"CfwInsName"`
 
 	// <p>Normal: 正常模式<br>OnlyRoute: 透明模式</p>
 	TrafficMode *string `json:"TrafficMode,omitnil,omitempty" name:"TrafficMode"`
@@ -976,21 +976,21 @@ func (r *CheckClusterVpcFwPreAccessResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CloseClusterNatFwSwitchRequestParams struct {
+	// <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
+
 	// <p>NAT防火墙实例ID</p>
 	NatInsId *string `json:"NatInsId,omitnil,omitempty" name:"NatInsId"`
-
-	// <p>云联网实例ID</p>
-	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 }
 
 type CloseClusterNatFwSwitchRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
+
 	// <p>NAT防火墙实例ID</p>
 	NatInsId *string `json:"NatInsId,omitnil,omitempty" name:"NatInsId"`
-
-	// <p>云联网实例ID</p>
-	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 }
 
 func (r *CloseClusterNatFwSwitchRequest) ToJsonString() string {
@@ -1005,8 +1005,8 @@ func (r *CloseClusterNatFwSwitchRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "NatInsId")
 	delete(f, "CcnId")
+	delete(f, "NatInsId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CloseClusterNatFwSwitchRequest has unknown keys!", "")
 	}
@@ -2249,63 +2249,63 @@ func (r *CreateNatFwDnatRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateNatFwInstanceRequestParams struct {
-	// <p>防火墙实例名称</p>
-	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
-
-	// <p>带宽</p>
-	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
-
 	// <p>模式 1：接入模式；0：新增模式</p>
 	Mode *int64 `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
-	NewModeItems *NewModeItems `json:"NewModeItems,omitnil,omitempty" name:"NewModeItems"`
+	// <p>防火墙实例名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
-	NatGwList []*string `json:"NatGwList,omitnil,omitempty" name:"NatGwList"`
-
-	// <p>主可用区，为空则选择默认可用区</p>
-	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
-
-	// <p>备可用区，为空则选择默认可用区</p>
-	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
+	// <p>带宽，单位：Mbps</p>
+	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
 	// <p>异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备</p>
 	CrossAZone *int64 `json:"CrossAZone,omitnil,omitempty" name:"CrossAZone"`
 
 	// <p>指定防火墙使用网段信息</p>
 	FwCidrInfo *FwCidrInfo `json:"FwCidrInfo,omitnil,omitempty" name:"FwCidrInfo"`
+
+	// <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+	NatGwList []*string `json:"NatGwList,omitnil,omitempty" name:"NatGwList"`
+
+	// <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+	NewModeItems *NewModeItems `json:"NewModeItems,omitnil,omitempty" name:"NewModeItems"`
+
+	// <p>主可用区，为空则选择默认可用区</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>备可用区，为空则选择默认可用区</p>
+	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
 }
 
 type CreateNatFwInstanceRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>防火墙实例名称</p>
-	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
-
-	// <p>带宽</p>
-	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
-
 	// <p>模式 1：接入模式；0：新增模式</p>
 	Mode *int64 `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
-	NewModeItems *NewModeItems `json:"NewModeItems,omitnil,omitempty" name:"NewModeItems"`
+	// <p>防火墙实例名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
-	NatGwList []*string `json:"NatGwList,omitnil,omitempty" name:"NatGwList"`
-
-	// <p>主可用区，为空则选择默认可用区</p>
-	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
-
-	// <p>备可用区，为空则选择默认可用区</p>
-	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
+	// <p>带宽，单位：Mbps</p>
+	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
 	// <p>异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备</p>
 	CrossAZone *int64 `json:"CrossAZone,omitnil,omitempty" name:"CrossAZone"`
 
 	// <p>指定防火墙使用网段信息</p>
 	FwCidrInfo *FwCidrInfo `json:"FwCidrInfo,omitnil,omitempty" name:"FwCidrInfo"`
+
+	// <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+	NatGwList []*string `json:"NatGwList,omitnil,omitempty" name:"NatGwList"`
+
+	// <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+	NewModeItems *NewModeItems `json:"NewModeItems,omitnil,omitempty" name:"NewModeItems"`
+
+	// <p>主可用区，为空则选择默认可用区</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>备可用区，为空则选择默认可用区</p>
+	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
 }
 
 func (r *CreateNatFwInstanceRequest) ToJsonString() string {
@@ -2320,15 +2320,15 @@ func (r *CreateNatFwInstanceRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
+	delete(f, "Mode")
 	delete(f, "Name")
 	delete(f, "Width")
-	delete(f, "Mode")
-	delete(f, "NewModeItems")
-	delete(f, "NatGwList")
-	delete(f, "Zone")
-	delete(f, "ZoneBak")
 	delete(f, "CrossAZone")
 	delete(f, "FwCidrInfo")
+	delete(f, "NatGwList")
+	delete(f, "NewModeItems")
+	delete(f, "Zone")
+	delete(f, "ZoneBak")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateNatFwInstanceRequest has unknown keys!", "")
 	}
@@ -2362,75 +2362,75 @@ func (r *CreateNatFwInstanceResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateNatFwInstanceWithDomainRequestParams struct {
-	// <p>防火墙实例名称</p>
-	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
-
-	// <p>带宽</p>
-	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
-
 	// <p>模式 1：接入模式；0：新增模式</p>
 	Mode *int64 `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
-	NewModeItems *NewModeItems `json:"NewModeItems,omitnil,omitempty" name:"NewModeItems"`
+	// <p>防火墙实例名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
-	NatGwList []*string `json:"NatGwList,omitnil,omitempty" name:"NatGwList"`
-
-	// <p>主可用区，为空则选择默认可用区</p>
-	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
-
-	// <p>备可用区，为空则选择默认可用区</p>
-	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
+	// <p>带宽，单位：Mbps</p>
+	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
 	// <p>异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备</p>
 	CrossAZone *int64 `json:"CrossAZone,omitnil,omitempty" name:"CrossAZone"`
-
-	// <p>0不创建域名,1创建域名</p>
-	IsCreateDomain *int64 `json:"IsCreateDomain,omitnil,omitempty" name:"IsCreateDomain"`
 
 	// <p>如果要创建域名则必填</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
 	// <p>指定防火墙使用网段信息</p>
 	FwCidrInfo *FwCidrInfo `json:"FwCidrInfo,omitnil,omitempty" name:"FwCidrInfo"`
+
+	// <p>0不创建域名,1创建域名</p>
+	IsCreateDomain *int64 `json:"IsCreateDomain,omitnil,omitempty" name:"IsCreateDomain"`
+
+	// <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+	NatGwList []*string `json:"NatGwList,omitnil,omitempty" name:"NatGwList"`
+
+	// <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+	NewModeItems *NewModeItems `json:"NewModeItems,omitnil,omitempty" name:"NewModeItems"`
+
+	// <p>主可用区，为空则选择默认可用区</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>备可用区，为空则选择默认可用区</p>
+	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
 }
 
 type CreateNatFwInstanceWithDomainRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>防火墙实例名称</p>
-	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
-
-	// <p>带宽</p>
-	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
-
 	// <p>模式 1：接入模式；0：新增模式</p>
 	Mode *int64 `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
-	NewModeItems *NewModeItems `json:"NewModeItems,omitnil,omitempty" name:"NewModeItems"`
+	// <p>防火墙实例名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
-	NatGwList []*string `json:"NatGwList,omitnil,omitempty" name:"NatGwList"`
-
-	// <p>主可用区，为空则选择默认可用区</p>
-	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
-
-	// <p>备可用区，为空则选择默认可用区</p>
-	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
+	// <p>带宽，单位：Mbps</p>
+	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
 	// <p>异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备</p>
 	CrossAZone *int64 `json:"CrossAZone,omitnil,omitempty" name:"CrossAZone"`
-
-	// <p>0不创建域名,1创建域名</p>
-	IsCreateDomain *int64 `json:"IsCreateDomain,omitnil,omitempty" name:"IsCreateDomain"`
 
 	// <p>如果要创建域名则必填</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
 	// <p>指定防火墙使用网段信息</p>
 	FwCidrInfo *FwCidrInfo `json:"FwCidrInfo,omitnil,omitempty" name:"FwCidrInfo"`
+
+	// <p>0不创建域名,1创建域名</p>
+	IsCreateDomain *int64 `json:"IsCreateDomain,omitnil,omitempty" name:"IsCreateDomain"`
+
+	// <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+	NatGwList []*string `json:"NatGwList,omitnil,omitempty" name:"NatGwList"`
+
+	// <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+	NewModeItems *NewModeItems `json:"NewModeItems,omitnil,omitempty" name:"NewModeItems"`
+
+	// <p>主可用区，为空则选择默认可用区</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>备可用区，为空则选择默认可用区</p>
+	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
 }
 
 func (r *CreateNatFwInstanceWithDomainRequest) ToJsonString() string {
@@ -2445,17 +2445,17 @@ func (r *CreateNatFwInstanceWithDomainRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
+	delete(f, "Mode")
 	delete(f, "Name")
 	delete(f, "Width")
-	delete(f, "Mode")
-	delete(f, "NewModeItems")
-	delete(f, "NatGwList")
-	delete(f, "Zone")
-	delete(f, "ZoneBak")
 	delete(f, "CrossAZone")
-	delete(f, "IsCreateDomain")
 	delete(f, "Domain")
 	delete(f, "FwCidrInfo")
+	delete(f, "IsCreateDomain")
+	delete(f, "NatGwList")
+	delete(f, "NewModeItems")
+	delete(f, "Zone")
+	delete(f, "ZoneBak")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateNatFwInstanceWithDomainRequest has unknown keys!", "")
 	}
@@ -2524,7 +2524,7 @@ type CreateNatRuleItem struct {
 	// <p>覆盖导入规则标识。仅 From=batch_import_cover 接受正整数值；其它新增方式和修改请求忽略该字段。</p>
 	InternalUuid *int64 `json:"InternalUuid,omitnil,omitempty" name:"InternalUuid"`
 
-	// <p>端口协议模板 ID。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
+	// <p>端口协议模板 ID，可通过 DescribeAddressTemplateList 接口（TemplateType 传 6）查询返回的 Data[].TemplateId 获取，或在云防火墙控制台参数模板页查看。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
 	ParamTemplateId *string `json:"ParamTemplateId,omitnil,omitempty" name:"ParamTemplateId"`
 
 	// <p>规则生效范围，值中不能含空白字符。ALL 表示全部 NAT 实例；地域 ID（如 ap-guangzhou）表示地域范围；cfwnat- 或 nat- 开头的实例 ID 表示实例范围。非空值必须是已知地域或当前账号已有的 NAT 实例。省略或传空字符串时，有请求 Region 则使用 Region，否则归一化为 ALL。</p>
@@ -2942,6 +2942,18 @@ type DataLeakOutAlertEvent struct {
 }
 
 type DatabaseWhiteListRuleData struct {
+	// 规则描述
+	Detail *string `json:"Detail,omitnil,omitempty" name:"Detail"`
+
+	// 是否启用，0 不启用，1启用
+	Enable *int64 `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// 是否云厂商规则，0不是 1是
+	IsCloudRule *int64 `json:"IsCloudRule,omitnil,omitempty" name:"IsCloudRule"`
+
+	// 是否地域规则，0不是 1是
+	IsRegionRule *int64 `json:"IsRegionRule,omitnil,omitempty" name:"IsRegionRule"`
+
 	// 访问源
 	SourceIp *string `json:"SourceIp,omitnil,omitempty" name:"SourceIp"`
 
@@ -2954,32 +2966,20 @@ type DatabaseWhiteListRuleData struct {
 	// 访问目的类型，1 ip；6 实例；100 资源分组
 	TargetType *int64 `json:"TargetType,omitnil,omitempty" name:"TargetType"`
 
-	// 规则描述
-	Detail *string `json:"Detail,omitnil,omitempty" name:"Detail"`
-
-	// 是否地域规则，0不是 1是
-	IsRegionRule *int64 `json:"IsRegionRule,omitnil,omitempty" name:"IsRegionRule"`
-
-	// 是否云厂商规则，0不是 1 时
-	IsCloudRule *int64 `json:"IsCloudRule,omitnil,omitempty" name:"IsCloudRule"`
-
-	// 是否启用，0 不启用，1启用
-	Enable *int64 `json:"Enable,omitnil,omitempty" name:"Enable"`
+	// 云厂商码
+	CloudCode *string `json:"CloudCode,omitnil,omitempty" name:"CloudCode"`
 
 	// 地域码1
 	FirstLevelRegionCode *int64 `json:"FirstLevelRegionCode,omitnil,omitempty" name:"FirstLevelRegionCode"`
 
-	// 地域码2
-	SecondLevelRegionCode *int64 `json:"SecondLevelRegionCode,omitnil,omitempty" name:"SecondLevelRegionCode"`
-
 	// 地域名称1
 	FirstLevelRegionName *string `json:"FirstLevelRegionName,omitnil,omitempty" name:"FirstLevelRegionName"`
 
+	// 地域码2
+	SecondLevelRegionCode *int64 `json:"SecondLevelRegionCode,omitnil,omitempty" name:"SecondLevelRegionCode"`
+
 	// 地域名称2
 	SecondLevelRegionName *string `json:"SecondLevelRegionName,omitnil,omitempty" name:"SecondLevelRegionName"`
-
-	// 云厂商码
-	CloudCode *string `json:"CloudCode,omitnil,omitempty" name:"CloudCode"`
 }
 
 // Predefined struct for user
@@ -3122,21 +3122,21 @@ func (r *DeleteAddressTemplateResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteBlockIgnoreRuleListRequestParams struct {
-	// 规则列表
-	Rules []*IocListData `json:"Rules,omitnil,omitempty" name:"Rules"`
-
 	// 规则类型，1封禁，2放通，不支持域名封禁
 	RuleType *int64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
+
+	// 规则列表
+	Rules []*IocListData `json:"Rules,omitnil,omitempty" name:"Rules"`
 }
 
 type DeleteBlockIgnoreRuleListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 规则列表
-	Rules []*IocListData `json:"Rules,omitnil,omitempty" name:"Rules"`
-
 	// 规则类型，1封禁，2放通，不支持域名封禁
 	RuleType *int64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
+
+	// 规则列表
+	Rules []*IocListData `json:"Rules,omitnil,omitempty" name:"Rules"`
 }
 
 func (r *DeleteBlockIgnoreRuleListRequest) ToJsonString() string {
@@ -3151,8 +3151,8 @@ func (r *DeleteBlockIgnoreRuleListRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "Rules")
 	delete(f, "RuleType")
+	delete(f, "Rules")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteBlockIgnoreRuleListRequest has unknown keys!", "")
 	}
@@ -3579,11 +3579,11 @@ func (r *DeleteSecurityGroupRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteVpcFwGroupRequestParams struct {
-	// <p>防火墙(组)Id</p>
-	FwGroupId *string `json:"FwGroupId,omitnil,omitempty" name:"FwGroupId"`
-
 	// <p>是否删除整个防火墙(组)<br>0：不删除防火墙(组)，只删除单独实例<br>1：删除整个防火墙(组)</p>
 	DeleteFwGroup *int64 `json:"DeleteFwGroup,omitnil,omitempty" name:"DeleteFwGroup"`
+
+	// <p>防火墙(组)Id</p>
+	FwGroupId *string `json:"FwGroupId,omitnil,omitempty" name:"FwGroupId"`
 
 	// <p>待删除的防火墙实例数组</p>
 	VpcFwInsList []*string `json:"VpcFwInsList,omitnil,omitempty" name:"VpcFwInsList"`
@@ -3592,11 +3592,11 @@ type DeleteVpcFwGroupRequestParams struct {
 type DeleteVpcFwGroupRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>防火墙(组)Id</p>
-	FwGroupId *string `json:"FwGroupId,omitnil,omitempty" name:"FwGroupId"`
-
 	// <p>是否删除整个防火墙(组)<br>0：不删除防火墙(组)，只删除单独实例<br>1：删除整个防火墙(组)</p>
 	DeleteFwGroup *int64 `json:"DeleteFwGroup,omitnil,omitempty" name:"DeleteFwGroup"`
+
+	// <p>防火墙(组)Id</p>
+	FwGroupId *string `json:"FwGroupId,omitnil,omitempty" name:"FwGroupId"`
 
 	// <p>待删除的防火墙实例数组</p>
 	VpcFwInsList []*string `json:"VpcFwInsList,omitnil,omitempty" name:"VpcFwInsList"`
@@ -3614,8 +3614,8 @@ func (r *DeleteVpcFwGroupRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "FwGroupId")
 	delete(f, "DeleteFwGroup")
+	delete(f, "FwGroupId")
 	delete(f, "VpcFwInsList")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteVpcFwGroupRequest has unknown keys!", "")
@@ -3706,53 +3706,14 @@ func (r *DeleteWhiteRuleResponse) FromJsonString(s string) error {
 }
 
 type DescAcItem struct {
-	// 访问源
-	SourceContent *string `json:"SourceContent,omitnil,omitempty" name:"SourceContent"`
-
-	// 访问目的
-	TargetContent *string `json:"TargetContent,omitnil,omitempty" name:"TargetContent"`
-
-	// 协议
-	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
-
-	// 端口
-	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
-
-	// 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
-	RuleAction *string `json:"RuleAction,omitnil,omitempty" name:"RuleAction"`
-
-	// 描述
-	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
-
-	// 命中次数
-	Count *uint64 `json:"Count,omitnil,omitempty" name:"Count"`
-
-	// 执行顺序
-	OrderIndex *uint64 `json:"OrderIndex,omitnil,omitempty" name:"OrderIndex"`
-
-	// 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
-	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
-
-	// 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
-	TargetType *string `json:"TargetType,omitnil,omitempty" name:"TargetType"`
-
-	// 规则对应的唯一id
-	Uuid *uint64 `json:"Uuid,omitnil,omitempty" name:"Uuid"`
-
-	// 规则有效性
-	Invalid *uint64 `json:"Invalid,omitnil,omitempty" name:"Invalid"`
-
-	// 0为正常规则,1为地域规则
-	IsRegion *uint64 `json:"IsRegion,omitnil,omitempty" name:"IsRegion"`
-
-	// 国家id
-	CountryCode *uint64 `json:"CountryCode,omitnil,omitempty" name:"CountryCode"`
+	// 关联任务详情
+	BetaList []*BetaInfoByACL `json:"BetaList,omitnil,omitempty" name:"BetaList"`
 
 	// 城市id
 	CityCode *uint64 `json:"CityCode,omitnil,omitempty" name:"CityCode"`
 
-	// 国家名称
-	CountryName *string `json:"CountryName,omitnil,omitempty" name:"CountryName"`
+	// 省份、城市简称
+	CityKey *string `json:"CityKey,omitnil,omitempty" name:"CityKey"`
 
 	// 省名称
 	CityName *string `json:"CityName,omitnil,omitempty" name:"CityName"`
@@ -3760,14 +3721,32 @@ type DescAcItem struct {
 	// 云厂商code
 	CloudCode *string `json:"CloudCode,omitnil,omitempty" name:"CloudCode"`
 
-	// 0为正常规则,1为云厂商规则
-	IsCloud *uint64 `json:"IsCloud,omitnil,omitempty" name:"IsCloud"`
+	// 命中次数
+	Count *uint64 `json:"Count,omitnil,omitempty" name:"Count"`
 
-	// 规则状态，true表示启用，false表示禁用
-	Enable *string `json:"Enable,omitnil,omitempty" name:"Enable"`
+	// 国家id
+	CountryCode *uint64 `json:"CountryCode,omitnil,omitempty" name:"CountryCode"`
+
+	// 地区简称
+	CountryKey *string `json:"CountryKey,omitnil,omitempty" name:"CountryKey"`
+
+	// 国家名称
+	CountryName *string `json:"CountryName,omitnil,omitempty" name:"CountryName"`
+
+	// 规则创建时间
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// 描述
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
+	DestValueType *string `json:"DestValueType,omitnil,omitempty" name:"DestValueType"`
 
 	// 规则方向：1，入向；0，出向
 	Direction *uint64 `json:"Direction,omitnil,omitempty" name:"Direction"`
+
+	// 规则状态，true表示启用，false表示禁用
+	Enable *string `json:"Enable,omitnil,omitempty" name:"Enable"`
 
 	// 实例名称
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
@@ -3775,11 +3754,41 @@ type DescAcItem struct {
 	// 内部使用的uuid，一般情况下不会使用到该字段
 	InternalUuid *int64 `json:"InternalUuid,omitnil,omitempty" name:"InternalUuid"`
 
-	// 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
-	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+	// 互联网边界防火墙使用的内部规则id
+	InternetBorderUuid *string `json:"InternetBorderUuid,omitnil,omitempty" name:"InternetBorderUuid"`
 
-	// 关联任务详情
-	BetaList []*BetaInfoByACL `json:"BetaList,omitnil,omitempty" name:"BetaList"`
+	// 规则有效性
+	Invalid *uint64 `json:"Invalid,omitnil,omitempty" name:"Invalid"`
+
+	// 0为正常规则,1为云厂商规则
+	IsCloud *uint64 `json:"IsCloud,omitnil,omitempty" name:"IsCloud"`
+
+	// 0为正常规则,1为地域规则
+	IsRegion *uint64 `json:"IsRegion,omitnil,omitempty" name:"IsRegion"`
+
+	// 规则最近命中时间
+	LastHitTime *string `json:"LastHitTime,omitnil,omitempty" name:"LastHitTime"`
+
+	// 执行顺序
+	OrderIndex *uint64 `json:"OrderIndex,omitnil,omitempty" name:"OrderIndex"`
+
+	// 协议端口组ID
+	ParamTemplateId *string `json:"ParamTemplateId,omitnil,omitempty" name:"ParamTemplateId"`
+
+	// 协议端口组名称
+	ParamTemplateName *string `json:"ParamTemplateName,omitnil,omitempty" name:"ParamTemplateName"`
+
+	// 端口
+	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// 协议
+	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
+
+	// 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
+	RuleAction *string `json:"RuleAction,omitnil,omitempty" name:"RuleAction"`
+
+	// 规则分区，1最前分区，2中间分区，3最后分区
+	RulePartition *int64 `json:"RulePartition,omitnil,omitempty" name:"RulePartition"`
 
 	// （1）互联网边界防火墙，生效范围：serial，串行；side，旁路；all，全局；
 	// （2）NAT边界防火墙：ALL，全局生效；ap-guangzhou，生效的地域；cfwnat-xxx，生效基于实例维度
@@ -3788,55 +3797,52 @@ type DescAcItem struct {
 	// 生效范围描述
 	ScopeDesc *string `json:"ScopeDesc,omitnil,omitempty" name:"ScopeDesc"`
 
-	// 互联网边界防火墙使用的内部规则id
-	InternetBorderUuid *string `json:"InternetBorderUuid,omitnil,omitempty" name:"InternetBorderUuid"`
-
-	// 协议端口组名称
-	ParamTemplateName *string `json:"ParamTemplateName,omitnil,omitempty" name:"ParamTemplateName"`
-
-	// 协议端口组ID
-	ParamTemplateId *string `json:"ParamTemplateId,omitnil,omitempty" name:"ParamTemplateId"`
+	// 访问源
+	SourceContent *string `json:"SourceContent,omitnil,omitempty" name:"SourceContent"`
 
 	// 访问源名称
 	SourceName *string `json:"SourceName,omitnil,omitempty" name:"SourceName"`
 
+	// 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
+	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
+
+	// 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 访问目的
+	TargetContent *string `json:"TargetContent,omitnil,omitempty" name:"TargetContent"`
+
 	// 访问目的名称
 	TargetName *string `json:"TargetName,omitnil,omitempty" name:"TargetName"`
 
-	// 规则最近命中时间
-	LastHitTime *string `json:"LastHitTime,omitnil,omitempty" name:"LastHitTime"`
-
-	// 地区简称
-	CountryKey *string `json:"CountryKey,omitnil,omitempty" name:"CountryKey"`
-
-	// 省份、城市简称
-	CityKey *string `json:"CityKey,omitnil,omitempty" name:"CityKey"`
-
-	// 规则创建时间
-	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+	// 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
+	TargetType *string `json:"TargetType,omitnil,omitempty" name:"TargetType"`
 
 	// 规则最近更新时间
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
-	DestValueType *string `json:"DestValueType,omitnil,omitempty" name:"DestValueType"`
-
-	// 规则分区，1最前分区，2中间分区，3最后分区
-	RulePartition *int64 `json:"RulePartition,omitnil,omitempty" name:"RulePartition"`
+	// 规则对应的唯一id
+	Uuid *uint64 `json:"Uuid,omitnil,omitempty" name:"Uuid"`
 }
 
 type DescNatDnatRule struct {
-	// id
+	// NAT防火墙转发规则描述。
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 所属防火墙实例id
+	FwInsId *string `json:"FwInsId,omitnil,omitempty" name:"FwInsId"`
+
+	// DNAT 规则 ID
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
 	// 网络协议，可选值：TCP、UDP。
 	IpProtocol *string `json:"IpProtocol,omitnil,omitempty" name:"IpProtocol"`
 
-	// 弹性IP。
-	PublicIpAddress *string `json:"PublicIpAddress,omitnil,omitempty" name:"PublicIpAddress"`
+	// 是否被关联引用，如被远程运维使用
+	IsReferenced *int64 `json:"IsReferenced,omitnil,omitempty" name:"IsReferenced"`
 
-	// 公网端口。
-	PublicPort *int64 `json:"PublicPort,omitnil,omitempty" name:"PublicPort"`
+	// 关联的nat网关Id
+	NatGwId *string `json:"NatGwId,omitnil,omitempty" name:"NatGwId"`
 
 	// 内网地址。
 	PrivateIpAddress *string `json:"PrivateIpAddress,omitnil,omitempty" name:"PrivateIpAddress"`
@@ -3844,17 +3850,11 @@ type DescNatDnatRule struct {
 	// 内网端口。
 	PrivatePort *int64 `json:"PrivatePort,omitnil,omitempty" name:"PrivatePort"`
 
-	// NAT防火墙转发规则描述。
-	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+	// 弹性IP。
+	PublicIpAddress *string `json:"PublicIpAddress,omitnil,omitempty" name:"PublicIpAddress"`
 
-	// 是否被关联引用，如被远程运维使用
-	IsReferenced *int64 `json:"IsReferenced,omitnil,omitempty" name:"IsReferenced"`
-
-	// 所属防火墙实例id
-	FwInsId *string `json:"FwInsId,omitnil,omitempty" name:"FwInsId"`
-
-	// 关联的nat网关Id
-	NatGwId *string `json:"NatGwId,omitnil,omitempty" name:"NatGwId"`
+	// 公网端口。
+	PublicPort *int64 `json:"PublicPort,omitnil,omitempty" name:"PublicPort"`
 }
 
 // Predefined struct for user
@@ -4572,59 +4572,59 @@ func (r *DescribeBlockByIpTimesListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBlockIgnoreListRequestParams struct {
+	// 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+	By *string `json:"By,omitnil,omitempty" name:"By"`
+
+	// 方向：1互联网入站，0互联网出站，3内网，空 全部方向
+	Direction *string `json:"Direction,omitnil,omitempty" name:"Direction"`
+
 	// 单页数量
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// 页偏移量
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 方向：1互联网入站，0互联网出站，3内网，空 全部方向
-	Direction *string `json:"Direction,omitnil,omitempty" name:"Direction"`
-
 	// 排序类型：desc降序，asc正序
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
-	By *string `json:"By,omitnil,omitempty" name:"By"`
-
-	// blocklist 封禁列表
-	// whitelist 白名单列表
-	ShowType *string `json:"ShowType,omitnil,omitempty" name:"ShowType"`
+	// 规则类型：1封禁，2放通
+	RuleType *uint64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
 	// 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
 	SearchValue *string `json:"SearchValue,omitnil,omitempty" name:"SearchValue"`
 
-	// 规则类型：1封禁，2放通
-	RuleType *uint64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
+	// blocklist 封禁列表
+	// whitelist 白名单列表
+	ShowType *string `json:"ShowType,omitnil,omitempty" name:"ShowType"`
 }
 
 type DescribeBlockIgnoreListRequest struct {
 	*tchttp.BaseRequest
 	
+	// 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+	By *string `json:"By,omitnil,omitempty" name:"By"`
+
+	// 方向：1互联网入站，0互联网出站，3内网，空 全部方向
+	Direction *string `json:"Direction,omitnil,omitempty" name:"Direction"`
+
 	// 单页数量
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// 页偏移量
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 方向：1互联网入站，0互联网出站，3内网，空 全部方向
-	Direction *string `json:"Direction,omitnil,omitempty" name:"Direction"`
-
 	// 排序类型：desc降序，asc正序
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
-	By *string `json:"By,omitnil,omitempty" name:"By"`
-
-	// blocklist 封禁列表
-	// whitelist 白名单列表
-	ShowType *string `json:"ShowType,omitnil,omitempty" name:"ShowType"`
+	// 规则类型：1封禁，2放通
+	RuleType *uint64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
 	// 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
 	SearchValue *string `json:"SearchValue,omitnil,omitempty" name:"SearchValue"`
 
-	// 规则类型：1封禁，2放通
-	RuleType *uint64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
+	// blocklist 封禁列表
+	// whitelist 白名单列表
+	ShowType *string `json:"ShowType,omitnil,omitempty" name:"ShowType"`
 }
 
 func (r *DescribeBlockIgnoreListRequest) ToJsonString() string {
@@ -4639,14 +4639,14 @@ func (r *DescribeBlockIgnoreListRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
+	delete(f, "By")
+	delete(f, "Direction")
 	delete(f, "Limit")
 	delete(f, "Offset")
-	delete(f, "Direction")
 	delete(f, "Order")
-	delete(f, "By")
-	delete(f, "ShowType")
-	delete(f, "SearchValue")
 	delete(f, "RuleType")
+	delete(f, "SearchValue")
+	delete(f, "ShowType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeBlockIgnoreListRequest has unknown keys!", "")
 	}
@@ -4658,20 +4658,20 @@ type DescribeBlockIgnoreListResponseParams struct {
 	// 列表数据
 	Data []*BlockIgnoreRule `json:"Data,omitnil,omitempty" name:"Data"`
 
-	// 查询结果总数，用于分页
-	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
-
 	// 状态值，0：查询成功，非0：查询失败
 	ReturnCode *int64 `json:"ReturnCode,omitnil,omitempty" name:"ReturnCode"`
 
 	// 状态信息，success：查询成功，fail：查询失败
 	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
 
+	// 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
+	RuleTypeDataList []*int64 `json:"RuleTypeDataList,omitnil,omitempty" name:"RuleTypeDataList"`
+
 	// 安全事件来源下拉框
 	SourceList []*string `json:"SourceList,omitnil,omitempty" name:"SourceList"`
 
-	// 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
-	RuleTypeDataList []*int64 `json:"RuleTypeDataList,omitnil,omitempty" name:"RuleTypeDataList"`
+	// 查询结果总数，用于分页
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -5463,26 +5463,26 @@ type DescribeCfwAssetsRequestParams struct {
 	// <p>资产类型。可选，默认 host；枚举 host 主机资产、vpc VPC 网络、subnet 子网。</p>
 	AssetType *string `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 
-	// <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
-	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
-
-	// <p>实例 ID 过滤。可选，适用于 host。</p>
+	// <p>实例 ID 过滤。可选，适用于 host；可通过不传此过滤条件调用本接口 DescribeCfwAssets 查询纳管资产列表获取，或通过对应云产品列表接口（如 CVM 的 DescribeInstances）及控制台查看。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
-
-	// <p>VPC ID 过滤。可选，适用于 host、vpc、subnet。</p>
-	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
-
-	// <p>子网 ID 过滤。可选，适用于 host、subnet。</p>
-	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
 	// <p>实例类型过滤。可选，适用于 host；常见值包括 CVM、CLB、ENI、POD、MYSQL、REDIS、MARIADB、NAT、VPN、HAVIP、NATFW、GAAP、DC。</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
+	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
 	// <p>最大返回资产数。可选，默认 100，最大 1000。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>上一页 Response.Data 返回的不透明资产或指纹续查 token。首次查询不传；续查时只传 NextToken，不能同时传 AssetType、过滤条件或 Limit。调用方无需区分 token 类型；无效、篡改或租户不匹配会被拒绝。</p>
 	NextToken *string `json:"NextToken,omitnil,omitempty" name:"NextToken"`
+
+	// <p>子网 ID 过滤。可选，适用于 host、subnet；可通过私有网络 DescribeSubnets 接口查询获取，或在私有网络控制台子网页查看。</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>VPC ID 过滤。可选，适用于 host、vpc、subnet；可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看。</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 }
 
 type DescribeCfwAssetsRequest struct {
@@ -5491,26 +5491,26 @@ type DescribeCfwAssetsRequest struct {
 	// <p>资产类型。可选，默认 host；枚举 host 主机资产、vpc VPC 网络、subnet 子网。</p>
 	AssetType *string `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 
-	// <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
-	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
-
-	// <p>实例 ID 过滤。可选，适用于 host。</p>
+	// <p>实例 ID 过滤。可选，适用于 host；可通过不传此过滤条件调用本接口 DescribeCfwAssets 查询纳管资产列表获取，或通过对应云产品列表接口（如 CVM 的 DescribeInstances）及控制台查看。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
-
-	// <p>VPC ID 过滤。可选，适用于 host、vpc、subnet。</p>
-	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
-
-	// <p>子网 ID 过滤。可选，适用于 host、subnet。</p>
-	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
 	// <p>实例类型过滤。可选，适用于 host；常见值包括 CVM、CLB、ENI、POD、MYSQL、REDIS、MARIADB、NAT、VPN、HAVIP、NATFW、GAAP、DC。</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
+	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
 	// <p>最大返回资产数。可选，默认 100，最大 1000。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>上一页 Response.Data 返回的不透明资产或指纹续查 token。首次查询不传；续查时只传 NextToken，不能同时传 AssetType、过滤条件或 Limit。调用方无需区分 token 类型；无效、篡改或租户不匹配会被拒绝。</p>
 	NextToken *string `json:"NextToken,omitnil,omitempty" name:"NextToken"`
+
+	// <p>子网 ID 过滤。可选，适用于 host、subnet；可通过私有网络 DescribeSubnets 接口查询获取，或在私有网络控制台子网页查看。</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>VPC ID 过滤。可选，适用于 host、vpc、subnet；可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看。</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 }
 
 func (r *DescribeCfwAssetsRequest) ToJsonString() string {
@@ -5526,13 +5526,13 @@ func (r *DescribeCfwAssetsRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "AssetType")
-	delete(f, "Ip")
 	delete(f, "InstanceId")
-	delete(f, "VpcId")
-	delete(f, "SubnetId")
 	delete(f, "InstanceType")
+	delete(f, "Ip")
 	delete(f, "Limit")
 	delete(f, "NextToken")
+	delete(f, "SubnetId")
+	delete(f, "VpcId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCfwAssetsRequest has unknown keys!", "")
 	}
@@ -5569,7 +5569,7 @@ type DescribeCfwEipsRequestParams struct {
 	// <p>1：cfw接入模式，目前仅支持接入模式实例</p>
 	Mode *uint64 `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// <p>ALL：查询所有弹性公网ip; nat-xxxxx：接入模式场景指定网关的弹性公网ip</p>
+	// <p>ALL：查询所有弹性公网ip；nat-xxxxx：接入模式场景指定 NAT 网关的弹性公网ip，NAT 网关 ID 可通过私有网络 DescribeNatGateways 接口查询获取，或在私有网络控制台 NAT 网关页查看</p>
 	NatGatewayId *string `json:"NatGatewayId,omitnil,omitempty" name:"NatGatewayId"`
 
 	// <p>防火墙实例id，当前仅支持接入模式的实例，该字段必填</p>
@@ -5582,7 +5582,7 @@ type DescribeCfwEipsRequest struct {
 	// <p>1：cfw接入模式，目前仅支持接入模式实例</p>
 	Mode *uint64 `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// <p>ALL：查询所有弹性公网ip; nat-xxxxx：接入模式场景指定网关的弹性公网ip</p>
+	// <p>ALL：查询所有弹性公网ip；nat-xxxxx：接入模式场景指定 NAT 网关的弹性公网ip，NAT 网关 ID 可通过私有网络 DescribeNatGateways 接口查询获取，或在私有网络控制台 NAT 网关页查看</p>
 	NatGatewayId *string `json:"NatGatewayId,omitnil,omitempty" name:"NatGatewayId"`
 
 	// <p>防火墙实例id，当前仅支持接入模式的实例，该字段必填</p>
@@ -5670,7 +5670,7 @@ type DescribeCfwInsStatusResponseParams struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CfwInsStatus []*CfwInsStatus `json:"CfwInsStatus,omitnil,omitempty" name:"CfwInsStatus"`
 
-	// <p>0</p>
+	// <p>符合条件的防火墙实例运行状态总条数</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -6871,15 +6871,8 @@ type DescribeEnterpriseSecurityGroupRuleRequestParams struct {
 	// 可设置值最大为50。
 	PageSize *string `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// 访问源示例：
-	// net：IP/CIDR(192.168.0.2)
-	// template：参数模板(ipm-dyodhpby)
-	// instance：资产实例(ins-123456)
-	// resourcegroup：资产分组(/全部分组/分组1/子分组1)
-	// tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-	// region：地域(ap-gaungzhou)
-	// 支持通配
-	SourceContent *string `json:"SourceContent,omitnil,omitempty" name:"SourceContent"`
+	// 规则描述，支持通配
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
 	// 访问目的示例：
 	// net：IP/CIDR(192.168.0.2)
@@ -6890,14 +6883,6 @@ type DescribeEnterpriseSecurityGroupRuleRequestParams struct {
 	// region：地域(ap-gaungzhou)
 	// 支持通配
 	DestContent *string `json:"DestContent,omitnil,omitempty" name:"DestContent"`
-
-	// 规则描述，支持通配
-	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
-
-	// 访问控制策略中设置的流量通过云防火墙的方式。取值：
-	// accept：放行
-	// drop：拒绝
-	RuleAction *string `json:"RuleAction,omitnil,omitempty" name:"RuleAction"`
 
 	// 是否启用规则，默认为启用，取值：
 	// true为启用，false为不启用
@@ -6911,11 +6896,26 @@ type DescribeEnterpriseSecurityGroupRuleRequestParams struct {
 	// 协议；TCP/UDP/ICMP/ANY
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
-	// 端口协议类型参数模板id；协议端口模板id
-	ServiceTemplateId *string `json:"ServiceTemplateId,omitnil,omitempty" name:"ServiceTemplateId"`
+	// 访问控制策略中设置的流量通过云防火墙的方式。取值：
+	// accept：放行
+	// drop：拒绝
+	RuleAction *string `json:"RuleAction,omitnil,omitempty" name:"RuleAction"`
 
 	// 规则的uuid
 	RuleUuid *int64 `json:"RuleUuid,omitnil,omitempty" name:"RuleUuid"`
+
+	// 端口协议类型参数模板id；协议端口模板id
+	ServiceTemplateId *string `json:"ServiceTemplateId,omitnil,omitempty" name:"ServiceTemplateId"`
+
+	// 访问源示例：
+	// net：IP/CIDR(192.168.0.2)
+	// template：参数模板(ipm-dyodhpby)
+	// instance：资产实例(ins-123456)
+	// resourcegroup：资产分组(/全部分组/分组1/子分组1)
+	// tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
+	// region：地域(ap-guangzhou)
+	// 支持通配
+	SourceContent *string `json:"SourceContent,omitnil,omitempty" name:"SourceContent"`
 }
 
 type DescribeEnterpriseSecurityGroupRuleRequest struct {
@@ -6931,15 +6931,8 @@ type DescribeEnterpriseSecurityGroupRuleRequest struct {
 	// 可设置值最大为50。
 	PageSize *string `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// 访问源示例：
-	// net：IP/CIDR(192.168.0.2)
-	// template：参数模板(ipm-dyodhpby)
-	// instance：资产实例(ins-123456)
-	// resourcegroup：资产分组(/全部分组/分组1/子分组1)
-	// tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-	// region：地域(ap-gaungzhou)
-	// 支持通配
-	SourceContent *string `json:"SourceContent,omitnil,omitempty" name:"SourceContent"`
+	// 规则描述，支持通配
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
 	// 访问目的示例：
 	// net：IP/CIDR(192.168.0.2)
@@ -6950,14 +6943,6 @@ type DescribeEnterpriseSecurityGroupRuleRequest struct {
 	// region：地域(ap-gaungzhou)
 	// 支持通配
 	DestContent *string `json:"DestContent,omitnil,omitempty" name:"DestContent"`
-
-	// 规则描述，支持通配
-	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
-
-	// 访问控制策略中设置的流量通过云防火墙的方式。取值：
-	// accept：放行
-	// drop：拒绝
-	RuleAction *string `json:"RuleAction,omitnil,omitempty" name:"RuleAction"`
 
 	// 是否启用规则，默认为启用，取值：
 	// true为启用，false为不启用
@@ -6971,11 +6956,26 @@ type DescribeEnterpriseSecurityGroupRuleRequest struct {
 	// 协议；TCP/UDP/ICMP/ANY
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
-	// 端口协议类型参数模板id；协议端口模板id
-	ServiceTemplateId *string `json:"ServiceTemplateId,omitnil,omitempty" name:"ServiceTemplateId"`
+	// 访问控制策略中设置的流量通过云防火墙的方式。取值：
+	// accept：放行
+	// drop：拒绝
+	RuleAction *string `json:"RuleAction,omitnil,omitempty" name:"RuleAction"`
 
 	// 规则的uuid
 	RuleUuid *int64 `json:"RuleUuid,omitnil,omitempty" name:"RuleUuid"`
+
+	// 端口协议类型参数模板id；协议端口模板id
+	ServiceTemplateId *string `json:"ServiceTemplateId,omitnil,omitempty" name:"ServiceTemplateId"`
+
+	// 访问源示例：
+	// net：IP/CIDR(192.168.0.2)
+	// template：参数模板(ipm-dyodhpby)
+	// instance：资产实例(ins-123456)
+	// resourcegroup：资产分组(/全部分组/分组1/子分组1)
+	// tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
+	// region：地域(ap-guangzhou)
+	// 支持通配
+	SourceContent *string `json:"SourceContent,omitnil,omitempty" name:"SourceContent"`
 }
 
 func (r *DescribeEnterpriseSecurityGroupRuleRequest) ToJsonString() string {
@@ -6992,15 +6992,15 @@ func (r *DescribeEnterpriseSecurityGroupRuleRequest) FromJsonString(s string) er
 	}
 	delete(f, "PageNo")
 	delete(f, "PageSize")
-	delete(f, "SourceContent")
-	delete(f, "DestContent")
 	delete(f, "Description")
-	delete(f, "RuleAction")
+	delete(f, "DestContent")
 	delete(f, "Enable")
 	delete(f, "Port")
 	delete(f, "Protocol")
-	delete(f, "ServiceTemplateId")
+	delete(f, "RuleAction")
 	delete(f, "RuleUuid")
+	delete(f, "ServiceTemplateId")
+	delete(f, "SourceContent")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEnterpriseSecurityGroupRuleRequest has unknown keys!", "")
 	}
@@ -7043,6 +7043,12 @@ func (r *DescribeEnterpriseSecurityGroupRuleResponse) FromJsonString(s string) e
 
 // Predefined struct for user
 type DescribeFwEdgeIpsRequestParams struct {
+	// <p>排序所用到的字段</p>
+	By *string `json:"By,omitnil,omitempty" name:"By"`
+
+	// <p>检索的截止时间，可不传</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
 	// <p>过滤条件组合</p>
 	Filters []*CommonFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
@@ -7052,22 +7058,22 @@ type DescribeFwEdgeIpsRequestParams struct {
 	// <p>偏移值</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>检索的起始时间，可不传</p>
-	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
-
-	// <p>检索的截止时间，可不传</p>
-	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
-
 	// <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>排序所用到的字段</p>
-	By *string `json:"By,omitnil,omitempty" name:"By"`
+	// <p>检索的起始时间，可不传</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 }
 
 type DescribeFwEdgeIpsRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>排序所用到的字段</p>
+	By *string `json:"By,omitnil,omitempty" name:"By"`
+
+	// <p>检索的截止时间，可不传</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
 	// <p>过滤条件组合</p>
 	Filters []*CommonFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
@@ -7077,17 +7083,11 @@ type DescribeFwEdgeIpsRequest struct {
 	// <p>偏移值</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>检索的起始时间，可不传</p>
-	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
-
-	// <p>检索的截止时间，可不传</p>
-	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
-
 	// <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>排序所用到的字段</p>
-	By *string `json:"By,omitnil,omitempty" name:"By"`
+	// <p>检索的起始时间，可不传</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 }
 
 func (r *DescribeFwEdgeIpsRequest) ToJsonString() string {
@@ -7102,13 +7102,13 @@ func (r *DescribeFwEdgeIpsRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
+	delete(f, "By")
+	delete(f, "EndTime")
 	delete(f, "Filters")
 	delete(f, "Limit")
 	delete(f, "Offset")
-	delete(f, "StartTime")
-	delete(f, "EndTime")
 	delete(f, "Order")
-	delete(f, "By")
+	delete(f, "StartTime")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeFwEdgeIpsRequest has unknown keys!", "")
 	}
@@ -7120,17 +7120,17 @@ type DescribeFwEdgeIpsResponseParams struct {
 	// <p>ip 开关列表</p>
 	Data []*EdgeIpInfo `json:"Data,omitnil,omitempty" name:"Data"`
 
-	// <p>ip 开关列表个数</p>
-	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+	// <p>实例类型列表</p>
+	InstanceTypeLst []*string `json:"InstanceTypeLst,omitnil,omitempty" name:"InstanceTypeLst"`
 
 	// <p>地域列表</p>
 	RegionLst []*string `json:"RegionLst,omitnil,omitempty" name:"RegionLst"`
 
-	// <p>实例类型列表</p>
-	InstanceTypeLst []*string `json:"InstanceTypeLst,omitnil,omitempty" name:"InstanceTypeLst"`
-
 	// <p>串行模式开关个数</p>
 	SerilCount *int64 `json:"SerilCount,omitnil,omitempty" name:"SerilCount"`
+
+	// <p>ip 开关列表个数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -7425,14 +7425,14 @@ func (r *DescribeGuideScanInfoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeIPStatusListRequestParams struct {
-	// 资产Id
+	// 待查询防护状态的公网 IP 地址列表
 	IPList []*string `json:"IPList,omitnil,omitempty" name:"IPList"`
 }
 
 type DescribeIPStatusListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 资产Id
+	// 待查询防护状态的公网 IP 地址列表
 	IPList []*string `json:"IPList,omitnil,omitempty" name:"IPList"`
 }
 
@@ -7457,14 +7457,14 @@ func (r *DescribeIPStatusListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeIPStatusListResponseParams struct {
-	// IP状态信息
-	StatusList []*IPDefendStatus `json:"StatusList,omitnil,omitempty" name:"StatusList"`
-
 	// 状态码
 	ReturnCode *int64 `json:"ReturnCode,omitnil,omitempty" name:"ReturnCode"`
 
 	// 状态信息
 	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
+
+	// IP状态信息
+	StatusList []*IPDefendStatus `json:"StatusList,omitnil,omitempty" name:"StatusList"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -7517,7 +7517,7 @@ func (r *DescribeIpsModeSwitchRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeIpsModeSwitchResponseParams struct {
-	// // Mode 取值校验：0-观察模式, 1-拦截模式, 2-严格模式
+	// 入侵防御防护模式信息
 	Data *ModeInfo `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 0 成功 非0失败
@@ -7765,6 +7765,9 @@ func (r *DescribeLogStorageStatisticResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeLogsRequestParams struct {
+	// 筛选结束时间
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
 	// 日志类型标识
 	// 流量日志：互联网边界防火墙netflow_border，NAT边界防火墙netflow_nat，VPC间防火墙vpcnetflow，内网流量日志netflow_fl，流量分析日志netflow_nta
 	// 入侵防御日志rule_threatinfo
@@ -7780,9 +7783,6 @@ type DescribeLogsRequestParams struct {
 
 	// 筛选开始时间
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
-
-	// 筛选结束时间
-	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// 过滤条件组合，各数组元素间为AND关系，查询字段名Name参考文档https://cloud.tencent.com/document/product/1132/87894，数值类型字段不支持模糊匹配
 	Filters []*CommonFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
@@ -7791,6 +7791,9 @@ type DescribeLogsRequestParams struct {
 type DescribeLogsRequest struct {
 	*tchttp.BaseRequest
 	
+	// 筛选结束时间
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
 	// 日志类型标识
 	// 流量日志：互联网边界防火墙netflow_border，NAT边界防火墙netflow_nat，VPC间防火墙vpcnetflow，内网流量日志netflow_fl，流量分析日志netflow_nta
 	// 入侵防御日志rule_threatinfo
@@ -7806,9 +7809,6 @@ type DescribeLogsRequest struct {
 
 	// 筛选开始时间
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
-
-	// 筛选结束时间
-	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// 过滤条件组合，各数组元素间为AND关系，查询字段名Name参考文档https://cloud.tencent.com/document/product/1132/87894，数值类型字段不支持模糊匹配
 	Filters []*CommonFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
@@ -7826,11 +7826,11 @@ func (r *DescribeLogsRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
+	delete(f, "EndTime")
 	delete(f, "Index")
 	delete(f, "Limit")
 	delete(f, "Offset")
 	delete(f, "StartTime")
-	delete(f, "EndTime")
 	delete(f, "Filters")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLogsRequest has unknown keys!", "")
@@ -7840,11 +7840,11 @@ func (r *DescribeLogsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeLogsResponseParams struct {
+	// 七层协议，NTA日志有效
+	AppProtocolList []*string `json:"AppProtocolList,omitnil,omitempty" name:"AppProtocolList"`
+
 	// 日志列表
 	Data *string `json:"Data,omitnil,omitempty" name:"Data"`
-
-	// 总条数
-	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
 
 	// 返回状态码 0 成功 非0不成功
 	ReturnCode *int64 `json:"ReturnCode,omitnil,omitempty" name:"ReturnCode"`
@@ -7852,8 +7852,8 @@ type DescribeLogsResponseParams struct {
 	// 返回信息  success 成功 其他 不成功
 	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
 
-	// 七层协议，NTA日志有效
-	AppProtocolList []*string `json:"AppProtocolList,omitnil,omitempty" name:"AppProtocolList"`
+	// 总条数
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -8349,23 +8349,23 @@ type DescribeNatAcRuleRequestParams struct {
 	// <p>偏移值</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>需要查询的索引，特定场景使用，可不填</p>
-	Index *string `json:"Index,omitnil,omitempty" name:"Index"`
-
-	// <p>过滤条件组合，Direction 为0时表述查询出向规则，为1时表示查询入向规则</p>
-	Filters []*CommonFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
-
-	// <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
-	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+	// <p>排序所用到的字段，默认为sequence</p>
+	By *string `json:"By,omitnil,omitempty" name:"By"`
 
 	// <p>检索的截止时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
+	// <p>过滤条件组合，Direction 为0时表示查询出向规则，为1时表示查询入向规则</p>
+	Filters []*CommonFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>需要查询的索引，特定场景使用，可不填</p>
+	Index *string `json:"Index,omitnil,omitempty" name:"Index"`
+
 	// <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值，默认为asc</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>排序所用到的字段，默认为sequence</p>
-	By *string `json:"By,omitnil,omitempty" name:"By"`
+	// <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 }
 
 type DescribeNatAcRuleRequest struct {
@@ -8377,23 +8377,23 @@ type DescribeNatAcRuleRequest struct {
 	// <p>偏移值</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>需要查询的索引，特定场景使用，可不填</p>
-	Index *string `json:"Index,omitnil,omitempty" name:"Index"`
-
-	// <p>过滤条件组合，Direction 为0时表述查询出向规则，为1时表示查询入向规则</p>
-	Filters []*CommonFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
-
-	// <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
-	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+	// <p>排序所用到的字段，默认为sequence</p>
+	By *string `json:"By,omitnil,omitempty" name:"By"`
 
 	// <p>检索的截止时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
+	// <p>过滤条件组合，Direction 为0时表示查询出向规则，为1时表示查询入向规则</p>
+	Filters []*CommonFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>需要查询的索引，特定场景使用，可不填</p>
+	Index *string `json:"Index,omitnil,omitempty" name:"Index"`
+
 	// <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值，默认为asc</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>排序所用到的字段，默认为sequence</p>
-	By *string `json:"By,omitnil,omitempty" name:"By"`
+	// <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 }
 
 func (r *DescribeNatAcRuleRequest) ToJsonString() string {
@@ -8410,12 +8410,12 @@ func (r *DescribeNatAcRuleRequest) FromJsonString(s string) error {
 	}
 	delete(f, "Limit")
 	delete(f, "Offset")
-	delete(f, "Index")
-	delete(f, "Filters")
-	delete(f, "StartTime")
-	delete(f, "EndTime")
-	delete(f, "Order")
 	delete(f, "By")
+	delete(f, "EndTime")
+	delete(f, "Filters")
+	delete(f, "Index")
+	delete(f, "Order")
+	delete(f, "StartTime")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeNatAcRuleRequest has unknown keys!", "")
 	}
@@ -8424,14 +8424,14 @@ func (r *DescribeNatAcRuleRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeNatAcRuleResponseParams struct {
-	// <p>总条数</p>
-	Total *uint64 `json:"Total,omitnil,omitempty" name:"Total"`
+	// <p>未过滤的总条数</p>
+	AllTotal *uint64 `json:"AllTotal,omitnil,omitempty" name:"AllTotal"`
 
 	// <p>nat访问控制列表数据</p>
 	Data []*DescAcItem `json:"Data,omitnil,omitempty" name:"Data"`
 
-	// <p>未过滤的总条数</p>
-	AllTotal *uint64 `json:"AllTotal,omitnil,omitempty" name:"AllTotal"`
+	// <p>总条数</p>
+	Total *uint64 `json:"Total,omitnil,omitempty" name:"Total"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -8455,21 +8455,21 @@ func (r *DescribeNatAcRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeNatCcnFwSwitchRequestParams struct {
+	// <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
+
 	// <p>NAT防火墙实例ID</p>
 	NatInsId *string `json:"NatInsId,omitnil,omitempty" name:"NatInsId"`
-
-	// <p>云联网实例ID</p>
-	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 }
 
 type DescribeNatCcnFwSwitchRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
+
 	// <p>NAT防火墙实例ID</p>
 	NatInsId *string `json:"NatInsId,omitnil,omitempty" name:"NatInsId"`
-
-	// <p>云联网实例ID</p>
-	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 }
 
 func (r *DescribeNatCcnFwSwitchRequest) ToJsonString() string {
@@ -8484,8 +8484,8 @@ func (r *DescribeNatCcnFwSwitchRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "NatInsId")
 	delete(f, "CcnId")
+	delete(f, "NatInsId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeNatCcnFwSwitchRequest has unknown keys!", "")
 	}
@@ -8494,11 +8494,8 @@ func (r *DescribeNatCcnFwSwitchRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeNatCcnFwSwitchResponseParams struct {
-	// <p>开关接入模式，1-自动接入，2-手动接入</p><p>枚举值：</p><ul><li>1： 自动接入</li><li>2： 手动接入</li></ul>
-	SwitchMode *int64 `json:"SwitchMode,omitnil,omitempty" name:"SwitchMode"`
-
-	// <p>引流路由方法，0-多路由表，1-策略路由</p><p>枚举值：</p><ul><li>0： 多路由表</li><li>1： 策略路由</li></ul>
-	RoutingMode *int64 `json:"RoutingMode,omitnil,omitempty" name:"RoutingMode"`
+	// <p>接入的实例列表</p>
+	AccessInstanceList []*AccessInstanceInfo `json:"AccessInstanceList,omitnil,omitempty" name:"AccessInstanceList"`
 
 	// <p>Bypass状态，0-关闭，1-开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
 	Bypass *int64 `json:"Bypass,omitnil,omitempty" name:"Bypass"`
@@ -8506,8 +8503,11 @@ type DescribeNatCcnFwSwitchResponseParams struct {
 	// <p>云联网实例ID</p>
 	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 
-	// <p>接入的实例列表</p>
-	AccessInstanceList []*AccessInstanceInfo `json:"AccessInstanceList,omitnil,omitempty" name:"AccessInstanceList"`
+	// <p>引流路由方法，0-多路由表，1-策略路由</p><p>枚举值：</p><ul><li>0： 多路由表</li><li>1： 策略路由</li></ul>
+	RoutingMode *int64 `json:"RoutingMode,omitnil,omitempty" name:"RoutingMode"`
+
+	// <p>开关接入模式，1-自动接入，2-手动接入</p><p>枚举值：</p><ul><li>1： 自动接入</li><li>2： 手动接入</li></ul>
+	SwitchMode *int64 `json:"SwitchMode,omitnil,omitempty" name:"SwitchMode"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -9251,26 +9251,26 @@ func (r *DescribeOfflineExportTaskRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeOfflineExportTaskResponseParams struct {
+	// <p>离线导出任务列表</p>
+	Data []*OfflineExportTask `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// <p>单次离线导出日志条数上限，单位：条（-1 表示不限制）</p>
+	ExportLimit *int64 `json:"ExportLimit,omitnil,omitempty" name:"ExportLimit"`
+
+	// <p>导出文件配额，单位B</p>
+	ExportQuota *int64 `json:"ExportQuota,omitnil,omitempty" name:"ExportQuota"`
+
+	// <p>剩余导出文件配额，单位B</p>
+	ExportRemainQuota *int64 `json:"ExportRemainQuota,omitnil,omitempty" name:"ExportRemainQuota"`
+
 	// <p>返回状态码 0 成功 非0不成功</p>
 	ReturnCode *int64 `json:"ReturnCode,omitnil,omitempty" name:"ReturnCode"`
 
 	// <p>返回信息  success 成功 其他 不成功</p>
 	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
 
-	// <p>离线导出任务列表</p>
-	Data []*OfflineExportTask `json:"Data,omitnil,omitempty" name:"Data"`
-
 	// <p>任务数量</p>
 	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
-
-	// <p>剩余导出文件配额，单位B</p>
-	ExportRemainQuota *int64 `json:"ExportRemainQuota,omitnil,omitempty" name:"ExportRemainQuota"`
-
-	// <p>导出文件配额，单位B</p>
-	ExportQuota *int64 `json:"ExportQuota,omitnil,omitempty" name:"ExportQuota"`
-
-	// <p>导出数据限制</p>
-	ExportLimit *int64 `json:"ExportLimit,omitnil,omitempty" name:"ExportLimit"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -9834,40 +9834,40 @@ func (r *DescribeSerialRegionRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSerialRegionResponseParams struct {
+	// <p>旁路带宽数据，单位：Mbps</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BypassWidth *int64 `json:"BypassWidth,omitnil,omitempty" name:"BypassWidth"`
+
+	// <p>互联网边界弹性带宽值，单位：Mbps</p>
+	EdgeElasticBandwidth *int64 `json:"EdgeElasticBandwidth,omitnil,omitempty" name:"EdgeElasticBandwidth"`
+
+	// <p>互联网边界弹性带宽上限，单位：Mbps</p>
+	EdgeElasticBandwidthLimit *int64 `json:"EdgeElasticBandwidthLimit,omitnil,omitempty" name:"EdgeElasticBandwidthLimit"`
+
+	// <p>互联网边界弹性开关</p>
+	EdgeElasticSwitch *int64 `json:"EdgeElasticSwitch,omitnil,omitempty" name:"EdgeElasticSwitch"`
+
+	// <p>互联网边界防火墙计量开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 打开</li></ul>
+	EdgeElasticTrafficSwitch *int64 `json:"EdgeElasticTrafficSwitch,omitnil,omitempty" name:"EdgeElasticTrafficSwitch"`
+
+	// <p>互联网边界防火墙总带宽，单位：Mbps</p>
+	EdgeWidth *int64 `json:"EdgeWidth,omitnil,omitempty" name:"EdgeWidth"`
+
+	// <p>赠送的旁路带宽数据，单位：Mbps</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SendBypassWidth *int64 `json:"SendBypassWidth,omitnil,omitempty" name:"SendBypassWidth"`
+
 	// <p>串行地域带宽分配</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SerialRegionLst []*SerialRegionInfo `json:"SerialRegionLst,omitnil,omitempty" name:"SerialRegionLst"`
-
-	// <p>剩余可分配通用带宽 单位M</p>
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	UnUsedWidth *int64 `json:"UnUsedWidth,omitnil,omitempty" name:"UnUsedWidth"`
 
 	// <p>可配置实例个数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	UnUsedQuota *int64 `json:"UnUsedQuota,omitnil,omitempty" name:"UnUsedQuota"`
 
-	// <p>旁路带宽数据</p>
+	// <p>剩余可分配通用带宽 单位M</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
-	BypassWidth *int64 `json:"BypassWidth,omitnil,omitempty" name:"BypassWidth"`
-
-	// <p>赠送的旁路带宽数据</p>
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	SendBypassWidth *int64 `json:"SendBypassWidth,omitnil,omitempty" name:"SendBypassWidth"`
-
-	// <p>互联网边界防火墙总带宽</p>
-	EdgeWidth *int64 `json:"EdgeWidth,omitnil,omitempty" name:"EdgeWidth"`
-
-	// <p>互联网边界弹性开关</p>
-	EdgeElasticSwitch *int64 `json:"EdgeElasticSwitch,omitnil,omitempty" name:"EdgeElasticSwitch"`
-
-	// <p>互联网边界弹性带宽值</p>
-	EdgeElasticBandwidth *int64 `json:"EdgeElasticBandwidth,omitnil,omitempty" name:"EdgeElasticBandwidth"`
-
-	// <p>互联网边界弹性带宽上限</p>
-	EdgeElasticBandwidthLimit *int64 `json:"EdgeElasticBandwidthLimit,omitnil,omitempty" name:"EdgeElasticBandwidthLimit"`
-
-	// <p>互联网边界防火墙计量开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 打开</li></ul>
-	EdgeElasticTrafficSwitch *int64 `json:"EdgeElasticTrafficSwitch,omitnil,omitempty" name:"EdgeElasticTrafficSwitch"`
+	UnUsedWidth *int64 `json:"UnUsedWidth,omitnil,omitempty" name:"UnUsedWidth"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -10047,17 +10047,11 @@ func (r *DescribeSwitchErrorResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSwitchListsRequestParams struct {
-	// 防火墙状态  0: 关闭，1：开启
-	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
-
-	// 资产类型 CVM/NAT/VPN/CLB/其它
-	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
-
 	// 地域 上海/重庆/广州，等等
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
-	// 搜索值  例子："{"common":"106.54.189.45"}"
-	SearchValue *string `json:"SearchValue,omitnil,omitempty" name:"SearchValue"`
+	// 排序字段 PortTimes(风险端口数)
+	By *string `json:"By,omitnil,omitempty" name:"By"`
 
 	// 条数  默认值:10
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
@@ -10068,24 +10062,24 @@ type DescribeSwitchListsRequestParams struct {
 	// 排序，desc：降序，asc：升序
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段 PortTimes(风险端口数)
-	By *string `json:"By,omitnil,omitempty" name:"By"`
+	// 搜索值  例子："{"common":"106.54.189.45"}"
+	SearchValue *string `json:"SearchValue,omitnil,omitempty" name:"SearchValue"`
+
+	// 防火墙状态，-1：全部，0：关闭，1：开启
+	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 资产类型 CVM/NAT/VPN/CLB/其它
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
 
 type DescribeSwitchListsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 防火墙状态  0: 关闭，1：开启
-	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
-
-	// 资产类型 CVM/NAT/VPN/CLB/其它
-	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
-
 	// 地域 上海/重庆/广州，等等
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
-	// 搜索值  例子："{"common":"106.54.189.45"}"
-	SearchValue *string `json:"SearchValue,omitnil,omitempty" name:"SearchValue"`
+	// 排序字段 PortTimes(风险端口数)
+	By *string `json:"By,omitnil,omitempty" name:"By"`
 
 	// 条数  默认值:10
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
@@ -10096,8 +10090,14 @@ type DescribeSwitchListsRequest struct {
 	// 排序，desc：降序，asc：升序
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段 PortTimes(风险端口数)
-	By *string `json:"By,omitnil,omitempty" name:"By"`
+	// 搜索值  例子："{"common":"106.54.189.45"}"
+	SearchValue *string `json:"SearchValue,omitnil,omitempty" name:"SearchValue"`
+
+	// 防火墙状态，-1：全部，0：关闭，1：开启
+	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 资产类型 CVM/NAT/VPN/CLB/其它
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
 
 func (r *DescribeSwitchListsRequest) ToJsonString() string {
@@ -10112,14 +10112,14 @@ func (r *DescribeSwitchListsRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "Status")
-	delete(f, "Type")
 	delete(f, "Area")
-	delete(f, "SearchValue")
+	delete(f, "By")
 	delete(f, "Limit")
 	delete(f, "Offset")
 	delete(f, "Order")
-	delete(f, "By")
+	delete(f, "SearchValue")
+	delete(f, "Status")
+	delete(f, "Type")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSwitchListsRequest has unknown keys!", "")
 	}
@@ -10128,20 +10128,20 @@ func (r *DescribeSwitchListsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSwitchListsResponseParams struct {
-	// 总条数
-	Total *uint64 `json:"Total,omitnil,omitempty" name:"Total"`
+	// 区域列表
+	AreaLists []*string `json:"AreaLists,omitnil,omitempty" name:"AreaLists"`
 
 	// 列表数据
 	Data []*SwitchListsData `json:"Data,omitnil,omitempty" name:"Data"`
 
-	// 区域列表
-	AreaLists []*string `json:"AreaLists,omitnil,omitempty" name:"AreaLists"`
+	// 关闭个数
+	OffNum *uint64 `json:"OffNum,omitnil,omitempty" name:"OffNum"`
 
 	// 打开个数
 	OnNum *uint64 `json:"OnNum,omitnil,omitempty" name:"OnNum"`
 
-	// 关闭个数
-	OffNum *uint64 `json:"OffNum,omitnil,omitempty" name:"OffNum"`
+	// 总条数
+	Total *uint64 `json:"Total,omitnil,omitempty" name:"Total"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -10411,11 +10411,11 @@ func (r *DescribeTableStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeUnHandleEventTabListRequestParams struct {
-	// 开始时间
-	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
-
 	// 结束时间
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// 开始时间
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
 	// 查询示例ID
 	AssetID *string `json:"AssetID,omitnil,omitempty" name:"AssetID"`
@@ -10424,11 +10424,11 @@ type DescribeUnHandleEventTabListRequestParams struct {
 type DescribeUnHandleEventTabListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 开始时间
-	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
-
 	// 结束时间
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// 开始时间
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
 	// 查询示例ID
 	AssetID *string `json:"AssetID,omitnil,omitempty" name:"AssetID"`
@@ -10446,8 +10446,8 @@ func (r *DescribeUnHandleEventTabListRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "StartTime")
 	delete(f, "EndTime")
+	delete(f, "StartTime")
 	delete(f, "AssetID")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeUnHandleEventTabListRequest has unknown keys!", "")
@@ -11023,11 +11023,23 @@ type DnsVpcSwitch struct {
 }
 
 type EdgeIpInfo struct {
-	// <p>公网IP</p>
-	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
+	// <p>资产类型</p>
+	AssetType *string `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 
-	// <p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
-	PublicIpType *int64 `json:"PublicIpType,omitnil,omitempty" name:"PublicIpType"`
+	// <p>域名化CLB的域名</p>
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
+	EipChecked *int64 `json:"EipChecked,omitnil,omitempty" name:"EipChecked"`
+
+	// <p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
+	EndpointBindEipNum *int64 `json:"EndpointBindEipNum,omitnil,omitempty" name:"EndpointBindEipNum"`
+
+	// <p>私有连接ID</p>
+	EndpointId *string `json:"EndpointId,omitnil,omitempty" name:"EndpointId"`
+
+	// <p>私有连接IP</p>
+	EndpointIp *string `json:"EndpointIp,omitnil,omitempty" name:"EndpointIp"`
 
 	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
@@ -11038,32 +11050,32 @@ type EdgeIpInfo struct {
 	// <p>内网IP</p>
 	IntranetIp *string `json:"IntranetIp,omitnil,omitempty" name:"IntranetIp"`
 
-	// <p>资产类型</p>
-	AssetType *string `json:"AssetType,omitnil,omitempty" name:"AssetType"`
-
-	// <p>地域</p>
-	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
-
-	// <p>风险端口数</p>
-	PortRiskCount *int64 `json:"PortRiskCount,omitnil,omitempty" name:"PortRiskCount"`
-
-	// <p>最近扫描时间</p>
-	LastScanTime *string `json:"LastScanTime,omitnil,omitempty" name:"LastScanTime"`
+	// <p>0: 不是公网CLB 可以开启串行开关<br>1: 是公网CLB 不可以开启串行开关</p>
+	IsPublicClb *int64 `json:"IsPublicClb,omitnil,omitempty" name:"IsPublicClb"`
 
 	// <p>是否为region eip<br>0 不为region eip，不能选择串行<br>1 为region eip 可以选择串行</p>
 	IsRegionEip *int64 `json:"IsRegionEip,omitnil,omitempty" name:"IsRegionEip"`
 
-	// <p>EIP 所关联的VPC</p>
-	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
-
 	// <p>0: 该地域暂未支持串行<br>1: 该用户未在该地域配置串行带宽<br>2: 该用户已在该地域配置串行带宽，可以开启串行开关</p><ol start="3"><li>该地域可以支持串行，但是未部署公共集群</li></ol>
 	IsSerialRegion *int64 `json:"IsSerialRegion,omitnil,omitempty" name:"IsSerialRegion"`
 
-	// <p>0: 不是公网CLB 可以开启串行开关<br>1: 是公网CLB 不可以开启串行开关</p>
-	IsPublicClb *int64 `json:"IsPublicClb,omitnil,omitempty" name:"IsPublicClb"`
+	// <p>最近扫描时间</p>
+	LastScanTime *string `json:"LastScanTime,omitnil,omitempty" name:"LastScanTime"`
 
-	// <p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
-	EndpointBindEipNum *int64 `json:"EndpointBindEipNum,omitnil,omitempty" name:"EndpointBindEipNum"`
+	// <p>IP超量状态</p>
+	OverUsedStatus *int64 `json:"OverUsedStatus,omitnil,omitempty" name:"OverUsedStatus"`
+
+	// <p>风险端口数</p>
+	PortRiskCount *int64 `json:"PortRiskCount,omitnil,omitempty" name:"PortRiskCount"`
+
+	// <p>公网IP</p>
+	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
+
+	// <p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
+	PublicIpType *int64 `json:"PublicIpType,omitnil,omitempty" name:"PublicIpType"`
+
+	// <p>地域</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
 	// <p>扫描深度</p>
 	ScanMode *string `json:"ScanMode,omitnil,omitempty" name:"ScanMode"`
@@ -11074,29 +11086,17 @@ type EdgeIpInfo struct {
 	// <p>开关状态<br>0 : 关闭<br>1 : 开启<br>2 : 开启中<br>3 : 关闭中<br>4 : 异常</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>私有连接ID</p>
-	EndpointId *string `json:"EndpointId,omitnil,omitempty" name:"EndpointId"`
-
-	// <p>私有连接IP</p>
-	EndpointIp *string `json:"EndpointIp,omitnil,omitempty" name:"EndpointIp"`
-
 	// <p>0 : 旁路<br>1 : 串行<br>2 : 正在模式切换</p>
 	SwitchMode *uint64 `json:"SwitchMode,omitnil,omitempty" name:"SwitchMode"`
-
-	// <p>开关权重</p>
-	SwitchWeight *int64 `json:"SwitchWeight,omitnil,omitempty" name:"SwitchWeight"`
-
-	// <p>域名化CLB的域名</p>
-	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
-
-	// <p>IP超量状态</p>
-	OverUsedStatus *int64 `json:"OverUsedStatus,omitnil,omitempty" name:"OverUsedStatus"`
 
 	// <p>0 都不支持<br>1 支持旁路<br>2 支持串行<br>3 旁路串行都支持</p>
 	SwitchSupportType *int64 `json:"SwitchSupportType,omitnil,omitempty" name:"SwitchSupportType"`
 
-	// <p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
-	EipChecked *int64 `json:"EipChecked,omitnil,omitempty" name:"EipChecked"`
+	// <p>开关权重</p>
+	SwitchWeight *int64 `json:"SwitchWeight,omitnil,omitempty" name:"SwitchWeight"`
+
+	// <p>EIP 所关联的VPC</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 }
 
 type EdgeIpInfoSimple struct {
@@ -11350,23 +11350,23 @@ type ExpandCfwVerticalRequestParams struct {
 	// <p>nat：nat防火墙，ew：东西向防火墙</p>
 	FwType *string `json:"FwType,omitnil,omitempty" name:"FwType"`
 
-	// <p>带宽值</p>
+	// <p>带宽值，单位：Mbps</p>
 	Width *uint64 `json:"Width,omitnil,omitempty" name:"Width"`
 
 	// <p>防火墙实例id</p>
 	CfwInstance *string `json:"CfwInstance,omitnil,omitempty" name:"CfwInstance"`
 
-	// <p>弹性开关 1打开 0 关闭</p>
-	ElasticSwitch *int64 `json:"ElasticSwitch,omitnil,omitempty" name:"ElasticSwitch"`
-
 	// <p>弹性带宽上限，单位Mbps</p>
 	ElasticBandwidth *int64 `json:"ElasticBandwidth,omitnil,omitempty" name:"ElasticBandwidth"`
 
-	// <p>按量计费标签</p>
-	Tags []*TagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
+	// <p>弹性开关 1打开 0 关闭</p>
+	ElasticSwitch *int64 `json:"ElasticSwitch,omitnil,omitempty" name:"ElasticSwitch"`
 
 	// <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
 	ElasticTrafficSwitch *int64 `json:"ElasticTrafficSwitch,omitnil,omitempty" name:"ElasticTrafficSwitch"`
+
+	// <p>按量计费标签</p>
+	Tags []*TagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type ExpandCfwVerticalRequest struct {
@@ -11375,23 +11375,23 @@ type ExpandCfwVerticalRequest struct {
 	// <p>nat：nat防火墙，ew：东西向防火墙</p>
 	FwType *string `json:"FwType,omitnil,omitempty" name:"FwType"`
 
-	// <p>带宽值</p>
+	// <p>带宽值，单位：Mbps</p>
 	Width *uint64 `json:"Width,omitnil,omitempty" name:"Width"`
 
 	// <p>防火墙实例id</p>
 	CfwInstance *string `json:"CfwInstance,omitnil,omitempty" name:"CfwInstance"`
 
-	// <p>弹性开关 1打开 0 关闭</p>
-	ElasticSwitch *int64 `json:"ElasticSwitch,omitnil,omitempty" name:"ElasticSwitch"`
-
 	// <p>弹性带宽上限，单位Mbps</p>
 	ElasticBandwidth *int64 `json:"ElasticBandwidth,omitnil,omitempty" name:"ElasticBandwidth"`
 
-	// <p>按量计费标签</p>
-	Tags []*TagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
+	// <p>弹性开关 1打开 0 关闭</p>
+	ElasticSwitch *int64 `json:"ElasticSwitch,omitnil,omitempty" name:"ElasticSwitch"`
 
 	// <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
 	ElasticTrafficSwitch *int64 `json:"ElasticTrafficSwitch,omitnil,omitempty" name:"ElasticTrafficSwitch"`
+
+	// <p>按量计费标签</p>
+	Tags []*TagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 func (r *ExpandCfwVerticalRequest) ToJsonString() string {
@@ -11409,10 +11409,10 @@ func (r *ExpandCfwVerticalRequest) FromJsonString(s string) error {
 	delete(f, "FwType")
 	delete(f, "Width")
 	delete(f, "CfwInstance")
-	delete(f, "ElasticSwitch")
 	delete(f, "ElasticBandwidth")
-	delete(f, "Tags")
+	delete(f, "ElasticSwitch")
 	delete(f, "ElasticTrafficSwitch")
+	delete(f, "Tags")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ExpandCfwVerticalRequest has unknown keys!", "")
 	}
@@ -11614,11 +11614,11 @@ type FwCidrInfo struct {
 	// 防火墙使用的网段类型，值VpcSelf/Assis/Custom分别代表自有网段优先/扩展网段优先/自定义
 	FwCidrType *string `json:"FwCidrType,omitnil,omitempty" name:"FwCidrType"`
 
-	// 为每个vpc指定防火墙的网段
-	FwCidrLst []*FwVpcCidr `json:"FwCidrLst,omitnil,omitempty" name:"FwCidrLst"`
-
 	// 其他防火墙占用网段，一般是防火墙需要独占vpc时指定的网段
 	ComFwCidr *string `json:"ComFwCidr,omitnil,omitempty" name:"ComFwCidr"`
+
+	// 为每个vpc指定防火墙的网段
+	FwCidrLst []*FwVpcCidr `json:"FwCidrLst,omitnil,omitempty" name:"FwCidrLst"`
 }
 
 type FwDeploy struct {
@@ -11628,6 +11628,9 @@ type FwDeploy struct {
 	// 带宽，单位：Mbps
 	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
+	// 若为cdc防火墙时填充该id
+	CdcId *string `json:"CdcId,omitnil,omitempty" name:"CdcId"`
+
 	// 异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备
 	CrossAZone *int64 `json:"CrossAZone,omitnil,omitempty" name:"CrossAZone"`
 
@@ -11636,20 +11639,17 @@ type FwDeploy struct {
 
 	// 备可用区，为空则选择默认可用区
 	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
-
-	// 若为cdc防火墙时填充该id
-	CdcId *string `json:"CdcId,omitnil,omitempty" name:"CdcId"`
 }
 
 type FwGateway struct {
 	// 防火墙网关id
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
 
-	// 网关所属vpc id
-	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
-
 	// 网关ip地址
 	IpAddress *string `json:"IpAddress,omitnil,omitempty" name:"IpAddress"`
+
+	// 网关所属vpc id
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 }
 
 type FwGroupIdName struct {
@@ -11663,9 +11663,17 @@ type FwGroupIdName struct {
 }
 
 type FwGroupIpFlowStat struct {
-	// IP
+	// 均值带宽，单位：bps
 	// 注意：此字段可能返回 null，表示取不到有效值。
-	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
+	FlowAvg *float64 `json:"FlowAvg,omitnil,omitempty" name:"FlowAvg"`
+
+	// 峰值流量，单位：bps
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FlowMax *int64 `json:"FlowMax,omitnil,omitempty" name:"FlowMax"`
+
+	// 防火墙ID
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FwInsId *string `json:"FwInsId,omitnil,omitempty" name:"FwInsId"`
 
 	// 实例ID
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -11675,6 +11683,18 @@ type FwGroupIpFlowStat struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
+	// IP
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
+
+	// 0 IPV4 , 1 IPV6
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IpVersion *int64 `json:"IpVersion,omitnil,omitempty" name:"IpVersion"`
+
+	// 限速状态
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TcRuleStatus *int64 `json:"TcRuleStatus,omitnil,omitempty" name:"TcRuleStatus"`
+
 	// VPCID
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
@@ -11682,26 +11702,6 @@ type FwGroupIpFlowStat struct {
 	// VPC 名称
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	VpcName *string `json:"VpcName,omitnil,omitempty" name:"VpcName"`
-
-	// 峰值流量
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	FlowMax *int64 `json:"FlowMax,omitnil,omitempty" name:"FlowMax"`
-
-	// 均值带宽
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	FlowAvg *float64 `json:"FlowAvg,omitnil,omitempty" name:"FlowAvg"`
-
-	// 限速状态
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	TcRuleStatus *int64 `json:"TcRuleStatus,omitnil,omitempty" name:"TcRuleStatus"`
-
-	// 防火墙ID
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	FwInsId *string `json:"FwInsId,omitnil,omitempty" name:"FwInsId"`
-
-	// 0 IPV4 , 1 IPV6
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	IpVersion *int64 `json:"IpVersion,omitnil,omitempty" name:"IpVersion"`
 }
 
 type FwGroupSwitch struct {
@@ -11717,17 +11717,13 @@ type FwGroupSwitch struct {
 }
 
 type FwGroupSwitchShow struct {
-	// 防火墙开关ID
-	SwitchId *string `json:"SwitchId,omitnil,omitempty" name:"SwitchId"`
+	// 0-非sase实例，忽略，1-未绑定状态，2-已绑定
+	AttachWithEdge *int64 `json:"AttachWithEdge,omitnil,omitempty" name:"AttachWithEdge"`
 
-	// 防火墙开关NAME
-	SwitchName *string `json:"SwitchName,omitnil,omitempty" name:"SwitchName"`
-
-	// 互通模式
-	SwitchMode *int64 `json:"SwitchMode,omitnil,omitempty" name:"SwitchMode"`
-
-	// 开关边连接类型 0：对等连接， 1：云连网
-	ConnectType *int64 `json:"ConnectType,omitnil,omitempty" name:"ConnectType"`
+	// 开关是否处于bypass状态
+	// 0：正常状态
+	// 1：bypass状态
+	BypassStatus *int64 `json:"BypassStatus,omitnil,omitempty" name:"BypassStatus"`
 
 	// 连接ID
 	ConnectId *string `json:"ConnectId,omitnil,omitempty" name:"ConnectId"`
@@ -11735,11 +11731,17 @@ type FwGroupSwitchShow struct {
 	// 连接名称
 	ConnectName *string `json:"ConnectName,omitnil,omitempty" name:"ConnectName"`
 
-	// 源实例信息
-	SrcInstancesInfo []*NetInstancesInfo `json:"SrcInstancesInfo,omitnil,omitempty" name:"SrcInstancesInfo"`
+	// 开关边连接类型 0：对等连接， 1：云连网
+	ConnectType *int64 `json:"ConnectType,omitnil,omitempty" name:"ConnectType"`
+
+	// 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
+	CrossEdgeStatus *int64 `json:"CrossEdgeStatus,omitnil,omitempty" name:"CrossEdgeStatus"`
 
 	// 目的实例信息
 	DstInstancesInfo []*NetInstancesInfo `json:"DstInstancesInfo,omitnil,omitempty" name:"DstInstancesInfo"`
+
+	// 开关状态 0：关 ， 1：开
+	Enable *int64 `json:"Enable,omitnil,omitempty" name:"Enable"`
 
 	// 防火墙(组)数据
 	FwGroupId *string `json:"FwGroupId,omitnil,omitempty" name:"FwGroupId"`
@@ -11747,42 +11749,40 @@ type FwGroupSwitchShow struct {
 	// 防火墙(组)名称
 	FwGroupName *string `json:"FwGroupName,omitnil,omitempty" name:"FwGroupName"`
 
-	// 开关状态 0：关 ， 1：开
-	Enable *int64 `json:"Enable,omitnil,omitempty" name:"Enable"`
-
-	// 开关的状态 0：正常， 1：转换中
-	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
-
-	// 0-非sase实例，忽略，1-未绑定状态，2-已绑定
-	AttachWithEdge *int64 `json:"AttachWithEdge,omitnil,omitempty" name:"AttachWithEdge"`
-
-	// 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
-	CrossEdgeStatus *int64 `json:"CrossEdgeStatus,omitnil,omitempty" name:"CrossEdgeStatus"`
+	// 开关关联的防火墙实例列表
+	FwInsLst []*VpcFwInstanceShow `json:"FwInsLst,omitnil,omitempty" name:"FwInsLst"`
 
 	// 网络经过VPC防火墙CVM所在地域
 	FwInsRegion []*string `json:"FwInsRegion,omitnil,omitempty" name:"FwInsRegion"`
 
+	// 0: ipv4 , 1:ipv6
+	IpVersion *int64 `json:"IpVersion,omitnil,omitempty" name:"IpVersion"`
+
 	// 0 观察 1 拦截 2 严格 3 关闭 4 不支持ips 前端展示tag
 	IpsAction *int64 `json:"IpsAction,omitnil,omitempty" name:"IpsAction"`
 
-	// 开关关联的防火墙实例列表
-	FwInsLst []*VpcFwInstanceShow `json:"FwInsLst,omitnil,omitempty" name:"FwInsLst"`
+	// 源实例信息
+	SrcInstancesInfo []*NetInstancesInfo `json:"SrcInstancesInfo,omitnil,omitempty" name:"SrcInstancesInfo"`
 
-	// 开关是否处于bypass状态
-	// 0：正常状态
-	// 1：bypass状态
-	BypassStatus *int64 `json:"BypassStatus,omitnil,omitempty" name:"BypassStatus"`
+	// 开关的状态 0：正常， 1：转换中
+	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 0: ipv4 , 1:ipv6
-	IpVersion *int64 `json:"IpVersion,omitnil,omitempty" name:"IpVersion"`
+	// 防火墙开关ID
+	SwitchId *string `json:"SwitchId,omitnil,omitempty" name:"SwitchId"`
+
+	// 互通模式
+	SwitchMode *int64 `json:"SwitchMode,omitnil,omitempty" name:"SwitchMode"`
+
+	// 防火墙开关NAME
+	SwitchName *string `json:"SwitchName,omitnil,omitempty" name:"SwitchName"`
 }
 
 type FwVpcCidr struct {
-	// vpc的id
-	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
-
 	// 防火墙网段，最少/24的网段
 	FwCidr *string `json:"FwCidr,omitnil,omitempty" name:"FwCidr"`
+
+	// vpc的id
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 }
 
 type IPDefendStatus struct {
@@ -11892,25 +11892,25 @@ type IntrusionDefenseRule struct {
 	// 规则结束时间，格式：2006-01-02 15:04:05，必须大于当前时间
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 规则IP地址，IP与Domain必填其中之一
-	IP *string `json:"IP,omitnil,omitempty" name:"IP"`
+	// 备注信息，长度不能超过50
+	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
 	// 规则域名，IP与Domain必填其中之一
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
+	// 规则IP地址，IP与Domain必填其中之一
+	IP *string `json:"IP,omitnil,omitempty" name:"IP"`
+
 	// 规则开始时间
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
-
-	// 备注信息，长度不能超过50
-	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 }
 
 type IocListData struct {
-	// 待处置IP地址，IP/Domain字段二选一
-	IP *string `json:"IP,omitnil,omitempty" name:"IP"`
-
 	// 只能为0或者1   0代表出站 1代表入站
 	Direction *int64 `json:"Direction,omitnil,omitempty" name:"Direction"`
+
+	// 待处置IP地址，IP/Domain字段二选一
+	IP *string `json:"IP,omitnil,omitempty" name:"IP"`
 
 	// 待处置域名，IP/Domain字段二选一
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
@@ -12031,14 +12031,14 @@ type ModifyAcRuleRequestParams struct {
 	// 规则数组
 	Data []*RuleInfoData `json:"Data,omitnil,omitempty" name:"Data"`
 
-	// EdgeId值
+	// NAT地域
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// VPC 间防火墙两个 VPC 之间的边 ID，可通过 DescribeVpcFwGroupSwitch 或 DescribeVpcAclEdgeRange 接口获取
 	EdgeId *string `json:"EdgeId,omitnil,omitempty" name:"EdgeId"`
 
 	// 访问规则状态
 	Enable *int64 `json:"Enable,omitnil,omitempty" name:"Enable"`
-
-	// NAT地域
-	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 }
 
 type ModifyAcRuleRequest struct {
@@ -12047,14 +12047,14 @@ type ModifyAcRuleRequest struct {
 	// 规则数组
 	Data []*RuleInfoData `json:"Data,omitnil,omitempty" name:"Data"`
 
-	// EdgeId值
+	// NAT地域
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// VPC 间防火墙两个 VPC 之间的边 ID，可通过 DescribeVpcFwGroupSwitch 或 DescribeVpcAclEdgeRange 接口获取
 	EdgeId *string `json:"EdgeId,omitnil,omitempty" name:"EdgeId"`
 
 	// 访问规则状态
 	Enable *int64 `json:"Enable,omitnil,omitempty" name:"Enable"`
-
-	// NAT地域
-	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 }
 
 func (r *ModifyAcRuleRequest) ToJsonString() string {
@@ -12070,9 +12070,9 @@ func (r *ModifyAcRuleRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "Data")
+	delete(f, "Area")
 	delete(f, "EdgeId")
 	delete(f, "Enable")
-	delete(f, "Area")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAcRuleRequest has unknown keys!", "")
 	}
@@ -12081,11 +12081,11 @@ func (r *ModifyAcRuleRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAcRuleResponseParams struct {
-	// 状态值，0:操作成功，非0：操作失败
-	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
-
 	// 返回多余的信息
 	Info *string `json:"Info,omitnil,omitempty" name:"Info"`
+
+	// 状态值，0:操作成功，非0：操作失败
+	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -12173,12 +12173,6 @@ func (r *ModifyAclRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAddressTemplateRequestParams struct {
-	// 地址模板唯一Id
-	Uuid *string `json:"Uuid,omitnil,omitempty" name:"Uuid"`
-
-	// 模板名称
-	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
-
 	// 模板描述
 	Detail *string `json:"Detail,omitnil,omitempty" name:"Detail"`
 
@@ -12186,8 +12180,14 @@ type ModifyAddressTemplateRequestParams struct {
 	// Type为5，域名模板eg：www.qq.com,www.tencent.com
 	IpString *string `json:"IpString,omitnil,omitempty" name:"IpString"`
 
+	// 模板名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
 	// 1 ip模板  5 域名模板
 	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// 地址模板唯一Id
+	Uuid *string `json:"Uuid,omitnil,omitempty" name:"Uuid"`
 
 	// 协议端口模板，协议类型，4:4层协议，7:7层协议。Type=6时必填。
 	ProtocolType *string `json:"ProtocolType,omitnil,omitempty" name:"ProtocolType"`
@@ -12196,12 +12196,6 @@ type ModifyAddressTemplateRequestParams struct {
 type ModifyAddressTemplateRequest struct {
 	*tchttp.BaseRequest
 	
-	// 地址模板唯一Id
-	Uuid *string `json:"Uuid,omitnil,omitempty" name:"Uuid"`
-
-	// 模板名称
-	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
-
 	// 模板描述
 	Detail *string `json:"Detail,omitnil,omitempty" name:"Detail"`
 
@@ -12209,8 +12203,14 @@ type ModifyAddressTemplateRequest struct {
 	// Type为5，域名模板eg：www.qq.com,www.tencent.com
 	IpString *string `json:"IpString,omitnil,omitempty" name:"IpString"`
 
+	// 模板名称
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
 	// 1 ip模板  5 域名模板
 	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// 地址模板唯一Id
+	Uuid *string `json:"Uuid,omitnil,omitempty" name:"Uuid"`
 
 	// 协议端口模板，协议类型，4:4层协议，7:7层协议。Type=6时必填。
 	ProtocolType *string `json:"ProtocolType,omitnil,omitempty" name:"ProtocolType"`
@@ -12228,11 +12228,11 @@ func (r *ModifyAddressTemplateRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "Uuid")
-	delete(f, "Name")
 	delete(f, "Detail")
 	delete(f, "IpString")
+	delete(f, "Name")
 	delete(f, "Type")
+	delete(f, "Uuid")
 	delete(f, "ProtocolType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAddressTemplateRequest has unknown keys!", "")
@@ -12242,14 +12242,14 @@ func (r *ModifyAddressTemplateRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAddressTemplateResponseParams struct {
-	// 创建结果,0成功
+	// 规则数上限配置
+	RuleLimitNum *int64 `json:"RuleLimitNum,omitnil,omitempty" name:"RuleLimitNum"`
+
+	// 修改结果，0成功
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// 唯一Id
 	Uuid *string `json:"Uuid,omitnil,omitempty" name:"Uuid"`
-
-	// 规则数上限配置
-	RuleLimitNum *int64 `json:"RuleLimitNum,omitnil,omitempty" name:"RuleLimitNum"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -12276,7 +12276,7 @@ type ModifyAllPublicIPSwitchStatusRequestParams struct {
 	// 状态，0：关闭，1：开启
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 选中的防火墙开关Id
+	// 选中的防火墙公网 IP 列表
 	FireWallPublicIPs []*string `json:"FireWallPublicIPs,omitnil,omitempty" name:"FireWallPublicIPs"`
 }
 
@@ -12286,7 +12286,7 @@ type ModifyAllPublicIPSwitchStatusRequest struct {
 	// 状态，0：关闭，1：开启
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 选中的防火墙开关Id
+	// 选中的防火墙公网 IP 列表
 	FireWallPublicIPs []*string `json:"FireWallPublicIPs,omitnil,omitempty" name:"FireWallPublicIPs"`
 }
 
@@ -12312,11 +12312,11 @@ func (r *ModifyAllPublicIPSwitchStatusRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAllPublicIPSwitchStatusResponseParams struct {
-	// 接口返回信息
-	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
-
 	// 接口返回错误码，0请求成功  非0失败
 	ReturnCode *int64 `json:"ReturnCode,omitnil,omitempty" name:"ReturnCode"`
+
+	// 接口返回信息
+	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -12421,20 +12421,20 @@ func (r *ModifyAllRuleStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAssetScanRequestParams struct {
-	// 扫描范围：1端口, 2端口+漏扫
-	ScanRange *int64 `json:"ScanRange,omitnil,omitempty" name:"ScanRange"`
+	// 扫描类型：1立即扫描 2 周期任务
+	RangeType *int64 `json:"RangeType,omitnil,omitempty" name:"RangeType"`
 
 	// 扫描深度：'heavy', 'medium', 'light'
 	ScanDeep *string `json:"ScanDeep,omitnil,omitempty" name:"ScanDeep"`
 
-	// 扫描类型：1立即扫描 2 周期任务
-	RangeType *int64 `json:"RangeType,omitnil,omitempty" name:"RangeType"`
-
-	// RangeType为2 是必须添加，定时任务时间
-	ScanPeriod *string `json:"ScanPeriod,omitnil,omitempty" name:"ScanPeriod"`
+	// 扫描范围：1端口, 2端口+漏扫
+	ScanRange *int64 `json:"ScanRange,omitnil,omitempty" name:"ScanRange"`
 
 	// 立即扫描这个字段传过滤的扫描集合
 	ScanFilterIp []*string `json:"ScanFilterIp,omitnil,omitempty" name:"ScanFilterIp"`
+
+	// RangeType为2 时必须添加，定时任务时间
+	ScanPeriod *string `json:"ScanPeriod,omitnil,omitempty" name:"ScanPeriod"`
 
 	// 1全量2单个
 	ScanType *int64 `json:"ScanType,omitnil,omitempty" name:"ScanType"`
@@ -12443,20 +12443,20 @@ type ModifyAssetScanRequestParams struct {
 type ModifyAssetScanRequest struct {
 	*tchttp.BaseRequest
 	
-	// 扫描范围：1端口, 2端口+漏扫
-	ScanRange *int64 `json:"ScanRange,omitnil,omitempty" name:"ScanRange"`
+	// 扫描类型：1立即扫描 2 周期任务
+	RangeType *int64 `json:"RangeType,omitnil,omitempty" name:"RangeType"`
 
 	// 扫描深度：'heavy', 'medium', 'light'
 	ScanDeep *string `json:"ScanDeep,omitnil,omitempty" name:"ScanDeep"`
 
-	// 扫描类型：1立即扫描 2 周期任务
-	RangeType *int64 `json:"RangeType,omitnil,omitempty" name:"RangeType"`
-
-	// RangeType为2 是必须添加，定时任务时间
-	ScanPeriod *string `json:"ScanPeriod,omitnil,omitempty" name:"ScanPeriod"`
+	// 扫描范围：1端口, 2端口+漏扫
+	ScanRange *int64 `json:"ScanRange,omitnil,omitempty" name:"ScanRange"`
 
 	// 立即扫描这个字段传过滤的扫描集合
 	ScanFilterIp []*string `json:"ScanFilterIp,omitnil,omitempty" name:"ScanFilterIp"`
+
+	// RangeType为2 时必须添加，定时任务时间
+	ScanPeriod *string `json:"ScanPeriod,omitnil,omitempty" name:"ScanPeriod"`
 
 	// 1全量2单个
 	ScanType *int64 `json:"ScanType,omitnil,omitempty" name:"ScanType"`
@@ -12474,11 +12474,11 @@ func (r *ModifyAssetScanRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "ScanRange")
-	delete(f, "ScanDeep")
 	delete(f, "RangeType")
-	delete(f, "ScanPeriod")
+	delete(f, "ScanDeep")
+	delete(f, "ScanRange")
 	delete(f, "ScanFilterIp")
+	delete(f, "ScanPeriod")
 	delete(f, "ScanType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAssetScanRequest has unknown keys!", "")
@@ -12488,11 +12488,11 @@ func (r *ModifyAssetScanRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAssetScanResponseParams struct {
-	// 接口返回信息
-	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
-
 	// 接口返回错误码，0请求成功  非0失败
 	ReturnCode *int64 `json:"ReturnCode,omitnil,omitempty" name:"ReturnCode"`
+
+	// 接口返回信息
+	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
 
 	// 状态值 0：成功，1 执行扫描中,其他：失败
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
@@ -12579,45 +12579,45 @@ func (r *ModifyAssetSyncResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyBlockIgnoreListRequestParams struct {
-	// <p>1封禁列表 2 放通列表</p>
-	RuleType *int64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
-
 	// <p>IP、Domain二选一（注：封禁列表，只能填写IP），不能同时为空</p>
 	IOC []*IocListData `json:"IOC,omitnil,omitempty" name:"IOC"`
 
 	// <p>可选值：delete（删除）、edit（编辑）、add（添加）  其他值无效</p>
 	IocAction *string `json:"IocAction,omitnil,omitempty" name:"IocAction"`
 
-	// <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填</p>
-	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+	// <p>1封禁列表 2 放通列表</p>
+	RuleType *int64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
 	// <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填，必须大于当前时间且大于StartTime</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// <p>是否来自微信</p><p>取值范围：[0, 1]</p>
 	IsFromWeChat *int64 `json:"IsFromWeChat,omitnil,omitempty" name:"IsFromWeChat"`
+
+	// <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 }
 
 type ModifyBlockIgnoreListRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>1封禁列表 2 放通列表</p>
-	RuleType *int64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
-
 	// <p>IP、Domain二选一（注：封禁列表，只能填写IP），不能同时为空</p>
 	IOC []*IocListData `json:"IOC,omitnil,omitempty" name:"IOC"`
 
 	// <p>可选值：delete（删除）、edit（编辑）、add（添加）  其他值无效</p>
 	IocAction *string `json:"IocAction,omitnil,omitempty" name:"IocAction"`
 
-	// <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填</p>
-	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+	// <p>1封禁列表 2 放通列表</p>
+	RuleType *int64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
 	// <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填，必须大于当前时间且大于StartTime</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// <p>是否来自微信</p><p>取值范围：[0, 1]</p>
 	IsFromWeChat *int64 `json:"IsFromWeChat,omitnil,omitempty" name:"IsFromWeChat"`
+
+	// <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 }
 
 func (r *ModifyBlockIgnoreListRequest) ToJsonString() string {
@@ -12632,12 +12632,12 @@ func (r *ModifyBlockIgnoreListRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "RuleType")
 	delete(f, "IOC")
 	delete(f, "IocAction")
-	delete(f, "StartTime")
+	delete(f, "RuleType")
 	delete(f, "EndTime")
 	delete(f, "IsFromWeChat")
+	delete(f, "StartTime")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyBlockIgnoreListRequest has unknown keys!", "")
 	}
@@ -12646,11 +12646,11 @@ func (r *ModifyBlockIgnoreListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyBlockIgnoreListResponseParams struct {
-	// <p>接口返回信息</p>
-	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
-
 	// <p>接口返回错误码，0请求成功  非0失败</p>
 	ReturnCode *uint64 `json:"ReturnCode,omitnil,omitempty" name:"ReturnCode"`
+
+	// <p>接口返回信息</p>
+	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -12864,14 +12864,14 @@ func (r *ModifyBlockTopResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyClusterFwBypassRequestParams struct {
-	// <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
-	FwType *string `json:"FwType,omitnil,omitempty" name:"FwType"`
-
-	// <p>云联网实例ID</p>
+	// <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
 	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 
 	// <p>Bypass开关，true-开启Bypass（禁用正常下一跳，流量绕过防火墙），false-关闭Bypass（启用正常下一跳，流量经过防火墙）</p>
 	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
+	FwType *string `json:"FwType,omitnil,omitempty" name:"FwType"`
 
 	// <p>NAT防火墙实例ID，FwType为nat时必填</p>
 	NatInsId *string `json:"NatInsId,omitnil,omitempty" name:"NatInsId"`
@@ -12880,14 +12880,14 @@ type ModifyClusterFwBypassRequestParams struct {
 type ModifyClusterFwBypassRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
-	FwType *string `json:"FwType,omitnil,omitempty" name:"FwType"`
-
-	// <p>云联网实例ID</p>
+	// <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
 	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 
 	// <p>Bypass开关，true-开启Bypass（禁用正常下一跳，流量绕过防火墙），false-关闭Bypass（启用正常下一跳，流量经过防火墙）</p>
 	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
+	FwType *string `json:"FwType,omitnil,omitempty" name:"FwType"`
 
 	// <p>NAT防火墙实例ID，FwType为nat时必填</p>
 	NatInsId *string `json:"NatInsId,omitnil,omitempty" name:"NatInsId"`
@@ -12905,9 +12905,9 @@ func (r *ModifyClusterFwBypassRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "FwType")
 	delete(f, "CcnId")
 	delete(f, "Enable")
+	delete(f, "FwType")
 	delete(f, "NatInsId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyClusterFwBypassRequest has unknown keys!", "")
@@ -13643,39 +13643,39 @@ func (r *ModifyNatAcRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyNatFwReSelectRequestParams struct {
+	// <p>防火墙实例id</p>
+	CfwInstance *string `json:"CfwInstance,omitnil,omitempty" name:"CfwInstance"`
+
 	// <p>模式 1：接入模式；0：新增模式</p>
 	Mode *int64 `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// <p>防火墙实例id</p>
-	CfwInstance *string `json:"CfwInstance,omitnil,omitempty" name:"CfwInstance"`
+	// <p>指定防火墙使用网段信息</p>
+	FwCidrInfo *FwCidrInfo `json:"FwCidrInfo,omitnil,omitempty" name:"FwCidrInfo"`
 
 	// <p>接入模式重新接入的nat网关列表，其中NatGwList和VpcList只能传递一个。</p>
 	NatGwList []*string `json:"NatGwList,omitnil,omitempty" name:"NatGwList"`
 
-	// <p>新增模式重新接入的vpc列表，其中NatGwList和NatgwList只能传递一个。</p>
+	// <p>新增模式重新接入的vpc列表，其中NatGwList和VpcList只能传递一个。</p>
 	VpcList []*string `json:"VpcList,omitnil,omitempty" name:"VpcList"`
-
-	// <p>指定防火墙使用网段信息</p>
-	FwCidrInfo *FwCidrInfo `json:"FwCidrInfo,omitnil,omitempty" name:"FwCidrInfo"`
 }
 
 type ModifyNatFwReSelectRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>防火墙实例id</p>
+	CfwInstance *string `json:"CfwInstance,omitnil,omitempty" name:"CfwInstance"`
+
 	// <p>模式 1：接入模式；0：新增模式</p>
 	Mode *int64 `json:"Mode,omitnil,omitempty" name:"Mode"`
 
-	// <p>防火墙实例id</p>
-	CfwInstance *string `json:"CfwInstance,omitnil,omitempty" name:"CfwInstance"`
+	// <p>指定防火墙使用网段信息</p>
+	FwCidrInfo *FwCidrInfo `json:"FwCidrInfo,omitnil,omitempty" name:"FwCidrInfo"`
 
 	// <p>接入模式重新接入的nat网关列表，其中NatGwList和VpcList只能传递一个。</p>
 	NatGwList []*string `json:"NatGwList,omitnil,omitempty" name:"NatGwList"`
 
-	// <p>新增模式重新接入的vpc列表，其中NatGwList和NatgwList只能传递一个。</p>
+	// <p>新增模式重新接入的vpc列表，其中NatGwList和VpcList只能传递一个。</p>
 	VpcList []*string `json:"VpcList,omitnil,omitempty" name:"VpcList"`
-
-	// <p>指定防火墙使用网段信息</p>
-	FwCidrInfo *FwCidrInfo `json:"FwCidrInfo,omitnil,omitempty" name:"FwCidrInfo"`
 }
 
 func (r *ModifyNatFwReSelectRequest) ToJsonString() string {
@@ -13690,11 +13690,11 @@ func (r *ModifyNatFwReSelectRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "Mode")
 	delete(f, "CfwInstance")
+	delete(f, "Mode")
+	delete(f, "FwCidrInfo")
 	delete(f, "NatGwList")
 	delete(f, "VpcList")
-	delete(f, "FwCidrInfo")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyNatFwReSelectRequest has unknown keys!", "")
 	}
@@ -14968,17 +14968,17 @@ type NDRAssetServiceStats struct {
 }
 
 type NatCcnSwitchConfig struct {
+	// <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
+
 	// <p>NAT防火墙实例ID</p>
 	NatInsId *string `json:"NatInsId,omitnil,omitempty" name:"NatInsId"`
 
-	// <p>云联网实例ID</p>
-	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
+	// <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
+	RoutingMode *int64 `json:"RoutingMode,omitnil,omitempty" name:"RoutingMode"`
 
 	// <p>开关接入模式，1:自动接入，2:手动接入</p>
 	SwitchMode *int64 `json:"SwitchMode,omitnil,omitempty" name:"SwitchMode"`
-
-	// <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
-	RoutingMode *int64 `json:"RoutingMode,omitnil,omitempty" name:"RoutingMode"`
 
 	// <p>接入的实例列表</p>
 	AccessInstanceList []*AccessInstanceInfo `json:"AccessInstanceList,omitnil,omitempty" name:"AccessInstanceList"`
@@ -15142,74 +15142,53 @@ type NatFwSwitchDetailS struct {
 }
 
 type NatInstanceInfo struct {
+	// <p>实例带宽大小 Mbps</p>
+	BandWidth *int64 `json:"BandWidth,omitnil,omitempty" name:"BandWidth"`
+
+	// <p>公网ip数组</p>
+	EipAddress []*string `json:"EipAddress,omitnil,omitempty" name:"EipAddress"`
+
+	// <p>弹性带宽，单位Mbps</p>
+	ElasticBandwidth *int64 `json:"ElasticBandwidth,omitnil,omitempty" name:"ElasticBandwidth"`
+
+	// <p>弹性开关<br>1 打开<br>0 关闭</p>
+	ElasticSwitch *int64 `json:"ElasticSwitch,omitnil,omitempty" name:"ElasticSwitch"`
+
+	// <p>按流量弹性开关</p><p>默认值：0</p>
+	ElasticTrafficSwitch *int64 `json:"ElasticTrafficSwitch,omitnil,omitempty" name:"ElasticTrafficSwitch"`
+
+	// <p>实例引擎版本</p>
+	EngineVersion *string `json:"EngineVersion,omitnil,omitempty" name:"EngineVersion"`
+
+	// <p>0: 新增模式，1:接入模式</p>
+	FwMode *int64 `json:"FwMode,omitnil,omitempty" name:"FwMode"`
+
+	// <p>入向带宽峰值 bps</p>
+	InFlowMax *int64 `json:"InFlowMax,omitnil,omitempty" name:"InFlowMax"`
+
+	// <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+	IsFirstAfterPay *int64 `json:"IsFirstAfterPay,omitnil,omitempty" name:"IsFirstAfterPay"`
+
 	// <p>nat实例id</p>
 	NatinsId *string `json:"NatinsId,omitnil,omitempty" name:"NatinsId"`
 
 	// <p>nat实例名称</p>
 	NatinsName *string `json:"NatinsName,omitnil,omitempty" name:"NatinsName"`
 
-	// <p>实例所在地域</p>
-	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
-
-	// <p>0: 新增模式，1:接入模式</p>
-	FwMode *int64 `json:"FwMode,omitnil,omitempty" name:"FwMode"`
-
-	// <p>实例带宽大小 Mbps</p>
-	BandWidth *int64 `json:"BandWidth,omitnil,omitempty" name:"BandWidth"`
-
-	// <p>入向带宽峰值 bps</p>
-	InFlowMax *int64 `json:"InFlowMax,omitnil,omitempty" name:"InFlowMax"`
+	// <p>是否需要升级引擎 支持 nat拨测 1需要 0不需要</p>
+	NeedProbeEngineUpdate *int64 `json:"NeedProbeEngineUpdate,omitnil,omitempty" name:"NeedProbeEngineUpdate"`
 
 	// <p>出向带宽峰值 bps</p>
 	OutFlowMax *uint64 `json:"OutFlowMax,omitnil,omitempty" name:"OutFlowMax"`
 
-	// <p>地域中文信息</p>
-	RegionZh *string `json:"RegionZh,omitnil,omitempty" name:"RegionZh"`
-
-	// <p>公网ip数组</p>
-	EipAddress []*string `json:"EipAddress,omitnil,omitempty" name:"EipAddress"`
-
-	// <p>内外使用ip数组</p>
-	VpcIp []*string `json:"VpcIp,omitnil,omitempty" name:"VpcIp"`
-
-	// <p>实例关联子网数组</p>
-	Subnets []*string `json:"Subnets,omitnil,omitempty" name:"Subnets"`
-
-	// <p>0 :正常 1：正在初始化</p>
-	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
+	// <p>实例所在地域</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
 	// <p>地域区域信息</p>
 	RegionDetail *string `json:"RegionDetail,omitnil,omitempty" name:"RegionDetail"`
 
-	// <p>实例所在可用区</p>
-	ZoneZh *string `json:"ZoneZh,omitnil,omitempty" name:"ZoneZh"`
-
-	// <p>实例所在可用区</p>
-	ZoneZhBak *string `json:"ZoneZhBak,omitnil,omitempty" name:"ZoneZhBak"`
-
-	// <p>已使用规则数</p>
-	RuleUsed *uint64 `json:"RuleUsed,omitnil,omitempty" name:"RuleUsed"`
-
-	// <p>实例的规则限制最大规格数</p>
-	RuleMax *uint64 `json:"RuleMax,omitnil,omitempty" name:"RuleMax"`
-
-	// <p>实例引擎版本</p>
-	EngineVersion *string `json:"EngineVersion,omitnil,omitempty" name:"EngineVersion"`
-
-	// <p>引擎是否可升级：0，不可升级；1，可升级</p>
-	UpdateEnable *int64 `json:"UpdateEnable,omitnil,omitempty" name:"UpdateEnable"`
-
-	// <p>是的需要升级引擎 支持 nat拨测 1需要 0不需要</p>
-	NeedProbeEngineUpdate *int64 `json:"NeedProbeEngineUpdate,omitnil,omitempty" name:"NeedProbeEngineUpdate"`
-
-	// <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-	TrafficMode *string `json:"TrafficMode,omitnil,omitempty" name:"TrafficMode"`
-
-	// <p>实例主所在可用区</p>
-	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
-
-	// <p>实例备所在可用区</p>
-	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
+	// <p>地域中文信息</p>
+	RegionZh *string `json:"RegionZh,omitnil,omitempty" name:"RegionZh"`
 
 	// <p>引擎预约升级时间</p>
 	ReserveTime *string `json:"ReserveTime,omitnil,omitempty" name:"ReserveTime"`
@@ -15220,17 +15199,38 @@ type NatInstanceInfo struct {
 	// <p>引擎预约升级版本状态 stable:稳定版；previewed:预览版</p>
 	ReserveVersionState *string `json:"ReserveVersionState,omitnil,omitempty" name:"ReserveVersionState"`
 
-	// <p>弹性开关<br>1 打开<br>0 关闭</p>
-	ElasticSwitch *int64 `json:"ElasticSwitch,omitnil,omitempty" name:"ElasticSwitch"`
+	// <p>实例的规则限制最大规格数</p>
+	RuleMax *uint64 `json:"RuleMax,omitnil,omitempty" name:"RuleMax"`
 
-	// <p>弹性带宽，单位Mbps</p>
-	ElasticBandwidth *int64 `json:"ElasticBandwidth,omitnil,omitempty" name:"ElasticBandwidth"`
+	// <p>已使用规则数</p>
+	RuleUsed *uint64 `json:"RuleUsed,omitnil,omitempty" name:"RuleUsed"`
 
-	// <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
-	IsFirstAfterPay *int64 `json:"IsFirstAfterPay,omitnil,omitempty" name:"IsFirstAfterPay"`
+	// <p>0 :正常 1：正在初始化</p>
+	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>按流量弹性开关</p><p>默认值：0</p>
-	ElasticTrafficSwitch *int64 `json:"ElasticTrafficSwitch,omitnil,omitempty" name:"ElasticTrafficSwitch"`
+	// <p>实例关联子网数组</p>
+	Subnets []*string `json:"Subnets,omitnil,omitempty" name:"Subnets"`
+
+	// <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
+	TrafficMode *string `json:"TrafficMode,omitnil,omitempty" name:"TrafficMode"`
+
+	// <p>引擎是否可升级：0，不可升级；1，可升级</p>
+	UpdateEnable *int64 `json:"UpdateEnable,omitnil,omitempty" name:"UpdateEnable"`
+
+	// <p>内外使用ip数组</p>
+	VpcIp []*string `json:"VpcIp,omitnil,omitempty" name:"VpcIp"`
+
+	// <p>实例主所在可用区</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>实例备所在可用区</p>
+	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
+
+	// <p>实例所在可用区</p>
+	ZoneZh *string `json:"ZoneZh,omitnil,omitempty" name:"ZoneZh"`
+
+	// <p>实例所在可用区</p>
+	ZoneZhBak *string `json:"ZoneZhBak,omitnil,omitempty" name:"ZoneZhBak"`
 }
 
 type NatSwitchListData struct {
@@ -15315,14 +15315,14 @@ type NatSwitchListData struct {
 }
 
 type NetInstancesInfo struct {
+	// 网络cidr (多段以逗号分隔)
+	InstanceCidr *string `json:"InstanceCidr,omitnil,omitempty" name:"InstanceCidr"`
+
 	// 网络实例ID
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
 	// 网络实例名称
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
-
-	// 网络cidr (多段以逗号分隔)
-	InstanceCidr *string `json:"InstanceCidr,omitnil,omitempty" name:"InstanceCidr"`
 
 	// 网络实例所在地域
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
@@ -15332,28 +15332,23 @@ type NewModeItems struct {
 	// 新增模式下接入的vpc列表
 	VpcList []*string `json:"VpcList,omitnil,omitempty" name:"VpcList"`
 
-	// 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
-	Eips []*string `json:"Eips,omitnil,omitempty" name:"Eips"`
-
 	// 新增模式下新增绑定的出口弹性公网ip个数，其中Eips和AddCount至少传递一个。
 	AddCount *int64 `json:"AddCount,omitnil,omitempty" name:"AddCount"`
+
+	// 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
+	Eips []*string `json:"Eips,omitnil,omitempty" name:"Eips"`
 }
 
 type OfflineExportTask struct {
-	// 任务ID
-	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
-
-	// 任务名称
-	TaskName *string `json:"TaskName,omitnil,omitempty" name:"TaskName"`
-
 	// 创建时间
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
 	// 日志总数
 	DataLength *uint64 `json:"DataLength,omitnil,omitempty" name:"DataLength"`
 
-	// 任务状态，0等待下载，1下载中，2下载完成，3下载失败，4文件过期
-	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+	// 导出失败信息
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ErrorInfo *string `json:"ErrorInfo,omitnil,omitempty" name:"ErrorInfo"`
 
 	// 文件过期时间
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
@@ -15361,9 +15356,14 @@ type OfflineExportTask struct {
 	// 下载进度
 	Progress *float64 `json:"Progress,omitnil,omitempty" name:"Progress"`
 
-	// 导出失败信息
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	ErrorInfo *string `json:"ErrorInfo,omitnil,omitempty" name:"ErrorInfo"`
+	// 任务状态，0等待下载，1下载中，2下载完成，3下载失败，4文件过期
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 任务名称
+	TaskName *string `json:"TaskName,omitnil,omitempty" name:"TaskName"`
 
 	// 是否使用Cos
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -16294,59 +16294,59 @@ type RuleChangeItem struct {
 }
 
 type RuleInfoData struct {
-	// 执行顺序
-	OrderIndex *uint64 `json:"OrderIndex,omitnil,omitempty" name:"OrderIndex"`
-
-	// 访问源
-	SourceIp *string `json:"SourceIp,omitnil,omitempty" name:"SourceIp"`
-
-	// 访问目的
-	TargetIp *string `json:"TargetIp,omitnil,omitempty" name:"TargetIp"`
-
-	// 协议
-	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
-
-	// 策略, 0：观察，1：阻断，2：放行
-	Strategy *string `json:"Strategy,omitnil,omitempty" name:"Strategy"`
-
-	// 访问源类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
-	SourceType *uint64 `json:"SourceType,omitnil,omitempty" name:"SourceType"`
+	// 描述
+	Detail *string `json:"Detail,omitnil,omitempty" name:"Detail"`
 
 	// 方向，0：出站，1：入站
 	Direction *uint64 `json:"Direction,omitnil,omitempty" name:"Direction"`
 
-	// 描述
-	Detail *string `json:"Detail,omitnil,omitempty" name:"Detail"`
+	// 执行顺序
+	OrderIndex *uint64 `json:"OrderIndex,omitnil,omitempty" name:"OrderIndex"`
+
+	// 协议
+	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
+
+	// 访问源
+	SourceIp *string `json:"SourceIp,omitnil,omitempty" name:"SourceIp"`
+
+	// 访问源类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
+	SourceType *uint64 `json:"SourceType,omitnil,omitempty" name:"SourceType"`
+
+	// 策略, 0：观察，1：阻断，2：放行
+	Strategy *string `json:"Strategy,omitnil,omitempty" name:"Strategy"`
+
+	// 访问目的
+	TargetIp *string `json:"TargetIp,omitnil,omitempty" name:"TargetIp"`
 
 	// 访问目的类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
 	TargetType *uint64 `json:"TargetType,omitnil,omitempty" name:"TargetType"`
 
-	// 端口
-	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
-
-	// id值
-	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
-
-	// 日志id，从告警处创建必传，其它为空
-	LogId *string `json:"LogId,omitnil,omitempty" name:"LogId"`
-
 	// 城市Code
 	City *uint64 `json:"City,omitnil,omitempty" name:"City"`
-
-	// 国家Code
-	Country *uint64 `json:"Country,omitnil,omitempty" name:"Country"`
-
-	// 云厂商，支持多个，以逗号分隔， 1:腾讯云（仅中国香港及海外）,2:阿里云,3:亚马逊云,4:华为云,5:微软云
-	CloudCode *string `json:"CloudCode,omitnil,omitempty" name:"CloudCode"`
-
-	// 是否为地域
-	IsRegion *uint64 `json:"IsRegion,omitnil,omitempty" name:"IsRegion"`
 
 	// 城市名
 	CityName *string `json:"CityName,omitnil,omitempty" name:"CityName"`
 
+	// 云厂商，支持多个，以逗号分隔， 1:腾讯云（仅中国香港及海外）,2:阿里云,3:亚马逊云,4:华为云,5:微软云
+	CloudCode *string `json:"CloudCode,omitnil,omitempty" name:"CloudCode"`
+
+	// 国家Code
+	Country *uint64 `json:"Country,omitnil,omitempty" name:"Country"`
+
 	// 国家名
 	CountryName *string `json:"CountryName,omitnil,omitempty" name:"CountryName"`
+
+	// id值
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// 是否为地域
+	IsRegion *uint64 `json:"IsRegion,omitnil,omitempty" name:"IsRegion"`
+
+	// 日志id，从告警处创建必传，其它为空
+	LogId *string `json:"LogId,omitnil,omitempty" name:"LogId"`
+
+	// 端口
+	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
 
 	// 国家二位iso代码或者省份缩写代码
 	RegionIso *string `json:"RegionIso,omitnil,omitempty" name:"RegionIso"`
@@ -16411,15 +16411,15 @@ type SearchLogErrors struct {
 }
 
 type SearchLogInfos struct {
-	// 日志主题ID
-	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
-
-	// 日志存储生命周期
-	Period *int64 `json:"Period,omitnil,omitempty" name:"Period"`
-
 	// 透传本次接口返回的Context值，可获取后续更多日志，过期时间1小时
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
+
+	// 日志存储生命周期，单位：天
+	Period *int64 `json:"Period,omitnil,omitempty" name:"Period"`
+
+	// 日志主题ID
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
 }
 
 // Predefined struct for user
@@ -16601,8 +16601,20 @@ type SearchLogTopics struct {
 }
 
 type SecurityGroupBothWayInfo struct {
+	// 方向，0：出站，1：入站，默认1
+	Direction *uint64 `json:"Direction,omitnil,omitempty" name:"Direction"`
+
 	// 执行顺序
 	OrderIndex *uint64 `json:"OrderIndex,omitnil,omitempty" name:"OrderIndex"`
+
+	// 目的端口
+	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// 协议
+	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
+
+	// 地域
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
 	// 访问源
 	SourceId *string `json:"SourceId,omitnil,omitempty" name:"SourceId"`
@@ -16610,67 +16622,67 @@ type SecurityGroupBothWayInfo struct {
 	// 访问源类型，默认为0，0: IP, 1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100: 资产分组
 	SourceType *uint64 `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
+	// 策略, 1：阻断，2：放行
+	Strategy *uint64 `json:"Strategy,omitnil,omitempty" name:"Strategy"`
+
 	// 访问目的
 	TargetId *string `json:"TargetId,omitnil,omitempty" name:"TargetId"`
 
 	// 访问目的类型，默认为0，0: IP, 1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100: 资产分组
 	TargetType *uint64 `json:"TargetType,omitnil,omitempty" name:"TargetType"`
 
-	// 协议
-	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
-
-	// 目的端口
-	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
-
-	// 策略, 1：阻断，2：放行
-	Strategy *uint64 `json:"Strategy,omitnil,omitempty" name:"Strategy"`
-
-	// 方向，0：出站，1：入站，默认1
-	Direction *uint64 `json:"Direction,omitnil,omitempty" name:"Direction"`
-
-	// 地域
-	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
-
-	// 描述
-	Detail *string `json:"Detail,omitnil,omitempty" name:"Detail"`
-
-	// 是否开关开启，0：未开启，1：开启
-	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
-
-	// 是否是正常规则，0：正常，1：异常
-	IsNew *uint64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
-
 	// 单/双向下发，0:单向下发，1：双向下发
 	BothWay *uint64 `json:"BothWay,omitnil,omitempty" name:"BothWay"`
-
-	// 私有网络ID
-	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
-
-	// 子网ID
-	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
-
-	// 实例名称
-	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
-
-	// 公网IP，多个以英文逗号分隔
-	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
-
-	// 内网IP，多个以英文逗号分隔
-	PrivateIp *string `json:"PrivateIp,omitnil,omitempty" name:"PrivateIp"`
 
 	// 掩码地址，多个以英文逗号分隔
 	Cidr *string `json:"Cidr,omitnil,omitempty" name:"Cidr"`
 
-	// 端口协议类型参数模板id
-	ServiceTemplateId *string `json:"ServiceTemplateId,omitnil,omitempty" name:"ServiceTemplateId"`
+	// 描述
+	Detail *string `json:"Detail,omitnil,omitempty" name:"Detail"`
+
+	// 实例名称
+	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
+
+	// 是否是正常规则，0：正常，1：异常
+	IsNew *uint64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// 内网IP，多个以英文逗号分隔
+	PrivateIp *string `json:"PrivateIp,omitnil,omitempty" name:"PrivateIp"`
 
 	// 是否使用端口协议模板，0：否，1：是
 	ProtocolPortType *uint64 `json:"ProtocolPortType,omitnil,omitempty" name:"ProtocolPortType"`
+
+	// 公网IP，多个以英文逗号分隔
+	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
+
+	// 端口协议类型参数模板id
+	ServiceTemplateId *string `json:"ServiceTemplateId,omitnil,omitempty" name:"ServiceTemplateId"`
+
+	// 是否开关开启，0：未开启，1：开启
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 子网ID
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// 私有网络ID
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 }
 
 type SecurityGroupListData struct {
+	// 单/双向下发，0:单向下发，1：双向下发
+	BothWay *uint64 `json:"BothWay,omitnil,omitempty" name:"BothWay"`
+
+	// 描述
+	Detail *string `json:"Detail,omitnil,omitempty" name:"Detail"`
+
 	// 执行顺序
 	OrderIndex *uint64 `json:"OrderIndex,omitnil,omitempty" name:"OrderIndex"`
+
+	// 目的端口
+	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// 协议
+	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
 	// 访问源
 	SourceId *string `json:"SourceId,omitnil,omitempty" name:"SourceId"`
@@ -16678,71 +16690,14 @@ type SecurityGroupListData struct {
 	// 访问源类型，默认为0，1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100: 资源组
 	SourceType *uint64 `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
+	// 策略, 1：阻断，2：放行
+	Strategy *uint64 `json:"Strategy,omitnil,omitempty" name:"Strategy"`
+
 	// 访问目的
 	TargetId *string `json:"TargetId,omitnil,omitempty" name:"TargetId"`
 
 	// 访问目的类型，默认为0，1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100:资源组
 	TargetType *uint64 `json:"TargetType,omitnil,omitempty" name:"TargetType"`
-
-	// 协议
-	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
-
-	// 目的端口
-	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
-
-	// 策略, 1：阻断，2：放行
-	Strategy *uint64 `json:"Strategy,omitnil,omitempty" name:"Strategy"`
-
-	// 描述
-	Detail *string `json:"Detail,omitnil,omitempty" name:"Detail"`
-
-	// 单/双向下发，0:单向下发，1：双向下发
-	BothWay *uint64 `json:"BothWay,omitnil,omitempty" name:"BothWay"`
-
-	// 规则ID
-	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
-
-	// 是否开关开启，0：未开启，1：开启
-	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
-
-	// 是否是正常规则，0：正常，1：异常
-	IsNew *uint64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
-
-	// 私有网络ID
-	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
-
-	// 子网ID
-	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
-
-	// 实例名称
-	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
-
-	// 公网IP，多个以英文逗号分隔
-	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
-
-	// 内网IP，多个以英文逗号分隔
-	PrivateIp *string `json:"PrivateIp,omitnil,omitempty" name:"PrivateIp"`
-
-	// 掩码地址，多个以英文逗号分隔
-	Cidr *string `json:"Cidr,omitnil,omitempty" name:"Cidr"`
-
-	// 端口协议类型参数模板id
-	ServiceTemplateId *string `json:"ServiceTemplateId,omitnil,omitempty" name:"ServiceTemplateId"`
-
-	// 生成双向下发规则
-	BothWayInfo []*SecurityGroupBothWayInfo `json:"BothWayInfo,omitnil,omitempty" name:"BothWayInfo"`
-
-	// 方向，0：出站，1：入站，默认1
-	Direction *uint64 `json:"Direction,omitnil,omitempty" name:"Direction"`
-
-	// 是否使用端口协议模板，0：否，1：是
-	ProtocolPortType *uint64 `json:"ProtocolPortType,omitnil,omitempty" name:"ProtocolPortType"`
-
-	// Uuid
-	Uuid *string `json:"Uuid,omitnil,omitempty" name:"Uuid"`
-
-	// 地域
-	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
 	// 资产分组名称
 	AssetGroupNameIn *string `json:"AssetGroupNameIn,omitnil,omitempty" name:"AssetGroupNameIn"`
@@ -16750,11 +16705,56 @@ type SecurityGroupListData struct {
 	// 资产分组名称
 	AssetGroupNameOut *string `json:"AssetGroupNameOut,omitnil,omitempty" name:"AssetGroupNameOut"`
 
+	// 生成双向下发规则
+	BothWayInfo []*SecurityGroupBothWayInfo `json:"BothWayInfo,omitnil,omitempty" name:"BothWayInfo"`
+
+	// 掩码地址，多个以英文逗号分隔
+	Cidr *string `json:"Cidr,omitnil,omitempty" name:"Cidr"`
+
+	// 方向，0：出站，1：入站，默认1
+	Direction *uint64 `json:"Direction,omitnil,omitempty" name:"Direction"`
+
+	// 规则ID
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// 实例名称
+	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
+
+	// 是否是正常规则，0：正常，1：异常
+	IsNew *uint64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
 	// 模板名称
 	ParameterName *string `json:"ParameterName,omitnil,omitempty" name:"ParameterName"`
 
+	// 内网IP，多个以英文逗号分隔
+	PrivateIp *string `json:"PrivateIp,omitnil,omitempty" name:"PrivateIp"`
+
 	// 端口协议类型参数模板名称
 	ProtocolPortName *string `json:"ProtocolPortName,omitnil,omitempty" name:"ProtocolPortName"`
+
+	// 是否使用端口协议模板，0：否，1：是
+	ProtocolPortType *uint64 `json:"ProtocolPortType,omitnil,omitempty" name:"ProtocolPortType"`
+
+	// 公网IP，多个以英文逗号分隔
+	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
+
+	// 地域
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// 端口协议类型参数模板id
+	ServiceTemplateId *string `json:"ServiceTemplateId,omitnil,omitempty" name:"ServiceTemplateId"`
+
+	// 是否开关开启，0：未开启，1：开启
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 子网ID
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// 安全组规则唯一标识 ID
+	Uuid *string `json:"Uuid,omitnil,omitempty" name:"Uuid"`
+
+	// 私有网络ID
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 }
 
 type SecurityGroupOrderIndexData struct {
@@ -16830,7 +16830,7 @@ type SecurityGroupSimplifyRule struct {
 	// instance：资产实例(ins-123456)
 	// resourcegroup：资产分组(/全部分组/分组1/子分组1)
 	// tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-	// region：地域(ap-gaungzhou)
+	// region：地域(ap-guangzhou)
 	DestContent *string `json:"DestContent,omitnil,omitempty" name:"DestContent"`
 
 	// 写入规则的协议。普通 IPv4 规则返回 ANY、TCP、UDP 或 ICMP；使用服务模板时，Protocol 可省略或留空，此时返回空字符串；若仍显式填写 Protocol，则只接受 ANY 并返回 ANY。
@@ -16851,7 +16851,7 @@ type SecurityGroupSimplifyRule struct {
 	// instance：资产实例(ins-123456)
 	// resourcegroup：资产分组(/全部分组/分组1/子分组1)
 	// tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-	// region：地域(ap-gaungzhou)
+	// region：地域(ap-guangzhou)
 	SourceContent *string `json:"SourceContent,omitnil,omitempty" name:"SourceContent"`
 }
 
@@ -16871,17 +16871,16 @@ type SerialRegionInfo struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// <p>分配带宽值 单位Mbps</p>
+	// <p>弹性带宽上限，单位Mbps</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
-	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
+	ElasticBandwidth *int64 `json:"ElasticBandwidth,omitnil,omitempty" name:"ElasticBandwidth"`
 
 	// <p>弹性开关</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ElasticSwitch *int64 `json:"ElasticSwitch,omitnil,omitempty" name:"ElasticSwitch"`
 
-	// <p>弹性带宽上限，单位Mbps</p>
-	// 注意：此字段可能返回 null，表示取不到有效值。
-	ElasticBandwidth *int64 `json:"ElasticBandwidth,omitnil,omitempty" name:"ElasticBandwidth"`
+	// <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+	ElasticTrafficSwitch *int64 `json:"ElasticTrafficSwitch,omitnil,omitempty" name:"ElasticTrafficSwitch"`
 
 	// <p>七天入向峰值带宽，单位bps</p>
 	InFlowMax *int64 `json:"InFlowMax,omitnil,omitempty" name:"InFlowMax"`
@@ -16889,8 +16888,9 @@ type SerialRegionInfo struct {
 	// <p>七天出向峰值带宽，单位bps</p>
 	OutFlowMax *int64 `json:"OutFlowMax,omitnil,omitempty" name:"OutFlowMax"`
 
-	// <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
-	ElasticTrafficSwitch *int64 `json:"ElasticTrafficSwitch,omitnil,omitempty" name:"ElasticTrafficSwitch"`
+	// <p>分配带宽值 单位Mbps</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 }
 
 // Predefined struct for user
@@ -17207,44 +17207,44 @@ type SwitchFailInfo struct {
 }
 
 type SwitchListsData struct {
-	// 公网IP
-	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
-
-	// 内网IP
-	IntranetIp *string `json:"IntranetIp,omitnil,omitempty" name:"IntranetIp"`
-
-	// 实例名
-	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
-
-	// 实例ID
-	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+	// 地域
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
 	// 资产类型
 	AssetType *string `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 
-	// 地域
-	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
-
-	// 防火墙开关
-	Switch *int64 `json:"Switch,omitnil,omitempty" name:"Switch"`
-
 	// id值
 	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 公网 IP 类型
-	PublicIpType *uint64 `json:"PublicIpType,omitnil,omitempty" name:"PublicIpType"`
+	// 实例ID
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// 实例名
+	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
+
+	// 内网IP
+	IntranetIp *string `json:"IntranetIp,omitnil,omitempty" name:"IntranetIp"`
+
+	// 最近扫描时间
+	LastTime *string `json:"LastTime,omitnil,omitempty" name:"LastTime"`
 
 	// 风险端口数
 	PortTimes *uint64 `json:"PortTimes,omitnil,omitempty" name:"PortTimes"`
 
-	// 最近扫描时间
-	LastTime *string `json:"LastTime,omitnil,omitempty" name:"LastTime"`
+	// 公网IP
+	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
+
+	// 公网 IP 类型
+	PublicIpType *uint64 `json:"PublicIpType,omitnil,omitempty" name:"PublicIpType"`
 
 	// 扫描深度
 	ScanMode *string `json:"ScanMode,omitnil,omitempty" name:"ScanMode"`
 
 	// 扫描状态
 	ScanStatus *uint64 `json:"ScanStatus,omitnil,omitempty" name:"ScanStatus"`
+
+	// 防火墙开关
+	Switch *int64 `json:"Switch,omitnil,omitempty" name:"Switch"`
 }
 
 // Predefined struct for user
@@ -17375,17 +17375,17 @@ type TemplateListInfo struct {
 }
 
 type UnHandleEvent struct {
-	// 伪攻击链类型
-	EventTableListStruct []*UnHandleEventDetail `json:"EventTableListStruct,omitnil,omitempty" name:"EventTableListStruct"`
-
-	// 1 是  0否
-	BaseLineUser *uint64 `json:"BaseLineUser,omitnil,omitempty" name:"BaseLineUser"`
-
 	// 1 打开 0 关闭
 	BaseLineInSwitch *uint64 `json:"BaseLineInSwitch,omitnil,omitempty" name:"BaseLineInSwitch"`
 
 	// 1 打开 0 关闭
 	BaseLineOutSwitch *uint64 `json:"BaseLineOutSwitch,omitnil,omitempty" name:"BaseLineOutSwitch"`
+
+	// 1 是  0否
+	BaseLineUser *uint64 `json:"BaseLineUser,omitnil,omitempty" name:"BaseLineUser"`
+
+	// 伪攻击链类型
+	EventTableListStruct []*UnHandleEventDetail `json:"EventTableListStruct,omitnil,omitempty" name:"EventTableListStruct"`
 
 	// vpc间防火墙实例数量
 	VpcFwCount *uint64 `json:"VpcFwCount,omitnil,omitempty" name:"VpcFwCount"`
@@ -17401,14 +17401,14 @@ type UnHandleEventDetail struct {
 
 // Predefined struct for user
 type UpdateCheckCcnNonDirectFlagRequestParams struct {
-	// <p>云联网ID</p>
+	// <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
 	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 }
 
 type UpdateCheckCcnNonDirectFlagRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>云联网ID</p>
+	// <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
 	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 }
 
@@ -17563,59 +17563,34 @@ type VpcFwCvmInsInfo struct {
 	// VPC防火墙实例ID
 	FwInsId *string `json:"FwInsId,omitnil,omitempty" name:"FwInsId"`
 
+	// 防火墙CVM带宽值，单位：Mbps
+	BandWidth *int64 `json:"BandWidth,omitnil,omitempty" name:"BandWidth"`
+
 	// CVM所在地域
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
-
-	// CVM所在地域中文
-	RegionZh *string `json:"RegionZh,omitnil,omitempty" name:"RegionZh"`
 
 	// CVM所在地域详情
 	RegionDetail *string `json:"RegionDetail,omitnil,omitempty" name:"RegionDetail"`
 
-	// 主机所在可用区
-	ZoneZh *string `json:"ZoneZh,omitnil,omitempty" name:"ZoneZh"`
-
-	// 备机所在可用区
-	ZoneZhBack *string `json:"ZoneZhBack,omitnil,omitempty" name:"ZoneZhBack"`
-
-	// 防火墙CVM带宽值
-	BandWidth *int64 `json:"BandWidth,omitnil,omitempty" name:"BandWidth"`
+	// CVM所在地域中文
+	RegionZh *string `json:"RegionZh,omitnil,omitempty" name:"RegionZh"`
 
 	// 实例主机所在可用区
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
 	// 实例备机所在可用区
 	ZoneBak *string `json:"ZoneBak,omitnil,omitempty" name:"ZoneBak"`
+
+	// 主机所在可用区
+	ZoneZh *string `json:"ZoneZh,omitnil,omitempty" name:"ZoneZh"`
+
+	// 备机所在可用区
+	ZoneZhBack *string `json:"ZoneZhBack,omitnil,omitempty" name:"ZoneZhBack"`
 }
 
 type VpcFwGroupInfo struct {
-	// 防火墙(组)ID
-	FwGroupId *string `json:"FwGroupId,omitnil,omitempty" name:"FwGroupId"`
-
-	// 防火墙(组)名称
-	FwGroupName *string `json:"FwGroupName,omitnil,omitempty" name:"FwGroupName"`
-
-	// 防火墙组涉及到的开关个数
-	FwSwitchNum *int64 `json:"FwSwitchNum,omitnil,omitempty" name:"FwSwitchNum"`
-
-	// 防火墙(组)部署的地域
-	RegionLst []*string `json:"RegionLst,omitnil,omitempty" name:"RegionLst"`
-
-	// 模式 1：CCN云联网模式；0：私有网络模式 2: sase 模式 3：ccn 高级模式 4: 私有网络(跨租户单边模式)
-	Mode *int64 `json:"Mode,omitnil,omitempty" name:"Mode"`
-
-	// 防火墙实例的开关模式 1: 单点互通 2: 多点互通 3: 全互通 4: 自定义路由
-	SwitchMode *int64 `json:"SwitchMode,omitnil,omitempty" name:"SwitchMode"`
-
-	// VPC防火墙实例卡片信息数组
-	FwInstanceLst []*VpcFwInstanceInfo `json:"FwInstanceLst,omitnil,omitempty" name:"FwInstanceLst"`
-
-	// 防火墙(状态) 0：正常 1: 初始化或操作中
-	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
-
-	// auto :自动选择
-	// 如果为网段，则为用户自定义 192.168.0.0/20 
-	FwVpcCidr *string `json:"FwVpcCidr,omitnil,omitempty" name:"FwVpcCidr"`
+	// 云联网模式下，实例关联的云联网id
+	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 
 	// cdc专用集群场景时表示部署所属的cdc
 	CdcId *string `json:"CdcId,omitnil,omitempty" name:"CdcId"`
@@ -17626,42 +17601,67 @@ type VpcFwGroupInfo struct {
 	// 跨租户模式 1管理员 2单边 0 非跨租户
 	CrossUserMode *string `json:"CrossUserMode,omitnil,omitempty" name:"CrossUserMode"`
 
+	// 防火墙(组)ID
+	FwGroupId *string `json:"FwGroupId,omitnil,omitempty" name:"FwGroupId"`
+
+	// 防火墙(组)名称
+	FwGroupName *string `json:"FwGroupName,omitnil,omitempty" name:"FwGroupName"`
+
+	// VPC防火墙实例卡片信息数组
+	FwInstanceLst []*VpcFwInstanceInfo `json:"FwInstanceLst,omitnil,omitempty" name:"FwInstanceLst"`
+
+	// 防火墙组涉及到的开关个数
+	FwSwitchNum *int64 `json:"FwSwitchNum,omitnil,omitempty" name:"FwSwitchNum"`
+
+	// auto :自动选择
+	// 如果为网段，则为用户自定义 192.168.0.0/20 
+	FwVpcCidr *string `json:"FwVpcCidr,omitnil,omitempty" name:"FwVpcCidr"`
+
+	// 模式 1：CCN云联网模式；0：私有网络模式 2: sase 模式 3：ccn 高级模式 4: 私有网络(跨租户单边模式)
+	Mode *int64 `json:"Mode,omitnil,omitempty" name:"Mode"`
+
 	// 云联网模式下，当前实例是否需要开启重叠路由开关，1：需要开启，0：不需要开启
 	NeedSwitchCcnOverlap *int64 `json:"NeedSwitchCcnOverlap,omitnil,omitempty" name:"NeedSwitchCcnOverlap"`
 
-	// 云联网模式下，实例关联的云联网id
-	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
+	// 防火墙(组)部署的地域
+	RegionLst []*string `json:"RegionLst,omitnil,omitempty" name:"RegionLst"`
+
+	// 防火墙(状态) 0：正常 1: 初始化或操作中
+	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 防火墙实例的开关模式 1: 单点互通 2: 多点互通 3: 全互通 4: 自定义路由
+	SwitchMode *int64 `json:"SwitchMode,omitnil,omitempty" name:"SwitchMode"`
 }
 
 type VpcFwInstance struct {
+	// 部署地域信息
+	FwDeploy *FwDeploy `json:"FwDeploy,omitnil,omitempty" name:"FwDeploy"`
+
 	// 防火墙实例名称
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 私有网络模式下接入的VpcId列表；仅私有网络模式使用
+	// 私有网络模式下接入的VpcId列表（仅私有网络模式使用），可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看
 	VpcIds []*string `json:"VpcIds,omitnil,omitempty" name:"VpcIds"`
-
-	// 部署地域信息
-	FwDeploy *FwDeploy `json:"FwDeploy,omitnil,omitempty" name:"FwDeploy"`
 
 	// 防火墙实例ID (编辑场景传)
 	FwInsId *string `json:"FwInsId,omitnil,omitempty" name:"FwInsId"`
 }
 
 type VpcFwInstanceInfo struct {
-	// <p>VPC防火墙实例名称</p>
-	FwInsName *string `json:"FwInsName,omitnil,omitempty" name:"FwInsName"`
-
 	// <p>VPC防火墙实例ID</p>
 	FwInsId *string `json:"FwInsId,omitnil,omitempty" name:"FwInsId"`
+
+	// <p>VPC防火墙实例名称</p>
+	FwInsName *string `json:"FwInsName,omitnil,omitempty" name:"FwInsName"`
 
 	// <p>VPC防火墙实例模式 0: 旧VPC模式防火墙 1: CCN模式防火墙</p>
 	FwMode *int64 `json:"FwMode,omitnil,omitempty" name:"FwMode"`
 
-	// <p>VPC防火墙接入网络实例个数</p>
-	JoinInsNum *int64 `json:"JoinInsNum,omitnil,omitempty" name:"JoinInsNum"`
-
 	// <p>VPC防火墙开关个数</p>
 	FwSwitchNum *int64 `json:"FwSwitchNum,omitnil,omitempty" name:"FwSwitchNum"`
+
+	// <p>VPC防火墙接入网络实例个数</p>
+	JoinInsNum *int64 `json:"JoinInsNum,omitnil,omitempty" name:"JoinInsNum"`
 
 	// <p>VPC防火墙状态 0:正常 ， 1：创建中 2: 变更中</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
@@ -17669,23 +17669,29 @@ type VpcFwInstanceInfo struct {
 	// <p>VPC防火墙创建时间</p>
 	Time *string `json:"Time,omitnil,omitempty" name:"Time"`
 
-	// <p>VPC 相关云联网ID列表</p>
+	// <p>VPC 相关云联网ID列表，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
 	CcnId []*string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 
 	// <p>VPC 相关云联网名称列表</p>
 	CcnName []*string `json:"CcnName,omitnil,omitempty" name:"CcnName"`
 
-	// <p>VPC 相关对等连接ID列表</p>
-	PeerConnectionId []*string `json:"PeerConnectionId,omitnil,omitempty" name:"PeerConnectionId"`
+	// <p>弹性带宽，单位Mbps</p>
+	ElasticBandwidth *int64 `json:"ElasticBandwidth,omitnil,omitempty" name:"ElasticBandwidth"`
 
-	// <p>VPC 相关对等连接名称列表</p>
-	PeerConnectionName []*string `json:"PeerConnectionName,omitnil,omitempty" name:"PeerConnectionName"`
+	// <p>弹性开关 1打开 0关闭</p>
+	ElasticSwitch *int64 `json:"ElasticSwitch,omitnil,omitempty" name:"ElasticSwitch"`
+
+	// <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+	ElasticTrafficSwitch *int64 `json:"ElasticTrafficSwitch,omitnil,omitempty" name:"ElasticTrafficSwitch"`
+
+	// <p>实例引擎版本</p>
+	EngineVersion *string `json:"EngineVersion,omitnil,omitempty" name:"EngineVersion"`
+
+	// <p>内网间峰值带宽 (单位 bps )</p>
+	FlowMax *int64 `json:"FlowMax,omitnil,omitempty" name:"FlowMax"`
 
 	// <p>VPC防火墙CVM的列表</p>
 	FwCvmLst []*VpcFwCvmInsInfo `json:"FwCvmLst,omitnil,omitempty" name:"FwCvmLst"`
-
-	// <p>VPC防火墙接入网络实例类型列表</p>
-	JoinInsLst []*VpcFwJoinInstanceType `json:"JoinInsLst,omitnil,omitempty" name:"JoinInsLst"`
 
 	// <p>防火墙网关信息</p>
 	FwGateway []*FwGateway `json:"FwGateway,omitnil,omitempty" name:"FwGateway"`
@@ -17693,32 +17699,20 @@ type VpcFwInstanceInfo struct {
 	// <p>防火墙(组)ID</p>
 	FwGroupId *string `json:"FwGroupId,omitnil,omitempty" name:"FwGroupId"`
 
-	// <p>已使用规则数</p>
-	RuleUsed *int64 `json:"RuleUsed,omitnil,omitempty" name:"RuleUsed"`
-
-	// <p>最大规则数</p>
-	RuleMax *int64 `json:"RuleMax,omitnil,omitempty" name:"RuleMax"`
-
-	// <p>防火墙实例带宽</p>
-	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
-
-	// <p>用户VPC墙总带宽</p>
-	UserVpcWidth *int64 `json:"UserVpcWidth,omitnil,omitempty" name:"UserVpcWidth"`
+	// <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+	IsFirstAfterPay *int64 `json:"IsFirstAfterPay,omitnil,omitempty" name:"IsFirstAfterPay"`
 
 	// <p>接入的vpc列表</p>
 	JoinInsIdLst []*string `json:"JoinInsIdLst,omitnil,omitempty" name:"JoinInsIdLst"`
 
-	// <p>内网间峰值带宽 (单位 bps )</p>
-	FlowMax *int64 `json:"FlowMax,omitnil,omitempty" name:"FlowMax"`
+	// <p>VPC防火墙接入网络实例类型列表</p>
+	JoinInsLst []*VpcFwJoinInstanceType `json:"JoinInsLst,omitnil,omitempty" name:"JoinInsLst"`
 
-	// <p>实例引擎版本</p>
-	EngineVersion *string `json:"EngineVersion,omitnil,omitempty" name:"EngineVersion"`
+	// <p>VPC 相关对等连接ID列表，可通过私有网络 DescribeVpcPeeringConnections 接口查询获取，或在私有网络控制台对等连接页查看</p>
+	PeerConnectionId []*string `json:"PeerConnectionId,omitnil,omitempty" name:"PeerConnectionId"`
 
-	// <p>引擎是否可升级：0，不可升级；1，可升级</p>
-	UpdateEnable *int64 `json:"UpdateEnable,omitnil,omitempty" name:"UpdateEnable"`
-
-	// <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-	TrafficMode *string `json:"TrafficMode,omitnil,omitempty" name:"TrafficMode"`
+	// <p>VPC 相关对等连接名称列表</p>
+	PeerConnectionName []*string `json:"PeerConnectionName,omitnil,omitempty" name:"PeerConnectionName"`
 
 	// <p>引擎预约升级时间</p>
 	ReserveTime *string `json:"ReserveTime,omitnil,omitempty" name:"ReserveTime"`
@@ -17729,17 +17723,23 @@ type VpcFwInstanceInfo struct {
 	// <p>引擎预约升级版本状态</p>
 	ReserveVersionState *string `json:"ReserveVersionState,omitnil,omitempty" name:"ReserveVersionState"`
 
-	// <p>弹性开关 1打开 0关闭</p>
-	ElasticSwitch *int64 `json:"ElasticSwitch,omitnil,omitempty" name:"ElasticSwitch"`
+	// <p>最大规则数</p>
+	RuleMax *int64 `json:"RuleMax,omitnil,omitempty" name:"RuleMax"`
 
-	// <p>弹性带宽，单位Mbps</p>
-	ElasticBandwidth *int64 `json:"ElasticBandwidth,omitnil,omitempty" name:"ElasticBandwidth"`
+	// <p>已使用规则数</p>
+	RuleUsed *int64 `json:"RuleUsed,omitnil,omitempty" name:"RuleUsed"`
 
-	// <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
-	IsFirstAfterPay *int64 `json:"IsFirstAfterPay,omitnil,omitempty" name:"IsFirstAfterPay"`
+	// <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
+	TrafficMode *string `json:"TrafficMode,omitnil,omitempty" name:"TrafficMode"`
 
-	// <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
-	ElasticTrafficSwitch *int64 `json:"ElasticTrafficSwitch,omitnil,omitempty" name:"ElasticTrafficSwitch"`
+	// <p>引擎是否可升级：0，不可升级；1，可升级</p>
+	UpdateEnable *int64 `json:"UpdateEnable,omitnil,omitempty" name:"UpdateEnable"`
+
+	// <p>用户VPC墙总带宽，单位：Mbps</p>
+	UserVpcWidth *int64 `json:"UserVpcWidth,omitnil,omitempty" name:"UserVpcWidth"`
+
+	// <p>防火墙实例带宽，单位：Mbps</p>
+	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 }
 
 type VpcFwInstanceShow struct {

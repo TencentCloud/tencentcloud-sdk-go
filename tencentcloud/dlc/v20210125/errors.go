@@ -758,6 +758,9 @@ const (
 	// 服务未开通
 	OPERATIONDENIED_SERVICENOTACTIVATED = "OperationDenied.ServiceNotActivated"
 
+	// 队列资源余量不足，无法执行零停机更新：本次更新需要新旧实例短暂并存，但当前队列可用资源不足以同时容纳两者，需先释放旧实例，更新期间服务将不可用。
+	OPERATIONDENIED_UPDATEREQUIRESDOWNTIME = "OperationDenied.UpdateRequiresDowntime"
+
 	// 地域错误
 	REGIONERROR = "RegionError"
 

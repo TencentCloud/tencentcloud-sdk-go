@@ -3681,6 +3681,9 @@ type CreatePrivateCARequestParams struct {
 
 	// <p>验证证书内容，PEM 格式文本。须由所上传的 CA 签发，且 CN 为 sha256(&quot;iothub_主账号Uin&quot;) 的小写十六进制值，用于验证您持有 CA 私钥。</p>
 	VerifyCertText *string `json:"VerifyCertText,omitnil,omitempty" name:"VerifyCertText"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type CreatePrivateCARequest struct {
@@ -3694,6 +3697,9 @@ type CreatePrivateCARequest struct {
 
 	// <p>验证证书内容，PEM 格式文本。须由所上传的 CA 签发，且 CN 为 sha256(&quot;iothub_主账号Uin&quot;) 的小写十六进制值，用于验证您持有 CA 私钥。</p>
 	VerifyCertText *string `json:"VerifyCertText,omitnil,omitempty" name:"VerifyCertText"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *CreatePrivateCARequest) ToJsonString() string {
@@ -3711,6 +3717,7 @@ func (r *CreatePrivateCARequest) FromJsonString(s string) error {
 	delete(f, "CertName")
 	delete(f, "CertText")
 	delete(f, "VerifyCertText")
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreatePrivateCARequest has unknown keys!", "")
 	}
@@ -5984,6 +5991,9 @@ func (r *DeletePositionSpaceResponse) FromJsonString(s string) error {
 type DeletePrivateCARequestParams struct {
 	// <p>证书名称。</p>
 	CertName *string `json:"CertName,omitnil,omitempty" name:"CertName"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type DeletePrivateCARequest struct {
@@ -5991,6 +6001,9 @@ type DeletePrivateCARequest struct {
 	
 	// <p>证书名称。</p>
 	CertName *string `json:"CertName,omitnil,omitempty" name:"CertName"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *DeletePrivateCARequest) ToJsonString() string {
@@ -6006,6 +6019,7 @@ func (r *DeletePrivateCARequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "CertName")
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeletePrivateCARequest has unknown keys!", "")
 	}
@@ -6038,6 +6052,9 @@ func (r *DeletePrivateCAResponse) FromJsonString(s string) error {
 type DeleteProductPrivateCARequestParams struct {
 	// <p>产品ID</p>
 	ProductId *string `json:"ProductId,omitnil,omitempty" name:"ProductId"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type DeleteProductPrivateCARequest struct {
@@ -6045,6 +6062,9 @@ type DeleteProductPrivateCARequest struct {
 	
 	// <p>产品ID</p>
 	ProductId *string `json:"ProductId,omitnil,omitempty" name:"ProductId"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *DeleteProductPrivateCARequest) ToJsonString() string {
@@ -6060,6 +6080,7 @@ func (r *DeleteProductPrivateCARequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "ProductId")
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteProductPrivateCARequest has unknown keys!", "")
 	}
@@ -10935,6 +10956,9 @@ type DescribePrivateCABindedProductsRequestParams struct {
 
 	// <p>单次返回的数量。</p><p>取值范围：[1, 200]</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type DescribePrivateCABindedProductsRequest struct {
@@ -10948,6 +10972,9 @@ type DescribePrivateCABindedProductsRequest struct {
 
 	// <p>单次返回的数量。</p><p>取值范围：[1, 200]</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *DescribePrivateCABindedProductsRequest) ToJsonString() string {
@@ -10965,6 +10992,7 @@ func (r *DescribePrivateCABindedProductsRequest) FromJsonString(s string) error 
 	delete(f, "CertName")
 	delete(f, "Offset")
 	delete(f, "Limit")
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePrivateCABindedProductsRequest has unknown keys!", "")
 	}
@@ -11000,6 +11028,9 @@ func (r *DescribePrivateCABindedProductsResponse) FromJsonString(s string) error
 type DescribePrivateCARequestParams struct {
 	// <p>证书名称。</p>
 	CertName *string `json:"CertName,omitnil,omitempty" name:"CertName"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type DescribePrivateCARequest struct {
@@ -11007,6 +11038,9 @@ type DescribePrivateCARequest struct {
 	
 	// <p>证书名称。</p>
 	CertName *string `json:"CertName,omitnil,omitempty" name:"CertName"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *DescribePrivateCARequest) ToJsonString() string {
@@ -11022,6 +11056,7 @@ func (r *DescribePrivateCARequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "CertName")
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePrivateCARequest has unknown keys!", "")
 	}
@@ -11055,12 +11090,15 @@ func (r *DescribePrivateCAResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribePrivateCAsRequestParams struct {
-
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type DescribePrivateCAsRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *DescribePrivateCAsRequest) ToJsonString() string {
@@ -11075,7 +11113,7 @@ func (r *DescribePrivateCAsRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePrivateCAsRequest has unknown keys!", "")
 	}
@@ -11111,6 +11149,9 @@ func (r *DescribePrivateCAsResponse) FromJsonString(s string) error {
 type DescribeProductCARequestParams struct {
 	// <p>产品ID。</p>
 	ProductId *string `json:"ProductId,omitnil,omitempty" name:"ProductId"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type DescribeProductCARequest struct {
@@ -11118,6 +11159,9 @@ type DescribeProductCARequest struct {
 	
 	// <p>产品ID。</p>
 	ProductId *string `json:"ProductId,omitnil,omitempty" name:"ProductId"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *DescribeProductCARequest) ToJsonString() string {
@@ -11133,6 +11177,7 @@ func (r *DescribeProductCARequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "ProductId")
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeProductCARequest has unknown keys!", "")
 	}
@@ -24191,6 +24236,9 @@ type UpdatePrivateCARequestParams struct {
 
 	// <p>验证证书内容，PEM 格式文本。须由所上传的 CA 签发，且 CN 为 sha256(&quot;iothub_主账号Uin&quot;) 的小写十六进制值，用于验证您持有 CA 私钥。</p>
 	VerifyCertText *string `json:"VerifyCertText,omitnil,omitempty" name:"VerifyCertText"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type UpdatePrivateCARequest struct {
@@ -24204,6 +24252,9 @@ type UpdatePrivateCARequest struct {
 
 	// <p>验证证书内容，PEM 格式文本。须由所上传的 CA 签发，且 CN 为 sha256(&quot;iothub_主账号Uin&quot;) 的小写十六进制值，用于验证您持有 CA 私钥。</p>
 	VerifyCertText *string `json:"VerifyCertText,omitnil,omitempty" name:"VerifyCertText"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *UpdatePrivateCARequest) ToJsonString() string {
@@ -24221,6 +24272,7 @@ func (r *UpdatePrivateCARequest) FromJsonString(s string) error {
 	delete(f, "CertName")
 	delete(f, "CertText")
 	delete(f, "VerifyCertText")
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdatePrivateCARequest has unknown keys!", "")
 	}
@@ -24256,6 +24308,9 @@ type UpdateProductPrivateCARequestParams struct {
 
 	// <p>证书名称，长度 1~32 个字符。</p>
 	CertName *string `json:"CertName,omitnil,omitempty" name:"CertName"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type UpdateProductPrivateCARequest struct {
@@ -24266,6 +24321,9 @@ type UpdateProductPrivateCARequest struct {
 
 	// <p>证书名称，长度 1~32 个字符。</p>
 	CertName *string `json:"CertName,omitnil,omitempty" name:"CertName"`
+
+	// <p>实例 ID，选填。长度不超过 64 个字符。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 func (r *UpdateProductPrivateCARequest) ToJsonString() string {
@@ -24282,6 +24340,7 @@ func (r *UpdateProductPrivateCARequest) FromJsonString(s string) error {
 	}
 	delete(f, "ProductId")
 	delete(f, "CertName")
+	delete(f, "InstanceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateProductPrivateCARequest has unknown keys!", "")
 	}

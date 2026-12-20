@@ -4433,7 +4433,7 @@ func NewDescribeFwEdgeIpsResponse() (response *DescribeFwEdgeIpsResponse) {
 }
 
 // DescribeFwEdgeIps
-// 串行防火墙IP开关列表
+// 串行防火墙开关列表
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
@@ -4459,7 +4459,7 @@ func (c *Client) DescribeFwEdgeIps(request *DescribeFwEdgeIpsRequest) (response 
 }
 
 // DescribeFwEdgeIps
-// 串行防火墙IP开关列表
+// 串行防火墙开关列表
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
@@ -8229,7 +8229,7 @@ func NewModifyBlockIgnoreListResponse() (response *ModifyBlockIgnoreListResponse
 //
 // 批量删除封禁IP、放通IP/域名
 //
-// 批量修改封禁IP、放通IP/域名生效事件
+// 批量修改封禁IP、放通IP/域名生效时间
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -8247,7 +8247,7 @@ func (c *Client) ModifyBlockIgnoreList(request *ModifyBlockIgnoreListRequest) (r
 //
 // 批量删除封禁IP、放通IP/域名
 //
-// 批量修改封禁IP、放通IP/域名生效事件
+// 批量修改封禁IP、放通IP/域名生效时间
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"

@@ -1,4 +1,4 @@
-# Release v1.3.235
+# Release v1.3.236
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -1160,6 +1160,21 @@
 
 ## 云防火墙(cfw) 版本：2019-09-04
 
+### 第 124 次发布
+
+发布时间：2026-12-21 01:18:58
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeBlockIgnoreList](https://cloud.tencent.com/document/api/1132/86691)
+
+	* <font color="#dd0000">**修改入参**：</font>ShowType
+
+
 ### 第 123 次发布
 
 发布时间：2026-12-04 01:19:51
@@ -1922,6 +1937,21 @@
 
 ## 云安全中心(csip) 版本：2022-11-21
 
+### 第 128 次发布
+
+发布时间：2026-12-21 01:28:12
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [ImageAssociatedContainer](https://cloud.tencent.com/document/api/664/90825#ImageAssociatedContainer)
+
+	* 新增成员：ContainerStatus
+
+
 ### 第 127 次发布
 
 发布时间：2026-12-15 01:30:11
@@ -2319,6 +2349,19 @@
 
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
+
+### 第 31 次发布
+
+发布时间：2026-12-21 01:43:17
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateSemanticModel](https://cloud.tencent.com/document/api/1835/142499)
+* [UpdateSemanticModel](https://cloud.tencent.com/document/api/1835/142498)
 
 ### 第 30 次发布
 
@@ -3092,6 +3135,21 @@
 
 ## 弹性 MapReduce(emr) 版本：2019-01-03
 
+### 第 168 次发布
+
+发布时间：2026-12-21 01:55:38
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ScaleOutCluster](https://cloud.tencent.com/document/api/589/83952)
+
+	* 新增入参：FromSharedResourceId
+
+
 ### 第 167 次发布
 
 发布时间：2026-12-16 02:07:03
@@ -3426,6 +3484,25 @@
 
 ## 腾讯电子签（基础版）(essbasic) 版本：2021-05-26
 
+### 第 282 次发布
+
+发布时间：2026-12-21 01:57:40
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateConsoleLoginUrl](https://cloud.tencent.com/document/api/1420/61524)
+
+	* 新增入参：AdminVerifyTypes
+
+* [ModifyOrganizationBusinessInfo](https://cloud.tencent.com/document/api/1420/134160)
+
+	* <font color="#dd0000">**修改入参**：</font>BizLicenseResourceId
+
+
 ### 第 281 次发布
 
 发布时间：2026-12-11 01:58:12
@@ -3676,6 +3753,53 @@
 
 ## 物联网开发平台(iotexplorer) 版本：2019-04-23
 
+### 第 172 次发布
+
+发布时间：2026-12-21 02:04:20
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreatePrivateCA](https://cloud.tencent.com/document/api/1081/139885)
+
+	* 新增入参：InstanceId
+
+* [DeletePrivateCA](https://cloud.tencent.com/document/api/1081/139884)
+
+	* 新增入参：InstanceId
+
+* [DeleteProductPrivateCA](https://cloud.tencent.com/document/api/1081/139883)
+
+	* 新增入参：InstanceId
+
+* [DescribePrivateCA](https://cloud.tencent.com/document/api/1081/139881)
+
+	* 新增入参：InstanceId
+
+* [DescribePrivateCABindedProducts](https://cloud.tencent.com/document/api/1081/139880)
+
+	* 新增入参：InstanceId
+
+* [DescribePrivateCAs](https://cloud.tencent.com/document/api/1081/139879)
+
+	* 新增入参：InstanceId
+
+* [DescribeProductCA](https://cloud.tencent.com/document/api/1081/139878)
+
+	* 新增入参：InstanceId
+
+* [UpdatePrivateCA](https://cloud.tencent.com/document/api/1081/139877)
+
+	* 新增入参：InstanceId
+
+* [UpdateProductPrivateCA](https://cloud.tencent.com/document/api/1081/139876)
+
+	* 新增入参：InstanceId
+
+
 ### 第 171 次发布
 
 发布时间：2026-12-17 02:18:46
@@ -3852,6 +3976,33 @@
 
 
 ## 云直播CSS(live) 版本：2018-08-01
+
+### 第 202 次发布
+
+发布时间：2026-12-21 02:12:40
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateAvatarEditingLive](https://cloud.tencent.com/document/api/267/140725)
+
+	* 新增入参：Model, ImageUrls, Prompt, Enhance
+
+	* <font color="#dd0000">**修改入参**：</font>ImageUrl
+
+* [CreateAvatarRealtimeSession](https://cloud.tencent.com/document/api/267/141597)
+
+	* 新增入参：Model, Persona
+
+* [SwitchAvatarEditingScene](https://cloud.tencent.com/document/api/267/140722)
+
+	* 新增入参：Model, Prompt, ImageUrls, Enhance
+
+	* 新增出参：SwitchId, Status
+
 
 ### 第 201 次发布
 
@@ -6303,6 +6454,18 @@
 
 ## TokenHub(tokenhub) 版本：2026-03-22
 
+### 第 33 次发布
+
+发布时间：2026-12-21 02:51:23
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateLogUsageDetailExport](https://cloud.tencent.com/document/api/1823/142501)
+
 ### 第 32 次发布
 
 发布时间：2026-12-18 02:52:39
@@ -7192,6 +7355,23 @@
 
 
 ## 数据开发治理平台 WeData(wedata) 版本：2021-08-20
+
+### 第 213 次发布
+
+发布时间：2026-12-21 03:06:31
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [RestoreRecycleBinFiles](https://cloud.tencent.com/document/api/1267/142503)
+
+新增数据结构：
+
+* [RecycleFileReq](https://cloud.tencent.com/document/api/1267/76336#RecycleFileReq)
+* [RestoreFileDto](https://cloud.tencent.com/document/api/1267/76336#RestoreFileDto)
 
 ### 第 212 次发布
 

@@ -41,6 +41,9 @@ const (
 	// 创建工作流失败
 	FAILEDOPERATION_CREATEWORKFLOWFAILED = "FailedOperation.CreateWorkflowFailed"
 
+	// DimensionBindingReadModeConflict
+	FAILEDOPERATION_DIMENSIONBINDINGREADMODECONFLICT = "FailedOperation.DimensionBindingReadModeConflict"
+
 	// 维度存在依赖指标，无法删除
 	FAILEDOPERATION_DIMENSIONDEPENDENCYERROR = "FailedOperation.DimensionDependencyError"
 
@@ -73,6 +76,9 @@ const (
 
 	// 无需操作的工作流运行
 	FAILEDOPERATION_NOWORKFLOWEXECUTIONNEEDOPERATE = "FailedOperation.NoWorkflowExecutionNeedOperate"
+
+	// OntologyDomainUnknown
+	FAILEDOPERATION_ONTOLOGYDOMAINUNKNOWN = "FailedOperation.OntologyDomainUnknown"
 
 	// 重跑工作流失败
 	FAILEDOPERATION_RERUNWORKFLOWFAIL = "FailedOperation.RerunWorkflowFail"
@@ -110,8 +116,44 @@ const (
 	// 无操作权限
 	FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
 
+	// YamlConfigCreateFailed
+	FAILEDOPERATION_YAMLCONFIGCREATEFAILED = "FailedOperation.YamlConfigCreateFailed"
+
 	// YamlConfigDeleteFailed
 	FAILEDOPERATION_YAMLCONFIGDELETEFAILED = "FailedOperation.YamlConfigDeleteFailed"
+
+	// YamlConfigDependencyError
+	FAILEDOPERATION_YAMLCONFIGDEPENDENCYERROR = "FailedOperation.YamlConfigDependencyError"
+
+	// YamlConfigEntityCreateFailed
+	FAILEDOPERATION_YAMLCONFIGENTITYCREATEFAILED = "FailedOperation.YamlConfigEntityCreateFailed"
+
+	// YamlConfigEntityUpdateFailed
+	FAILEDOPERATION_YAMLCONFIGENTITYUPDATEFAILED = "FailedOperation.YamlConfigEntityUpdateFailed"
+
+	// YamlConfigInternalError
+	FAILEDOPERATION_YAMLCONFIGINTERNALERROR = "FailedOperation.YamlConfigInternalError"
+
+	// YamlConfigInvalid
+	FAILEDOPERATION_YAMLCONFIGINVALID = "FailedOperation.YamlConfigInvalid"
+
+	// YamlConfigLimitExceeded
+	FAILEDOPERATION_YAMLCONFIGLIMITEXCEEDED = "FailedOperation.YamlConfigLimitExceeded"
+
+	// YamlConfigNotFound
+	FAILEDOPERATION_YAMLCONFIGNOTFOUND = "FailedOperation.YamlConfigNotFound"
+
+	// YamlConfigNotSupported
+	FAILEDOPERATION_YAMLCONFIGNOTSUPPORTED = "FailedOperation.YamlConfigNotSupported"
+
+	// YamlConfigParseFailed
+	FAILEDOPERATION_YAMLCONFIGPARSEFAILED = "FailedOperation.YamlConfigParseFailed"
+
+	// YamlConfigUnknown
+	FAILEDOPERATION_YAMLCONFIGUNKNOWN = "FailedOperation.YamlConfigUnknown"
+
+	// YamlConfigUpdateFailed
+	FAILEDOPERATION_YAMLCONFIGUPDATEFAILED = "FailedOperation.YamlConfigUpdateFailed"
 
 	// 内部错误。
 	INTERNALERROR = "InternalError"
@@ -149,8 +191,20 @@ const (
 	// CommonInvalidArgument
 	INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
 
+	// DimensionDuplicate
+	INVALIDPARAMETER_DIMENSIONDUPLICATE = "InvalidParameter.DimensionDuplicate"
+
+	// DimensionListEmpty
+	INVALIDPARAMETER_DIMENSIONLISTEMPTY = "InvalidParameter.DimensionListEmpty"
+
 	// DimensionNotFound
 	INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+
+	// DimensionPrimaryBindingRequireExplicit
+	INVALIDPARAMETER_DIMENSIONPRIMARYBINDINGREQUIREEXPLICIT = "InvalidParameter.DimensionPrimaryBindingRequireExplicit"
+
+	// DimensionSingleSourceLegacyFormat
+	INVALIDPARAMETER_DIMENSIONSINGLESOURCELEGACYFORMAT = "InvalidParameter.DimensionSingleSourceLegacyFormat"
 
 	// 实验类型无效
 	INVALIDPARAMETER_EXPERIMENTTYPEINVALID = "InvalidParameter.ExperimentTypeInvalid"
@@ -164,20 +218,53 @@ const (
 	// JWT认证失败
 	INVALIDPARAMETER_JWTAUTHFAILURE = "InvalidParameter.JWTAuthFailure"
 
+	// MetricBusinessDescToLong
+	INVALIDPARAMETER_METRICBUSINESSDESCTOLONG = "InvalidParameter.MetricBusinessDescToLong"
+
+	// MetricCodeNotUnique
+	INVALIDPARAMETER_METRICCODENOTUNIQUE = "InvalidParameter.MetricCodeNotUnique"
+
+	// MetricCodeUsedByDimension
+	INVALIDPARAMETER_METRICCODEUSEDBYDIMENSION = "InvalidParameter.MetricCodeUsedByDimension"
+
+	// MetricDependencyError
+	INVALIDPARAMETER_METRICDEPENDENCYERROR = "InvalidParameter.MetricDependencyError"
+
 	// MetricInvalidStatus
 	INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
 
 	// MetricNotFound
 	INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
 
+	// MetricParseFailed
+	INVALIDPARAMETER_METRICPARSEFAILED = "InvalidParameter.MetricParseFailed"
+
 	// SemanticModelNotFound
 	INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+
+	// SemanticModelUnknown
+	INVALIDPARAMETER_SEMANTICMODELUNKNOWN = "InvalidParameter.SemanticModelUnknown"
 
 	// 用户不存在
 	INVALIDPARAMETER_UGRUSERNOTEXIST = "InvalidParameter.UGRUserNotExist"
 
+	// YamlConfigDependencyError
+	INVALIDPARAMETER_YAMLCONFIGDEPENDENCYERROR = "InvalidParameter.YamlConfigDependencyError"
+
+	// YamlConfigInvalid
+	INVALIDPARAMETER_YAMLCONFIGINVALID = "InvalidParameter.YamlConfigInvalid"
+
+	// YamlConfigInvalidArgument
+	INVALIDPARAMETER_YAMLCONFIGINVALIDARGUMENT = "InvalidParameter.YamlConfigInvalidArgument"
+
+	// YamlConfigInvalidLength
+	INVALIDPARAMETER_YAMLCONFIGINVALIDLENGTH = "InvalidParameter.YamlConfigInvalidLength"
+
 	// 参数取值错误。
 	INVALIDPARAMETERVALUE = "InvalidParameterValue"
+
+	// ColumnDuplicate
+	INVALIDPARAMETERVALUE_COLUMNDUPLICATE = "InvalidParameterValue.ColumnDuplicate"
 
 	// 同一工作流内存在重名任务
 	INVALIDPARAMETERVALUE_DUPLICATETASKNAMEERROR = "InvalidParameterValue.DuplicateTaskNameError"
@@ -233,6 +320,15 @@ const (
 	// LoopDataArray 变量表达式不满足占位符语法（大括号需成对配对且不嵌套）
 	INVALIDPARAMETERVALUE_LOOPDATAARRAYVARIABLEEXPRESSIONINVALID = "InvalidParameterValue.LoopDataArrayVariableExpressionInvalid"
 
+	// MetricInvalid
+	INVALIDPARAMETERVALUE_METRICINVALID = "InvalidParameterValue.MetricInvalid"
+
+	// MetricUnknown
+	INVALIDPARAMETERVALUE_METRICUNKNOWN = "InvalidParameterValue.MetricUnknown"
+
+	// ModelConfigValidationError
+	INVALIDPARAMETERVALUE_MODELCONFIGVALIDATIONERROR = "InvalidParameterValue.ModelConfigValidationError"
+
 	// 参数 <parameter> 不能为空。
 	INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
 
@@ -247,6 +343,18 @@ const (
 
 	// 调度时间范围 派生预览实例数超过上限 50，请缩小时间范围或增大周期步长
 	INVALIDPARAMETERVALUE_SCHEDULEDTIMECONFIGPREVIEWOVERFLOW = "InvalidParameterValue.ScheduledTimeConfigPreviewOverflow"
+
+	// SemanticModelDuplicate
+	INVALIDPARAMETERVALUE_SEMANTICMODELDUPLICATE = "InvalidParameterValue.SemanticModelDuplicate"
+
+	// SemanticModelInvalidCode
+	INVALIDPARAMETERVALUE_SEMANTICMODELINVALIDCODE = "InvalidParameterValue.SemanticModelInvalidCode"
+
+	// SemanticModelInvalidLength
+	INVALIDPARAMETERVALUE_SEMANTICMODELINVALIDLENGTH = "InvalidParameterValue.SemanticModelInvalidLength"
+
+	// SemanticModelUnknown
+	INVALIDPARAMETERVALUE_SEMANTICMODELUNKNOWN = "InvalidParameterValue.SemanticModelUnknown"
 
 	// 指定的标签不存在
 	INVALIDPARAMETERVALUE_TAGNOTEXIST = "InvalidParameterValue.TagNotExist"
@@ -326,14 +434,32 @@ const (
 	// 已达工作空间用户数量上限
 	LIMITEXCEEDED_WORKSPACEUSERQUOTA = "LimitExceeded.WorkspaceUserQuota"
 
+	// YamlConfigLimitExceeded
+	LIMITEXCEEDED_YAMLCONFIGLIMITEXCEEDED = "LimitExceeded.YamlConfigLimitExceeded"
+
 	// 缺少参数错误。
 	MISSINGPARAMETER = "MissingParameter"
+
+	// ExpressionMissing
+	MISSINGPARAMETER_EXPRESSIONMISSING = "MissingParameter.ExpressionMissing"
+
+	// MetricMissing
+	MISSINGPARAMETER_METRICMISSING = "MissingParameter.MetricMissing"
 
 	// MetricViewConfigNotFound
 	MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
 
 	// Required parameter is missing
 	MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+
+	// SemanticModelMissing
+	MISSINGPARAMETER_SEMANTICMODELMISSING = "MissingParameter.SemanticModelMissing"
+
+	// SemanticModelUnknown
+	MISSINGPARAMETER_SEMANTICMODELUNKNOWN = "MissingParameter.SemanticModelUnknown"
+
+	// 缺少 WorkspaceId 参数
+	MISSINGPARAMETER_WORKSPACEID = "MissingParameter.WorkspaceId"
 
 	// 操作被拒绝。
 	OPERATIONDENIED = "OperationDenied"
@@ -362,17 +488,26 @@ const (
 	// 数据卷已存在
 	RESOURCEINUSE_VOLUMEALREADYEXISTS = "ResourceInUse.VolumeAlreadyExists"
 
+	// YamlConfigDuplicate
+	RESOURCEINUSE_YAMLCONFIGDUPLICATE = "ResourceInUse.YamlConfigDuplicate"
+
 	// 资源不存在。
 	RESOURCENOTFOUND = "ResourceNotFound"
 
 	// 指定的 Catalog 不存在
 	RESOURCENOTFOUND_CATALOGNOTFOUND = "ResourceNotFound.CatalogNotFound"
 
+	// CommonNotFound
+	RESOURCENOTFOUND_COMMONNOTFOUND = "ResourceNotFound.CommonNotFound"
+
 	// 文件不存在或已被移入回收站
 	RESOURCENOTFOUND_FILE = "ResourceNotFound.File"
 
 	// 标签不存在，请检查标签ID是否正确
 	RESOURCENOTFOUND_LABELNOTFOUND = "ResourceNotFound.LabelNotFound"
+
+	// MetricNotFound
+	RESOURCENOTFOUND_METRICNOTFOUND = "ResourceNotFound.MetricNotFound"
 
 	// 指定的模型不存在
 	RESOURCENOTFOUND_MODELNOTFOUND = "ResourceNotFound.ModelNotFound"
@@ -416,11 +551,26 @@ const (
 	// 无权限访问该文件
 	UNAUTHORIZEDOPERATION_FILE = "UnauthorizedOperation.File"
 
+	// PermissionDenied
+	UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+
+	// UserNotInWorkspace
+	UNAUTHORIZEDOPERATION_USERNOTINWORKSPACE = "UnauthorizedOperation.UserNotInWorkspace"
+
 	// 未知参数错误。
 	UNKNOWNPARAMETER = "UnknownParameter"
 
 	// 系统组不支持删除
 	UNSUPPORTEDOPERATION_DELETESYSTEMGROUPFAIL = "UnsupportedOperation.DeleteSystemGroupFail"
+
+	// DimensionCrossCatalogSource
+	UNSUPPORTEDOPERATION_DIMENSIONCROSSCATALOGSOURCE = "UnsupportedOperation.DimensionCrossCatalogSource"
+
+	// DimensionTimeMultiSourceNotSupported
+	UNSUPPORTEDOPERATION_DIMENSIONTIMEMULTISOURCENOTSUPPORTED = "UnsupportedOperation.DimensionTimeMultiSourceNotSupported"
+
+	// ModelConfigSourceNotModifiable
+	UNSUPPORTEDOPERATION_MODELCONFIGSOURCENOTMODIFIABLE = "UnsupportedOperation.ModelConfigSourceNotModifiable"
 
 	// 系统组不支持修改
 	UNSUPPORTEDOPERATION_UPDATESYSTEMGROUPFAIL = "UnsupportedOperation.UpdateSystemGroupFail"

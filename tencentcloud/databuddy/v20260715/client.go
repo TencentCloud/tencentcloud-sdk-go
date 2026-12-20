@@ -1073,6 +1073,158 @@ func (c *Client) CreateSchemaWithContext(ctx context.Context, request *CreateSch
     return
 }
 
+func NewCreateSemanticModelRequest() (request *CreateSemanticModelRequest) {
+    request = &CreateSemanticModelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "CreateSemanticModel")
+    
+    
+    return
+}
+
+func NewCreateSemanticModelResponse() (response *CreateSemanticModelResponse) {
+    response = &CreateSemanticModelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateSemanticModel
+// 创建语义实体（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  FAILEDOPERATION_DIMENSIONBINDINGREADMODECONFLICT = "FailedOperation.DimensionBindingReadModeConflict"
+//  FAILEDOPERATION_ONTOLOGYDOMAINUNKNOWN = "FailedOperation.OntologyDomainUnknown"
+//  FAILEDOPERATION_YAMLCONFIGCREATEFAILED = "FailedOperation.YamlConfigCreateFailed"
+//  FAILEDOPERATION_YAMLCONFIGDEPENDENCYERROR = "FailedOperation.YamlConfigDependencyError"
+//  FAILEDOPERATION_YAMLCONFIGENTITYCREATEFAILED = "FailedOperation.YamlConfigEntityCreateFailed"
+//  FAILEDOPERATION_YAMLCONFIGINTERNALERROR = "FailedOperation.YamlConfigInternalError"
+//  FAILEDOPERATION_YAMLCONFIGINVALID = "FailedOperation.YamlConfigInvalid"
+//  FAILEDOPERATION_YAMLCONFIGLIMITEXCEEDED = "FailedOperation.YamlConfigLimitExceeded"
+//  FAILEDOPERATION_YAMLCONFIGNOTFOUND = "FailedOperation.YamlConfigNotFound"
+//  FAILEDOPERATION_YAMLCONFIGNOTSUPPORTED = "FailedOperation.YamlConfigNotSupported"
+//  FAILEDOPERATION_YAMLCONFIGPARSEFAILED = "FailedOperation.YamlConfigParseFailed"
+//  FAILEDOPERATION_YAMLCONFIGUNKNOWN = "FailedOperation.YamlConfigUnknown"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONDUPLICATE = "InvalidParameter.DimensionDuplicate"
+//  INVALIDPARAMETER_DIMENSIONLISTEMPTY = "InvalidParameter.DimensionListEmpty"
+//  INVALIDPARAMETER_DIMENSIONPRIMARYBINDINGREQUIREEXPLICIT = "InvalidParameter.DimensionPrimaryBindingRequireExplicit"
+//  INVALIDPARAMETER_DIMENSIONSINGLESOURCELEGACYFORMAT = "InvalidParameter.DimensionSingleSourceLegacyFormat"
+//  INVALIDPARAMETER_METRICBUSINESSDESCTOLONG = "InvalidParameter.MetricBusinessDescToLong"
+//  INVALIDPARAMETER_METRICCODENOTUNIQUE = "InvalidParameter.MetricCodeNotUnique"
+//  INVALIDPARAMETER_METRICCODEUSEDBYDIMENSION = "InvalidParameter.MetricCodeUsedByDimension"
+//  INVALIDPARAMETER_METRICDEPENDENCYERROR = "InvalidParameter.MetricDependencyError"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_METRICPARSEFAILED = "InvalidParameter.MetricParseFailed"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELUNKNOWN = "InvalidParameter.SemanticModelUnknown"
+//  INVALIDPARAMETER_YAMLCONFIGDEPENDENCYERROR = "InvalidParameter.YamlConfigDependencyError"
+//  INVALIDPARAMETER_YAMLCONFIGINVALIDARGUMENT = "InvalidParameter.YamlConfigInvalidArgument"
+//  INVALIDPARAMETER_YAMLCONFIGINVALIDLENGTH = "InvalidParameter.YamlConfigInvalidLength"
+//  INVALIDPARAMETERVALUE_COLUMNDUPLICATE = "InvalidParameterValue.ColumnDuplicate"
+//  INVALIDPARAMETERVALUE_METRICINVALID = "InvalidParameterValue.MetricInvalid"
+//  INVALIDPARAMETERVALUE_METRICUNKNOWN = "InvalidParameterValue.MetricUnknown"
+//  INVALIDPARAMETERVALUE_MODELCONFIGVALIDATIONERROR = "InvalidParameterValue.ModelConfigValidationError"
+//  INVALIDPARAMETERVALUE_SEMANTICMODELDUPLICATE = "InvalidParameterValue.SemanticModelDuplicate"
+//  INVALIDPARAMETERVALUE_SEMANTICMODELINVALIDCODE = "InvalidParameterValue.SemanticModelInvalidCode"
+//  INVALIDPARAMETERVALUE_SEMANTICMODELINVALIDLENGTH = "InvalidParameterValue.SemanticModelInvalidLength"
+//  INVALIDPARAMETERVALUE_SEMANTICMODELUNKNOWN = "InvalidParameterValue.SemanticModelUnknown"
+//  INVALIDPARAMETERVALUE_YAMLCONFIGINVALIDFORMAT = "InvalidParameterValue.YamlConfigInvalidFormat"
+//  LIMITEXCEEDED_YAMLCONFIGLIMITEXCEEDED = "LimitExceeded.YamlConfigLimitExceeded"
+//  MISSINGPARAMETER_EXPRESSIONMISSING = "MissingParameter.ExpressionMissing"
+//  MISSINGPARAMETER_METRICMISSING = "MissingParameter.MetricMissing"
+//  MISSINGPARAMETER_SEMANTICMODELMISSING = "MissingParameter.SemanticModelMissing"
+//  MISSINGPARAMETER_SEMANTICMODELUNKNOWN = "MissingParameter.SemanticModelUnknown"
+//  MISSINGPARAMETER_WORKSPACEID = "MissingParameter.WorkspaceId"
+//  RESOURCEINUSE_YAMLCONFIGDUPLICATE = "ResourceInUse.YamlConfigDuplicate"
+//  RESOURCENOTFOUND_COMMONNOTFOUND = "ResourceNotFound.CommonNotFound"
+//  RESOURCENOTFOUND_METRICNOTFOUND = "ResourceNotFound.MetricNotFound"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+//  UNAUTHORIZEDOPERATION_USERNOTINWORKSPACE = "UnauthorizedOperation.UserNotInWorkspace"
+//  UNSUPPORTEDOPERATION_DIMENSIONCROSSCATALOGSOURCE = "UnsupportedOperation.DimensionCrossCatalogSource"
+//  UNSUPPORTEDOPERATION_DIMENSIONTIMEMULTISOURCENOTSUPPORTED = "UnsupportedOperation.DimensionTimeMultiSourceNotSupported"
+func (c *Client) CreateSemanticModel(request *CreateSemanticModelRequest) (response *CreateSemanticModelResponse, err error) {
+    return c.CreateSemanticModelWithContext(context.Background(), request)
+}
+
+// CreateSemanticModel
+// 创建语义实体（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  FAILEDOPERATION_DIMENSIONBINDINGREADMODECONFLICT = "FailedOperation.DimensionBindingReadModeConflict"
+//  FAILEDOPERATION_ONTOLOGYDOMAINUNKNOWN = "FailedOperation.OntologyDomainUnknown"
+//  FAILEDOPERATION_YAMLCONFIGCREATEFAILED = "FailedOperation.YamlConfigCreateFailed"
+//  FAILEDOPERATION_YAMLCONFIGDEPENDENCYERROR = "FailedOperation.YamlConfigDependencyError"
+//  FAILEDOPERATION_YAMLCONFIGENTITYCREATEFAILED = "FailedOperation.YamlConfigEntityCreateFailed"
+//  FAILEDOPERATION_YAMLCONFIGINTERNALERROR = "FailedOperation.YamlConfigInternalError"
+//  FAILEDOPERATION_YAMLCONFIGINVALID = "FailedOperation.YamlConfigInvalid"
+//  FAILEDOPERATION_YAMLCONFIGLIMITEXCEEDED = "FailedOperation.YamlConfigLimitExceeded"
+//  FAILEDOPERATION_YAMLCONFIGNOTFOUND = "FailedOperation.YamlConfigNotFound"
+//  FAILEDOPERATION_YAMLCONFIGNOTSUPPORTED = "FailedOperation.YamlConfigNotSupported"
+//  FAILEDOPERATION_YAMLCONFIGPARSEFAILED = "FailedOperation.YamlConfigParseFailed"
+//  FAILEDOPERATION_YAMLCONFIGUNKNOWN = "FailedOperation.YamlConfigUnknown"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONDUPLICATE = "InvalidParameter.DimensionDuplicate"
+//  INVALIDPARAMETER_DIMENSIONLISTEMPTY = "InvalidParameter.DimensionListEmpty"
+//  INVALIDPARAMETER_DIMENSIONPRIMARYBINDINGREQUIREEXPLICIT = "InvalidParameter.DimensionPrimaryBindingRequireExplicit"
+//  INVALIDPARAMETER_DIMENSIONSINGLESOURCELEGACYFORMAT = "InvalidParameter.DimensionSingleSourceLegacyFormat"
+//  INVALIDPARAMETER_METRICBUSINESSDESCTOLONG = "InvalidParameter.MetricBusinessDescToLong"
+//  INVALIDPARAMETER_METRICCODENOTUNIQUE = "InvalidParameter.MetricCodeNotUnique"
+//  INVALIDPARAMETER_METRICCODEUSEDBYDIMENSION = "InvalidParameter.MetricCodeUsedByDimension"
+//  INVALIDPARAMETER_METRICDEPENDENCYERROR = "InvalidParameter.MetricDependencyError"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_METRICPARSEFAILED = "InvalidParameter.MetricParseFailed"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELUNKNOWN = "InvalidParameter.SemanticModelUnknown"
+//  INVALIDPARAMETER_YAMLCONFIGDEPENDENCYERROR = "InvalidParameter.YamlConfigDependencyError"
+//  INVALIDPARAMETER_YAMLCONFIGINVALIDARGUMENT = "InvalidParameter.YamlConfigInvalidArgument"
+//  INVALIDPARAMETER_YAMLCONFIGINVALIDLENGTH = "InvalidParameter.YamlConfigInvalidLength"
+//  INVALIDPARAMETERVALUE_COLUMNDUPLICATE = "InvalidParameterValue.ColumnDuplicate"
+//  INVALIDPARAMETERVALUE_METRICINVALID = "InvalidParameterValue.MetricInvalid"
+//  INVALIDPARAMETERVALUE_METRICUNKNOWN = "InvalidParameterValue.MetricUnknown"
+//  INVALIDPARAMETERVALUE_MODELCONFIGVALIDATIONERROR = "InvalidParameterValue.ModelConfigValidationError"
+//  INVALIDPARAMETERVALUE_SEMANTICMODELDUPLICATE = "InvalidParameterValue.SemanticModelDuplicate"
+//  INVALIDPARAMETERVALUE_SEMANTICMODELINVALIDCODE = "InvalidParameterValue.SemanticModelInvalidCode"
+//  INVALIDPARAMETERVALUE_SEMANTICMODELINVALIDLENGTH = "InvalidParameterValue.SemanticModelInvalidLength"
+//  INVALIDPARAMETERVALUE_SEMANTICMODELUNKNOWN = "InvalidParameterValue.SemanticModelUnknown"
+//  INVALIDPARAMETERVALUE_YAMLCONFIGINVALIDFORMAT = "InvalidParameterValue.YamlConfigInvalidFormat"
+//  LIMITEXCEEDED_YAMLCONFIGLIMITEXCEEDED = "LimitExceeded.YamlConfigLimitExceeded"
+//  MISSINGPARAMETER_EXPRESSIONMISSING = "MissingParameter.ExpressionMissing"
+//  MISSINGPARAMETER_METRICMISSING = "MissingParameter.MetricMissing"
+//  MISSINGPARAMETER_SEMANTICMODELMISSING = "MissingParameter.SemanticModelMissing"
+//  MISSINGPARAMETER_SEMANTICMODELUNKNOWN = "MissingParameter.SemanticModelUnknown"
+//  MISSINGPARAMETER_WORKSPACEID = "MissingParameter.WorkspaceId"
+//  RESOURCEINUSE_YAMLCONFIGDUPLICATE = "ResourceInUse.YamlConfigDuplicate"
+//  RESOURCENOTFOUND_COMMONNOTFOUND = "ResourceNotFound.CommonNotFound"
+//  RESOURCENOTFOUND_METRICNOTFOUND = "ResourceNotFound.MetricNotFound"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+//  UNAUTHORIZEDOPERATION_USERNOTINWORKSPACE = "UnauthorizedOperation.UserNotInWorkspace"
+//  UNSUPPORTEDOPERATION_DIMENSIONCROSSCATALOGSOURCE = "UnsupportedOperation.DimensionCrossCatalogSource"
+//  UNSUPPORTEDOPERATION_DIMENSIONTIMEMULTISOURCENOTSUPPORTED = "UnsupportedOperation.DimensionTimeMultiSourceNotSupported"
+func (c *Client) CreateSemanticModelWithContext(ctx context.Context, request *CreateSemanticModelRequest) (response *CreateSemanticModelResponse, err error) {
+    if request == nil {
+        request = NewCreateSemanticModelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "CreateSemanticModel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateSemanticModel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateSemanticModelResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateTagsRequest() (request *CreateTagsRequest) {
     request = &CreateTagsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -8229,6 +8381,110 @@ func (c *Client) UpdateSchemaWithContext(ctx context.Context, request *UpdateSch
     return
 }
 
+func NewUpdateSemanticModelRequest() (request *UpdateSemanticModelRequest) {
+    request = &UpdateSemanticModelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "UpdateSemanticModel")
+    
+    
+    return
+}
+
+func NewUpdateSemanticModelResponse() (response *UpdateSemanticModelResponse) {
+    response = &UpdateSemanticModelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UpdateSemanticModel
+// 更新语义实体（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  FAILEDOPERATION_DIMENSIONBINDINGREADMODECONFLICT = "FailedOperation.DimensionBindingReadModeConflict"
+//  FAILEDOPERATION_ONTOLOGYDOMAINUNKNOWN = "FailedOperation.OntologyDomainUnknown"
+//  FAILEDOPERATION_YAMLCONFIGDEPENDENCYERROR = "FailedOperation.YamlConfigDependencyError"
+//  FAILEDOPERATION_YAMLCONFIGENTITYUPDATEFAILED = "FailedOperation.YamlConfigEntityUpdateFailed"
+//  FAILEDOPERATION_YAMLCONFIGINTERNALERROR = "FailedOperation.YamlConfigInternalError"
+//  FAILEDOPERATION_YAMLCONFIGLIMITEXCEEDED = "FailedOperation.YamlConfigLimitExceeded"
+//  FAILEDOPERATION_YAMLCONFIGNOTFOUND = "FailedOperation.YamlConfigNotFound"
+//  FAILEDOPERATION_YAMLCONFIGNOTSUPPORTED = "FailedOperation.YamlConfigNotSupported"
+//  FAILEDOPERATION_YAMLCONFIGUPDATEFAILED = "FailedOperation.YamlConfigUpdateFailed"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_DIMENSIONPRIMARYBINDINGREQUIREEXPLICIT = "InvalidParameter.DimensionPrimaryBindingRequireExplicit"
+//  INVALIDPARAMETER_DIMENSIONSINGLESOURCELEGACYFORMAT = "InvalidParameter.DimensionSingleSourceLegacyFormat"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  INVALIDPARAMETER_YAMLCONFIGDEPENDENCYERROR = "InvalidParameter.YamlConfigDependencyError"
+//  INVALIDPARAMETER_YAMLCONFIGINVALID = "InvalidParameter.YamlConfigInvalid"
+//  INVALIDPARAMETERVALUE_YAMLCONFIGINVALIDFORMAT = "InvalidParameterValue.YamlConfigInvalidFormat"
+//  MISSINGPARAMETER_EXPRESSIONMISSING = "MissingParameter.ExpressionMissing"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+//  MISSINGPARAMETER_WORKSPACEID = "MissingParameter.WorkspaceId"
+//  RESOURCEINUSE_YAMLCONFIGDUPLICATE = "ResourceInUse.YamlConfigDuplicate"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+//  UNSUPPORTEDOPERATION_DIMENSIONCROSSCATALOGSOURCE = "UnsupportedOperation.DimensionCrossCatalogSource"
+//  UNSUPPORTEDOPERATION_DIMENSIONTIMEMULTISOURCENOTSUPPORTED = "UnsupportedOperation.DimensionTimeMultiSourceNotSupported"
+//  UNSUPPORTEDOPERATION_MODELCONFIGSOURCENOTMODIFIABLE = "UnsupportedOperation.ModelConfigSourceNotModifiable"
+func (c *Client) UpdateSemanticModel(request *UpdateSemanticModelRequest) (response *UpdateSemanticModelResponse, err error) {
+    return c.UpdateSemanticModelWithContext(context.Background(), request)
+}
+
+// UpdateSemanticModel
+// 更新语义实体（YAML格式）
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  FAILEDOPERATION_DIMENSIONBINDINGREADMODECONFLICT = "FailedOperation.DimensionBindingReadModeConflict"
+//  FAILEDOPERATION_ONTOLOGYDOMAINUNKNOWN = "FailedOperation.OntologyDomainUnknown"
+//  FAILEDOPERATION_YAMLCONFIGDEPENDENCYERROR = "FailedOperation.YamlConfigDependencyError"
+//  FAILEDOPERATION_YAMLCONFIGENTITYUPDATEFAILED = "FailedOperation.YamlConfigEntityUpdateFailed"
+//  FAILEDOPERATION_YAMLCONFIGINTERNALERROR = "FailedOperation.YamlConfigInternalError"
+//  FAILEDOPERATION_YAMLCONFIGLIMITEXCEEDED = "FailedOperation.YamlConfigLimitExceeded"
+//  FAILEDOPERATION_YAMLCONFIGNOTFOUND = "FailedOperation.YamlConfigNotFound"
+//  FAILEDOPERATION_YAMLCONFIGNOTSUPPORTED = "FailedOperation.YamlConfigNotSupported"
+//  FAILEDOPERATION_YAMLCONFIGUPDATEFAILED = "FailedOperation.YamlConfigUpdateFailed"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_DIMENSIONPRIMARYBINDINGREQUIREEXPLICIT = "InvalidParameter.DimensionPrimaryBindingRequireExplicit"
+//  INVALIDPARAMETER_DIMENSIONSINGLESOURCELEGACYFORMAT = "InvalidParameter.DimensionSingleSourceLegacyFormat"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  INVALIDPARAMETER_YAMLCONFIGDEPENDENCYERROR = "InvalidParameter.YamlConfigDependencyError"
+//  INVALIDPARAMETER_YAMLCONFIGINVALID = "InvalidParameter.YamlConfigInvalid"
+//  INVALIDPARAMETERVALUE_YAMLCONFIGINVALIDFORMAT = "InvalidParameterValue.YamlConfigInvalidFormat"
+//  MISSINGPARAMETER_EXPRESSIONMISSING = "MissingParameter.ExpressionMissing"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+//  MISSINGPARAMETER_WORKSPACEID = "MissingParameter.WorkspaceId"
+//  RESOURCEINUSE_YAMLCONFIGDUPLICATE = "ResourceInUse.YamlConfigDuplicate"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+//  UNSUPPORTEDOPERATION_DIMENSIONCROSSCATALOGSOURCE = "UnsupportedOperation.DimensionCrossCatalogSource"
+//  UNSUPPORTEDOPERATION_DIMENSIONTIMEMULTISOURCENOTSUPPORTED = "UnsupportedOperation.DimensionTimeMultiSourceNotSupported"
+//  UNSUPPORTEDOPERATION_MODELCONFIGSOURCENOTMODIFIABLE = "UnsupportedOperation.ModelConfigSourceNotModifiable"
+func (c *Client) UpdateSemanticModelWithContext(ctx context.Context, request *UpdateSemanticModelRequest) (response *UpdateSemanticModelResponse, err error) {
+    if request == nil {
+        request = NewUpdateSemanticModelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "UpdateSemanticModel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UpdateSemanticModel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUpdateSemanticModelResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewUpdateTableRequest() (request *UpdateTableRequest) {
     request = &UpdateTableRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -8256,11 +8512,34 @@ func NewUpdateTableResponse() (response *UpdateTableResponse) {
 // 前置条件：表必须存在
 //
 // 可能返回的错误码:
-//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
-//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
-//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
-//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
-//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  FAILEDOPERATION_DIMENSIONBINDINGREADMODECONFLICT = "FailedOperation.DimensionBindingReadModeConflict"
+//  FAILEDOPERATION_ONTOLOGYDOMAINUNKNOWN = "FailedOperation.OntologyDomainUnknown"
+//  FAILEDOPERATION_YAMLCONFIGDEPENDENCYERROR = "FailedOperation.YamlConfigDependencyError"
+//  FAILEDOPERATION_YAMLCONFIGENTITYUPDATEFAILED = "FailedOperation.YamlConfigEntityUpdateFailed"
+//  FAILEDOPERATION_YAMLCONFIGINTERNALERROR = "FailedOperation.YamlConfigInternalError"
+//  FAILEDOPERATION_YAMLCONFIGLIMITEXCEEDED = "FailedOperation.YamlConfigLimitExceeded"
+//  FAILEDOPERATION_YAMLCONFIGNOTFOUND = "FailedOperation.YamlConfigNotFound"
+//  FAILEDOPERATION_YAMLCONFIGNOTSUPPORTED = "FailedOperation.YamlConfigNotSupported"
+//  FAILEDOPERATION_YAMLCONFIGUPDATEFAILED = "FailedOperation.YamlConfigUpdateFailed"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_DIMENSIONPRIMARYBINDINGREQUIREEXPLICIT = "InvalidParameter.DimensionPrimaryBindingRequireExplicit"
+//  INVALIDPARAMETER_DIMENSIONSINGLESOURCELEGACYFORMAT = "InvalidParameter.DimensionSingleSourceLegacyFormat"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  INVALIDPARAMETER_YAMLCONFIGDEPENDENCYERROR = "InvalidParameter.YamlConfigDependencyError"
+//  INVALIDPARAMETER_YAMLCONFIGINVALID = "InvalidParameter.YamlConfigInvalid"
+//  INVALIDPARAMETERVALUE_YAMLCONFIGINVALIDFORMAT = "InvalidParameterValue.YamlConfigInvalidFormat"
+//  MISSINGPARAMETER_EXPRESSIONMISSING = "MissingParameter.ExpressionMissing"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+//  MISSINGPARAMETER_WORKSPACEID = "MissingParameter.WorkspaceId"
+//  RESOURCEINUSE_YAMLCONFIGDUPLICATE = "ResourceInUse.YamlConfigDuplicate"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+//  UNSUPPORTEDOPERATION_DIMENSIONCROSSCATALOGSOURCE = "UnsupportedOperation.DimensionCrossCatalogSource"
+//  UNSUPPORTEDOPERATION_DIMENSIONTIMEMULTISOURCENOTSUPPORTED = "UnsupportedOperation.DimensionTimeMultiSourceNotSupported"
+//  UNSUPPORTEDOPERATION_MODELCONFIGSOURCENOTMODIFIABLE = "UnsupportedOperation.ModelConfigSourceNotModifiable"
 func (c *Client) UpdateTable(request *UpdateTableRequest) (response *UpdateTableResponse, err error) {
     return c.UpdateTableWithContext(context.Background(), request)
 }
@@ -8273,11 +8552,34 @@ func (c *Client) UpdateTable(request *UpdateTableRequest) (response *UpdateTable
 // 前置条件：表必须存在
 //
 // 可能返回的错误码:
-//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
-//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
-//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
-//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
-//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  FAILEDOPERATION_DIMENSIONBINDINGREADMODECONFLICT = "FailedOperation.DimensionBindingReadModeConflict"
+//  FAILEDOPERATION_ONTOLOGYDOMAINUNKNOWN = "FailedOperation.OntologyDomainUnknown"
+//  FAILEDOPERATION_YAMLCONFIGDEPENDENCYERROR = "FailedOperation.YamlConfigDependencyError"
+//  FAILEDOPERATION_YAMLCONFIGENTITYUPDATEFAILED = "FailedOperation.YamlConfigEntityUpdateFailed"
+//  FAILEDOPERATION_YAMLCONFIGINTERNALERROR = "FailedOperation.YamlConfigInternalError"
+//  FAILEDOPERATION_YAMLCONFIGLIMITEXCEEDED = "FailedOperation.YamlConfigLimitExceeded"
+//  FAILEDOPERATION_YAMLCONFIGNOTFOUND = "FailedOperation.YamlConfigNotFound"
+//  FAILEDOPERATION_YAMLCONFIGNOTSUPPORTED = "FailedOperation.YamlConfigNotSupported"
+//  FAILEDOPERATION_YAMLCONFIGUPDATEFAILED = "FailedOperation.YamlConfigUpdateFailed"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_DIMENSIONPRIMARYBINDINGREQUIREEXPLICIT = "InvalidParameter.DimensionPrimaryBindingRequireExplicit"
+//  INVALIDPARAMETER_DIMENSIONSINGLESOURCELEGACYFORMAT = "InvalidParameter.DimensionSingleSourceLegacyFormat"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  INVALIDPARAMETER_YAMLCONFIGDEPENDENCYERROR = "InvalidParameter.YamlConfigDependencyError"
+//  INVALIDPARAMETER_YAMLCONFIGINVALID = "InvalidParameter.YamlConfigInvalid"
+//  INVALIDPARAMETERVALUE_YAMLCONFIGINVALIDFORMAT = "InvalidParameterValue.YamlConfigInvalidFormat"
+//  MISSINGPARAMETER_EXPRESSIONMISSING = "MissingParameter.ExpressionMissing"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+//  MISSINGPARAMETER_WORKSPACEID = "MissingParameter.WorkspaceId"
+//  RESOURCEINUSE_YAMLCONFIGDUPLICATE = "ResourceInUse.YamlConfigDuplicate"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+//  UNSUPPORTEDOPERATION_DIMENSIONCROSSCATALOGSOURCE = "UnsupportedOperation.DimensionCrossCatalogSource"
+//  UNSUPPORTEDOPERATION_DIMENSIONTIMEMULTISOURCENOTSUPPORTED = "UnsupportedOperation.DimensionTimeMultiSourceNotSupported"
+//  UNSUPPORTEDOPERATION_MODELCONFIGSOURCENOTMODIFIABLE = "UnsupportedOperation.ModelConfigSourceNotModifiable"
 func (c *Client) UpdateTableWithContext(ctx context.Context, request *UpdateTableRequest) (response *UpdateTableResponse, err error) {
     if request == nil {
         request = NewUpdateTableRequest()
@@ -8322,11 +8624,34 @@ func NewUpdateTableColumnResponse() (response *UpdateTableColumnResponse) {
 // 前置条件：用户需对目标表有写权限；字段名必须存在于目标表中
 //
 // 可能返回的错误码:
-//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
-//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
-//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
-//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
-//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  FAILEDOPERATION_DIMENSIONBINDINGREADMODECONFLICT = "FailedOperation.DimensionBindingReadModeConflict"
+//  FAILEDOPERATION_ONTOLOGYDOMAINUNKNOWN = "FailedOperation.OntologyDomainUnknown"
+//  FAILEDOPERATION_YAMLCONFIGDEPENDENCYERROR = "FailedOperation.YamlConfigDependencyError"
+//  FAILEDOPERATION_YAMLCONFIGENTITYUPDATEFAILED = "FailedOperation.YamlConfigEntityUpdateFailed"
+//  FAILEDOPERATION_YAMLCONFIGINTERNALERROR = "FailedOperation.YamlConfigInternalError"
+//  FAILEDOPERATION_YAMLCONFIGLIMITEXCEEDED = "FailedOperation.YamlConfigLimitExceeded"
+//  FAILEDOPERATION_YAMLCONFIGNOTFOUND = "FailedOperation.YamlConfigNotFound"
+//  FAILEDOPERATION_YAMLCONFIGNOTSUPPORTED = "FailedOperation.YamlConfigNotSupported"
+//  FAILEDOPERATION_YAMLCONFIGUPDATEFAILED = "FailedOperation.YamlConfigUpdateFailed"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_DIMENSIONPRIMARYBINDINGREQUIREEXPLICIT = "InvalidParameter.DimensionPrimaryBindingRequireExplicit"
+//  INVALIDPARAMETER_DIMENSIONSINGLESOURCELEGACYFORMAT = "InvalidParameter.DimensionSingleSourceLegacyFormat"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  INVALIDPARAMETER_YAMLCONFIGDEPENDENCYERROR = "InvalidParameter.YamlConfigDependencyError"
+//  INVALIDPARAMETER_YAMLCONFIGINVALID = "InvalidParameter.YamlConfigInvalid"
+//  INVALIDPARAMETERVALUE_YAMLCONFIGINVALIDFORMAT = "InvalidParameterValue.YamlConfigInvalidFormat"
+//  MISSINGPARAMETER_EXPRESSIONMISSING = "MissingParameter.ExpressionMissing"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+//  MISSINGPARAMETER_WORKSPACEID = "MissingParameter.WorkspaceId"
+//  RESOURCEINUSE_YAMLCONFIGDUPLICATE = "ResourceInUse.YamlConfigDuplicate"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+//  UNSUPPORTEDOPERATION_DIMENSIONCROSSCATALOGSOURCE = "UnsupportedOperation.DimensionCrossCatalogSource"
+//  UNSUPPORTEDOPERATION_DIMENSIONTIMEMULTISOURCENOTSUPPORTED = "UnsupportedOperation.DimensionTimeMultiSourceNotSupported"
+//  UNSUPPORTEDOPERATION_MODELCONFIGSOURCENOTMODIFIABLE = "UnsupportedOperation.ModelConfigSourceNotModifiable"
 func (c *Client) UpdateTableColumn(request *UpdateTableColumnRequest) (response *UpdateTableColumnResponse, err error) {
     return c.UpdateTableColumnWithContext(context.Background(), request)
 }
@@ -8339,11 +8664,34 @@ func (c *Client) UpdateTableColumn(request *UpdateTableColumnRequest) (response 
 // 前置条件：用户需对目标表有写权限；字段名必须存在于目标表中
 //
 // 可能返回的错误码:
-//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
-//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
-//  INTERNALERROR_INVALIDPARAMETER = "InternalError.InvalidParameter"
-//  INTERNALERROR_PERMISSIONDENIED = "InternalError.PermissionDenied"
-//  INTERNALERROR_RESOURCENOTFOUND = "InternalError.ResourceNotFound"
+//  FAILEDOPERATION_COMMONUNKNOWN = "FailedOperation.CommonUnknown"
+//  FAILEDOPERATION_DIMENSIONBINDINGREADMODECONFLICT = "FailedOperation.DimensionBindingReadModeConflict"
+//  FAILEDOPERATION_ONTOLOGYDOMAINUNKNOWN = "FailedOperation.OntologyDomainUnknown"
+//  FAILEDOPERATION_YAMLCONFIGDEPENDENCYERROR = "FailedOperation.YamlConfigDependencyError"
+//  FAILEDOPERATION_YAMLCONFIGENTITYUPDATEFAILED = "FailedOperation.YamlConfigEntityUpdateFailed"
+//  FAILEDOPERATION_YAMLCONFIGINTERNALERROR = "FailedOperation.YamlConfigInternalError"
+//  FAILEDOPERATION_YAMLCONFIGLIMITEXCEEDED = "FailedOperation.YamlConfigLimitExceeded"
+//  FAILEDOPERATION_YAMLCONFIGNOTFOUND = "FailedOperation.YamlConfigNotFound"
+//  FAILEDOPERATION_YAMLCONFIGNOTSUPPORTED = "FailedOperation.YamlConfigNotSupported"
+//  FAILEDOPERATION_YAMLCONFIGUPDATEFAILED = "FailedOperation.YamlConfigUpdateFailed"
+//  INVALIDPARAMETER_COMMONINVALIDARGUMENT = "InvalidParameter.CommonInvalidArgument"
+//  INVALIDPARAMETER_DIMENSIONNOTFOUND = "InvalidParameter.DimensionNotFound"
+//  INVALIDPARAMETER_DIMENSIONPRIMARYBINDINGREQUIREEXPLICIT = "InvalidParameter.DimensionPrimaryBindingRequireExplicit"
+//  INVALIDPARAMETER_DIMENSIONSINGLESOURCELEGACYFORMAT = "InvalidParameter.DimensionSingleSourceLegacyFormat"
+//  INVALIDPARAMETER_METRICINVALIDSTATUS = "InvalidParameter.MetricInvalidStatus"
+//  INVALIDPARAMETER_METRICNOTFOUND = "InvalidParameter.MetricNotFound"
+//  INVALIDPARAMETER_SEMANTICMODELNOTFOUND = "InvalidParameter.SemanticModelNotFound"
+//  INVALIDPARAMETER_YAMLCONFIGDEPENDENCYERROR = "InvalidParameter.YamlConfigDependencyError"
+//  INVALIDPARAMETER_YAMLCONFIGINVALID = "InvalidParameter.YamlConfigInvalid"
+//  INVALIDPARAMETERVALUE_YAMLCONFIGINVALIDFORMAT = "InvalidParameterValue.YamlConfigInvalidFormat"
+//  MISSINGPARAMETER_EXPRESSIONMISSING = "MissingParameter.ExpressionMissing"
+//  MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = "MissingParameter.MetricViewConfigNotFound"
+//  MISSINGPARAMETER_WORKSPACEID = "MissingParameter.WorkspaceId"
+//  RESOURCEINUSE_YAMLCONFIGDUPLICATE = "ResourceInUse.YamlConfigDuplicate"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+//  UNSUPPORTEDOPERATION_DIMENSIONCROSSCATALOGSOURCE = "UnsupportedOperation.DimensionCrossCatalogSource"
+//  UNSUPPORTEDOPERATION_DIMENSIONTIMEMULTISOURCENOTSUPPORTED = "UnsupportedOperation.DimensionTimeMultiSourceNotSupported"
+//  UNSUPPORTEDOPERATION_MODELCONFIGSOURCENOTMODIFIABLE = "UnsupportedOperation.ModelConfigSourceNotModifiable"
 func (c *Client) UpdateTableColumnWithContext(ctx context.Context, request *UpdateTableColumnRequest) (response *UpdateTableColumnResponse, err error) {
     if request == nil {
         request = NewUpdateTableColumnRequest()

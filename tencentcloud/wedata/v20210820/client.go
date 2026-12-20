@@ -15551,6 +15551,56 @@ func (c *Client) ReportTaskLineageWithContext(ctx context.Context, request *Repo
     return
 }
 
+func NewRestoreRecycleBinFilesRequest() (request *RestoreRecycleBinFilesRequest) {
+    request = &RestoreRecycleBinFilesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("wedata", APIVersion, "RestoreRecycleBinFiles")
+    
+    
+    return
+}
+
+func NewRestoreRecycleBinFilesResponse() (response *RestoreRecycleBinFilesResponse) {
+    response = &RestoreRecycleBinFilesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// RestoreRecycleBinFiles
+// 批量恢复回收站中文件
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) RestoreRecycleBinFiles(request *RestoreRecycleBinFilesRequest) (response *RestoreRecycleBinFilesResponse, err error) {
+    return c.RestoreRecycleBinFilesWithContext(context.Background(), request)
+}
+
+// RestoreRecycleBinFiles
+// 批量恢复回收站中文件
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) RestoreRecycleBinFilesWithContext(ctx context.Context, request *RestoreRecycleBinFilesRequest) (response *RestoreRecycleBinFilesResponse, err error) {
+    if request == nil {
+        request = NewRestoreRecycleBinFilesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "wedata", APIVersion, "RestoreRecycleBinFiles")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("RestoreRecycleBinFiles require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewRestoreRecycleBinFilesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewResumeIntegrationTaskRequest() (request *ResumeIntegrationTaskRequest) {
     request = &ResumeIntegrationTaskRequest{
         BaseRequest: &tchttp.BaseRequest{},

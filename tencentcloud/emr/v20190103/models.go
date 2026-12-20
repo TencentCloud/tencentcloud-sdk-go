@@ -14403,6 +14403,9 @@ type ScaleOutClusterRequestParams struct {
 	// <p>扩容指定配置组</p>
 	ScaleOutServiceConfGroupsInfo []*ScaleOutServiceConfGroupsInfo `json:"ScaleOutServiceConfGroupsInfo,omitnil,omitempty" name:"ScaleOutServiceConfGroupsInfo"`
 
+	// <p>从指定共享资源池扩容</p>
+	FromSharedResourceId *string `json:"FromSharedResourceId,omitnil,omitempty" name:"FromSharedResourceId"`
+
 	// <p>节点标记信息，当前只提供给tf平台使用</p>
 	NodeMarks *NodeMark `json:"NodeMarks,omitnil,omitempty" name:"NodeMarks"`
 
@@ -14476,6 +14479,9 @@ type ScaleOutClusterRequest struct {
 	// <p>扩容指定配置组</p>
 	ScaleOutServiceConfGroupsInfo []*ScaleOutServiceConfGroupsInfo `json:"ScaleOutServiceConfGroupsInfo,omitnil,omitempty" name:"ScaleOutServiceConfGroupsInfo"`
 
+	// <p>从指定共享资源池扩容</p>
+	FromSharedResourceId *string `json:"FromSharedResourceId,omitnil,omitempty" name:"FromSharedResourceId"`
+
 	// <p>节点标记信息，当前只提供给tf平台使用</p>
 	NodeMarks *NodeMark `json:"NodeMarks,omitnil,omitempty" name:"NodeMarks"`
 
@@ -14518,6 +14524,7 @@ func (r *ScaleOutClusterRequest) FromJsonString(s string) error {
 	delete(f, "Zone")
 	delete(f, "SubnetId")
 	delete(f, "ScaleOutServiceConfGroupsInfo")
+	delete(f, "FromSharedResourceId")
 	delete(f, "NodeMarks")
 	delete(f, "WarehouseName")
 	delete(f, "PartitionNumber")

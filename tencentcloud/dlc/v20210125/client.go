@@ -21817,6 +21817,7 @@ func NewUpdateDeploymentResponse() (response *UpdateDeploymentResponse) {
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_EXTERNALSERVICE = "FailedOperation.ExternalService"
+//  OPERATIONDENIED_UPDATEREQUIRESDOWNTIME = "OperationDenied.UpdateRequiresDowntime"
 func (c *Client) UpdateDeployment(request *UpdateDeploymentRequest) (response *UpdateDeploymentResponse, err error) {
     return c.UpdateDeploymentWithContext(context.Background(), request)
 }
@@ -21826,6 +21827,7 @@ func (c *Client) UpdateDeployment(request *UpdateDeploymentRequest) (response *U
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_EXTERNALSERVICE = "FailedOperation.ExternalService"
+//  OPERATIONDENIED_UPDATEREQUIRESDOWNTIME = "OperationDenied.UpdateRequiresDowntime"
 func (c *Client) UpdateDeploymentWithContext(ctx context.Context, request *UpdateDeploymentRequest) (response *UpdateDeploymentResponse, err error) {
     if request == nil {
         request = NewUpdateDeploymentRequest()

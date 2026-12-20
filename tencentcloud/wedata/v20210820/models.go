@@ -35366,6 +35366,35 @@ type RecordsSpeed struct {
 	Values []*SpeedValue `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
+type RecycleFileReq struct {
+	// 文件id
+	ItemId *string `json:"ItemId,omitnil,omitempty" name:"ItemId"`
+
+	// 文件名
+	ItemName *string `json:"ItemName,omitnil,omitempty" name:"ItemName"`
+
+	// 文件类型
+	ItemType *string `json:"ItemType,omitnil,omitempty" name:"ItemType"`
+
+	// 业务来源类型
+	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
+
+	// 工作空间id
+	CodeStudioWorkspaceId *string `json:"CodeStudioWorkspaceId,omitnil,omitempty" name:"CodeStudioWorkspaceId"`
+
+	// 权限范围
+	AccessScope *string `json:"AccessScope,omitnil,omitempty" name:"AccessScope"`
+
+	// 父目录ID
+	ParentFolderId *string `json:"ParentFolderId,omitnil,omitempty" name:"ParentFolderId"`
+
+	// 回收站中的路径
+	TrashPath *string `json:"TrashPath,omitnil,omitempty" name:"TrashPath"`
+
+	// 恢复：目标文件夹来源类型
+	TargetSourceType *string `json:"TargetSourceType,omitnil,omitempty" name:"TargetSourceType"`
+}
+
 // Predefined struct for user
 type RegisterDsEventListenerRequestParams struct {
 	// 项目Id
@@ -37013,6 +37042,90 @@ type ResourcePoolInfo struct {
 
 	// 存储类型，0 代表HDFS，1 代表OZONE
 	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+}
+
+type RestoreFileDto struct {
+	// 文件/文件夹ID
+	ItemId *string `json:"ItemId,omitnil,omitempty" name:"ItemId"`
+
+	// 是否恢复成功
+	Success *bool `json:"Success,omitnil,omitempty" name:"Success"`
+
+	// 父文件夹是否存在
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ParentExist *bool `json:"ParentExist,omitnil,omitempty" name:"ParentExist"`
+
+	// 是否有权限修改父目录
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	HasPermission *bool `json:"HasPermission,omitnil,omitempty" name:"HasPermission"`
+
+	// 文件名是否唯一
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NameUnique *bool `json:"NameUnique,omitnil,omitempty" name:"NameUnique"`
+}
+
+// Predefined struct for user
+type RestoreRecycleBinFilesRequestParams struct {
+	// 项目id
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// 文件列表
+	RecycleFiles []*RecycleFileReq `json:"RecycleFiles,omitnil,omitempty" name:"RecycleFiles"`
+}
+
+type RestoreRecycleBinFilesRequest struct {
+	*tchttp.BaseRequest
+	
+	// 项目id
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// 文件列表
+	RecycleFiles []*RecycleFileReq `json:"RecycleFiles,omitnil,omitempty" name:"RecycleFiles"`
+}
+
+func (r *RestoreRecycleBinFilesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RestoreRecycleBinFilesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ProjectId")
+	delete(f, "RecycleFiles")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RestoreRecycleBinFilesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RestoreRecycleBinFilesResponseParams struct {
+	// 恢复状态
+	Data []*RestoreFileDto `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type RestoreRecycleBinFilesResponse struct {
+	*tchttp.BaseResponse
+	Response *RestoreRecycleBinFilesResponseParams `json:"Response"`
+}
+
+func (r *RestoreRecycleBinFilesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RestoreRecycleBinFilesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
