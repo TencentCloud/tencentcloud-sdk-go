@@ -1270,6 +1270,12 @@ type AiScheduleInfo struct {
 
 	// <p>身份信息</p>
 	Identity *AIScheduleUserIdentity `json:"Identity,omitnil,omitempty" name:"Identity"`
+
+	// <p>定时任务类型：HUNT=狩猎分析定时任务；普通任务不返回该字段（缺省按普通任务处理）</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li></ul><p>默认值：GENERAL</p>
+	ScheduleType *string `json:"ScheduleType,omitnil,omitempty" name:"ScheduleType"`
+
+	// <p>狩猎分析定时任务的配置主键，仅 ScheduleType=HUNT 时返回；供编辑态回显与修改任务定位配置记录</p>
+	ConfigId *string `json:"ConfigId,omitnil,omitempty" name:"ConfigId"`
 }
 
 type AiSchedulePlanInfo struct {
@@ -1336,6 +1342,9 @@ type AiScheduleTaskInfo struct {
 
 	// <p>定时任务提示词</p>
 	Prompts *string `json:"Prompts,omitnil,omitempty" name:"Prompts"`
+
+	// <p>任务类型</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li><li>SELFDEF： 自定义定时任务</li></ul>
+	ScheduleType *string `json:"ScheduleType,omitnil,omitempty" name:"ScheduleType"`
 }
 
 type AiScheduleTriggerInfo struct {
@@ -4238,6 +4247,22 @@ type BehaviorSummary struct {
 	// 是否接入
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IsAccess *bool `json:"IsAccess,omitnil,omitempty" name:"IsAccess"`
+}
+
+type BruteAttackConfigRuleEDR struct {
+	// <p>判定时长，单位分钟</p>
+	TimeRange *uint64 `json:"TimeRange,omitnil,omitempty" name:"TimeRange"`
+
+	// <p>判定阈值，登录失败（爆破）次数，大于0</p>
+	LoginFailTimes *uint64 `json:"LoginFailTimes,omitnil,omitempty" name:"LoginFailTimes"`
+}
+
+type BruteAttackConfigRuleEDRInput struct {
+	// <p>判定时长，单位分钟，取值1、5、10、15、20、30、60，各档不允许重复</p>
+	TimeRange *uint64 `json:"TimeRange,omitnil,omitempty" name:"TimeRange"`
+
+	// <p>判定阈值，登录失败（爆破）次数，大于0</p>
+	LoginFailTimes *uint64 `json:"LoginFailTimes,omitnil,omitempty" name:"LoginFailTimes"`
 }
 
 type BruteAttackRule struct {
@@ -15608,6 +15633,9 @@ type CreateVulFixTaskRequestParams struct {
 	// <p>修复项列表，每项指定一个漏洞/KB补丁及其需要修复的主机<br>入参限制：最多100项，总实例数不超过5000</p>
 	FixItems []*VulFixItem `json:"FixItems,omitnil,omitempty" name:"FixItems"`
 
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
 	// <p>最大修复时间<br>单位：秒<br>默认值：3600</p>
 	Timeout *int64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
 
@@ -15620,8 +15648,8 @@ type CreateVulFixTaskRequestParams struct {
 	// <p>快照保存天数，CreateSnapshot为true时有效</p>
 	SaveDays *int64 `json:"SaveDays,omitnil,omitempty" name:"SaveDays"`
 
-	// 集团账号的成员id
-	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+	// <p>不打快照的实例ID</p>
+	SkipSnapshotInstanceIds []*string `json:"SkipSnapshotInstanceIds,omitnil,omitempty" name:"SkipSnapshotInstanceIds"`
 }
 
 type CreateVulFixTaskRequest struct {
@@ -15630,6 +15658,9 @@ type CreateVulFixTaskRequest struct {
 	// <p>修复项列表，每项指定一个漏洞/KB补丁及其需要修复的主机<br>入参限制：最多100项，总实例数不超过5000</p>
 	FixItems []*VulFixItem `json:"FixItems,omitnil,omitempty" name:"FixItems"`
 
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
 	// <p>最大修复时间<br>单位：秒<br>默认值：3600</p>
 	Timeout *int64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
 
@@ -15642,8 +15673,8 @@ type CreateVulFixTaskRequest struct {
 	// <p>快照保存天数，CreateSnapshot为true时有效</p>
 	SaveDays *int64 `json:"SaveDays,omitnil,omitempty" name:"SaveDays"`
 
-	// 集团账号的成员id
-	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+	// <p>不打快照的实例ID</p>
+	SkipSnapshotInstanceIds []*string `json:"SkipSnapshotInstanceIds,omitnil,omitempty" name:"SkipSnapshotInstanceIds"`
 }
 
 func (r *CreateVulFixTaskRequest) ToJsonString() string {
@@ -15659,11 +15690,12 @@ func (r *CreateVulFixTaskRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "FixItems")
+	delete(f, "MemberId")
 	delete(f, "Timeout")
 	delete(f, "CreateSnapshot")
 	delete(f, "SnapshotName")
 	delete(f, "SaveDays")
-	delete(f, "MemberId")
+	delete(f, "SkipSnapshotInstanceIds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateVulFixTaskRequest has unknown keys!", "")
 	}
@@ -25140,6 +25172,108 @@ func (r *DescribeBaselineUserWeakPasswordConfResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeBaselineUserWeakPasswordConfResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBruteAttackConfigEDRRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeBruteAttackConfigEDRRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeBruteAttackConfigEDRRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBruteAttackConfigEDRRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeBruteAttackConfigEDRRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBruteAttackConfigEDRResponseParams struct {
+	// <p>自定义规则（判定规则）当前生效档位，1-5条；IsDefault=true时为默认规则集的展示子集（默认3条）</p>
+	Rules []*BruteAttackConfigRuleEDR `json:"Rules,omitnil,omitempty" name:"Rules"`
+
+	// <p>自定义规则阻断开关：0-关 1-开</p>
+	BanByRule *uint64 `json:"BanByRule,omitnil,omitempty" name:"BanByRule"`
+
+	// <p>内置黑IP阻断开关：0-关 1-开</p>
+	BanBlackIp *uint64 `json:"BanBlackIp,omitnil,omitempty" name:"BanBlackIp"`
+
+	// <p>内置漏洞IP阻断开关：0-关 1-开</p>
+	BanVulIp *uint64 `json:"BanVulIp,omitnil,omitempty" name:"BanVulIp"`
+
+	// <p>阻断时长，单位秒；IsDefault=true时为默认值3600</p>
+	BanTtl *uint64 `json:"BanTtl,omitnil,omitempty" name:"BanTtl"`
+
+	// <p>自定义规则生效资产范围：0-指定主机（CustomQuuids或CustomTagIds命中） 1-全部主机</p>
+	CustomScope *uint64 `json:"CustomScope,omitnil,omitempty" name:"CustomScope"`
+
+	// <p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>
+	CustomQuuids []*string `json:"CustomQuuids,omitnil,omitempty" name:"CustomQuuids"`
+
+	// <p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>
+	CustomExcludeQuuids []*string `json:"CustomExcludeQuuids,omitnil,omitempty" name:"CustomExcludeQuuids"`
+
+	// <p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>
+	CustomTagIds []*string `json:"CustomTagIds,omitnil,omitempty" name:"CustomTagIds"`
+
+	// <p>内置规则生效资产范围：0-指定主机（SystemQuuids或SystemTagIds命中） 1-全部主机</p>
+	SystemScope *uint64 `json:"SystemScope,omitnil,omitempty" name:"SystemScope"`
+
+	// <p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>
+	SystemQuuids []*string `json:"SystemQuuids,omitnil,omitempty" name:"SystemQuuids"`
+
+	// <p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>
+	SystemExcludeQuuids []*string `json:"SystemExcludeQuuids,omitnil,omitempty" name:"SystemExcludeQuuids"`
+
+	// <p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>
+	SystemTagIds []*string `json:"SystemTagIds,omitnil,omitempty" name:"SystemTagIds"`
+
+	// <p>true表示该租户从未保存过判定规则，Rules与BanTtl为默认值（未落库）；false表示库中已保存的配置</p>
+	IsDefault *bool `json:"IsDefault,omitnil,omitempty" name:"IsDefault"`
+
+	// <p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>
+	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
+
+	// <p>是否开启智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+	OpenSmartMode *int64 `json:"OpenSmartMode,omitnil,omitempty" name:"OpenSmartMode"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeBruteAttackConfigEDRResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeBruteAttackConfigEDRResponseParams `json:"Response"`
+}
+
+func (r *DescribeBruteAttackConfigEDRResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBruteAttackConfigEDRResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -49308,6 +49442,108 @@ func (r *DescribeRiskItemListResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeRiskLoginDetectConfigEDRRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeRiskLoginDetectConfigEDRRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeRiskLoginDetectConfigEDRRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeRiskLoginDetectConfigEDRRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeRiskLoginDetectConfigEDRRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeRiskLoginDetectConfigEDRResponseParams struct {
+	// <p>海外IP登录开关：0-关 1-开</p>
+	OverseasIPEnable *uint64 `json:"OverseasIPEnable,omitnil,omitempty" name:"OverseasIPEnable"`
+
+	// <p>海外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	OverseasIPLevel *uint64 `json:"OverseasIPLevel,omitnil,omitempty" name:"OverseasIPLevel"`
+
+	// <p>IP非常用登录地开关：0-关 1-开</p>
+	UnusualAreaEnable *uint64 `json:"UnusualAreaEnable,omitnil,omitempty" name:"UnusualAreaEnable"`
+
+	// <p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	UnusualAreaLevel *uint64 `json:"UnusualAreaLevel,omitnil,omitempty" name:"UnusualAreaLevel"`
+
+	// <p>非工作时间登录开关：0-关 1-开</p>
+	OffWorkTimeEnable *uint64 `json:"OffWorkTimeEnable,omitnil,omitempty" name:"OffWorkTimeEnable"`
+
+	// <p>非工作时间登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	OffWorkTimeLevel *uint64 `json:"OffWorkTimeLevel,omitnil,omitempty" name:"OffWorkTimeLevel"`
+
+	// <p>合法工作时段起，HH:MM（00:00-23:59）</p>
+	WorkTimeStart *string `json:"WorkTimeStart,omitnil,omitempty" name:"WorkTimeStart"`
+
+	// <p>合法工作时段止，HH:MM（00:00-23:59）</p>
+	WorkTimeEnd *string `json:"WorkTimeEnd,omitnil,omitempty" name:"WorkTimeEnd"`
+
+	// <p>生效星期，逗号分隔1-7（1=周一），空串表示全部</p>
+	WorkDays *string `json:"WorkDays,omitnil,omitempty" name:"WorkDays"`
+
+	// <p>登录基线自动学习开关：0-关 1-开</p>
+	AutoLearnEnable *uint64 `json:"AutoLearnEnable,omitnil,omitempty" name:"AutoLearnEnable"`
+
+	// <p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>自选主机QUUID列表（Scope=0时有效）</p>
+	Quuids []*string `json:"Quuids,omitnil,omitempty" name:"Quuids"`
+
+	// <p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>
+	ExcludeQuuids []*string `json:"ExcludeQuuids,omitnil,omitempty" name:"ExcludeQuuids"`
+
+	// <p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>
+	TagIds []*string `json:"TagIds,omitnil,omitempty" name:"TagIds"`
+
+	// <p>true表示该租户无配置记录，本响应为按付费等级构造的默认配置（未落库）；false表示库中已保存的配置</p>
+	IsDefault *bool `json:"IsDefault,omitnil,omitempty" name:"IsDefault"`
+
+	// <p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>
+	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeRiskLoginDetectConfigEDRResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeRiskLoginDetectConfigEDRResponseParams `json:"Response"`
+}
+
+func (r *DescribeRiskLoginDetectConfigEDRResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeRiskLoginDetectConfigEDRResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeRiskRuleDetailRequestParams struct {
 	// <p>风险规则ID</p>
 	RiskRuleId *string `json:"RiskRuleId,omitnil,omitempty" name:"RiskRuleId"`
@@ -64814,6 +65050,158 @@ func (r *ModifyBruteAttackBanStatusResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifyBruteAttackConfigEDRRequestParams struct {
+	// <p>自定义规则（判定规则）档位，1-5条；每条TimeRange取值1、5、10、15、20、30、60且不允许重复，LoginFailTimes大于0；按5档全量覆盖，未使用档位置0</p>
+	Rules []*BruteAttackConfigRuleEDRInput `json:"Rules,omitnil,omitempty" name:"Rules"`
+
+	// <p>自定义规则阻断开关：0-关 1-开</p>
+	BanByRule *uint64 `json:"BanByRule,omitnil,omitempty" name:"BanByRule"`
+
+	// <p>内置黑IP阻断开关：0-关 1-开</p>
+	BanBlackIp *uint64 `json:"BanBlackIp,omitnil,omitempty" name:"BanBlackIp"`
+
+	// <p>内置漏洞IP阻断开关：0-关 1-开</p>
+	BanVulIp *uint64 `json:"BanVulIp,omitnil,omitempty" name:"BanVulIp"`
+
+	// <p>阻断时长，单位秒，最小300</p>
+	BanTtl *uint64 `json:"BanTtl,omitnil,omitempty" name:"BanTtl"`
+
+	// <p>自定义规则生效资产范围：0-指定主机 1-全部主机；为0时CustomQuuids与CustomTagIds不可同时为空</p>
+	CustomScope *uint64 `json:"CustomScope,omitnil,omitempty" name:"CustomScope"`
+
+	// <p>内置规则生效资产范围：0-指定主机 1-全部主机；为0时SystemQuuids与SystemTagIds不可同时为空</p>
+	SystemScope *uint64 `json:"SystemScope,omitnil,omitempty" name:"SystemScope"`
+
+	// <p>是否打开智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+	OpenSmartMode *int64 `json:"OpenSmartMode,omitnil,omitempty" name:"OpenSmartMode"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>
+	CustomQuuids []*string `json:"CustomQuuids,omitnil,omitempty" name:"CustomQuuids"`
+
+	// <p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>
+	CustomExcludeQuuids []*string `json:"CustomExcludeQuuids,omitnil,omitempty" name:"CustomExcludeQuuids"`
+
+	// <p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>
+	CustomTagIds []*string `json:"CustomTagIds,omitnil,omitempty" name:"CustomTagIds"`
+
+	// <p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>
+	SystemQuuids []*string `json:"SystemQuuids,omitnil,omitempty" name:"SystemQuuids"`
+
+	// <p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>
+	SystemExcludeQuuids []*string `json:"SystemExcludeQuuids,omitnil,omitempty" name:"SystemExcludeQuuids"`
+
+	// <p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>
+	SystemTagIds []*string `json:"SystemTagIds,omitnil,omitempty" name:"SystemTagIds"`
+}
+
+type ModifyBruteAttackConfigEDRRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>自定义规则（判定规则）档位，1-5条；每条TimeRange取值1、5、10、15、20、30、60且不允许重复，LoginFailTimes大于0；按5档全量覆盖，未使用档位置0</p>
+	Rules []*BruteAttackConfigRuleEDRInput `json:"Rules,omitnil,omitempty" name:"Rules"`
+
+	// <p>自定义规则阻断开关：0-关 1-开</p>
+	BanByRule *uint64 `json:"BanByRule,omitnil,omitempty" name:"BanByRule"`
+
+	// <p>内置黑IP阻断开关：0-关 1-开</p>
+	BanBlackIp *uint64 `json:"BanBlackIp,omitnil,omitempty" name:"BanBlackIp"`
+
+	// <p>内置漏洞IP阻断开关：0-关 1-开</p>
+	BanVulIp *uint64 `json:"BanVulIp,omitnil,omitempty" name:"BanVulIp"`
+
+	// <p>阻断时长，单位秒，最小300</p>
+	BanTtl *uint64 `json:"BanTtl,omitnil,omitempty" name:"BanTtl"`
+
+	// <p>自定义规则生效资产范围：0-指定主机 1-全部主机；为0时CustomQuuids与CustomTagIds不可同时为空</p>
+	CustomScope *uint64 `json:"CustomScope,omitnil,omitempty" name:"CustomScope"`
+
+	// <p>内置规则生效资产范围：0-指定主机 1-全部主机；为0时SystemQuuids与SystemTagIds不可同时为空</p>
+	SystemScope *uint64 `json:"SystemScope,omitnil,omitempty" name:"SystemScope"`
+
+	// <p>是否打开智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+	OpenSmartMode *int64 `json:"OpenSmartMode,omitnil,omitempty" name:"OpenSmartMode"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>
+	CustomQuuids []*string `json:"CustomQuuids,omitnil,omitempty" name:"CustomQuuids"`
+
+	// <p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>
+	CustomExcludeQuuids []*string `json:"CustomExcludeQuuids,omitnil,omitempty" name:"CustomExcludeQuuids"`
+
+	// <p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>
+	CustomTagIds []*string `json:"CustomTagIds,omitnil,omitempty" name:"CustomTagIds"`
+
+	// <p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>
+	SystemQuuids []*string `json:"SystemQuuids,omitnil,omitempty" name:"SystemQuuids"`
+
+	// <p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>
+	SystemExcludeQuuids []*string `json:"SystemExcludeQuuids,omitnil,omitempty" name:"SystemExcludeQuuids"`
+
+	// <p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>
+	SystemTagIds []*string `json:"SystemTagIds,omitnil,omitempty" name:"SystemTagIds"`
+}
+
+func (r *ModifyBruteAttackConfigEDRRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyBruteAttackConfigEDRRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Rules")
+	delete(f, "BanByRule")
+	delete(f, "BanBlackIp")
+	delete(f, "BanVulIp")
+	delete(f, "BanTtl")
+	delete(f, "CustomScope")
+	delete(f, "SystemScope")
+	delete(f, "OpenSmartMode")
+	delete(f, "MemberId")
+	delete(f, "CustomQuuids")
+	delete(f, "CustomExcludeQuuids")
+	delete(f, "CustomTagIds")
+	delete(f, "SystemQuuids")
+	delete(f, "SystemExcludeQuuids")
+	delete(f, "SystemTagIds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyBruteAttackConfigEDRRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyBruteAttackConfigEDRResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyBruteAttackConfigEDRResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyBruteAttackConfigEDRResponseParams `json:"Response"`
+}
+
+func (r *ModifyBruteAttackConfigEDRResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyBruteAttackConfigEDRResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyBruteAttackRulesRequestParams struct {
 	// <p>暴力破解判断规则</p>
 	Rules []*BruteAttackRule `json:"Rules,omitnil,omitempty" name:"Rules"`
@@ -72372,6 +72760,158 @@ func (r *ModifyRiskCenterScanTaskResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyRiskCenterScanTaskResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyRiskLoginDetectConfigEDRRequestParams struct {
+	// <p>海外IP登录开关：0-关 1-开</p>
+	OverseasIPEnable *uint64 `json:"OverseasIPEnable,omitnil,omitempty" name:"OverseasIPEnable"`
+
+	// <p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	OverseasIPLevel *uint64 `json:"OverseasIPLevel,omitnil,omitempty" name:"OverseasIPLevel"`
+
+	// <p>IP非常用登录地开关：0-关 1-开</p>
+	UnusualAreaEnable *uint64 `json:"UnusualAreaEnable,omitnil,omitempty" name:"UnusualAreaEnable"`
+
+	// <p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	UnusualAreaLevel *uint64 `json:"UnusualAreaLevel,omitnil,omitempty" name:"UnusualAreaLevel"`
+
+	// <p>非工作时间登录开关：0-关 1-开</p>
+	OffWorkTimeEnable *uint64 `json:"OffWorkTimeEnable,omitnil,omitempty" name:"OffWorkTimeEnable"`
+
+	// <p>非工作时间登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	OffWorkTimeLevel *uint64 `json:"OffWorkTimeLevel,omitnil,omitempty" name:"OffWorkTimeLevel"`
+
+	// <p>合法工作时段起，格式HH:MM，如08:00</p>
+	WorkTimeStart *string `json:"WorkTimeStart,omitnil,omitempty" name:"WorkTimeStart"`
+
+	// <p>合法工作时段止，格式HH:MM，如18:00</p>
+	WorkTimeEnd *string `json:"WorkTimeEnd,omitnil,omitempty" name:"WorkTimeEnd"`
+
+	// <p>登录基线自动学习开关：0-关 1-开</p>
+	AutoLearnEnable *uint64 `json:"AutoLearnEnable,omitnil,omitempty" name:"AutoLearnEnable"`
+
+	// <p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机；Scope=0时Quuids与TagIds不可同时为空</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>生效星期，逗号分隔1-7（1=周一），不允许重复或空白项；留空表示全部</p>
+	WorkDays *string `json:"WorkDays,omitnil,omitempty" name:"WorkDays"`
+
+	// <p>自选主机QUUID列表（Scope=0时有效）</p>
+	Quuids []*string `json:"Quuids,omitnil,omitempty" name:"Quuids"`
+
+	// <p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>
+	ExcludeQuuids []*string `json:"ExcludeQuuids,omitnil,omitempty" name:"ExcludeQuuids"`
+
+	// <p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>
+	TagIds []*string `json:"TagIds,omitnil,omitempty" name:"TagIds"`
+}
+
+type ModifyRiskLoginDetectConfigEDRRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>海外IP登录开关：0-关 1-开</p>
+	OverseasIPEnable *uint64 `json:"OverseasIPEnable,omitnil,omitempty" name:"OverseasIPEnable"`
+
+	// <p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	OverseasIPLevel *uint64 `json:"OverseasIPLevel,omitnil,omitempty" name:"OverseasIPLevel"`
+
+	// <p>IP非常用登录地开关：0-关 1-开</p>
+	UnusualAreaEnable *uint64 `json:"UnusualAreaEnable,omitnil,omitempty" name:"UnusualAreaEnable"`
+
+	// <p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	UnusualAreaLevel *uint64 `json:"UnusualAreaLevel,omitnil,omitempty" name:"UnusualAreaLevel"`
+
+	// <p>非工作时间登录开关：0-关 1-开</p>
+	OffWorkTimeEnable *uint64 `json:"OffWorkTimeEnable,omitnil,omitempty" name:"OffWorkTimeEnable"`
+
+	// <p>非工作时间登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	OffWorkTimeLevel *uint64 `json:"OffWorkTimeLevel,omitnil,omitempty" name:"OffWorkTimeLevel"`
+
+	// <p>合法工作时段起，格式HH:MM，如08:00</p>
+	WorkTimeStart *string `json:"WorkTimeStart,omitnil,omitempty" name:"WorkTimeStart"`
+
+	// <p>合法工作时段止，格式HH:MM，如18:00</p>
+	WorkTimeEnd *string `json:"WorkTimeEnd,omitnil,omitempty" name:"WorkTimeEnd"`
+
+	// <p>登录基线自动学习开关：0-关 1-开</p>
+	AutoLearnEnable *uint64 `json:"AutoLearnEnable,omitnil,omitempty" name:"AutoLearnEnable"`
+
+	// <p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机；Scope=0时Quuids与TagIds不可同时为空</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>生效星期，逗号分隔1-7（1=周一），不允许重复或空白项；留空表示全部</p>
+	WorkDays *string `json:"WorkDays,omitnil,omitempty" name:"WorkDays"`
+
+	// <p>自选主机QUUID列表（Scope=0时有效）</p>
+	Quuids []*string `json:"Quuids,omitnil,omitempty" name:"Quuids"`
+
+	// <p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>
+	ExcludeQuuids []*string `json:"ExcludeQuuids,omitnil,omitempty" name:"ExcludeQuuids"`
+
+	// <p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>
+	TagIds []*string `json:"TagIds,omitnil,omitempty" name:"TagIds"`
+}
+
+func (r *ModifyRiskLoginDetectConfigEDRRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyRiskLoginDetectConfigEDRRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "OverseasIPEnable")
+	delete(f, "OverseasIPLevel")
+	delete(f, "UnusualAreaEnable")
+	delete(f, "UnusualAreaLevel")
+	delete(f, "OffWorkTimeEnable")
+	delete(f, "OffWorkTimeLevel")
+	delete(f, "WorkTimeStart")
+	delete(f, "WorkTimeEnd")
+	delete(f, "AutoLearnEnable")
+	delete(f, "Scope")
+	delete(f, "MemberId")
+	delete(f, "WorkDays")
+	delete(f, "Quuids")
+	delete(f, "ExcludeQuuids")
+	delete(f, "TagIds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyRiskLoginDetectConfigEDRRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyRiskLoginDetectConfigEDRResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyRiskLoginDetectConfigEDRResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyRiskLoginDetectConfigEDRResponseParams `json:"Response"`
+}
+
+func (r *ModifyRiskLoginDetectConfigEDRResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyRiskLoginDetectConfigEDRResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -81139,13 +81679,14 @@ type VulDetailInfo struct {
 }
 
 type VulFixItem struct {
-	// <p>需要修复的主机实例ID列表<br>入参限制：单项最多1000个实例ID</p>
+	// 需要修复的主机实例ID列表
+	// 入参限制：单项最多3000个实例ID
 	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
 
-	// <p>漏洞ID，VulId和KBId二选一</p>
+	// 漏洞ID，与KBId二选一
 	VulId *int64 `json:"VulId,omitnil,omitempty" name:"VulId"`
 
-	// <p>KB补丁ID，VulId和KBId二选一</p>
+	// KB补丁ID，与VulId二选一
 	KBId *int64 `json:"KBId,omitnil,omitempty" name:"KBId"`
 }
 

@@ -4047,6 +4047,132 @@ func (c *Client) ModifyAgentRoutingWithContext(ctx context.Context, request *Mod
     return
 }
 
+func NewModifyAgentSessionRequest() (request *ModifyAgentSessionRequest) {
+    request = &ModifyAgentSessionRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("workbuddyenterprise", APIVersion, "ModifyAgentSession")
+    
+    
+    return
+}
+
+func NewModifyAgentSessionResponse() (response *ModifyAgentSessionResponse) {
+    response = &ModifyAgentSessionResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyAgentSession
+// 修改会话名称、更新会话级配置，或两者同时进行。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_AGENTNOROUTINGCONFIG = "FailedOperation.AgentNoRoutingConfig"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  FAILEDOPERATION_WMASESSIONARREARSSUSPENDED = "FailedOperation.WMASessionArrearsSuspended"
+//  FAILEDOPERATION_WMASESSIONPRECHECKBLOCKED = "FailedOperation.WMASessionPrecheckBlocked"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_RUNTIMECREATEFAILED = "InternalError.RuntimeCreateFailed"
+//  INTERNALERROR_SESSIONCONFIGFIELDUNAVAILABLE = "InternalError.SessionConfigFieldUnavailable"
+//  INTERNALERROR_SESSIONCONFIGNOTPROCESSED = "InternalError.SessionConfigNotProcessed"
+//  INTERNALERROR_SESSIONOPERATIONFAILED = "InternalError.SessionOperationFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INTERNALERROR_WMASESSIONPRECHECKFAILED = "InternalError.WMASessionPrecheckFailed"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_AGENTNOPUBLISHEDVERSION = "InvalidParameter.AgentNoPublishedVersion"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_SESSIONCONFIGINVALID = "InvalidParameter.SessionConfigInvalid"
+//  INVALIDPARAMETER_SESSIONCONFIGMCPCONFLICT = "InvalidParameter.SessionConfigMCPConflict"
+//  INVALIDPARAMETER_SESSIONCONFIGMODELUNAVAILABLE = "InvalidParameter.SessionConfigModelUnavailable"
+//  INVALIDPARAMETER_SESSIONIDREQUIRED = "InvalidParameter.SessionIDRequired"
+//  INVALIDPARAMETER_SESSIONNAMEINVALID = "InvalidParameter.SessionNameInvalid"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_SESSION = "ResourceNotFound.Session"
+//  RESOURCENOTFOUND_SESSIONCONFIGRESOURCE = "ResourceNotFound.SessionConfigResource"
+//  RESOURCEUNAVAILABLE_CHATTOKENUNAVAILABLE = "ResourceUnavailable.ChatTokenUnavailable"
+//  RESOURCEUNAVAILABLE_RUNTIMEAPIUNAVAILABLE = "ResourceUnavailable.RuntimeAPIUnavailable"
+//  UNAUTHORIZEDOPERATION_SESSIONOWNERMISMATCH = "UnauthorizedOperation.SessionOwnerMismatch"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+func (c *Client) ModifyAgentSession(request *ModifyAgentSessionRequest) (response *ModifyAgentSessionResponse, err error) {
+    return c.ModifyAgentSessionWithContext(context.Background(), request)
+}
+
+// ModifyAgentSession
+// 修改会话名称、更新会话级配置，或两者同时进行。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_IDENTITYNOTFOUND = "AuthFailure.IdentityNotFound"
+//  AUTHFAILURE_IDENTITYRESOLUTIONFAILED = "AuthFailure.IdentityResolutionFailed"
+//  FAILEDOPERATION_AGENTNOROUTINGCONFIG = "FailedOperation.AgentNoRoutingConfig"
+//  FAILEDOPERATION_ENTITLEMENTNOTFOUND = "FailedOperation.EntitlementNotFound"
+//  FAILEDOPERATION_WMASESSIONARREARSSUSPENDED = "FailedOperation.WMASessionArrearsSuspended"
+//  FAILEDOPERATION_WMASESSIONPRECHECKBLOCKED = "FailedOperation.WMASessionPrecheckBlocked"
+//  INTERNALERROR_ENTITLEMENTCHECKFAILED = "InternalError.EntitlementCheckFailed"
+//  INTERNALERROR_MARSHALFAILED = "InternalError.MarshalFailed"
+//  INTERNALERROR_NORESOLVER = "InternalError.NoResolver"
+//  INTERNALERROR_PANIC = "InternalError.Panic"
+//  INTERNALERROR_READBODYFAILED = "InternalError.ReadBodyFailed"
+//  INTERNALERROR_RESOLVEENTERPRISEFAILED = "InternalError.ResolveEnterpriseFailed"
+//  INTERNALERROR_RUNTIMECREATEFAILED = "InternalError.RuntimeCreateFailed"
+//  INTERNALERROR_SESSIONCONFIGFIELDUNAVAILABLE = "InternalError.SessionConfigFieldUnavailable"
+//  INTERNALERROR_SESSIONCONFIGNOTPROCESSED = "InternalError.SessionConfigNotProcessed"
+//  INTERNALERROR_SESSIONOPERATIONFAILED = "InternalError.SessionOperationFailed"
+//  INTERNALERROR_TENANTRESOLVEFAILED = "InternalError.TenantResolveFailed"
+//  INTERNALERROR_UNKNOWN = "InternalError.Unknown"
+//  INTERNALERROR_WMASESSIONPRECHECKFAILED = "InternalError.WMASessionPrecheckFailed"
+//  INVALIDPARAMETER_ACTIONNOTFOUND = "InvalidParameter.ActionNotFound"
+//  INVALIDPARAMETER_ACTIONREQUIRED = "InvalidParameter.ActionRequired"
+//  INVALIDPARAMETER_AGENTIDREQUIRED = "InvalidParameter.AgentIDRequired"
+//  INVALIDPARAMETER_AGENTNOPUBLISHEDVERSION = "InvalidParameter.AgentNoPublishedVersion"
+//  INVALIDPARAMETER_EMPTYBODY = "InvalidParameter.EmptyBody"
+//  INVALIDPARAMETER_INVALIDJSON = "InvalidParameter.InvalidJSON"
+//  INVALIDPARAMETER_INVALIDREQUESTBODY = "InvalidParameter.InvalidRequestBody"
+//  INVALIDPARAMETER_SESSIONCONFIGINVALID = "InvalidParameter.SessionConfigInvalid"
+//  INVALIDPARAMETER_SESSIONCONFIGMCPCONFLICT = "InvalidParameter.SessionConfigMCPConflict"
+//  INVALIDPARAMETER_SESSIONCONFIGMODELUNAVAILABLE = "InvalidParameter.SessionConfigModelUnavailable"
+//  INVALIDPARAMETER_SESSIONIDREQUIRED = "InvalidParameter.SessionIDRequired"
+//  INVALIDPARAMETER_SESSIONNAMEINVALID = "InvalidParameter.SessionNameInvalid"
+//  MISSINGPARAMETER_UINREQUIRED = "MissingParameter.UinRequired"
+//  RESOURCENOTFOUND_AGENT = "ResourceNotFound.Agent"
+//  RESOURCENOTFOUND_SESSION = "ResourceNotFound.Session"
+//  RESOURCENOTFOUND_SESSIONCONFIGRESOURCE = "ResourceNotFound.SessionConfigResource"
+//  RESOURCEUNAVAILABLE_CHATTOKENUNAVAILABLE = "ResourceUnavailable.ChatTokenUnavailable"
+//  RESOURCEUNAVAILABLE_RUNTIMEAPIUNAVAILABLE = "ResourceUnavailable.RuntimeAPIUnavailable"
+//  UNAUTHORIZEDOPERATION_SESSIONOWNERMISMATCH = "UnauthorizedOperation.SessionOwnerMismatch"
+//  UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"
+func (c *Client) ModifyAgentSessionWithContext(ctx context.Context, request *ModifyAgentSessionRequest) (response *ModifyAgentSessionResponse, err error) {
+    if request == nil {
+        request = NewModifyAgentSessionRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "workbuddyenterprise", APIVersion, "ModifyAgentSession")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyAgentSession require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyAgentSessionResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyAgentVersionRequest() (request *ModifyAgentVersionRequest) {
     request = &ModifyAgentVersionRequest{
         BaseRequest: &tchttp.BaseRequest{},

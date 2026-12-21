@@ -19016,6 +19016,9 @@ type DescribeUserJourneySanKeyRequestParams struct {
 
 	// <p>是否有挣扎事件</p>
 	HasStruggle *bool `json:"HasStruggle,omitnil,omitempty" name:"HasStruggle"`
+
+	// <p>是否仅返回全局统计数据</p><p>枚举值：</p><ul><li>true： 不返回节点、连线及步骤明细</li><li>false： 返回全量数据</li></ul><p>默认值：false</p>
+	StatsOnly *bool `json:"StatsOnly,omitnil,omitempty" name:"StatsOnly"`
 }
 
 type DescribeUserJourneySanKeyRequest struct {
@@ -19050,6 +19053,9 @@ type DescribeUserJourneySanKeyRequest struct {
 
 	// <p>是否有挣扎事件</p>
 	HasStruggle *bool `json:"HasStruggle,omitnil,omitempty" name:"HasStruggle"`
+
+	// <p>是否仅返回全局统计数据</p><p>枚举值：</p><ul><li>true： 不返回节点、连线及步骤明细</li><li>false： 返回全量数据</li></ul><p>默认值：false</p>
+	StatsOnly *bool `json:"StatsOnly,omitnil,omitempty" name:"StatsOnly"`
 }
 
 func (r *DescribeUserJourneySanKeyRequest) ToJsonString() string {
@@ -19074,6 +19080,7 @@ func (r *DescribeUserJourneySanKeyRequest) FromJsonString(s string) error {
 	delete(f, "StartPage")
 	delete(f, "EndPage")
 	delete(f, "HasStruggle")
+	delete(f, "StatsOnly")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeUserJourneySanKeyRequest has unknown keys!", "")
 	}

@@ -2731,6 +2731,9 @@ type UpdateServiceConfigsRequestParams struct {
 
 	// <p>启动参数、环境变量等参数</p>
 	DeploymentConfigs []*DeploymentConfig `json:"DeploymentConfigs,omitnil,omitempty" name:"DeploymentConfigs"`
+
+	// <p>服务名称</p>
+	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
 }
 
 type UpdateServiceConfigsRequest struct {
@@ -2744,6 +2747,9 @@ type UpdateServiceConfigsRequest struct {
 
 	// <p>启动参数、环境变量等参数</p>
 	DeploymentConfigs []*DeploymentConfig `json:"DeploymentConfigs,omitnil,omitempty" name:"DeploymentConfigs"`
+
+	// <p>服务名称</p>
+	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
 }
 
 func (r *UpdateServiceConfigsRequest) ToJsonString() string {
@@ -2761,6 +2767,7 @@ func (r *UpdateServiceConfigsRequest) FromJsonString(s string) error {
 	delete(f, "ServiceId")
 	delete(f, "TargetReplicas")
 	delete(f, "DeploymentConfigs")
+	delete(f, "ServiceName")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateServiceConfigsRequest has unknown keys!", "")
 	}

@@ -5083,27 +5083,33 @@ func (r *CreateSearchTemplateResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateVulFixRequestParams struct {
-	// 漏洞对应要修复的主机列表
+	// <p>漏洞对应要修复的主机列表</p>
 	CreateVulFixTaskQuuids []*CreateVulFixTaskQuuids `json:"CreateVulFixTaskQuuids,omitnil,omitempty" name:"CreateVulFixTaskQuuids"`
 
-	// 快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复
+	// <p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p>
 	SaveDays *uint64 `json:"SaveDays,omitnil,omitempty" name:"SaveDays"`
 
-	// 快照名称
+	// <p>快照名称</p>
 	SnapshotName *string `json:"SnapshotName,omitnil,omitempty" name:"SnapshotName"`
+
+	// <p>主机跳过快照并直接修复</p>
+	SnapshotExceptionQuuids []*string `json:"SnapshotExceptionQuuids,omitnil,omitempty" name:"SnapshotExceptionQuuids"`
 }
 
 type CreateVulFixRequest struct {
 	*tchttp.BaseRequest
 	
-	// 漏洞对应要修复的主机列表
+	// <p>漏洞对应要修复的主机列表</p>
 	CreateVulFixTaskQuuids []*CreateVulFixTaskQuuids `json:"CreateVulFixTaskQuuids,omitnil,omitempty" name:"CreateVulFixTaskQuuids"`
 
-	// 快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复
+	// <p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p>
 	SaveDays *uint64 `json:"SaveDays,omitnil,omitempty" name:"SaveDays"`
 
-	// 快照名称
+	// <p>快照名称</p>
 	SnapshotName *string `json:"SnapshotName,omitnil,omitempty" name:"SnapshotName"`
+
+	// <p>主机跳过快照并直接修复</p>
+	SnapshotExceptionQuuids []*string `json:"SnapshotExceptionQuuids,omitnil,omitempty" name:"SnapshotExceptionQuuids"`
 }
 
 func (r *CreateVulFixRequest) ToJsonString() string {
@@ -5121,6 +5127,7 @@ func (r *CreateVulFixRequest) FromJsonString(s string) error {
 	delete(f, "CreateVulFixTaskQuuids")
 	delete(f, "SaveDays")
 	delete(f, "SnapshotName")
+	delete(f, "SnapshotExceptionQuuids")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateVulFixRequest has unknown keys!", "")
 	}
@@ -5129,7 +5136,7 @@ func (r *CreateVulFixRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateVulFixResponseParams struct {
-	// 任务id
+	// <p>任务id</p>
 	FixId *uint64 `json:"FixId,omitnil,omitempty" name:"FixId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

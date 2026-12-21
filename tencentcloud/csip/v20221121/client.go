@@ -16141,6 +16141,58 @@ func (c *Client) DescribeBaselineUserWeakPasswordConfWithContext(ctx context.Con
     return
 }
 
+func NewDescribeBruteAttackConfigEDRRequest() (request *DescribeBruteAttackConfigEDRRequest) {
+    request = &DescribeBruteAttackConfigEDRRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeBruteAttackConfigEDR")
+    
+    
+    return
+}
+
+func NewDescribeBruteAttackConfigEDRResponse() (response *DescribeBruteAttackConfigEDRResponse) {
+    response = &DescribeBruteAttackConfigEDRResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeBruteAttackConfigEDR
+// 查询密码破解配置，包含判定规则、三个阻断开关、阻断时长以及自定义规则与内置规则各自的生效资产范围；租户未保存过判定规则时返回默认规则（未落库，IsDefault=true）
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeBruteAttackConfigEDR(request *DescribeBruteAttackConfigEDRRequest) (response *DescribeBruteAttackConfigEDRResponse, err error) {
+    return c.DescribeBruteAttackConfigEDRWithContext(context.Background(), request)
+}
+
+// DescribeBruteAttackConfigEDR
+// 查询密码破解配置，包含判定规则、三个阻断开关、阻断时长以及自定义规则与内置规则各自的生效资产范围；租户未保存过判定规则时返回默认规则（未落库，IsDefault=true）
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeBruteAttackConfigEDRWithContext(ctx context.Context, request *DescribeBruteAttackConfigEDRRequest) (response *DescribeBruteAttackConfigEDRResponse, err error) {
+    if request == nil {
+        request = NewDescribeBruteAttackConfigEDRRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeBruteAttackConfigEDR")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeBruteAttackConfigEDR require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeBruteAttackConfigEDRResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeBruteAttackRulesRequest() (request *DescribeBruteAttackRulesRequest) {
     request = &DescribeBruteAttackRulesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -35993,6 +36045,58 @@ func (c *Client) DescribeRiskItemListWithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeRiskLoginDetectConfigEDRRequest() (request *DescribeRiskLoginDetectConfigEDRRequest) {
+    request = &DescribeRiskLoginDetectConfigEDRRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeRiskLoginDetectConfigEDR")
+    
+    
+    return
+}
+
+func NewDescribeRiskLoginDetectConfigEDRResponse() (response *DescribeRiskLoginDetectConfigEDRResponse) {
+    response = &DescribeRiskLoginDetectConfigEDRResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeRiskLoginDetectConfigEDR
+// 查询异常登录检测设置；租户无配置记录时返回按付费等级构造的默认配置（不落库）
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeRiskLoginDetectConfigEDR(request *DescribeRiskLoginDetectConfigEDRRequest) (response *DescribeRiskLoginDetectConfigEDRResponse, err error) {
+    return c.DescribeRiskLoginDetectConfigEDRWithContext(context.Background(), request)
+}
+
+// DescribeRiskLoginDetectConfigEDR
+// 查询异常登录检测设置；租户无配置记录时返回按付费等级构造的默认配置（不落库）
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeRiskLoginDetectConfigEDRWithContext(ctx context.Context, request *DescribeRiskLoginDetectConfigEDRRequest) (response *DescribeRiskLoginDetectConfigEDRResponse, err error) {
+    if request == nil {
+        request = NewDescribeRiskLoginDetectConfigEDRRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeRiskLoginDetectConfigEDR")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeRiskLoginDetectConfigEDR require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeRiskLoginDetectConfigEDRResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeRiskRuleDetailRequest() (request *DescribeRiskRuleDetailRequest) {
     request = &DescribeRiskRuleDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -36016,15 +36120,8 @@ func NewDescribeRiskRuleDetailResponse() (response *DescribeRiskRuleDetailRespon
 // 查询风险规则详情示例
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskRuleDetail(request *DescribeRiskRuleDetailRequest) (response *DescribeRiskRuleDetailResponse, err error) {
     return c.DescribeRiskRuleDetailWithContext(context.Background(), request)
 }
@@ -36033,15 +36130,8 @@ func (c *Client) DescribeRiskRuleDetail(request *DescribeRiskRuleDetailRequest) 
 // 查询风险规则详情示例
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskRuleDetailWithContext(ctx context.Context, request *DescribeRiskRuleDetailRequest) (response *DescribeRiskRuleDetailResponse, err error) {
     if request == nil {
         request = NewDescribeRiskRuleDetailRequest()
@@ -36082,15 +36172,8 @@ func NewDescribeRiskRulesResponse() (response *DescribeRiskRulesResponse) {
 // 高级配置风险规则列表示例
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskRules(request *DescribeRiskRulesRequest) (response *DescribeRiskRulesResponse, err error) {
     return c.DescribeRiskRulesWithContext(context.Background(), request)
 }
@@ -36099,15 +36182,8 @@ func (c *Client) DescribeRiskRules(request *DescribeRiskRulesRequest) (response 
 // 高级配置风险规则列表示例
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskRulesWithContext(ctx context.Context, request *DescribeRiskRulesRequest) (response *DescribeRiskRulesResponse, err error) {
     if request == nil {
         request = NewDescribeRiskRulesRequest()
@@ -36148,15 +36224,8 @@ func NewDescribeRiskScanCronConfigResponse() (response *DescribeRiskScanCronConf
 // 获取风险扫描周期计划
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskScanCronConfig(request *DescribeRiskScanCronConfigRequest) (response *DescribeRiskScanCronConfigResponse, err error) {
     return c.DescribeRiskScanCronConfigWithContext(context.Background(), request)
 }
@@ -36165,15 +36234,8 @@ func (c *Client) DescribeRiskScanCronConfig(request *DescribeRiskScanCronConfigR
 // 获取风险扫描周期计划
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskScanCronConfigWithContext(ctx context.Context, request *DescribeRiskScanCronConfigRequest) (response *DescribeRiskScanCronConfigResponse, err error) {
     if request == nil {
         request = NewDescribeRiskScanCronConfigRequest()
@@ -42937,6 +42999,58 @@ func (c *Client) ModifyBruteAttackBanStatusWithContext(ctx context.Context, requ
     return
 }
 
+func NewModifyBruteAttackConfigEDRRequest() (request *ModifyBruteAttackConfigEDRRequest) {
+    request = &ModifyBruteAttackConfigEDRRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyBruteAttackConfigEDR")
+    
+    
+    return
+}
+
+func NewModifyBruteAttackConfigEDRResponse() (response *ModifyBruteAttackConfigEDRResponse) {
+    response = &ModifyBruteAttackConfigEDRResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBruteAttackConfigEDR
+// 修改密码破解配置，按AppId全量覆盖保存；判定规则支持1-5条，按5档全量覆盖、未使用档位置0；支持按安全中心标签选择资产范围，Scope=0时标签与对应Quuids为或关系
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyBruteAttackConfigEDR(request *ModifyBruteAttackConfigEDRRequest) (response *ModifyBruteAttackConfigEDRResponse, err error) {
+    return c.ModifyBruteAttackConfigEDRWithContext(context.Background(), request)
+}
+
+// ModifyBruteAttackConfigEDR
+// 修改密码破解配置，按AppId全量覆盖保存；判定规则支持1-5条，按5档全量覆盖、未使用档位置0；支持按安全中心标签选择资产范围，Scope=0时标签与对应Quuids为或关系
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyBruteAttackConfigEDRWithContext(ctx context.Context, request *ModifyBruteAttackConfigEDRRequest) (response *ModifyBruteAttackConfigEDRResponse, err error) {
+    if request == nil {
+        request = NewModifyBruteAttackConfigEDRRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyBruteAttackConfigEDR")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBruteAttackConfigEDR require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBruteAttackConfigEDRResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyBruteAttackRulesRequest() (request *ModifyBruteAttackRulesRequest) {
     request = &ModifyBruteAttackRulesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -48617,6 +48731,58 @@ func (c *Client) ModifyRiskCenterScanTaskWithContext(ctx context.Context, reques
     return
 }
 
+func NewModifyRiskLoginDetectConfigEDRRequest() (request *ModifyRiskLoginDetectConfigEDRRequest) {
+    request = &ModifyRiskLoginDetectConfigEDRRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyRiskLoginDetectConfigEDR")
+    
+    
+    return
+}
+
+func NewModifyRiskLoginDetectConfigEDRResponse() (response *ModifyRiskLoginDetectConfigEDRResponse) {
+    response = &ModifyRiskLoginDetectConfigEDRResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyRiskLoginDetectConfigEDR
+// 修改异常登录检测设置，按AppId全量覆盖保存配置
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyRiskLoginDetectConfigEDR(request *ModifyRiskLoginDetectConfigEDRRequest) (response *ModifyRiskLoginDetectConfigEDRResponse, err error) {
+    return c.ModifyRiskLoginDetectConfigEDRWithContext(context.Background(), request)
+}
+
+// ModifyRiskLoginDetectConfigEDR
+// 修改异常登录检测设置，按AppId全量覆盖保存配置
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyRiskLoginDetectConfigEDRWithContext(ctx context.Context, request *ModifyRiskLoginDetectConfigEDRRequest) (response *ModifyRiskLoginDetectConfigEDRResponse, err error) {
+    if request == nil {
+        request = NewModifyRiskLoginDetectConfigEDRRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyRiskLoginDetectConfigEDR")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyRiskLoginDetectConfigEDR require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyRiskLoginDetectConfigEDRResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyRiskScanCronConfigRequest() (request *ModifyRiskScanCronConfigRequest) {
     request = &ModifyRiskScanCronConfigRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -48640,24 +48806,8 @@ func NewModifyRiskScanCronConfigResponse() (response *ModifyRiskScanCronConfigRe
 // 更新周期扫描计划
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifyRiskScanCronConfig(request *ModifyRiskScanCronConfigRequest) (response *ModifyRiskScanCronConfigResponse, err error) {
     return c.ModifyRiskScanCronConfigWithContext(context.Background(), request)
 }
@@ -48666,24 +48816,8 @@ func (c *Client) ModifyRiskScanCronConfig(request *ModifyRiskScanCronConfigReque
 // 更新周期扫描计划
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifyRiskScanCronConfigWithContext(ctx context.Context, request *ModifyRiskScanCronConfigRequest) (response *ModifyRiskScanCronConfigResponse, err error) {
     if request == nil {
         request = NewModifyRiskScanCronConfigRequest()
@@ -48724,24 +48858,8 @@ func NewModifySandboxACLRuleResponse() (response *ModifySandboxACLRuleResponse) 
 // 修改已有的 ACL 用户规则。未传字段保持原值，支持部分字段更新
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxACLRule(request *ModifySandboxACLRuleRequest) (response *ModifySandboxACLRuleResponse, err error) {
     return c.ModifySandboxACLRuleWithContext(context.Background(), request)
 }
@@ -48750,24 +48868,8 @@ func (c *Client) ModifySandboxACLRule(request *ModifySandboxACLRuleRequest) (res
 // 修改已有的 ACL 用户规则。未传字段保持原值，支持部分字段更新
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxACLRuleWithContext(ctx context.Context, request *ModifySandboxACLRuleRequest) (response *ModifySandboxACLRuleResponse, err error) {
     if request == nil {
         request = NewModifySandboxACLRuleRequest()
@@ -48808,24 +48910,8 @@ func NewModifySandboxACLRuleStatusResponse() (response *ModifySandboxACLRuleStat
 // 批量切换 ACL 用户规则的启禁用状态。任一规则不存在、属于其他租户或已删除时整体返回错误
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxACLRuleStatus(request *ModifySandboxACLRuleStatusRequest) (response *ModifySandboxACLRuleStatusResponse, err error) {
     return c.ModifySandboxACLRuleStatusWithContext(context.Background(), request)
 }
@@ -48834,24 +48920,8 @@ func (c *Client) ModifySandboxACLRuleStatus(request *ModifySandboxACLRuleStatusR
 // 批量切换 ACL 用户规则的启禁用状态。任一规则不存在、属于其他租户或已删除时整体返回错误
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxACLRuleStatusWithContext(ctx context.Context, request *ModifySandboxACLRuleStatusRequest) (response *ModifySandboxACLRuleStatusResponse, err error) {
     if request == nil {
         request = NewModifySandboxACLRuleStatusRequest()
@@ -48892,24 +48962,8 @@ func NewModifySandboxAlertStatusResponse() (response *ModifySandboxAlertStatusRe
 // 批量更新流量沙箱告警（覆盖 ACL / DLP / LLM 审计三类）。通过 AlertType + BelongAssetType 定位告警来源。Status 支持 HANDLED / IGNORE 修改状态，以及 DELETE 删除。任一告警 ID 不存在或属于其他租户时整体返回错误。注：加白（PASS）不经本接口，由 Create/Modify***Rule 通过 AlertID 回写触发
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxAlertStatus(request *ModifySandboxAlertStatusRequest) (response *ModifySandboxAlertStatusResponse, err error) {
     return c.ModifySandboxAlertStatusWithContext(context.Background(), request)
 }
@@ -48918,24 +48972,8 @@ func (c *Client) ModifySandboxAlertStatus(request *ModifySandboxAlertStatusReque
 // 批量更新流量沙箱告警（覆盖 ACL / DLP / LLM 审计三类）。通过 AlertType + BelongAssetType 定位告警来源。Status 支持 HANDLED / IGNORE 修改状态，以及 DELETE 删除。任一告警 ID 不存在或属于其他租户时整体返回错误。注：加白（PASS）不经本接口，由 Create/Modify***Rule 通过 AlertID 回写触发
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxAlertStatusWithContext(ctx context.Context, request *ModifySandboxAlertStatusRequest) (response *ModifySandboxAlertStatusResponse, err error) {
     if request == nil {
         request = NewModifySandboxAlertStatusRequest()
@@ -48976,24 +49014,8 @@ func NewModifySandboxDLPRuleResponse() (response *ModifySandboxDLPRuleResponse) 
 // 修改已存在的 DLP 用户规则。未传字段保持原值，支持部分字段更新；不支持修改 BelongAssetType
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxDLPRule(request *ModifySandboxDLPRuleRequest) (response *ModifySandboxDLPRuleResponse, err error) {
     return c.ModifySandboxDLPRuleWithContext(context.Background(), request)
 }
@@ -49002,24 +49024,8 @@ func (c *Client) ModifySandboxDLPRule(request *ModifySandboxDLPRuleRequest) (res
 // 修改已存在的 DLP 用户规则。未传字段保持原值，支持部分字段更新；不支持修改 BelongAssetType
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxDLPRuleWithContext(ctx context.Context, request *ModifySandboxDLPRuleRequest) (response *ModifySandboxDLPRuleResponse, err error) {
     if request == nil {
         request = NewModifySandboxDLPRuleRequest()
@@ -49060,24 +49066,8 @@ func NewModifySandboxDLPRuleStatusResponse() (response *ModifySandboxDLPRuleStat
 // 批量切换 DLP 用户规则的启禁用状态。任一规则不存在、属于其他租户或已删除时整体返回错误
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxDLPRuleStatus(request *ModifySandboxDLPRuleStatusRequest) (response *ModifySandboxDLPRuleStatusResponse, err error) {
     return c.ModifySandboxDLPRuleStatusWithContext(context.Background(), request)
 }
@@ -49086,24 +49076,8 @@ func (c *Client) ModifySandboxDLPRuleStatus(request *ModifySandboxDLPRuleStatusR
 // 批量切换 DLP 用户规则的启禁用状态。任一规则不存在、属于其他租户或已删除时整体返回错误
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxDLPRuleStatusWithContext(ctx context.Context, request *ModifySandboxDLPRuleStatusRequest) (response *ModifySandboxDLPRuleStatusResponse, err error) {
     if request == nil {
         request = NewModifySandboxDLPRuleStatusRequest()
@@ -49144,24 +49118,8 @@ func NewModifySandboxFileRuleResponse() (response *ModifySandboxFileRuleResponse
 // 修改命令沙箱文件访问规则
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxFileRule(request *ModifySandboxFileRuleRequest) (response *ModifySandboxFileRuleResponse, err error) {
     return c.ModifySandboxFileRuleWithContext(context.Background(), request)
 }
@@ -49170,24 +49128,8 @@ func (c *Client) ModifySandboxFileRule(request *ModifySandboxFileRuleRequest) (r
 // 修改命令沙箱文件访问规则
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxFileRuleWithContext(ctx context.Context, request *ModifySandboxFileRuleRequest) (response *ModifySandboxFileRuleResponse, err error) {
     if request == nil {
         request = NewModifySandboxFileRuleRequest()
@@ -49228,24 +49170,8 @@ func NewModifySandboxFileRuleStatusResponse() (response *ModifySandboxFileRuleSt
 // 批量启用或禁用命令沙箱文件访问规则
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxFileRuleStatus(request *ModifySandboxFileRuleStatusRequest) (response *ModifySandboxFileRuleStatusResponse, err error) {
     return c.ModifySandboxFileRuleStatusWithContext(context.Background(), request)
 }
@@ -49254,24 +49180,8 @@ func (c *Client) ModifySandboxFileRuleStatus(request *ModifySandboxFileRuleStatu
 // 批量启用或禁用命令沙箱文件访问规则
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxFileRuleStatusWithContext(ctx context.Context, request *ModifySandboxFileRuleStatusRequest) (response *ModifySandboxFileRuleStatusResponse, err error) {
     if request == nil {
         request = NewModifySandboxFileRuleStatusRequest()
@@ -49312,24 +49222,8 @@ func NewModifySandboxLLMAuditRuleResponse() (response *ModifySandboxLLMAuditRule
 // 修改已有的 LLM 审计用户规则。未传字段保持原值，支持部分字段更新
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxLLMAuditRule(request *ModifySandboxLLMAuditRuleRequest) (response *ModifySandboxLLMAuditRuleResponse, err error) {
     return c.ModifySandboxLLMAuditRuleWithContext(context.Background(), request)
 }
@@ -49338,24 +49232,8 @@ func (c *Client) ModifySandboxLLMAuditRule(request *ModifySandboxLLMAuditRuleReq
 // 修改已有的 LLM 审计用户规则。未传字段保持原值，支持部分字段更新
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxLLMAuditRuleWithContext(ctx context.Context, request *ModifySandboxLLMAuditRuleRequest) (response *ModifySandboxLLMAuditRuleResponse, err error) {
     if request == nil {
         request = NewModifySandboxLLMAuditRuleRequest()
@@ -49396,24 +49274,8 @@ func NewModifySandboxLLMAuditRuleStatusResponse() (response *ModifySandboxLLMAud
 // 批量切换 LLM 审计用户规则的启禁用状态。任一规则不存在、属于其他租户或已删除时整体返回错误
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxLLMAuditRuleStatus(request *ModifySandboxLLMAuditRuleStatusRequest) (response *ModifySandboxLLMAuditRuleStatusResponse, err error) {
     return c.ModifySandboxLLMAuditRuleStatusWithContext(context.Background(), request)
 }
@@ -49422,24 +49284,8 @@ func (c *Client) ModifySandboxLLMAuditRuleStatus(request *ModifySandboxLLMAuditR
 // 批量切换 LLM 审计用户规则的启禁用状态。任一规则不存在、属于其他租户或已删除时整体返回错误
 //
 // 可能返回的错误码:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxLLMAuditRuleStatusWithContext(ctx context.Context, request *ModifySandboxLLMAuditRuleStatusRequest) (response *ModifySandboxLLMAuditRuleStatusResponse, err error) {
     if request == nil {
         request = NewModifySandboxLLMAuditRuleStatusRequest()

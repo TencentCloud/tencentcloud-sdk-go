@@ -25,6 +25,47 @@ type AccountSecurityEvent struct {
 	Cust []*Cust `json:"Cust,omitnil,omitempty" name:"Cust"`
 }
 
+type Activate struct {
+	// 广告激活类型。示例：first_install（首次安装）、reinstall（重复安装）、upgrade（升级）
+	ActivationType *string `json:"ActivationType,omitnil,omitempty" name:"ActivationType"`
+
+	// 广告主标识
+	AdvertiserId *string `json:"AdvertiserId,omitnil,omitempty" name:"AdvertiserId"`
+
+	// 广告标识符，如 OAID、IDFA、CAID 的值
+	AdvertisingId *string `json:"AdvertisingId,omitnil,omitempty" name:"AdvertisingId"`
+
+	// 广告标识符类型。示例：OAID、IDFA、CAID
+	AdvertisingType *string `json:"AdvertisingType,omitnil,omitempty" name:"AdvertisingType"`
+
+	// 广告结算方式。示例：CPA、CPC、CPI、CPS、oCPX
+	BillingType *string `json:"BillingType,omitnil,omitempty" name:"BillingType"`
+
+	// 广告系列ID
+	CampaignId *string `json:"CampaignId,omitnil,omitempty" name:"CampaignId"`
+
+	// 广告渠道标识（媒体/联盟/应用市场）
+	ChannelId *string `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// 广告渠道类型。示例：feed、app_store、alliance、agency、own
+	ChannelType *string `json:"ChannelType,omitnil,omitempty" name:"ChannelType"`
+
+	// 媒体点击标识
+	ClickId *string `json:"ClickId,omitnil,omitempty" name:"ClickId"`
+
+	// 广告点击时间，毫秒级时间戳
+	ClickTimestamp *int64 `json:"ClickTimestamp,omitnil,omitempty" name:"ClickTimestamp"`
+
+	// 与RCE-PRO约定的定制化信息。为K:V格式的对象数组
+	Cust []*Cust `json:"Cust,omitnil,omitempty" name:"Cust"`
+
+	// 应用启动时间，毫秒级时间戳
+	InstallTimestamp *int64 `json:"InstallTimestamp,omitnil,omitempty" name:"InstallTimestamp"`
+
+	// 广告子渠道标识（子渠道/渠道包）
+	SubChannelId *string `json:"SubChannelId,omitnil,omitempty" name:"SubChannelId"`
+}
+
 type AddFriendEvent struct {
 	// <p>所属服务器ID，允许空串</p>
 	ServerId *string `json:"ServerId,omitnil,omitempty" name:"ServerId"`
@@ -347,10 +388,10 @@ type AssessEnvironmentRiskRsp struct {
 
 // Predefined struct for user
 type AssessRiskRequestParams struct {
-	// <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li> <li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
+	// <p>事件码。用于指定业务接入的场景节点。</p><p>账号保护产品下的标准事件包含：</p><ul><li>login：登录</li><li>register：注册</li><li>sms：短信</li><li>logout：登出</li><li>modify_account：修改账号</li><li>account_security：账号安全</li><li>modify_password：修改密码</li><li>security_verification：安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order：创建订单</li><li>transaction：交易支付</li><li>charge_back：拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion：参加营销活动</li><li>redeem：兑奖</li><li>withdraw：提现</li><li>cust_event：自定义事件，cust_xxx</li><li>scan_code：扫码</li><li>lucky_draw：抽奖</li><li>task：做任务</li><li>invitation：邀请</li><li>claim_red_packet：领红包</li><li>browse：浏览</li></ul><p>广告保护产品下的标准事件包含：</p><ul><li>activate：激活</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
 	EventCode *string `json:"EventCode,omitnil,omitempty" name:"EventCode"`
 
-	// <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+	// <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
 	EventTime *string `json:"EventTime,omitnil,omitempty" name:"EventTime"`
 
 	// <p>用户当前会话 ID， 用于关联用户登录前后的动作，如果没有传UserId，则SessionId必传，如缺失则可填充空字符串</p>
@@ -362,7 +403,7 @@ type AssessRiskRequestParams struct {
 	// <p>客户端 IP 地址（IPv4或IPv6）</p>
 	UserIp *string `json:"UserIp,omitnil,omitempty" name:"UserIp"`
 
-	// <p>事件详情，根据您输入的事件码传入对应的事件信息。 注意：除&quot;account_security&quot;事件外，其他事件中该字段必填。</p>
+	// <p>事件详情，根据您输入的事件码传入对应的事件信息。注意：除 account_security 事件外，其他事件中该字段必填。</p>
 	EventDetail *EventDetail `json:"EventDetail,omitnil,omitempty" name:"EventDetail"`
 
 	// <p>用户在您系统中的唯一ID</p>
@@ -402,10 +443,10 @@ type AssessRiskRequestParams struct {
 type AssessRiskRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li> <li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
+	// <p>事件码。用于指定业务接入的场景节点。</p><p>账号保护产品下的标准事件包含：</p><ul><li>login：登录</li><li>register：注册</li><li>sms：短信</li><li>logout：登出</li><li>modify_account：修改账号</li><li>account_security：账号安全</li><li>modify_password：修改密码</li><li>security_verification：安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order：创建订单</li><li>transaction：交易支付</li><li>charge_back：拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion：参加营销活动</li><li>redeem：兑奖</li><li>withdraw：提现</li><li>cust_event：自定义事件，cust_xxx</li><li>scan_code：扫码</li><li>lucky_draw：抽奖</li><li>task：做任务</li><li>invitation：邀请</li><li>claim_red_packet：领红包</li><li>browse：浏览</li></ul><p>广告保护产品下的标准事件包含：</p><ul><li>activate：激活</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
 	EventCode *string `json:"EventCode,omitnil,omitempty" name:"EventCode"`
 
-	// <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+	// <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
 	EventTime *string `json:"EventTime,omitnil,omitempty" name:"EventTime"`
 
 	// <p>用户当前会话 ID， 用于关联用户登录前后的动作，如果没有传UserId，则SessionId必传，如缺失则可填充空字符串</p>
@@ -417,7 +458,7 @@ type AssessRiskRequest struct {
 	// <p>客户端 IP 地址（IPv4或IPv6）</p>
 	UserIp *string `json:"UserIp,omitnil,omitempty" name:"UserIp"`
 
-	// <p>事件详情，根据您输入的事件码传入对应的事件信息。 注意：除&quot;account_security&quot;事件外，其他事件中该字段必填。</p>
+	// <p>事件详情，根据您输入的事件码传入对应的事件信息。注意：除 account_security 事件外，其他事件中该字段必填。</p>
 	EventDetail *EventDetail `json:"EventDetail,omitnil,omitempty" name:"EventDetail"`
 
 	// <p>用户在您系统中的唯一ID</p>
@@ -994,6 +1035,9 @@ type EventDetail struct {
 
 	// <p>账号安全</p>
 	AccountSecurity *AccountSecurityEvent `json:"AccountSecurity,omitnil,omitempty" name:"AccountSecurity"`
+
+	// <p>激活</p>
+	Activate *Activate `json:"Activate,omitnil,omitempty" name:"Activate"`
 }
 
 type Guild struct {
@@ -1500,7 +1544,7 @@ type ReportEventRequestParams struct {
 	// <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li><li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
 	EventCode *string `json:"EventCode,omitnil,omitempty" name:"EventCode"`
 
-	// <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+	// <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
 	EventTime *string `json:"EventTime,omitnil,omitempty" name:"EventTime"`
 
 	// <p>用户当前会话 ID， 用于关联用户登录前后的动作，如果没有传UserId，则SessionId必传，如缺失则可填充空字符串</p>
@@ -1555,7 +1599,7 @@ type ReportEventRequest struct {
 	// <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li><li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
 	EventCode *string `json:"EventCode,omitnil,omitempty" name:"EventCode"`
 
-	// <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+	// <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
 	EventTime *string `json:"EventTime,omitnil,omitempty" name:"EventTime"`
 
 	// <p>用户当前会话 ID， 用于关联用户登录前后的动作，如果没有传UserId，则SessionId必传，如缺失则可填充空字符串</p>

@@ -11875,44 +11875,44 @@ func (r *ModifyDBInstanceRenewFlagResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyDBInstanceSSLRequestParams struct {
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期
+	// <p>操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 操作设置。0-立即执行，1- 维护时间内执行，默认取值0。
+	// <p>操作设置。0-立即执行，1- 维护时间内执行，默认取值0。</p>
 	WaitSwitch *uint64 `json:"WaitSwitch,omitnil,omitempty" name:"WaitSwitch"`
 
-	// 是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0
+	// <p>是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0</p>
 	IsKMS *int64 `json:"IsKMS,omitnil,omitempty" name:"IsKMS"`
 
-	// IsKMS为1时必填
+	// <p>IsKMS为1时必填</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// IsKMS为1时必填
+	// <p>IsKMS为1时必填</p>
 	KeyRegion *string `json:"KeyRegion,omitnil,omitempty" name:"KeyRegion"`
 }
 
 type ModifyDBInstanceSSLRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期
+	// <p>操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 操作设置。0-立即执行，1- 维护时间内执行，默认取值0。
+	// <p>操作设置。0-立即执行，1- 维护时间内执行，默认取值0。</p>
 	WaitSwitch *uint64 `json:"WaitSwitch,omitnil,omitempty" name:"WaitSwitch"`
 
-	// 是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0
+	// <p>是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0</p>
 	IsKMS *int64 `json:"IsKMS,omitnil,omitempty" name:"IsKMS"`
 
-	// IsKMS为1时必填
+	// <p>IsKMS为1时必填</p>
 	KeyId *string `json:"KeyId,omitnil,omitempty" name:"KeyId"`
 
-	// IsKMS为1时必填
+	// <p>IsKMS为1时必填</p>
 	KeyRegion *string `json:"KeyRegion,omitnil,omitempty" name:"KeyRegion"`
 }
 
@@ -11942,7 +11942,7 @@ func (r *ModifyDBInstanceSSLRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyDBInstanceSSLResponseParams struct {
-	// 异步任务流程ID
+	// <p>异步任务流程ID</p>
 	FlowId *uint64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

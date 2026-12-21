@@ -1872,6 +1872,88 @@ func (r *CreateServerlessInstanceResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateServerlessSpaceUserRequestParams struct {
+	// <p>空间的ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>创建索引的用户名</p>
+	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
+
+	// <p>创建索引的密码</p>
+	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
+
+	// <p>索引权限</p>
+	PrivilegeType *int64 `json:"PrivilegeType,omitnil,omitempty" name:"PrivilegeType"`
+
+	// <p>索引名称数组</p>
+	IndicesScope []*string `json:"IndicesScope,omitnil,omitempty" name:"IndicesScope"`
+}
+
+type CreateServerlessSpaceUserRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>空间的ID</p>
+	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
+
+	// <p>创建索引的用户名</p>
+	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
+
+	// <p>创建索引的密码</p>
+	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
+
+	// <p>索引权限</p>
+	PrivilegeType *int64 `json:"PrivilegeType,omitnil,omitempty" name:"PrivilegeType"`
+
+	// <p>索引名称数组</p>
+	IndicesScope []*string `json:"IndicesScope,omitnil,omitempty" name:"IndicesScope"`
+}
+
+func (r *CreateServerlessSpaceUserRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateServerlessSpaceUserRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SpaceId")
+	delete(f, "Username")
+	delete(f, "Password")
+	delete(f, "PrivilegeType")
+	delete(f, "IndicesScope")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateServerlessSpaceUserRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateServerlessSpaceUserResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateServerlessSpaceUserResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateServerlessSpaceUserResponseParams `json:"Response"`
+}
+
+func (r *CreateServerlessSpaceUserResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateServerlessSpaceUserResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateServerlessSpaceV2RequestParams struct {
 	// vpc信息
 	VpcInfo []*VpcInfo `json:"VpcInfo,omitnil,omitempty" name:"VpcInfo"`

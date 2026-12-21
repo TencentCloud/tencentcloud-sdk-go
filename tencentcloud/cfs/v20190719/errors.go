@@ -155,6 +155,9 @@ const (
 	// 参数值错误: 绑定归档规则前需绑定沉降规则
 	INVALIDPARAMETERVALUE_BINDINFREQUENTACCESSFIRST = "InvalidParameterValue.BindInfrequentaccessFirst"
 
+	// TVOL 的 CacheSize 缺失、非整数、小于 80 TiB，或不是 40 TiB 的整数倍；入参单位为 GiB
+	INVALIDPARAMETERVALUE_CACHESIZEINVALID = "InvalidParameterValue.CacheSizeInvalid"
+
 	// 文件系统类型与凭证类型不匹配，选择合适的凭证
 	INVALIDPARAMETERVALUE_CERTTYPENOTMATCH = "InvalidParameterValue.CertTypeNotMatch"
 

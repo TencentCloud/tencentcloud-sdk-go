@@ -3316,6 +3316,14 @@ type DescribeScheduledTaskResponseParams struct {
 	// <p>投递目标集合（BOT_CHANNEL / WEBHOOK 可并存）</p>
 	DeliveryTargetSet []*DeliveryTarget `json:"DeliveryTargetSet,omitnil,omitempty" name:"DeliveryTargetSet"`
 
+	// <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FrequencyType *string `json:"FrequencyType,omitnil,omitempty" name:"FrequencyType"`
+
+	// <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ScheduleDesc *string `json:"ScheduleDesc,omitnil,omitempty" name:"ScheduleDesc"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -4702,6 +4710,90 @@ func (r *ModifyAgentRoutingResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifyAgentSessionRequestParams struct {
+	// 会话 ID（必填）
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// Agent 业务 ID（必填），用于归属校验，必须与会话原绑定的 Agent 一致
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// 新的会话名称（可选）。去除首尾空白后需同时满足不超过 60 个字符且不超过 128 字节（约 42 个汉字），不允许纯空白；只在 SessionConfig 不传时必填
+	SessionName *string `json:"SessionName,omitnil,omitempty" name:"SessionName"`
+
+	// 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs。
+	SessionConfig *SessionConfig `json:"SessionConfig,omitnil,omitempty" name:"SessionConfig"`
+}
+
+type ModifyAgentSessionRequest struct {
+	*tchttp.BaseRequest
+	
+	// 会话 ID（必填）
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// Agent 业务 ID（必填），用于归属校验，必须与会话原绑定的 Agent 一致
+	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// 新的会话名称（可选）。去除首尾空白后需同时满足不超过 60 个字符且不超过 128 字节（约 42 个汉字），不允许纯空白；只在 SessionConfig 不传时必填
+	SessionName *string `json:"SessionName,omitnil,omitempty" name:"SessionName"`
+
+	// 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs。
+	SessionConfig *SessionConfig `json:"SessionConfig,omitnil,omitempty" name:"SessionConfig"`
+}
+
+func (r *ModifyAgentSessionRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAgentSessionRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SessionId")
+	delete(f, "AgentId")
+	delete(f, "SessionName")
+	delete(f, "SessionConfig")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAgentSessionRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAgentSessionResponseParams struct {
+	// 会话 ID
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// 修改后的会话名称（已去除首尾空白）；只改配置时回显会话当前名称
+	SessionName *string `json:"SessionName,omitnil,omitempty" name:"SessionName"`
+
+	// 本次请求的 SessionConfig 是否已被服务端处理；请求带了配置且处理成功时为 true，未携带配置时缺省
+	SessionConfigProcessed *bool `json:"SessionConfigProcessed,omitnil,omitempty" name:"SessionConfigProcessed"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyAgentSessionResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyAgentSessionResponseParams `json:"Response"`
+}
+
+func (r *ModifyAgentSessionResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAgentSessionResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyAgentVersionRequestParams struct {
 	// <p>Agent 业务 ID</p>
 	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
@@ -5016,6 +5108,10 @@ type ScheduledTaskLogSummary struct {
 	// <p>执行结果预览（前 50 字符），仅用于列表页展示；完整结果请调用 DescribeScheduledTaskLog</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Result *string `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// <p>日志所属任务的创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
 }
 
 type ScheduledTaskSummary struct {
@@ -5058,6 +5154,22 @@ type ScheduledTaskSummary struct {
 	// <p>任务 Agent 配置（Prompt/Model/AgentId）</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AgentConfig *AgentConfig `json:"AgentConfig,omitnil,omitempty" name:"AgentConfig"`
+
+	// <p>任务描述，与 DescribeScheduledTask 详情同源；有描述返回原文，无描述返回空字符串并保留该键，最长 2000 字符</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FrequencyType *string `json:"FrequencyType,omitnil,omitempty" name:"FrequencyType"`
+
+	// <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ScheduleDesc *string `json:"ScheduleDesc,omitnil,omitempty" name:"ScheduleDesc"`
+
+	// <p>任务创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
 }
 
 type SessionArtifactDetail struct {

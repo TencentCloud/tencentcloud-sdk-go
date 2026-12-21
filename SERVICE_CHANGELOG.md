@@ -1,4 +1,4 @@
-# Release v1.3.236
+# Release v1.3.237
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -271,6 +271,25 @@
 
 
 ## Agent 沙箱服务(ags) 版本：2025-09-20
+
+### 第 48 次发布
+
+发布时间：2026-12-22 01:04:49
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DeletePreCacheImage](https://cloud.tencent.com/document/api/1814/139442)
+
+	* 新增入参：PreCacheType
+
+* [DescribePreCacheImageList](https://cloud.tencent.com/document/api/1814/139441)
+
+	* 新增入参：PreCacheType
+
 
 ### 第 47 次发布
 
@@ -1092,6 +1111,21 @@
 
 
 ## 文件存储(cfs) 版本：2019-07-19
+
+### 第 64 次发布
+
+发布时间：2026-12-22 01:19:16
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateCfsFileSystem](https://cloud.tencent.com/document/api/582/38174)
+
+	* 新增入参：CacheSize
+
 
 ### 第 63 次发布
 
@@ -1937,6 +1971,44 @@
 
 ## 云安全中心(csip) 版本：2022-11-21
 
+### 第 129 次发布
+
+发布时间：2026-12-22 01:28:34
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeBruteAttackConfigEDR](https://cloud.tencent.com/document/api/664/142589)
+* [DescribeRiskLoginDetectConfigEDR](https://cloud.tencent.com/document/api/664/142588)
+* [ModifyBruteAttackConfigEDR](https://cloud.tencent.com/document/api/664/142587)
+* [ModifyRiskLoginDetectConfigEDR](https://cloud.tencent.com/document/api/664/142586)
+
+修改接口：
+
+* [CreateVulFixTask](https://cloud.tencent.com/document/api/664/135832)
+
+	* 新增入参：SkipSnapshotInstanceIds
+
+
+新增数据结构：
+
+* [BruteAttackConfigRuleEDR](https://cloud.tencent.com/document/api/664/90825#BruteAttackConfigRuleEDR)
+* [BruteAttackConfigRuleEDRInput](https://cloud.tencent.com/document/api/664/90825#BruteAttackConfigRuleEDRInput)
+
+修改数据结构：
+
+* [AiScheduleInfo](https://cloud.tencent.com/document/api/664/90825#AiScheduleInfo)
+
+	* 新增成员：ScheduleType, ConfigId
+
+* [AiScheduleTaskInfo](https://cloud.tencent.com/document/api/664/90825#AiScheduleTaskInfo)
+
+	* 新增成员：ScheduleType
+
+
 ### 第 128 次发布
 
 发布时间：2026-12-21 01:28:12
@@ -2210,6 +2282,21 @@
 
 ## 主机安全(cwp) 版本：2018-02-28
 
+### 第 174 次发布
+
+发布时间：2026-12-22 01:36:29
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateVulFix](https://cloud.tencent.com/document/api/296/99563)
+
+	* 新增入参：SnapshotExceptionQuuids
+
+
 ### 第 173 次发布
 
 发布时间：2026-12-02 01:36:04
@@ -2349,6 +2436,19 @@
 
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
+
+### 第 32 次发布
+
+发布时间：2026-12-22 01:42:38
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ListSemanticModels](https://cloud.tencent.com/document/api/1835/141627)
+
 
 ### 第 31 次发布
 
@@ -3352,6 +3452,18 @@
 
 ## Elasticsearch Service(es) 版本：2018-04-16
 
+### 第 118 次发布
+
+发布时间：2026-12-22 01:56:18
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateServerlessSpaceUser](https://cloud.tencent.com/document/api/845/142590)
+
 ### 第 117 次发布
 
 发布时间：2026-12-16 02:08:26
@@ -3661,6 +3773,21 @@
 
 
 ## 高性能应用服务(hai) 版本：2023-08-12
+
+### 第 37 次发布
+
+发布时间：2026-12-22 02:01:21
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [UpdateServiceConfigs](https://cloud.tencent.com/document/api/1721/127878)
+
+	* 新增入参：ServiceName
+
 
 ### 第 36 次发布
 
@@ -3976,6 +4103,18 @@
 
 
 ## 云直播CSS(live) 版本：2018-08-01
+
+### 第 203 次发布
+
+发布时间：2026-12-22 02:12:18
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [SendAvatarRealtimeCommand](https://cloud.tencent.com/document/api/267/142591)
 
 ### 第 202 次发布
 
@@ -4418,6 +4557,27 @@
 
 
 ## 媒体处理(mps) 版本：2019-06-12
+
+### 第 266 次发布
+
+发布时间：2026-12-22 02:19:04
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [CreateOutputInfo](https://cloud.tencent.com/document/api/862/37615#CreateOutputInfo)
+
+	* 新增成员：State
+
+* [ModifyOutputInfo](https://cloud.tencent.com/document/api/862/37615#ModifyOutputInfo)
+
+	* 新增成员：State
+
+* [OverrideEraseParameter](https://cloud.tencent.com/document/api/862/37615#OverrideEraseParameter)
+
 
 ### 第 265 次发布
 
@@ -4965,6 +5125,25 @@
 
 ## 风险识别 RCE(rce) 版本：2026-01-30
 
+### 第 11 次发布
+
+发布时间：2026-12-22 02:27:09
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [Activate](https://cloud.tencent.com/document/api/1343/134560#Activate)
+
+修改数据结构：
+
+* [EventDetail](https://cloud.tencent.com/document/api/1343/134560#EventDetail)
+
+	* 新增成员：Activate
+
+
 ### 第 10 次发布
 
 发布时间：2026-11-24 03:19:04
@@ -5014,6 +5193,21 @@
 
 
 ## 前端性能监控(rum) 版本：2021-06-22
+
+### 第 63 次发布
+
+发布时间：2026-12-22 02:28:18
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeUserJourneySanKey](https://cloud.tencent.com/document/api/1464/139652)
+
+	* 新增入参：StatsOnly
+
 
 ### 第 62 次发布
 
@@ -6028,6 +6222,21 @@
 
 ## TI-ONE 训练平台(tione) 版本：2021-11-11
 
+### 第 155 次发布
+
+发布时间：2026-12-22 02:45:26
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [SmartRouterComponent](https://cloud.tencent.com/document/api/851/75051#SmartRouterComponent)
+
+	* 新增成员：PodInfos
+
+
 ### 第 154 次发布
 
 发布时间：2026-12-18 02:48:14
@@ -6449,6 +6658,32 @@
 
 	* 新增成员：ProxyCLBMode
 
+
+
+
+## 文本内容安全(tms) 版本：2020-12-29
+
+### 第 19 次发布
+
+发布时间：2026-12-22 02:49:35
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [TextModeration](https://cloud.tencent.com/document/api/1124/51860)
+
+
+修改数据结构：
+
+* [User](https://cloud.tencent.com/document/api/1124/51861#User)
+
+
+
+
+## 文本内容安全(tms) 版本：2020-07-13
 
 
 
@@ -7015,6 +7250,18 @@
 
 ## 云点播(vod) 版本：2018-07-17
 
+### 第 305 次发布
+
+发布时间：2026-12-22 02:56:33
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CloneViral](https://cloud.tencent.com/document/api/266/142592)
+
 ### 第 304 次发布
 
 发布时间：2026-12-17 03:27:05
@@ -7259,6 +7506,34 @@
 
 ## Web 应用防火墙(waf) 版本：2018-01-25
 
+### 第 176 次发布
+
+发布时间：2026-12-22 03:02:38
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeSkillSecScanResult](https://cloud.tencent.com/document/api/627/131908)
+
+	* 新增出参：ResultCode, AppSecResult, ContentSecResult, LinkSecResult, VirusDetectionResult
+
+* [UploadSkillSecScan](https://cloud.tencent.com/document/api/627/131907)
+
+	* 新增入参：FileUrl
+
+	* <font color="#dd0000">**修改入参**：</font>FileData
+
+
+新增数据结构：
+
+* [SkillAppSecResult](https://cloud.tencent.com/document/api/627/53609#SkillAppSecResult)
+* [SkillContentSecResult](https://cloud.tencent.com/document/api/627/53609#SkillContentSecResult)
+* [SkillLinkSecResult](https://cloud.tencent.com/document/api/627/53609#SkillLinkSecResult)
+* [SkillVirusDetectionResult](https://cloud.tencent.com/document/api/627/53609#SkillVirusDetectionResult)
+
 ### 第 175 次发布
 
 发布时间：2026-12-18 03:05:20
@@ -7445,6 +7720,36 @@
 
 
 ## WorkBuddy Enterprise(workbuddyenterprise) 版本：2026-07-09
+
+### 第 16 次发布
+
+发布时间：2026-12-21 14:38:24
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [ModifyAgentSession](https://cloud.tencent.com/document/api/1831/142518)
+
+修改接口：
+
+* [DescribeScheduledTask](https://cloud.tencent.com/document/api/1831/140482)
+
+	* 新增出参：FrequencyType, ScheduleDesc
+
+
+修改数据结构：
+
+* [ScheduledTaskLogSummary](https://cloud.tencent.com/document/api/1831/138580#ScheduledTaskLogSummary)
+
+	* 新增成员：Creator
+
+* [ScheduledTaskSummary](https://cloud.tencent.com/document/api/1831/138580#ScheduledTaskSummary)
+
+	* 新增成员：Description, FrequencyType, ScheduleDesc, Creator
+
 
 ### 第 15 次发布
 

@@ -6927,56 +6927,58 @@ func (r *CreateModelChatTaskResponse) FromJsonString(s string) error {
 }
 
 type CreateOutputInfo struct {
-	// 输出的名称。
+	// <p>输出的名称。</p>
 	OutputName *string `json:"OutputName,omitnil,omitempty" name:"OutputName"`
 
-	// 输出描述。
+	// <p>输出描述。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。
+	// <p>输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
-	// 输出地区。
+	// <p>输出地区。</p>
 	OutputRegion *string `json:"OutputRegion,omitnil,omitempty" name:"OutputRegion"`
 
-	// 输出类型：Internet/TencentCSS
+	// <p>输出类型：Internet/TencentCSS</p>
 	OutputType *string `json:"OutputType,omitnil,omitempty" name:"OutputType"`
 
-	// 输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出
+	// <p>输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出</p>
 	OutputKind *string `json:"OutputKind,omitnil,omitempty" name:"OutputKind"`
 
-	// 输出的SRT的配置。
+	// <p>输出的SRT的配置。</p>
 	SRTSettings *CreateOutputSRTSettings `json:"SRTSettings,omitnil,omitempty" name:"SRTSettings"`
 
-	// 输出的RTMP的配置。
+	// <p>输出的RTMP的配置。</p>
 	RTMPSettings *CreateOutputRTMPSettings `json:"RTMPSettings,omitnil,omitempty" name:"RTMPSettings"`
 
-	// 输出的RTP的配置。
+	// <p>输出的RTP的配置。</p>
 	RTPSettings *CreateOutputInfoRTPSettings `json:"RTPSettings,omitnil,omitempty" name:"RTPSettings"`
 
-	// IP白名单列表，格式为CIDR，如0.0.0.0/0。
-	// 当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。
+	// <p>IP白名单列表，格式为CIDR，如0.0.0.0/0。<br>当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。</p>
 	AllowIpList []*string `json:"AllowIpList,omitnil,omitempty" name:"AllowIpList"`
 
-	// 最大拉流并发数，最大4，默认4。
+	// <p>最大拉流并发数，最大4，默认4。</p>
 	MaxConcurrent *uint64 `json:"MaxConcurrent,omitnil,omitempty" name:"MaxConcurrent"`
 
-	// 绑定的输入安全组 ID。 
+	// <p>绑定的输入安全组 ID。</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// 可用区，output最多只支持输入一个可用区。	
+	// <p>可用区，output最多只支持输入一个可用区。</p>
 	Zones []*string `json:"Zones,omitnil,omitempty" name:"Zones"`
 
-	// 输出的RIST的配置。
+	// <p>输出的RIST的配置。</p>
 	RISTSettings *CreateOutputRistSettings `json:"RISTSettings,omitnil,omitempty" name:"RISTSettings"`
 
-	// 对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个
+	// <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个</p>
 	//
 	// Deprecated: PidSelector is deprecated.
 	PidSelector *PidSelector `json:"PidSelector,omitnil,omitempty" name:"PidSelector"`
 
-	// 对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个
+	// <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个</p>
 	StreamSelector *StreamSelector `json:"StreamSelector,omitnil,omitempty" name:"StreamSelector"`
+
+	// <p>描述当前输出是禁用状态还是启用状态</p><p>枚举值：</p><ul><li>ENABLED： 启用</li><li>DISABLED： 禁用</li></ul><p>默认值：ENABLED</p>
+	State *string `json:"State,omitnil,omitempty" name:"State"`
 }
 
 type CreateOutputInfoRTPSettings struct {
@@ -23824,56 +23826,58 @@ func (r *ModifyLiveRecordTemplateResponse) FromJsonString(s string) error {
 }
 
 type ModifyOutputInfo struct {
-	// 需要修改的Output的Id。
+	// <p>需要修改的Output的Id。</p>
 	OutputId *string `json:"OutputId,omitnil,omitempty" name:"OutputId"`
 
-	// 输出的名称。
+	// <p>输出的名称。</p>
 	OutputName *string `json:"OutputName,omitnil,omitempty" name:"OutputName"`
 
-	// 输出的描述。
+	// <p>输出的描述。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。
+	// <p>输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
-	// 输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。
+	// <p>输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。</p>
 	OutputKind *string `json:"OutputKind,omitnil,omitempty" name:"OutputKind"`
 
-	// 转推SRT的配置。
+	// <p>转推SRT的配置。</p>
 	SRTSettings *CreateOutputSRTSettings `json:"SRTSettings,omitnil,omitempty" name:"SRTSettings"`
 
-	// 转推RTP的配置。
+	// <p>转推RTP的配置。</p>
 	RTPSettings *CreateOutputInfoRTPSettings `json:"RTPSettings,omitnil,omitempty" name:"RTPSettings"`
 
-	// 转推RTMP的配置。
+	// <p>转推RTMP的配置。</p>
 	RTMPSettings *CreateOutputRTMPSettings `json:"RTMPSettings,omitnil,omitempty" name:"RTMPSettings"`
 
-	// IP白名单列表，格式为CIDR，如0.0.0.0/0。
-	// 当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。
+	// <p>IP白名单列表，格式为CIDR，如0.0.0.0/0。<br>当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。</p>
 	AllowIpList []*string `json:"AllowIpList,omitnil,omitempty" name:"AllowIpList"`
 
-	// 最大拉流并发数，最大4，默认4。
+	// <p>最大拉流并发数，最大4，默认4。</p>
 	MaxConcurrent *uint64 `json:"MaxConcurrent,omitnil,omitempty" name:"MaxConcurrent"`
 
-	// 绑定的安全组 ID。 仅支持关联一组安全组。	
+	// <p>绑定的安全组 ID。 仅支持关联一组安全组。</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// 可用区
+	// <p>可用区</p>
 	Zones []*string `json:"Zones,omitnil,omitempty" name:"Zones"`
 
-	// 转推RIST的配置。
+	// <p>转推RIST的配置。</p>
 	RISTSettings *CreateOutputRistSettings `json:"RISTSettings,omitnil,omitempty" name:"RISTSettings"`
 
-	// 输出类型：Internet/TencentCSS/StreamLive
+	// <p>输出类型：Internet/TencentCSS/StreamLive</p>
 	OutputType *string `json:"OutputType,omitnil,omitempty" name:"OutputType"`
 
-	// 对于含有多个音/视频轨的流，可以指定需要使用的轨道
+	// <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
 	//
 	// Deprecated: PidSelector is deprecated.
 	PidSelector *PidSelector `json:"PidSelector,omitnil,omitempty" name:"PidSelector"`
 
-	// 对于含有多个音/视频轨的流，可以指定需要使用的轨道
+	// <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
 	StreamSelector *StreamSelector `json:"StreamSelector,omitnil,omitempty" name:"StreamSelector"`
+
+	// <p>描述当前输出是禁用状态还是启用状态</p><p>枚举值：</p><ul><li>ENABLED： 启用</li><li>DISABLED： 禁用</li></ul><p>默认值：ENABLED</p>
+	State *string `json:"State,omitnil,omitempty" name:"State"`
 }
 
 // Predefined struct for user
@@ -26140,6 +26144,8 @@ type OverrideEraseParameter struct {
 	ErasePrivacyConfig *UpdateSmartErasePrivacyConfig `json:"ErasePrivacyConfig,omitnil,omitempty" name:"ErasePrivacyConfig"`
 
 	// <p>擦除压制字幕模板id。</p>
+	//
+	// Deprecated: SubtitleEmbedId is deprecated.
 	SubtitleEmbedId *int64 `json:"SubtitleEmbedId,omitnil,omitempty" name:"SubtitleEmbedId"`
 }
 

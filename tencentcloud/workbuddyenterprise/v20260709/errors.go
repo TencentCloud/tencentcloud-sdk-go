@@ -146,6 +146,9 @@ const (
 	// InternalError.SessionConfigFieldUnavailable
 	INTERNALERROR_SESSIONCONFIGFIELDUNAVAILABLE = "InternalError.SessionConfigFieldUnavailable"
 
+	// InternalError.SessionConfigNotProcessed
+	INTERNALERROR_SESSIONCONFIGNOTPROCESSED = "InternalError.SessionConfigNotProcessed"
+
 	// InternalError.SessionHistoryFailed
 	INTERNALERROR_SESSIONHISTORYFAILED = "InternalError.SessionHistoryFailed"
 
@@ -250,6 +253,9 @@ const (
 
 	// InvalidParameter.SessionIDRequired
 	INVALIDPARAMETER_SESSIONIDREQUIRED = "InvalidParameter.SessionIDRequired"
+
+	// InvalidParameter.SessionNameInvalid
+	INVALIDPARAMETER_SESSIONNAMEINVALID = "InvalidParameter.SessionNameInvalid"
 
 	// InvalidParameter.SourceRequired
 	INVALIDPARAMETER_SOURCEREQUIRED = "InvalidParameter.SourceRequired"
@@ -370,6 +376,9 @@ const (
 
 	// UnauthorizedOperation.NotConnectorOwner
 	UNAUTHORIZEDOPERATION_NOTCONNECTOROWNER = "UnauthorizedOperation.NotConnectorOwner"
+
+	// UnauthorizedOperation.SessionOwnerMismatch
+	UNAUTHORIZEDOPERATION_SESSIONOWNERMISMATCH = "UnauthorizedOperation.SessionOwnerMismatch"
 
 	// UnauthorizedOperation.UnprovisionedTenant
 	UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = "UnauthorizedOperation.UnprovisionedTenant"

@@ -10414,6 +10414,8 @@ type ListSemanticModelsRequestParams struct {
 	IdList []*string `json:"IdList,omitnil,omitempty" name:"IdList"`
 
 	// <p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>
+	//
+	// Deprecated: KeyWord is deprecated.
 	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
 
 	// <p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p>

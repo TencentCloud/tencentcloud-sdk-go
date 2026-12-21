@@ -21666,6 +21666,10 @@ type SmartRouterComponent struct {
 
 	// <p>费用信息（组件级计费明细 JSON 字符串，格式与 Service.BillingInfo 一致，前端可复用同一渲染逻辑）</p>
 	BillingInfo *string `json:"BillingInfo,omitnil,omitempty" name:"BillingInfo"`
+
+	// <p>组件 Pod 列表。Gateway、Scheduler 各自返回未驱逐的实例，结构与 ServiceInfo.PodInfos 相同。IP 取 Pod 状态里的 PodIP，未调度时为空。只在查询响应里返回，创建和修改不读取本字段。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PodInfos []*Pod `json:"PodInfos,omitnil,omitempty" name:"PodInfos"`
 }
 
 type SmartRouterResourceConfig struct {
@@ -22700,11 +22704,11 @@ type TJCallInfo struct {
 }
 
 type Tag struct {
-	// 标签键
+	// <p>标签键</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 
-	// 标签值
+	// <p>标签值</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TagValue *string `json:"TagValue,omitnil,omitempty" name:"TagValue"`
 }

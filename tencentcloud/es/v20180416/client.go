@@ -1121,6 +1121,104 @@ func (c *Client) CreateServerlessInstanceWithContext(ctx context.Context, reques
     return
 }
 
+func NewCreateServerlessSpaceUserRequest() (request *CreateServerlessSpaceUserRequest) {
+    request = &CreateServerlessSpaceUserRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("es", APIVersion, "CreateServerlessSpaceUser")
+    
+    
+    return
+}
+
+func NewCreateServerlessSpaceUserResponse() (response *CreateServerlessSpaceUserResponse) {
+    response = &CreateServerlessSpaceUserResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateServerlessSpaceUser
+// 创建Serverless空间子用户
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnAuthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CLUSTERRESOURCELIMITERROR = "FailedOperation.ClusterResourceLimitError"
+//  FAILEDOPERATION_DISKCOUNTPARAMERROR = "FailedOperation.DiskCountParamError"
+//  FAILEDOPERATION_NOPAYMENT = "FailedOperation.NoPayment"
+//  FAILEDOPERATION_NOTAUTHENTICATED = "FailedOperation.NotAuthenticated"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDAPPID = "InvalidParameter.InvalidAppId"
+//  INVALIDPARAMETER_INVALIDSPACEID = "InvalidParameter.InvalidSpaceId"
+//  INVALIDPARAMETER_INVALIDUSERROLETYPE = "InvalidParameter.InvalidUserRoleType"
+//  INVALIDPARAMETER_USERNAMEEXIST = "InvalidParameter.UsernameExist"
+//  INVALIDPARAMETERVALUE_PASSWORD = "InvalidParameterValue.Password"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_INDEXCOUNT = "LimitExceeded.IndexCount"
+//  LIMITEXCEEDED_INDEXCREATE = "LimitExceeded.IndexCreate"
+//  LIMITEXCEEDED_SPACECOUNT = "LimitExceeded.SpaceCount"
+//  LIMITEXCEEDED_SPACECREATE = "LimitExceeded.SpaceCreate"
+//  LIMITEXCEEDED_SPACEUSERCREATE = "LimitExceeded.SpaceUserCreate"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_BALANCE = "ResourceInsufficient.Balance"
+//  RESOURCEINSUFFICIENT_HIDDENZONE = "ResourceInsufficient.HiddenZone"
+//  RESOURCEINSUFFICIENT_SUBNET = "ResourceInsufficient.Subnet"
+//  UNSUPPORTEDOPERATION_STATUSNOTNORMAL = "UnsupportedOperation.StatusNotNormal"
+func (c *Client) CreateServerlessSpaceUser(request *CreateServerlessSpaceUserRequest) (response *CreateServerlessSpaceUserResponse, err error) {
+    return c.CreateServerlessSpaceUserWithContext(context.Background(), request)
+}
+
+// CreateServerlessSpaceUser
+// 创建Serverless空间子用户
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnAuthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CLUSTERRESOURCELIMITERROR = "FailedOperation.ClusterResourceLimitError"
+//  FAILEDOPERATION_DISKCOUNTPARAMERROR = "FailedOperation.DiskCountParamError"
+//  FAILEDOPERATION_NOPAYMENT = "FailedOperation.NoPayment"
+//  FAILEDOPERATION_NOTAUTHENTICATED = "FailedOperation.NotAuthenticated"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDAPPID = "InvalidParameter.InvalidAppId"
+//  INVALIDPARAMETER_INVALIDSPACEID = "InvalidParameter.InvalidSpaceId"
+//  INVALIDPARAMETER_INVALIDUSERROLETYPE = "InvalidParameter.InvalidUserRoleType"
+//  INVALIDPARAMETER_USERNAMEEXIST = "InvalidParameter.UsernameExist"
+//  INVALIDPARAMETERVALUE_PASSWORD = "InvalidParameterValue.Password"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_INDEXCOUNT = "LimitExceeded.IndexCount"
+//  LIMITEXCEEDED_INDEXCREATE = "LimitExceeded.IndexCreate"
+//  LIMITEXCEEDED_SPACECOUNT = "LimitExceeded.SpaceCount"
+//  LIMITEXCEEDED_SPACECREATE = "LimitExceeded.SpaceCreate"
+//  LIMITEXCEEDED_SPACEUSERCREATE = "LimitExceeded.SpaceUserCreate"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_BALANCE = "ResourceInsufficient.Balance"
+//  RESOURCEINSUFFICIENT_HIDDENZONE = "ResourceInsufficient.HiddenZone"
+//  RESOURCEINSUFFICIENT_SUBNET = "ResourceInsufficient.Subnet"
+//  UNSUPPORTEDOPERATION_STATUSNOTNORMAL = "UnsupportedOperation.StatusNotNormal"
+func (c *Client) CreateServerlessSpaceUserWithContext(ctx context.Context, request *CreateServerlessSpaceUserRequest) (response *CreateServerlessSpaceUserResponse, err error) {
+    if request == nil {
+        request = NewCreateServerlessSpaceUserRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "es", APIVersion, "CreateServerlessSpaceUser")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateServerlessSpaceUser require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateServerlessSpaceUserResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateServerlessSpaceV2Request() (request *CreateServerlessSpaceV2Request) {
     request = &CreateServerlessSpaceV2Request{
         BaseRequest: &tchttp.BaseRequest{},

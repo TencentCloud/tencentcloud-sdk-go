@@ -177,6 +177,78 @@ func (c *Client) AttachMediaSubtitlesWithContext(ctx context.Context, request *A
     return
 }
 
+func NewCloneViralRequest() (request *CloneViralRequest) {
+    request = &CloneViralRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("vod", APIVersion, "CloneViral")
+    
+    
+    return
+}
+
+func NewCloneViralResponse() (response *CloneViralResponse) {
+    response = &CloneViralResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CloneViral
+// 创建爆款复刻任务。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_INVALIDVODUSER = "FailedOperation.InvalidVodUser"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_FILEID = "InvalidParameterValue.FileId"
+//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
+//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
+//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
+//  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CloneViral(request *CloneViralRequest) (response *CloneViralResponse, err error) {
+    return c.CloneViralWithContext(context.Background(), request)
+}
+
+// CloneViral
+// 创建爆款复刻任务。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_INVALIDVODUSER = "FailedOperation.InvalidVodUser"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_FILEID = "InvalidParameterValue.FileId"
+//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
+//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
+//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
+//  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CloneViralWithContext(ctx context.Context, request *CloneViralRequest) (response *CloneViralResponse, err error) {
+    if request == nil {
+        request = NewCloneViralRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "vod", APIVersion, "CloneViral")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CloneViral require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCloneViralResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCloneVoiceAsyncRequest() (request *CloneVoiceAsyncRequest) {
     request = &CloneVoiceAsyncRequest{
         BaseRequest: &tchttp.BaseRequest{},
