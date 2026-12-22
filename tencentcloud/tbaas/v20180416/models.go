@@ -21,6 +21,109 @@ import (
 )
 
 // Predefined struct for user
+type AllocateGrouptoMemberRequestParams struct {
+	// <p>模块名</p>
+	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
+
+	// <p>操作名</p>
+	Operation *string `json:"Operation,omitnil,omitempty" name:"Operation"`
+
+	// <p>网络ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>当前组织ID</p>
+	GroupId *uint64 `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>成员名称</p>
+	MemberName *string `json:"MemberName,omitnil,omitempty" name:"MemberName"`
+
+	// <p>成员账号ID</p>
+	MemberUin *string `json:"MemberUin,omitnil,omitempty" name:"MemberUin"`
+
+	// <p>成员appid</p>
+	MemberAppid *string `json:"MemberAppid,omitnil,omitempty" name:"MemberAppid"`
+
+	// <p>待分配组织ID</p>
+	AllocateGroupId *uint64 `json:"AllocateGroupId,omitnil,omitempty" name:"AllocateGroupId"`
+}
+
+type AllocateGrouptoMemberRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>模块名</p>
+	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
+
+	// <p>操作名</p>
+	Operation *string `json:"Operation,omitnil,omitempty" name:"Operation"`
+
+	// <p>网络ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>当前组织ID</p>
+	GroupId *uint64 `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>成员名称</p>
+	MemberName *string `json:"MemberName,omitnil,omitempty" name:"MemberName"`
+
+	// <p>成员账号ID</p>
+	MemberUin *string `json:"MemberUin,omitnil,omitempty" name:"MemberUin"`
+
+	// <p>成员appid</p>
+	MemberAppid *string `json:"MemberAppid,omitnil,omitempty" name:"MemberAppid"`
+
+	// <p>待分配组织ID</p>
+	AllocateGroupId *uint64 `json:"AllocateGroupId,omitnil,omitempty" name:"AllocateGroupId"`
+}
+
+func (r *AllocateGrouptoMemberRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AllocateGrouptoMemberRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Module")
+	delete(f, "Operation")
+	delete(f, "ClusterId")
+	delete(f, "GroupId")
+	delete(f, "MemberName")
+	delete(f, "MemberUin")
+	delete(f, "MemberAppid")
+	delete(f, "AllocateGroupId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AllocateGrouptoMemberRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type AllocateGrouptoMemberResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type AllocateGrouptoMemberResponse struct {
+	*tchttp.BaseResponse
+	Response *AllocateGrouptoMemberResponseParams `json:"Response"`
+}
+
+func (r *AllocateGrouptoMemberResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AllocateGrouptoMemberResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ApplyChainMakerBatchUserCertRequestParams struct {
 	// 网络ID，可在区块链网络详情或列表中获取
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
@@ -553,6 +656,66 @@ type EndorserGroup struct {
 
 	// 背书节点列表
 	EndorserPeerList []*string `json:"EndorserPeerList,omitnil,omitempty" name:"EndorserPeerList"`
+}
+
+// Predefined struct for user
+type ExportCrossRegionLocalConfigFileRequestParams struct {
+	// <p>用户AppId列表</p>
+	AppIdList []*string `json:"AppIdList,omitnil,omitempty" name:"AppIdList"`
+}
+
+type ExportCrossRegionLocalConfigFileRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>用户AppId列表</p>
+	AppIdList []*string `json:"AppIdList,omitnil,omitempty" name:"AppIdList"`
+}
+
+func (r *ExportCrossRegionLocalConfigFileRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ExportCrossRegionLocalConfigFileRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AppIdList")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ExportCrossRegionLocalConfigFileRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ExportCrossRegionLocalConfigFileResponseParams struct {
+	// <p>互联配置文件名称</p>
+	CrossRegionConfigFileName *string `json:"CrossRegionConfigFileName,omitnil,omitempty" name:"CrossRegionConfigFileName"`
+
+	// <p>互联配置文件内容</p>
+	CrossRegionConfigFile *string `json:"CrossRegionConfigFile,omitnil,omitempty" name:"CrossRegionConfigFile"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ExportCrossRegionLocalConfigFileResponse struct {
+	*tchttp.BaseResponse
+	Response *ExportCrossRegionLocalConfigFileResponseParams `json:"Response"`
+}
+
+func (r *ExportCrossRegionLocalConfigFileResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ExportCrossRegionLocalConfigFileResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -1274,6 +1437,169 @@ func (r *GetTransactionDetailForUserResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *GetTransactionDetailForUserResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type InviteConsortiumMemberJoinFabricChannelRequestParams struct {
+	// <p>网络ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>通道ID</p>
+	ChannelId *int64 `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>联盟成员AppId</p>
+	ConsortiumMemberAppId *string `json:"ConsortiumMemberAppId,omitnil,omitempty" name:"ConsortiumMemberAppId"`
+
+	// <p>限制共识节点（Orderer）数量</p>
+	LimitOrdererCount *int64 `json:"LimitOrdererCount,omitnil,omitempty" name:"LimitOrdererCount"`
+}
+
+type InviteConsortiumMemberJoinFabricChannelRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网络ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>通道ID</p>
+	ChannelId *int64 `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>联盟成员AppId</p>
+	ConsortiumMemberAppId *string `json:"ConsortiumMemberAppId,omitnil,omitempty" name:"ConsortiumMemberAppId"`
+
+	// <p>限制共识节点（Orderer）数量</p>
+	LimitOrdererCount *int64 `json:"LimitOrdererCount,omitnil,omitempty" name:"LimitOrdererCount"`
+}
+
+func (r *InviteConsortiumMemberJoinFabricChannelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *InviteConsortiumMemberJoinFabricChannelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ClusterId")
+	delete(f, "ChannelId")
+	delete(f, "ConsortiumMemberAppId")
+	delete(f, "LimitOrdererCount")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "InviteConsortiumMemberJoinFabricChannelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type InviteConsortiumMemberJoinFabricChannelResponseParams struct {
+	// <p>事件ID</p>
+	EventId *int64 `json:"EventId,omitnil,omitempty" name:"EventId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type InviteConsortiumMemberJoinFabricChannelResponse struct {
+	*tchttp.BaseResponse
+	Response *InviteConsortiumMemberJoinFabricChannelResponseParams `json:"Response"`
+}
+
+func (r *InviteConsortiumMemberJoinFabricChannelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *InviteConsortiumMemberJoinFabricChannelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type InviteExternalMemberJoinFabricChannelRequestParams struct {
+	// <p>网络ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>通道ID</p>
+	ChannelId *int64 `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>外部BaaS Id</p>
+	ExternalBaaSId *int64 `json:"ExternalBaaSId,omitnil,omitempty" name:"ExternalBaaSId"`
+
+	// <p>外部成员AppId</p>
+	ExternalMemberAppId *string `json:"ExternalMemberAppId,omitnil,omitempty" name:"ExternalMemberAppId"`
+
+	// <p>限制共识节点（Orderer）数量</p>
+	LimitOrdererCount *int64 `json:"LimitOrdererCount,omitnil,omitempty" name:"LimitOrdererCount"`
+}
+
+type InviteExternalMemberJoinFabricChannelRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网络ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>通道ID</p>
+	ChannelId *int64 `json:"ChannelId,omitnil,omitempty" name:"ChannelId"`
+
+	// <p>外部BaaS Id</p>
+	ExternalBaaSId *int64 `json:"ExternalBaaSId,omitnil,omitempty" name:"ExternalBaaSId"`
+
+	// <p>外部成员AppId</p>
+	ExternalMemberAppId *string `json:"ExternalMemberAppId,omitnil,omitempty" name:"ExternalMemberAppId"`
+
+	// <p>限制共识节点（Orderer）数量</p>
+	LimitOrdererCount *int64 `json:"LimitOrdererCount,omitnil,omitempty" name:"LimitOrdererCount"`
+}
+
+func (r *InviteExternalMemberJoinFabricChannelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *InviteExternalMemberJoinFabricChannelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ClusterId")
+	delete(f, "ChannelId")
+	delete(f, "ExternalBaaSId")
+	delete(f, "ExternalMemberAppId")
+	delete(f, "LimitOrdererCount")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "InviteExternalMemberJoinFabricChannelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type InviteExternalMemberJoinFabricChannelResponseParams struct {
+	// <p>事件ID</p>
+	EventId *int64 `json:"EventId,omitnil,omitempty" name:"EventId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type InviteExternalMemberJoinFabricChannelResponse struct {
+	*tchttp.BaseResponse
+	Response *InviteExternalMemberJoinFabricChannelResponseParams `json:"Response"`
+}
+
+func (r *InviteExternalMemberJoinFabricChannelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *InviteExternalMemberJoinFabricChannelResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

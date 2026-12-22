@@ -1,4 +1,4 @@
-# Release v1.3.237
+# Release v1.3.238
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -272,6 +272,26 @@
 
 ## Agent 沙箱服务(ags) 版本：2025-09-20
 
+### 第 49 次发布
+
+发布时间：2026-12-23 01:05:04
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreatePreCacheImageTask](https://cloud.tencent.com/document/api/1814/127508)
+
+	* 新增入参：ImageRegistryConfig
+
+
+新增数据结构：
+
+* [ImageRegistryConfig](https://cloud.tencent.com/document/api/1814/124823#ImageRegistryConfig)
+* [ImageRegistryNetworkConfig](https://cloud.tencent.com/document/api/1814/124823#ImageRegistryNetworkConfig)
+
 ### 第 48 次发布
 
 发布时间：2026-12-22 01:04:49
@@ -504,6 +524,36 @@
 
 
 ## 音频内容安全(ams) 版本：2020-12-29
+
+### 第 22 次发布
+
+发布时间：2026-12-23 01:06:26
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateAudioModerationSyncTask](https://cloud.tencent.com/document/api/1219/56755)
+
+	* 新增入参：BizTag
+
+	* 新增出参：SubTag
+
+* [CreateAudioModerationTask](https://cloud.tencent.com/document/api/1219/53257)
+
+	* 新增入参：BizTag
+
+* [DescribeTaskDetail](https://cloud.tencent.com/document/api/1219/53256)
+
+	* 新增出参：BizTag
+
+
+修改数据结构：
+
+* [User](https://cloud.tencent.com/document/api/1219/53259#User)
+
 
 ### 第 21 次发布
 
@@ -1003,6 +1053,25 @@
 
 
 
+## T-Sec-数据安全审计（DSA）(cds) 版本：2018-04-20
+
+### 第 7 次发布
+
+发布时间：2026-12-23 01:17:19
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [AssetsInfo](https://cloud.tencent.com/document/api/856/33913#AssetsInfo)
+
+	* 新增成员：CdbOnMsg
+
+
+
+
 ## 腾讯云数据仓库 TCHouse-D(cdwdoris) 版本：2021-12-28
 
 ### 第 69 次发布
@@ -1088,6 +1157,18 @@
 
 
 ## 云原生etcd(cetcd) 版本：2022-03-25
+
+### 第 3 次发布
+
+发布时间：2026-12-23 01:18:30
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DeleteEtcdInstance](https://cloud.tencent.com/document/api/1577/142614)
 
 ### 第 2 次发布
 
@@ -1265,6 +1346,22 @@
 
 	* 新增成员：Id, CreateTime
 
+
+
+
+## 消息队列 CKafka 版(ckafka) 版本：2019-08-19
+
+### 第 155 次发布
+
+发布时间：2026-12-23 01:21:40
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateSystemMaintenanceTime](https://cloud.tencent.com/document/api/597/142615)
 
 
 
@@ -1658,6 +1755,19 @@
 
 ## 云原生智能网关(cngw) 版本：2023-04-18
 
+### 第 20 次发布
+
+发布时间：2026-12-23 01:27:04
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateAIGWLLMAutoRouteRecommendation](https://cloud.tencent.com/document/api/1826/142617)
+* [DeleteAIGWLLMCustomModel](https://cloud.tencent.com/document/api/1826/142616)
+
 ### 第 19 次发布
 
 发布时间：2026-12-18 01:26:44
@@ -1970,6 +2080,56 @@
 
 
 ## 云安全中心(csip) 版本：2022-11-21
+
+### 第 130 次发布
+
+发布时间：2026-12-23 01:28:43
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeAgentRunModePolicy](https://cloud.tencent.com/document/api/664/142636)
+* [DescribeAgentSecurityConfig](https://cloud.tencent.com/document/api/664/142633)
+* [DescribeCFGRiskClassifyTrend](https://cloud.tencent.com/document/api/664/142643)
+* [DescribeLogAnalysisAccessAutoSyncConfig](https://cloud.tencent.com/document/api/664/142630)
+* [DescribeLogAnalysisStorageLanguage](https://cloud.tencent.com/document/api/664/142629)
+* [DescribeLogAnalysisStoreRegion](https://cloud.tencent.com/document/api/664/142628)
+* [DescribeNetScanQuotaInfo](https://cloud.tencent.com/document/api/664/142638)
+* [DescribeNetScanVulRiskDetail](https://cloud.tencent.com/document/api/664/142620)
+* [DescribeRiskCenterScanPlans](https://cloud.tencent.com/document/api/664/142619)
+* [DescribeRiskRuleParams](https://cloud.tencent.com/document/api/664/142642)
+* [DescribeScanTaskStatus](https://cloud.tencent.com/document/api/664/142641)
+* [DescribeSecurityGroupBindCVMs](https://cloud.tencent.com/document/api/664/142640)
+* [ModifyAgentRunModePolicy](https://cloud.tencent.com/document/api/664/142635)
+* [ModifyAgentSecurityConfig](https://cloud.tencent.com/document/api/664/142632)
+* [ModifyLogAnalysisAccessAutoSyncConfig](https://cloud.tencent.com/document/api/664/142627)
+* [ModifyLogAnalysisCLSDeliveryConfig](https://cloud.tencent.com/document/api/664/142626)
+* [ModifyLogAnalysisKafkaDeliveryConfig](https://cloud.tencent.com/document/api/664/142623)
+* [ModifyLogAnalysisKafkaDeliveryDetail](https://cloud.tencent.com/document/api/664/142622)
+* [ModifyLogAnalysisSplunkDeliveryConfig](https://cloud.tencent.com/document/api/664/142625)
+* [ModifyLogAnalysisStorageLanguage](https://cloud.tencent.com/document/api/664/142624)
+* [ModifyRiskRuleParams](https://cloud.tencent.com/document/api/664/142639)
+
+新增数据结构：
+
+* [CFGRiskClassifyTrendItem](https://cloud.tencent.com/document/api/664/90825#CFGRiskClassifyTrendItem)
+* [CFGRiskTrendPoint](https://cloud.tencent.com/document/api/664/90825#CFGRiskTrendPoint)
+* [CsipRunModeCustomPolicyInfo](https://cloud.tencent.com/document/api/664/90825#CsipRunModeCustomPolicyInfo)
+* [CsipRunModeCustomPolicyInput](https://cloud.tencent.com/document/api/664/90825#CsipRunModeCustomPolicyInput)
+* [CsipRunModePolicyMachine](https://cloud.tencent.com/document/api/664/90825#CsipRunModePolicyMachine)
+* [KafkaConfigDetailV2](https://cloud.tencent.com/document/api/664/90825#KafkaConfigDetailV2)
+* [LogAnalysisDeliveryConfig](https://cloud.tencent.com/document/api/664/90825#LogAnalysisDeliveryConfig)
+* [LogAnalysisSplunkConfig](https://cloud.tencent.com/document/api/664/90825#LogAnalysisSplunkConfig)
+* [LogAnalysisStorageLanguageEntry](https://cloud.tencent.com/document/api/664/90825#LogAnalysisStorageLanguageEntry)
+* [NetScanVulRiskItem](https://cloud.tencent.com/document/api/664/90825#NetScanVulRiskItem)
+* [RiskCenterScanPlanItem](https://cloud.tencent.com/document/api/664/90825#RiskCenterScanPlanItem)
+* [RiskRuleAccountParams](https://cloud.tencent.com/document/api/664/90825#RiskRuleAccountParams)
+* [RiskRuleParamField](https://cloud.tencent.com/document/api/664/90825#RiskRuleParamField)
+* [RiskRuleParamOption](https://cloud.tencent.com/document/api/664/90825#RiskRuleParamOption)
+* [TaskFailedReason](https://cloud.tencent.com/document/api/664/90825#TaskFailedReason)
 
 ### 第 129 次发布
 
@@ -2436,6 +2596,42 @@
 
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
+
+### 第 33 次发布
+
+发布时间：2026-12-23 01:45:55
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateScheduledTask](https://cloud.tencent.com/document/api/1835/141510)
+
+	* 新增入参：Timezone, AlarmEnabled, AlarmChannels, Prompts, Tags
+
+	* <font color="#dd0000">**修改入参**：</font>Prompt
+
+* [UpdateScheduledTask](https://cloud.tencent.com/document/api/1835/141503)
+
+	* 新增入参：Timezone, AlarmEnabled, AlarmChannels, Prompts, AnalysisSpaceId
+
+
+新增数据结构：
+
+* [ScheduledTaskPromptBlock](https://cloud.tencent.com/document/api/1835/138006#ScheduledTaskPromptBlock)
+
+修改数据结构：
+
+* [ListLocationsRsp](https://cloud.tencent.com/document/api/1835/138006#ListLocationsRsp)
+
+	* 新增成员：PageNumber, PageSize
+
+* [ScheduledTaskDetail](https://cloud.tencent.com/document/api/1835/138006#ScheduledTaskDetail)
+
+	* 新增成员：Timezone, AlarmEnabled, AlarmChannels, Prompts, Tags
+
 
 ### 第 32 次发布
 
@@ -3233,6 +3429,46 @@
 
 
 
+## 边缘可用区(edgezone) 版本：2026-04-01
+
+### 第 3 次发布
+
+发布时间：2026-12-23 01:57:39
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreatePublicNetworkInstance](https://cloud.tencent.com/document/api/1379/138322)
+
+	* 新增入参：OspfAreaId, OspfHelloInterval, OspfMd5Password
+
+* [ModifyPublicNetworkInstance](https://cloud.tencent.com/document/api/1379/138367)
+
+	* 新增入参：Bandwidth, BgpAsNumber, BgpPassword, OspfAreaId, OspfHelloInterval
+
+	* <font color="#dd0000">**修改入参**：</font>NetworkInstanceName
+
+
+新增数据结构：
+
+* [BgpNeighborAddress](https://cloud.tencent.com/document/api/1379/138331#BgpNeighborAddress)
+
+修改数据结构：
+
+* [PublicNetworkInstanceInfo](https://cloud.tencent.com/document/api/1379/138331#PublicNetworkInstanceInfo)
+
+	* 新增成员：BgpAsNumber, BgpPassword, InstanceType, TencentSideAs, TenantSideAs, NeighborRemoteAs, BgpNeighborAddress, AppId, OspfAreaId, OspfHelloInterval, OspfDeadInterval, OspfMd5Password, OspfRouterId
+
+* [PublicNetworkSegment](https://cloud.tencent.com/document/api/1379/138331#PublicNetworkSegment)
+
+	* 新增成员：VlanId
+
+
+
+
 ## 弹性 MapReduce(emr) 版本：2019-01-03
 
 ### 第 168 次发布
@@ -3549,6 +3785,56 @@
 
 
 ## 腾讯电子签企业版(ess) 版本：2020-11-11
+
+### 第 334 次发布
+
+发布时间：2026-12-22 17:58:36
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+<font color="#dd0000">**删除接口**：</font>
+
+* RenewAutoSignLicense
+
+### 第 333 次发布
+
+发布时间：2026-12-22 17:04:38
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [ModifyOrganizationBusinessInfo](https://cloud.tencent.com/document/api/1323/142612)
+
+修改接口：
+
+* [CreateBatchQuickSignUrl](https://cloud.tencent.com/document/api/1323/101058)
+
+	* 新增入参：JumpToDetail
+
+* [CreateOrganizationAuthUrl](https://cloud.tencent.com/document/api/1323/105134)
+
+	* 新增入参：AdminVerifyTypes
+
+* [CreateUserVerifyUrl](https://cloud.tencent.com/document/api/1323/105961)
+
+	* 新增入参：UserVerifyTypes
+
+
+修改数据结构：
+
+* [HasAuthOrganization](https://cloud.tencent.com/document/api/1323/70369#HasAuthOrganization)
+
+	* 新增成员：SealIds, SealTypes
+
+* [RegisterInfo](https://cloud.tencent.com/document/api/1323/70369#RegisterInfo)
+
+	* 新增成员：AdminVerifyTypes
+
 
 ### 第 332 次发布
 
@@ -4523,6 +4809,21 @@
 
 ## 腾讯云可观测平台(monitor) 版本：2018-07-24
 
+### 第 174 次发布
+
+发布时间：2026-12-23 02:21:49
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [StaffInfo](https://cloud.tencent.com/document/api/248/30354#StaffInfo)
+
+	* 新增成员：ShiftDays
+
+
 ### 第 173 次发布
 
 发布时间：2026-12-10 02:25:18
@@ -5106,6 +5407,21 @@
 
 ## 云数据库 PostgreSQL(postgres) 版本：2017-03-12
 
+### 第 80 次发布
+
+发布时间：2026-12-23 02:30:13
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeTasks](https://cloud.tencent.com/document/api/409/116177)
+
+	* 新增入参：TaskType, Status
+
+
 ### 第 79 次发布
 
 发布时间：2026-12-18 02:26:44
@@ -5543,6 +5859,25 @@
 
 	* 新增成员：SpCoveredAmount, SpUncoveredAmount
 
+
+
+
+## 腾讯云区块链服务平台 TBaaS(tbaas) 版本：2018-04-16
+
+### 第 22 次发布
+
+发布时间：2026-12-23 02:39:21
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [AllocateGrouptoMember](https://cloud.tencent.com/document/api/663/142647)
+* [ExportCrossRegionLocalConfigFile](https://cloud.tencent.com/document/api/663/142645)
+* [InviteConsortiumMemberJoinFabricChannel](https://cloud.tencent.com/document/api/663/142649)
+* [InviteExternalMemberJoinFabricChannel](https://cloud.tencent.com/document/api/663/142648)
 
 
 
@@ -6222,6 +6557,82 @@
 
 ## TI-ONE 训练平台(tione) 版本：2021-11-11
 
+### 第 156 次发布
+
+发布时间：2026-12-23 02:51:37
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateBillingInstanceSemiCheckTask](https://cloud.tencent.com/document/api/851/142669)
+* [CreateBillingPostpaidSWInstances](https://cloud.tencent.com/document/api/851/142668)
+* [CreateBillingResourceGroup](https://cloud.tencent.com/document/api/851/142667)
+* [CreateBillingResourceInstance](https://cloud.tencent.com/document/api/851/142666)
+* [CreateBillingResourceInstanceHealthCheckTask](https://cloud.tencent.com/document/api/851/142665)
+* [DescribeAvailableSWInstances](https://cloud.tencent.com/document/api/851/142664)
+* [DescribeBillingPermissionResourceGroups](https://cloud.tencent.com/document/api/851/142663)
+* [DescribeBillingResourceGroupRunningJobs](https://cloud.tencent.com/document/api/851/142662)
+* [DescribeBillingResourceInstanceStatusStatistic](https://cloud.tencent.com/document/api/851/142661)
+* [DescribeCVMSemiPrecheck](https://cloud.tencent.com/document/api/851/142660)
+* [ModifyBillingResourceGroup](https://cloud.tencent.com/document/api/851/142659)
+* [ModifyBillingResourceGroupAttachedWorkspaces](https://cloud.tencent.com/document/api/851/142658)
+* [ModifyBillingResourceGroupContainerNetwork](https://cloud.tencent.com/document/api/851/142657)
+* [ModifyBillingResourceGroupEnableModels](https://cloud.tencent.com/document/api/851/142656)
+* [ModifyBillingResourceGroupHotBackup](https://cloud.tencent.com/document/api/851/142655)
+* [ModifyBillingResourceGroupPresetResource](https://cloud.tencent.com/document/api/851/142654)
+* [ModifyBillingResourceGroupQuota](https://cloud.tencent.com/document/api/851/142653)
+* [ModifyBillingResourceGroupScheduleStrategy](https://cloud.tencent.com/document/api/851/142652)
+* [ModifyBillingResourceGroupSpaceEditEnabled](https://cloud.tencent.com/document/api/851/142651)
+* [ReleaseBillingPostpaidSWInstances](https://cloud.tencent.com/document/api/851/142650)
+
+修改接口：
+
+* [CreateNotebook](https://cloud.tencent.com/document/api/851/95658)
+
+	* 新增入参：Envs, ExposePortConfig, SystemDiskConfig, IsaacSimConfig, WorkerConfig
+
+
+新增数据结构：
+
+* [CBSDisk](https://cloud.tencent.com/document/api/851/75051#CBSDisk)
+* [ContainerCidrConfig](https://cloud.tencent.com/document/api/851/75051#ContainerCidrConfig)
+* [ContainerNetworkConfig](https://cloud.tencent.com/document/api/851/75051#ContainerNetworkConfig)
+* [InstanceStatusStatistic](https://cloud.tencent.com/document/api/851/75051#InstanceStatusStatistic)
+* [IsaacSimConfig](https://cloud.tencent.com/document/api/851/75051#IsaacSimConfig)
+* [PortElement](https://cloud.tencent.com/document/api/851/75051#PortElement)
+* [PreloadFileSource](https://cloud.tencent.com/document/api/851/75051#PreloadFileSource)
+* [ResourceGroupJobInfo](https://cloud.tencent.com/document/api/851/75051#ResourceGroupJobInfo)
+* [SystemDiskConfig](https://cloud.tencent.com/document/api/851/75051#SystemDiskConfig)
+* [TaskResourceInfo](https://cloud.tencent.com/document/api/851/75051#TaskResourceInfo)
+* [WorkerConfig](https://cloud.tencent.com/document/api/851/75051#WorkerConfig)
+* [WorkspaceBriefInfo](https://cloud.tencent.com/document/api/851/75051#WorkspaceBriefInfo)
+
+修改数据结构：
+
+* [DataConfig](https://cloud.tencent.com/document/api/851/75051#DataConfig)
+
+	* 新增成员：PreloadFileSource, GooseFSxClientClusterId
+
+* [ExposePortConfig](https://cloud.tencent.com/document/api/851/75051#ExposePortConfig)
+
+	* 新增成员：PortElements
+
+* [ImageInfo](https://cloud.tencent.com/document/api/851/75051#ImageInfo)
+
+	* 新增成员：ImageId
+
+* [ResourceConf](https://cloud.tencent.com/document/api/851/75051#ResourceConf)
+
+	* 新增成员：SpecTemplateId
+
+* [SSHConfig](https://cloud.tencent.com/document/api/851/75051#SSHConfig)
+
+	* 新增成员：UserCredentialIdList
+
+
 ### 第 155 次发布
 
 发布时间：2026-12-22 02:45:26
@@ -6613,6 +7024,21 @@
 
 
 ## 容器服务(tke) 版本：2018-05-25
+
+### 第 244 次发布
+
+发布时间：2026-12-23 02:53:56
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [Cluster](https://cloud.tencent.com/document/api/457/31866#Cluster)
+
+	* 新增成员：MasterUSG, ClbId
+
 
 ### 第 243 次发布
 
@@ -7424,6 +7850,18 @@
 
 ## 私有网络(vpc) 版本：2017-03-12
 
+### 第 320 次发布
+
+发布时间：2026-12-23 03:06:01
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DeleteSecurityGroups](https://cloud.tencent.com/document/api/215/142670)
+
 ### 第 319 次发布
 
 发布时间：2026-12-18 03:02:01
@@ -7576,6 +8014,56 @@
 
 ## 数据开发治理平台 WeData(wedata) 版本：2025-08-06
 
+### 第 30 次发布
+
+发布时间：2026-12-23 03:14:33
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateTriggerWorkflow](https://cloud.tencent.com/document/api/1267/127267)
+
+	* 新增入参：RetryConfig
+
+* [CreateTriggerWorkflowRun](https://cloud.tencent.com/document/api/1267/129123)
+
+	* 新增入参：ExecuteType
+
+* [ListTriggerWorkflows](https://cloud.tencent.com/document/api/1267/127249)
+
+	* 新增入参：LabelKeyIds, LabelValueIds
+
+* [UpdateTriggerWorkflow](https://cloud.tencent.com/document/api/1267/127241)
+
+	* 新增入参：RetryConfig
+
+
+新增数据结构：
+
+* [WorkflowRetryConfig](https://cloud.tencent.com/document/api/1267/123643#WorkflowRetryConfig)
+
+修改数据结构：
+
+* [TriggerTaskRunBrief](https://cloud.tencent.com/document/api/1267/123643#TriggerTaskRunBrief)
+
+	* 新增成员：ServerlessResourceSpec, ServerlessImageId, ServerlessImageName
+
+* [TriggerWorkflowDetail](https://cloud.tencent.com/document/api/1267/123643#TriggerWorkflowDetail)
+
+	* 新增成员：RetryConfig
+
+* [TriggerWorkflowInfo](https://cloud.tencent.com/document/api/1267/123643#TriggerWorkflowInfo)
+
+	* 新增成员：WorkflowLabels
+
+* [UpdateTriggerWorkflowPartially](https://cloud.tencent.com/document/api/1267/123643#UpdateTriggerWorkflowPartially)
+
+	* 新增成员：RetryConfig
+
+
 ### 第 29 次发布
 
 发布时间：2026-11-25 03:03:14
@@ -7630,6 +8118,28 @@
 
 
 ## 数据开发治理平台 WeData(wedata) 版本：2021-08-20
+
+### 第 214 次发布
+
+发布时间：2026-12-23 03:11:36
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateTaskVersionDs](https://cloud.tencent.com/document/api/1267/101692)
+
+	* 新增入参：SelectedSonTaskIds
+
+
+修改数据结构：
+
+* [WorkflowDsDTO](https://cloud.tencent.com/document/api/1267/76336#WorkflowDsDTO)
+
+	* 新增成员：TriggerMode
+
 
 ### 第 213 次发布
 

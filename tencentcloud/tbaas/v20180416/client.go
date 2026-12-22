@@ -45,6 +45,294 @@ func NewClient(credential common.CredentialIface, region string, clientProfile *
 }
 
 
+func NewAllocateGrouptoMemberRequest() (request *AllocateGrouptoMemberRequest) {
+    request = &AllocateGrouptoMemberRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tbaas", APIVersion, "AllocateGrouptoMember")
+    
+    
+    return
+}
+
+func NewAllocateGrouptoMemberResponse() (response *AllocateGrouptoMemberResponse) {
+    response = &AllocateGrouptoMemberResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// AllocateGrouptoMember
+// 为联盟成员分配组织
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_APPIDNOMATCHUIN = "FailedOperation.AppidNoMatchUin"
+//  FAILEDOPERATION_CACHECKCSR = "FailedOperation.CaCheckCsr"
+//  FAILEDOPERATION_CADBOPTION = "FailedOperation.CaDbOption"
+//  FAILEDOPERATION_CAEXSIT = "FailedOperation.CaExsit"
+//  FAILEDOPERATION_CAGENKEY = "FailedOperation.CaGenkey"
+//  FAILEDOPERATION_CAINIT = "FailedOperation.CaInit"
+//  FAILEDOPERATION_CAINPUTPARAM = "FailedOperation.CaInputParam"
+//  FAILEDOPERATION_CANOEXIST = "FailedOperation.CaNoExist"
+//  FAILEDOPERATION_CAREVOKE = "FailedOperation.CaRevoke"
+//  FAILEDOPERATION_CAROOTNONEXIST = "FailedOperation.CaRootNonExist"
+//  FAILEDOPERATION_CASERVICE = "FailedOperation.CaService"
+//  FAILEDOPERATION_CASIGNCERT = "FailedOperation.CaSignCert"
+//  FAILEDOPERATION_CAYUNAPIAPPLYCERT = "FailedOperation.CaYunApiApplyCert"
+//  FAILEDOPERATION_CAYUNAPICOMMON = "FailedOperation.CaYunApiCommon"
+//  FAILEDOPERATION_CHAINCODECHANNELEXIST = "FailedOperation.ChainCodeChannelExist"
+//  FAILEDOPERATION_CHAINCODEEXIST = "FailedOperation.ChainCodeExist"
+//  FAILEDOPERATION_CHAINCODEFILEEXIST = "FailedOperation.ChainCodeFileExist"
+//  FAILEDOPERATION_CHAINCODEGROUPEXIST = "FailedOperation.ChainCodeGroupExist"
+//  FAILEDOPERATION_CHAINCODEPEEREXIST = "FailedOperation.ChainCodePeerExist"
+//  FAILEDOPERATION_CHAINCODEDEVACTION = "FailedOperation.ChaincodeDevAction"
+//  FAILEDOPERATION_CHAINCODEDEVALREADYEXIST = "FailedOperation.ChaincodeDevAlreadyExist"
+//  FAILEDOPERATION_CHAINCODEDEVCALLNULLPARAM = "FailedOperation.ChaincodeDevCallNullParam"
+//  FAILEDOPERATION_CHAINCODEDEVCOMPILE = "FailedOperation.ChaincodeDevCompile"
+//  FAILEDOPERATION_CHAINCODEDEVDBOPTION = "FailedOperation.ChaincodeDevDbOption"
+//  FAILEDOPERATION_CHAINCODEDEVINSTALL = "FailedOperation.ChaincodeDevInstall"
+//  FAILEDOPERATION_CHAINCODEDEVINSTANTIATE = "FailedOperation.ChaincodeDevInstantiate"
+//  FAILEDOPERATION_CHAINCODEDEVNOEXIST = "FailedOperation.ChaincodeDevNoExist"
+//  FAILEDOPERATION_CHAINCODEDEVPERMISSIONDENIED = "FailedOperation.ChaincodeDevPermissionDenied"
+//  FAILEDOPERATION_CHAINCODEDEVRUN = "FailedOperation.ChaincodeDevRun"
+//  FAILEDOPERATION_CHAINCODEDEVSAVE = "FailedOperation.ChaincodeDevSave"
+//  FAILEDOPERATION_CHAINCODEDEVSTARTUP = "FailedOperation.ChaincodeDevStartup"
+//  FAILEDOPERATION_CHAINCODEDEVSTATUS = "FailedOperation.ChaincodeDevStatus"
+//  FAILEDOPERATION_CHAINCODEDEVTOCOS = "FailedOperation.ChaincodeDevToCos"
+//  FAILEDOPERATION_CHAINCODENOCOMPILE = "FailedOperation.ChaincodeNoCompile"
+//  FAILEDOPERATION_CHAINCODEVERSIONEXIST = "FailedOperation.ChaincodeVersionExist"
+//  FAILEDOPERATION_CHANNELCONFIGCHANGING = "FailedOperation.ChannelConfigChanging"
+//  FAILEDOPERATION_CHANNELEXIST = "FailedOperation.ChannelExist"
+//  FAILEDOPERATION_CHANNELGROUPEXIST = "FailedOperation.ChannelGroupExist"
+//  FAILEDOPERATION_CHANNELINVITEAUTH = "FailedOperation.ChannelInviteAuth"
+//  FAILEDOPERATION_CHANNELPEEREXIT = "FailedOperation.ChannelPeerExit"
+//  FAILEDOPERATION_CLUSTERINVITEAUTH = "FailedOperation.ClusterInviteAuth"
+//  FAILEDOPERATION_CONSORTIUMAUTHTYPE = "FailedOperation.ConsortiumAuthType"
+//  FAILEDOPERATION_CONSORTIUMINVITEAUTH = "FailedOperation.ConsortiumInviteAuth"
+//  FAILEDOPERATION_CONSORTIUMMEMBEREXIST = "FailedOperation.ConsortiumMemberExist"
+//  FAILEDOPERATION_CONSORTIUMMEMBERID = "FailedOperation.ConsortiumMemberId"
+//  FAILEDOPERATION_CONSORTIUMNAMEEXIST = "FailedOperation.ConsortiumNameExist"
+//  FAILEDOPERATION_COSFILEERR = "FailedOperation.CosFileErr"
+//  FAILEDOPERATION_CREATECONSORTIUM = "FailedOperation.CreateConsortium"
+//  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DatabaseException"
+//  FAILEDOPERATION_ENDORSEMENTEXIST = "FailedOperation.EndorsementExist"
+//  FAILEDOPERATION_EVENTCONTENTCHANNEL = "FailedOperation.EventContentChannel"
+//  FAILEDOPERATION_EVENTTASKDEAL = "FailedOperation.EventTaskDeal"
+//  FAILEDOPERATION_EVENTTASKID = "FailedOperation.EventTaskId"
+//  FAILEDOPERATION_FABRICADDORG = "FailedOperation.FabricAddOrg"
+//  FAILEDOPERATION_FABRICCHAINCODEEXIST = "FailedOperation.FabricChaincodeExist"
+//  FAILEDOPERATION_FABRICCHANNELCONFIG = "FailedOperation.FabricChannelConfig"
+//  FAILEDOPERATION_FABRICCLUSTERADDORG = "FailedOperation.FabricClusterAddOrg"
+//  FAILEDOPERATION_FABRICCOMMIT = "FailedOperation.FabricCommit"
+//  FAILEDOPERATION_FABRICCOMPUTEUPDATECONFIG = "FailedOperation.FabricComputeUpdateConfig"
+//  FAILEDOPERATION_FABRICCREATECHANNEL = "FailedOperation.FabricCreateChannel"
+//  FAILEDOPERATION_FABRICENROLLUSER = "FailedOperation.FabricEnrollUser"
+//  FAILEDOPERATION_FABRICEVENTHUB = "FailedOperation.FabricEventHub"
+//  FAILEDOPERATION_FABRICFETCHCONFIG = "FailedOperation.FabricFetchConfig"
+//  FAILEDOPERATION_FABRICGETBLOCK = "FailedOperation.FabricGetBlock"
+//  FAILEDOPERATION_FABRICGETCHANNEL = "FailedOperation.FabricGetChannel"
+//  FAILEDOPERATION_FABRICGETCLIENT = "FailedOperation.FabricGetClient"
+//  FAILEDOPERATION_FABRICGETTARGET = "FailedOperation.FabricGetTarget"
+//  FAILEDOPERATION_FABRICINITCHAINCODE = "FailedOperation.FabricInitChaincode"
+//  FAILEDOPERATION_FABRICINSERTDB = "FailedOperation.FabricInsertDb"
+//  FAILEDOPERATION_FABRICJOINCHANNEL = "FailedOperation.FabricJoinChannel"
+//  FAILEDOPERATION_FABRICPROPOSAL = "FailedOperation.FabricProposal"
+//  FAILEDOPERATION_FABRICREGISTERUSER = "FailedOperation.FabricRegisterUser"
+//  FAILEDOPERATION_FABRICREQUSTPARAMS = "FailedOperation.FabricRequstParams"
+//  FAILEDOPERATION_FABRICTX = "FailedOperation.FabricTx"
+//  FAILEDOPERATION_FABRICTXIDQUERY = "FailedOperation.FabricTxIdQuery"
+//  FAILEDOPERATION_FABRICTXINVOKE = "FailedOperation.FabricTxInvoke"
+//  FAILEDOPERATION_FABRICTXQUERY = "FailedOperation.FabricTxQuery"
+//  FAILEDOPERATION_FABRICTXQUERYNONE = "FailedOperation.FabricTxQueryNone"
+//  FAILEDOPERATION_FABRICUPDATECHANNEL = "FailedOperation.FabricUpdateChannel"
+//  FAILEDOPERATION_FABRICUSERENROLL = "FailedOperation.FabricUserEnroll"
+//  FAILEDOPERATION_FABRICWRITECHAINCODEFILE = "FailedOperation.FabricWriteChaincodeFile"
+//  FAILEDOPERATION_FAILCHANNELCONF = "FailedOperation.FailChannelConf"
+//  FAILEDOPERATION_FEEDBINVALID = "FailedOperation.FeeDbInvalid"
+//  FAILEDOPERATION_FEEPARAMINVALID = "FailedOperation.FeeParamInvalid"
+//  FAILEDOPERATION_FEESERVERERROR = "FailedOperation.FeeServerError"
+//  FAILEDOPERATION_GETCONTAINERTOKEN = "FailedOperation.GetContainerToken"
+//  FAILEDOPERATION_GETUSERINFO = "FailedOperation.GetUserInfo"
+//  FAILEDOPERATION_GROUPALREADYINVITED = "FailedOperation.GroupAlreadyInvited"
+//  FAILEDOPERATION_GROUPEXISTINCHANNEL = "FailedOperation.GroupExistInChannel"
+//  FAILEDOPERATION_GROUPILLEGAL = "FailedOperation.GroupIllegal"
+//  FAILEDOPERATION_INSERTASYNTASK = "FailedOperation.InsertAsynTask"
+//  FAILEDOPERATION_INVALIDCLUSTERRESOURCE = "FailedOperation.InvalidClusterResource"
+//  FAILEDOPERATION_MEMBERALREADYINVITED = "FailedOperation.MemberAlreadyInvited"
+//  FAILEDOPERATION_NOCHAINCODECHANNEL = "FailedOperation.NoChainCodeChannel"
+//  FAILEDOPERATION_NOCHAINCODEGROUP = "FailedOperation.NoChainCodeGroup"
+//  FAILEDOPERATION_NOCHAINCODEPEER = "FailedOperation.NoChainCodePeer"
+//  FAILEDOPERATION_NOCHAINCODE = "FailedOperation.NoChaincode"
+//  FAILEDOPERATION_NOCHANNELGROUP = "FailedOperation.NoChannelGroup"
+//  FAILEDOPERATION_NOCHANNELPEER = "FailedOperation.NoChannelPeer"
+//  FAILEDOPERATION_NOOBJECT = "FailedOperation.NoObject"
+//  FAILEDOPERATION_NOPEER = "FailedOperation.NoPeer"
+//  FAILEDOPERATION_NONUSERCERT = "FailedOperation.NonUserCert"
+//  FAILEDOPERATION_NOTOWNGROUP = "FailedOperation.NotOwnGroup"
+//  FAILEDOPERATION_PRIVATELINKLIMIT = "FailedOperation.PrivateLinkLimit"
+//  FAILEDOPERATION_SENDMESSAGE = "FailedOperation.SendMessage"
+//  FAILEDOPERATION_STATUSNOMATCH = "FailedOperation.StatusNoMatch"
+//  FAILEDOPERATION_TIMEOUTURL = "FailedOperation.TimeOutUrl"
+//  FAILEDOPERATION_USERAUTHTYPE = "FailedOperation.UserAuthType"
+//  INTERNALERROR_CHAINCODENAME = "InternalError.ChaincodeName"
+//  INTERNALERROR_FAILURL = "InternalError.FailUrl"
+//  INTERNALERROR_FLASKEXCEPTION = "InternalError.FlaskException"
+//  INTERNALERROR_NODEFINEERROR = "InternalError.NoDefineError"
+//  INTERNALERROR_SERVEREXCEPTION = "InternalError.ServerException"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_CERTDN = "InvalidParameterValue.CertDn"
+//  INVALIDPARAMETERVALUE_CHAINCODENAME = "InvalidParameterValue.ChaincodeName"
+//  INVALIDPARAMETERVALUE_ILLEGALFORMAT = "InvalidParameterValue.IllegalFormat"
+//  INVALIDPARAMETERVALUE_ILLEGALVALUE = "InvalidParameterValue.IllegalValue"
+//  INVALIDPARAMETERVALUE_PARAMETEREMPTY = "InvalidParameterValue.ParameterEmpty"
+func (c *Client) AllocateGrouptoMember(request *AllocateGrouptoMemberRequest) (response *AllocateGrouptoMemberResponse, err error) {
+    return c.AllocateGrouptoMemberWithContext(context.Background(), request)
+}
+
+// AllocateGrouptoMember
+// 为联盟成员分配组织
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_APPIDNOMATCHUIN = "FailedOperation.AppidNoMatchUin"
+//  FAILEDOPERATION_CACHECKCSR = "FailedOperation.CaCheckCsr"
+//  FAILEDOPERATION_CADBOPTION = "FailedOperation.CaDbOption"
+//  FAILEDOPERATION_CAEXSIT = "FailedOperation.CaExsit"
+//  FAILEDOPERATION_CAGENKEY = "FailedOperation.CaGenkey"
+//  FAILEDOPERATION_CAINIT = "FailedOperation.CaInit"
+//  FAILEDOPERATION_CAINPUTPARAM = "FailedOperation.CaInputParam"
+//  FAILEDOPERATION_CANOEXIST = "FailedOperation.CaNoExist"
+//  FAILEDOPERATION_CAREVOKE = "FailedOperation.CaRevoke"
+//  FAILEDOPERATION_CAROOTNONEXIST = "FailedOperation.CaRootNonExist"
+//  FAILEDOPERATION_CASERVICE = "FailedOperation.CaService"
+//  FAILEDOPERATION_CASIGNCERT = "FailedOperation.CaSignCert"
+//  FAILEDOPERATION_CAYUNAPIAPPLYCERT = "FailedOperation.CaYunApiApplyCert"
+//  FAILEDOPERATION_CAYUNAPICOMMON = "FailedOperation.CaYunApiCommon"
+//  FAILEDOPERATION_CHAINCODECHANNELEXIST = "FailedOperation.ChainCodeChannelExist"
+//  FAILEDOPERATION_CHAINCODEEXIST = "FailedOperation.ChainCodeExist"
+//  FAILEDOPERATION_CHAINCODEFILEEXIST = "FailedOperation.ChainCodeFileExist"
+//  FAILEDOPERATION_CHAINCODEGROUPEXIST = "FailedOperation.ChainCodeGroupExist"
+//  FAILEDOPERATION_CHAINCODEPEEREXIST = "FailedOperation.ChainCodePeerExist"
+//  FAILEDOPERATION_CHAINCODEDEVACTION = "FailedOperation.ChaincodeDevAction"
+//  FAILEDOPERATION_CHAINCODEDEVALREADYEXIST = "FailedOperation.ChaincodeDevAlreadyExist"
+//  FAILEDOPERATION_CHAINCODEDEVCALLNULLPARAM = "FailedOperation.ChaincodeDevCallNullParam"
+//  FAILEDOPERATION_CHAINCODEDEVCOMPILE = "FailedOperation.ChaincodeDevCompile"
+//  FAILEDOPERATION_CHAINCODEDEVDBOPTION = "FailedOperation.ChaincodeDevDbOption"
+//  FAILEDOPERATION_CHAINCODEDEVINSTALL = "FailedOperation.ChaincodeDevInstall"
+//  FAILEDOPERATION_CHAINCODEDEVINSTANTIATE = "FailedOperation.ChaincodeDevInstantiate"
+//  FAILEDOPERATION_CHAINCODEDEVNOEXIST = "FailedOperation.ChaincodeDevNoExist"
+//  FAILEDOPERATION_CHAINCODEDEVPERMISSIONDENIED = "FailedOperation.ChaincodeDevPermissionDenied"
+//  FAILEDOPERATION_CHAINCODEDEVRUN = "FailedOperation.ChaincodeDevRun"
+//  FAILEDOPERATION_CHAINCODEDEVSAVE = "FailedOperation.ChaincodeDevSave"
+//  FAILEDOPERATION_CHAINCODEDEVSTARTUP = "FailedOperation.ChaincodeDevStartup"
+//  FAILEDOPERATION_CHAINCODEDEVSTATUS = "FailedOperation.ChaincodeDevStatus"
+//  FAILEDOPERATION_CHAINCODEDEVTOCOS = "FailedOperation.ChaincodeDevToCos"
+//  FAILEDOPERATION_CHAINCODENOCOMPILE = "FailedOperation.ChaincodeNoCompile"
+//  FAILEDOPERATION_CHAINCODEVERSIONEXIST = "FailedOperation.ChaincodeVersionExist"
+//  FAILEDOPERATION_CHANNELCONFIGCHANGING = "FailedOperation.ChannelConfigChanging"
+//  FAILEDOPERATION_CHANNELEXIST = "FailedOperation.ChannelExist"
+//  FAILEDOPERATION_CHANNELGROUPEXIST = "FailedOperation.ChannelGroupExist"
+//  FAILEDOPERATION_CHANNELINVITEAUTH = "FailedOperation.ChannelInviteAuth"
+//  FAILEDOPERATION_CHANNELPEEREXIT = "FailedOperation.ChannelPeerExit"
+//  FAILEDOPERATION_CLUSTERINVITEAUTH = "FailedOperation.ClusterInviteAuth"
+//  FAILEDOPERATION_CONSORTIUMAUTHTYPE = "FailedOperation.ConsortiumAuthType"
+//  FAILEDOPERATION_CONSORTIUMINVITEAUTH = "FailedOperation.ConsortiumInviteAuth"
+//  FAILEDOPERATION_CONSORTIUMMEMBEREXIST = "FailedOperation.ConsortiumMemberExist"
+//  FAILEDOPERATION_CONSORTIUMMEMBERID = "FailedOperation.ConsortiumMemberId"
+//  FAILEDOPERATION_CONSORTIUMNAMEEXIST = "FailedOperation.ConsortiumNameExist"
+//  FAILEDOPERATION_COSFILEERR = "FailedOperation.CosFileErr"
+//  FAILEDOPERATION_CREATECONSORTIUM = "FailedOperation.CreateConsortium"
+//  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DatabaseException"
+//  FAILEDOPERATION_ENDORSEMENTEXIST = "FailedOperation.EndorsementExist"
+//  FAILEDOPERATION_EVENTCONTENTCHANNEL = "FailedOperation.EventContentChannel"
+//  FAILEDOPERATION_EVENTTASKDEAL = "FailedOperation.EventTaskDeal"
+//  FAILEDOPERATION_EVENTTASKID = "FailedOperation.EventTaskId"
+//  FAILEDOPERATION_FABRICADDORG = "FailedOperation.FabricAddOrg"
+//  FAILEDOPERATION_FABRICCHAINCODEEXIST = "FailedOperation.FabricChaincodeExist"
+//  FAILEDOPERATION_FABRICCHANNELCONFIG = "FailedOperation.FabricChannelConfig"
+//  FAILEDOPERATION_FABRICCLUSTERADDORG = "FailedOperation.FabricClusterAddOrg"
+//  FAILEDOPERATION_FABRICCOMMIT = "FailedOperation.FabricCommit"
+//  FAILEDOPERATION_FABRICCOMPUTEUPDATECONFIG = "FailedOperation.FabricComputeUpdateConfig"
+//  FAILEDOPERATION_FABRICCREATECHANNEL = "FailedOperation.FabricCreateChannel"
+//  FAILEDOPERATION_FABRICENROLLUSER = "FailedOperation.FabricEnrollUser"
+//  FAILEDOPERATION_FABRICEVENTHUB = "FailedOperation.FabricEventHub"
+//  FAILEDOPERATION_FABRICFETCHCONFIG = "FailedOperation.FabricFetchConfig"
+//  FAILEDOPERATION_FABRICGETBLOCK = "FailedOperation.FabricGetBlock"
+//  FAILEDOPERATION_FABRICGETCHANNEL = "FailedOperation.FabricGetChannel"
+//  FAILEDOPERATION_FABRICGETCLIENT = "FailedOperation.FabricGetClient"
+//  FAILEDOPERATION_FABRICGETTARGET = "FailedOperation.FabricGetTarget"
+//  FAILEDOPERATION_FABRICINITCHAINCODE = "FailedOperation.FabricInitChaincode"
+//  FAILEDOPERATION_FABRICINSERTDB = "FailedOperation.FabricInsertDb"
+//  FAILEDOPERATION_FABRICJOINCHANNEL = "FailedOperation.FabricJoinChannel"
+//  FAILEDOPERATION_FABRICPROPOSAL = "FailedOperation.FabricProposal"
+//  FAILEDOPERATION_FABRICREGISTERUSER = "FailedOperation.FabricRegisterUser"
+//  FAILEDOPERATION_FABRICREQUSTPARAMS = "FailedOperation.FabricRequstParams"
+//  FAILEDOPERATION_FABRICTX = "FailedOperation.FabricTx"
+//  FAILEDOPERATION_FABRICTXIDQUERY = "FailedOperation.FabricTxIdQuery"
+//  FAILEDOPERATION_FABRICTXINVOKE = "FailedOperation.FabricTxInvoke"
+//  FAILEDOPERATION_FABRICTXQUERY = "FailedOperation.FabricTxQuery"
+//  FAILEDOPERATION_FABRICTXQUERYNONE = "FailedOperation.FabricTxQueryNone"
+//  FAILEDOPERATION_FABRICUPDATECHANNEL = "FailedOperation.FabricUpdateChannel"
+//  FAILEDOPERATION_FABRICUSERENROLL = "FailedOperation.FabricUserEnroll"
+//  FAILEDOPERATION_FABRICWRITECHAINCODEFILE = "FailedOperation.FabricWriteChaincodeFile"
+//  FAILEDOPERATION_FAILCHANNELCONF = "FailedOperation.FailChannelConf"
+//  FAILEDOPERATION_FEEDBINVALID = "FailedOperation.FeeDbInvalid"
+//  FAILEDOPERATION_FEEPARAMINVALID = "FailedOperation.FeeParamInvalid"
+//  FAILEDOPERATION_FEESERVERERROR = "FailedOperation.FeeServerError"
+//  FAILEDOPERATION_GETCONTAINERTOKEN = "FailedOperation.GetContainerToken"
+//  FAILEDOPERATION_GETUSERINFO = "FailedOperation.GetUserInfo"
+//  FAILEDOPERATION_GROUPALREADYINVITED = "FailedOperation.GroupAlreadyInvited"
+//  FAILEDOPERATION_GROUPEXISTINCHANNEL = "FailedOperation.GroupExistInChannel"
+//  FAILEDOPERATION_GROUPILLEGAL = "FailedOperation.GroupIllegal"
+//  FAILEDOPERATION_INSERTASYNTASK = "FailedOperation.InsertAsynTask"
+//  FAILEDOPERATION_INVALIDCLUSTERRESOURCE = "FailedOperation.InvalidClusterResource"
+//  FAILEDOPERATION_MEMBERALREADYINVITED = "FailedOperation.MemberAlreadyInvited"
+//  FAILEDOPERATION_NOCHAINCODECHANNEL = "FailedOperation.NoChainCodeChannel"
+//  FAILEDOPERATION_NOCHAINCODEGROUP = "FailedOperation.NoChainCodeGroup"
+//  FAILEDOPERATION_NOCHAINCODEPEER = "FailedOperation.NoChainCodePeer"
+//  FAILEDOPERATION_NOCHAINCODE = "FailedOperation.NoChaincode"
+//  FAILEDOPERATION_NOCHANNELGROUP = "FailedOperation.NoChannelGroup"
+//  FAILEDOPERATION_NOCHANNELPEER = "FailedOperation.NoChannelPeer"
+//  FAILEDOPERATION_NOOBJECT = "FailedOperation.NoObject"
+//  FAILEDOPERATION_NOPEER = "FailedOperation.NoPeer"
+//  FAILEDOPERATION_NONUSERCERT = "FailedOperation.NonUserCert"
+//  FAILEDOPERATION_NOTOWNGROUP = "FailedOperation.NotOwnGroup"
+//  FAILEDOPERATION_PRIVATELINKLIMIT = "FailedOperation.PrivateLinkLimit"
+//  FAILEDOPERATION_SENDMESSAGE = "FailedOperation.SendMessage"
+//  FAILEDOPERATION_STATUSNOMATCH = "FailedOperation.StatusNoMatch"
+//  FAILEDOPERATION_TIMEOUTURL = "FailedOperation.TimeOutUrl"
+//  FAILEDOPERATION_USERAUTHTYPE = "FailedOperation.UserAuthType"
+//  INTERNALERROR_CHAINCODENAME = "InternalError.ChaincodeName"
+//  INTERNALERROR_FAILURL = "InternalError.FailUrl"
+//  INTERNALERROR_FLASKEXCEPTION = "InternalError.FlaskException"
+//  INTERNALERROR_NODEFINEERROR = "InternalError.NoDefineError"
+//  INTERNALERROR_SERVEREXCEPTION = "InternalError.ServerException"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_CERTDN = "InvalidParameterValue.CertDn"
+//  INVALIDPARAMETERVALUE_CHAINCODENAME = "InvalidParameterValue.ChaincodeName"
+//  INVALIDPARAMETERVALUE_ILLEGALFORMAT = "InvalidParameterValue.IllegalFormat"
+//  INVALIDPARAMETERVALUE_ILLEGALVALUE = "InvalidParameterValue.IllegalValue"
+//  INVALIDPARAMETERVALUE_PARAMETEREMPTY = "InvalidParameterValue.ParameterEmpty"
+func (c *Client) AllocateGrouptoMemberWithContext(ctx context.Context, request *AllocateGrouptoMemberRequest) (response *AllocateGrouptoMemberResponse, err error) {
+    if request == nil {
+        request = NewAllocateGrouptoMemberRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tbaas", APIVersion, "AllocateGrouptoMember")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("AllocateGrouptoMember require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewAllocateGrouptoMemberResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewApplyChainMakerBatchUserCertRequest() (request *ApplyChainMakerBatchUserCertRequest) {
     request = &ApplyChainMakerBatchUserCertRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -397,6 +685,58 @@ func (c *Client) DownloadUserCertWithContext(ctx context.Context, request *Downl
     request.SetContext(ctx)
     
     response = NewDownloadUserCertResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewExportCrossRegionLocalConfigFileRequest() (request *ExportCrossRegionLocalConfigFileRequest) {
+    request = &ExportCrossRegionLocalConfigFileRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tbaas", APIVersion, "ExportCrossRegionLocalConfigFile")
+    
+    
+    return
+}
+
+func NewExportCrossRegionLocalConfigFileResponse() (response *ExportCrossRegionLocalConfigFileResponse) {
+    response = &ExportCrossRegionLocalConfigFileResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ExportCrossRegionLocalConfigFile
+// 导出跨域互联本地配置文件
+//
+// 可能返回的错误码:
+//  INTERNALERROR_SERVERERROR = "InternalError.ServerError"
+//  INVALIDPARAMETERVALUE_ILLEGALVALUE = "InvalidParameterValue.IllegalValue"
+func (c *Client) ExportCrossRegionLocalConfigFile(request *ExportCrossRegionLocalConfigFileRequest) (response *ExportCrossRegionLocalConfigFileResponse, err error) {
+    return c.ExportCrossRegionLocalConfigFileWithContext(context.Background(), request)
+}
+
+// ExportCrossRegionLocalConfigFile
+// 导出跨域互联本地配置文件
+//
+// 可能返回的错误码:
+//  INTERNALERROR_SERVERERROR = "InternalError.ServerError"
+//  INVALIDPARAMETERVALUE_ILLEGALVALUE = "InvalidParameterValue.IllegalValue"
+func (c *Client) ExportCrossRegionLocalConfigFileWithContext(ctx context.Context, request *ExportCrossRegionLocalConfigFileRequest) (response *ExportCrossRegionLocalConfigFileResponse, err error) {
+    if request == nil {
+        request = NewExportCrossRegionLocalConfigFileRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tbaas", APIVersion, "ExportCrossRegionLocalConfigFile")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ExportCrossRegionLocalConfigFile require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewExportCrossRegionLocalConfigFileResponse()
     err = c.Send(request, response)
     return
 }
@@ -855,6 +1195,162 @@ func (c *Client) GetTransactionDetailForUserWithContext(ctx context.Context, req
     request.SetContext(ctx)
     
     response = NewGetTransactionDetailForUserResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewInviteConsortiumMemberJoinFabricChannelRequest() (request *InviteConsortiumMemberJoinFabricChannelRequest) {
+    request = &InviteConsortiumMemberJoinFabricChannelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tbaas", APIVersion, "InviteConsortiumMemberJoinFabricChannel")
+    
+    
+    return
+}
+
+func NewInviteConsortiumMemberJoinFabricChannelResponse() (response *InviteConsortiumMemberJoinFabricChannelResponse) {
+    response = &InviteConsortiumMemberJoinFabricChannelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// InviteConsortiumMemberJoinFabricChannel
+// 邀请联盟成员加入Fabric通道
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DatabaseException"
+//  FAILEDOPERATION_FABRICBLOCKDETAIL = "FailedOperation.FabricBlockDetail"
+//  FAILEDOPERATION_FABRICTRANSACTIONDETAIL = "FailedOperation.FabricTransactionDetail"
+//  FAILEDOPERATION_GROUPILLEGAL = "FailedOperation.GroupIllegal"
+//  FAILEDOPERATION_NOOBJECT = "FailedOperation.NoObject"
+//  FAILEDOPERATION_TIMEOUTURL = "FailedOperation.TimeOutUrl"
+//  INTERNALERROR_FAILURL = "InternalError.FailUrl"
+//  INTERNALERROR_FLASKEXCEPTION = "InternalError.FlaskException"
+//  INTERNALERROR_NODEFINEERROR = "InternalError.NoDefineError"
+//  INTERNALERROR_SERVEREXCEPTION = "InternalError.ServerException"
+//  INTERNALERROR_TRANSACTIONSERVICE = "InternalError.TransactionService"
+//  INVALIDPARAMETERVALUE_ILLEGALFORMAT = "InvalidParameterValue.IllegalFormat"
+//  INVALIDPARAMETERVALUE_ILLEGALVALUE = "InvalidParameterValue.IllegalValue"
+//  INVALIDPARAMETERVALUE_PARAMETEREMPTY = "InvalidParameterValue.ParameterEmpty"
+func (c *Client) InviteConsortiumMemberJoinFabricChannel(request *InviteConsortiumMemberJoinFabricChannelRequest) (response *InviteConsortiumMemberJoinFabricChannelResponse, err error) {
+    return c.InviteConsortiumMemberJoinFabricChannelWithContext(context.Background(), request)
+}
+
+// InviteConsortiumMemberJoinFabricChannel
+// 邀请联盟成员加入Fabric通道
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DatabaseException"
+//  FAILEDOPERATION_FABRICBLOCKDETAIL = "FailedOperation.FabricBlockDetail"
+//  FAILEDOPERATION_FABRICTRANSACTIONDETAIL = "FailedOperation.FabricTransactionDetail"
+//  FAILEDOPERATION_GROUPILLEGAL = "FailedOperation.GroupIllegal"
+//  FAILEDOPERATION_NOOBJECT = "FailedOperation.NoObject"
+//  FAILEDOPERATION_TIMEOUTURL = "FailedOperation.TimeOutUrl"
+//  INTERNALERROR_FAILURL = "InternalError.FailUrl"
+//  INTERNALERROR_FLASKEXCEPTION = "InternalError.FlaskException"
+//  INTERNALERROR_NODEFINEERROR = "InternalError.NoDefineError"
+//  INTERNALERROR_SERVEREXCEPTION = "InternalError.ServerException"
+//  INTERNALERROR_TRANSACTIONSERVICE = "InternalError.TransactionService"
+//  INVALIDPARAMETERVALUE_ILLEGALFORMAT = "InvalidParameterValue.IllegalFormat"
+//  INVALIDPARAMETERVALUE_ILLEGALVALUE = "InvalidParameterValue.IllegalValue"
+//  INVALIDPARAMETERVALUE_PARAMETEREMPTY = "InvalidParameterValue.ParameterEmpty"
+func (c *Client) InviteConsortiumMemberJoinFabricChannelWithContext(ctx context.Context, request *InviteConsortiumMemberJoinFabricChannelRequest) (response *InviteConsortiumMemberJoinFabricChannelResponse, err error) {
+    if request == nil {
+        request = NewInviteConsortiumMemberJoinFabricChannelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tbaas", APIVersion, "InviteConsortiumMemberJoinFabricChannel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("InviteConsortiumMemberJoinFabricChannel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewInviteConsortiumMemberJoinFabricChannelResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewInviteExternalMemberJoinFabricChannelRequest() (request *InviteExternalMemberJoinFabricChannelRequest) {
+    request = &InviteExternalMemberJoinFabricChannelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tbaas", APIVersion, "InviteExternalMemberJoinFabricChannel")
+    
+    
+    return
+}
+
+func NewInviteExternalMemberJoinFabricChannelResponse() (response *InviteExternalMemberJoinFabricChannelResponse) {
+    response = &InviteExternalMemberJoinFabricChannelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// InviteExternalMemberJoinFabricChannel
+// 邀请外部成员加入Fabric通道
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DatabaseException"
+//  FAILEDOPERATION_FABRICBLOCKDETAIL = "FailedOperation.FabricBlockDetail"
+//  FAILEDOPERATION_FABRICTRANSACTIONDETAIL = "FailedOperation.FabricTransactionDetail"
+//  FAILEDOPERATION_GROUPILLEGAL = "FailedOperation.GroupIllegal"
+//  FAILEDOPERATION_NOOBJECT = "FailedOperation.NoObject"
+//  FAILEDOPERATION_TIMEOUTURL = "FailedOperation.TimeOutUrl"
+//  INTERNALERROR_FAILURL = "InternalError.FailUrl"
+//  INTERNALERROR_FLASKEXCEPTION = "InternalError.FlaskException"
+//  INTERNALERROR_NODEFINEERROR = "InternalError.NoDefineError"
+//  INTERNALERROR_SERVEREXCEPTION = "InternalError.ServerException"
+//  INTERNALERROR_TRANSACTIONSERVICE = "InternalError.TransactionService"
+//  INVALIDPARAMETERVALUE_ILLEGALFORMAT = "InvalidParameterValue.IllegalFormat"
+//  INVALIDPARAMETERVALUE_ILLEGALVALUE = "InvalidParameterValue.IllegalValue"
+//  INVALIDPARAMETERVALUE_PARAMETEREMPTY = "InvalidParameterValue.ParameterEmpty"
+func (c *Client) InviteExternalMemberJoinFabricChannel(request *InviteExternalMemberJoinFabricChannelRequest) (response *InviteExternalMemberJoinFabricChannelResponse, err error) {
+    return c.InviteExternalMemberJoinFabricChannelWithContext(context.Background(), request)
+}
+
+// InviteExternalMemberJoinFabricChannel
+// 邀请外部成员加入Fabric通道
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_DATABASEEXCEPTION = "FailedOperation.DatabaseException"
+//  FAILEDOPERATION_FABRICBLOCKDETAIL = "FailedOperation.FabricBlockDetail"
+//  FAILEDOPERATION_FABRICTRANSACTIONDETAIL = "FailedOperation.FabricTransactionDetail"
+//  FAILEDOPERATION_GROUPILLEGAL = "FailedOperation.GroupIllegal"
+//  FAILEDOPERATION_NOOBJECT = "FailedOperation.NoObject"
+//  FAILEDOPERATION_TIMEOUTURL = "FailedOperation.TimeOutUrl"
+//  INTERNALERROR_FAILURL = "InternalError.FailUrl"
+//  INTERNALERROR_FLASKEXCEPTION = "InternalError.FlaskException"
+//  INTERNALERROR_NODEFINEERROR = "InternalError.NoDefineError"
+//  INTERNALERROR_SERVEREXCEPTION = "InternalError.ServerException"
+//  INTERNALERROR_TRANSACTIONSERVICE = "InternalError.TransactionService"
+//  INVALIDPARAMETERVALUE_ILLEGALFORMAT = "InvalidParameterValue.IllegalFormat"
+//  INVALIDPARAMETERVALUE_ILLEGALVALUE = "InvalidParameterValue.IllegalValue"
+//  INVALIDPARAMETERVALUE_PARAMETEREMPTY = "InvalidParameterValue.ParameterEmpty"
+func (c *Client) InviteExternalMemberJoinFabricChannelWithContext(ctx context.Context, request *InviteExternalMemberJoinFabricChannelRequest) (response *InviteExternalMemberJoinFabricChannelResponse, err error) {
+    if request == nil {
+        request = NewInviteExternalMemberJoinFabricChannelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tbaas", APIVersion, "InviteExternalMemberJoinFabricChannel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("InviteExternalMemberJoinFabricChannel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewInviteExternalMemberJoinFabricChannelResponse()
     err = c.Send(request, response)
     return
 }

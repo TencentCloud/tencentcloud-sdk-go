@@ -90,7 +90,7 @@ type AssetsInfo struct {
 	// <p>PROXY_OFF: 未开启Casb代理;PROXY_ERROR:Casb代理接口返回异常;PROXY_BOUND:已绑定;PROXY_UNBOUND:未绑定;UNPAID:未购买;UNSUPPORTED:类型不支持;METADATA_NOT_FOUND:元数据不存在;QUOTA_EXCEEDED:Casb额度不足</p>
 	Available *string `json:"Available,omitnil,omitempty" name:"Available"`
 
-	// <p>cdbOn</p>
+	// <p>是否开启 CDB 资产接入，1-开启，0-关闭</p>
 	CdbOn *uint64 `json:"CdbOn,omitnil,omitempty" name:"CdbOn"`
 
 	// <p>平台位数 32位 64位</p>
@@ -128,6 +128,9 @@ type AssetsInfo struct {
 
 	// <p>资产 DSGC 绑定信息</p>
 	DsgcBindingInfo *DsgcBindingInfo `json:"DsgcBindingInfo,omitnil,omitempty" name:"DsgcBindingInfo"`
+
+	// <p>云原生审计开通失败/超时原因（cdb_on=0 且本字段非空表示上次开通失败/超时）</p>
+	CdbOnMsg *string `json:"CdbOnMsg,omitnil,omitempty" name:"CdbOnMsg"`
 
 	// <p>绑定的规则Ids</p>
 	BindingRules []*IdWithName `json:"BindingRules,omitnil,omitempty" name:"BindingRules"`

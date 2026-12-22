@@ -287,51 +287,51 @@ func (r *CancelTaskResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAudioModerationSyncTaskRequestParams struct {
-	// Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+	// <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
 	BizType *string `json:"BizType,omitnil,omitempty" name:"BizType"`
 
-	// 数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+	// <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
 	DataId *string `json:"DataId,omitnil,omitempty" name:"DataId"`
 
-	// 音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。
+	// <p>音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。</p>
 	FileFormat *string `json:"FileFormat,omitnil,omitempty" name:"FileFormat"`
 
-	// 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+	// <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 数据Base64编码，短音频同步接口仅传入可音频内容；
-	// 支持范围：文件大小不能超过5M，时长不可超过60s；
-	// 支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。
+	// <p>数据Base64编码，短音频同步接口仅支持传入音频内容；<br>支持范围：文件大小不能超过5M，时长不可超过60s；<br>支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。</p>
 	FileContent *string `json:"FileContent,omitnil,omitempty" name:"FileContent"`
 
-	// 音频资源访问链接，与FileContent参数必须二选一输入；
-	// 支持范围及格式：同FileContent；
+	// <p>音频资源访问链接，与FileContent参数必须二选一输入；<br>支持范围及格式：同FileContent；</p>
 	FileUrl *string `json:"FileUrl,omitnil,omitempty" name:"FileUrl"`
+
+	// <p>业务自定的业务Tag</p>
+	BizTag *string `json:"BizTag,omitnil,omitempty" name:"BizTag"`
 }
 
 type CreateAudioModerationSyncTaskRequest struct {
 	*tchttp.BaseRequest
 	
-	// Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+	// <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
 	BizType *string `json:"BizType,omitnil,omitempty" name:"BizType"`
 
-	// 数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+	// <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
 	DataId *string `json:"DataId,omitnil,omitempty" name:"DataId"`
 
-	// 音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。
+	// <p>音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。</p>
 	FileFormat *string `json:"FileFormat,omitnil,omitempty" name:"FileFormat"`
 
-	// 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+	// <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 数据Base64编码，短音频同步接口仅传入可音频内容；
-	// 支持范围：文件大小不能超过5M，时长不可超过60s；
-	// 支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。
+	// <p>数据Base64编码，短音频同步接口仅支持传入音频内容；<br>支持范围：文件大小不能超过5M，时长不可超过60s；<br>支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。</p>
 	FileContent *string `json:"FileContent,omitnil,omitempty" name:"FileContent"`
 
-	// 音频资源访问链接，与FileContent参数必须二选一输入；
-	// 支持范围及格式：同FileContent；
+	// <p>音频资源访问链接，与FileContent参数必须二选一输入；<br>支持范围及格式：同FileContent；</p>
 	FileUrl *string `json:"FileUrl,omitnil,omitempty" name:"FileUrl"`
+
+	// <p>业务自定的业务Tag</p>
+	BizTag *string `json:"BizTag,omitnil,omitempty" name:"BizTag"`
 }
 
 func (r *CreateAudioModerationSyncTaskRequest) ToJsonString() string {
@@ -352,6 +352,7 @@ func (r *CreateAudioModerationSyncTaskRequest) FromJsonString(s string) error {
 	delete(f, "Name")
 	delete(f, "FileContent")
 	delete(f, "FileUrl")
+	delete(f, "BizTag")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAudioModerationSyncTaskRequest has unknown keys!", "")
 	}
@@ -360,66 +361,53 @@ func (r *CreateAudioModerationSyncTaskRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAudioModerationSyncTaskResponseParams struct {
-	// 请求接口时传入的数据标识
+	// <p>请求接口时传入的数据标识</p>
 	DataId *string `json:"DataId,omitnil,omitempty" name:"DataId"`
 
-	// 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+	// <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
 	BizType *string `json:"BizType,omitnil,omitempty" name:"BizType"`
 
-	// 智能审核服务对于内容违规类型的等级，可选值：
-	// Pass 建议通过；
-	// Reveiw 建议复审；
-	// Block 建议屏蔽；
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>智能审核服务对于内容违规类型的等级，可选值：<br>Pass 建议通过；<br>Review 建议复审；<br>Block 建议屏蔽；</p>
 	Suggestion *string `json:"Suggestion,omitnil,omitempty" name:"Suggestion"`
 
-	// 智能审核服务对于内容违规类型的判断，详见返回值列表
-	// 如：Label：Porn（色情）；
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>智能审核服务对于内容违规类型的判断，详见返回值列表<br>如：Label：Porn（色情）；</p>
 	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
 
-	// 音频文本，备注：这里的文本最大只返回前1000个字符
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>音频文本，备注：这里的文本最大只返回前1000个字符</p>
 	AsrText *string `json:"AsrText,omitnil,omitempty" name:"AsrText"`
 
-	// 音频中对话内容审核结果；
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>音频中对话内容审核结果；</p>
 	TextResults []*TextResult `json:"TextResults,omitnil,omitempty" name:"TextResults"`
 
-	// 音频中低俗内容审核结果；
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>音频中低俗内容审核结果；</p>
 	MoanResults []*MoanResult `json:"MoanResults,omitnil,omitempty" name:"MoanResults"`
 
-	// 该字段用于返回当前标签（Lable）下的二级标签。
-	// 注意：此字段可能返回null，表示取不到有效值。
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>该字段用于返回当前标签（Lable）下的二级标签。</p>
 	SubLabel *string `json:"SubLabel,omitnil,omitempty" name:"SubLabel"`
 
-	// 该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。</p>
 	LanguageResults []*AudioResultDetailLanguageResult `json:"LanguageResults,omitnil,omitempty" name:"LanguageResults"`
 
-	// 音频中说话人识别返回结果；
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>音频中说话人识别返回结果；</p>
 	SpeakerResults []*AudioResultDetailSpeakerResult `json:"SpeakerResults,omitnil,omitempty" name:"SpeakerResults"`
 
-	// 识别类标签结果信息列表
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>识别类标签结果信息列表</p>
 	RecognitionResults []*RecognitionResult `json:"RecognitionResults,omitnil,omitempty" name:"RecognitionResults"`
 
-	// 识别音频时长，单位为毫秒；
-	// 注意：此字段可能返回 null，表示取不到有效值。
+	// <p>识别音频时长，单位为毫秒；</p>
 	Duration *string `json:"Duration,omitnil,omitempty" name:"Duration"`
 
-	// 是否命中(0:否, 1: 是)
+	// <p>是否命中(0:否, 1: 是)</p>
 	HitFlag *int64 `json:"HitFlag,omitnil,omitempty" name:"HitFlag"`
 
-	// 得分
+	// <p>得分</p>
 	Score *int64 `json:"Score,omitnil,omitempty" name:"Score"`
+
+	// <p>三级标签</p>
+	SubTag *string `json:"SubTag,omitnil,omitempty" name:"SubTag"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -443,47 +431,51 @@ func (r *CreateAudioModerationSyncTaskResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAudioModerationTaskRequestParams struct {
-	// 该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建**10个任务**。
+	// <p>该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建<strong>10个任务</strong>。</p>
 	Tasks []*TaskInput `json:"Tasks,omitnil,omitempty" name:"Tasks"`
 
-	// 该字段表示使用的策略的具体编号，该字段需要先在[内容安全控制台](https://console.cloud.tencent.com/cms/clouds/manage)中配置。
-	// 备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。
+	// <p>该字段表示使用的策略的具体编号，该字段需要先在<a href="https://console.cloud.tencent.com/cms/clouds/manage">内容安全控制台</a>中配置。<br>备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。</p>
 	BizType *string `json:"BizType,omitnil,omitempty" name:"BizType"`
 
-	// 该字段表示输入的音频审核类型，取值含：**AUDIO**（点播音频）、**LIVE_AUDIO**（直播音频）、**AUDIO_AIGC**（AI生成识别）三种，默认值为AUDIO。
+	// <p>该字段表示输入的音频审核类型，取值含：<strong>AUDIO</strong>（点播音频）、<strong>LIVE_AUDIO</strong>（直播音频）、<strong>AUDIO_AIGC</strong>（AI生成识别）三种，默认值为AUDIO。</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 **sha256(seed + body)**, 计算出 `X-Signature` 进行验证。<br>具体使用实例可参考 [回调签名示例](https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda)。
+	// <p>可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 <strong>sha256(seed + body)</strong>, 计算出 <code>X-Signature</code> 进行验证。<br>具体使用实例可参考 <a href="https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda">回调签名示例</a>。</p>
 	Seed *string `json:"Seed,omitnil,omitempty" name:"Seed"`
 
-	// 接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅[回调配置说明](https://cloud.tencent.com/document/product/1219/104000)。
+	// <p>接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅<a href="https://cloud.tencent.com/document/product/1219/104000">回调配置说明</a>。</p>
 	CallbackUrl *string `json:"CallbackUrl,omitnil,omitempty" name:"CallbackUrl"`
 
-	// 该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户
+	// <p>该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户</p>
 	User *User `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>业务自定义Tag</p>
+	BizTag *string `json:"BizTag,omitnil,omitempty" name:"BizTag"`
 }
 
 type CreateAudioModerationTaskRequest struct {
 	*tchttp.BaseRequest
 	
-	// 该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建**10个任务**。
+	// <p>该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建<strong>10个任务</strong>。</p>
 	Tasks []*TaskInput `json:"Tasks,omitnil,omitempty" name:"Tasks"`
 
-	// 该字段表示使用的策略的具体编号，该字段需要先在[内容安全控制台](https://console.cloud.tencent.com/cms/clouds/manage)中配置。
-	// 备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。
+	// <p>该字段表示使用的策略的具体编号，该字段需要先在<a href="https://console.cloud.tencent.com/cms/clouds/manage">内容安全控制台</a>中配置。<br>备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。</p>
 	BizType *string `json:"BizType,omitnil,omitempty" name:"BizType"`
 
-	// 该字段表示输入的音频审核类型，取值含：**AUDIO**（点播音频）、**LIVE_AUDIO**（直播音频）、**AUDIO_AIGC**（AI生成识别）三种，默认值为AUDIO。
+	// <p>该字段表示输入的音频审核类型，取值含：<strong>AUDIO</strong>（点播音频）、<strong>LIVE_AUDIO</strong>（直播音频）、<strong>AUDIO_AIGC</strong>（AI生成识别）三种，默认值为AUDIO。</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 **sha256(seed + body)**, 计算出 `X-Signature` 进行验证。<br>具体使用实例可参考 [回调签名示例](https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda)。
+	// <p>可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 <strong>sha256(seed + body)</strong>, 计算出 <code>X-Signature</code> 进行验证。<br>具体使用实例可参考 <a href="https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda">回调签名示例</a>。</p>
 	Seed *string `json:"Seed,omitnil,omitempty" name:"Seed"`
 
-	// 接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅[回调配置说明](https://cloud.tencent.com/document/product/1219/104000)。
+	// <p>接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅<a href="https://cloud.tencent.com/document/product/1219/104000">回调配置说明</a>。</p>
 	CallbackUrl *string `json:"CallbackUrl,omitnil,omitempty" name:"CallbackUrl"`
 
-	// 该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户
+	// <p>该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户</p>
 	User *User `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>业务自定义Tag</p>
+	BizTag *string `json:"BizTag,omitnil,omitempty" name:"BizTag"`
 }
 
 func (r *CreateAudioModerationTaskRequest) ToJsonString() string {
@@ -504,6 +496,7 @@ func (r *CreateAudioModerationTaskRequest) FromJsonString(s string) error {
 	delete(f, "Seed")
 	delete(f, "CallbackUrl")
 	delete(f, "User")
+	delete(f, "BizTag")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAudioModerationTaskRequest has unknown keys!", "")
 	}
@@ -512,7 +505,7 @@ func (r *CreateAudioModerationTaskRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAudioModerationTaskResponseParams struct {
-	// 该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。
+	// <p>该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。</p>
 	Results []*TaskResult `json:"Results,omitnil,omitempty" name:"Results"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -629,6 +622,9 @@ type DescribeTaskDetailResponseParams struct {
 
 	// <p>命中信息</p>
 	HitSnippetInfos []*HitSnippetInfos `json:"HitSnippetInfos,omitnil,omitempty" name:"HitSnippetInfos"`
+
+	// <p>业务自定义Tag</p>
+	BizTag *string `json:"BizTag,omitnil,omitempty" name:"BizTag"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -1108,44 +1104,68 @@ type TravelResults struct {
 
 type User struct {
 	// 用户等级，默认0 未知 1 低 2 中 3 高
+	//
+	// Deprecated: Level is deprecated.
 	Level *uint64 `json:"Level,omitnil,omitempty" name:"Level"`
 
 	// 性别 默认0 未知 1 男性 2 女性
+	//
+	// Deprecated: Gender is deprecated.
 	Gender *uint64 `json:"Gender,omitnil,omitempty" name:"Gender"`
 
 	// 年龄 默认0 未知
+	//
+	// Deprecated: Age is deprecated.
 	Age *uint64 `json:"Age,omitnil,omitempty" name:"Age"`
 
 	// 业务用户ID 如填写，会根据账号历史恶意情况，判定消息有害结果，特别是有利于可疑恶意情况下的辅助判断。账号可以填写微信uin、QQ号、微信openid、QQopenid、字符串等。该字段和账号类别确定唯一账号。
 	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
 
 	// 手机号
+	//
+	// Deprecated: Phone is deprecated.
 	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
 
 	// 业务用户ID类型 "1-微信uin 2-QQ号 3-微信群uin 4-qq群号 5-微信openid 6-QQopenid 7-其它string"
+	//
+	// Deprecated: AccountType is deprecated.
 	AccountType *string `json:"AccountType,omitnil,omitempty" name:"AccountType"`
 
 	// 用户昵称
+	//
+	// Deprecated: Nickname is deprecated.
 	Nickname *string `json:"Nickname,omitnil,omitempty" name:"Nickname"`
 
 	// 用户头像图片链接
+	//
+	// Deprecated: HeadUrl is deprecated.
 	HeadUrl *string `json:"HeadUrl,omitnil,omitempty" name:"HeadUrl"`
 
 	// 用户简介，长度不超过5000字
+	//
+	// Deprecated: Desc is deprecated.
 	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
 
 	// 群聊场景房间ID
 	RoomId *string `json:"RoomId,omitnil,omitempty" name:"RoomId"`
 
 	// 群聊场景群ID
+	//
+	// Deprecated: GroupId is deprecated.
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 
 	// 群聊场景群用户数
+	//
+	// Deprecated: GroupSize is deprecated.
 	GroupSize *int64 `json:"GroupSize,omitnil,omitempty" name:"GroupSize"`
 
 	// 消息接收者ID
+	//
+	// Deprecated: ReceiverId is deprecated.
 	ReceiverId *string `json:"ReceiverId,omitnil,omitempty" name:"ReceiverId"`
 
 	// 消息生成时间，毫秒
+	//
+	// Deprecated: SendTime is deprecated.
 	SendTime *string `json:"SendTime,omitnil,omitempty" name:"SendTime"`
 }

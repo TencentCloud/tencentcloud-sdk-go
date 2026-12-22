@@ -3882,6 +3882,70 @@ type CreateAIGWCustomGuardrailPolicyResult struct {
 }
 
 // Predefined struct for user
+type CreateAIGWLLMAutoRouteRecommendationRequestParams struct {
+	// <p>网关 id。</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>候选模型服务 ID 列表，2 到 200 项，不能重复。每个服务属于本实例，指定模型，且至少有一个能力特性</p>
+	ModelServiceIds []*string `json:"ModelServiceIds,omitnil,omitempty" name:"ModelServiceIds"`
+}
+
+type CreateAIGWLLMAutoRouteRecommendationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关 id。</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>候选模型服务 ID 列表，2 到 200 项，不能重复。每个服务属于本实例，指定模型，且至少有一个能力特性</p>
+	ModelServiceIds []*string `json:"ModelServiceIds,omitnil,omitempty" name:"ModelServiceIds"`
+}
+
+func (r *CreateAIGWLLMAutoRouteRecommendationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAIGWLLMAutoRouteRecommendationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ModelServiceIds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAIGWLLMAutoRouteRecommendationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAIGWLLMAutoRouteRecommendationResponseParams struct {
+	// <p>创建结果。ID 为推荐任务 ID</p>
+	Result *CNAPIGwCreateCommonResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateAIGWLLMAutoRouteRecommendationResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateAIGWLLMAutoRouteRecommendationResponseParams `json:"Response"`
+}
+
+func (r *CreateAIGWLLMAutoRouteRecommendationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAIGWLLMAutoRouteRecommendationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateAIGWMAGRequestParams struct {
 	// <p>网关实例id</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -6510,6 +6574,67 @@ type DeleteAIGWCustomGuardrailPolicyResult struct {
 
 	// <p>投影清理失败的业务资源</p>
 	FailedResources []*CustomGuardrailSyncFailure `json:"FailedResources,omitnil,omitempty" name:"FailedResources"`
+}
+
+// Predefined struct for user
+type DeleteAIGWLLMCustomModelRequestParams struct {
+	// <p>网关实例 ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>自定义模型 ID。以 cm- 开头，其余仅允许字母、数字、-、_、.，且属于本实例。创建接口返回的 ID 为 cm- 加 8 位十六进制。</p>
+	CustomModelId *string `json:"CustomModelId,omitnil,omitempty" name:"CustomModelId"`
+}
+
+type DeleteAIGWLLMCustomModelRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例 ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>自定义模型 ID。以 cm- 开头，其余仅允许字母、数字、-、_、.，且属于本实例。创建接口返回的 ID 为 cm- 加 8 位十六进制。</p>
+	CustomModelId *string `json:"CustomModelId,omitnil,omitempty" name:"CustomModelId"`
+}
+
+func (r *DeleteAIGWLLMCustomModelRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteAIGWLLMCustomModelRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "CustomModelId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteAIGWLLMCustomModelRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteAIGWLLMCustomModelResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteAIGWLLMCustomModelResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteAIGWLLMCustomModelResponseParams `json:"Response"`
+}
+
+func (r *DeleteAIGWLLMCustomModelResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteAIGWLLMCustomModelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user

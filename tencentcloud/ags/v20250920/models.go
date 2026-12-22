@@ -1153,6 +1153,9 @@ type CreatePreCacheImageTaskRequestParams struct {
 	// <p>镜像仓库类型：<code>enterprise</code>、<code>personal</code>、<code>custom</code></p><p>枚举值：</p><ul><li>enterprise： tcr 企业容器镜像服务</li><li>personal： ccr 个人容器镜像服务</li></ul>
 	ImageRegistryType *string `json:"ImageRegistryType,omitnil,omitempty" name:"ImageRegistryType"`
 
+	// <p>镜像仓库配置</p>
+	ImageRegistryConfig *ImageRegistryConfig `json:"ImageRegistryConfig,omitnil,omitempty" name:"ImageRegistryConfig"`
+
 	// <p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>
 	PreCacheType *string `json:"PreCacheType,omitnil,omitempty" name:"PreCacheType"`
 
@@ -1168,6 +1171,9 @@ type CreatePreCacheImageTaskRequest struct {
 
 	// <p>镜像仓库类型：<code>enterprise</code>、<code>personal</code>、<code>custom</code></p><p>枚举值：</p><ul><li>enterprise： tcr 企业容器镜像服务</li><li>personal： ccr 个人容器镜像服务</li></ul>
 	ImageRegistryType *string `json:"ImageRegistryType,omitnil,omitempty" name:"ImageRegistryType"`
+
+	// <p>镜像仓库配置</p>
+	ImageRegistryConfig *ImageRegistryConfig `json:"ImageRegistryConfig,omitnil,omitempty" name:"ImageRegistryConfig"`
 
 	// <p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>
 	PreCacheType *string `json:"PreCacheType,omitnil,omitempty" name:"PreCacheType"`
@@ -1190,6 +1196,7 @@ func (r *CreatePreCacheImageTaskRequest) FromJsonString(s string) error {
 	}
 	delete(f, "Image")
 	delete(f, "ImageRegistryType")
+	delete(f, "ImageRegistryConfig")
 	delete(f, "PreCacheType")
 	delete(f, "IdleTTL")
 	if len(f) > 0 {
@@ -5851,6 +5858,25 @@ type HttpGetAction struct {
 
 	// 协议
 	Scheme *string `json:"Scheme,omitnil,omitempty" name:"Scheme"`
+}
+
+type ImageRegistryConfig struct {
+	// <p>registry 凭证资源 ID，作为唯一 credential 字段</p>
+	CredentialId *string `json:"CredentialId,omitnil,omitempty" name:"CredentialId"`
+
+	// <p>registry 只能通过用户 VPC 访问时传入</p>
+	NetworkConfig *ImageRegistryNetworkConfig `json:"NetworkConfig,omitnil,omitempty" name:"NetworkConfig"`
+}
+
+type ImageRegistryNetworkConfig struct {
+	// <p>镜像仓库所在vpc，ImageRegistryNetworkConfig 非空时必填</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>镜像仓库所在subnet，ImageRegistryNetworkConfig 非空时必填</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>可以访问镜像仓库的安全组，ImageRegistryNetworkConfig 非空时必填</p>
+	SecurityGroupId *string `json:"SecurityGroupId,omitnil,omitempty" name:"SecurityGroupId"`
 }
 
 type ImageStorageSource struct {

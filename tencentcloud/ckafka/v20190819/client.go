@@ -1535,6 +1535,56 @@ func (c *Client) CreateRouteWithContext(ctx context.Context, request *CreateRout
     return
 }
 
+func NewCreateSystemMaintenanceTimeRequest() (request *CreateSystemMaintenanceTimeRequest) {
+    request = &CreateSystemMaintenanceTimeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ckafka", APIVersion, "CreateSystemMaintenanceTime")
+    
+    
+    return
+}
+
+func NewCreateSystemMaintenanceTimeResponse() (response *CreateSystemMaintenanceTimeResponse) {
+    response = &CreateSystemMaintenanceTimeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateSystemMaintenanceTime
+// 创建，变更系统维护时间
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateSystemMaintenanceTime(request *CreateSystemMaintenanceTimeRequest) (response *CreateSystemMaintenanceTimeResponse, err error) {
+    return c.CreateSystemMaintenanceTimeWithContext(context.Background(), request)
+}
+
+// CreateSystemMaintenanceTime
+// 创建，变更系统维护时间
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateSystemMaintenanceTimeWithContext(ctx context.Context, request *CreateSystemMaintenanceTimeRequest) (response *CreateSystemMaintenanceTimeResponse, err error) {
+    if request == nil {
+        request = NewCreateSystemMaintenanceTimeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ckafka", APIVersion, "CreateSystemMaintenanceTime")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateSystemMaintenanceTime require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateSystemMaintenanceTimeResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateThrottleRuleRequest() (request *CreateThrottleRuleRequest) {
     request = &CreateThrottleRuleRequest{
         BaseRequest: &tchttp.BaseRequest{},

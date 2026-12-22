@@ -10789,6 +10789,78 @@ func (c *Client) DeleteSecurityGroupPoliciesWithContext(ctx context.Context, req
     return
 }
 
+func NewDeleteSecurityGroupsRequest() (request *DeleteSecurityGroupsRequest) {
+    request = &DeleteSecurityGroupsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("vpc", APIVersion, "DeleteSecurityGroups")
+    
+    
+    return
+}
+
+func NewDeleteSecurityGroupsResponse() (response *DeleteSecurityGroupsResponse) {
+    response = &DeleteSecurityGroupsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteSecurityGroups
+// 批量删除安全组
+//
+// 可能返回的错误码:
+//  INTERNALERROR_MODULEERROR = "InternalError.ModuleError"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
+//  INVALIDPARAMETERVALUE_MALFORMED = "InvalidParameterValue.Malformed"
+//  INVALIDPARAMETERVALUE_MEMBERAPPROVALAPPLICATIONIDMISMATCH = "InvalidParameterValue.MemberApprovalApplicationIdMismatch"
+//  INVALIDPARAMETERVALUE_MEMBERAPPROVALAPPLICATIONNOTAPPROVED = "InvalidParameterValue.MemberApprovalApplicationNotApproved"
+//  INVALIDPARAMETERVALUE_MEMBERAPPROVALAPPLICATIONREJECTED = "InvalidParameterValue.MemberApprovalApplicationRejected"
+//  INVALIDPARAMETERVALUE_MEMBERAPPROVALAPPLICATIONSTARTED = "InvalidParameterValue.MemberApprovalApplicationStarted"
+//  INVALIDPARAMETERVALUE_RANGE = "InvalidParameterValue.Range"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION_LOCKEDRESOURCES = "UnsupportedOperation.LockedResources"
+//  UNSUPPORTEDOPERATION_SECURITYGROUPSERVICEMANAGED = "UnsupportedOperation.SecurityGroupServiceManaged"
+func (c *Client) DeleteSecurityGroups(request *DeleteSecurityGroupsRequest) (response *DeleteSecurityGroupsResponse, err error) {
+    return c.DeleteSecurityGroupsWithContext(context.Background(), request)
+}
+
+// DeleteSecurityGroups
+// 批量删除安全组
+//
+// 可能返回的错误码:
+//  INTERNALERROR_MODULEERROR = "InternalError.ModuleError"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
+//  INVALIDPARAMETERVALUE_MALFORMED = "InvalidParameterValue.Malformed"
+//  INVALIDPARAMETERVALUE_MEMBERAPPROVALAPPLICATIONIDMISMATCH = "InvalidParameterValue.MemberApprovalApplicationIdMismatch"
+//  INVALIDPARAMETERVALUE_MEMBERAPPROVALAPPLICATIONNOTAPPROVED = "InvalidParameterValue.MemberApprovalApplicationNotApproved"
+//  INVALIDPARAMETERVALUE_MEMBERAPPROVALAPPLICATIONREJECTED = "InvalidParameterValue.MemberApprovalApplicationRejected"
+//  INVALIDPARAMETERVALUE_MEMBERAPPROVALAPPLICATIONSTARTED = "InvalidParameterValue.MemberApprovalApplicationStarted"
+//  INVALIDPARAMETERVALUE_RANGE = "InvalidParameterValue.Range"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION_LOCKEDRESOURCES = "UnsupportedOperation.LockedResources"
+//  UNSUPPORTEDOPERATION_SECURITYGROUPSERVICEMANAGED = "UnsupportedOperation.SecurityGroupServiceManaged"
+func (c *Client) DeleteSecurityGroupsWithContext(ctx context.Context, request *DeleteSecurityGroupsRequest) (response *DeleteSecurityGroupsResponse, err error) {
+    if request == nil {
+        request = NewDeleteSecurityGroupsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "vpc", APIVersion, "DeleteSecurityGroups")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteSecurityGroups require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteSecurityGroupsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteServiceTemplateRequest() (request *DeleteServiceTemplateRequest) {
     request = &DeleteServiceTemplateRequest{
         BaseRequest: &tchttp.BaseRequest{},

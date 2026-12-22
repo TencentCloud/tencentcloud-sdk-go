@@ -17300,6 +17300,10 @@ type StaffInfo struct {
 	// 值班人员id组
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	StaffIDs []*string `json:"StaffIDs,omitnil,omitempty" name:"StaffIDs"`
+
+	// 班次持续天数，仅 RotationType 为 custom 时生效，取值 1-365
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ShiftDays *int64 `json:"ShiftDays,omitnil,omitempty" name:"ShiftDays"`
 }
 
 // Predefined struct for user

@@ -2268,9 +2268,6 @@ type CreateScheduledTaskRequestParams struct {
 	// <p>任务名称，最大 256 字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>任务提示词</p>
-	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
-
 	// <p>六段 cron 表达式</p>
 	Schedule *string `json:"Schedule,omitnil,omitempty" name:"Schedule"`
 
@@ -2280,7 +2277,10 @@ type CreateScheduledTaskRequestParams struct {
 	// <p>调度类型：1=每天，2=间隔，3=单次</p>
 	ScheduleType *int64 `json:"ScheduleType,omitnil,omitempty" name:"ScheduleType"`
 
-	// <p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>
+	// <p>任务提示词（与 Prompts 二选一——结构化块模式下可不传本字段）</p><p>任务提示词</p>
+	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
+
+	// <p>分析空间 ID（可选，含数据分析任务；通过 listAnalysisSpaces 接口获取）。不传时，执行前由后端默认创建隐藏智能体；传了则必须是当前工作空间下存在的分析空间</p>
 	AnalysisSpaceId *string `json:"AnalysisSpaceId,omitnil,omitempty" name:"AnalysisSpaceId"`
 
 	// <p>技能 ID 列表（通过listCustomSkills接口获取）</p>
@@ -2300,6 +2300,21 @@ type CreateScheduledTaskRequestParams struct {
 
 	// <p>本次新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；创建时一次性写入任务沙箱 /root/uploads/{FileId}/{Name}，不落库。</p>
 	Files []*ScheduledTaskFile `json:"Files,omitnil,omitempty" name:"Files"`
+
+	// <p>标准时区，如 <code>Asia/Shanghai</code></p>
+	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
+
+	// <p>是否开启失败告警</p>
+	AlarmEnabled *bool `json:"AlarmEnabled,omitnil,omitempty" name:"AlarmEnabled"`
+
+	// <p>告警渠道</p><p>参数格式：<code>AlarmEnabled=true</code> 时必填且必须是合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+	AlarmChannels *string `json:"AlarmChannels,omitnil,omitempty" name:"AlarmChannels"`
+
+	// <p>结构化提示词块（与 ChatDataClaw prompt[] 对齐；与 Prompt 互斥，同传报错；文件类块的临时 URL 不可持久化，按 Name 与 Files 匹配转稳定引用）</p>
+	Prompts []*ScheduledTaskPromptBlock `json:"Prompts,omitnil,omitempty" name:"Prompts"`
+
+	// <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>
+	Tags *string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type CreateScheduledTaskRequest struct {
@@ -2311,9 +2326,6 @@ type CreateScheduledTaskRequest struct {
 	// <p>任务名称，最大 256 字符</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>任务提示词</p>
-	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
-
 	// <p>六段 cron 表达式</p>
 	Schedule *string `json:"Schedule,omitnil,omitempty" name:"Schedule"`
 
@@ -2323,7 +2335,10 @@ type CreateScheduledTaskRequest struct {
 	// <p>调度类型：1=每天，2=间隔，3=单次</p>
 	ScheduleType *int64 `json:"ScheduleType,omitnil,omitempty" name:"ScheduleType"`
 
-	// <p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>
+	// <p>任务提示词（与 Prompts 二选一——结构化块模式下可不传本字段）</p><p>任务提示词</p>
+	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
+
+	// <p>分析空间 ID（可选，含数据分析任务；通过 listAnalysisSpaces 接口获取）。不传时，执行前由后端默认创建隐藏智能体；传了则必须是当前工作空间下存在的分析空间</p>
 	AnalysisSpaceId *string `json:"AnalysisSpaceId,omitnil,omitempty" name:"AnalysisSpaceId"`
 
 	// <p>技能 ID 列表（通过listCustomSkills接口获取）</p>
@@ -2343,6 +2358,21 @@ type CreateScheduledTaskRequest struct {
 
 	// <p>本次新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；创建时一次性写入任务沙箱 /root/uploads/{FileId}/{Name}，不落库。</p>
 	Files []*ScheduledTaskFile `json:"Files,omitnil,omitempty" name:"Files"`
+
+	// <p>标准时区，如 <code>Asia/Shanghai</code></p>
+	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
+
+	// <p>是否开启失败告警</p>
+	AlarmEnabled *bool `json:"AlarmEnabled,omitnil,omitempty" name:"AlarmEnabled"`
+
+	// <p>告警渠道</p><p>参数格式：<code>AlarmEnabled=true</code> 时必填且必须是合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+	AlarmChannels *string `json:"AlarmChannels,omitnil,omitempty" name:"AlarmChannels"`
+
+	// <p>结构化提示词块（与 ChatDataClaw prompt[] 对齐；与 Prompt 互斥，同传报错；文件类块的临时 URL 不可持久化，按 Name 与 Files 匹配转稳定引用）</p>
+	Prompts []*ScheduledTaskPromptBlock `json:"Prompts,omitnil,omitempty" name:"Prompts"`
+
+	// <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>
+	Tags *string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 func (r *CreateScheduledTaskRequest) ToJsonString() string {
@@ -2359,10 +2389,10 @@ func (r *CreateScheduledTaskRequest) FromJsonString(s string) error {
 	}
 	delete(f, "WorkspaceId")
 	delete(f, "Name")
-	delete(f, "Prompt")
 	delete(f, "Schedule")
 	delete(f, "SessionType")
 	delete(f, "ScheduleType")
+	delete(f, "Prompt")
 	delete(f, "AnalysisSpaceId")
 	delete(f, "SkillIds")
 	delete(f, "ModelId")
@@ -2370,6 +2400,11 @@ func (r *CreateScheduledTaskRequest) FromJsonString(s string) error {
 	delete(f, "EndTime")
 	delete(f, "MCPIds")
 	delete(f, "Files")
+	delete(f, "Timezone")
+	delete(f, "AlarmEnabled")
+	delete(f, "AlarmChannels")
+	delete(f, "Prompts")
+	delete(f, "Tags")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateScheduledTaskRequest has unknown keys!", "")
 	}
@@ -9628,6 +9663,12 @@ type ListLocationsRsp struct {
 
 	// 存储位置 + 订阅平铺列表（与 Locations 同序同长，前端优先使用本字段）；订阅状态判断：FileEventSubscription 非空即已开启
 	Items []*ListLocationItem `json:"Items,omitnil,omitempty" name:"Items"`
+
+	// 当前页码，与请求 PageNumber 一致，从1开始；请求未设置时回填默认值1
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// 当前页大小，与请求 PageSize 一致；请求未设置时回填默认值10
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 }
 
 // Predefined struct for user
@@ -12502,37 +12543,37 @@ type ModelInfo struct {
 }
 
 type ModelVersionInfo struct {
-	// 版本号
+	// <p>版本号</p>
 	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
 
-	// 模型版本uri
+	// <p>模型版本uri</p>
 	Uri *string `json:"Uri,omitnil,omitempty" name:"Uri"`
 
-	// 描述信息
+	// <p>描述信息</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// 扩展参数
+	// <p>扩展参数</p>
 	Properties []*KVPair `json:"Properties,omitnil,omitempty" name:"Properties"`
 
-	// 别名
+	// <p>别名</p>
 	Aliases []*string `json:"Aliases,omitnil,omitempty" name:"Aliases"`
 
-	// 审计信息
+	// <p>审计信息</p>
 	Audit *Audit `json:"Audit,omitnil,omitempty" name:"Audit"`
 
-	// Catalog Name
+	// <p>数据目录名</p>
 	CatalogName *string `json:"CatalogName,omitnil,omitempty" name:"CatalogName"`
 
-	// Schema Name
+	// <p>Schema名</p>
 	SchemaName *string `json:"SchemaName,omitnil,omitempty" name:"SchemaName"`
 
-	// Model Name
+	// <p>模型名字</p>
 	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
-	// 标签列表
+	// <p>标签列表</p>
 	Tags []*AssetTagVote `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 资产全局唯一ID
+	// <p>资产全局唯一ID</p>
 	AssetGuid *string `json:"AssetGuid,omitnil,omitempty" name:"AssetGuid"`
 }
 
@@ -13886,6 +13927,21 @@ type ScheduledTaskDetail struct {
 
 	// <p>mcpId列表（逗号分隔）</p>
 	MCPIds *string `json:"MCPIds,omitnil,omitempty" name:"MCPIds"`
+
+	// <p>标准时区</p>
+	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
+
+	// <p>失败告警开关</p>
+	AlarmEnabled *bool `json:"AlarmEnabled,omitnil,omitempty" name:"AlarmEnabled"`
+
+	// <p>告警渠道</p><p>参数格式：合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+	AlarmChannels *string `json:"AlarmChannels,omitnil,omitempty" name:"AlarmChannels"`
+
+	// 结构化提示词块（块模式返回原始存储态：resource_link/image 块 Uri 为空、展示靠 Name/MimeType/MetaJson；外链块 Uri 为原值；string 模式不返回）
+	Prompts []*ScheduledTaskPromptBlock `json:"Prompts,omitnil,omitempty" name:"Prompts"`
+
+	// <p>任务标签，英文逗号分隔；无标签时为空。</p>
+	Tags *string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type ScheduledTaskFile struct {
@@ -13897,6 +13953,38 @@ type ScheduledTaskFile struct {
 
 	// <p>可下载的 COS 地址（允许携带签名），仅用于一次性写入沙箱</p>
 	CosUrl *string `json:"CosUrl,omitnil,omitempty" name:"CosUrl"`
+}
+
+type ScheduledTaskPromptBlock struct {
+	// 块类型：text / resource_link / image / resource（与对话 ChatDataClaw 一致；选表/选指标块暂不支持）
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// 文本内容（type=text 时必填非空）
+	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
+
+	// 资源 URI（resource_link 块必填；为临时签名 URL，后端按 Name 与 Files 匹配转存稳定引用、执行时现签；纯外链原样存储，失效风险由调用方自担）
+	Uri *string `json:"Uri,omitnil,omitempty" name:"Uri"`
+
+	// 资源名（原始文件名；resource_link/image 块与 Files.Name 匹配的关键键）
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// 展示标题（可空）
+	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
+
+	// MIME 类型
+	MimeType *string `json:"MimeType,omitnil,omitempty" name:"MimeType"`
+
+	// 前端 _meta 扁平结构的 JSON 字符串透传（含 base64 内嵌图片等；后端不解析、原样存储与回放）
+	MetaJson *string `json:"MetaJson,omitnil,omitempty" name:"MetaJson"`
+
+	// <p>选表块服务端字段：Catalog 来源（仅 uri=databuddy://table/... 有意义；仅供后端绑定分析空间，不透传 ACP）</p>
+	CatalogSource *string `json:"CatalogSource,omitnil,omitempty" name:"CatalogSource"`
+
+	// <p>选表块服务端字段：直连数据源连接 ID（与 CatalogSource 配套；仅供后端绑定分析空间，不透传 ACP）</p>
+	ConnectionId *string `json:"ConnectionId,omitnil,omitempty" name:"ConnectionId"`
+
+	// <p>选指标块服务端字段：指标模型 ID（非表 uri 的 resource_link 块；仅供后端写入分析空间，不透传 ACP）</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 }
 
 type ScheduledTimeConfig struct {
@@ -16516,6 +16604,21 @@ type UpdateScheduledTaskRequestParams struct {
 
 	// <p>本次编辑新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；只需传本次新增的文件，历史文件已在沙箱中无需重传。</p>
 	Files []*ScheduledTaskFile `json:"Files,omitnil,omitempty" name:"Files"`
+
+	// <p>标准时区</p>
+	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
+
+	// <p>失败告警开关</p>
+	AlarmEnabled *bool `json:"AlarmEnabled,omitnil,omitempty" name:"AlarmEnabled"`
+
+	// <p>告警渠道</p>
+	AlarmChannels *string `json:"AlarmChannels,omitnil,omitempty" name:"AlarmChannels"`
+
+	// <p>结构化提示词块（PATCH：非空数组=块模式全量替换并按块引用重算附件；空/未传=不更新；与 Prompt 互斥）</p>
+	Prompts []*ScheduledTaskPromptBlock `json:"Prompts,omitnil,omitempty" name:"Prompts"`
+
+	// <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>
+	AnalysisSpaceId *string `json:"AnalysisSpaceId,omitnil,omitempty" name:"AnalysisSpaceId"`
 }
 
 type UpdateScheduledTaskRequest struct {
@@ -16529,6 +16632,21 @@ type UpdateScheduledTaskRequest struct {
 
 	// <p>本次编辑新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；只需传本次新增的文件，历史文件已在沙箱中无需重传。</p>
 	Files []*ScheduledTaskFile `json:"Files,omitnil,omitempty" name:"Files"`
+
+	// <p>标准时区</p>
+	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
+
+	// <p>失败告警开关</p>
+	AlarmEnabled *bool `json:"AlarmEnabled,omitnil,omitempty" name:"AlarmEnabled"`
+
+	// <p>告警渠道</p>
+	AlarmChannels *string `json:"AlarmChannels,omitnil,omitempty" name:"AlarmChannels"`
+
+	// <p>结构化提示词块（PATCH：非空数组=块模式全量替换并按块引用重算附件；空/未传=不更新；与 Prompt 互斥）</p>
+	Prompts []*ScheduledTaskPromptBlock `json:"Prompts,omitnil,omitempty" name:"Prompts"`
+
+	// <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>
+	AnalysisSpaceId *string `json:"AnalysisSpaceId,omitnil,omitempty" name:"AnalysisSpaceId"`
 }
 
 func (r *UpdateScheduledTaskRequest) ToJsonString() string {
@@ -16546,6 +16664,11 @@ func (r *UpdateScheduledTaskRequest) FromJsonString(s string) error {
 	delete(f, "WorkspaceId")
 	delete(f, "ScheduledTaskId")
 	delete(f, "Files")
+	delete(f, "Timezone")
+	delete(f, "AlarmEnabled")
+	delete(f, "AlarmChannels")
+	delete(f, "Prompts")
+	delete(f, "AnalysisSpaceId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateScheduledTaskRequest has unknown keys!", "")
 	}

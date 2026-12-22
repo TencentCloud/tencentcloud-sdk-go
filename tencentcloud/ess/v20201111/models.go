@@ -102,7 +102,7 @@ type ApproverComponentLimitType struct {
 }
 
 type ApproverInfo struct {
-	// <p>在指定签署方时，可选择企业B端或个人C端等不同的参与者类型，可选类型如下: </p><p><strong>0</strong>：企业</p><p> <strong>1</strong>：个人</p><p> <strong>3</strong>：企业“授权签”注：<code>类型为3（企业“授权签”）时，此接口会默认完成该签署方的签署。“授权签”仅进行盖章操作，不能“授权签”名。</code>  <font color="red">后续会下掉此种类型，请迁移到8或9</font></p><p> <strong>7</strong>: 个人“授权签”，适用于个人“授权签”场景。注: <code>个人“授权签”场景为白名单功能，使用前请联系对接的客户经理沟通。</code> <font color="red">后续会下掉此种类型，请迁移到10</font></p><p><strong>8</strong>：本方企业 PIN 码授权，注：<code>使用前需先完成员工PIN码授权</code> </p><p><strong>9</strong>：他方企业 PIN 码授权，注：<code>使用前需先完成合作方企业PIN码授权</code></p><p> <strong>10</strong>: 个人 PIN 码授权，适用于个人“授权签”场景。注: <code>个人“授权签”场景为白名单功能，使用前请联系对接的客户经理沟通。</code></p>
+	// <p>在指定签署方时，可根据实际签署场景选择对应的参与者类型，包括企业 B 端和个人 C 端，支持以下类型：</p><ul><li><strong>0</strong>：企业手动签署（包括本方企业和他方企业）</li><li><strong>1</strong>：个人手动签署</li><li><strong>8</strong>：本方企业 PIN 码授权签署，使用前需先完成员工 PIN 码授权。</li><li><strong>9</strong>：他方企业 PIN 码授权签署，使用前需先完成合作方企业 PIN 码授权。</li><li><strong>10</strong>：个人 PIN 码授权签署，适用于个人「授权签」场景，该功能目前仅对白名单客户开放，使用前请联系对接的客户经理沟通。</li></ul><p>PIN 码授权签署可参考：<a href="https://qian.tencent.com/developers/company/autosign_guide">授权签（PIN 码）使用说明</a></p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/a85023dc366a1f611892ef3c25e2a849.png" alt="image"></p>
 	ApproverType *int64 `json:"ApproverType,omitnil,omitempty" name:"ApproverType"`
 
 	// <p>签署方经办人的姓名。<br>经办人的姓名将用于身份认证和电子签名，请确保填写的姓名为签署方的真实姓名，而非昵称等代名。</p>
@@ -505,73 +505,37 @@ type BatchOrganizationRegistrationTasksDetails struct {
 }
 
 type BillUsageDetail struct {
-	// 合同流程ID，为32位字符串。
-	// 可登录腾讯电子签控制台，在 "合同"->"合同中心" 中查看某个合同的FlowId(在页面中展示为合同ID)。
+	// <p>合同流程ID，为32位字符串。<br>可登录腾讯电子签控制台，在 &quot;合同&quot;-&gt;&quot;合同中心&quot; 中查看某个合同的FlowId(在页面中展示为合同ID)。</p>
 	FlowId *string `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
-	// 合同经办人名称
-	// 如果有多个经办人用分号隔开。
+	// <p>合同经办人名称<br>如果有多个经办人用分号隔开。</p>
 	OperatorName *string `json:"OperatorName,omitnil,omitempty" name:"OperatorName"`
 
-	// 发起方组织机构名称
+	// <p>发起方组织机构名称</p>
 	CreateOrganizationName *string `json:"CreateOrganizationName,omitnil,omitempty" name:"CreateOrganizationName"`
 
-	// 合同流程的名称。
+	// <p>合同流程的名称。</p>
 	FlowName *string `json:"FlowName,omitnil,omitempty" name:"FlowName"`
 
-	// 当前合同状态,如下是状态码对应的状态。
-	// <ul>
-	// <li>**0**: 还没有发起</li>
-	// <li>**1**: 等待签署</li>
-	// <li>**2**: 部分签署 </li>
-	// <li>**3**: 拒签</li>
-	// <li>**4**: 已签署 </li>
-	// <li>**5**: 已过期 </li>
-	// <li>**6**: 已撤销 </li>
-	// <li>**7**: 还没有预发起</li>
-	// <li>**8**: 等待填写</li>
-	// <li>**9**: 部分填写 </li>
-	// <li>**10**: 拒签</li>
-	// <li>**11**: 已解除</li>
-	// </ul>
+	// <p>当前合同状态,如下是状态码对应的状态。</p><ul><li>**0**: 还没有发起</li><li>**1**: 等待签署</li><li>**2**: 部分签署 </li><li>**3**: 拒签</li><li>**4**: 已签署 </li><li>**5**: 已过期 </li><li>**6**: 已撤销 </li><li>**7**: 还没有预发起</li><li>**8**: 等待填写</li><li>**9**: 部分填写 </li><li>**10**: 拒签</li><li>**11**: 已解除</li></ul>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 查询的套餐类型
-	// 对应关系如下:
-	// <ul>
-	// <li>**CloudEnterprise**: 企业版合同</li>
-	// <li>**SingleSignature**: 单方签章</li>
-	// <li>**CloudProve**: 签署报告</li>
-	// <li>**CloudOnlineSign**: 腾讯会议在线签约</li>
-	// <li>**ChannelWeCard**: 微工卡</li>
-	// <li>**SignFlow**: 合同套餐</li>
-	// <li>**SignFace**: 签署意愿（人脸识别）</li>
-	// <li>**SignPassword**: 签署意愿（密码）</li>
-	// <li>**SignSMS**: 签署意愿（短信）</li>
-	// <li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li>
-	// <li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li>
-	// <li>**OrgEssAuth**: 签署企业实名</li>
-	// <li>**FlowNotify**: 短信通知</li>
-	// <li>**AuthService**: 企业工商信息查询</li>
-	// </ul>
+	// <p>查询的套餐类型<br>对应关系如下:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>
 	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
 
-	// 合同使用量
-	// 注: `如果消耗类型是撤销返还，此值为负值代表返还的合同数量`
+	// <p>合同使用量<br>注: <code>如果消耗类型是撤销返还，此值为负值代表返还的合同数量</code></p>
 	UseCount *int64 `json:"UseCount,omitnil,omitempty" name:"UseCount"`
 
-	// 消耗的时间戳，格式为Unix标准时间戳（秒）。
+	// <p>消耗的时间戳，格式为Unix标准时间戳（秒）。</p>
 	CostTime *int64 `json:"CostTime,omitnil,omitempty" name:"CostTime"`
 
-	// 消耗的套餐名称
+	// <p>消耗的套餐名称</p>
 	QuotaName *string `json:"QuotaName,omitnil,omitempty" name:"QuotaName"`
 
-	// 消耗类型
-	// **1**.扣费
-	// **2**.撤销返还
+	// <p>消耗类型<br><strong>1</strong>.扣费<br><strong>2</strong>.撤销返还</p>
 	CostType *int64 `json:"CostType,omitnil,omitempty" name:"CostType"`
 
-	// 备注
+	// <p>备注</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 }
 
@@ -2356,6 +2320,9 @@ type CreateBatchQuickSignUrlRequestParams struct {
 
 	// <p>链接的有效时间，单位为秒。取值范围为 30分钟（1800）-90天（7776000）。如果不传，默认有效期为30分钟。 </p><p>注意： </p><ol><li><code>出于安全性考虑，若有效期大于30分钟，同设备24小时内点击链接查看合同需要进行手机验证码校验。此校验将会扣除短信份额，不建议通过设置此值来缓存签署链接，建议在用户需要签署的时候临时生成链接。</code></li><li><code>动态签署方链接暂不支持修改过期时间。</code></li></ol>
 	ExpiredOn *int64 `json:"ExpiredOn,omitnil,omitempty" name:"ExpiredOn"`
+
+	// <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p>
+	JumpToDetail *bool `json:"JumpToDetail,omitnil,omitempty" name:"JumpToDetail"`
 }
 
 type CreateBatchQuickSignUrlRequest struct {
@@ -2411,6 +2378,9 @@ type CreateBatchQuickSignUrlRequest struct {
 
 	// <p>链接的有效时间，单位为秒。取值范围为 30分钟（1800）-90天（7776000）。如果不传，默认有效期为30分钟。 </p><p>注意： </p><ol><li><code>出于安全性考虑，若有效期大于30分钟，同设备24小时内点击链接查看合同需要进行手机验证码校验。此校验将会扣除短信份额，不建议通过设置此值来缓存签署链接，建议在用户需要签署的时候临时生成链接。</code></li><li><code>动态签署方链接暂不支持修改过期时间。</code></li></ol>
 	ExpiredOn *int64 `json:"ExpiredOn,omitnil,omitempty" name:"ExpiredOn"`
+
+	// <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p>
+	JumpToDetail *bool `json:"JumpToDetail,omitnil,omitempty" name:"JumpToDetail"`
 }
 
 func (r *CreateBatchQuickSignUrlRequest) ToJsonString() string {
@@ -2442,6 +2412,7 @@ func (r *CreateBatchQuickSignUrlRequest) FromJsonString(s string) error {
 	delete(f, "PresetApproverInfo")
 	delete(f, "CanSkipReadFlow")
 	delete(f, "ExpiredOn")
+	delete(f, "JumpToDetail")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateBatchQuickSignUrlRequest has unknown keys!", "")
 	}
@@ -3630,7 +3601,7 @@ type CreateEmbedWebUrlRequestParams struct {
 	// <p>执行本接口操作的员工信息。<br><br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
 	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
 
-	// <p>WEB嵌入资源类型，支持以下类型</p><p>枚举值：</p><ul><li><p>CREATE_SEAL： 生成创建印章的嵌入页面</p></li><li><p>CREATE_TEMPLATE： 生成创建模板的嵌入页面</p></li><li><p>MODIFY_TEMPLATE： 生成编辑模板的嵌入页面</p></li><li><p>CREATE_CONTRACT_DRAFT_COOPEDIT： 生成创建起草合同的嵌入页面</p></li><li><p>PREVIEW_TEMPLATE： 生成预览模板的嵌入页面</p></li><li><p>PREVIEW_SEAL_LIST： 生成预览印章列表的嵌入页面</p></li><li><p>PREVIEW_SEAL_DETAIL： 生成预览印章详情的嵌入页面</p></li><li><p>EXTEND_SERVICE： 生成高级签署能力的嵌入页面</p></li><li><p>PREVIEW_FLOW： 生成预览合同的嵌入页面（支持移动端）</p></li><li><p>PREVIEW_FLOW_DETAIL： 生成查看合同详情的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_TEMPLATE： 生成应用模板库管理的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_COMPONENT： 生成应用模板控件管理的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_TEMPLATE_PUBLISH： 生成应用模板发布/设置的嵌入页面（仅支持PC端）</p><p>注意： 不同的嵌入类型，操作人需要的权限项不同（权限配置可参考<a href="https://qian.tencent.com/document/61355">权限配置</a>）。 </p><table border="1"><thead>  <tr>    <th>EmbedType</th>    <th>权限</th>  </tr></thead><tbody>  <tr><td>CREATE_SEAL</td><td>印章管理-添加印章</td></tr>  <tr><td>CREATE_TEMPLATE</td><td>模板管理-创建模板</td></tr>  <tr><td>MODIFY_TEMPLATE</td><td>模板管理-编辑模板</td></tr>  <tr><td>CREATE_CONTRACT_DRAFT_COOPEDIT</td><td>合同管理-起草合同</td></tr>  <tr>    <td>PREVIEW_TEMPLATE</td>    <td>拥有下面三种权限的一种就行<br>模板管理-查询模板（本企业全部模板）<br>模板管理-查询模板（本部门全部模板）<br>模板管理-查询模板（本人创建模板）</td>  </tr>  <tr><td>PREVIEW_SEAL_LIST</td><td>印章管理</td></tr>  <tr><td>PREVIEW_SEAL_DETAIL</td><td>印章管理</td></tr>  <tr><td>EXTEND_SERVICE</td><td>无要求</td></tr>  <tr><td>PREVIEW_FLOW</td><td>是否是当前合同的参与方，或者发起方企业的法人、超管、合同管理员</td></tr>  <tr><td>PREVIEW_FLOW_DETAIL</td><td>是否是当前合同的参与方，或者发起方企业的法人、超管、合同管理员</td></tr>  <tr><td>CHANNEL_TEMPLATE</td><td>开发者中心-应用模板库管理</td></tr>  <tr><td>CHANNEL_COMPONENT</td><td>开发者中心-应用模板控件管理</td></tr>  <tr><td>CHANNEL_TEMPLATE_PUBLISH</td><td>开发者中心-应用模板控件管理</td></tr></tbody></table></li></ul>
+	// <p>WEB嵌入资源类型，支持以下类型</p><p>枚举值：</p><ul><li><p>CREATE_SEAL： 生成创建印章的嵌入页面</p></li><li><p>CREATE_TEMPLATE： 生成创建模板的嵌入页面</p></li><li><p>MODIFY_TEMPLATE： 生成编辑模板的嵌入页面</p></li><li><p>CREATE_CONTRACT_DRAFT_COOPEDIT： 生成创建起草合同的嵌入页面</p></li><li><p>PREVIEW_TEMPLATE： 生成预览模板的嵌入页面</p></li><li><p>PREVIEW_SEAL_LIST： 生成预览印章列表的嵌入页面</p></li><li><p>PREVIEW_SEAL_DETAIL： 生成预览印章详情的嵌入页面</p></li><li><p>EXTEND_SERVICE： 生成高级签署能力的嵌入页面</p></li><li><p>PREVIEW_FLOW： 生成预览合同的嵌入页面（支持移动端）</p></li><li><p>PREVIEW_FLOW_DETAIL： 生成查看合同详情的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_TEMPLATE： 生成应用模板库管理的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_COMPONENT： 生成应用模板控件管理的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_TEMPLATE_PUBLISH： 生成应用模板发布/设置的嵌入页面（仅支持PC端）</p><p>注意： 不同的嵌入类型，操作人需要的权限项不同（权限配置可参考<a href="https://qian.tencent.com/document/61355">权限配置</a>）。 </p><table border="1"><thead>  <tr>    <th>EmbedType</th>    <th>权限</th>  </tr></thead><tbody>  <tr><td>CREATE_SEAL</td><td>印章管理-添加印章</td></tr>  <tr><td>CREATE_TEMPLATE</td><td>模板管理-创建模板</td></tr>  <tr><td>MODIFY_TEMPLATE</td><td>模板管理-编辑模板</td></tr>  <tr><td>CREATE_CONTRACT_DRAFT_COOPEDIT</td><td>合同管理-起草合同</td></tr>  <tr>    <td>PREVIEW_TEMPLATE</td>    <td>拥有下面三种权限的一种就行<br>模板管理-查询模板（本企业全部模板）<br>模板管理-查询模板（本部门全部模板）<br>模板管理-查询模板（本人创建模板）</td>  </tr>  <tr><td>PREVIEW_SEAL_LIST</td><td>印章管理</td></tr>  <tr><td>PREVIEW_SEAL_DETAIL</td><td>印章管理</td></tr>  <tr><td>EXTEND_SERVICE</td><td>无要求</td></tr>  <tr><td>PREVIEW_FLOW</td><td>是否是当前合同的参与方，或者发起方企业的法人、超管、合同管理员</td></tr>  <tr><td>PREVIEW_FLOW_DETAIL</td><td>是否是当前合同的参与方，或者发起方企业的法人、超管、合同管理员</td></tr>  <tr><td>CHANNEL_TEMPLATE</td><td>开发者中心-应用模板库管理</td></tr>  <tr><td>CHANNEL_COMPONENT</td><td>开发者中心-应用模板控件管理</td></tr>  <tr><td>CHANNEL_TEMPLATE_PUBLISH</td><td>开发者中心-应用模板库管理</td></tr></tbody></table></li></ul>
 	EmbedType *string `json:"EmbedType,omitnil,omitempty" name:"EmbedType"`
 
 	// <p>WEB嵌入的业务资源ID</p><p>当EmbedType取值</p><ul><li>为PREVIEW_SEAL_DETAIL，必填，取值为印章id。</li><li>为CREATE_TEMPLATE，非必填，取值为资源id。*资源Id获取可使用接口[上传文件](https://qian.tencent.com/developers/companyApis/templatesAndFiles/UploadFiles)*</li><li>为MODIFY_TEMPLATE，PREVIEW_TEMPLATE，必填，取值为模板id。</li><li>为CREATE_CONTRACT_DRAFT_COOPEDIT，非必填，取值为资源 id。*资源Id获取可使用接口[上传文件](https://qian.tencent.com/developers/companyApis/templatesAndFiles/UploadFiles)*</li><li>为PREVIEW_FLOW，PREVIEW_FLOW_DETAIL，必填，取值为合同id。</li></ul><p>注意：</p><ol><li>CREATE_TEMPLATE中的BusinessId仅支持PDF文件类型， 如果您的文件不是PDF， 请使用接口<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/CreateFileConvertTask">创建文件转换任务</a> 和<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/DescribeFileConvertTask">查询转换任务状态</a> 来进行转换成PDF资源。</li><li>CREATE_CONTRACT_DRAFT_COOPEDIT中的BusinessId仅支持DOC 和 DOCX 的文件，并且大小不能超过 10M。</li></ol>
@@ -3658,7 +3629,7 @@ type CreateEmbedWebUrlRequest struct {
 	// <p>执行本接口操作的员工信息。<br><br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
 	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
 
-	// <p>WEB嵌入资源类型，支持以下类型</p><p>枚举值：</p><ul><li><p>CREATE_SEAL： 生成创建印章的嵌入页面</p></li><li><p>CREATE_TEMPLATE： 生成创建模板的嵌入页面</p></li><li><p>MODIFY_TEMPLATE： 生成编辑模板的嵌入页面</p></li><li><p>CREATE_CONTRACT_DRAFT_COOPEDIT： 生成创建起草合同的嵌入页面</p></li><li><p>PREVIEW_TEMPLATE： 生成预览模板的嵌入页面</p></li><li><p>PREVIEW_SEAL_LIST： 生成预览印章列表的嵌入页面</p></li><li><p>PREVIEW_SEAL_DETAIL： 生成预览印章详情的嵌入页面</p></li><li><p>EXTEND_SERVICE： 生成高级签署能力的嵌入页面</p></li><li><p>PREVIEW_FLOW： 生成预览合同的嵌入页面（支持移动端）</p></li><li><p>PREVIEW_FLOW_DETAIL： 生成查看合同详情的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_TEMPLATE： 生成应用模板库管理的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_COMPONENT： 生成应用模板控件管理的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_TEMPLATE_PUBLISH： 生成应用模板发布/设置的嵌入页面（仅支持PC端）</p><p>注意： 不同的嵌入类型，操作人需要的权限项不同（权限配置可参考<a href="https://qian.tencent.com/document/61355">权限配置</a>）。 </p><table border="1"><thead>  <tr>    <th>EmbedType</th>    <th>权限</th>  </tr></thead><tbody>  <tr><td>CREATE_SEAL</td><td>印章管理-添加印章</td></tr>  <tr><td>CREATE_TEMPLATE</td><td>模板管理-创建模板</td></tr>  <tr><td>MODIFY_TEMPLATE</td><td>模板管理-编辑模板</td></tr>  <tr><td>CREATE_CONTRACT_DRAFT_COOPEDIT</td><td>合同管理-起草合同</td></tr>  <tr>    <td>PREVIEW_TEMPLATE</td>    <td>拥有下面三种权限的一种就行<br>模板管理-查询模板（本企业全部模板）<br>模板管理-查询模板（本部门全部模板）<br>模板管理-查询模板（本人创建模板）</td>  </tr>  <tr><td>PREVIEW_SEAL_LIST</td><td>印章管理</td></tr>  <tr><td>PREVIEW_SEAL_DETAIL</td><td>印章管理</td></tr>  <tr><td>EXTEND_SERVICE</td><td>无要求</td></tr>  <tr><td>PREVIEW_FLOW</td><td>是否是当前合同的参与方，或者发起方企业的法人、超管、合同管理员</td></tr>  <tr><td>PREVIEW_FLOW_DETAIL</td><td>是否是当前合同的参与方，或者发起方企业的法人、超管、合同管理员</td></tr>  <tr><td>CHANNEL_TEMPLATE</td><td>开发者中心-应用模板库管理</td></tr>  <tr><td>CHANNEL_COMPONENT</td><td>开发者中心-应用模板控件管理</td></tr>  <tr><td>CHANNEL_TEMPLATE_PUBLISH</td><td>开发者中心-应用模板控件管理</td></tr></tbody></table></li></ul>
+	// <p>WEB嵌入资源类型，支持以下类型</p><p>枚举值：</p><ul><li><p>CREATE_SEAL： 生成创建印章的嵌入页面</p></li><li><p>CREATE_TEMPLATE： 生成创建模板的嵌入页面</p></li><li><p>MODIFY_TEMPLATE： 生成编辑模板的嵌入页面</p></li><li><p>CREATE_CONTRACT_DRAFT_COOPEDIT： 生成创建起草合同的嵌入页面</p></li><li><p>PREVIEW_TEMPLATE： 生成预览模板的嵌入页面</p></li><li><p>PREVIEW_SEAL_LIST： 生成预览印章列表的嵌入页面</p></li><li><p>PREVIEW_SEAL_DETAIL： 生成预览印章详情的嵌入页面</p></li><li><p>EXTEND_SERVICE： 生成高级签署能力的嵌入页面</p></li><li><p>PREVIEW_FLOW： 生成预览合同的嵌入页面（支持移动端）</p></li><li><p>PREVIEW_FLOW_DETAIL： 生成查看合同详情的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_TEMPLATE： 生成应用模板库管理的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_COMPONENT： 生成应用模板控件管理的嵌入页面（仅支持PC端）</p></li><li><p>CHANNEL_TEMPLATE_PUBLISH： 生成应用模板发布/设置的嵌入页面（仅支持PC端）</p><p>注意： 不同的嵌入类型，操作人需要的权限项不同（权限配置可参考<a href="https://qian.tencent.com/document/61355">权限配置</a>）。 </p><table border="1"><thead>  <tr>    <th>EmbedType</th>    <th>权限</th>  </tr></thead><tbody>  <tr><td>CREATE_SEAL</td><td>印章管理-添加印章</td></tr>  <tr><td>CREATE_TEMPLATE</td><td>模板管理-创建模板</td></tr>  <tr><td>MODIFY_TEMPLATE</td><td>模板管理-编辑模板</td></tr>  <tr><td>CREATE_CONTRACT_DRAFT_COOPEDIT</td><td>合同管理-起草合同</td></tr>  <tr>    <td>PREVIEW_TEMPLATE</td>    <td>拥有下面三种权限的一种就行<br>模板管理-查询模板（本企业全部模板）<br>模板管理-查询模板（本部门全部模板）<br>模板管理-查询模板（本人创建模板）</td>  </tr>  <tr><td>PREVIEW_SEAL_LIST</td><td>印章管理</td></tr>  <tr><td>PREVIEW_SEAL_DETAIL</td><td>印章管理</td></tr>  <tr><td>EXTEND_SERVICE</td><td>无要求</td></tr>  <tr><td>PREVIEW_FLOW</td><td>是否是当前合同的参与方，或者发起方企业的法人、超管、合同管理员</td></tr>  <tr><td>PREVIEW_FLOW_DETAIL</td><td>是否是当前合同的参与方，或者发起方企业的法人、超管、合同管理员</td></tr>  <tr><td>CHANNEL_TEMPLATE</td><td>开发者中心-应用模板库管理</td></tr>  <tr><td>CHANNEL_COMPONENT</td><td>开发者中心-应用模板控件管理</td></tr>  <tr><td>CHANNEL_TEMPLATE_PUBLISH</td><td>开发者中心-应用模板库管理</td></tr></tbody></table></li></ul>
 	EmbedType *string `json:"EmbedType,omitnil,omitempty" name:"EmbedType"`
 
 	// <p>WEB嵌入的业务资源ID</p><p>当EmbedType取值</p><ul><li>为PREVIEW_SEAL_DETAIL，必填，取值为印章id。</li><li>为CREATE_TEMPLATE，非必填，取值为资源id。*资源Id获取可使用接口[上传文件](https://qian.tencent.com/developers/companyApis/templatesAndFiles/UploadFiles)*</li><li>为MODIFY_TEMPLATE，PREVIEW_TEMPLATE，必填，取值为模板id。</li><li>为CREATE_CONTRACT_DRAFT_COOPEDIT，非必填，取值为资源 id。*资源Id获取可使用接口[上传文件](https://qian.tencent.com/developers/companyApis/templatesAndFiles/UploadFiles)*</li><li>为PREVIEW_FLOW，PREVIEW_FLOW_DETAIL，必填，取值为合同id。</li></ul><p>注意：</p><ol><li>CREATE_TEMPLATE中的BusinessId仅支持PDF文件类型， 如果您的文件不是PDF， 请使用接口<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/CreateFileConvertTask">创建文件转换任务</a> 和<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/DescribeFileConvertTask">查询转换任务状态</a> 来进行转换成PDF资源。</li><li>CREATE_CONTRACT_DRAFT_COOPEDIT中的BusinessId仅支持DOC 和 DOCX 的文件，并且大小不能超过 10M。</li></ol>
@@ -3708,7 +3679,7 @@ func (r *CreateEmbedWebUrlRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateEmbedWebUrlResponseParams struct {
-	// <p>嵌入的web链接，有效期：5分钟<br>链接仅能使用一次<br>建议：每次都用接口生成链接，保证链接的有效性<br><br>EmbedType=PREVIEW_CC_FLOW，该url为h5链接</p>
+	// <p>嵌入的web链接，有效期：24小时<br>链接仅能使用一次<br>建议：每次都用接口生成链接，保证链接的有效性<br><br>EmbedType=PREVIEW_CC_FLOW，该url为h5链接<br><br>EmbedType=CREATE_CONTRACT_DRAFT_COOPEDIT，该url有效期：5分钟</p>
 	WebUrl *string `json:"WebUrl,omitnil,omitempty" name:"WebUrl"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -7160,6 +7131,9 @@ type CreateOrganizationAuthUrlRequestParams struct {
 
 	// <p>对方打开链接认证时，公司营业执照是否要与接口传递上来的保持一致。</p><ul><li><b>false（默认值）</b>：关闭状态，实际认证时允许与接口传递的信息存在不一致，用户可以进行修改</li><li><b>true</b>：启用状态，实际认证时回填的信息就是用户传递的值，并且不能修改</li></ul><p></p><p>p.s. 仅在公司营业执照（BusinessLicense）不为空时有效</p>如下图<img src="https://qcloudimg.tencent-cloud.cn/raw/7159637d5a8ac3d92b35813b1fc9660a.png" alt="示例">
 	BizLicenseSame *bool `json:"BizLicenseSame,omitnil,omitempty" name:"BizLicenseSame"`
+
+	// <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+	AdminVerifyTypes []*uint64 `json:"AdminVerifyTypes,omitnil,omitempty" name:"AdminVerifyTypes"`
 }
 
 type CreateOrganizationAuthUrlRequest struct {
@@ -7257,6 +7231,9 @@ type CreateOrganizationAuthUrlRequest struct {
 
 	// <p>对方打开链接认证时，公司营业执照是否要与接口传递上来的保持一致。</p><ul><li><b>false（默认值）</b>：关闭状态，实际认证时允许与接口传递的信息存在不一致，用户可以进行修改</li><li><b>true</b>：启用状态，实际认证时回填的信息就是用户传递的值，并且不能修改</li></ul><p></p><p>p.s. 仅在公司营业执照（BusinessLicense）不为空时有效</p>如下图<img src="https://qcloudimg.tencent-cloud.cn/raw/7159637d5a8ac3d92b35813b1fc9660a.png" alt="示例">
 	BizLicenseSame *bool `json:"BizLicenseSame,omitnil,omitempty" name:"BizLicenseSame"`
+
+	// <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+	AdminVerifyTypes []*uint64 `json:"AdminVerifyTypes,omitnil,omitempty" name:"AdminVerifyTypes"`
 }
 
 func (r *CreateOrganizationAuthUrlRequest) ToJsonString() string {
@@ -7302,6 +7279,7 @@ func (r *CreateOrganizationAuthUrlRequest) FromJsonString(s string) error {
 	delete(f, "HideBizLicense")
 	delete(f, "AddressSame")
 	delete(f, "BizLicenseSame")
+	delete(f, "AdminVerifyTypes")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateOrganizationAuthUrlRequest has unknown keys!", "")
 	}
@@ -9907,6 +9885,9 @@ type CreateUserVerifyUrlRequestParams struct {
 
 	// <p>在用户完成实名认证后，其自定义数据将通过<a href="https://qian.tencent.com/developers/company/callback_types_staffs/#%E5%8D%81%E4%BA%8C-%E4%BC%81%E4%B8%9A%E5%BC%95%E5%AF%BC%E4%B8%AA%E4%BA%BA%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E5%90%8E%E5%9B%9E%E8%B0%83">企业引导个人实名认证后回调</a>返回，以便用户确认其个人数据信息。请注意，自定义数据的字符长度上限为1000，且必须采用base64编码格式。</p>
 	UserData *string `json:"UserData,omitnil,omitempty" name:"UserData"`
+
+	// <p>用户的实名认证方式，支持多选。<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式<br><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+	UserVerifyTypes []*uint64 `json:"UserVerifyTypes,omitnil,omitempty" name:"UserVerifyTypes"`
 }
 
 type CreateUserVerifyUrlRequest struct {
@@ -9938,6 +9919,9 @@ type CreateUserVerifyUrlRequest struct {
 
 	// <p>在用户完成实名认证后，其自定义数据将通过<a href="https://qian.tencent.com/developers/company/callback_types_staffs/#%E5%8D%81%E4%BA%8C-%E4%BC%81%E4%B8%9A%E5%BC%95%E5%AF%BC%E4%B8%AA%E4%BA%BA%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E5%90%8E%E5%9B%9E%E8%B0%83">企业引导个人实名认证后回调</a>返回，以便用户确认其个人数据信息。请注意，自定义数据的字符长度上限为1000，且必须采用base64编码格式。</p>
 	UserData *string `json:"UserData,omitnil,omitempty" name:"UserData"`
+
+	// <p>用户的实名认证方式，支持多选。<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式<br><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+	UserVerifyTypes []*uint64 `json:"UserVerifyTypes,omitnil,omitempty" name:"UserVerifyTypes"`
 }
 
 func (r *CreateUserVerifyUrlRequest) ToJsonString() string {
@@ -9961,6 +9945,7 @@ func (r *CreateUserVerifyUrlRequest) FromJsonString(s string) error {
 	delete(f, "Endpoint")
 	delete(f, "AutoJumpBack")
 	delete(f, "UserData")
+	delete(f, "UserVerifyTypes")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateUserVerifyUrlRequest has unknown keys!", "")
 	}
@@ -10931,13 +10916,13 @@ type DescribeBillUsageDetailRequestParams struct {
 	// <p>查询结束时间字符串，格式为yyyyMMdd，时间跨度不能大于31天。<font color="red">注意：从 2026年10月10日起，开始日期和结束日期必须在同一个自然月内，不支持跨月查询。</font></p><ul><li><p>正确示例：StartTime=20260901，EndTime=20260930。开始和结束日期都在 2026年9月，可以查询。</p></li><li><p>错误示例：StartTime=20260815，EndTime=20260915。开始日期在8月，结束日期在9月，属于跨月查询，不支持。</p></li></ul><p>注意：数据存在延迟，最晚只能查询到截止到昨天的数据！</p><p>参数格式：yyyyMMdd</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>指定分页返回第几页的数据，如果不传默认返回第一页，页码从 0 开始，即首页为 0</p>
+	// <p>OFFSET 用于指定查询结果的偏移量，如果不传默认偏移为0。<br>分页参数, 需要limit, offset 配合使用<br>例如:<br>您希望得到第三页的数据, 且每页限制最多10条<br>你可以使用 LIMIT 10 OFFSET 20</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
 	// <p>指定分页每页返回的数据条数，如果不传默认为 100，单页最大支持 100。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignPassword**: 签署意愿（密码）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthOperator**: 签署人实名（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**FlowNotify**: 短信通知</li><li>**AuthService**: 企业工商信息查询</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**:单据处方自动签</li></ul>
+	// <p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>
 	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
 
 	// <p>代理企业和员工的信息。<br>在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。</p>
@@ -10953,13 +10938,13 @@ type DescribeBillUsageDetailRequest struct {
 	// <p>查询结束时间字符串，格式为yyyyMMdd，时间跨度不能大于31天。<font color="red">注意：从 2026年10月10日起，开始日期和结束日期必须在同一个自然月内，不支持跨月查询。</font></p><ul><li><p>正确示例：StartTime=20260901，EndTime=20260930。开始和结束日期都在 2026年9月，可以查询。</p></li><li><p>错误示例：StartTime=20260815，EndTime=20260915。开始日期在8月，结束日期在9月，属于跨月查询，不支持。</p></li></ul><p>注意：数据存在延迟，最晚只能查询到截止到昨天的数据！</p><p>参数格式：yyyyMMdd</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>指定分页返回第几页的数据，如果不传默认返回第一页，页码从 0 开始，即首页为 0</p>
+	// <p>OFFSET 用于指定查询结果的偏移量，如果不传默认偏移为0。<br>分页参数, 需要limit, offset 配合使用<br>例如:<br>您希望得到第三页的数据, 且每页限制最多10条<br>你可以使用 LIMIT 10 OFFSET 20</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
 	// <p>指定分页每页返回的数据条数，如果不传默认为 100，单页最大支持 100。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignPassword**: 签署意愿（密码）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthOperator**: 签署人实名（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**FlowNotify**: 短信通知</li><li>**AuthService**: 企业工商信息查询</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**:单据处方自动签</li></ul>
+	// <p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>
 	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
 
 	// <p>代理企业和员工的信息。<br>在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。</p>
@@ -11026,7 +11011,7 @@ type DescribeBillUsageRequestParams struct {
 	// <p>查询结束时间字符串，格式为yyyymmdd,时间跨度不能大于90天</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>查询的套餐类型 （选填 ）不传则查询所有套餐；目前支持:<ul><li><strong>CloudEnterprise</strong>: 企业版合同</li><li><strong>SingleSignature</strong>: 单方签章</li><li><strong>CloudProve</strong>: 签署报告</li><li><strong>CloudOnlineSign</strong>: 腾讯会议在线签约</li><li><strong>ChannelWeCard</strong>: 微工卡</li><li><strong>SignFlow</strong>: 合同套餐</li><li><strong>SignFace</strong>: 签署意愿（人脸识别）</li><li><strong>SignPassword</strong>: 签署意愿（密码）</li><li><strong>SignSMS</strong>: 签署意愿（短信）</li><li><strong>PersonalEssAuth</strong>: 签署人实名（腾讯电子签认证）</li><li><strong>PersonalThirdAuth</strong>: 签署人实名（信任第三方认证）</li><li><strong>OrgEssAuth</strong>: 签署企业实名</li><li><strong>FlowNotify</strong>: 短信通知</li><li><strong>AuthService</strong>: 企业工商信息查询</li></ul></p>
+	// <p>查询的套餐类型 （选填 ）不传则查询所有套餐；目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>
 	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
 
 	// <p>是否展示集团子企业的明细，默认否</p>
@@ -11045,7 +11030,7 @@ type DescribeBillUsageRequest struct {
 	// <p>查询结束时间字符串，格式为yyyymmdd,时间跨度不能大于90天</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>查询的套餐类型 （选填 ）不传则查询所有套餐；目前支持:<ul><li><strong>CloudEnterprise</strong>: 企业版合同</li><li><strong>SingleSignature</strong>: 单方签章</li><li><strong>CloudProve</strong>: 签署报告</li><li><strong>CloudOnlineSign</strong>: 腾讯会议在线签约</li><li><strong>ChannelWeCard</strong>: 微工卡</li><li><strong>SignFlow</strong>: 合同套餐</li><li><strong>SignFace</strong>: 签署意愿（人脸识别）</li><li><strong>SignPassword</strong>: 签署意愿（密码）</li><li><strong>SignSMS</strong>: 签署意愿（短信）</li><li><strong>PersonalEssAuth</strong>: 签署人实名（腾讯电子签认证）</li><li><strong>PersonalThirdAuth</strong>: 签署人实名（信任第三方认证）</li><li><strong>OrgEssAuth</strong>: 签署企业实名</li><li><strong>FlowNotify</strong>: 短信通知</li><li><strong>AuthService</strong>: 企业工商信息查询</li></ul></p>
+	// <p>查询的套餐类型 （选填 ）不传则查询所有套餐；目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>
 	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
 
 	// <p>是否展示集团子企业的明细，默认否</p>
@@ -14259,34 +14244,32 @@ func (r *DescribeRiskIdentificationTaskFeedbackResponse) FromJsonString(s string
 
 // Predefined struct for user
 type DescribeSignFaceVideoRequestParams struct {
-	// 执行本接口操作的员工信息。使用此接口时，必须填写userId。<br/>注: `在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。`
+	// <p>执行本接口操作的员工信息。使用此接口时，必须填写userId。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
 	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
 
-	// 合同流程ID，为32位字符串。
+	// <p>合同流程ID，为32位字符串。</p>
 	FlowId *string `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
-	// 签署参与人在本流程中的编号ID(每个流程不同)，可用此ID来定位签署参与人在本流程的签署节点，也可用于后续创建签署链接等操作。
+	// <p>签署参与人在本流程中的编号ID(每个流程不同)，可用此ID来定位签署参与人在本流程的签署节点，也可用于后续创建签署链接等操作。</p>
 	SignId *string `json:"SignId,omitnil,omitempty" name:"SignId"`
 
-	// 代理企业和员工的信息。
-	// 在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。
+	// <p>代理企业和员工的信息。<br>在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。</p>
 	Agent *Agent `json:"Agent,omitnil,omitempty" name:"Agent"`
 }
 
 type DescribeSignFaceVideoRequest struct {
 	*tchttp.BaseRequest
 	
-	// 执行本接口操作的员工信息。使用此接口时，必须填写userId。<br/>注: `在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。`
+	// <p>执行本接口操作的员工信息。使用此接口时，必须填写userId。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
 	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
 
-	// 合同流程ID，为32位字符串。
+	// <p>合同流程ID，为32位字符串。</p>
 	FlowId *string `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
-	// 签署参与人在本流程中的编号ID(每个流程不同)，可用此ID来定位签署参与人在本流程的签署节点，也可用于后续创建签署链接等操作。
+	// <p>签署参与人在本流程中的编号ID(每个流程不同)，可用此ID来定位签署参与人在本流程的签署节点，也可用于后续创建签署链接等操作。</p>
 	SignId *string `json:"SignId,omitnil,omitempty" name:"SignId"`
 
-	// 代理企业和员工的信息。
-	// 在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。
+	// <p>代理企业和员工的信息。<br>在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。</p>
 	Agent *Agent `json:"Agent,omitnil,omitempty" name:"Agent"`
 }
 
@@ -14314,13 +14297,13 @@ func (r *DescribeSignFaceVideoRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSignFaceVideoResponseParams struct {
-	// 核身视频结果。
+	// <p>核身视频结果。</p>
 	VideoData *DetectInfoVideoData `json:"VideoData,omitnil,omitempty" name:"VideoData"`
 
-	// 意愿核身问答模式结果。若未使用该意愿核身功能，该字段返回值可以不处理。
+	// <p>意愿核身问答模式结果。若未使用该意愿核身功能，该字段返回值可以不处理。</p>
 	IntentionQuestionResult *IntentionQuestionResult `json:"IntentionQuestionResult,omitnil,omitempty" name:"IntentionQuestionResult"`
 
-	// 意愿核身点头确认模式的结果信息，若未使用该意愿核身功能，该字段返回值可以不处理。
+	// <p>意愿核身点头确认模式的结果信息，若未使用该意愿核身功能，该字段返回值可以不处理。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IntentionActionResult *IntentionActionResult `json:"IntentionActionResult,omitnil,omitempty" name:"IntentionActionResult"`
 
@@ -15612,7 +15595,7 @@ type FlowBrief struct {
 }
 
 type FlowCreateApprover struct {
-	// <p>在指定签署方时，可选择企业B端或个人C端等不同的参与者类型，可选类型如下: </p><p><strong>0</strong>：企业</p><p> <strong>1</strong>：个人</p><p> <strong>3</strong>：企业“授权签”注：<code>类型为3（企业“授权签”）时，此接口会默认完成该签署方的签署。“授权签”仅进行盖章操作，不能“授权签”名。</code></p><p> <strong>7</strong>: 个人“授权签”，适用于个人“授权签”场景。注: <code>个人“授权签”场景为白名单功能，使用前请联系对接的客户经理沟通。</code> </p><p><strong>8</strong>：本方企业 PIN 码授权，注：<code>使用前需先完成员工PIN码授权</code> </p><p><strong>9</strong>：他方企业 PIN 码授权，注：<code>使用前需先完成合作方企业PIN码授权</code></p><p> <strong>10</strong>: 个人 PIN 码授权，适用于个人“授权签”场景。注: <code>个人“授权签”场景为白名单功能，使用前请联系对接的客户经理沟通。</code></p>
+	// <p>在指定签署方时，可根据实际签署场景选择对应的参与者类型，包括企业 B 端和个人 C 端，支持以下类型：</p><ul><li><strong>0</strong>：企业手动签署（包括本方企业和他方企业）</li><li><strong>1</strong>：个人手动签署</li><li><strong>8</strong>：本方企业 PIN 码授权签署，使用前需先完成员工 PIN 码授权。</li><li><strong>9</strong>：他方企业 PIN 码授权签署，使用前需先完成合作方企业 PIN 码授权。</li><li><strong>10</strong>：个人 PIN 码授权签署，适用于个人「授权签」场景，该功能目前仅对白名单客户开放，使用前请联系对接的客户经理沟通。</li></ul><p>PIN 码授权签署可参考：<a href="https://qian.tencent.com/developers/company/autosign_guide">授权签（PIN 码）使用说明</a></p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/a85023dc366a1f611892ef3c25e2a849.png" alt="image"></p>
 	ApproverType *int64 `json:"ApproverType,omitnil,omitempty" name:"ApproverType"`
 
 	// <p>组织机构名称。请确认该名称与企业营业执照中注册的名称一致。如果名称中包含英文括号()，请使用中文括号（）代替。注: <code>当approverType=0(企业签署方) 或 approverType=3(企业“授权签”)时，必须指定</code></p>
@@ -16122,6 +16105,12 @@ type HasAuthOrganization struct {
 
 	// <p>授权时间，格式为时间戳，单位s</p>
 	AuthorizeTime *int64 `json:"AuthorizeTime,omitnil,omitempty" name:"AuthorizeTime"`
+
+	// <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+	SealIds []*string `json:"SealIds,omitnil,omitempty" name:"SealIds"`
+
+	// <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+	SealTypes []*string `json:"SealTypes,omitnil,omitempty" name:"SealTypes"`
 }
 
 type HasAuthUser struct {
@@ -16931,6 +16920,138 @@ func (r *ModifyIntegrationRoleResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifyOrganizationBusinessInfoRequestParams struct {
+	// <p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// <p>代理相关应用信息，如集团主企业代子企业操作的场景中ProxyOrganizationId必填</p>
+	Agent *Agent `json:"Agent,omitnil,omitempty" name:"Agent"`
+
+	// <p>企业营业执照或相关证照图片的 resourceId，需提前通过<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/UploadFiles">上传文件接口</a>获取后传入。<br>注意：电子签<b>不会</b>对上传的营业执照图片做 OCR 识别，该图片仅作为企业信息变更的凭证留存；企业最新的名称、法人、地址等信息仍需通过本接口的其它字段显式传入。</p>
+	BizLicenseResourceId *string `json:"BizLicenseResourceId,omitnil,omitempty" name:"BizLicenseResourceId"`
+
+	// <p>变更后的最新工商登记企业名称。<br>仅当企业名称发生变更时传入，未变更则不传（系统自动沿用电子签侧当前企业名称）。<br></p>
+	OrganizationName *string `json:"OrganizationName,omitnil,omitempty" name:"OrganizationName"`
+
+	// <p>变更后的企业注册地址。<br>仅当地址发生变更时传入，未变更则不传；传入后系统会自动解析省/市/区。<br></p>
+	Address *string `json:"Address,omitnil,omitempty" name:"Address"`
+
+	// <p>变更后的最新工商登记法人姓名。<br>仅当法人发生变更时传入，未变更则不传（系统自动沿用当前法人姓名）。</p>
+	LegalName *string `json:"LegalName,omitnil,omitempty" name:"LegalName"`
+
+	// <p>新法人的手机号。<br>仅当法人发生变更时传入，用于向新法人发送短信通知。<br>需为合法的手机号或固定电话格式。</p>
+	NewLegalMobile *string `json:"NewLegalMobile,omitnil,omitempty" name:"NewLegalMobile"`
+
+	// <p>变更后的企业类型。<br>仅当企业类型发生变更时传入，未变更则不传（沿用当前类型）。<br>目前仅支持个体工商户（INDIVIDUALBIZ）变更为企业（ENTERPRISE）。</p><p>枚举值：</p><ul><li>INDIVIDUALBIZ： 个体工商户</li><li>ENTERPRISE： 企业</li></ul>
+	OrganizationType *string `json:"OrganizationType,omitnil,omitempty" name:"OrganizationType"`
+
+	// <p>被打标企业（目标企业）organization_id<br>当企业调用创建<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateOrganizationAuthUrl/">企业认证链接</a>和<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateBatchOrganizationAuthorizationUrl/">创建企业认证链接-单链接</a>生成企业认证链接，用户通过链接认证企业，生成的子企业Id.长度须32 位。可通过回调<a href="https://qian.tencent.com/developers/company/callback_types_staffs#%E5%8D%81%E4%B8%80-%E4%BC%81%E4%B8%9A%E5%BC%95%E5%AF%BC%E4%BC%81%E4%B8%9A%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E5%90%8E%E5%9B%9E%E8%B0%83">企业引导企业实名认证后回调</a>或者接口<a href="https://qian.tencent.com/developers/companyApis/staffs/DescribeOrganizationAuthStatus">查询待认证企业认证状态</a></p><p>注意：<br><strong>传入时须同时传SubAdminUserId；</strong><br>被打标企业（目标企业）的子企业 ID（organization_id）。<br>企业调用<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateOrganizationAuthUrl/">企业认证链接</a>和<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateBatchOrganizationAuthorizationUrl/">创建企业认证链接-单链接</a>生成认证链接后，用户通过该链接完成企业实名认证，系统会生成对应的子企业 ID。<br>获取方式：<br> ⦁回调：<a href="https://qian.tencent.com/developers/company/callback_types_staffs#%E5%8D%81%E4%B8%80-%E4%BC%81%E4%B8%9A%E5%BC%95%E5%AF%BC%E4%BC%81%E4%B8%9A%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E5%90%8E%E5%9B%9E%E8%B0%83">企业引导企业实名认证后回调</a><br> ⦁接口：<a href="https://qian.tencent.com/developers/companyApis/staffs/DescribeOrganizationAuthStatus">查询待认证企业认证状态</a><br>长度限制： 32 位<br>注意：传入此参数时，须同时传入 SubAdminUserId。</p>
+	SubOrganizationId *string `json:"SubOrganizationId,omitnil,omitempty" name:"SubOrganizationId"`
+
+	// <p>被打标企业（目标企业）userId，与 SubOrganizationId 成对传入。<br>企业调用<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateOrganizationAuthUrl/">企业认证链接</a>和<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateBatchOrganizationAuthorizationUrl/">创建企业认证链接-单链接</a>生成认证链接后，用户通过该链接完成企业实名认证，系统会返回对应的子企业操作人ID，也称超管ID。<br>获取方式：<br> ⦁回调：<a href="https://qian.tencent.com/developers/company/callback_types_staffs#%E5%8D%81%E4%B8%80-%E4%BC%81%E4%B8%9A%E5%BC%95%E5%AF%BC%E4%BC%81%E4%B8%9A%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E5%90%8E%E5%9B%9E%E8%B0%83">企业引导企业实名认证后回调</a>  参数为AdminUserId<br> ⦁接口：<a href="https://qian.tencent.com/developers/companyApis/staffs/DescribeOrganizationAuthStatus">查询待认证企业认证状态</a> 参数为AuthRecords[].OperatorUserId</p><p>长度限制： 32 位<br>注意：传入此参数时，须同时传入 SubOrganizationId。</p>
+	SubAdminUserId *string `json:"SubAdminUserId,omitnil,omitempty" name:"SubAdminUserId"`
+}
+
+type ModifyOrganizationBusinessInfoRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// <p>代理相关应用信息，如集团主企业代子企业操作的场景中ProxyOrganizationId必填</p>
+	Agent *Agent `json:"Agent,omitnil,omitempty" name:"Agent"`
+
+	// <p>企业营业执照或相关证照图片的 resourceId，需提前通过<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/UploadFiles">上传文件接口</a>获取后传入。<br>注意：电子签<b>不会</b>对上传的营业执照图片做 OCR 识别，该图片仅作为企业信息变更的凭证留存；企业最新的名称、法人、地址等信息仍需通过本接口的其它字段显式传入。</p>
+	BizLicenseResourceId *string `json:"BizLicenseResourceId,omitnil,omitempty" name:"BizLicenseResourceId"`
+
+	// <p>变更后的最新工商登记企业名称。<br>仅当企业名称发生变更时传入，未变更则不传（系统自动沿用电子签侧当前企业名称）。<br></p>
+	OrganizationName *string `json:"OrganizationName,omitnil,omitempty" name:"OrganizationName"`
+
+	// <p>变更后的企业注册地址。<br>仅当地址发生变更时传入，未变更则不传；传入后系统会自动解析省/市/区。<br></p>
+	Address *string `json:"Address,omitnil,omitempty" name:"Address"`
+
+	// <p>变更后的最新工商登记法人姓名。<br>仅当法人发生变更时传入，未变更则不传（系统自动沿用当前法人姓名）。</p>
+	LegalName *string `json:"LegalName,omitnil,omitempty" name:"LegalName"`
+
+	// <p>新法人的手机号。<br>仅当法人发生变更时传入，用于向新法人发送短信通知。<br>需为合法的手机号或固定电话格式。</p>
+	NewLegalMobile *string `json:"NewLegalMobile,omitnil,omitempty" name:"NewLegalMobile"`
+
+	// <p>变更后的企业类型。<br>仅当企业类型发生变更时传入，未变更则不传（沿用当前类型）。<br>目前仅支持个体工商户（INDIVIDUALBIZ）变更为企业（ENTERPRISE）。</p><p>枚举值：</p><ul><li>INDIVIDUALBIZ： 个体工商户</li><li>ENTERPRISE： 企业</li></ul>
+	OrganizationType *string `json:"OrganizationType,omitnil,omitempty" name:"OrganizationType"`
+
+	// <p>被打标企业（目标企业）organization_id<br>当企业调用创建<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateOrganizationAuthUrl/">企业认证链接</a>和<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateBatchOrganizationAuthorizationUrl/">创建企业认证链接-单链接</a>生成企业认证链接，用户通过链接认证企业，生成的子企业Id.长度须32 位。可通过回调<a href="https://qian.tencent.com/developers/company/callback_types_staffs#%E5%8D%81%E4%B8%80-%E4%BC%81%E4%B8%9A%E5%BC%95%E5%AF%BC%E4%BC%81%E4%B8%9A%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E5%90%8E%E5%9B%9E%E8%B0%83">企业引导企业实名认证后回调</a>或者接口<a href="https://qian.tencent.com/developers/companyApis/staffs/DescribeOrganizationAuthStatus">查询待认证企业认证状态</a></p><p>注意：<br><strong>传入时须同时传SubAdminUserId；</strong><br>被打标企业（目标企业）的子企业 ID（organization_id）。<br>企业调用<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateOrganizationAuthUrl/">企业认证链接</a>和<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateBatchOrganizationAuthorizationUrl/">创建企业认证链接-单链接</a>生成认证链接后，用户通过该链接完成企业实名认证，系统会生成对应的子企业 ID。<br>获取方式：<br> ⦁回调：<a href="https://qian.tencent.com/developers/company/callback_types_staffs#%E5%8D%81%E4%B8%80-%E4%BC%81%E4%B8%9A%E5%BC%95%E5%AF%BC%E4%BC%81%E4%B8%9A%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E5%90%8E%E5%9B%9E%E8%B0%83">企业引导企业实名认证后回调</a><br> ⦁接口：<a href="https://qian.tencent.com/developers/companyApis/staffs/DescribeOrganizationAuthStatus">查询待认证企业认证状态</a><br>长度限制： 32 位<br>注意：传入此参数时，须同时传入 SubAdminUserId。</p>
+	SubOrganizationId *string `json:"SubOrganizationId,omitnil,omitempty" name:"SubOrganizationId"`
+
+	// <p>被打标企业（目标企业）userId，与 SubOrganizationId 成对传入。<br>企业调用<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateOrganizationAuthUrl/">企业认证链接</a>和<a href="https://qian.tencent.com/developers/companyApis/organizations/CreateBatchOrganizationAuthorizationUrl/">创建企业认证链接-单链接</a>生成认证链接后，用户通过该链接完成企业实名认证，系统会返回对应的子企业操作人ID，也称超管ID。<br>获取方式：<br> ⦁回调：<a href="https://qian.tencent.com/developers/company/callback_types_staffs#%E5%8D%81%E4%B8%80-%E4%BC%81%E4%B8%9A%E5%BC%95%E5%AF%BC%E4%BC%81%E4%B8%9A%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E5%90%8E%E5%9B%9E%E8%B0%83">企业引导企业实名认证后回调</a>  参数为AdminUserId<br> ⦁接口：<a href="https://qian.tencent.com/developers/companyApis/staffs/DescribeOrganizationAuthStatus">查询待认证企业认证状态</a> 参数为AuthRecords[].OperatorUserId</p><p>长度限制： 32 位<br>注意：传入此参数时，须同时传入 SubOrganizationId。</p>
+	SubAdminUserId *string `json:"SubAdminUserId,omitnil,omitempty" name:"SubAdminUserId"`
+}
+
+func (r *ModifyOrganizationBusinessInfoRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyOrganizationBusinessInfoRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Operator")
+	delete(f, "Agent")
+	delete(f, "BizLicenseResourceId")
+	delete(f, "OrganizationName")
+	delete(f, "Address")
+	delete(f, "LegalName")
+	delete(f, "NewLegalMobile")
+	delete(f, "OrganizationType")
+	delete(f, "SubOrganizationId")
+	delete(f, "SubAdminUserId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyOrganizationBusinessInfoRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyOrganizationBusinessInfoResponseParams struct {
+	// <p>业务状态码。<br>0 表示正常（无阻断）；非 0 表示存在阻断，例如企业名称变更且存在未完结合同时返回 1。</p><p>枚举值：</p><ul><li>0： 正常（无阻断）</li><li>1： 存在未完结合同</li></ul>
+	ErrorCode *int64 `json:"ErrorCode,omitnil,omitempty" name:"ErrorCode"`
+
+	// <p>提示文案。<br>例如企业名称变更且存在未完结合同时返回「存在 X 份未完结的合同，请先撤销或者完成合同」。</p>
+	ErrorMessage *string `json:"ErrorMessage,omitnil,omitempty" name:"ErrorMessage"`
+
+	// <p>未完结合同总数。<br>仅当企业名称变更且存在未完结合同时有值。</p>
+	UnfinishedCount *uint64 `json:"UnfinishedCount,omitnil,omitempty" name:"UnfinishedCount"`
+
+	// <p>SaaS 企业下未完结合同的 flowId 列表。</p>
+	FlowIds []*string `json:"FlowIds,omitnil,omitempty" name:"FlowIds"`
+
+	// <p>渠道子客企业下未完结合同的 flowId 列表。注：<code>企业在其他第三方应用渠道下的合同ID可能无法查询，可通知企业去处理其他渠道下相应的合同</code></p>
+	ChannelFlowIds []*string `json:"ChannelFlowIds,omitnil,omitempty" name:"ChannelFlowIds"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyOrganizationBusinessInfoResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyOrganizationBusinessInfoResponseParams `json:"Response"`
+}
+
+func (r *ModifyOrganizationBusinessInfoResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyOrganizationBusinessInfoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyPartnerAuthorizationRequestParams struct {
 	// 执行本接口操作的员工信息。<br/>注: `在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。`
 	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
@@ -17569,33 +17690,16 @@ type Option struct {
 }
 
 type OrgBillSummary struct {
-	// 套餐总数
+	// <p>套餐总数</p>
 	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
 
-	// 套餐使用数
+	// <p>套餐使用数</p>
 	Used *int64 `json:"Used,omitnil,omitempty" name:"Used"`
 
-	// 套餐剩余数
+	// <p>套餐剩余数</p>
 	Available *int64 `json:"Available,omitnil,omitempty" name:"Available"`
 
-	// 套餐类型
-	// 对应关系如下:
-	// <ul>
-	// <li>**CloudEnterprise**: 企业版合同</li>
-	// <li>**SingleSignature**: 单方签章</li>
-	// <li>**CloudProve**: 签署报告</li>
-	// <li>**CloudOnlineSign**: 腾讯会议在线签约</li>
-	// <li>**ChannelWeCard**: 微工卡</li>
-	// <li>**SignFlow**: 合同套餐</li>
-	// <li>**SignFace**: 签署意愿（人脸识别）</li>
-	// <li>**SignPassword**: 签署意愿（密码）</li>
-	// <li>**SignSMS**: 签署意愿（短信）</li>
-	// <li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li>
-	// <li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li>
-	// <li>**OrgEssAuth**: 签署企业实名</li>
-	// <li>**FlowNotify**: 短信通知</li>
-	// <li>**AuthService**: 企业工商信息查询</li>
-	// </ul>
+	// <p>套餐类型<br>对应关系如下:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>
 	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
 }
 
@@ -18030,61 +18134,40 @@ type ReferenceExcerpt struct {
 }
 
 type RegisterInfo struct {
-	// 法人姓名
+	// <p>法人姓名</p>
 	LegalName *string `json:"LegalName,omitnil,omitempty" name:"LegalName"`
 
-	// 社会统一信用代码
+	// <p>社会统一信用代码</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	//
 	// Deprecated: Uscc is deprecated.
 	Uscc *string `json:"Uscc,omitnil,omitempty" name:"Uscc"`
 
-	// 社会统一信用代码
+	// <p>社会统一信用代码</p>
 	UnifiedSocialCreditCode *string `json:"UnifiedSocialCreditCode,omitnil,omitempty" name:"UnifiedSocialCreditCode"`
 
-	// 组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。
+	// <p>组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。</p>
 	OrganizationAddress *string `json:"OrganizationAddress,omitnil,omitempty" name:"OrganizationAddress"`
 
-	// 指定企业认证的授权方式 支持多选:
-	// 
-	// <ul>
-	// <li><strong>2</strong>: 法人授权方式</li>
-	// <li><strong>5</strong>: 授权书+对公打款方式</li>
-	// </ul>
+	// <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul>
 	AuthorizationTypes []*uint64 `json:"AuthorizationTypes,omitnil,omitempty" name:"AuthorizationTypes"`
 
-	// 指定企业认证的授权方式:
-	// 
-	// <ul>
-	// <li><strong>2</strong>: 法人授权方式</li>
-	// <li><strong>5</strong>: 授权书+对公打款方式</li>
-	// </ul>
+	// <p>指定企业认证的授权方式:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul>
 	//
 	// Deprecated: AuthorizationType is deprecated.
 	AuthorizationType *int64 `json:"AuthorizationType,omitnil,omitempty" name:"AuthorizationType"`
 
-	// 指定企业认证的授权方式 支持多选:
-	// 
-	// <ul>
-	// <li><strong>1</strong>: 上传营业执照</li>
-	// <li><strong>2</strong>: 腾讯云快速认证</li>
-	// <li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li>
-	// </ul>
+	// <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>1</strong>: 上传营业执照</li><li><strong>2</strong>: 腾讯云快速认证</li><li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li></ul>
 	AuthorizationMethods []*uint64 `json:"AuthorizationMethods,omitnil,omitempty" name:"AuthorizationMethods"`
 
-	// 企业证照类型：
-	// 
-	// USCC :(默认)工商组织营业执照
-	// PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证
-	// CLINICFILLINGCERTIFICATE:诊所备案证
+	// <p>企业证照类型：</p><p>USCC :(默认)工商组织营业执照<br>PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证<br>CLINICFILLINGCERTIFICATE:诊所备案证</p>
 	OrganizationIdCardType *string `json:"OrganizationIdCardType,omitnil,omitempty" name:"OrganizationIdCardType"`
 
-	// 企业创建时候的个性化参数。
-	// 其中，包括一下内容：
-	// LegalNameSame  是否可以编辑法人。
-	// UnifiedSocialCreditCodeSame  是否可以编辑证件号码。
-	// OrganizationIdCardTypeSame  是否可以更改证照类型。
+	// <p>企业创建时候的个性化参数。<br>其中，包括一下内容：<br>LegalNameSame  是否可以编辑法人。<br>UnifiedSocialCreditCodeSame  是否可以编辑证件号码。<br>OrganizationIdCardTypeSame  是否可以更改证照类型。</p>
 	RegisterInfoOption *RegisterInfoOption `json:"RegisterInfoOption,omitnil,omitempty" name:"RegisterInfoOption"`
+
+	// <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+	AdminVerifyTypes []*uint64 `json:"AdminVerifyTypes,omitnil,omitempty" name:"AdminVerifyTypes"`
 }
 
 type RegisterInfoOption struct {
@@ -18286,92 +18369,6 @@ type RemindFlowRecords struct {
 
 	// <p>在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。</p>
 	RemindMessage *string `json:"RemindMessage,omitnil,omitempty" name:"RemindMessage"`
-}
-
-// Predefined struct for user
-type RenewAutoSignLicenseRequestParams struct {
-	// 执行本接口操作的员工信息。
-	// 注: `在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。`
-	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
-
-	// 自动签使用的场景值, 可以选择的场景值如下:
-	// <ul><li> **E_PRESCRIPTION_AUTO_SIGN** :  电子处方场景</li><li> **OTHER** :  通用场景</li></ul>
-	SceneKey *string `json:"SceneKey,omitnil,omitempty" name:"SceneKey"`
-
-	// 需要续期自动签的个人的信息，如姓名，证件信息等。
-	UserInfo *UserThreeFactor `json:"UserInfo,omitnil,omitempty" name:"UserInfo"`
-
-	// 代理企业和员工的信息。
-	// 在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。
-	Agent *Agent `json:"Agent,omitnil,omitempty" name:"Agent"`
-}
-
-type RenewAutoSignLicenseRequest struct {
-	*tchttp.BaseRequest
-	
-	// 执行本接口操作的员工信息。
-	// 注: `在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。`
-	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
-
-	// 自动签使用的场景值, 可以选择的场景值如下:
-	// <ul><li> **E_PRESCRIPTION_AUTO_SIGN** :  电子处方场景</li><li> **OTHER** :  通用场景</li></ul>
-	SceneKey *string `json:"SceneKey,omitnil,omitempty" name:"SceneKey"`
-
-	// 需要续期自动签的个人的信息，如姓名，证件信息等。
-	UserInfo *UserThreeFactor `json:"UserInfo,omitnil,omitempty" name:"UserInfo"`
-
-	// 代理企业和员工的信息。
-	// 在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。
-	Agent *Agent `json:"Agent,omitnil,omitempty" name:"Agent"`
-}
-
-func (r *RenewAutoSignLicenseRequest) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *RenewAutoSignLicenseRequest) FromJsonString(s string) error {
-	f := make(map[string]interface{})
-	if err := json.Unmarshal([]byte(s), &f); err != nil {
-		return err
-	}
-	delete(f, "Operator")
-	delete(f, "SceneKey")
-	delete(f, "UserInfo")
-	delete(f, "Agent")
-	if len(f) > 0 {
-		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RenewAutoSignLicenseRequest has unknown keys!", "")
-	}
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
-type RenewAutoSignLicenseResponseParams struct {
-	// 续期成功后新的自动签许可到期时间。当且仅当已通过许可开通自动签时有值。
-	// 
-	// 值为unix时间戳,单位为秒。
-	LicenseTo *int64 `json:"LicenseTo,omitnil,omitempty" name:"LicenseTo"`
-
-	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
-}
-
-type RenewAutoSignLicenseResponse struct {
-	*tchttp.BaseResponse
-	Response *RenewAutoSignLicenseResponseParams `json:"Response"`
-}
-
-func (r *RenewAutoSignLicenseResponse) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *RenewAutoSignLicenseResponse) FromJsonString(s string) error {
-	return json.Unmarshal([]byte(s), &r)
 }
 
 type ReviewerInfo struct {
@@ -18706,27 +18703,10 @@ type SubOrgBillSummary struct {
 }
 
 type SubOrgBillUsage struct {
-	// 套餐使用数
+	// <p>套餐使用数</p>
 	Used *int64 `json:"Used,omitnil,omitempty" name:"Used"`
 
-	// 套餐类型
-	// 对应关系如下:
-	// <ul>
-	// <li>**CloudEnterprise**: 企业版合同</li>
-	// <li>**SingleSignature**: 单方签章</li>
-	// <li>**CloudProve**: 签署报告</li>
-	// <li>**CloudOnlineSign**: 腾讯会议在线签约</li>
-	// <li>**ChannelWeCard**: 微工卡</li>
-	// <li>**SignFlow**: 合同套餐</li>
-	// <li>**SignFace**: 签署意愿（人脸识别）</li>
-	// <li>**SignPassword**: 签署意愿（密码）</li>
-	// <li>**SignSMS**: 签署意愿（短信）</li>
-	// <li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li>
-	// <li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li>
-	// <li>**OrgEssAuth**: 签署企业实名</li>
-	// <li>**FlowNotify**: 短信通知</li>
-	// <li>**AuthService**: 企业工商信息查询</li>
-	// </ul>
+	// <p>套餐类型<br>对应关系如下:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>
 	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
 }
 

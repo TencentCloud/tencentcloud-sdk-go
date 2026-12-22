@@ -2906,6 +2906,84 @@ func (r *CreateRouteResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateSystemMaintenanceTimeRequestParams struct {
+	// <p>ckafka集群实例Id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>持续维护时长，1-24小时</p>
+	Duration *int64 `json:"Duration,omitnil,omitempty" name:"Duration"`
+
+	// <p>维护时长，第一位表示周一，0表示不维护，1表示维护</p>
+	Week []*int64 `json:"Week,omitnil,omitempty" name:"Week"`
+
+	// <p>每天维护窗口打开时间</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+}
+
+type CreateSystemMaintenanceTimeRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>ckafka集群实例Id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>持续维护时长，1-24小时</p>
+	Duration *int64 `json:"Duration,omitnil,omitempty" name:"Duration"`
+
+	// <p>维护时长，第一位表示周一，0表示不维护，1表示维护</p>
+	Week []*int64 `json:"Week,omitnil,omitempty" name:"Week"`
+
+	// <p>每天维护窗口打开时间</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+}
+
+func (r *CreateSystemMaintenanceTimeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateSystemMaintenanceTimeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "InstanceId")
+	delete(f, "Duration")
+	delete(f, "Week")
+	delete(f, "StartTime")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateSystemMaintenanceTimeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateSystemMaintenanceTimeResponseParams struct {
+	// <p>返回结果集</p>
+	Result *JgwOperateResponse `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateSystemMaintenanceTimeResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateSystemMaintenanceTimeResponseParams `json:"Response"`
+}
+
+func (r *CreateSystemMaintenanceTimeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateSystemMaintenanceTimeResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateThrottleRuleRequestParams struct {
 	// <p>实例Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`

@@ -311,11 +311,11 @@ func NewCreatePublicNetworkInstanceResponse() (response *CreatePublicNetworkInst
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_PUBLICINSTANCEDUPLICATE = "FailedOperation.PublicInstanceDuplicate"
-//  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETER_INVALIDQUOTA = "InvalidParameter.InvalidQuota"
 //  LIMITEXCEEDED_QUOTANOTCONFIGURED = "LimitExceeded.QuotaNotConfigured"
 //  RESOURCEINSUFFICIENT_NOAVAILABLECIDR = "ResourceInsufficient.NoAvailableCidr"
 //  RESOURCENOTFOUND_ZONENOTFOUND = "ResourceNotFound.ZoneNotFound"
+//  UNSUPPORTEDOPERATION_LARGEQUOTANOTSUPPORTED = "UnsupportedOperation.LargeQuotaNotSupported"
 func (c *Client) CreatePublicNetworkInstance(request *CreatePublicNetworkInstanceRequest) (response *CreatePublicNetworkInstanceResponse, err error) {
     return c.CreatePublicNetworkInstanceWithContext(context.Background(), request)
 }
@@ -329,11 +329,11 @@ func (c *Client) CreatePublicNetworkInstance(request *CreatePublicNetworkInstanc
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION_PUBLICINSTANCEDUPLICATE = "FailedOperation.PublicInstanceDuplicate"
-//  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETER_INVALIDQUOTA = "InvalidParameter.InvalidQuota"
 //  LIMITEXCEEDED_QUOTANOTCONFIGURED = "LimitExceeded.QuotaNotConfigured"
 //  RESOURCEINSUFFICIENT_NOAVAILABLECIDR = "ResourceInsufficient.NoAvailableCidr"
 //  RESOURCENOTFOUND_ZONENOTFOUND = "ResourceNotFound.ZoneNotFound"
+//  UNSUPPORTEDOPERATION_LARGEQUOTANOTSUPPORTED = "UnsupportedOperation.LargeQuotaNotSupported"
 func (c *Client) CreatePublicNetworkInstanceWithContext(ctx context.Context, request *CreatePublicNetworkInstanceRequest) (response *CreatePublicNetworkInstanceResponse, err error) {
     if request == nil {
         request = NewCreatePublicNetworkInstanceRequest()
@@ -705,6 +705,7 @@ func NewDescribePublicNetworkInstancesResponse() (response *DescribePublicNetwor
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  RESOURCENOTFOUND_PUBLICINSTANCENOTFOUND = "ResourceNotFound.PublicInstanceNotFound"
+//  RESOURCENOTFOUND_ZONENOTFOUND = "ResourceNotFound.ZoneNotFound"
 func (c *Client) DescribePublicNetworkInstances(request *DescribePublicNetworkInstancesRequest) (response *DescribePublicNetworkInstancesResponse, err error) {
     return c.DescribePublicNetworkInstancesWithContext(context.Background(), request)
 }
@@ -716,6 +717,7 @@ func (c *Client) DescribePublicNetworkInstances(request *DescribePublicNetworkIn
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  RESOURCENOTFOUND_PUBLICINSTANCENOTFOUND = "ResourceNotFound.PublicInstanceNotFound"
+//  RESOURCENOTFOUND_ZONENOTFOUND = "ResourceNotFound.ZoneNotFound"
 func (c *Client) DescribePublicNetworkInstancesWithContext(ctx context.Context, request *DescribePublicNetworkInstancesRequest) (response *DescribePublicNetworkInstancesResponse, err error) {
     if request == nil {
         request = NewDescribePublicNetworkInstancesRequest()

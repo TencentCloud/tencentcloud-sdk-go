@@ -3000,7 +3000,7 @@ type CreateTriggerWorkflowRequestParams struct {
 	// <p>Trigger 状态 启动ACTIVE，暂停PAUSED。配置完之后，内部的Trigger状态可不配置，如果配置，内容会被该值覆盖</p><p>枚举值：</p><ul><li>ACTIVE： 启动</li><li>PAUSED： 暂停</li></ul>
 	SchedulerStatus *string `json:"SchedulerStatus,omitnil,omitempty" name:"SchedulerStatus"`
 
-	// <p>触发方式：定时触发：TIME_TRIGGER 、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li></ul>
+	// <p>触发方式：定时触发：TIME_TRIGGER 、持续运行：CONTINUE_RUN、 文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
 	TriggerMode *string `json:"TriggerMode,omitnil,omitempty" name:"TriggerMode"`
 
 	// <p>运行账号ID</p>
@@ -3008,6 +3008,9 @@ type CreateTriggerWorkflowRequestParams struct {
 
 	// <p>工作流标签列表。可按ID或名称传，标签需在数据资产中已存在；同一标签Key只能选一个Value。标签写入失败时工作流创建会回滚</p>
 	WorkflowLabels []*WorkflowLabel `json:"WorkflowLabels,omitnil,omitempty" name:"WorkflowLabels"`
+
+	// <p>工作流级统一重试模式</p>
+	RetryConfig *WorkflowRetryConfig `json:"RetryConfig,omitnil,omitempty" name:"RetryConfig"`
 }
 
 type CreateTriggerWorkflowRequest struct {
@@ -3049,7 +3052,7 @@ type CreateTriggerWorkflowRequest struct {
 	// <p>Trigger 状态 启动ACTIVE，暂停PAUSED。配置完之后，内部的Trigger状态可不配置，如果配置，内容会被该值覆盖</p><p>枚举值：</p><ul><li>ACTIVE： 启动</li><li>PAUSED： 暂停</li></ul>
 	SchedulerStatus *string `json:"SchedulerStatus,omitnil,omitempty" name:"SchedulerStatus"`
 
-	// <p>触发方式：定时触发：TIME_TRIGGER 、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li></ul>
+	// <p>触发方式：定时触发：TIME_TRIGGER 、持续运行：CONTINUE_RUN、 文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
 	TriggerMode *string `json:"TriggerMode,omitnil,omitempty" name:"TriggerMode"`
 
 	// <p>运行账号ID</p>
@@ -3057,6 +3060,9 @@ type CreateTriggerWorkflowRequest struct {
 
 	// <p>工作流标签列表。可按ID或名称传，标签需在数据资产中已存在；同一标签Key只能选一个Value。标签写入失败时工作流创建会回滚</p>
 	WorkflowLabels []*WorkflowLabel `json:"WorkflowLabels,omitnil,omitempty" name:"WorkflowLabels"`
+
+	// <p>工作流级统一重试模式</p>
+	RetryConfig *WorkflowRetryConfig `json:"RetryConfig,omitnil,omitempty" name:"RetryConfig"`
 }
 
 func (r *CreateTriggerWorkflowRequest) ToJsonString() string {
@@ -3086,6 +3092,7 @@ func (r *CreateTriggerWorkflowRequest) FromJsonString(s string) error {
 	delete(f, "TriggerMode")
 	delete(f, "ExecuteUserUin")
 	delete(f, "WorkflowLabels")
+	delete(f, "RetryConfig")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateTriggerWorkflowRequest has unknown keys!", "")
 	}
@@ -3126,45 +3133,51 @@ type CreateTriggerWorkflowResult struct {
 
 // Predefined struct for user
 type CreateTriggerWorkflowRunRequestParams struct {
-	// 项目ID
+	// <p>项目ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 工作流ID
+	// <p>工作流ID</p>
 	WorkflowId *string `json:"WorkflowId,omitnil,omitempty" name:"WorkflowId"`
 
-	// 自定义运行参数，如果为空或者null则使用工作流最新配置
+	// <p>自定义运行参数，如果为空或者null则使用工作流最新配置</p>
 	AdvancedParams []*SchedulingParameter `json:"AdvancedParams,omitnil,omitempty" name:"AdvancedParams"`
 
-	// 本次需要运行指定的任务ID集合，如果为null或为空则运行全部
+	// <p>本次需要运行指定的任务ID集合，如果为null或为空则运行全部</p>
 	TaskIds []*string `json:"TaskIds,omitnil,omitempty" name:"TaskIds"`
 
-	// 指定的调度资源组id，为空默认原资源组
+	// <p>指定的调度资源组id，为空默认原资源组</p>
 	SchedulingResourceGroupId *string `json:"SchedulingResourceGroupId,omitnil,omitempty" name:"SchedulingResourceGroupId"`
 
-	// 指定的集成资源组id，为空默认原资源组
+	// <p>指定的集成资源组id，为空默认原资源组</p>
 	IntegrationResourceGroupId *string `json:"IntegrationResourceGroupId,omitnil,omitempty" name:"IntegrationResourceGroupId"`
+
+	// <p>运行类型</p><p>枚举值：</p><ul><li>1： 普通运行</li><li>2： 高级运行</li><li>3： 重新启动持续运行的工作流</li></ul><p>普通运行和高级运行无需传入，系统根据 AdvancedParams 是否传入自动推断。重新启动(3)必须显式传入</p>
+	ExecuteType *uint64 `json:"ExecuteType,omitnil,omitempty" name:"ExecuteType"`
 }
 
 type CreateTriggerWorkflowRunRequest struct {
 	*tchttp.BaseRequest
 	
-	// 项目ID
+	// <p>项目ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 工作流ID
+	// <p>工作流ID</p>
 	WorkflowId *string `json:"WorkflowId,omitnil,omitempty" name:"WorkflowId"`
 
-	// 自定义运行参数，如果为空或者null则使用工作流最新配置
+	// <p>自定义运行参数，如果为空或者null则使用工作流最新配置</p>
 	AdvancedParams []*SchedulingParameter `json:"AdvancedParams,omitnil,omitempty" name:"AdvancedParams"`
 
-	// 本次需要运行指定的任务ID集合，如果为null或为空则运行全部
+	// <p>本次需要运行指定的任务ID集合，如果为null或为空则运行全部</p>
 	TaskIds []*string `json:"TaskIds,omitnil,omitempty" name:"TaskIds"`
 
-	// 指定的调度资源组id，为空默认原资源组
+	// <p>指定的调度资源组id，为空默认原资源组</p>
 	SchedulingResourceGroupId *string `json:"SchedulingResourceGroupId,omitnil,omitempty" name:"SchedulingResourceGroupId"`
 
-	// 指定的集成资源组id，为空默认原资源组
+	// <p>指定的集成资源组id，为空默认原资源组</p>
 	IntegrationResourceGroupId *string `json:"IntegrationResourceGroupId,omitnil,omitempty" name:"IntegrationResourceGroupId"`
+
+	// <p>运行类型</p><p>枚举值：</p><ul><li>1： 普通运行</li><li>2： 高级运行</li><li>3： 重新启动持续运行的工作流</li></ul><p>普通运行和高级运行无需传入，系统根据 AdvancedParams 是否传入自动推断。重新启动(3)必须显式传入</p>
+	ExecuteType *uint64 `json:"ExecuteType,omitnil,omitempty" name:"ExecuteType"`
 }
 
 func (r *CreateTriggerWorkflowRunRequest) ToJsonString() string {
@@ -3185,6 +3198,7 @@ func (r *CreateTriggerWorkflowRunRequest) FromJsonString(s string) error {
 	delete(f, "TaskIds")
 	delete(f, "SchedulingResourceGroupId")
 	delete(f, "IntegrationResourceGroupId")
+	delete(f, "ExecuteType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateTriggerWorkflowRunRequest has unknown keys!", "")
 	}
@@ -3193,7 +3207,7 @@ func (r *CreateTriggerWorkflowRunRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateTriggerWorkflowRunResponseParams struct {
-	// 操作结果信息
+	// <p>操作结果信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Data *CreateTriggerWorkflowRunResult `json:"Data,omitnil,omitempty" name:"Data"`
 
@@ -14861,6 +14875,12 @@ type ListTriggerWorkflowsRequestParams struct {
 
 	// <p>创建时间区间 yyyy-MM-dd HH:mm:ss，需要在数组填入两个时间</p>
 	CreateTime []*string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>标签Key ID列表，与LabelValueIds之间、元素之间均为OR，最多20个</p>
+	LabelKeyIds []*int64 `json:"LabelKeyIds,omitnil,omitempty" name:"LabelKeyIds"`
+
+	// <p>标签Value ID列表，语义同LabelKeyIds，最多50个</p>
+	LabelValueIds []*int64 `json:"LabelValueIds,omitnil,omitempty" name:"LabelValueIds"`
 }
 
 type ListTriggerWorkflowsRequest struct {
@@ -14898,6 +14918,12 @@ type ListTriggerWorkflowsRequest struct {
 
 	// <p>创建时间区间 yyyy-MM-dd HH:mm:ss，需要在数组填入两个时间</p>
 	CreateTime []*string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>标签Key ID列表，与LabelValueIds之间、元素之间均为OR，最多20个</p>
+	LabelKeyIds []*int64 `json:"LabelKeyIds,omitnil,omitempty" name:"LabelKeyIds"`
+
+	// <p>标签Value ID列表，语义同LabelKeyIds，最多50个</p>
+	LabelValueIds []*int64 `json:"LabelValueIds,omitnil,omitempty" name:"LabelValueIds"`
 }
 
 func (r *ListTriggerWorkflowsRequest) ToJsonString() string {
@@ -14923,6 +14949,8 @@ func (r *ListTriggerWorkflowsRequest) FromJsonString(s string) error {
 	delete(f, "ExecuteUserUin")
 	delete(f, "ModifyTime")
 	delete(f, "CreateTime")
+	delete(f, "LabelKeyIds")
+	delete(f, "LabelValueIds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ListTriggerWorkflowsRequest has unknown keys!", "")
 	}
@@ -21470,7 +21498,7 @@ type TriggerTaskRunBrief struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TriggerType *string `json:"TriggerType,omitnil,omitempty" name:"TriggerType"`
 
-	// <p>等待时长，单位秒</p>
+	// <p>等待时长，单位毫秒</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	WaitTime *string `json:"WaitTime,omitnil,omitempty" name:"WaitTime"`
 
@@ -21670,13 +21698,25 @@ type TriggerTaskRunBrief struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ScheduleRunType *string `json:"ScheduleRunType,omitnil,omitempty" name:"ScheduleRunType"`
 
-	// <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSION： 无权限</li></ul>
+	// <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSIONS： 无权限</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Privilege *string `json:"Privilege,omitnil,omitempty" name:"Privilege"`
 
 	// <p>所属工作流运行中本次触发涉及的表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TriggerTableUpdateRecords []*TriggerTableUpdateRecord `json:"TriggerTableUpdateRecords,omitnil,omitempty" name:"TriggerTableUpdateRecords"`
+
+	// <p>Serverless 资源规格（CU）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ServerlessResourceSpec *string `json:"ServerlessResourceSpec,omitnil,omitempty" name:"ServerlessResourceSpec"`
+
+	// <p>Serverless 镜像 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ServerlessImageId *string `json:"ServerlessImageId,omitnil,omitempty" name:"ServerlessImageId"`
+
+	// <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ServerlessImageName *string `json:"ServerlessImageName,omitnil,omitempty" name:"ServerlessImageName"`
 }
 
 type TriggerTaskSchedulerConfiguration struct {
@@ -21903,7 +21943,7 @@ type TriggerWorkflowDetail struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TriggerWorkflowRunConfiguration *WorkflowRunConfig `json:"TriggerWorkflowRunConfiguration,omitnil,omitempty" name:"TriggerWorkflowRunConfiguration"`
 
-	// <p>触发方式：定时触发：TIME_TRIGGER 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li></ul>
+	// <p>触发方式：定时触发：TIME_TRIGGER ，持续运行：CONTINUE_RUN 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TriggerMode *string `json:"TriggerMode,omitnil,omitempty" name:"TriggerMode"`
 
@@ -21914,6 +21954,10 @@ type TriggerWorkflowDetail struct {
 	// <p>工作流标签列表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	WorkflowLabels []*WorkflowLabel `json:"WorkflowLabels,omitnil,omitempty" name:"WorkflowLabels"`
+
+	// <p>工作流级统一重试模式</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RetryConfig *WorkflowRetryConfig `json:"RetryConfig,omitnil,omitempty" name:"RetryConfig"`
 }
 
 type TriggerWorkflowInfo struct {
@@ -21952,6 +21996,9 @@ type TriggerWorkflowInfo struct {
 	// <p>运行账号ID</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ExecuteUserUin *string `json:"ExecuteUserUin,omitnil,omitempty" name:"ExecuteUserUin"`
+
+	// <p>工作流标签列表</p>
+	WorkflowLabels []*WorkflowLabel `json:"WorkflowLabels,omitnil,omitempty" name:"WorkflowLabels"`
 }
 
 type TriggerWorkflowResult struct {
@@ -23763,7 +23810,7 @@ type UpdateTriggerWorkflowPartially struct {
 	// <p>Trigger 状态 启动ACTIVE，暂停PAUSED。配置完之后，内部的Trigger状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>ACTIVE： 启动</li><li>PAUSED： 暂停</li></ul>
 	SchedulerStatus *string `json:"SchedulerStatus,omitnil,omitempty" name:"SchedulerStatus"`
 
-	// <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li></ul>
+	// <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL，持续运行：CONTINUE_RUN  。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>CONTINUE_RUN： 持续运行</li></ul>
 	TriggerMode *string `json:"TriggerMode,omitnil,omitempty" name:"TriggerMode"`
 
 	// <p>运行账号ID</p>
@@ -23771,6 +23818,9 @@ type UpdateTriggerWorkflowPartially struct {
 
 	// <p>工作流标签列表。不传则不修改；传空数组则清空；传值则整体覆盖。同一标签Key只能选一个Value，标签需在数据资产中已存在</p>
 	WorkflowLabels []*WorkflowLabel `json:"WorkflowLabels,omitnil,omitempty" name:"WorkflowLabels"`
+
+	// <p>工作流级统一重试模式</p>
+	RetryConfig *WorkflowRetryConfig `json:"RetryConfig,omitnil,omitempty" name:"RetryConfig"`
 }
 
 // Predefined struct for user
@@ -23889,7 +23939,7 @@ type UpdateTriggerWorkflowRequestParams struct {
 	// <p>Trigger 状态 启动ACTIVE，暂停PAUSED。配置完之后，内部的SchedulerStatus可不配置，如果配置，内容会被改值覆盖。</p><p>枚举值：</p><ul><li>ACTIVE： 启动</li><li>PAUSED： 暂停</li></ul>
 	SchedulerStatus *string `json:"SchedulerStatus,omitnil,omitempty" name:"SchedulerStatus"`
 
-	// <p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li></ul>
+	// <p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE、持续运行：CONTINUE_RUN 。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
 	TriggerMode *string `json:"TriggerMode,omitnil,omitempty" name:"TriggerMode"`
 
 	// <p>运行账号ID</p>
@@ -23897,6 +23947,9 @@ type UpdateTriggerWorkflowRequestParams struct {
 
 	// <p>工作流标签列表。不传则不修改；传空数组则清空；传值则整体覆盖。同一标签Key只能选一个Value，标签需在数据资产中已存在</p>
 	WorkflowLabels []*WorkflowLabel `json:"WorkflowLabels,omitnil,omitempty" name:"WorkflowLabels"`
+
+	// <p>工作流级统一重试模式</p><p>调整重试模式时，统一调度参数TriggerWorkflowSchedulerConfigurations[0]不能为空且TriggerMode应当为CONTINUE_RUN</p>
+	RetryConfig *WorkflowRetryConfig `json:"RetryConfig,omitnil,omitempty" name:"RetryConfig"`
 }
 
 type UpdateTriggerWorkflowRequest struct {
@@ -23938,7 +23991,7 @@ type UpdateTriggerWorkflowRequest struct {
 	// <p>Trigger 状态 启动ACTIVE，暂停PAUSED。配置完之后，内部的SchedulerStatus可不配置，如果配置，内容会被改值覆盖。</p><p>枚举值：</p><ul><li>ACTIVE： 启动</li><li>PAUSED： 暂停</li></ul>
 	SchedulerStatus *string `json:"SchedulerStatus,omitnil,omitempty" name:"SchedulerStatus"`
 
-	// <p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li></ul>
+	// <p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE、持续运行：CONTINUE_RUN 。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
 	TriggerMode *string `json:"TriggerMode,omitnil,omitempty" name:"TriggerMode"`
 
 	// <p>运行账号ID</p>
@@ -23946,6 +23999,9 @@ type UpdateTriggerWorkflowRequest struct {
 
 	// <p>工作流标签列表。不传则不修改；传空数组则清空；传值则整体覆盖。同一标签Key只能选一个Value，标签需在数据资产中已存在</p>
 	WorkflowLabels []*WorkflowLabel `json:"WorkflowLabels,omitnil,omitempty" name:"WorkflowLabels"`
+
+	// <p>工作流级统一重试模式</p><p>调整重试模式时，统一调度参数TriggerWorkflowSchedulerConfigurations[0]不能为空且TriggerMode应当为CONTINUE_RUN</p>
+	RetryConfig *WorkflowRetryConfig `json:"RetryConfig,omitnil,omitempty" name:"RetryConfig"`
 }
 
 func (r *UpdateTriggerWorkflowRequest) ToJsonString() string {
@@ -23975,6 +24031,7 @@ func (r *UpdateTriggerWorkflowRequest) FromJsonString(s string) error {
 	delete(f, "TriggerMode")
 	delete(f, "ExecuteUserUin")
 	delete(f, "WorkflowLabels")
+	delete(f, "RetryConfig")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateTriggerWorkflowRequest has unknown keys!", "")
 	}
@@ -24402,6 +24459,12 @@ type WorkflowPermissionPage struct {
 	Items []*WorkflowPermission `json:"Items,omitnil,omitempty" name:"Items"`
 }
 
+type WorkflowRetryConfig struct {
+	// <p>任务重试模式</p><p>枚举值：</p><ul><li>FAILURE： 失败自动重试</li><li>NONE： 从不重试</li></ul><p>默认值：FAILURE</p><p>大小写不敏感</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+}
+
 type WorkflowRunConfig struct {
 	// <p>工作流运行最大并发数，取值范围：[1, 1000]</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -24517,7 +24580,7 @@ type WorkflowSchedulerConfigurationInfo struct {
 }
 
 type WorkflowTriggerConfig struct {
-	// <p>触发方式，非必填，外部结构的TriggerMode字段优先级比当前字段高</p><ul><li>定时触发：TIME_TRIGGER</li><li>文件到达：FILE_ARRIVAL</li><li>表更新：TABLE_UPDATE</li><li>持续运行：CONTINUE_RUN（暂不支持）</li></ul><p>注意：</p><ul><li>TIME_TRIGGER 和 CONTINUE_RUN 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>FILE_ARRIVAL 模式下，FileArrivalPath、TriggerMinimumIntervalSecond、TriggerWaitTimeSecond 必填；</li><li>TABLE_UPDATE 模式下，TriggerMinimumIntervalSecond、TriggerWaitTimeSecond、tableQualifiers、triggerPolicy 必填；</li></ul><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li></ul>
+	// <p>触发方式，非必填，外部结构的TriggerMode字段优先级比当前字段高</p><ul><li>定时触发：TIME_TRIGGER</li><li>文件到达：FILE_ARRIVAL </li><li>表更新：TABLE_UPDATE</li><li>持续运行：CONTINUE_RUN </li></ul><p>注意：</p><ul><li>TIME_TRIGGER 和 CONTINUE_RUN 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>FILE_ARRIVAL 模式下，FileArrivalPath、TriggerMinimumIntervalSecond、TriggerWaitTimeSecond 必填；</li><li>TABLE_UPDATE 模式下，TriggerMinimumIntervalSecond、TriggerWaitTimeSecond、tableQualifiers、triggerPolicy 必填；</li></ul><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TriggerMode *string `json:"TriggerMode,omitnil,omitempty" name:"TriggerMode"`
 

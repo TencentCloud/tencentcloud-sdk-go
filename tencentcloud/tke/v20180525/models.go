@@ -1053,6 +1053,12 @@ type Cluster struct {
 
 	// <p>开启后会下发Gatekeeper和网络策略</p>
 	SecurityModeConfig *SecurityModeConfig `json:"SecurityModeConfig,omitnil,omitempty" name:"SecurityModeConfig"`
+
+	// <p>集群核心安全组</p>
+	MasterUSG *string `json:"MasterUSG,omitnil,omitempty" name:"MasterUSG"`
+
+	// <p>负载均衡Id</p>
+	ClbId *string `json:"ClbId,omitnil,omitempty" name:"ClbId"`
 }
 
 type ClusterAdvancedSettings struct {

@@ -887,6 +887,80 @@ func (c *Client) CreateAIGWCustomGuardrailPolicyWithContext(ctx context.Context,
     return
 }
 
+func NewCreateAIGWLLMAutoRouteRecommendationRequest() (request *CreateAIGWLLMAutoRouteRecommendationRequest) {
+    request = &CreateAIGWLLMAutoRouteRecommendationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cngw", APIVersion, "CreateAIGWLLMAutoRouteRecommendation")
+    
+    
+    return
+}
+
+func NewCreateAIGWLLMAutoRouteRecommendationResponse() (response *CreateAIGWLLMAutoRouteRecommendationResponse) {
+    response = &CreateAIGWLLMAutoRouteRecommendationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateAIGWLLMAutoRouteRecommendation
+// 创建指定网关实例的 AUTO 路由推荐。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
+//  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
+//  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  LIMITEXCEEDED_LIMITEXCEEDED = "LimitExceeded.LimitExceeded"
+//  MISSINGPARAMETER_MISSPARAMETER = "MissingParameter.MissParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCENOTFOUND_RESOURCENOTFOUND = "ResourceNotFound.ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
+func (c *Client) CreateAIGWLLMAutoRouteRecommendation(request *CreateAIGWLLMAutoRouteRecommendationRequest) (response *CreateAIGWLLMAutoRouteRecommendationResponse, err error) {
+    return c.CreateAIGWLLMAutoRouteRecommendationWithContext(context.Background(), request)
+}
+
+// CreateAIGWLLMAutoRouteRecommendation
+// 创建指定网关实例的 AUTO 路由推荐。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
+//  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
+//  INVALIDPARAMETERVALUE_BADREQUESTFORMAT = "InvalidParameterValue.BadRequestFormat"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  LIMITEXCEEDED_LIMITEXCEEDED = "LimitExceeded.LimitExceeded"
+//  MISSINGPARAMETER_MISSPARAMETER = "MissingParameter.MissParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCENOTFOUND_RESOURCENOTFOUND = "ResourceNotFound.ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
+func (c *Client) CreateAIGWLLMAutoRouteRecommendationWithContext(ctx context.Context, request *CreateAIGWLLMAutoRouteRecommendationRequest) (response *CreateAIGWLLMAutoRouteRecommendationResponse, err error) {
+    if request == nil {
+        request = NewCreateAIGWLLMAutoRouteRecommendationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cngw", APIVersion, "CreateAIGWLLMAutoRouteRecommendation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateAIGWLLMAutoRouteRecommendation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateAIGWLLMAutoRouteRecommendationResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateAIGWMAGRequest() (request *CreateAIGWMAGRequest) {
     request = &CreateAIGWMAGRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2213,6 +2287,66 @@ func (c *Client) DeleteAIGWCustomGuardrailPolicyWithContext(ctx context.Context,
     request.SetContext(ctx)
     
     response = NewDeleteAIGWCustomGuardrailPolicyResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteAIGWLLMCustomModelRequest() (request *DeleteAIGWLLMCustomModelRequest) {
+    request = &DeleteAIGWLLMCustomModelRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cngw", APIVersion, "DeleteAIGWLLMCustomModel")
+    
+    
+    return
+}
+
+func NewDeleteAIGWLLMCustomModelResponse() (response *DeleteAIGWLLMCustomModelResponse) {
+    response = &DeleteAIGWLLMCustomModelResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteAIGWLLMCustomModel
+// 删除指定网关实例下的自定义模型。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
+//  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCENOTFOUND_RESOURCENOTFOUND = "ResourceNotFound.ResourceNotFound"
+//  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
+func (c *Client) DeleteAIGWLLMCustomModel(request *DeleteAIGWLLMCustomModelRequest) (response *DeleteAIGWLLMCustomModelResponse, err error) {
+    return c.DeleteAIGWLLMCustomModelWithContext(context.Background(), request)
+}
+
+// DeleteAIGWLLMCustomModel
+// 删除指定网关实例下的自定义模型。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
+//  FAILEDOPERATION_INTERNALERROR = "FailedOperation.InternalError"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCENOTFOUND_RESOURCENOTFOUND = "ResourceNotFound.ResourceNotFound"
+//  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
+func (c *Client) DeleteAIGWLLMCustomModelWithContext(ctx context.Context, request *DeleteAIGWLLMCustomModelRequest) (response *DeleteAIGWLLMCustomModelResponse, err error) {
+    if request == nil {
+        request = NewDeleteAIGWLLMCustomModelRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cngw", APIVersion, "DeleteAIGWLLMCustomModel")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteAIGWLLMCustomModel require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteAIGWLLMCustomModelResponse()
     err = c.Send(request, response)
     return
 }

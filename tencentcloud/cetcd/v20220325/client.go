@@ -217,6 +217,60 @@ func (c *Client) CreateEtcdSnapshotPolicyWithContext(ctx context.Context, reques
     return
 }
 
+func NewDeleteEtcdInstanceRequest() (request *DeleteEtcdInstanceRequest) {
+    request = &DeleteEtcdInstanceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cetcd", APIVersion, "DeleteEtcdInstance")
+    
+    
+    return
+}
+
+func NewDeleteEtcdInstanceResponse() (response *DeleteEtcdInstanceResponse) {
+    response = &DeleteEtcdInstanceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEtcdInstance
+// 删除etcd实例
+//
+// 可能返回的错误码:
+//  INTERNALERROR_DBRECORDNOTFOUND = "InternalError.DbRecordNotFound"
+//  INTERNALERROR_UNEXPECTEDINTERNAL = "InternalError.UnexpectedInternal"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeleteEtcdInstance(request *DeleteEtcdInstanceRequest) (response *DeleteEtcdInstanceResponse, err error) {
+    return c.DeleteEtcdInstanceWithContext(context.Background(), request)
+}
+
+// DeleteEtcdInstance
+// 删除etcd实例
+//
+// 可能返回的错误码:
+//  INTERNALERROR_DBRECORDNOTFOUND = "InternalError.DbRecordNotFound"
+//  INTERNALERROR_UNEXPECTEDINTERNAL = "InternalError.UnexpectedInternal"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeleteEtcdInstanceWithContext(ctx context.Context, request *DeleteEtcdInstanceRequest) (response *DeleteEtcdInstanceResponse, err error) {
+    if request == nil {
+        request = NewDeleteEtcdInstanceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cetcd", APIVersion, "DeleteEtcdInstance")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEtcdInstance require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEtcdInstanceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeEtcdAvailableVersionsRequest() (request *DescribeEtcdAvailableVersionsRequest) {
     request = &DescribeEtcdAvailableVersionsRequest{
         BaseRequest: &tchttp.BaseRequest{},

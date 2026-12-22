@@ -219,6 +219,312 @@ func (c *Client) CreateBaselineWithContext(ctx context.Context, request *CreateB
     return
 }
 
+func NewCreateBillingInstanceSemiCheckTaskRequest() (request *CreateBillingInstanceSemiCheckTaskRequest) {
+    request = &CreateBillingInstanceSemiCheckTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateBillingInstanceSemiCheckTask")
+    
+    
+    return
+}
+
+func NewCreateBillingInstanceSemiCheckTaskResponse() (response *CreateBillingInstanceSemiCheckTaskResponse) {
+    response = &CreateBillingInstanceSemiCheckTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateBillingInstanceSemiCheckTask
+// 创建纳管预检查任务
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateBillingInstanceSemiCheckTask(request *CreateBillingInstanceSemiCheckTaskRequest) (response *CreateBillingInstanceSemiCheckTaskResponse, err error) {
+    return c.CreateBillingInstanceSemiCheckTaskWithContext(context.Background(), request)
+}
+
+// CreateBillingInstanceSemiCheckTask
+// 创建纳管预检查任务
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateBillingInstanceSemiCheckTaskWithContext(ctx context.Context, request *CreateBillingInstanceSemiCheckTaskRequest) (response *CreateBillingInstanceSemiCheckTaskResponse, err error) {
+    if request == nil {
+        request = NewCreateBillingInstanceSemiCheckTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateBillingInstanceSemiCheckTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateBillingInstanceSemiCheckTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateBillingInstanceSemiCheckTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateBillingPostpaidSWInstancesRequest() (request *CreateBillingPostpaidSWInstancesRequest) {
+    request = &CreateBillingPostpaidSWInstancesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateBillingPostpaidSWInstances")
+    
+    
+    return
+}
+
+func NewCreateBillingPostpaidSWInstancesResponse() (response *CreateBillingPostpaidSWInstancesResponse) {
+    response = &CreateBillingPostpaidSWInstancesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateBillingPostpaidSWInstances
+// 创建按量计费的资源组纳管节点
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateBillingPostpaidSWInstances(request *CreateBillingPostpaidSWInstancesRequest) (response *CreateBillingPostpaidSWInstancesResponse, err error) {
+    return c.CreateBillingPostpaidSWInstancesWithContext(context.Background(), request)
+}
+
+// CreateBillingPostpaidSWInstances
+// 创建按量计费的资源组纳管节点
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateBillingPostpaidSWInstancesWithContext(ctx context.Context, request *CreateBillingPostpaidSWInstancesRequest) (response *CreateBillingPostpaidSWInstancesResponse, err error) {
+    if request == nil {
+        request = NewCreateBillingPostpaidSWInstancesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateBillingPostpaidSWInstances")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateBillingPostpaidSWInstances require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateBillingPostpaidSWInstancesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateBillingResourceGroupRequest() (request *CreateBillingResourceGroupRequest) {
+    request = &CreateBillingResourceGroupRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateBillingResourceGroup")
+    
+    
+    return
+}
+
+func NewCreateBillingResourceGroupResponse() (response *CreateBillingResourceGroupResponse) {
+    response = &CreateBillingResourceGroupResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateBillingResourceGroup
+// 创建资源组
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DUPLICATENAME = "FailedOperation.DuplicateName"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION_GENERATEIDFAIL = "FailedOperation.GenerateIdFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_ALREADYEXIST = "InvalidParameterValue.AlreadyExist"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  INVALIDPARAMETERVALUE_INVALIDNAME = "InvalidParameterValue.InvalidName"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) CreateBillingResourceGroup(request *CreateBillingResourceGroupRequest) (response *CreateBillingResourceGroupResponse, err error) {
+    return c.CreateBillingResourceGroupWithContext(context.Background(), request)
+}
+
+// CreateBillingResourceGroup
+// 创建资源组
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DUPLICATENAME = "FailedOperation.DuplicateName"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION_GENERATEIDFAIL = "FailedOperation.GenerateIdFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_ALREADYEXIST = "InvalidParameterValue.AlreadyExist"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  INVALIDPARAMETERVALUE_INVALIDNAME = "InvalidParameterValue.InvalidName"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) CreateBillingResourceGroupWithContext(ctx context.Context, request *CreateBillingResourceGroupRequest) (response *CreateBillingResourceGroupResponse, err error) {
+    if request == nil {
+        request = NewCreateBillingResourceGroupRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateBillingResourceGroup")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateBillingResourceGroup require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateBillingResourceGroupResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateBillingResourceInstanceRequest() (request *CreateBillingResourceInstanceRequest) {
+    request = &CreateBillingResourceInstanceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateBillingResourceInstance")
+    
+    
+    return
+}
+
+func NewCreateBillingResourceInstanceResponse() (response *CreateBillingResourceInstanceResponse) {
+    response = &CreateBillingResourceInstanceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateBillingResourceInstance
+// 真实下单购买节点请至控制台！
+//
+// 此接口仅用于校验子账号添加资源组节点资格(CAM鉴权)；
+//
+// 支持场景(资源组添加节点);
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+func (c *Client) CreateBillingResourceInstance(request *CreateBillingResourceInstanceRequest) (response *CreateBillingResourceInstanceResponse, err error) {
+    return c.CreateBillingResourceInstanceWithContext(context.Background(), request)
+}
+
+// CreateBillingResourceInstance
+// 真实下单购买节点请至控制台！
+//
+// 此接口仅用于校验子账号添加资源组节点资格(CAM鉴权)；
+//
+// 支持场景(资源组添加节点);
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+func (c *Client) CreateBillingResourceInstanceWithContext(ctx context.Context, request *CreateBillingResourceInstanceRequest) (response *CreateBillingResourceInstanceResponse, err error) {
+    if request == nil {
+        request = NewCreateBillingResourceInstanceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateBillingResourceInstance")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateBillingResourceInstance require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateBillingResourceInstanceResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateBillingResourceInstanceHealthCheckTaskRequest() (request *CreateBillingResourceInstanceHealthCheckTaskRequest) {
+    request = &CreateBillingResourceInstanceHealthCheckTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "CreateBillingResourceInstanceHealthCheckTask")
+    
+    
+    return
+}
+
+func NewCreateBillingResourceInstanceHealthCheckTaskResponse() (response *CreateBillingResourceInstanceHealthCheckTaskResponse) {
+    response = &CreateBillingResourceInstanceHealthCheckTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateBillingResourceInstanceHealthCheckTask
+// 创建资源组节点健康检测任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+func (c *Client) CreateBillingResourceInstanceHealthCheckTask(request *CreateBillingResourceInstanceHealthCheckTaskRequest) (response *CreateBillingResourceInstanceHealthCheckTaskResponse, err error) {
+    return c.CreateBillingResourceInstanceHealthCheckTaskWithContext(context.Background(), request)
+}
+
+// CreateBillingResourceInstanceHealthCheckTask
+// 创建资源组节点健康检测任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+func (c *Client) CreateBillingResourceInstanceHealthCheckTaskWithContext(ctx context.Context, request *CreateBillingResourceInstanceHealthCheckTaskRequest) (response *CreateBillingResourceInstanceHealthCheckTaskResponse, err error) {
+    if request == nil {
+        request = NewCreateBillingResourceInstanceHealthCheckTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "CreateBillingResourceInstanceHealthCheckTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateBillingResourceInstanceHealthCheckTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateBillingResourceInstanceHealthCheckTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateDataSourceRequest() (request *CreateDataSourceRequest) {
     request = &CreateDataSourceRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -242,7 +548,12 @@ func NewCreateDataSourceResponse() (response *CreateDataSourceResponse) {
 // 创建数据源
 //
 // 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
 func (c *Client) CreateDataSource(request *CreateDataSourceRequest) (response *CreateDataSourceResponse, err error) {
     return c.CreateDataSourceWithContext(context.Background(), request)
 }
@@ -251,7 +562,12 @@ func (c *Client) CreateDataSource(request *CreateDataSourceRequest) (response *C
 // 创建数据源
 //
 // 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
 func (c *Client) CreateDataSourceWithContext(ctx context.Context, request *CreateDataSourceRequest) (response *CreateDataSourceResponse, err error) {
     if request == nil {
         request = NewCreateDataSourceRequest()
@@ -3633,6 +3949,70 @@ func (c *Client) DescribeAnnotatedTaskListWithContext(ctx context.Context, reque
     return
 }
 
+func NewDescribeAvailableSWInstancesRequest() (request *DescribeAvailableSWInstancesRequest) {
+    request = &DescribeAvailableSWInstancesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeAvailableSWInstances")
+    
+    
+    return
+}
+
+func NewDescribeAvailableSWInstancesResponse() (response *DescribeAvailableSWInstancesResponse) {
+    response = &DescribeAvailableSWInstancesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAvailableSWInstances
+// 获取可纳管实例
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYSPECSFAILED = "FailedOperation.QuerySpecsFailed"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeAvailableSWInstances(request *DescribeAvailableSWInstancesRequest) (response *DescribeAvailableSWInstancesResponse, err error) {
+    return c.DescribeAvailableSWInstancesWithContext(context.Background(), request)
+}
+
+// DescribeAvailableSWInstances
+// 获取可纳管实例
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYSPECSFAILED = "FailedOperation.QuerySpecsFailed"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeAvailableSWInstancesWithContext(ctx context.Context, request *DescribeAvailableSWInstancesRequest) (response *DescribeAvailableSWInstancesResponse, err error) {
+    if request == nil {
+        request = NewDescribeAvailableSWInstancesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeAvailableSWInstances")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAvailableSWInstances require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAvailableSWInstancesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeBaselineComparisonDataRequest() (request *DescribeBaselineComparisonDataRequest) {
     request = &DescribeBaselineComparisonDataRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -3657,10 +4037,13 @@ func NewDescribeBaselineComparisonDataResponse() (response *DescribeBaselineComp
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYSPECSFAILED = "FailedOperation.QuerySpecsFailed"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
 //  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  OPERATIONDENIED = "OperationDenied"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeBaselineComparisonData(request *DescribeBaselineComparisonDataRequest) (response *DescribeBaselineComparisonDataResponse, err error) {
     return c.DescribeBaselineComparisonDataWithContext(context.Background(), request)
 }
@@ -3670,10 +4053,13 @@ func (c *Client) DescribeBaselineComparisonData(request *DescribeBaselineCompari
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYSPECSFAILED = "FailedOperation.QuerySpecsFailed"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
 //  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  OPERATIONDENIED = "OperationDenied"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeBaselineComparisonDataWithContext(ctx context.Context, request *DescribeBaselineComparisonDataRequest) (response *DescribeBaselineComparisonDataResponse, err error) {
     if request == nil {
         request = NewDescribeBaselineComparisonDataRequest()
@@ -3715,10 +4101,13 @@ func NewDescribeBaselineComparisonOverviewResponse() (response *DescribeBaseline
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYSPECSFAILED = "FailedOperation.QuerySpecsFailed"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
 //  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  OPERATIONDENIED = "OperationDenied"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeBaselineComparisonOverview(request *DescribeBaselineComparisonOverviewRequest) (response *DescribeBaselineComparisonOverviewResponse, err error) {
     return c.DescribeBaselineComparisonOverviewWithContext(context.Background(), request)
 }
@@ -3728,10 +4117,13 @@ func (c *Client) DescribeBaselineComparisonOverview(request *DescribeBaselineCom
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYSPECSFAILED = "FailedOperation.QuerySpecsFailed"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
 //  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  OPERATIONDENIED = "OperationDenied"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeBaselineComparisonOverviewWithContext(ctx context.Context, request *DescribeBaselineComparisonOverviewRequest) (response *DescribeBaselineComparisonOverviewResponse, err error) {
     if request == nil {
         request = NewDescribeBaselineComparisonOverviewRequest()
@@ -3773,10 +4165,13 @@ func NewDescribeBaselineListResponse() (response *DescribeBaselineListResponse) 
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYSPECSFAILED = "FailedOperation.QuerySpecsFailed"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
 //  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  OPERATIONDENIED = "OperationDenied"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeBaselineList(request *DescribeBaselineListRequest) (response *DescribeBaselineListResponse, err error) {
     return c.DescribeBaselineListWithContext(context.Background(), request)
 }
@@ -3786,10 +4181,13 @@ func (c *Client) DescribeBaselineList(request *DescribeBaselineListRequest) (res
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
-//  FAILEDOPERATION_EXECTAGFAIL = "FailedOperation.ExecTagFail"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYSPECSFAILED = "FailedOperation.QuerySpecsFailed"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
 //  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  OPERATIONDENIED = "OperationDenied"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeBaselineListWithContext(ctx context.Context, request *DescribeBaselineListRequest) (response *DescribeBaselineListResponse, err error) {
     if request == nil {
         request = NewDescribeBaselineListRequest()
@@ -3803,6 +4201,70 @@ func (c *Client) DescribeBaselineListWithContext(ctx context.Context, request *D
     request.SetContext(ctx)
     
     response = NewDescribeBaselineListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeBillingPermissionResourceGroupsRequest() (request *DescribeBillingPermissionResourceGroupsRequest) {
+    request = &DescribeBillingPermissionResourceGroupsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeBillingPermissionResourceGroups")
+    
+    
+    return
+}
+
+func NewDescribeBillingPermissionResourceGroupsResponse() (response *DescribeBillingPermissionResourceGroupsResponse) {
+    response = &DescribeBillingPermissionResourceGroupsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeBillingPermissionResourceGroups
+// 获取有权限的资源组
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYSPECSFAILED = "FailedOperation.QuerySpecsFailed"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeBillingPermissionResourceGroups(request *DescribeBillingPermissionResourceGroupsRequest) (response *DescribeBillingPermissionResourceGroupsResponse, err error) {
+    return c.DescribeBillingPermissionResourceGroupsWithContext(context.Background(), request)
+}
+
+// DescribeBillingPermissionResourceGroups
+// 获取有权限的资源组
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYSPECSFAILED = "FailedOperation.QuerySpecsFailed"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeBillingPermissionResourceGroupsWithContext(ctx context.Context, request *DescribeBillingPermissionResourceGroupsRequest) (response *DescribeBillingPermissionResourceGroupsResponse, err error) {
+    if request == nil {
+        request = NewDescribeBillingPermissionResourceGroupsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeBillingPermissionResourceGroups")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeBillingPermissionResourceGroups require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeBillingPermissionResourceGroupsResponse()
     err = c.Send(request, response)
     return
 }
@@ -3975,6 +4437,68 @@ func (c *Client) DescribeBillingResourceGroupAttachedWorkspacesWithContext(ctx c
     return
 }
 
+func NewDescribeBillingResourceGroupRunningJobsRequest() (request *DescribeBillingResourceGroupRunningJobsRequest) {
+    request = &DescribeBillingResourceGroupRunningJobsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeBillingResourceGroupRunningJobs")
+    
+    
+    return
+}
+
+func NewDescribeBillingResourceGroupRunningJobsResponse() (response *DescribeBillingResourceGroupRunningJobsResponse) {
+    response = &DescribeBillingResourceGroupRunningJobsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeBillingResourceGroupRunningJobs
+// 查询资源组运行中的任务
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CALLCLUSTERFAIL = "FailedOperation.CallClusterFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_TGWINVALIDINTERFACE = "InvalidParameter.TgwInvalidInterface"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeBillingResourceGroupRunningJobs(request *DescribeBillingResourceGroupRunningJobsRequest) (response *DescribeBillingResourceGroupRunningJobsResponse, err error) {
+    return c.DescribeBillingResourceGroupRunningJobsWithContext(context.Background(), request)
+}
+
+// DescribeBillingResourceGroupRunningJobs
+// 查询资源组运行中的任务
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CALLCLUSTERFAIL = "FailedOperation.CallClusterFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_TGWINVALIDINTERFACE = "InvalidParameter.TgwInvalidInterface"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeBillingResourceGroupRunningJobsWithContext(ctx context.Context, request *DescribeBillingResourceGroupRunningJobsRequest) (response *DescribeBillingResourceGroupRunningJobsResponse, err error) {
+    if request == nil {
+        request = NewDescribeBillingResourceGroupRunningJobsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeBillingResourceGroupRunningJobs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeBillingResourceGroupRunningJobs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeBillingResourceGroupRunningJobsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeBillingResourceGroupsRequest() (request *DescribeBillingResourceGroupsRequest) {
     request = &DescribeBillingResourceGroupsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -4113,6 +4637,74 @@ func (c *Client) DescribeBillingResourceInstanceRunningJobsWithContext(ctx conte
     request.SetContext(ctx)
     
     response = NewDescribeBillingResourceInstanceRunningJobsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeBillingResourceInstanceStatusStatisticRequest() (request *DescribeBillingResourceInstanceStatusStatisticRequest) {
+    request = &DescribeBillingResourceInstanceStatusStatisticRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeBillingResourceInstanceStatusStatistic")
+    
+    
+    return
+}
+
+func NewDescribeBillingResourceInstanceStatusStatisticResponse() (response *DescribeBillingResourceInstanceStatusStatisticResponse) {
+    response = &DescribeBillingResourceInstanceStatusStatisticResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeBillingResourceInstanceStatusStatistic
+// 查询资源组节点状态统计
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  FAILEDOPERATION_UNMARSHALDATA = "FailedOperation.UnmarshalData"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeBillingResourceInstanceStatusStatistic(request *DescribeBillingResourceInstanceStatusStatisticRequest) (response *DescribeBillingResourceInstanceStatusStatisticResponse, err error) {
+    return c.DescribeBillingResourceInstanceStatusStatisticWithContext(context.Background(), request)
+}
+
+// DescribeBillingResourceInstanceStatusStatistic
+// 查询资源组节点状态统计
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_NOPERMISSION = "AuthFailure.NoPermission"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  FAILEDOPERATION_UNMARSHALDATA = "FailedOperation.UnmarshalData"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeBillingResourceInstanceStatusStatisticWithContext(ctx context.Context, request *DescribeBillingResourceInstanceStatusStatisticRequest) (response *DescribeBillingResourceInstanceStatusStatisticResponse, err error) {
+    if request == nil {
+        request = NewDescribeBillingResourceInstanceStatusStatisticRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeBillingResourceInstanceStatusStatistic")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeBillingResourceInstanceStatusStatistic require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeBillingResourceInstanceStatusStatisticResponse()
     err = c.Send(request, response)
     return
 }
@@ -4293,6 +4885,56 @@ func (c *Client) DescribeBuildInImagesWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewDescribeBuildInImagesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCVMSemiPrecheckRequest() (request *DescribeCVMSemiPrecheckRequest) {
+    request = &DescribeCVMSemiPrecheckRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DescribeCVMSemiPrecheck")
+    
+    
+    return
+}
+
+func NewDescribeCVMSemiPrecheckResponse() (response *DescribeCVMSemiPrecheckResponse) {
+    response = &DescribeCVMSemiPrecheckResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCVMSemiPrecheck
+// 在纳管CVM节点前，检查CVM节点的配置是否符合纳管要求
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+func (c *Client) DescribeCVMSemiPrecheck(request *DescribeCVMSemiPrecheckRequest) (response *DescribeCVMSemiPrecheckResponse, err error) {
+    return c.DescribeCVMSemiPrecheckWithContext(context.Background(), request)
+}
+
+// DescribeCVMSemiPrecheck
+// 在纳管CVM节点前，检查CVM节点的配置是否符合纳管要求
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+func (c *Client) DescribeCVMSemiPrecheckWithContext(ctx context.Context, request *DescribeCVMSemiPrecheckRequest) (response *DescribeCVMSemiPrecheckResponse, err error) {
+    if request == nil {
+        request = NewDescribeCVMSemiPrecheckRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DescribeCVMSemiPrecheck")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCVMSemiPrecheck require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCVMSemiPrecheckResponse()
     err = c.Send(request, response)
     return
 }
@@ -10707,6 +11349,618 @@ func (c *Client) ModifyBaselineWithContext(ctx context.Context, request *ModifyB
     return
 }
 
+func NewModifyBillingResourceGroupRequest() (request *ModifyBillingResourceGroupRequest) {
+    request = &ModifyBillingResourceGroupRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyBillingResourceGroup")
+    
+    
+    return
+}
+
+func NewModifyBillingResourceGroupResponse() (response *ModifyBillingResourceGroupResponse) {
+    response = &ModifyBillingResourceGroupResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBillingResourceGroup
+// 更新资源组名称以及标签绑定
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroup(request *ModifyBillingResourceGroupRequest) (response *ModifyBillingResourceGroupResponse, err error) {
+    return c.ModifyBillingResourceGroupWithContext(context.Background(), request)
+}
+
+// ModifyBillingResourceGroup
+// 更新资源组名称以及标签绑定
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupWithContext(ctx context.Context, request *ModifyBillingResourceGroupRequest) (response *ModifyBillingResourceGroupResponse, err error) {
+    if request == nil {
+        request = NewModifyBillingResourceGroupRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyBillingResourceGroup")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBillingResourceGroup require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBillingResourceGroupResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyBillingResourceGroupAttachedWorkspacesRequest() (request *ModifyBillingResourceGroupAttachedWorkspacesRequest) {
+    request = &ModifyBillingResourceGroupAttachedWorkspacesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyBillingResourceGroupAttachedWorkspaces")
+    
+    
+    return
+}
+
+func NewModifyBillingResourceGroupAttachedWorkspacesResponse() (response *ModifyBillingResourceGroupAttachedWorkspacesResponse) {
+    response = &ModifyBillingResourceGroupAttachedWorkspacesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBillingResourceGroupAttachedWorkspaces
+// 修改资源组关联的工作空间列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupAttachedWorkspaces(request *ModifyBillingResourceGroupAttachedWorkspacesRequest) (response *ModifyBillingResourceGroupAttachedWorkspacesResponse, err error) {
+    return c.ModifyBillingResourceGroupAttachedWorkspacesWithContext(context.Background(), request)
+}
+
+// ModifyBillingResourceGroupAttachedWorkspaces
+// 修改资源组关联的工作空间列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupAttachedWorkspacesWithContext(ctx context.Context, request *ModifyBillingResourceGroupAttachedWorkspacesRequest) (response *ModifyBillingResourceGroupAttachedWorkspacesResponse, err error) {
+    if request == nil {
+        request = NewModifyBillingResourceGroupAttachedWorkspacesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyBillingResourceGroupAttachedWorkspaces")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBillingResourceGroupAttachedWorkspaces require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBillingResourceGroupAttachedWorkspacesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyBillingResourceGroupContainerNetworkRequest() (request *ModifyBillingResourceGroupContainerNetworkRequest) {
+    request = &ModifyBillingResourceGroupContainerNetworkRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyBillingResourceGroupContainerNetwork")
+    
+    
+    return
+}
+
+func NewModifyBillingResourceGroupContainerNetworkResponse() (response *ModifyBillingResourceGroupContainerNetworkResponse) {
+    response = &ModifyBillingResourceGroupContainerNetworkResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBillingResourceGroupContainerNetwork
+// 更新第三方资源组独立容器网络配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupContainerNetwork(request *ModifyBillingResourceGroupContainerNetworkRequest) (response *ModifyBillingResourceGroupContainerNetworkResponse, err error) {
+    return c.ModifyBillingResourceGroupContainerNetworkWithContext(context.Background(), request)
+}
+
+// ModifyBillingResourceGroupContainerNetwork
+// 更新第三方资源组独立容器网络配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupContainerNetworkWithContext(ctx context.Context, request *ModifyBillingResourceGroupContainerNetworkRequest) (response *ModifyBillingResourceGroupContainerNetworkResponse, err error) {
+    if request == nil {
+        request = NewModifyBillingResourceGroupContainerNetworkRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyBillingResourceGroupContainerNetwork")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBillingResourceGroupContainerNetwork require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBillingResourceGroupContainerNetworkResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyBillingResourceGroupEnableModelsRequest() (request *ModifyBillingResourceGroupEnableModelsRequest) {
+    request = &ModifyBillingResourceGroupEnableModelsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyBillingResourceGroupEnableModels")
+    
+    
+    return
+}
+
+func NewModifyBillingResourceGroupEnableModelsResponse() (response *ModifyBillingResourceGroupEnableModelsResponse) {
+    response = &ModifyBillingResourceGroupEnableModelsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBillingResourceGroupEnableModels
+// 更新资源组可用模块
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupEnableModels(request *ModifyBillingResourceGroupEnableModelsRequest) (response *ModifyBillingResourceGroupEnableModelsResponse, err error) {
+    return c.ModifyBillingResourceGroupEnableModelsWithContext(context.Background(), request)
+}
+
+// ModifyBillingResourceGroupEnableModels
+// 更新资源组可用模块
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupEnableModelsWithContext(ctx context.Context, request *ModifyBillingResourceGroupEnableModelsRequest) (response *ModifyBillingResourceGroupEnableModelsResponse, err error) {
+    if request == nil {
+        request = NewModifyBillingResourceGroupEnableModelsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyBillingResourceGroupEnableModels")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBillingResourceGroupEnableModels require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBillingResourceGroupEnableModelsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyBillingResourceGroupHotBackupRequest() (request *ModifyBillingResourceGroupHotBackupRequest) {
+    request = &ModifyBillingResourceGroupHotBackupRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyBillingResourceGroupHotBackup")
+    
+    
+    return
+}
+
+func NewModifyBillingResourceGroupHotBackupResponse() (response *ModifyBillingResourceGroupHotBackupResponse) {
+    response = &ModifyBillingResourceGroupHotBackupResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBillingResourceGroupHotBackup
+// 更新是否热备资源组
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupHotBackup(request *ModifyBillingResourceGroupHotBackupRequest) (response *ModifyBillingResourceGroupHotBackupResponse, err error) {
+    return c.ModifyBillingResourceGroupHotBackupWithContext(context.Background(), request)
+}
+
+// ModifyBillingResourceGroupHotBackup
+// 更新是否热备资源组
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupHotBackupWithContext(ctx context.Context, request *ModifyBillingResourceGroupHotBackupRequest) (response *ModifyBillingResourceGroupHotBackupResponse, err error) {
+    if request == nil {
+        request = NewModifyBillingResourceGroupHotBackupRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyBillingResourceGroupHotBackup")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBillingResourceGroupHotBackup require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBillingResourceGroupHotBackupResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyBillingResourceGroupPresetResourceRequest() (request *ModifyBillingResourceGroupPresetResourceRequest) {
+    request = &ModifyBillingResourceGroupPresetResourceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyBillingResourceGroupPresetResource")
+    
+    
+    return
+}
+
+func NewModifyBillingResourceGroupPresetResourceResponse() (response *ModifyBillingResourceGroupPresetResourceResponse) {
+    response = &ModifyBillingResourceGroupPresetResourceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBillingResourceGroupPresetResource
+// 更新资源组预设资源
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupPresetResource(request *ModifyBillingResourceGroupPresetResourceRequest) (response *ModifyBillingResourceGroupPresetResourceResponse, err error) {
+    return c.ModifyBillingResourceGroupPresetResourceWithContext(context.Background(), request)
+}
+
+// ModifyBillingResourceGroupPresetResource
+// 更新资源组预设资源
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupPresetResourceWithContext(ctx context.Context, request *ModifyBillingResourceGroupPresetResourceRequest) (response *ModifyBillingResourceGroupPresetResourceResponse, err error) {
+    if request == nil {
+        request = NewModifyBillingResourceGroupPresetResourceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyBillingResourceGroupPresetResource")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBillingResourceGroupPresetResource require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBillingResourceGroupPresetResourceResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyBillingResourceGroupQuotaRequest() (request *ModifyBillingResourceGroupQuotaRequest) {
+    request = &ModifyBillingResourceGroupQuotaRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyBillingResourceGroupQuota")
+    
+    
+    return
+}
+
+func NewModifyBillingResourceGroupQuotaResponse() (response *ModifyBillingResourceGroupQuotaResponse) {
+    response = &ModifyBillingResourceGroupQuotaResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBillingResourceGroupQuota
+// 修改资源组配额
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupQuota(request *ModifyBillingResourceGroupQuotaRequest) (response *ModifyBillingResourceGroupQuotaResponse, err error) {
+    return c.ModifyBillingResourceGroupQuotaWithContext(context.Background(), request)
+}
+
+// ModifyBillingResourceGroupQuota
+// 修改资源组配额
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupQuotaWithContext(ctx context.Context, request *ModifyBillingResourceGroupQuotaRequest) (response *ModifyBillingResourceGroupQuotaResponse, err error) {
+    if request == nil {
+        request = NewModifyBillingResourceGroupQuotaRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyBillingResourceGroupQuota")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBillingResourceGroupQuota require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBillingResourceGroupQuotaResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyBillingResourceGroupScheduleStrategyRequest() (request *ModifyBillingResourceGroupScheduleStrategyRequest) {
+    request = &ModifyBillingResourceGroupScheduleStrategyRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyBillingResourceGroupScheduleStrategy")
+    
+    
+    return
+}
+
+func NewModifyBillingResourceGroupScheduleStrategyResponse() (response *ModifyBillingResourceGroupScheduleStrategyResponse) {
+    response = &ModifyBillingResourceGroupScheduleStrategyResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBillingResourceGroupScheduleStrategy
+// 更新资源组资源出借范围、调度策略、回收策略
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupScheduleStrategy(request *ModifyBillingResourceGroupScheduleStrategyRequest) (response *ModifyBillingResourceGroupScheduleStrategyResponse, err error) {
+    return c.ModifyBillingResourceGroupScheduleStrategyWithContext(context.Background(), request)
+}
+
+// ModifyBillingResourceGroupScheduleStrategy
+// 更新资源组资源出借范围、调度策略、回收策略
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupScheduleStrategyWithContext(ctx context.Context, request *ModifyBillingResourceGroupScheduleStrategyRequest) (response *ModifyBillingResourceGroupScheduleStrategyResponse, err error) {
+    if request == nil {
+        request = NewModifyBillingResourceGroupScheduleStrategyRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyBillingResourceGroupScheduleStrategy")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBillingResourceGroupScheduleStrategy require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBillingResourceGroupScheduleStrategyResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyBillingResourceGroupSpaceEditEnabledRequest() (request *ModifyBillingResourceGroupSpaceEditEnabledRequest) {
+    request = &ModifyBillingResourceGroupSpaceEditEnabledRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ModifyBillingResourceGroupSpaceEditEnabled")
+    
+    
+    return
+}
+
+func NewModifyBillingResourceGroupSpaceEditEnabledResponse() (response *ModifyBillingResourceGroupSpaceEditEnabledResponse) {
+    response = &ModifyBillingResourceGroupSpaceEditEnabledResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBillingResourceGroupSpaceEditEnabled
+// 修改资源组空间内编辑开关
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupSpaceEditEnabled(request *ModifyBillingResourceGroupSpaceEditEnabledRequest) (response *ModifyBillingResourceGroupSpaceEditEnabledResponse, err error) {
+    return c.ModifyBillingResourceGroupSpaceEditEnabledWithContext(context.Background(), request)
+}
+
+// ModifyBillingResourceGroupSpaceEditEnabled
+// 修改资源组空间内编辑开关
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
+func (c *Client) ModifyBillingResourceGroupSpaceEditEnabledWithContext(ctx context.Context, request *ModifyBillingResourceGroupSpaceEditEnabledRequest) (response *ModifyBillingResourceGroupSpaceEditEnabledResponse, err error) {
+    if request == nil {
+        request = NewModifyBillingResourceGroupSpaceEditEnabledRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ModifyBillingResourceGroupSpaceEditEnabled")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBillingResourceGroupSpaceEditEnabled require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBillingResourceGroupSpaceEditEnabledResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyEvaluationModelInfoRequest() (request *ModifyEvaluationModelInfoRequest) {
     request = &ModifyEvaluationModelInfoRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -10730,7 +11984,16 @@ func NewModifyEvaluationModelInfoResponse() (response *ModifyEvaluationModelInfo
 // 编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
 //
 // 可能返回的错误码:
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
 func (c *Client) ModifyEvaluationModelInfo(request *ModifyEvaluationModelInfoRequest) (response *ModifyEvaluationModelInfoResponse, err error) {
     return c.ModifyEvaluationModelInfoWithContext(context.Background(), request)
 }
@@ -10739,7 +12002,16 @@ func (c *Client) ModifyEvaluationModelInfo(request *ModifyEvaluationModelInfoReq
 // 编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
 //
 // 可能返回的错误码:
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
 func (c *Client) ModifyEvaluationModelInfoWithContext(ctx context.Context, request *ModifyEvaluationModelInfoRequest) (response *ModifyEvaluationModelInfoResponse, err error) {
     if request == nil {
         request = NewModifyEvaluationModelInfoRequest()
@@ -10780,7 +12052,16 @@ func NewModifyEvaluationSetResponse() (response *ModifyEvaluationSetResponse) {
 // 编辑评测项
 //
 // 可能返回的错误码:
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
 func (c *Client) ModifyEvaluationSet(request *ModifyEvaluationSetRequest) (response *ModifyEvaluationSetResponse, err error) {
     return c.ModifyEvaluationSetWithContext(context.Background(), request)
 }
@@ -10789,7 +12070,16 @@ func (c *Client) ModifyEvaluationSet(request *ModifyEvaluationSetRequest) (respo
 // 编辑评测项
 //
 // 可能返回的错误码:
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
 func (c *Client) ModifyEvaluationSetWithContext(ctx context.Context, request *ModifyEvaluationSetRequest) (response *ModifyEvaluationSetResponse, err error) {
     if request == nil {
         request = NewModifyEvaluationSetRequest()
@@ -10830,7 +12120,16 @@ func NewModifyEvaluationTemplateResponse() (response *ModifyEvaluationTemplateRe
 // 编辑评测模板
 //
 // 可能返回的错误码:
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
 func (c *Client) ModifyEvaluationTemplate(request *ModifyEvaluationTemplateRequest) (response *ModifyEvaluationTemplateResponse, err error) {
     return c.ModifyEvaluationTemplateWithContext(context.Background(), request)
 }
@@ -10839,7 +12138,16 @@ func (c *Client) ModifyEvaluationTemplate(request *ModifyEvaluationTemplateReque
 // 编辑评测模板
 //
 // 可能返回的错误码:
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  INVALIDPARAMETERVALUE_DUPLICATENAME = "InvalidParameterValue.DuplicateName"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_RESOURCEGROUPNOTFOUND = "ResourceNotFound.ResourceGroupNotFound"
 func (c *Client) ModifyEvaluationTemplateWithContext(ctx context.Context, request *ModifyEvaluationTemplateRequest) (response *ModifyEvaluationTemplateResponse, err error) {
     if request == nil {
         request = NewModifyEvaluationTemplateRequest()
@@ -12277,6 +13585,64 @@ func (c *Client) PushTrainingMetricsWithContext(ctx context.Context, request *Pu
     request.SetContext(ctx)
     
     response = NewPushTrainingMetricsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewReleaseBillingPostpaidSWInstancesRequest() (request *ReleaseBillingPostpaidSWInstancesRequest) {
+    request = &ReleaseBillingPostpaidSWInstancesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "ReleaseBillingPostpaidSWInstances")
+    
+    
+    return
+}
+
+func NewReleaseBillingPostpaidSWInstancesResponse() (response *ReleaseBillingPostpaidSWInstancesResponse) {
+    response = &ReleaseBillingPostpaidSWInstancesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ReleaseBillingPostpaidSWInstances
+// 释放按量计费的纳管节点
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CLSSERVICENOTACTIVED = "FailedOperation.ClsServiceNotActived"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ReleaseBillingPostpaidSWInstances(request *ReleaseBillingPostpaidSWInstancesRequest) (response *ReleaseBillingPostpaidSWInstancesResponse, err error) {
+    return c.ReleaseBillingPostpaidSWInstancesWithContext(context.Background(), request)
+}
+
+// ReleaseBillingPostpaidSWInstances
+// 释放按量计费的纳管节点
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CLSSERVICENOTACTIVED = "FailedOperation.ClsServiceNotActived"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ReleaseBillingPostpaidSWInstancesWithContext(ctx context.Context, request *ReleaseBillingPostpaidSWInstancesRequest) (response *ReleaseBillingPostpaidSWInstancesResponse, err error) {
+    if request == nil {
+        request = NewReleaseBillingPostpaidSWInstancesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "ReleaseBillingPostpaidSWInstances")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ReleaseBillingPostpaidSWInstances require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewReleaseBillingPostpaidSWInstancesResponse()
     err = c.Send(request, response)
     return
 }

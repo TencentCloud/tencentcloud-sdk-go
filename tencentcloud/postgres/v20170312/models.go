@@ -7186,6 +7186,12 @@ type DescribeTasksRequestParams struct {
 
 	// <p>排序方式，包括升序：asc，降序：desc，默认为desc。</p>
 	OrderByType *string `json:"OrderByType,omitnil,omitempty" name:"OrderByType"`
+
+	// <p>按任务类型过滤</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/409/116177">DescribeTasks</a> 返回值 <code>TaskSet</code></p>
+	TaskType []*string `json:"TaskType,omitnil,omitempty" name:"TaskType"`
+
+	// <p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p>
+	Status []*string `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 type DescribeTasksRequest struct {
@@ -7214,6 +7220,12 @@ type DescribeTasksRequest struct {
 
 	// <p>排序方式，包括升序：asc，降序：desc，默认为desc。</p>
 	OrderByType *string `json:"OrderByType,omitnil,omitempty" name:"OrderByType"`
+
+	// <p>按任务类型过滤</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/409/116177">DescribeTasks</a> 返回值 <code>TaskSet</code></p>
+	TaskType []*string `json:"TaskType,omitnil,omitempty" name:"TaskType"`
+
+	// <p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p>
+	Status []*string `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 func (r *DescribeTasksRequest) ToJsonString() string {
@@ -7236,6 +7248,8 @@ func (r *DescribeTasksRequest) FromJsonString(s string) error {
 	delete(f, "Offset")
 	delete(f, "OrderBy")
 	delete(f, "OrderByType")
+	delete(f, "TaskType")
+	delete(f, "Status")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeTasksRequest has unknown keys!", "")
 	}

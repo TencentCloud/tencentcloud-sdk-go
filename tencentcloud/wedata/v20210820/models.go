@@ -6591,6 +6591,9 @@ type CreateTaskVersionDsRequestParams struct {
 
 	// <p>MAKEUP:补录缺失的实例;FORCE_SUCCESS:将缺失的实例置成功;SKIP:不处理，忽略缺失的实例</p>
 	MissingInstanceStrategy *string `json:"MissingInstanceStrategy,omitnil,omitempty" name:"MissingInstanceStrategy"`
+
+	// foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交）
+	SelectedSonTaskIds []*string `json:"SelectedSonTaskIds,omitnil,omitempty" name:"SelectedSonTaskIds"`
 }
 
 type CreateTaskVersionDsRequest struct {
@@ -6628,6 +6631,9 @@ type CreateTaskVersionDsRequest struct {
 
 	// <p>MAKEUP:补录缺失的实例;FORCE_SUCCESS:将缺失的实例置成功;SKIP:不处理，忽略缺失的实例</p>
 	MissingInstanceStrategy *string `json:"MissingInstanceStrategy,omitnil,omitempty" name:"MissingInstanceStrategy"`
+
+	// foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交）
+	SelectedSonTaskIds []*string `json:"SelectedSonTaskIds,omitnil,omitempty" name:"SelectedSonTaskIds"`
 }
 
 func (r *CreateTaskVersionDsRequest) ToJsonString() string {
@@ -6653,6 +6659,7 @@ func (r *CreateTaskVersionDsRequest) FromJsonString(s string) error {
 	delete(f, "EnableMakeUp")
 	delete(f, "AssignApprovalList")
 	delete(f, "MissingInstanceStrategy")
+	delete(f, "SelectedSonTaskIds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateTaskVersionDsRequest has unknown keys!", "")
 	}
@@ -46169,6 +46176,10 @@ type WorkflowDsDTO struct {
 	// <p>工作流标签列表，仅工作流调度模式返回</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	WorkflowLabels []*WorkflowLabel `json:"WorkflowLabels,omitnil,omitempty" name:"WorkflowLabels"`
+
+	// <p>工作流调度触发方式</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TriggerMode *string `json:"TriggerMode,omitnil,omitempty" name:"TriggerMode"`
 }
 
 type WorkflowExtOpsDto struct {

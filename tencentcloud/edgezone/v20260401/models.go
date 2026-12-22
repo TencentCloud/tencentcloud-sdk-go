@@ -91,6 +91,16 @@ func (r *ApplyPublicIpsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type BgpNeighborAddress struct {
+	// <p>公网IPv4</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Ipv4 *string `json:"Ipv4,omitnil,omitempty" name:"Ipv4"`
+
+	// <p>公网IPv6</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Ipv6 *string `json:"Ipv6,omitnil,omitempty" name:"Ipv6"`
+}
+
 // Predefined struct for user
 type CreateEdgeNodeServiceRequestParams struct {
 	// 可用区代码，如 ap-guangzhou-1。
@@ -382,6 +392,15 @@ type CreatePublicNetworkInstanceRequestParams struct {
 
 	// <p>公网实例类型</p><p>枚举值：</p><ul><li>standard： 标准型(默认)</li><li>custom： 自定义型(暂不支持创建)</li></ul>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+	OspfAreaId *uint64 `json:"OspfAreaId,omitnil,omitempty" name:"OspfAreaId"`
+
+	// <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p>
+	OspfHelloInterval *uint64 `json:"OspfHelloInterval,omitnil,omitempty" name:"OspfHelloInterval"`
+
+	// <p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p>
+	OspfMd5Password *string `json:"OspfMd5Password,omitnil,omitempty" name:"OspfMd5Password"`
 }
 
 type CreatePublicNetworkInstanceRequest struct {
@@ -410,6 +429,15 @@ type CreatePublicNetworkInstanceRequest struct {
 
 	// <p>公网实例类型</p><p>枚举值：</p><ul><li>standard： 标准型(默认)</li><li>custom： 自定义型(暂不支持创建)</li></ul>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+	OspfAreaId *uint64 `json:"OspfAreaId,omitnil,omitempty" name:"OspfAreaId"`
+
+	// <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p>
+	OspfHelloInterval *uint64 `json:"OspfHelloInterval,omitnil,omitempty" name:"OspfHelloInterval"`
+
+	// <p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p>
+	OspfMd5Password *string `json:"OspfMd5Password,omitnil,omitempty" name:"OspfMd5Password"`
 }
 
 func (r *CreatePublicNetworkInstanceRequest) ToJsonString() string {
@@ -432,6 +460,9 @@ func (r *CreatePublicNetworkInstanceRequest) FromJsonString(s string) error {
 	delete(f, "BgpAsNumber")
 	delete(f, "BgpPassword")
 	delete(f, "InstanceType")
+	delete(f, "OspfAreaId")
+	delete(f, "OspfHelloInterval")
+	delete(f, "OspfMd5Password")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreatePublicNetworkInstanceRequest has unknown keys!", "")
 	}
@@ -967,38 +998,38 @@ func (r *DescribePublicIpsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribePublicNetworkInstancesRequestParams struct {
-	// 公网实例ID
+	// <p>公网实例ID</p>
 	NetworkInstanceId *string `json:"NetworkInstanceId,omitnil,omitempty" name:"NetworkInstanceId"`
 
-	// 公网实例名称
+	// <p>公网实例名称</p>
 	NetworkInstanceName *string `json:"NetworkInstanceName,omitnil,omitempty" name:"NetworkInstanceName"`
 
-	// 可用区Id
+	// <p>可用区ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// 分页偏移量，默认 0
+	// <p>分页偏移量，默认 0</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页数量，默认 20，最大 100
+	// <p>每页数量，默认 20，最大 100</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type DescribePublicNetworkInstancesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 公网实例ID
+	// <p>公网实例ID</p>
 	NetworkInstanceId *string `json:"NetworkInstanceId,omitnil,omitempty" name:"NetworkInstanceId"`
 
-	// 公网实例名称
+	// <p>公网实例名称</p>
 	NetworkInstanceName *string `json:"NetworkInstanceName,omitnil,omitempty" name:"NetworkInstanceName"`
 
-	// 可用区Id
+	// <p>可用区ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// 分页偏移量，默认 0
+	// <p>分页偏移量，默认 0</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 每页数量，默认 20，最大 100
+	// <p>每页数量，默认 20，最大 100</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -1027,10 +1058,10 @@ func (r *DescribePublicNetworkInstancesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribePublicNetworkInstancesResponseParams struct {
-	// 公网实例总数
+	// <p>公网实例总数</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 公网实例集合
+	// <p>公网实例集合</p>
 	PublicNetworkInstanceSet []*PublicNetworkInstanceInfo `json:"PublicNetworkInstanceSet,omitnil,omitempty" name:"PublicNetworkInstanceSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1496,21 +1527,51 @@ func (r *ModifyPrivateNetworkInstanceResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyPublicNetworkInstanceRequestParams struct {
-	// 公网实例 ID
+	// <p>公网实例 ID</p>
 	NetworkInstanceId *string `json:"NetworkInstanceId,omitnil,omitempty" name:"NetworkInstanceId"`
 
-	// 新实例名称
+	// <p>新实例名称</p>
 	NetworkInstanceName *string `json:"NetworkInstanceName,omitnil,omitempty" name:"NetworkInstanceName"`
+
+	// <p>新带宽</p>
+	Bandwidth *uint64 `json:"Bandwidth,omitnil,omitempty" name:"Bandwidth"`
+
+	// <p>BGP AS号，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+	BgpAsNumber *uint64 `json:"BgpAsNumber,omitnil,omitempty" name:"BgpAsNumber"`
+
+	// <p>BGP认证密码，传空字符串表示清除密码，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+	BgpPassword *string `json:"BgpPassword,omitnil,omitempty" name:"BgpPassword"`
+
+	// <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+	OspfAreaId *uint64 `json:"OspfAreaId,omitnil,omitempty" name:"OspfAreaId"`
+
+	// <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p>
+	OspfHelloInterval *uint64 `json:"OspfHelloInterval,omitnil,omitempty" name:"OspfHelloInterval"`
 }
 
 type ModifyPublicNetworkInstanceRequest struct {
 	*tchttp.BaseRequest
 	
-	// 公网实例 ID
+	// <p>公网实例 ID</p>
 	NetworkInstanceId *string `json:"NetworkInstanceId,omitnil,omitempty" name:"NetworkInstanceId"`
 
-	// 新实例名称
+	// <p>新实例名称</p>
 	NetworkInstanceName *string `json:"NetworkInstanceName,omitnil,omitempty" name:"NetworkInstanceName"`
+
+	// <p>新带宽</p>
+	Bandwidth *uint64 `json:"Bandwidth,omitnil,omitempty" name:"Bandwidth"`
+
+	// <p>BGP AS号，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+	BgpAsNumber *uint64 `json:"BgpAsNumber,omitnil,omitempty" name:"BgpAsNumber"`
+
+	// <p>BGP认证密码，传空字符串表示清除密码，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+	BgpPassword *string `json:"BgpPassword,omitnil,omitempty" name:"BgpPassword"`
+
+	// <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+	OspfAreaId *uint64 `json:"OspfAreaId,omitnil,omitempty" name:"OspfAreaId"`
+
+	// <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p>
+	OspfHelloInterval *uint64 `json:"OspfHelloInterval,omitnil,omitempty" name:"OspfHelloInterval"`
 }
 
 func (r *ModifyPublicNetworkInstanceRequest) ToJsonString() string {
@@ -1527,6 +1588,11 @@ func (r *ModifyPublicNetworkInstanceRequest) FromJsonString(s string) error {
 	}
 	delete(f, "NetworkInstanceId")
 	delete(f, "NetworkInstanceName")
+	delete(f, "Bandwidth")
+	delete(f, "BgpAsNumber")
+	delete(f, "BgpPassword")
+	delete(f, "OspfAreaId")
+	delete(f, "OspfHelloInterval")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyPublicNetworkInstanceRequest has unknown keys!", "")
 	}
@@ -1585,56 +1651,109 @@ type PrivateNetworkInstanceInfo struct {
 }
 
 type PublicNetworkInstanceInfo struct {
-	// 公网实例ID
+	// <p>公网实例ID</p>
 	NetworkInstanceId *string `json:"NetworkInstanceId,omitnil,omitempty" name:"NetworkInstanceId"`
 
-	// 可用区ID
+	// <p>可用区ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// 公网实例名称
+	// <p>公网实例名称</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	NetworkInstanceName *string `json:"NetworkInstanceName,omitnil,omitempty" name:"NetworkInstanceName"`
 
-	// 带宽，单位Mbps
+	// <p>带宽，单位Mbps</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Bandwidth *int64 `json:"Bandwidth,omitnil,omitempty" name:"Bandwidth"`
 
-	// 线路信息
+	// <p>线路信息</p>
 	Line *string `json:"Line,omitnil,omitempty" name:"Line"`
 
-	// 路由模式，枚举值：STATIC、BGP、OSPF
+	// <p>路由模式，枚举值：STATIC、BGP、OSPF</p>
 	RouteMode *string `json:"RouteMode,omitnil,omitempty" name:"RouteMode"`
 
-	// 关联的物理服务器数量
+	// <p>BGP AS号</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BgpAsNumber *uint64 `json:"BgpAsNumber,omitnil,omitempty" name:"BgpAsNumber"`
+
+	// <p>BGP密码</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BgpPassword *string `json:"BgpPassword,omitnil,omitempty" name:"BgpPassword"`
+
+	// <p>关联的物理服务器数量</p>
 	ServerCount *int64 `json:"ServerCount,omitnil,omitempty" name:"ServerCount"`
 
-	// 已申请的Ipv4数量
+	// <p>已申请的Ipv4数量</p>
 	Ipv4Count *int64 `json:"Ipv4Count,omitnil,omitempty" name:"Ipv4Count"`
 
-	// 已申请的Ipv6数量
+	// <p>已申请的Ipv6数量</p>
 	Ipv6Count *int64 `json:"Ipv6Count,omitnil,omitempty" name:"Ipv6Count"`
 
-	// 关联的Ipv4网段
+	// <p>关联的Ipv4网段</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Ipv4CidrSet []*PublicNetworkSegment `json:"Ipv4CidrSet,omitnil,omitempty" name:"Ipv4CidrSet"`
 
-	// 关联的Ipv6网段
+	// <p>关联的Ipv6网段</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Ipv6CidrSet []*PublicNetworkSegment `json:"Ipv6CidrSet,omitnil,omitempty" name:"Ipv6CidrSet"`
 
-	// 公网实例创建时间
+	// <p>公网实例创建时间</p>
 	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
 
-	// 公网实例修改时间
+	// <p>公网实例修改时间</p>
 	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
+
+	// <p>公网实例类型</p><p>枚举值：</p><ul><li>STANDARD： 标准型公网实例</li><li>CUSTOM： 自定义型公网实例</li></ul>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>腾讯侧AS号，仅BGP模式有值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TencentSideAs *uint64 `json:"TencentSideAs,omitnil,omitempty" name:"TencentSideAs"`
+
+	// <p>租户侧AS号</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	TenantSideAs *uint64 `json:"TenantSideAs,omitnil,omitempty" name:"TenantSideAs"`
+
+	// <p>BGP邻居remote-as，仅BGP模式有值</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NeighborRemoteAs *uint64 `json:"NeighborRemoteAs,omitnil,omitempty" name:"NeighborRemoteAs"`
+
+	// <p>BGP模式邻居地址</p>
+	BgpNeighborAddress *BgpNeighborAddress `json:"BgpNeighborAddress,omitnil,omitempty" name:"BgpNeighborAddress"`
+
+	// <p>用户 ID</p>
+	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
+
+	// <p>OSPF Area ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OspfAreaId *uint64 `json:"OspfAreaId,omitnil,omitempty" name:"OspfAreaId"`
+
+	// <p>OSPF hello 间隔（秒）</p><p>默认值：1</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OspfHelloInterval *uint64 `json:"OspfHelloInterval,omitnil,omitempty" name:"OspfHelloInterval"`
+
+	// <p>OSPF dead 间隔（秒）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OspfDeadInterval *uint64 `json:"OspfDeadInterval,omitnil,omitempty" name:"OspfDeadInterval"`
+
+	// <p>OSPF MD5 认证密码，创建时一次确定，不支持修改和删除</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OspfMd5Password *string `json:"OspfMd5Password,omitnil,omitempty" name:"OspfMd5Password"`
+
+	// <p>腾讯侧 OSPF router-id</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	OspfRouterId *string `json:"OspfRouterId,omitnil,omitempty" name:"OspfRouterId"`
 }
 
 type PublicNetworkSegment struct {
-	// 网段Cidr
+	// <p>网段Cidr</p>
 	Cidr *string `json:"Cidr,omitnil,omitempty" name:"Cidr"`
 
-	// 网关Ip
+	// <p>网关Ip</p>
 	Gateway *string `json:"Gateway,omitnil,omitempty" name:"Gateway"`
+
+	// <p>VlanId</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VlanId *int64 `json:"VlanId,omitnil,omitempty" name:"VlanId"`
 }
 
 // Predefined struct for user
