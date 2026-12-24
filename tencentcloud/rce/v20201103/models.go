@@ -556,14 +556,13 @@ type InputCreateNameListFront struct {
 }
 
 type InputCryptoManageMarketingRisk struct {
-	// 是否授权：1已授权，否则未授权。
-	//  调用全栈式风控引擎接口服务时，客户需先明确授权。
+	// <p>是否授权：1已授权，否则未授权。 调用风险识别RCE接口服务时，客户需先明确授权。</p>
 	IsAuthorized *string `json:"IsAuthorized,omitnil,omitempty" name:"IsAuthorized"`
 
-	// 加密类型：1AES加密
+	// <p>加密类型：1AES加密</p>
 	CryptoType *string `json:"CryptoType,omitnil,omitempty" name:"CryptoType"`
 
-	// 加密内容，非空时接口采用加密模式。
+	// <p>加密内容，非空时接口采用加密模式。</p>
 	CryptoContent *string `json:"CryptoContent,omitnil,omitempty" name:"CryptoContent"`
 }
 

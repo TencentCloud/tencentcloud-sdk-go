@@ -5715,101 +5715,107 @@ func (r *CreateNatGatewayDestinationIpPortTranslationNatRuleResponse) FromJsonSt
 
 // Predefined struct for user
 type CreateNatGatewayRequestParams struct {
-	// NAT网关名称，限制60字符
+	// <p>NAT网关名称，限制60字符</p>
 	NatGatewayName *string `json:"NatGatewayName,omitnil,omitempty" name:"NatGatewayName"`
 
-	// VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。
+	// <p>VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。
+	// <p>NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。</p>
 	InternetMaxBandwidthOut *uint64 `json:"InternetMaxBandwidthOut,omitnil,omitempty" name:"InternetMaxBandwidthOut"`
 
-	// NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。
+	// <p>NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。</p>
 	MaxConcurrentConnection *uint64 `json:"MaxConcurrentConnection,omitnil,omitempty" name:"MaxConcurrentConnection"`
 
-	// 新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。
+	// <p>新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。</p>
 	AddressCount *uint64 `json:"AddressCount,omitnil,omitempty" name:"AddressCount"`
 
-	// 绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：["139.199.232.119"]
+	// <p>绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：[&quot;139.199.232.119&quot;]</p>
 	PublicIpAddresses []*string `json:"PublicIpAddresses,omitnil,omitempty" name:"PublicIpAddresses"`
 
-	// 可用区，形如：`ap-guangzhou-1`。
+	// <p>可用区，形如：<code>ap-guangzhou-1</code>。</p>
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// 指定绑定的标签列表，例如：[{"Key": "city", "Value": "shanghai"}]
+	// <p>指定绑定的标签列表，例如：[{&quot;Key&quot;: &quot;city&quot;, &quot;Value&quot;: &quot;shanghai&quot;}]</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// NAT网关所属子网，已废弃
+	// <p>NAT网关所属子网，已废弃</p>
 	//
 	// Deprecated: SubnetId is deprecated.
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。
+	// <p>绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。</p>
 	StockPublicIpAddressesBandwidthOut *uint64 `json:"StockPublicIpAddressesBandwidthOut,omitnil,omitempty" name:"StockPublicIpAddressesBandwidthOut"`
 
-	// 需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。
+	// <p>需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。</p>
 	PublicIpAddressesBandwidthOut *uint64 `json:"PublicIpAddressesBandwidthOut,omitnil,omitempty" name:"PublicIpAddressesBandwidthOut"`
 
-	// 公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。
+	// <p>公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。</p>
 	PublicIpFromSameZone *bool `json:"PublicIpFromSameZone,omitnil,omitempty" name:"PublicIpFromSameZone"`
 
-	// NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。
+	// <p>NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。</p>
 	NatProductVersion *uint64 `json:"NatProductVersion,omitnil,omitempty" name:"NatProductVersion"`
 
-	// NAT实例是否开启删除保护
+	// <p>NAT实例是否开启删除保护</p>
 	DeletionProtectionEnabled *bool `json:"DeletionProtectionEnabled,omitnil,omitempty" name:"DeletionProtectionEnabled"`
 
-	// 独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1
+	// <p>独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1</p>
 	ExclusiveType *string `json:"ExclusiveType,omitnil,omitempty" name:"ExclusiveType"`
+
+	// <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个NAT实例。</p><p>入参限制：限制64个字符</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 }
 
 type CreateNatGatewayRequest struct {
 	*tchttp.BaseRequest
 	
-	// NAT网关名称，限制60字符
+	// <p>NAT网关名称，限制60字符</p>
 	NatGatewayName *string `json:"NatGatewayName,omitnil,omitempty" name:"NatGatewayName"`
 
-	// VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。
+	// <p>VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。
+	// <p>NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。</p>
 	InternetMaxBandwidthOut *uint64 `json:"InternetMaxBandwidthOut,omitnil,omitempty" name:"InternetMaxBandwidthOut"`
 
-	// NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。
+	// <p>NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。</p>
 	MaxConcurrentConnection *uint64 `json:"MaxConcurrentConnection,omitnil,omitempty" name:"MaxConcurrentConnection"`
 
-	// 新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。
+	// <p>新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。</p>
 	AddressCount *uint64 `json:"AddressCount,omitnil,omitempty" name:"AddressCount"`
 
-	// 绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：["139.199.232.119"]
+	// <p>绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：[&quot;139.199.232.119&quot;]</p>
 	PublicIpAddresses []*string `json:"PublicIpAddresses,omitnil,omitempty" name:"PublicIpAddresses"`
 
-	// 可用区，形如：`ap-guangzhou-1`。
+	// <p>可用区，形如：<code>ap-guangzhou-1</code>。</p>
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// 指定绑定的标签列表，例如：[{"Key": "city", "Value": "shanghai"}]
+	// <p>指定绑定的标签列表，例如：[{&quot;Key&quot;: &quot;city&quot;, &quot;Value&quot;: &quot;shanghai&quot;}]</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// NAT网关所属子网，已废弃
+	// <p>NAT网关所属子网，已废弃</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。
+	// <p>绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。</p>
 	StockPublicIpAddressesBandwidthOut *uint64 `json:"StockPublicIpAddressesBandwidthOut,omitnil,omitempty" name:"StockPublicIpAddressesBandwidthOut"`
 
-	// 需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。
+	// <p>需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。</p>
 	PublicIpAddressesBandwidthOut *uint64 `json:"PublicIpAddressesBandwidthOut,omitnil,omitempty" name:"PublicIpAddressesBandwidthOut"`
 
-	// 公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。
+	// <p>公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。</p>
 	PublicIpFromSameZone *bool `json:"PublicIpFromSameZone,omitnil,omitempty" name:"PublicIpFromSameZone"`
 
-	// NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。
+	// <p>NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。</p>
 	NatProductVersion *uint64 `json:"NatProductVersion,omitnil,omitempty" name:"NatProductVersion"`
 
-	// NAT实例是否开启删除保护
+	// <p>NAT实例是否开启删除保护</p>
 	DeletionProtectionEnabled *bool `json:"DeletionProtectionEnabled,omitnil,omitempty" name:"DeletionProtectionEnabled"`
 
-	// 独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1
+	// <p>独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1</p>
 	ExclusiveType *string `json:"ExclusiveType,omitnil,omitempty" name:"ExclusiveType"`
+
+	// <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个NAT实例。</p><p>入参限制：限制64个字符</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 }
 
 func (r *CreateNatGatewayRequest) ToJsonString() string {
@@ -5839,6 +5845,7 @@ func (r *CreateNatGatewayRequest) FromJsonString(s string) error {
 	delete(f, "NatProductVersion")
 	delete(f, "DeletionProtectionEnabled")
 	delete(f, "ExclusiveType")
+	delete(f, "ClientToken")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateNatGatewayRequest has unknown keys!", "")
 	}
@@ -5847,10 +5854,10 @@ func (r *CreateNatGatewayRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateNatGatewayResponseParams struct {
-	// NAT网关对象数组。
+	// <p>NAT网关对象数组。</p>
 	NatGatewaySet []*NatGateway `json:"NatGatewaySet,omitnil,omitempty" name:"NatGatewaySet"`
 
-	// 符合条件的 NAT网关对象数量。
+	// <p>符合条件的 NAT网关对象数量。</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -6493,51 +6500,57 @@ func (r *CreatePrivateNatGatewayDestinationIpPortTranslationNatRuleResponse) Fro
 
 // Predefined struct for user
 type CreatePrivateNatGatewayRequestParams struct {
-	// 私网网关名称，限制60个字符
+	// <p>私网网关名称，限制60个字符</p>
 	NatGatewayName *string `json:"NatGatewayName,omitnil,omitempty" name:"NatGatewayName"`
 
-	// 私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。
+	// <p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 跨域参数。仅当取值为True时，才会支持跨域绑定VPC。
+	// <p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p>
 	CrossDomain *bool `json:"CrossDomain,omitnil,omitempty" name:"CrossDomain"`
 
-	// 实例标签
+	// <p>实例标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。
+	// <p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p>
 	VpcType *bool `json:"VpcType,omitnil,omitempty" name:"VpcType"`
 
-	// 云联网类型私网NAT网关需要绑定的云联网实例ID。
+	// <p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p>
 	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 
-	// 私网NAT实例是否开启删除保护
+	// <p>私网NAT实例是否开启删除保护</p>
 	DeletionProtectionEnabled *bool `json:"DeletionProtectionEnabled,omitnil,omitempty" name:"DeletionProtectionEnabled"`
+
+	// <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 }
 
 type CreatePrivateNatGatewayRequest struct {
 	*tchttp.BaseRequest
 	
-	// 私网网关名称，限制60个字符
+	// <p>私网网关名称，限制60个字符</p>
 	NatGatewayName *string `json:"NatGatewayName,omitnil,omitempty" name:"NatGatewayName"`
 
-	// 私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。
+	// <p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 跨域参数。仅当取值为True时，才会支持跨域绑定VPC。
+	// <p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p>
 	CrossDomain *bool `json:"CrossDomain,omitnil,omitempty" name:"CrossDomain"`
 
-	// 实例标签
+	// <p>实例标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。
+	// <p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p>
 	VpcType *bool `json:"VpcType,omitnil,omitempty" name:"VpcType"`
 
-	// 云联网类型私网NAT网关需要绑定的云联网实例ID。
+	// <p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p>
 	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 
-	// 私网NAT实例是否开启删除保护
+	// <p>私网NAT实例是否开启删除保护</p>
 	DeletionProtectionEnabled *bool `json:"DeletionProtectionEnabled,omitnil,omitempty" name:"DeletionProtectionEnabled"`
+
+	// <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 }
 
 func (r *CreatePrivateNatGatewayRequest) ToJsonString() string {
@@ -6559,6 +6572,7 @@ func (r *CreatePrivateNatGatewayRequest) FromJsonString(s string) error {
 	delete(f, "VpcType")
 	delete(f, "CcnId")
 	delete(f, "DeletionProtectionEnabled")
+	delete(f, "ClientToken")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreatePrivateNatGatewayRequest has unknown keys!", "")
 	}
@@ -6567,10 +6581,10 @@ func (r *CreatePrivateNatGatewayRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreatePrivateNatGatewayResponseParams struct {
-	// 私网网关对象。
+	// <p>私网网关对象。</p>
 	PrivateNatGatewaySet []*PrivateNatGateway `json:"PrivateNatGatewaySet,omitnil,omitempty" name:"PrivateNatGatewaySet"`
 
-	// 创建实例个数
+	// <p>创建实例个数</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

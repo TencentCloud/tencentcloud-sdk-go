@@ -3697,56 +3697,62 @@ type SubPackageBalance struct {
 }
 
 type TokenPlanApiKeyInfo struct {
-	// API Key ID。
+	// <p>API Key ID。</p>
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// API Key 密钥值（脱敏）。
+	// <p>API Key 密钥值（脱敏）。</p>
 	ApiKey *string `json:"ApiKey,omitnil,omitempty" name:"ApiKey"`
 
-	// API Key 名称。
+	// <p>API Key 名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 所属套餐 ID。
+	// <p>所属套餐 ID。</p>
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
 
-	// 账号APP ID。
+	// <p>账号APP ID。</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// 主账号 UIN。
+	// <p>主账号 UIN。</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// API Key 可用模型列表（JSON 数组字符串）。
+	// <p>API Key 可用模型列表（JSON 数组字符串）。</p>
 	AllowedModels *string `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
 
-	// API Key 是否可用。取值：enable（启用）、disable（停用）。
+	// <p>API Key 是否可用。取值：enable（启用）、disable（停用）。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）
+	// <p>API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）</p>
 	StopReason *string `json:"StopReason,omitnil,omitempty" name:"StopReason"`
 
-	// 用户侧开关。取值：enable（启用）、disable（停用）。
+	// <p>用户侧开关。取值：enable（启用）、disable（停用）。</p>
 	UseStatus *string `json:"UseStatus,omitnil,omitempty" name:"UseStatus"`
 
-	// 密钥版本号。
+	// <p>密钥版本号。</p>
 	KeyVersion *int64 `json:"KeyVersion,omitnil,omitempty" name:"KeyVersion"`
 
-	// 最近一次重置时间。（ISO 8601）
+	// <p>最近一次重置时间。（ISO 8601）</p>
 	LastRotatedAt *string `json:"LastRotatedAt,omitnil,omitempty" name:"LastRotatedAt"`
 
-	// 创建人，如果是子账号创建，则该值为子账号UIN。
+	// <p>创建人，如果是子账号创建，则该值为子账号UIN。</p>
 	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
 
-	// 创建时间。
+	// <p>创建时间。</p>
 	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
 
-	// 更新时间。
+	// <p>更新时间。</p>
 	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
 
-	// TPM 限制（Tokens Per Minute）。
+	// <p>TPM 限制（Tokens Per Minute）。</p>
 	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
 
-	// 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+	// <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
 	ProductType *string `json:"ProductType,omitnil,omitempty" name:"ProductType"`
+
+	// <p>IP 白名单列表。支持 IPv4 单地址与 IPv4 CIDR 格式，空数组表示不限制。</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
+
+	// <p>是否开启超额按量计费。开启后，若 APIKey 用量达到总额度上限，并且使用的模型已开启按量计费，将自动切换至按量计费模式；未开启时用量达上限后调用报错。</p>
+	OverageEnabled *bool `json:"OverageEnabled,omitnil,omitempty" name:"OverageEnabled"`
 }
 
 type TokenPlanApiKeyListItem struct {

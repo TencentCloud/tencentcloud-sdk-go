@@ -16897,6 +16897,116 @@ func (c *Client) DescribeCLSLogListV3WithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeCLSRegionsRequest() (request *DescribeCLSRegionsRequest) {
+    request = &DescribeCLSRegionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCLSRegions")
+    
+    
+    return
+}
+
+func NewDescribeCLSRegionsResponse() (response *DescribeCLSRegionsResponse) {
+    response = &DescribeCLSRegionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCLSRegions
+// 获取cls地域信息
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeCLSRegions(request *DescribeCLSRegionsRequest) (response *DescribeCLSRegionsResponse, err error) {
+    return c.DescribeCLSRegionsWithContext(context.Background(), request)
+}
+
+// DescribeCLSRegions
+// 获取cls地域信息
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeCLSRegionsWithContext(ctx context.Context, request *DescribeCLSRegionsRequest) (response *DescribeCLSRegionsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCLSRegionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCLSRegions")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCLSRegions require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCLSRegionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCSCPayInfoRequest() (request *DescribeCSCPayInfoRequest) {
     request = &DescribeCSCPayInfoRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -32739,6 +32849,820 @@ func (c *Client) DescribeLogAnalysisAccessConfigWithContext(ctx context.Context,
     return
 }
 
+func NewDescribeLogAnalysisAccessOrganizationRequest() (request *DescribeLogAnalysisAccessOrganizationRequest) {
+    request = &DescribeLogAnalysisAccessOrganizationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisAccessOrganization")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisAccessOrganizationResponse() (response *DescribeLogAnalysisAccessOrganizationResponse) {
+    response = &DescribeLogAnalysisAccessOrganizationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisAccessOrganization
+// 查询管理员管辖的集团成员日志接入配置。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_DUPLICATEPARAMETERS = "InvalidParameter.DuplicateParameters"
+//  INVALIDPARAMETER_INSTANCENOTEXIST = "InvalidParameter.InstanceNotExist"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETER_RESOURCEIDERROR = "InvalidParameter.ResourceIdError"
+//  INVALIDPARAMETER_TOPICNOTEXIST = "InvalidParameter.TopicNotExist"
+//  INVALIDPARAMETERCOMBINATION = "InvalidParameterCombination"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisAccessOrganization(request *DescribeLogAnalysisAccessOrganizationRequest) (response *DescribeLogAnalysisAccessOrganizationResponse, err error) {
+    return c.DescribeLogAnalysisAccessOrganizationWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisAccessOrganization
+// 查询管理员管辖的集团成员日志接入配置。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_DUPLICATEPARAMETERS = "InvalidParameter.DuplicateParameters"
+//  INVALIDPARAMETER_INSTANCENOTEXIST = "InvalidParameter.InstanceNotExist"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETER_RESOURCEIDERROR = "InvalidParameter.ResourceIdError"
+//  INVALIDPARAMETER_TOPICNOTEXIST = "InvalidParameter.TopicNotExist"
+//  INVALIDPARAMETERCOMBINATION = "InvalidParameterCombination"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisAccessOrganizationWithContext(ctx context.Context, request *DescribeLogAnalysisAccessOrganizationRequest) (response *DescribeLogAnalysisAccessOrganizationResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisAccessOrganizationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisAccessOrganization")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisAccessOrganization require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisAccessOrganizationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisAccessSyncListRequest() (request *DescribeLogAnalysisAccessSyncListRequest) {
+    request = &DescribeLogAnalysisAccessSyncListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisAccessSyncList")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisAccessSyncListResponse() (response *DescribeLogAnalysisAccessSyncListResponse) {
+    response = &DescribeLogAnalysisAccessSyncListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisAccessSyncList
+// 查询可同步日志接入配置的管辖账号，不包含公共参数 MemberAppIDs 的第一个账号。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_DUPLICATEPARAMETERS = "InvalidParameter.DuplicateParameters"
+//  INVALIDPARAMETER_INSTANCENOTEXIST = "InvalidParameter.InstanceNotExist"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETER_RESOURCEIDERROR = "InvalidParameter.ResourceIdError"
+//  INVALIDPARAMETER_TOPICNOTEXIST = "InvalidParameter.TopicNotExist"
+//  INVALIDPARAMETERCOMBINATION = "InvalidParameterCombination"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisAccessSyncList(request *DescribeLogAnalysisAccessSyncListRequest) (response *DescribeLogAnalysisAccessSyncListResponse, err error) {
+    return c.DescribeLogAnalysisAccessSyncListWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisAccessSyncList
+// 查询可同步日志接入配置的管辖账号，不包含公共参数 MemberAppIDs 的第一个账号。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_DUPLICATEPARAMETERS = "InvalidParameter.DuplicateParameters"
+//  INVALIDPARAMETER_INSTANCENOTEXIST = "InvalidParameter.InstanceNotExist"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETER_RESOURCEIDERROR = "InvalidParameter.ResourceIdError"
+//  INVALIDPARAMETER_TOPICNOTEXIST = "InvalidParameter.TopicNotExist"
+//  INVALIDPARAMETERCOMBINATION = "InvalidParameterCombination"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisAccessSyncListWithContext(ctx context.Context, request *DescribeLogAnalysisAccessSyncListRequest) (response *DescribeLogAnalysisAccessSyncListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisAccessSyncListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisAccessSyncList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisAccessSyncList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisAccessSyncListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisAccessSyncTaskRequest() (request *DescribeLogAnalysisAccessSyncTaskRequest) {
+    request = &DescribeLogAnalysisAccessSyncTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisAccessSyncTask")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisAccessSyncTaskResponse() (response *DescribeLogAnalysisAccessSyncTaskResponse) {
+    response = &DescribeLogAnalysisAccessSyncTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisAccessSyncTask
+// 查询当前运行中的日志接入配置同步任务。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。没有运行中任务时返回空结果。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisAccessSyncTask(request *DescribeLogAnalysisAccessSyncTaskRequest) (response *DescribeLogAnalysisAccessSyncTaskResponse, err error) {
+    return c.DescribeLogAnalysisAccessSyncTaskWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisAccessSyncTask
+// 查询当前运行中的日志接入配置同步任务。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。没有运行中任务时返回空结果。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisAccessSyncTaskWithContext(ctx context.Context, request *DescribeLogAnalysisAccessSyncTaskRequest) (response *DescribeLogAnalysisAccessSyncTaskResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisAccessSyncTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisAccessSyncTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisAccessSyncTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisAccessSyncTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisCLSDeliveryRequest() (request *DescribeLogAnalysisCLSDeliveryRequest) {
+    request = &DescribeLogAnalysisCLSDeliveryRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisCLSDelivery")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisCLSDeliveryResponse() (response *DescribeLogAnalysisCLSDeliveryResponse) {
+    response = &DescribeLogAnalysisCLSDeliveryResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisCLSDelivery
+// 查询 CLS 日志投递配置，按日志分类聚合，规则组嵌在分类下。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisCLSDelivery(request *DescribeLogAnalysisCLSDeliveryRequest) (response *DescribeLogAnalysisCLSDeliveryResponse, err error) {
+    return c.DescribeLogAnalysisCLSDeliveryWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisCLSDelivery
+// 查询 CLS 日志投递配置，按日志分类聚合，规则组嵌在分类下。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisCLSDeliveryWithContext(ctx context.Context, request *DescribeLogAnalysisCLSDeliveryRequest) (response *DescribeLogAnalysisCLSDeliveryResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisCLSDeliveryRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisCLSDelivery")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisCLSDelivery require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisCLSDeliveryResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisCategoryTreeRequest() (request *DescribeLogAnalysisCategoryTreeRequest) {
+    request = &DescribeLogAnalysisCategoryTreeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisCategoryTree")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisCategoryTreeResponse() (response *DescribeLogAnalysisCategoryTreeResponse) {
+    response = &DescribeLogAnalysisCategoryTreeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisCategoryTree
+// 查询日志类型
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisCategoryTree(request *DescribeLogAnalysisCategoryTreeRequest) (response *DescribeLogAnalysisCategoryTreeResponse, err error) {
+    return c.DescribeLogAnalysisCategoryTreeWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisCategoryTree
+// 查询日志类型
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisCategoryTreeWithContext(ctx context.Context, request *DescribeLogAnalysisCategoryTreeRequest) (response *DescribeLogAnalysisCategoryTreeResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisCategoryTreeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisCategoryTree")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisCategoryTree require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisCategoryTreeResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisKafkaDeliveryRequest() (request *DescribeLogAnalysisKafkaDeliveryRequest) {
+    request = &DescribeLogAnalysisKafkaDeliveryRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisKafkaDelivery")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisKafkaDeliveryResponse() (response *DescribeLogAnalysisKafkaDeliveryResponse) {
+    response = &DescribeLogAnalysisKafkaDeliveryResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisKafkaDelivery
+// 查询 Kafka 日志投递配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaDelivery(request *DescribeLogAnalysisKafkaDeliveryRequest) (response *DescribeLogAnalysisKafkaDeliveryResponse, err error) {
+    return c.DescribeLogAnalysisKafkaDeliveryWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisKafkaDelivery
+// 查询 Kafka 日志投递配置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaDeliveryWithContext(ctx context.Context, request *DescribeLogAnalysisKafkaDeliveryRequest) (response *DescribeLogAnalysisKafkaDeliveryResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisKafkaDeliveryRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisKafkaDelivery")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisKafkaDelivery require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisKafkaDeliveryResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisKafkaInstancesRequest() (request *DescribeLogAnalysisKafkaInstancesRequest) {
+    request = &DescribeLogAnalysisKafkaInstancesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisKafkaInstances")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisKafkaInstancesResponse() (response *DescribeLogAnalysisKafkaInstancesResponse) {
+    response = &DescribeLogAnalysisKafkaInstancesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisKafkaInstances
+// 查询当前账号下运行中的 CKafka 实例列表，结果覆盖 CKafka 支持的多个地域。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaInstances(request *DescribeLogAnalysisKafkaInstancesRequest) (response *DescribeLogAnalysisKafkaInstancesResponse, err error) {
+    return c.DescribeLogAnalysisKafkaInstancesWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisKafkaInstances
+// 查询当前账号下运行中的 CKafka 实例列表，结果覆盖 CKafka 支持的多个地域。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaInstancesWithContext(ctx context.Context, request *DescribeLogAnalysisKafkaInstancesRequest) (response *DescribeLogAnalysisKafkaInstancesResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisKafkaInstancesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisKafkaInstances")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisKafkaInstances require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisKafkaInstancesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisKafkaRoutersRequest() (request *DescribeLogAnalysisKafkaRoutersRequest) {
+    request = &DescribeLogAnalysisKafkaRoutersRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisKafkaRouters")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisKafkaRoutersResponse() (response *DescribeLogAnalysisKafkaRoutersResponse) {
+    response = &DescribeLogAnalysisKafkaRoutersResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisKafkaRouters
+// 查询指定地域 CKafka 实例的路由配置，并按接入方式返回接入地址及认证信息。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaRouters(request *DescribeLogAnalysisKafkaRoutersRequest) (response *DescribeLogAnalysisKafkaRoutersResponse, err error) {
+    return c.DescribeLogAnalysisKafkaRoutersWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisKafkaRouters
+// 查询指定地域 CKafka 实例的路由配置，并按接入方式返回接入地址及认证信息。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaRoutersWithContext(ctx context.Context, request *DescribeLogAnalysisKafkaRoutersRequest) (response *DescribeLogAnalysisKafkaRoutersResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisKafkaRoutersRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisKafkaRouters")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisKafkaRouters require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisKafkaRoutersResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisKafkaTopicsRequest() (request *DescribeLogAnalysisKafkaTopicsRequest) {
+    request = &DescribeLogAnalysisKafkaTopicsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisKafkaTopics")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisKafkaTopicsResponse() (response *DescribeLogAnalysisKafkaTopicsResponse) {
+    response = &DescribeLogAnalysisKafkaTopicsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisKafkaTopics
+// 查询指定地域 CKafka 实例中的 Topic 列表。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaTopics(request *DescribeLogAnalysisKafkaTopicsRequest) (response *DescribeLogAnalysisKafkaTopicsResponse, err error) {
+    return c.DescribeLogAnalysisKafkaTopicsWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisKafkaTopics
+// 查询指定地域 CKafka 实例中的 Topic 列表。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaTopicsWithContext(ctx context.Context, request *DescribeLogAnalysisKafkaTopicsRequest) (response *DescribeLogAnalysisKafkaTopicsResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisKafkaTopicsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisKafkaTopics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisKafkaTopics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisKafkaTopicsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisPayInfoRequest() (request *DescribeLogAnalysisPayInfoRequest) {
+    request = &DescribeLogAnalysisPayInfoRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisPayInfo")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisPayInfoResponse() (response *DescribeLogAnalysisPayInfoResponse) {
+    response = &DescribeLogAnalysisPayInfoResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisPayInfo
+// 查询日志分析的整体权益信息
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisPayInfo(request *DescribeLogAnalysisPayInfoRequest) (response *DescribeLogAnalysisPayInfoResponse, err error) {
+    return c.DescribeLogAnalysisPayInfoWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisPayInfo
+// 查询日志分析的整体权益信息
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisPayInfoWithContext(ctx context.Context, request *DescribeLogAnalysisPayInfoRequest) (response *DescribeLogAnalysisPayInfoResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisPayInfoRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisPayInfo")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisPayInfo require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisPayInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisSplunkDeliveryRequest() (request *DescribeLogAnalysisSplunkDeliveryRequest) {
+    request = &DescribeLogAnalysisSplunkDeliveryRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisSplunkDelivery")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisSplunkDeliveryResponse() (response *DescribeLogAnalysisSplunkDeliveryResponse) {
+    response = &DescribeLogAnalysisSplunkDeliveryResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisSplunkDelivery
+// 获取当前账号的 SPLUNK 投递配置（仅目标地址类配置）及投递的日志类型开关
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisSplunkDelivery(request *DescribeLogAnalysisSplunkDeliveryRequest) (response *DescribeLogAnalysisSplunkDeliveryResponse, err error) {
+    return c.DescribeLogAnalysisSplunkDeliveryWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisSplunkDelivery
+// 获取当前账号的 SPLUNK 投递配置（仅目标地址类配置）及投递的日志类型开关
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisSplunkDeliveryWithContext(ctx context.Context, request *DescribeLogAnalysisSplunkDeliveryRequest) (response *DescribeLogAnalysisSplunkDeliveryResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisSplunkDeliveryRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisSplunkDelivery")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisSplunkDelivery require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisSplunkDeliveryResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeLogAnalysisStorageLanguageRequest() (request *DescribeLogAnalysisStorageLanguageRequest) {
     request = &DescribeLogAnalysisStorageLanguageRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -34337,6 +35261,90 @@ func (c *Client) DescribeNotifySettingAlertWithContext(ctx context.Context, requ
     request.SetContext(ctx)
     
     response = NewDescribeNotifySettingAlertResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeOrganizationAutoShareConfigRequest() (request *DescribeOrganizationAutoShareConfigRequest) {
+    request = &DescribeOrganizationAutoShareConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeOrganizationAutoShareConfig")
+    
+    
+    return
+}
+
+func NewDescribeOrganizationAutoShareConfigResponse() (response *DescribeOrganizationAutoShareConfigResponse) {
+    response = &DescribeOrganizationAutoShareConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeOrganizationAutoShareConfig
+// 查询当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗回显。
+//
+// 
+//
+// 返回自动共享开关、作为共享来源的订单账号、共享账号范围，以及统一共享模块的开启状态与可选的订单账号列表。共享配额的配额数值与共享关系请调用 DescribeShareQuotaInfo 查询。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+//
+// 2. 配置归属集团由当前登录账号定位，无需传入成员；
+//
+// 3. 未保存过配置时不报错，返回关闭状态及以当前账号为订单账号的默认配置，查询不会创建配置记录；
+//
+// 4. 已保存的订单账号退出集团或不再是管理员时，OwnerInvalidReason 返回失效原因，自动共享暂停执行，原配置照常回显，需重新选择订单账号后保存。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeOrganizationAutoShareConfig(request *DescribeOrganizationAutoShareConfigRequest) (response *DescribeOrganizationAutoShareConfigResponse, err error) {
+    return c.DescribeOrganizationAutoShareConfigWithContext(context.Background(), request)
+}
+
+// DescribeOrganizationAutoShareConfig
+// 查询当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗回显。
+//
+// 
+//
+// 返回自动共享开关、作为共享来源的订单账号、共享账号范围，以及统一共享模块的开启状态与可选的订单账号列表。共享配额的配额数值与共享关系请调用 DescribeShareQuotaInfo 查询。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+//
+// 2. 配置归属集团由当前登录账号定位，无需传入成员；
+//
+// 3. 未保存过配置时不报错，返回关闭状态及以当前账号为订单账号的默认配置，查询不会创建配置记录；
+//
+// 4. 已保存的订单账号退出集团或不再是管理员时，OwnerInvalidReason 返回失效原因，自动共享暂停执行，原配置照常回显，需重新选择订单账号后保存。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeOrganizationAutoShareConfigWithContext(ctx context.Context, request *DescribeOrganizationAutoShareConfigRequest) (response *DescribeOrganizationAutoShareConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeOrganizationAutoShareConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeOrganizationAutoShareConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeOrganizationAutoShareConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeOrganizationAutoShareConfigResponse()
     err = c.Send(request, response)
     return
 }
@@ -40535,6 +41543,116 @@ func (c *Client) DescribeUserInfoWithContext(ctx context.Context, request *Descr
     return
 }
 
+func NewDescribeUserSecurityLakeInfoListRequest() (request *DescribeUserSecurityLakeInfoListRequest) {
+    request = &DescribeUserSecurityLakeInfoListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeUserSecurityLakeInfoList")
+    
+    
+    return
+}
+
+func NewDescribeUserSecurityLakeInfoListResponse() (response *DescribeUserSecurityLakeInfoListResponse) {
+    response = &DescribeUserSecurityLakeInfoListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeUserSecurityLakeInfoList
+// 获取账号安全湖信息
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserSecurityLakeInfoList(request *DescribeUserSecurityLakeInfoListRequest) (response *DescribeUserSecurityLakeInfoListResponse, err error) {
+    return c.DescribeUserSecurityLakeInfoListWithContext(context.Background(), request)
+}
+
+// DescribeUserSecurityLakeInfoList
+// 获取账号安全湖信息
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserSecurityLakeInfoListWithContext(ctx context.Context, request *DescribeUserSecurityLakeInfoListRequest) (response *DescribeUserSecurityLakeInfoListResponse, err error) {
+    if request == nil {
+        request = NewDescribeUserSecurityLakeInfoListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeUserSecurityLakeInfoList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeUserSecurityLakeInfoList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeUserSecurityLakeInfoListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeVULListRequest() (request *DescribeVULListRequest) {
     request = &DescribeVULListRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -40561,19 +41679,32 @@ func NewDescribeVULListResponse() (response *DescribeVULListResponse) {
 //  AUTHFAILURE = "AuthFailure"
 //  DRYRUNOPERATION = "DryRunOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
 //  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
 //  RESOURCEINUSE = "ResourceInUse"
 //  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 //  RESOURCESSOLDOUT = "ResourcesSoldOut"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 //  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DescribeVULList(request *DescribeVULListRequest) (response *DescribeVULListResponse, err error) {
@@ -40587,19 +41718,32 @@ func (c *Client) DescribeVULList(request *DescribeVULListRequest) (response *Des
 //  AUTHFAILURE = "AuthFailure"
 //  DRYRUNOPERATION = "DryRunOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
 //  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
 //  RESOURCEINUSE = "ResourceInUse"
 //  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 //  RESOURCESSOLDOUT = "ResourcesSoldOut"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 //  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DescribeVULListWithContext(ctx context.Context, request *DescribeVULListRequest) (response *DescribeVULListResponse, err error) {
@@ -41033,6 +42177,56 @@ func (c *Client) DescribeVulFixRecommendListWithContext(ctx context.Context, req
     request.SetContext(ctx)
     
     response = NewDescribeVulFixRecommendListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeVulFixSnapshotPreCheckRequest() (request *DescribeVulFixSnapshotPreCheckRequest) {
+    request = &DescribeVulFixSnapshotPreCheckRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeVulFixSnapshotPreCheck")
+    
+    
+    return
+}
+
+func NewDescribeVulFixSnapshotPreCheckResponse() (response *DescribeVulFixSnapshotPreCheckResponse) {
+    response = &DescribeVulFixSnapshotPreCheckResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeVulFixSnapshotPreCheck
+// 在提交漏洞修复任务前，检查所选LH主机的快照套餐能力、主账号共享快照配额及近期可复用快照。CVM不做快照数量配额检查。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVulFixSnapshotPreCheck(request *DescribeVulFixSnapshotPreCheckRequest) (response *DescribeVulFixSnapshotPreCheckResponse, err error) {
+    return c.DescribeVulFixSnapshotPreCheckWithContext(context.Background(), request)
+}
+
+// DescribeVulFixSnapshotPreCheck
+// 在提交漏洞修复任务前，检查所选LH主机的快照套餐能力、主账号共享快照配额及近期可复用快照。CVM不做快照数量配额检查。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVulFixSnapshotPreCheckWithContext(ctx context.Context, request *DescribeVulFixSnapshotPreCheckRequest) (response *DescribeVulFixSnapshotPreCheckResponse, err error) {
+    if request == nil {
+        request = NewDescribeVulFixSnapshotPreCheckRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeVulFixSnapshotPreCheck")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeVulFixSnapshotPreCheck require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeVulFixSnapshotPreCheckResponse()
     err = c.Send(request, response)
     return
 }
@@ -44899,6 +46093,64 @@ func (c *Client) ModifyCspmShardConfigWithContext(ctx context.Context, request *
     return
 }
 
+func NewModifyDisableShareSecurityLakeRequest() (request *ModifyDisableShareSecurityLakeRequest) {
+    request = &ModifyDisableShareSecurityLakeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyDisableShareSecurityLake")
+    
+    
+    return
+}
+
+func NewModifyDisableShareSecurityLakeResponse() (response *ModifyDisableShareSecurityLakeResponse) {
+    response = &ModifyDisableShareSecurityLakeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyDisableShareSecurityLake
+// 编辑sdl共享账号
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyDisableShareSecurityLake(request *ModifyDisableShareSecurityLakeRequest) (response *ModifyDisableShareSecurityLakeResponse, err error) {
+    return c.ModifyDisableShareSecurityLakeWithContext(context.Background(), request)
+}
+
+// ModifyDisableShareSecurityLake
+// 编辑sdl共享账号
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyDisableShareSecurityLakeWithContext(ctx context.Context, request *ModifyDisableShareSecurityLakeRequest) (response *ModifyDisableShareSecurityLakeResponse, err error) {
+    if request == nil {
+        request = NewModifyDisableShareSecurityLakeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyDisableShareSecurityLake")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyDisableShareSecurityLake require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyDisableShareSecurityLakeResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyDspmAccessRecordRequest() (request *ModifyDspmAccessRecordRequest) {
     request = &ModifyDspmAccessRecordRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -47489,6 +48741,58 @@ func (c *Client) ModifyEdrLogCollectPathWithContext(ctx context.Context, request
     return
 }
 
+func NewModifyEnableShareSecurityLakeRequest() (request *ModifyEnableShareSecurityLakeRequest) {
+    request = &ModifyEnableShareSecurityLakeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyEnableShareSecurityLake")
+    
+    
+    return
+}
+
+func NewModifyEnableShareSecurityLakeResponse() (response *ModifyEnableShareSecurityLakeResponse) {
+    response = &ModifyEnableShareSecurityLakeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyEnableShareSecurityLake
+// 编辑sdl共享账号
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ModifyEnableShareSecurityLake(request *ModifyEnableShareSecurityLakeRequest) (response *ModifyEnableShareSecurityLakeResponse, err error) {
+    return c.ModifyEnableShareSecurityLakeWithContext(context.Background(), request)
+}
+
+// ModifyEnableShareSecurityLake
+// 编辑sdl共享账号
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ModifyEnableShareSecurityLakeWithContext(ctx context.Context, request *ModifyEnableShareSecurityLakeRequest) (response *ModifyEnableShareSecurityLakeResponse, err error) {
+    if request == nil {
+        request = NewModifyEnableShareSecurityLakeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyEnableShareSecurityLake")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyEnableShareSecurityLake require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyEnableShareSecurityLakeResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyExposureAutoTagRuleRequest() (request *ModifyExposureAutoTagRuleRequest) {
     request = &ModifyExposureAutoTagRuleRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -48337,6 +49641,64 @@ func (c *Client) ModifyLogAnalysisCLSDeliveryDetailWithContext(ctx context.Conte
     request.SetContext(ctx)
     
     response = NewModifyLogAnalysisCLSDeliveryDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLogAnalysisDeliverySwitchRequest() (request *ModifyLogAnalysisDeliverySwitchRequest) {
+    request = &ModifyLogAnalysisDeliverySwitchRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisDeliverySwitch")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisDeliverySwitchResponse() (response *ModifyLogAnalysisDeliverySwitchResponse) {
+    response = &ModifyLogAnalysisDeliverySwitchResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisDeliverySwitch
+// 修改日志分类的投递开关（kafka / cls / splunk），每个分类下全部投递规则组一起生效。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyLogAnalysisDeliverySwitch(request *ModifyLogAnalysisDeliverySwitchRequest) (response *ModifyLogAnalysisDeliverySwitchResponse, err error) {
+    return c.ModifyLogAnalysisDeliverySwitchWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisDeliverySwitch
+// 修改日志分类的投递开关（kafka / cls / splunk），每个分类下全部投递规则组一起生效。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyLogAnalysisDeliverySwitchWithContext(ctx context.Context, request *ModifyLogAnalysisDeliverySwitchRequest) (response *ModifyLogAnalysisDeliverySwitchResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisDeliverySwitchRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisDeliverySwitch")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisDeliverySwitch require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisDeliverySwitchResponse()
     err = c.Send(request, response)
     return
 }
@@ -49593,6 +50955,106 @@ func (c *Client) ModifyOrganizationAccountStatusWithContext(ctx context.Context,
     return
 }
 
+func NewModifyOrganizationAutoShareConfigRequest() (request *ModifyOrganizationAutoShareConfigRequest) {
+    request = &ModifyOrganizationAutoShareConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyOrganizationAutoShareConfig")
+    
+    
+    return
+}
+
+func NewModifyOrganizationAutoShareConfigResponse() (response *ModifyOrganizationAutoShareConfigResponse) {
+    response = &ModifyOrganizationAutoShareConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyOrganizationAutoShareConfig
+// 保存当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗提交。
+//
+// 
+//
+// 开启或修改后，由后台按配置将指定订单账号的模块配额自动共享给范围内的集团成员账号；关闭仅停止后续自动共享，不撤销已产生的共享。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+//
+// 2. 配置归属集团由当前登录账号定位，无需传入成员；
+//
+// 3. 关闭时仅传入 Enabled=false，已保存的共享范围与模块配置会保留，重复关闭返回成功；
+//
+// 4. 开启或修改时，OwnerAppID 需为当前集团的管理员或委派管理员账号，且可管理全部集团成员，仅管理部分成员的委派管理员返回操作无权限；AccountScope 为 ALL 时共享给全部集团账号，为 ADMIN 时仅共享给管理员和委派管理员；
+//
+// 5. 提交的配置与已保存配置完全一致时不重复保存，直接返回成功；修改配置按提交内容整体生效，不追溯处理已产生的共享；
+//
+// 6. 同一集团的配置同时被多个管理员修改时，后提交的请求可能因配置已被其他管理员修改而失败，请重新查询后再提交；
+//
+// 7. 保存成功仅表示配置已保存，自动共享按配置逐步执行；再次调用 DescribeOrganizationAutoShareConfig 可确认最新配置；
+//
+// 8. 仅支持上述统一共享模块，不支持 COS_AUDIT；请求包含不支持的模块时整体返回参数错误，不保存任何配置。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyOrganizationAutoShareConfig(request *ModifyOrganizationAutoShareConfigRequest) (response *ModifyOrganizationAutoShareConfigResponse, err error) {
+    return c.ModifyOrganizationAutoShareConfigWithContext(context.Background(), request)
+}
+
+// ModifyOrganizationAutoShareConfig
+// 保存当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗提交。
+//
+// 
+//
+// 开启或修改后，由后台按配置将指定订单账号的模块配额自动共享给范围内的集团成员账号；关闭仅停止后续自动共享，不撤销已产生的共享。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+//
+// 2. 配置归属集团由当前登录账号定位，无需传入成员；
+//
+// 3. 关闭时仅传入 Enabled=false，已保存的共享范围与模块配置会保留，重复关闭返回成功；
+//
+// 4. 开启或修改时，OwnerAppID 需为当前集团的管理员或委派管理员账号，且可管理全部集团成员，仅管理部分成员的委派管理员返回操作无权限；AccountScope 为 ALL 时共享给全部集团账号，为 ADMIN 时仅共享给管理员和委派管理员；
+//
+// 5. 提交的配置与已保存配置完全一致时不重复保存，直接返回成功；修改配置按提交内容整体生效，不追溯处理已产生的共享；
+//
+// 6. 同一集团的配置同时被多个管理员修改时，后提交的请求可能因配置已被其他管理员修改而失败，请重新查询后再提交；
+//
+// 7. 保存成功仅表示配置已保存，自动共享按配置逐步执行；再次调用 DescribeOrganizationAutoShareConfig 可确认最新配置；
+//
+// 8. 仅支持上述统一共享模块，不支持 COS_AUDIT；请求包含不支持的模块时整体返回参数错误，不保存任何配置。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyOrganizationAutoShareConfigWithContext(ctx context.Context, request *ModifyOrganizationAutoShareConfigRequest) (response *ModifyOrganizationAutoShareConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyOrganizationAutoShareConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyOrganizationAutoShareConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyOrganizationAutoShareConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyOrganizationAutoShareConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyPayConfigRequest() (request *ModifyPayConfigRequest) {
     request = &ModifyPayConfigRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -50423,6 +51885,58 @@ func (c *Client) ModifySandboxAlertStatusWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewModifySandboxAlertStatusResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifySandboxAutoHookSwitchRequest() (request *ModifySandboxAutoHookSwitchRequest) {
+    request = &ModifySandboxAutoHookSwitchRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifySandboxAutoHookSwitch")
+    
+    
+    return
+}
+
+func NewModifySandboxAutoHookSwitchResponse() (response *ModifySandboxAutoHookSwitchResponse) {
+    response = &ModifySandboxAutoHookSwitchResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifySandboxAutoHookSwitch
+// 批量设置主机 AI Agent 的沙箱 hook 自动注入开关，控制策略是否下发启用 hook 的配置。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifySandboxAutoHookSwitch(request *ModifySandboxAutoHookSwitchRequest) (response *ModifySandboxAutoHookSwitchResponse, err error) {
+    return c.ModifySandboxAutoHookSwitchWithContext(context.Background(), request)
+}
+
+// ModifySandboxAutoHookSwitch
+// 批量设置主机 AI Agent 的沙箱 hook 自动注入开关，控制策略是否下发启用 hook 的配置。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifySandboxAutoHookSwitchWithContext(ctx context.Context, request *ModifySandboxAutoHookSwitchRequest) (response *ModifySandboxAutoHookSwitchResponse, err error) {
+    if request == nil {
+        request = NewModifySandboxAutoHookSwitchRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifySandboxAutoHookSwitch")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifySandboxAutoHookSwitch require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifySandboxAutoHookSwitchResponse()
     err = c.Send(request, response)
     return
 }
@@ -53019,6 +54533,116 @@ func (c *Client) SyncImageRegistryWithContext(ctx context.Context, request *Sync
     return
 }
 
+func NewSyncLogAnalysisAccessConfigRequest() (request *SyncLogAnalysisAccessConfigRequest) {
+    request = &SyncLogAnalysisAccessConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "SyncLogAnalysisAccessConfig")
+    
+    
+    return
+}
+
+func NewSyncLogAnalysisAccessConfigResponse() (response *SyncLogAnalysisAccessConfigResponse) {
+    response = &SyncLogAnalysisAccessConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// SyncLogAnalysisAccessConfig
+// 同步日志接入配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) SyncLogAnalysisAccessConfig(request *SyncLogAnalysisAccessConfigRequest) (response *SyncLogAnalysisAccessConfigResponse, err error) {
+    return c.SyncLogAnalysisAccessConfigWithContext(context.Background(), request)
+}
+
+// SyncLogAnalysisAccessConfig
+// 同步日志接入配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) SyncLogAnalysisAccessConfigWithContext(ctx context.Context, request *SyncLogAnalysisAccessConfigRequest) (response *SyncLogAnalysisAccessConfigResponse, err error) {
+    if request == nil {
+        request = NewSyncLogAnalysisAccessConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "SyncLogAnalysisAccessConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("SyncLogAnalysisAccessConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewSyncLogAnalysisAccessConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewTestWebhookReceiverRequest() (request *TestWebhookReceiverRequest) {
     request = &TestWebhookReceiverRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -53043,21 +54667,36 @@ func NewTestWebhookReceiverResponse() (response *TestWebhookReceiverResponse) {
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
 //  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
 //  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
 //  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
 //  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
 //  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) TestWebhookReceiver(request *TestWebhookReceiverRequest) (response *TestWebhookReceiverResponse, err error) {
     return c.TestWebhookReceiverWithContext(context.Background(), request)
 }
@@ -53067,21 +54706,36 @@ func (c *Client) TestWebhookReceiver(request *TestWebhookReceiverRequest) (respo
 //
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
 //  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
 //  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
 //  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
 //  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
 //  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) TestWebhookReceiverWithContext(ctx context.Context, request *TestWebhookReceiverRequest) (response *TestWebhookReceiverResponse, err error) {
     if request == nil {
         request = NewTestWebhookReceiverRequest()

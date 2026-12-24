@@ -818,6 +818,9 @@ const (
 	// 子网IP资源不足, 无法分配IP。
 	RESOURCEINSUFFICIENT_SUBNET = "ResourceInsufficient.Subnet"
 
+	// 可用区资源已售罄。
+	RESOURCEINSUFFICIENT_ZONE = "ResourceInsufficient.Zone"
+
 	// 资源不存在。
 	RESOURCENOTFOUND = "ResourceNotFound"
 

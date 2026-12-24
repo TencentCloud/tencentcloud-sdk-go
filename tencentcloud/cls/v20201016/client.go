@@ -3162,6 +3162,7 @@ func NewCreateResourceGraphProductIngestTaskResponse() (response *CreateResource
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_RESOURCEGRAPHINVALIDSTATE = "FailedOperation.ResourceGraphInvalidState"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
@@ -3180,6 +3181,7 @@ func (c *Client) CreateResourceGraphProductIngestTask(request *CreateResourceGra
 // 可能返回的错误码:
 //  AUTHFAILURE = "AuthFailure"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_RESOURCEGRAPHINVALIDSTATE = "FailedOperation.ResourceGraphInvalidState"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
@@ -6046,6 +6048,7 @@ func NewDeleteRecordingRuleYamlTaskResponse() (response *DeleteRecordingRuleYaml
 //  OPERATIONDENIED_ACCOUNTISOLATE = "OperationDenied.AccountIsolate"
 //  OPERATIONDENIED_ACCOUNTNOTEXISTS = "OperationDenied.AccountNotExists"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_RECORDINGRULETASKNOTEXIST = "ResourceNotFound.RecordingRuleTaskNotExist"
 //  RESOURCENOTFOUND_TOPICNOTEXIST = "ResourceNotFound.TopicNotExist"
 func (c *Client) DeleteRecordingRuleYamlTask(request *DeleteRecordingRuleYamlTaskRequest) (response *DeleteRecordingRuleYamlTaskResponse, err error) {
     return c.DeleteRecordingRuleYamlTaskWithContext(context.Background(), request)
@@ -6065,6 +6068,7 @@ func (c *Client) DeleteRecordingRuleYamlTask(request *DeleteRecordingRuleYamlTas
 //  OPERATIONDENIED_ACCOUNTISOLATE = "OperationDenied.AccountIsolate"
 //  OPERATIONDENIED_ACCOUNTNOTEXISTS = "OperationDenied.AccountNotExists"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_RECORDINGRULETASKNOTEXIST = "ResourceNotFound.RecordingRuleTaskNotExist"
 //  RESOURCENOTFOUND_TOPICNOTEXIST = "ResourceNotFound.TopicNotExist"
 func (c *Client) DeleteRecordingRuleYamlTaskWithContext(ctx context.Context, request *DeleteRecordingRuleYamlTaskRequest) (response *DeleteRecordingRuleYamlTaskResponse, err error) {
     if request == nil {
@@ -14832,6 +14836,7 @@ func NewModifyRecordingRuleTaskResponse() (response *ModifyRecordingRuleTaskResp
 //  OPERATIONDENIED_ACCOUNTISOLATE = "OperationDenied.AccountIsolate"
 //  OPERATIONDENIED_ACCOUNTNOTEXISTS = "OperationDenied.AccountNotExists"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_RECORDINGRULETASKNOTEXIST = "ResourceNotFound.RecordingRuleTaskNotExist"
 //  RESOURCENOTFOUND_TOPICNOTEXIST = "ResourceNotFound.TopicNotExist"
 func (c *Client) ModifyRecordingRuleTask(request *ModifyRecordingRuleTaskRequest) (response *ModifyRecordingRuleTaskResponse, err error) {
     return c.ModifyRecordingRuleTaskWithContext(context.Background(), request)
@@ -14851,6 +14856,7 @@ func (c *Client) ModifyRecordingRuleTask(request *ModifyRecordingRuleTaskRequest
 //  OPERATIONDENIED_ACCOUNTISOLATE = "OperationDenied.AccountIsolate"
 //  OPERATIONDENIED_ACCOUNTNOTEXISTS = "OperationDenied.AccountNotExists"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_RECORDINGRULETASKNOTEXIST = "ResourceNotFound.RecordingRuleTaskNotExist"
 //  RESOURCENOTFOUND_TOPICNOTEXIST = "ResourceNotFound.TopicNotExist"
 func (c *Client) ModifyRecordingRuleTaskWithContext(ctx context.Context, request *ModifyRecordingRuleTaskRequest) (response *ModifyRecordingRuleTaskResponse, err error) {
     if request == nil {
@@ -14901,6 +14907,7 @@ func NewModifyRecordingRuleYamlTaskResponse() (response *ModifyRecordingRuleYaml
 //  OPERATIONDENIED_ACCOUNTISOLATE = "OperationDenied.AccountIsolate"
 //  OPERATIONDENIED_ACCOUNTNOTEXISTS = "OperationDenied.AccountNotExists"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_RECORDINGRULETASKNOTEXIST = "ResourceNotFound.RecordingRuleTaskNotExist"
 //  RESOURCENOTFOUND_TOPICNOTEXIST = "ResourceNotFound.TopicNotExist"
 func (c *Client) ModifyRecordingRuleYamlTask(request *ModifyRecordingRuleYamlTaskRequest) (response *ModifyRecordingRuleYamlTaskResponse, err error) {
     return c.ModifyRecordingRuleYamlTaskWithContext(context.Background(), request)
@@ -14919,6 +14926,7 @@ func (c *Client) ModifyRecordingRuleYamlTask(request *ModifyRecordingRuleYamlTas
 //  OPERATIONDENIED_ACCOUNTISOLATE = "OperationDenied.AccountIsolate"
 //  OPERATIONDENIED_ACCOUNTNOTEXISTS = "OperationDenied.AccountNotExists"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_RECORDINGRULETASKNOTEXIST = "ResourceNotFound.RecordingRuleTaskNotExist"
 //  RESOURCENOTFOUND_TOPICNOTEXIST = "ResourceNotFound.TopicNotExist"
 func (c *Client) ModifyRecordingRuleYamlTaskWithContext(ctx context.Context, request *ModifyRecordingRuleYamlTaskRequest) (response *ModifyRecordingRuleYamlTaskResponse, err error) {
     if request == nil {

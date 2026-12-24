@@ -2168,6 +2168,9 @@ type Conversation struct {
 
 	// <p>会话使用的用户端 AgentId</p>
 	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// <p>最后一次消息时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LastMessageTime *string `json:"LastMessageTime,omitnil,omitempty" name:"LastMessageTime"`
 }
 
 type ConversationAgentTask struct {
@@ -7742,8 +7745,11 @@ type DescribeConversationListRequestParams struct {
 	// <p>Type=CONVERSATION_TYPE_API 时必填，访客ID</p>
 	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
 
-	// <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p>
+	// <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p>
 	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// <p>是否使用AgentId筛选会话</p>
+	IgnoreAgentId *bool `json:"IgnoreAgentId,omitnil,omitempty" name:"IgnoreAgentId"`
 }
 
 type DescribeConversationListRequest struct {
@@ -7779,8 +7785,11 @@ type DescribeConversationListRequest struct {
 	// <p>Type=CONVERSATION_TYPE_API 时必填，访客ID</p>
 	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
 
-	// <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p>
+	// <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p>
 	AgentId *string `json:"AgentId,omitnil,omitempty" name:"AgentId"`
+
+	// <p>是否使用AgentId筛选会话</p>
+	IgnoreAgentId *bool `json:"IgnoreAgentId,omitnil,omitempty" name:"IgnoreAgentId"`
 }
 
 func (r *DescribeConversationListRequest) ToJsonString() string {
@@ -7806,6 +7815,7 @@ func (r *DescribeConversationListRequest) FromJsonString(s string) error {
 	delete(f, "ShareCode")
 	delete(f, "UserId")
 	delete(f, "AgentId")
+	delete(f, "IgnoreAgentId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeConversationListRequest has unknown keys!", "")
 	}

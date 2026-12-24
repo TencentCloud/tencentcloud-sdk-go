@@ -7006,6 +7006,9 @@ type StartSandboxInstanceRequestParams struct {
 
 	// <p>桌面电脑环境类沙箱配置</p>
 	ComputerConfiguration *ComputerConfiguration `json:"ComputerConfiguration,omitnil,omitempty" name:"ComputerConfiguration"`
+
+	// <p>指定配额组</p>
+	QuotaGroupId *string `json:"QuotaGroupId,omitnil,omitempty" name:"QuotaGroupId"`
 }
 
 type StartSandboxInstanceRequest struct {
@@ -7049,6 +7052,9 @@ type StartSandboxInstanceRequest struct {
 
 	// <p>桌面电脑环境类沙箱配置</p>
 	ComputerConfiguration *ComputerConfiguration `json:"ComputerConfiguration,omitnil,omitempty" name:"ComputerConfiguration"`
+
+	// <p>指定配额组</p>
+	QuotaGroupId *string `json:"QuotaGroupId,omitnil,omitempty" name:"QuotaGroupId"`
 }
 
 func (r *StartSandboxInstanceRequest) ToJsonString() string {
@@ -7076,6 +7082,7 @@ func (r *StartSandboxInstanceRequest) FromJsonString(s string) error {
 	delete(f, "StorageMounts")
 	delete(f, "StartMode")
 	delete(f, "ComputerConfiguration")
+	delete(f, "QuotaGroupId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StartSandboxInstanceRequest has unknown keys!", "")
 	}

@@ -177,7 +177,7 @@ func NewCreateBusinessResourceResponse() (response *CreateBusinessResourceRespon
 }
 
 // CreateBusinessResource
-// 创建业务资源
+// 创建业务资源，会对一些必填参数进行校验和参数合法性校验，创建业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。创建时也会做校验，但没有返回对应的异常信息
 //
 // 可能返回的错误码:
 //  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
@@ -200,7 +200,7 @@ func (c *Client) CreateBusinessResource(request *CreateBusinessResourceRequest) 
 }
 
 // CreateBusinessResource
-// 创建业务资源
+// 创建业务资源，会对一些必填参数进行校验和参数合法性校验，创建业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。创建时也会做校验，但没有返回对应的异常信息
 //
 // 可能返回的错误码:
 //  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
@@ -545,6 +545,66 @@ func (c *Client) CreateDeviceVirtualGroupWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewCreateDeviceVirtualGroupResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateINacNetDevRequest() (request *CreateINacNetDevRequest) {
+    request = &CreateINacNetDevRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ioa", APIVersion, "CreateINacNetDev")
+    
+    
+    return
+}
+
+func NewCreateINacNetDevResponse() (response *CreateINacNetDevResponse) {
+    response = &CreateINacNetDevResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateINacNetDev
+// 创建网络设备
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_DATABASEEXCEPTION = "InvalidParameter.DatabaseException"
+//  INVALIDPARAMETER_INACNETDEVIPORMACEXISTS = "InvalidParameter.INacNetDevIpOrMacExists"
+//  INVALIDPARAMETER_MISSINGADDRESSIP = "InvalidParameter.MissingAddressIP"
+//  INVALIDPARAMETER_MISSINGNETWORKDEVICENAME = "InvalidParameter.MissingNetworkDeviceName"
+//  INVALIDPARAMETER_MISSINGUSETYPE = "InvalidParameter.MissingUseType"
+//  INVALIDPARAMETER_REQUESTPARAM = "InvalidParameter.RequestParam"
+func (c *Client) CreateINacNetDev(request *CreateINacNetDevRequest) (response *CreateINacNetDevResponse, err error) {
+    return c.CreateINacNetDevWithContext(context.Background(), request)
+}
+
+// CreateINacNetDev
+// 创建网络设备
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_DATABASEEXCEPTION = "InvalidParameter.DatabaseException"
+//  INVALIDPARAMETER_INACNETDEVIPORMACEXISTS = "InvalidParameter.INacNetDevIpOrMacExists"
+//  INVALIDPARAMETER_MISSINGADDRESSIP = "InvalidParameter.MissingAddressIP"
+//  INVALIDPARAMETER_MISSINGNETWORKDEVICENAME = "InvalidParameter.MissingNetworkDeviceName"
+//  INVALIDPARAMETER_MISSINGUSETYPE = "InvalidParameter.MissingUseType"
+//  INVALIDPARAMETER_REQUESTPARAM = "InvalidParameter.RequestParam"
+func (c *Client) CreateINacNetDevWithContext(ctx context.Context, request *CreateINacNetDevRequest) (response *CreateINacNetDevResponse, err error) {
+    if request == nil {
+        request = NewCreateINacNetDevRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ioa", APIVersion, "CreateINacNetDev")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateINacNetDev require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateINacNetDevResponse()
     err = c.Send(request, response)
     return
 }
@@ -993,6 +1053,58 @@ func (c *Client) DeleteDeviceVirtualGroupWithContext(ctx context.Context, reques
     return
 }
 
+func NewDeleteINacNetDevRequest() (request *DeleteINacNetDevRequest) {
+    request = &DeleteINacNetDevRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ioa", APIVersion, "DeleteINacNetDev")
+    
+    
+    return
+}
+
+func NewDeleteINacNetDevResponse() (response *DeleteINacNetDevResponse) {
+    response = &DeleteINacNetDevResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteINacNetDev
+// 删除网络设备
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_DATABASEEXCEPTION = "InvalidParameter.DatabaseException"
+//  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
+func (c *Client) DeleteINacNetDev(request *DeleteINacNetDevRequest) (response *DeleteINacNetDevResponse, err error) {
+    return c.DeleteINacNetDevWithContext(context.Background(), request)
+}
+
+// DeleteINacNetDev
+// 删除网络设备
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_DATABASEEXCEPTION = "InvalidParameter.DatabaseException"
+//  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
+func (c *Client) DeleteINacNetDevWithContext(ctx context.Context, request *DeleteINacNetDevRequest) (response *DeleteINacNetDevResponse, err error) {
+    if request == nil {
+        request = NewDeleteINacNetDevRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ioa", APIVersion, "DeleteINacNetDev")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteINacNetDev require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteINacNetDevResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeAccountGroupsRequest() (request *DescribeAccountGroupsRequest) {
     request = &DescribeAccountGroupsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1013,7 +1125,7 @@ func NewDescribeAccountGroupsResponse() (response *DescribeAccountGroupsResponse
 }
 
 // DescribeAccountGroups
-// 以分页的方式查询账号分组列表，私有化调用path为：/capi/Assets/DescribeAccountGroups
+// 以分页的方式查询账号分组列表
 //
 // 可能返回的错误码:
 //  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
@@ -1029,7 +1141,7 @@ func (c *Client) DescribeAccountGroups(request *DescribeAccountGroupsRequest) (r
 }
 
 // DescribeAccountGroups
-// 以分页的方式查询账号分组列表，私有化调用path为：/capi/Assets/DescribeAccountGroups
+// 以分页的方式查询账号分组列表
 //
 // 可能返回的错误码:
 //  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
@@ -2223,6 +2335,58 @@ func (c *Client) DescribeDirectAccountGroupResourcesWithContext(ctx context.Cont
     return
 }
 
+func NewDescribeINacNetDeviceListRequest() (request *DescribeINacNetDeviceListRequest) {
+    request = &DescribeINacNetDeviceListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ioa", APIVersion, "DescribeINacNetDeviceList")
+    
+    
+    return
+}
+
+func NewDescribeINacNetDeviceListResponse() (response *DescribeINacNetDeviceListResponse) {
+    response = &DescribeINacNetDeviceListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeINacNetDeviceList
+// 获取网络设备列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
+//  INVALIDPARAMETER_REQUESTPARAM = "InvalidParameter.RequestParam"
+func (c *Client) DescribeINacNetDeviceList(request *DescribeINacNetDeviceListRequest) (response *DescribeINacNetDeviceListResponse, err error) {
+    return c.DescribeINacNetDeviceListWithContext(context.Background(), request)
+}
+
+// DescribeINacNetDeviceList
+// 获取网络设备列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
+//  INVALIDPARAMETER_REQUESTPARAM = "InvalidParameter.RequestParam"
+func (c *Client) DescribeINacNetDeviceListWithContext(ctx context.Context, request *DescribeINacNetDeviceListRequest) (response *DescribeINacNetDeviceListResponse, err error) {
+    if request == nil {
+        request = NewDescribeINacNetDeviceListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ioa", APIVersion, "DescribeINacNetDeviceList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeINacNetDeviceList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeINacNetDeviceListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeLocalAccountsRequest() (request *DescribeLocalAccountsRequest) {
     request = &DescribeLocalAccountsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2727,7 +2891,7 @@ func NewDescribeVirtualAccountsResponse() (response *DescribeVirtualAccountsResp
 }
 
 // DescribeVirtualAccounts
-// 列表虚拟组的账户，私有化调用path为：/capi/Assets/AccountVirtualGroup/DescribeVirtualAccounts，从7.x版本开始支持
+// 列表虚拟组的账户
 //
 // 可能返回的错误码:
 //  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
@@ -2737,7 +2901,7 @@ func (c *Client) DescribeVirtualAccounts(request *DescribeVirtualAccountsRequest
 }
 
 // DescribeVirtualAccounts
-// 列表虚拟组的账户，私有化调用path为：/capi/Assets/AccountVirtualGroup/DescribeVirtualAccounts，从7.x版本开始支持
+// 列表虚拟组的账户
 //
 // 可能返回的错误码:
 //  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
@@ -3113,7 +3277,7 @@ func NewModifyBusinessResourceResponse() (response *ModifyBusinessResourceRespon
 }
 
 // ModifyBusinessResource
-// 修改业务资源
+// 修改业务资源，会对一些必填参数进行校验和参数合法性校验，修改业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。修改时也会做校验，但没有返回对应的异常信息
 //
 // 可能返回的错误码:
 //  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
@@ -3138,7 +3302,7 @@ func (c *Client) ModifyBusinessResource(request *ModifyBusinessResourceRequest) 
 }
 
 // ModifyBusinessResource
-// 修改业务资源
+// 修改业务资源，会对一些必填参数进行校验和参数合法性校验，修改业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。修改时也会做校验，但没有返回对应的异常信息
 //
 // 可能返回的错误码:
 //  INTERNALERROR_DATABASEEXCEPTION = "InternalError.DatabaseException"
@@ -3413,6 +3577,62 @@ func (c *Client) ModifyDeviceTrustStatusWithContext(ctx context.Context, request
     request.SetContext(ctx)
     
     response = NewModifyDeviceTrustStatusResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyINacNetDevConfigRequest() (request *ModifyINacNetDevConfigRequest) {
+    request = &ModifyINacNetDevConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ioa", APIVersion, "ModifyINacNetDevConfig")
+    
+    
+    return
+}
+
+func NewModifyINacNetDevConfigResponse() (response *ModifyINacNetDevConfigResponse) {
+    response = &ModifyINacNetDevConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyINacNetDevConfig
+// 修改网络设备配置
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_DATABASEEXCEPTION = "InvalidParameter.DatabaseException"
+//  INVALIDPARAMETER_INACNETDEVIPORMACEXISTS = "InvalidParameter.INacNetDevIpOrMacExists"
+//  INVALIDPARAMETER_REQUESTPARAM = "InvalidParameter.RequestParam"
+//  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
+func (c *Client) ModifyINacNetDevConfig(request *ModifyINacNetDevConfigRequest) (response *ModifyINacNetDevConfigResponse, err error) {
+    return c.ModifyINacNetDevConfigWithContext(context.Background(), request)
+}
+
+// ModifyINacNetDevConfig
+// 修改网络设备配置
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_DATABASEEXCEPTION = "InvalidParameter.DatabaseException"
+//  INVALIDPARAMETER_INACNETDEVIPORMACEXISTS = "InvalidParameter.INacNetDevIpOrMacExists"
+//  INVALIDPARAMETER_REQUESTPARAM = "InvalidParameter.RequestParam"
+//  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
+func (c *Client) ModifyINacNetDevConfigWithContext(ctx context.Context, request *ModifyINacNetDevConfigRequest) (response *ModifyINacNetDevConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyINacNetDevConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ioa", APIVersion, "ModifyINacNetDevConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyINacNetDevConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyINacNetDevConfigResponse()
     err = c.Send(request, response)
     return
 }

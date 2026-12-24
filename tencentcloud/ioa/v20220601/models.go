@@ -29,54 +29,54 @@ type AccountUserIdItem struct {
 }
 
 type AggrCategorySoftDetailRow struct {
-	// ID
+	// <p>软件列表行序号（从 0 开始递增）</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 软件名称
+	// <p>软件名称</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 盗版风险
+	// <p>盗版风险</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PiracyRisk *int64 `json:"PiracyRisk,omitnil,omitempty" name:"PiracyRisk"`
 
-	// 系统平台
+	// <p>系统平台</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	OsType *int64 `json:"OsType,omitnil,omitempty" name:"OsType"`
 
-	// 企业名
+	// <p>企业名</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CorpName *string `json:"CorpName,omitnil,omitempty" name:"CorpName"`
 
-	// 安装设备数量(只支持32位)
+	// <p>安装设备数量(只支持32位)</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	InstalledDeviceNum *int64 `json:"InstalledDeviceNum,omitnil,omitempty" name:"InstalledDeviceNum"`
 
-	// 盗版安装设备数
+	// <p>盗版安装设备数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PiracyInstalledDeviceNum *int64 `json:"PiracyInstalledDeviceNum,omitnil,omitempty" name:"PiracyInstalledDeviceNum"`
 
-	// 已安装用户数
+	// <p>已安装用户数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	InstalledUserNum *int64 `json:"InstalledUserNum,omitnil,omitempty" name:"InstalledUserNum"`
 
-	// 盗版软件用户数
+	// <p>盗版软件用户数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PiracyInstalledUserNum *int64 `json:"PiracyInstalledUserNum,omitnil,omitempty" name:"PiracyInstalledUserNum"`
 
-	// 授权总数
+	// <p>授权总数</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AuthNum *int64 `json:"AuthNum,omitnil,omitempty" name:"AuthNum"`
 
-	// 正版率
+	// <p>正版率</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	GenuineRate *float64 `json:"GenuineRate,omitnil,omitempty" name:"GenuineRate"`
 
-	// 有新版本可升级的设备数量
+	// <p>有新版本可升级的设备数量</p>
 	UpgradableDeviceNum *int64 `json:"UpgradableDeviceNum,omitnil,omitempty" name:"UpgradableDeviceNum"`
 
-	// 有新版本可升级的设备数量
+	// <p>有新版本可升级的设备数量（下线废弃）</p>
 	UpgradeDeviceNum *int64 `json:"UpgradeDeviceNum,omitnil,omitempty" name:"UpgradeDeviceNum"`
 }
 
@@ -254,7 +254,7 @@ type BindVirtualAccountsRequestParams struct {
 	// <p>Comment: 要绑定的账户(目录MenuId+登录账号UserId)集合，与AccountIdList二选一或并用，查不到的账号会被跳过;Required:false</p>
 	AccountUserList []*AccountUserIdItem `json:"AccountUserList,omitnil,omitempty" name:"AccountUserList"`
 
-	// Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 }
 
@@ -270,7 +270,7 @@ type BindVirtualAccountsRequest struct {
 	// <p>Comment: 要绑定的账户(目录MenuId+登录账号UserId)集合，与AccountIdList二选一或并用，查不到的账号会被跳过;Required:false</p>
 	AccountUserList []*AccountUserIdItem `json:"AccountUserList,omitnil,omitempty" name:"AccountUserList"`
 
-	// Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 }
 
@@ -356,7 +356,6 @@ type Condition struct {
 
 type CreateBusinessResourceData struct {
 	// 创建成功的业务资源数据id
-	// 注意：此字段可能返回 null，表示取不到有效值。
 	ServiceId *int64 `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 }
 
@@ -365,29 +364,23 @@ type CreateBusinessResourceRequestParams struct {
 	// <p>业务资源所在的模块id，没有资源模块先创建资源模块(只支持32位)</p>
 	AreaId *int64 `json:"AreaId,omitnil,omitempty" name:"AreaId"`
 
-	// <p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
-	Protocol *int64 `json:"Protocol,omitnil,omitempty" name:"Protocol"`
-
-	// <p>业务资源名称，同一个资源模块下面不可重复</p>
-	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
-
-	// <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
-	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
-
-	// <p>业务资源端口 all,1-65535</p>
-	ServicePort *string `json:"ServicePort,omitnil,omitempty" name:"ServicePort"`
-
 	// <p>业务资源优先级 1-65535(只支持32位)</p>
 	Levels *int64 `json:"Levels,omitnil,omitempty" name:"Levels"`
+
+	// <p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
+	Protocol *int64 `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
 	// <p>业务资源地址(ip、域名、ip段)</p>
 	ServiceAddress *string `json:"ServiceAddress,omitnil,omitempty" name:"ServiceAddress"`
 
-	// <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
-	DirectConn *int64 `json:"DirectConn,omitnil,omitempty" name:"DirectConn"`
+	// <p>业务资源名称，同一个资源模块下面不可重复</p>
+	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
 
-	// <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
-	ConnectivityCheckSwitch *int64 `json:"ConnectivityCheckSwitch,omitnil,omitempty" name:"ConnectivityCheckSwitch"`
+	// <p>业务资源端口 all,1-65535</p>
+	ServicePort *string `json:"ServicePort,omitnil,omitempty" name:"ServicePort"`
+
+	// <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
 
 	// <p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>
 	ConnectivityCheckInterval *int64 `json:"ConnectivityCheckInterval,omitnil,omitempty" name:"ConnectivityCheckInterval"`
@@ -395,26 +388,32 @@ type CreateBusinessResourceRequestParams struct {
 	// <p>连通性检查测试间隔单位 minutes/hours/days，默认hours</p>
 	ConnectivityCheckIntervalUnit *string `json:"ConnectivityCheckIntervalUnit,omitnil,omitempty" name:"ConnectivityCheckIntervalUnit"`
 
-	// <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
-	ServiceNetwork *int64 `json:"ServiceNetwork,omitnil,omitempty" name:"ServiceNetwork"`
-
-	// <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-	WireGuardTunnel *int64 `json:"WireGuardTunnel,omitnil,omitempty" name:"WireGuardTunnel"`
+	// <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
+	ConnectivityCheckSwitch *int64 `json:"ConnectivityCheckSwitch,omitnil,omitempty" name:"ConnectivityCheckSwitch"`
 
 	// <p>资源描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
-	URLAuditState *int64 `json:"URLAuditState,omitnil,omitempty" name:"URLAuditState"`
+	// <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
+	DirectConn *int64 `json:"DirectConn,omitnil,omitempty" name:"DirectConn"`
+
+	// <p>证书Id</p>
+	SSLCertId *string `json:"SSLCertId,omitnil,omitempty" name:"SSLCertId"`
+
+	// <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+	ServiceNetwork *int64 `json:"ServiceNetwork,omitnil,omitempty" name:"ServiceNetwork"`
 
 	// <p>URL审计证书ID列表，多个用分号分隔</p>
 	URLAuditId *string `json:"URLAuditId,omitnil,omitempty" name:"URLAuditId"`
 
+	// <p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+	URLAuditState *int64 `json:"URLAuditState,omitnil,omitempty" name:"URLAuditState"`
+
 	// <p>URL审计路径，多个用分号分隔</p>
 	URLPath *string `json:"URLPath,omitnil,omitempty" name:"URLPath"`
 
-	// <p>证书Id</p>
-	SSLCertId *string `json:"SSLCertId,omitnil,omitempty" name:"SSLCertId"`
+	// <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
+	WireGuardTunnel *int64 `json:"WireGuardTunnel,omitnil,omitempty" name:"WireGuardTunnel"`
 }
 
 type CreateBusinessResourceRequest struct {
@@ -423,29 +422,23 @@ type CreateBusinessResourceRequest struct {
 	// <p>业务资源所在的模块id，没有资源模块先创建资源模块(只支持32位)</p>
 	AreaId *int64 `json:"AreaId,omitnil,omitempty" name:"AreaId"`
 
-	// <p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
-	Protocol *int64 `json:"Protocol,omitnil,omitempty" name:"Protocol"`
-
-	// <p>业务资源名称，同一个资源模块下面不可重复</p>
-	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
-
-	// <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
-	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
-
-	// <p>业务资源端口 all,1-65535</p>
-	ServicePort *string `json:"ServicePort,omitnil,omitempty" name:"ServicePort"`
-
 	// <p>业务资源优先级 1-65535(只支持32位)</p>
 	Levels *int64 `json:"Levels,omitnil,omitempty" name:"Levels"`
+
+	// <p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
+	Protocol *int64 `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
 	// <p>业务资源地址(ip、域名、ip段)</p>
 	ServiceAddress *string `json:"ServiceAddress,omitnil,omitempty" name:"ServiceAddress"`
 
-	// <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
-	DirectConn *int64 `json:"DirectConn,omitnil,omitempty" name:"DirectConn"`
+	// <p>业务资源名称，同一个资源模块下面不可重复</p>
+	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
 
-	// <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
-	ConnectivityCheckSwitch *int64 `json:"ConnectivityCheckSwitch,omitnil,omitempty" name:"ConnectivityCheckSwitch"`
+	// <p>业务资源端口 all,1-65535</p>
+	ServicePort *string `json:"ServicePort,omitnil,omitempty" name:"ServicePort"`
+
+	// <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
 
 	// <p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>
 	ConnectivityCheckInterval *int64 `json:"ConnectivityCheckInterval,omitnil,omitempty" name:"ConnectivityCheckInterval"`
@@ -453,26 +446,32 @@ type CreateBusinessResourceRequest struct {
 	// <p>连通性检查测试间隔单位 minutes/hours/days，默认hours</p>
 	ConnectivityCheckIntervalUnit *string `json:"ConnectivityCheckIntervalUnit,omitnil,omitempty" name:"ConnectivityCheckIntervalUnit"`
 
-	// <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
-	ServiceNetwork *int64 `json:"ServiceNetwork,omitnil,omitempty" name:"ServiceNetwork"`
-
-	// <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-	WireGuardTunnel *int64 `json:"WireGuardTunnel,omitnil,omitempty" name:"WireGuardTunnel"`
+	// <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
+	ConnectivityCheckSwitch *int64 `json:"ConnectivityCheckSwitch,omitnil,omitempty" name:"ConnectivityCheckSwitch"`
 
 	// <p>资源描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
-	URLAuditState *int64 `json:"URLAuditState,omitnil,omitempty" name:"URLAuditState"`
+	// <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
+	DirectConn *int64 `json:"DirectConn,omitnil,omitempty" name:"DirectConn"`
+
+	// <p>证书Id</p>
+	SSLCertId *string `json:"SSLCertId,omitnil,omitempty" name:"SSLCertId"`
+
+	// <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+	ServiceNetwork *int64 `json:"ServiceNetwork,omitnil,omitempty" name:"ServiceNetwork"`
 
 	// <p>URL审计证书ID列表，多个用分号分隔</p>
 	URLAuditId *string `json:"URLAuditId,omitnil,omitempty" name:"URLAuditId"`
 
+	// <p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+	URLAuditState *int64 `json:"URLAuditState,omitnil,omitempty" name:"URLAuditState"`
+
 	// <p>URL审计路径，多个用分号分隔</p>
 	URLPath *string `json:"URLPath,omitnil,omitempty" name:"URLPath"`
 
-	// <p>证书Id</p>
-	SSLCertId *string `json:"SSLCertId,omitnil,omitempty" name:"SSLCertId"`
+	// <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
+	WireGuardTunnel *int64 `json:"WireGuardTunnel,omitnil,omitempty" name:"WireGuardTunnel"`
 }
 
 func (r *CreateBusinessResourceRequest) ToJsonString() string {
@@ -488,23 +487,23 @@ func (r *CreateBusinessResourceRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "AreaId")
-	delete(f, "Protocol")
-	delete(f, "ServiceName")
-	delete(f, "ServiceType")
-	delete(f, "ServicePort")
 	delete(f, "Levels")
+	delete(f, "Protocol")
 	delete(f, "ServiceAddress")
-	delete(f, "DirectConn")
-	delete(f, "ConnectivityCheckSwitch")
+	delete(f, "ServiceName")
+	delete(f, "ServicePort")
+	delete(f, "ServiceType")
 	delete(f, "ConnectivityCheckInterval")
 	delete(f, "ConnectivityCheckIntervalUnit")
-	delete(f, "ServiceNetwork")
-	delete(f, "WireGuardTunnel")
+	delete(f, "ConnectivityCheckSwitch")
 	delete(f, "Description")
-	delete(f, "URLAuditState")
-	delete(f, "URLAuditId")
-	delete(f, "URLPath")
+	delete(f, "DirectConn")
 	delete(f, "SSLCertId")
+	delete(f, "ServiceNetwork")
+	delete(f, "URLAuditId")
+	delete(f, "URLAuditState")
+	delete(f, "URLPath")
+	delete(f, "WireGuardTunnel")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateBusinessResourceRequest has unknown keys!", "")
 	}
@@ -514,7 +513,6 @@ func (r *CreateBusinessResourceRequest) FromJsonString(s string) error {
 // Predefined struct for user
 type CreateBusinessResourceResponseParams struct {
 	// <p>创建业务资源响应的数据</p>
-	// 注意：此字段可能返回 null，表示取不到有效值。
 	Data *CreateBusinessResourceData `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1027,6 +1025,131 @@ type CreateDeviceVirtualGroupRspData struct {
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 }
 
+type CreateINacNetDevData struct {
+	// <p>新建设备ID</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+// Predefined struct for user
+type CreateINacNetDevRequestParams struct {
+	// <p>设备名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>品牌</p>
+	Brand *string `json:"Brand,omitnil,omitempty" name:"Brand"`
+
+	// <p>IP地址</p>
+	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
+
+	// <p>MAC地址</p>
+	Mac *string `json:"Mac,omitnil,omitempty" name:"Mac"`
+
+	// <p>CoA端口</p>
+	CoAPort *int64 `json:"CoAPort,omitnil,omitempty" name:"CoAPort"`
+
+	// <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+	UseType []*int64 `json:"UseType,omitnil,omitempty" name:"UseType"`
+
+	// <p>认证地址</p>
+	AuthAddress *string `json:"AuthAddress,omitnil,omitempty" name:"AuthAddress"`
+
+	// <p>用户名字段</p>
+	UsernameField *string `json:"UsernameField,omitnil,omitempty" name:"UsernameField"`
+
+	// <p>密码字段</p>
+	PasswordField *string `json:"PasswordField,omitnil,omitempty" name:"PasswordField"`
+
+	// <p>自定义字段</p>
+	CustomField *string `json:"CustomField,omitnil,omitempty" name:"CustomField"`
+}
+
+type CreateINacNetDevRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>设备名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>品牌</p>
+	Brand *string `json:"Brand,omitnil,omitempty" name:"Brand"`
+
+	// <p>IP地址</p>
+	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
+
+	// <p>MAC地址</p>
+	Mac *string `json:"Mac,omitnil,omitempty" name:"Mac"`
+
+	// <p>CoA端口</p>
+	CoAPort *int64 `json:"CoAPort,omitnil,omitempty" name:"CoAPort"`
+
+	// <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+	UseType []*int64 `json:"UseType,omitnil,omitempty" name:"UseType"`
+
+	// <p>认证地址</p>
+	AuthAddress *string `json:"AuthAddress,omitnil,omitempty" name:"AuthAddress"`
+
+	// <p>用户名字段</p>
+	UsernameField *string `json:"UsernameField,omitnil,omitempty" name:"UsernameField"`
+
+	// <p>密码字段</p>
+	PasswordField *string `json:"PasswordField,omitnil,omitempty" name:"PasswordField"`
+
+	// <p>自定义字段</p>
+	CustomField *string `json:"CustomField,omitnil,omitempty" name:"CustomField"`
+}
+
+func (r *CreateINacNetDevRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateINacNetDevRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Name")
+	delete(f, "Brand")
+	delete(f, "Ip")
+	delete(f, "Mac")
+	delete(f, "CoAPort")
+	delete(f, "UseType")
+	delete(f, "AuthAddress")
+	delete(f, "UsernameField")
+	delete(f, "PasswordField")
+	delete(f, "CustomField")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateINacNetDevRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateINacNetDevResponseParams struct {
+	// <p>返回数据</p>
+	Data *CreateINacNetDevData `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateINacNetDevResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateINacNetDevResponseParams `json:"Response"`
+}
+
+func (r *CreateINacNetDevResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateINacNetDevResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 // Predefined struct for user
 type CreatePrivilegeCodeRequestParams struct {
 	// 必填；设备唯一标识符;
@@ -1456,6 +1579,60 @@ func (r *DeleteDeviceVirtualGroupResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type DeleteINacNetDevRequestParams struct {
+	// <p>设备ID</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+type DeleteINacNetDevRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>设备ID</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+func (r *DeleteINacNetDevRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteINacNetDevRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Id")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteINacNetDevRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteINacNetDevResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteINacNetDevResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteINacNetDevResponseParams `json:"Response"`
+}
+
+func (r *DeleteINacNetDevResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteINacNetDevResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type DeleteResourceData struct {
 	// 资源类型 ,1:资源 2:资源组(只支持32位)
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -1675,7 +1852,7 @@ type DescribeAccountGroupsPageResp struct {
 
 // Predefined struct for user
 type DescribeAccountGroupsRequestParams struct {
-	// 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 
 	// （仅SaaS版本适用）搜索范围：0-仅当前分组的直接子组，1-当前分组的所有子组。默认为0。
@@ -1702,7 +1879,7 @@ type DescribeAccountGroupsRequestParams struct {
 type DescribeAccountGroupsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 
 	// （仅SaaS版本适用）搜索范围：0-仅当前分组的直接子组，1-当前分组的所有子组。默认为0。
@@ -1883,10 +2060,10 @@ type DescribeAccountVirtualGroupsPageData struct {
 
 // Predefined struct for user
 type DescribeAccountVirtualGroupsRequestParams struct {
-	// 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 
-	// <p>滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
+	// <p>过滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
 	Condition *Condition `json:"Condition,omitnil,omitempty" name:"Condition"`
 
 	// <p>顶层目录分组ID，表示要查询哪个目录下的虚拟组</p>
@@ -1896,10 +2073,10 @@ type DescribeAccountVirtualGroupsRequestParams struct {
 type DescribeAccountVirtualGroupsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 
-	// <p>滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
+	// <p>过滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
 	Condition *Condition `json:"Condition,omitnil,omitempty" name:"Condition"`
 
 	// <p>顶层目录分组ID，表示要查询哪个目录下的虚拟组</p>
@@ -3978,6 +4155,74 @@ func (r *DescribeDirectAccountGroupResourcesResponse) FromJsonString(s string) e
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type DescribeINacNetDeviceListData struct {
+	// <p>总数</p>
+	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
+
+	// <p>网络设备列表</p>
+	NetDeviceList []*NetDeviceDetail `json:"NetDeviceList,omitnil,omitempty" name:"NetDeviceList"`
+
+	// <p>Radius列表</p>
+	RadiusList []*NetDevRadiusInfo `json:"RadiusList,omitnil,omitempty" name:"RadiusList"`
+}
+
+// Predefined struct for user
+type DescribeINacNetDeviceListRequestParams struct {
+	// <p>分页查询条件</p>
+	Condition *Condition `json:"Condition,omitnil,omitempty" name:"Condition"`
+}
+
+type DescribeINacNetDeviceListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>分页查询条件</p>
+	Condition *Condition `json:"Condition,omitnil,omitempty" name:"Condition"`
+}
+
+func (r *DescribeINacNetDeviceListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeINacNetDeviceListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Condition")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeINacNetDeviceListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeINacNetDeviceListResponseParams struct {
+	// <p>返回数据</p>
+	Data *DescribeINacNetDeviceListData `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeINacNetDeviceListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeINacNetDeviceListResponseParams `json:"Response"`
+}
+
+func (r *DescribeINacNetDeviceListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeINacNetDeviceListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type DescribeLocalAccountAccountGroupsData struct {
 	// <p>组Id(只支持32位)</p>
 	AccountGroupId *int64 `json:"AccountGroupId,omitnil,omitempty" name:"AccountGroupId"`
@@ -4849,10 +5094,10 @@ type DescribeVirtualAccountsRequestParams struct {
 	// <p>账户虚拟组Id(只支持32位)</p>
 	VirtualGroupId *uint64 `json:"VirtualGroupId,omitnil,omitempty" name:"VirtualGroupId"`
 
-	// 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 
-	// <p>滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
+	// <p>过滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
 	Condition *Condition `json:"Condition,omitnil,omitempty" name:"Condition"`
 }
 
@@ -4862,10 +5107,10 @@ type DescribeVirtualAccountsRequest struct {
 	// <p>账户虚拟组Id(只支持32位)</p>
 	VirtualGroupId *uint64 `json:"VirtualGroupId,omitnil,omitempty" name:"VirtualGroupId"`
 
-	// 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 
-	// <p>滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
+	// <p>过滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
 	Condition *Condition `json:"Condition,omitnil,omitempty" name:"Condition"`
 }
 
@@ -5156,6 +5401,12 @@ type DeviceDetail struct {
 
 	// <p>账号组id</p>
 	AccountGroupId *int64 `json:"AccountGroupId,omitnil,omitempty" name:"AccountGroupId"`
+
+	// <p>活跃状态 ，1： 活跃、 0： 不活跃</p>
+	ActiveStatus *int64 `json:"ActiveStatus,omitnil,omitempty" name:"ActiveStatus"`
+
+	// <p>最新登录时间</p>
+	LatestLoginTime *string `json:"LatestLoginTime,omitnil,omitempty" name:"LatestLoginTime"`
 
 	// <p>是否开启录屏权限，仅macOS， 0： 未开启 、1： 开启</p>
 	ScreenRecordingPermission *int64 `json:"ScreenRecordingPermission,omitnil,omitempty" name:"ScreenRecordingPermission"`
@@ -6019,32 +6270,26 @@ type ModifyBusinessResourceRequestParams struct {
 	// <p>业务资源所在的模块id，没有资源模块先创建资源模块(只支持32位)</p>
 	AreaId *int64 `json:"AreaId,omitnil,omitempty" name:"AreaId"`
 
-	// <p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
-	Protocol *int64 `json:"Protocol,omitnil,omitempty" name:"Protocol"`
-
-	// <p>业务资源名称，同一个资源模块下面不可重复</p>
-	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
-
 	// <p>业务资源优先级 1-65535(只支持32位)</p>
 	Levels *int64 `json:"Levels,omitnil,omitempty" name:"Levels"`
 
-	// <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
-	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
-
-	// <p>业务资源端口 all,1-65535</p>
-	ServicePort *string `json:"ServicePort,omitnil,omitempty" name:"ServicePort"`
-
-	// <p>修改业务资源的id(只支持32位)</p>
-	ServiceId *int64 `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
+	// <p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
+	Protocol *int64 `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
 	// <p>业务资源地址(ip、域名、ip段)</p>
 	ServiceAddress *string `json:"ServiceAddress,omitnil,omitempty" name:"ServiceAddress"`
 
-	// <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
-	DirectConn *int64 `json:"DirectConn,omitnil,omitempty" name:"DirectConn"`
+	// <p>修改业务资源的id(只支持32位)</p>
+	ServiceId *int64 `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
-	// <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
-	ConnectivityCheckSwitch *int64 `json:"ConnectivityCheckSwitch,omitnil,omitempty" name:"ConnectivityCheckSwitch"`
+	// <p>业务资源名称，同一个资源模块下面不可重复</p>
+	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
+
+	// <p>业务资源端口 all,1-65535</p>
+	ServicePort *string `json:"ServicePort,omitnil,omitempty" name:"ServicePort"`
+
+	// <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
 
 	// <p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>
 	ConnectivityCheckInterval *int64 `json:"ConnectivityCheckInterval,omitnil,omitempty" name:"ConnectivityCheckInterval"`
@@ -6052,23 +6297,29 @@ type ModifyBusinessResourceRequestParams struct {
 	// <p>连通性检查测试间隔单位 minutes/hours/days，默认hours</p>
 	ConnectivityCheckIntervalUnit *string `json:"ConnectivityCheckIntervalUnit,omitnil,omitempty" name:"ConnectivityCheckIntervalUnit"`
 
-	// <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
-	ServiceNetwork *int64 `json:"ServiceNetwork,omitnil,omitempty" name:"ServiceNetwork"`
-
-	// <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-	WireGuardTunnel *int64 `json:"WireGuardTunnel,omitnil,omitempty" name:"WireGuardTunnel"`
+	// <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
+	ConnectivityCheckSwitch *int64 `json:"ConnectivityCheckSwitch,omitnil,omitempty" name:"ConnectivityCheckSwitch"`
 
 	// <p>资源描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>URL审计开关：0-关闭 1-开启，默认0</p>
-	URLAuditState *int64 `json:"URLAuditState,omitnil,omitempty" name:"URLAuditState"`
+	// <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
+	DirectConn *int64 `json:"DirectConn,omitnil,omitempty" name:"DirectConn"`
+
+	// <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+	ServiceNetwork *int64 `json:"ServiceNetwork,omitnil,omitempty" name:"ServiceNetwork"`
 
 	// <p>URL审计证书ID列表，多个用分号分隔</p>
 	URLAuditId *string `json:"URLAuditId,omitnil,omitempty" name:"URLAuditId"`
 
+	// <p>URL审计开关：0-关闭 1-开启，默认0</p>
+	URLAuditState *int64 `json:"URLAuditState,omitnil,omitempty" name:"URLAuditState"`
+
 	// <p>URL审计路径，多个用分号分隔</p>
 	URLPath *string `json:"URLPath,omitnil,omitempty" name:"URLPath"`
+
+	// <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
+	WireGuardTunnel *int64 `json:"WireGuardTunnel,omitnil,omitempty" name:"WireGuardTunnel"`
 }
 
 type ModifyBusinessResourceRequest struct {
@@ -6077,32 +6328,26 @@ type ModifyBusinessResourceRequest struct {
 	// <p>业务资源所在的模块id，没有资源模块先创建资源模块(只支持32位)</p>
 	AreaId *int64 `json:"AreaId,omitnil,omitempty" name:"AreaId"`
 
-	// <p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
-	Protocol *int64 `json:"Protocol,omitnil,omitempty" name:"Protocol"`
-
-	// <p>业务资源名称，同一个资源模块下面不可重复</p>
-	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
-
 	// <p>业务资源优先级 1-65535(只支持32位)</p>
 	Levels *int64 `json:"Levels,omitnil,omitempty" name:"Levels"`
 
-	// <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
-	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
-
-	// <p>业务资源端口 all,1-65535</p>
-	ServicePort *string `json:"ServicePort,omitnil,omitempty" name:"ServicePort"`
-
-	// <p>修改业务资源的id(只支持32位)</p>
-	ServiceId *int64 `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
+	// <p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
+	Protocol *int64 `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
 	// <p>业务资源地址(ip、域名、ip段)</p>
 	ServiceAddress *string `json:"ServiceAddress,omitnil,omitempty" name:"ServiceAddress"`
 
-	// <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
-	DirectConn *int64 `json:"DirectConn,omitnil,omitempty" name:"DirectConn"`
+	// <p>修改业务资源的id(只支持32位)</p>
+	ServiceId *int64 `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
-	// <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
-	ConnectivityCheckSwitch *int64 `json:"ConnectivityCheckSwitch,omitnil,omitempty" name:"ConnectivityCheckSwitch"`
+	// <p>业务资源名称，同一个资源模块下面不可重复</p>
+	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
+
+	// <p>业务资源端口 all,1-65535</p>
+	ServicePort *string `json:"ServicePort,omitnil,omitempty" name:"ServicePort"`
+
+	// <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
 
 	// <p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>
 	ConnectivityCheckInterval *int64 `json:"ConnectivityCheckInterval,omitnil,omitempty" name:"ConnectivityCheckInterval"`
@@ -6110,23 +6355,29 @@ type ModifyBusinessResourceRequest struct {
 	// <p>连通性检查测试间隔单位 minutes/hours/days，默认hours</p>
 	ConnectivityCheckIntervalUnit *string `json:"ConnectivityCheckIntervalUnit,omitnil,omitempty" name:"ConnectivityCheckIntervalUnit"`
 
-	// <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
-	ServiceNetwork *int64 `json:"ServiceNetwork,omitnil,omitempty" name:"ServiceNetwork"`
-
-	// <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-	WireGuardTunnel *int64 `json:"WireGuardTunnel,omitnil,omitempty" name:"WireGuardTunnel"`
+	// <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
+	ConnectivityCheckSwitch *int64 `json:"ConnectivityCheckSwitch,omitnil,omitempty" name:"ConnectivityCheckSwitch"`
 
 	// <p>资源描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>URL审计开关：0-关闭 1-开启，默认0</p>
-	URLAuditState *int64 `json:"URLAuditState,omitnil,omitempty" name:"URLAuditState"`
+	// <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
+	DirectConn *int64 `json:"DirectConn,omitnil,omitempty" name:"DirectConn"`
+
+	// <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+	ServiceNetwork *int64 `json:"ServiceNetwork,omitnil,omitempty" name:"ServiceNetwork"`
 
 	// <p>URL审计证书ID列表，多个用分号分隔</p>
 	URLAuditId *string `json:"URLAuditId,omitnil,omitempty" name:"URLAuditId"`
 
+	// <p>URL审计开关：0-关闭 1-开启，默认0</p>
+	URLAuditState *int64 `json:"URLAuditState,omitnil,omitempty" name:"URLAuditState"`
+
 	// <p>URL审计路径，多个用分号分隔</p>
 	URLPath *string `json:"URLPath,omitnil,omitempty" name:"URLPath"`
+
+	// <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
+	WireGuardTunnel *int64 `json:"WireGuardTunnel,omitnil,omitempty" name:"WireGuardTunnel"`
 }
 
 func (r *ModifyBusinessResourceRequest) ToJsonString() string {
@@ -6142,23 +6393,23 @@ func (r *ModifyBusinessResourceRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "AreaId")
-	delete(f, "Protocol")
-	delete(f, "ServiceName")
 	delete(f, "Levels")
-	delete(f, "ServiceType")
-	delete(f, "ServicePort")
-	delete(f, "ServiceId")
+	delete(f, "Protocol")
 	delete(f, "ServiceAddress")
-	delete(f, "DirectConn")
-	delete(f, "ConnectivityCheckSwitch")
+	delete(f, "ServiceId")
+	delete(f, "ServiceName")
+	delete(f, "ServicePort")
+	delete(f, "ServiceType")
 	delete(f, "ConnectivityCheckInterval")
 	delete(f, "ConnectivityCheckIntervalUnit")
-	delete(f, "ServiceNetwork")
-	delete(f, "WireGuardTunnel")
+	delete(f, "ConnectivityCheckSwitch")
 	delete(f, "Description")
-	delete(f, "URLAuditState")
+	delete(f, "DirectConn")
+	delete(f, "ServiceNetwork")
 	delete(f, "URLAuditId")
+	delete(f, "URLAuditState")
 	delete(f, "URLPath")
+	delete(f, "WireGuardTunnel")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyBusinessResourceRequest has unknown keys!", "")
 	}
@@ -6562,6 +6813,130 @@ func (r *ModifyDeviceTrustStatusResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type ModifyINacNetDevConfigRequestParams struct {
+	// <p>设备ID</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>设备名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>IP地址</p>
+	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
+
+	// <p>MAC地址</p>
+	Mac *string `json:"Mac,omitnil,omitempty" name:"Mac"`
+
+	// <p>CoA端口</p>
+	CoAPort *int64 `json:"CoAPort,omitnil,omitempty" name:"CoAPort"`
+
+	// <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+	UseType []*int64 `json:"UseType,omitnil,omitempty" name:"UseType"`
+
+	// <p>认证地址</p>
+	AuthAddress *string `json:"AuthAddress,omitnil,omitempty" name:"AuthAddress"`
+
+	// <p>用户名字段</p>
+	UsernameField *string `json:"UsernameField,omitnil,omitempty" name:"UsernameField"`
+
+	// <p>密码字段</p>
+	PasswordField *string `json:"PasswordField,omitnil,omitempty" name:"PasswordField"`
+
+	// <p>品牌</p>
+	Brand *string `json:"Brand,omitnil,omitempty" name:"Brand"`
+
+	// <p>自定义字段</p>
+	CustomField *string `json:"CustomField,omitnil,omitempty" name:"CustomField"`
+}
+
+type ModifyINacNetDevConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>设备ID</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>设备名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>IP地址</p>
+	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
+
+	// <p>MAC地址</p>
+	Mac *string `json:"Mac,omitnil,omitempty" name:"Mac"`
+
+	// <p>CoA端口</p>
+	CoAPort *int64 `json:"CoAPort,omitnil,omitempty" name:"CoAPort"`
+
+	// <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+	UseType []*int64 `json:"UseType,omitnil,omitempty" name:"UseType"`
+
+	// <p>认证地址</p>
+	AuthAddress *string `json:"AuthAddress,omitnil,omitempty" name:"AuthAddress"`
+
+	// <p>用户名字段</p>
+	UsernameField *string `json:"UsernameField,omitnil,omitempty" name:"UsernameField"`
+
+	// <p>密码字段</p>
+	PasswordField *string `json:"PasswordField,omitnil,omitempty" name:"PasswordField"`
+
+	// <p>品牌</p>
+	Brand *string `json:"Brand,omitnil,omitempty" name:"Brand"`
+
+	// <p>自定义字段</p>
+	CustomField *string `json:"CustomField,omitnil,omitempty" name:"CustomField"`
+}
+
+func (r *ModifyINacNetDevConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyINacNetDevConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Id")
+	delete(f, "Name")
+	delete(f, "Ip")
+	delete(f, "Mac")
+	delete(f, "CoAPort")
+	delete(f, "UseType")
+	delete(f, "AuthAddress")
+	delete(f, "UsernameField")
+	delete(f, "PasswordField")
+	delete(f, "Brand")
+	delete(f, "CustomField")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyINacNetDevConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyINacNetDevConfigResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyINacNetDevConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyINacNetDevConfigResponseParams `json:"Response"`
+}
+
+func (r *ModifyINacNetDevConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyINacNetDevConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type ModifyVirtualDeviceGroupsReqItem struct {
 	// 设备mid
 	DeviceMid *string `json:"DeviceMid,omitnil,omitempty" name:"DeviceMid"`
@@ -6650,6 +7025,70 @@ func (r *ModifyVirtualDeviceGroupsResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *ModifyVirtualDeviceGroupsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type NetDevRadiusInfo struct {
+	// <p>名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>IP地址</p>
+	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
+
+	// <p>员工认证端口</p>
+	EmployeeAuthPort *int64 `json:"EmployeeAuthPort,omitnil,omitempty" name:"EmployeeAuthPort"`
+
+	// <p>员工计费端口</p>
+	EmployeeAccountingPort *int64 `json:"EmployeeAccountingPort,omitnil,omitempty" name:"EmployeeAccountingPort"`
+
+	// <p>访客认证端口</p>
+	GuestAuthPort *int64 `json:"GuestAuthPort,omitnil,omitempty" name:"GuestAuthPort"`
+
+	// <p>访客计费端口</p>
+	GuestAccountingPort *int64 `json:"GuestAccountingPort,omitnil,omitempty" name:"GuestAccountingPort"`
+
+	// <p>有线计费端口</p>
+	WiredAccountingPort *int64 `json:"WiredAccountingPort,omitnil,omitempty" name:"WiredAccountingPort"`
+
+	// <p>有线认证端口</p>
+	WiredAuthPort *int64 `json:"WiredAuthPort,omitnil,omitempty" name:"WiredAuthPort"`
+}
+
+type NetDeviceDetail struct {
+	// <p>设备ID</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>设备名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>IP地址</p>
+	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
+
+	// <p>MAC地址</p>
+	Mac *string `json:"Mac,omitnil,omitempty" name:"Mac"`
+
+	// <p>CoA端口</p>
+	CoAPort *int64 `json:"CoAPort,omitnil,omitempty" name:"CoAPort"`
+
+	// <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+	UseType []*int64 `json:"UseType,omitnil,omitempty" name:"UseType"`
+
+	// <p>共享密钥</p>
+	Secret *string `json:"Secret,omitnil,omitempty" name:"Secret"`
+
+	// <p>认证地址</p>
+	AuthAddress *string `json:"AuthAddress,omitnil,omitempty" name:"AuthAddress"`
+
+	// <p>用户名字段</p>
+	UsernameField *string `json:"UsernameField,omitnil,omitempty" name:"UsernameField"`
+
+	// <p>密码字段</p>
+	PasswordField *string `json:"PasswordField,omitnil,omitempty" name:"PasswordField"`
+
+	// <p>品牌</p>
+	Brand *string `json:"Brand,omitnil,omitempty" name:"Brand"`
+
+	// <p>自定义字段</p>
+	CustomField *string `json:"CustomField,omitnil,omitempty" name:"CustomField"`
 }
 
 type OptionsItem struct {
@@ -6864,7 +7303,7 @@ type UnbindVirtualAccountsRequestParams struct {
 	// <p>Comment: 要取消绑定的账户(目录MenuId+登录账号UserId)集合，与AccountIdList二选一或并用，查不到的账号会被跳过;Required:false</p>
 	AccountUserList []*AccountUserIdItem `json:"AccountUserList,omitnil,omitempty" name:"AccountUserList"`
 
-	// Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 }
 
@@ -6880,7 +7319,7 @@ type UnbindVirtualAccountsRequest struct {
 	// <p>Comment: 要取消绑定的账户(目录MenuId+登录账号UserId)集合，与AccountIdList二选一或并用，查不到的账号会被跳过;Required:false</p>
 	AccountUserList []*AccountUserIdItem `json:"AccountUserList,omitnil,omitempty" name:"AccountUserList"`
 
-	// Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+	// <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
 	DomainInstanceId *string `json:"DomainInstanceId,omitnil,omitempty" name:"DomainInstanceId"`
 }
 

@@ -4987,6 +4987,9 @@ type SpaceInfo struct {
 
 	// <p>实例的内网IP</p>
 	PrivateIpAddresses []*string `json:"PrivateIpAddresses,omitnil,omitempty" name:"PrivateIpAddresses"`
+
+	// <p>竞价工作空间实例回收的时间</p><p>参数格式：2026-12-02 17:46:11</p>
+	SpotTerminationTime *string `json:"SpotTerminationTime,omitnil,omitempty" name:"SpotTerminationTime"`
 }
 
 type SpaceInternetAccessible struct {

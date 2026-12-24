@@ -5061,6 +5061,58 @@ func (c *Client) DescribeMySQLTaskStatusWithContext(ctx context.Context, request
     return
 }
 
+func NewDescribePGRealtimeSettingsRequest() (request *DescribePGRealtimeSettingsRequest) {
+    request = &DescribePGRealtimeSettingsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "DescribePGRealtimeSettings")
+    
+    
+    return
+}
+
+func NewDescribePGRealtimeSettingsResponse() (response *DescribePGRealtimeSettingsResponse) {
+    response = &DescribePGRealtimeSettingsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePGRealtimeSettings
+// 查询 Realtime 配置信息，包括冻结状态，连接数量、消息频率、消息大小等设置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_OPERATIONTIMEOUT = "FailedOperation.OperationTimeout"
+//  INVALIDPARAMETER_RESOURCENOTFOUND = "InvalidParameter.ResourceNotFound"
+func (c *Client) DescribePGRealtimeSettings(request *DescribePGRealtimeSettingsRequest) (response *DescribePGRealtimeSettingsResponse, err error) {
+    return c.DescribePGRealtimeSettingsWithContext(context.Background(), request)
+}
+
+// DescribePGRealtimeSettings
+// 查询 Realtime 配置信息，包括冻结状态，连接数量、消息频率、消息大小等设置
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_OPERATIONTIMEOUT = "FailedOperation.OperationTimeout"
+//  INVALIDPARAMETER_RESOURCENOTFOUND = "InvalidParameter.ResourceNotFound"
+func (c *Client) DescribePGRealtimeSettingsWithContext(ctx context.Context, request *DescribePGRealtimeSettingsRequest) (response *DescribePGRealtimeSettingsResponse, err error) {
+    if request == nil {
+        request = NewDescribePGRealtimeSettingsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "DescribePGRealtimeSettings")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePGRealtimeSettings require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePGRealtimeSettingsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribePGUserMigrationRequest() (request *DescribePGUserMigrationRequest) {
     request = &DescribePGUserMigrationRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -7953,6 +8005,74 @@ func (c *Client) ModifyPGInstanceSpecWithContext(ctx context.Context, request *M
     request.SetContext(ctx)
     
     response = NewModifyPGInstanceSpecResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyPGRealtimeSettingsRequest() (request *ModifyPGRealtimeSettingsRequest) {
+    request = &ModifyPGRealtimeSettingsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcb", APIVersion, "ModifyPGRealtimeSettings")
+    
+    
+    return
+}
+
+func NewModifyPGRealtimeSettingsResponse() (response *ModifyPGRealtimeSettingsResponse) {
+    response = &ModifyPGRealtimeSettingsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyPGRealtimeSettings
+// 修改 Realtime 配置信息，可开启/关闭 Realtime 能力，关闭后断开所有已有连接。可更改 连接数、消息频率、消息体积等限制。
+//
+// 
+//
+// 使用时可配合 DescribePGRealtimeSettings 获取目前配置，基于当前配置可按需增量调整。
+//
+// 
+//
+// 资源描述六段式为 `qcs::tcb:${Region}:uin/:env/${EnvId}`
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_OPERATIONTIMEOUT = "FailedOperation.OperationTimeout"
+//  INVALIDPARAMETER_RESOURCENOTFOUND = "InvalidParameter.ResourceNotFound"
+func (c *Client) ModifyPGRealtimeSettings(request *ModifyPGRealtimeSettingsRequest) (response *ModifyPGRealtimeSettingsResponse, err error) {
+    return c.ModifyPGRealtimeSettingsWithContext(context.Background(), request)
+}
+
+// ModifyPGRealtimeSettings
+// 修改 Realtime 配置信息，可开启/关闭 Realtime 能力，关闭后断开所有已有连接。可更改 连接数、消息频率、消息体积等限制。
+//
+// 
+//
+// 使用时可配合 DescribePGRealtimeSettings 获取目前配置，基于当前配置可按需增量调整。
+//
+// 
+//
+// 资源描述六段式为 `qcs::tcb:${Region}:uin/:env/${EnvId}`
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_OPERATIONTIMEOUT = "FailedOperation.OperationTimeout"
+//  INVALIDPARAMETER_RESOURCENOTFOUND = "InvalidParameter.ResourceNotFound"
+func (c *Client) ModifyPGRealtimeSettingsWithContext(ctx context.Context, request *ModifyPGRealtimeSettingsRequest) (response *ModifyPGRealtimeSettingsResponse, err error) {
+    if request == nil {
+        request = NewModifyPGRealtimeSettingsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcb", APIVersion, "ModifyPGRealtimeSettings")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyPGRealtimeSettings require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyPGRealtimeSettingsResponse()
     err = c.Send(request, response)
     return
 }

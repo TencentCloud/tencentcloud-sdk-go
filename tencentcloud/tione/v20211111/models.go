@@ -24189,6 +24189,9 @@ type TrainToolConfig struct {
 
 	// <p>Hang 超时时间</p><p>取值范围：[1, 14400]</p><p>单位：分</p>
 	LogHangTimeoutInMinute *uint64 `json:"LogHangTimeoutInMinute,omitnil,omitempty" name:"LogHangTimeoutInMinute"`
+
+	// <p>是否开启训练诊断</p><p>默认值：false</p><p>只能在创建任务时指定，运行中不可修改；任务重启沿用创建时的值。</p>
+	EnableProfiling *bool `json:"EnableProfiling,omitnil,omitempty" name:"EnableProfiling"`
 }
 
 type TrainingModelVersionDTO struct {
@@ -24560,6 +24563,9 @@ type TrainingTaskSetItem struct {
 
 	// <p>操作者信息</p>
 	LatestOperatorInfo *OperatorInfo `json:"LatestOperatorInfo,omitnil,omitempty" name:"LatestOperatorInfo"`
+
+	// <p>训练任务最新实例ID</p>
+	LatestInstanceId *string `json:"LatestInstanceId,omitnil,omitempty" name:"LatestInstanceId"`
 }
 
 // Predefined struct for user

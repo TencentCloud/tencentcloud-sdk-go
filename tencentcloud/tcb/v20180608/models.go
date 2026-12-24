@@ -7797,6 +7797,102 @@ func (r *DescribeMySQLTaskStatusResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribePGRealtimeSettingsRequestParams struct {
+	// <p>云开发环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+}
+
+type DescribePGRealtimeSettingsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>云开发环境id</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+}
+
+func (r *DescribePGRealtimeSettingsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePGRealtimeSettingsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePGRealtimeSettingsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePGRealtimeSettingsResponseParams struct {
+	// <p>是否挂起。<b>全局生效</b>(所有节点):设为 true 时立即断开该全部在线 WebSocket 连接,拒绝新连接(HTTP 403 <code>Realtime was disabled for this tenant</code>),并禁用服务端广播 API。设为 false 恢复。任何 suspend 值的变化都会触发一次断连(客户端需重连)。</p><p>默认值：false</p>
+	Suspend *bool `json:"Suspend,omitnil,omitempty" name:"Suspend"`
+
+	// <p>仅允许 private 频道。设为 true 后,客户端无法 join 带 <code>public:</code> 前缀的频道(全部走 <code>private:</code> 前缀 + RLS 鉴权)。</p><p>默认值：false</p>
+	PrivateOnly *bool `json:"PrivateOnly,omitnil,omitempty" name:"PrivateOnly"`
+
+	// <p>presence 总开关。设为 false 时客户端对频道的 presence join 请求被拒绝。</p><p>默认值：false</p>
+	PresenceEnabled *bool `json:"PresenceEnabled,omitnil,omitempty" name:"PresenceEnabled"`
+
+	// <p>最大并发用户数(按用户统计,同一用户多连接合并计数)。超限时新连接被拒。压测/生产口径可调(如 50000)。</p><p>默认值：200</p>
+	MaxConcurrentUsers *int64 `json:"MaxConcurrentUsers,omitnil,omitempty" name:"MaxConcurrentUsers"`
+
+	// <p>每秒最大事件数(所有客户端 broadcast 事件计数总和)。超限返回 <code>RealtimeSubscribeConflictError</code> / 429 限流。</p><p>默认值：100</p>
+	MaxEventsPerSecond *int64 `json:"MaxEventsPerSecond,omitnil,omitempty" name:"MaxEventsPerSecond"`
+
+	// <p>每秒最大 join 数。超限新 join 被限流。容量口径:按重连风暴规模预留(如 40000 在线 / 30s 重连 ≈ 1300/s,配 3000 = 2 倍余量)。</p><p>默认值：100</p>
+	MaxJoinsPerSecond *int64 `json:"MaxJoinsPerSecond,omitnil,omitempty" name:"MaxJoinsPerSecond"`
+
+	// <p>每秒最大消息字节数(所有广播负载流量)。超限消息被拒。</p><p>默认值：100000</p>
+	MaxBytesPerSecond *int64 `json:"MaxBytesPerSecond,omitnil,omitempty" name:"MaxBytesPerSecond"`
+
+	// <p>单客户端最大频道数。超限时该客户端无法 join 更多频道。</p><p>默认值：100</p>
+	MaxChannelsPerClient *int64 `json:"MaxChannelsPerClient,omitnil,omitempty" name:"MaxChannelsPerClient"`
+
+	// <p>每秒最大 presence 事件数(所有客户端 track/untrack 计数总和)。超限 presence 变更被拒。</p><p>默认值：1000</p>
+	MaxPresenceEventsPerSecond *int64 `json:"MaxPresenceEventsPerSecond,omitnil,omitempty" name:"MaxPresenceEventsPerSecond"`
+
+	// <p>单条消息最大负载(KB)。超限消息被拒。</p><p>默认值：3000</p>
+	MaxPayloadSizeInKB *int64 `json:"MaxPayloadSizeInKB,omitnil,omitempty" name:"MaxPayloadSizeInKB"`
+
+	// <p>数据库连接池大小(供 RLS 鉴权查询使用)。每个客户端 join 需从池中借用一个连接执行鉴权查询,池满时 join 排队(表现为 join 延迟上升)。</p><p>默认值：1</p>
+	ConnectionPool *int64 `json:"ConnectionPool,omitnil,omitempty" name:"ConnectionPool"`
+
+	// <p>CDC(postgres_changes)专用数据库连接池大小,与广播/鉴权池隔离。影响 postgres_changes 订阅的读写与轮询吞吐。</p><p>默认值：1</p>
+	PostgresChangesPool *int64 `json:"PostgresChangesPool,omitnil,omitempty" name:"PostgresChangesPool"`
+
+	// <p>编辑更新时间</p><p>参数格式：ISO8601 格式，格式 格式  YYYY-MM-DDTHH:mm:ssZ</p>
+	UpdatedTime *string `json:"UpdatedTime,omitnil,omitempty" name:"UpdatedTime"`
+
+	// <p>创建时间</p><p>参数格式：ISO8601 格式，格式 格式  YYYY-MM-DDTHH:mm:ssZ</p>
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePGRealtimeSettingsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePGRealtimeSettingsResponseParams `json:"Response"`
+}
+
+func (r *DescribePGRealtimeSettingsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePGRealtimeSettingsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribePGUserMigrationRequestParams struct {
 	// <p>云开发环境ID</p>
 	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
@@ -10073,6 +10169,9 @@ type FunctionVpcConfig struct {
 
 	// <p>子网的 id</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>安全组的 id</p>
+	SecurityGroupId *string `json:"SecurityGroupId,omitnil,omitempty" name:"SecurityGroupId"`
 }
 
 type GatewayVersionItem struct {
@@ -12684,6 +12783,144 @@ func (r *ModifyPGInstanceSpecResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyPGInstanceSpecResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPGRealtimeSettingsRequestParams struct {
+	// <p>云开发环境ID</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>挂起租户。<b>全局生效</b>(所有节点):设为 true 时立即断开该租户全部在线 WebSocket 连接,拒绝新连接(HTTP 403 <code>Realtime was disabled for this tenant</code>),并禁用服务端广播 API。设为 false 恢复。任何 suspend 值的变化都会触发一次断连(客户端需重连)。</p>
+	Suspend *bool `json:"Suspend,omitnil,omitempty" name:"Suspend"`
+
+	// <p>仅允许 private 频道。设为 true 后,客户端无法 join 带 <code>public:</code> 前缀的频道(全部走 <code>private:</code> 前缀 + RLS 鉴权)。</p><p>默认值：false</p>
+	PrivateOnly *bool `json:"PrivateOnly,omitnil,omitempty" name:"PrivateOnly"`
+
+	// <p>presence 总开关。设为 false 时客户端对频道的 presence join 请求被拒绝。</p>
+	PresenceEnabled *bool `json:"PresenceEnabled,omitnil,omitempty" name:"PresenceEnabled"`
+
+	// <p>租户最大并发用户数(按用户统计,同一用户多连接合并计数)。超限时新连接被拒。</p>
+	MaxConcurrentUsers *int64 `json:"MaxConcurrentUsers,omitnil,omitempty" name:"MaxConcurrentUsers"`
+
+	// <p>每秒最大事件数(所有客户端 broadcast 事件计数总和)。超限返回 <code>RealtimeSubscribeConflictError</code> / 429 限流。</p>
+	MaxEventsPerSecond *int64 `json:"MaxEventsPerSecond,omitnil,omitempty" name:"MaxEventsPerSecond"`
+
+	// <p>每秒最大 join 数。超限新 join 被限流</p>
+	MaxJoinsPerSecond *int64 `json:"MaxJoinsPerSecond,omitnil,omitempty" name:"MaxJoinsPerSecond"`
+
+	// <p>每秒最大消息字节数(所有广播负载流量)。超限消息被拒。</p>
+	MaxBytesPerSecond *int64 `json:"MaxBytesPerSecond,omitnil,omitempty" name:"MaxBytesPerSecond"`
+
+	// <p>单客户端最大频道数。超限时该客户端无法 join 更多频道。</p>
+	MaxChannelsPerClient *int64 `json:"MaxChannelsPerClient,omitnil,omitempty" name:"MaxChannelsPerClient"`
+
+	// <p>每秒最大 presence 事件数(所有客户端 track/untrack 计数总和)。超限 presence 变更被拒。</p>
+	MaxPresenceEventsPerSecond *int64 `json:"MaxPresenceEventsPerSecond,omitnil,omitempty" name:"MaxPresenceEventsPerSecond"`
+
+	// <p>单条消息最大负载(KB)。超限消息被拒。</p>
+	MaxPayloadSizeInKB *int64 `json:"MaxPayloadSizeInKB,omitnil,omitempty" name:"MaxPayloadSizeInKB"`
+
+	// <p>户数据库连接池大小(供 RLS 鉴权查询使用)。每个客户端 join 需从池中借用一个连接执行鉴权查询,池满时 join 排队(表现为 join 延迟上升)。高并发 join(重连风暴)场景为瓶颈点,可按 join 峰值速率与鉴权耗时的乘积估算调大。</p>
+	ConnectionPool *int64 `json:"ConnectionPool,omitnil,omitempty" name:"ConnectionPool"`
+
+	// <p>CDC(postgres_changes)专用数据库连接池大小,与广播/鉴权池隔离。影响 postgres_changes 订阅的读写与轮询吞吐。</p>
+	PostgresChangesPool *int64 `json:"PostgresChangesPool,omitnil,omitempty" name:"PostgresChangesPool"`
+}
+
+type ModifyPGRealtimeSettingsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>云开发环境ID</p>
+	EnvId *string `json:"EnvId,omitnil,omitempty" name:"EnvId"`
+
+	// <p>挂起租户。<b>全局生效</b>(所有节点):设为 true 时立即断开该租户全部在线 WebSocket 连接,拒绝新连接(HTTP 403 <code>Realtime was disabled for this tenant</code>),并禁用服务端广播 API。设为 false 恢复。任何 suspend 值的变化都会触发一次断连(客户端需重连)。</p>
+	Suspend *bool `json:"Suspend,omitnil,omitempty" name:"Suspend"`
+
+	// <p>仅允许 private 频道。设为 true 后,客户端无法 join 带 <code>public:</code> 前缀的频道(全部走 <code>private:</code> 前缀 + RLS 鉴权)。</p><p>默认值：false</p>
+	PrivateOnly *bool `json:"PrivateOnly,omitnil,omitempty" name:"PrivateOnly"`
+
+	// <p>presence 总开关。设为 false 时客户端对频道的 presence join 请求被拒绝。</p>
+	PresenceEnabled *bool `json:"PresenceEnabled,omitnil,omitempty" name:"PresenceEnabled"`
+
+	// <p>租户最大并发用户数(按用户统计,同一用户多连接合并计数)。超限时新连接被拒。</p>
+	MaxConcurrentUsers *int64 `json:"MaxConcurrentUsers,omitnil,omitempty" name:"MaxConcurrentUsers"`
+
+	// <p>每秒最大事件数(所有客户端 broadcast 事件计数总和)。超限返回 <code>RealtimeSubscribeConflictError</code> / 429 限流。</p>
+	MaxEventsPerSecond *int64 `json:"MaxEventsPerSecond,omitnil,omitempty" name:"MaxEventsPerSecond"`
+
+	// <p>每秒最大 join 数。超限新 join 被限流</p>
+	MaxJoinsPerSecond *int64 `json:"MaxJoinsPerSecond,omitnil,omitempty" name:"MaxJoinsPerSecond"`
+
+	// <p>每秒最大消息字节数(所有广播负载流量)。超限消息被拒。</p>
+	MaxBytesPerSecond *int64 `json:"MaxBytesPerSecond,omitnil,omitempty" name:"MaxBytesPerSecond"`
+
+	// <p>单客户端最大频道数。超限时该客户端无法 join 更多频道。</p>
+	MaxChannelsPerClient *int64 `json:"MaxChannelsPerClient,omitnil,omitempty" name:"MaxChannelsPerClient"`
+
+	// <p>每秒最大 presence 事件数(所有客户端 track/untrack 计数总和)。超限 presence 变更被拒。</p>
+	MaxPresenceEventsPerSecond *int64 `json:"MaxPresenceEventsPerSecond,omitnil,omitempty" name:"MaxPresenceEventsPerSecond"`
+
+	// <p>单条消息最大负载(KB)。超限消息被拒。</p>
+	MaxPayloadSizeInKB *int64 `json:"MaxPayloadSizeInKB,omitnil,omitempty" name:"MaxPayloadSizeInKB"`
+
+	// <p>户数据库连接池大小(供 RLS 鉴权查询使用)。每个客户端 join 需从池中借用一个连接执行鉴权查询,池满时 join 排队(表现为 join 延迟上升)。高并发 join(重连风暴)场景为瓶颈点,可按 join 峰值速率与鉴权耗时的乘积估算调大。</p>
+	ConnectionPool *int64 `json:"ConnectionPool,omitnil,omitempty" name:"ConnectionPool"`
+
+	// <p>CDC(postgres_changes)专用数据库连接池大小,与广播/鉴权池隔离。影响 postgres_changes 订阅的读写与轮询吞吐。</p>
+	PostgresChangesPool *int64 `json:"PostgresChangesPool,omitnil,omitempty" name:"PostgresChangesPool"`
+}
+
+func (r *ModifyPGRealtimeSettingsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPGRealtimeSettingsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EnvId")
+	delete(f, "Suspend")
+	delete(f, "PrivateOnly")
+	delete(f, "PresenceEnabled")
+	delete(f, "MaxConcurrentUsers")
+	delete(f, "MaxEventsPerSecond")
+	delete(f, "MaxJoinsPerSecond")
+	delete(f, "MaxBytesPerSecond")
+	delete(f, "MaxChannelsPerClient")
+	delete(f, "MaxPresenceEventsPerSecond")
+	delete(f, "MaxPayloadSizeInKB")
+	delete(f, "ConnectionPool")
+	delete(f, "PostgresChangesPool")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyPGRealtimeSettingsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPGRealtimeSettingsResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyPGRealtimeSettingsResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyPGRealtimeSettingsResponseParams `json:"Response"`
+}
+
+func (r *ModifyPGRealtimeSettingsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPGRealtimeSettingsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

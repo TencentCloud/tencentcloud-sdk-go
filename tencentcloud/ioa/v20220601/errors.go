@@ -68,6 +68,9 @@ const (
 	// 存在重复业务资源名称。
 	INVALIDPARAMETER_DUPLICATERESOURCESNAME = "InvalidParameter.DuplicateResourcesName"
 
+	// 网络设备IP或MAC已存在
+	INVALIDPARAMETER_INACNETDEVIPORMACEXISTS = "InvalidParameter.INacNetDevIpOrMacExists"
+
 	// 参数错误有重复数据。
 	INVALIDPARAMETER_IDENTICALNAME = "InvalidParameter.IdenticalName"
 
@@ -82,6 +85,15 @@ const (
 
 	// 请求参数错误。
 	INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
+
+	// 缺少IP地址
+	INVALIDPARAMETER_MISSINGADDRESSIP = "InvalidParameter.MissingAddressIP"
+
+	// 缺少网络设备名称
+	INVALIDPARAMETER_MISSINGNETWORKDEVICENAME = "InvalidParameter.MissingNetworkDeviceName"
+
+	// 缺少能力类型
+	INVALIDPARAMETER_MISSINGUSETYPE = "InvalidParameter.MissingUseType"
 
 	// 参数验证失败。
 	INVALIDPARAMETER_PARAMETERVALIDATIONFAILED = "InvalidParameter.ParameterValidationFailed"

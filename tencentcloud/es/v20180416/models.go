@@ -1885,6 +1885,9 @@ type CreateServerlessSpaceUserRequestParams struct {
 	// <p>索引权限</p>
 	PrivilegeType *int64 `json:"PrivilegeType,omitnil,omitempty" name:"PrivilegeType"`
 
+	// <p>子用户角色类型</p><p>枚举值：</p><ul><li>0： 指定索引 / 部分索引（用户设置）</li><li>1： 所有索引（当前及未来创建的，用户设置）</li></ul>
+	RoleType *int64 `json:"RoleType,omitnil,omitempty" name:"RoleType"`
+
 	// <p>索引名称数组</p>
 	IndicesScope []*string `json:"IndicesScope,omitnil,omitempty" name:"IndicesScope"`
 }
@@ -1903,6 +1906,9 @@ type CreateServerlessSpaceUserRequest struct {
 
 	// <p>索引权限</p>
 	PrivilegeType *int64 `json:"PrivilegeType,omitnil,omitempty" name:"PrivilegeType"`
+
+	// <p>子用户角色类型</p><p>枚举值：</p><ul><li>0： 指定索引 / 部分索引（用户设置）</li><li>1： 所有索引（当前及未来创建的，用户设置）</li></ul>
+	RoleType *int64 `json:"RoleType,omitnil,omitempty" name:"RoleType"`
 
 	// <p>索引名称数组</p>
 	IndicesScope []*string `json:"IndicesScope,omitnil,omitempty" name:"IndicesScope"`
@@ -1924,6 +1930,7 @@ func (r *CreateServerlessSpaceUserRequest) FromJsonString(s string) error {
 	delete(f, "Username")
 	delete(f, "Password")
 	delete(f, "PrivilegeType")
+	delete(f, "RoleType")
 	delete(f, "IndicesScope")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateServerlessSpaceUserRequest has unknown keys!", "")
@@ -7148,6 +7155,9 @@ type InstanceInfo struct {
 
 	// <p>仅 LvmStatus=2 时返回，值为流程id</p>
 	LvmSwitchFlowId *int64 `json:"LvmSwitchFlowId,omitnil,omitempty" name:"LvmSwitchFlowId"`
+
+	// <p>TLS版本</p>
+	TlsVersion *string `json:"TlsVersion,omitnil,omitempty" name:"TlsVersion"`
 }
 
 type InstanceLog struct {

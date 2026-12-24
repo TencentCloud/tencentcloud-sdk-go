@@ -1099,42 +1099,68 @@ type User struct {
 
 	// 该字段表示业务用户ID对应的账号类型，取值：1-微信uin，2-QQ号，3-微信群uin，4-qq群号，5-微信openid，6-QQopenid，7-其它string。
 	// 该字段与账号ID参数（UserId）配合使用可确定唯一账号。
+	//
+	// Deprecated: AccountType is deprecated.
 	AccountType *string `json:"AccountType,omitnil,omitempty" name:"AccountType"`
 
 	// 用户昵称
+	//
+	// Deprecated: Nickname is deprecated.
 	Nickname *string `json:"Nickname,omitnil,omitempty" name:"Nickname"`
 
 	// 性别 默认0 未知 1 男性 2 女性
+	//
+	// Deprecated: Gender is deprecated.
 	Gender *uint64 `json:"Gender,omitnil,omitempty" name:"Gender"`
 
 	// 年龄 默认0 未知
+	//
+	// Deprecated: Age is deprecated.
 	Age *uint64 `json:"Age,omitnil,omitempty" name:"Age"`
 
 	// 用户等级，默认0 未知 1 低 2 中 3 高
+	//
+	// Deprecated: Level is deprecated.
 	Level *uint64 `json:"Level,omitnil,omitempty" name:"Level"`
 
 	// 手机号
+	//
+	// Deprecated: Phone is deprecated.
 	Phone *string `json:"Phone,omitnil,omitempty" name:"Phone"`
 
 	// 用户简介，长度不超过5000字
+	//
+	// Deprecated: Desc is deprecated.
 	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
 
 	// 用户头像图片链接
+	//
+	// Deprecated: HeadUrl is deprecated.
 	HeadUrl *string `json:"HeadUrl,omitnil,omitempty" name:"HeadUrl"`
 
 	// 群聊场景房间ID
+	//
+	// Deprecated: RoomId is deprecated.
 	RoomId *string `json:"RoomId,omitnil,omitempty" name:"RoomId"`
 
 	// 群聊场景群ID
+	//
+	// Deprecated: GroupId is deprecated.
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 
 	// 群聊场景群用户数
+	//
+	// Deprecated: GroupSize is deprecated.
 	GroupSize *int64 `json:"GroupSize,omitnil,omitempty" name:"GroupSize"`
 
 	// 消息接收者ID
+	//
+	// Deprecated: ReceiverId is deprecated.
 	ReceiverId *string `json:"ReceiverId,omitnil,omitempty" name:"ReceiverId"`
 
 	// 消息生成时间，毫秒
+	//
+	// Deprecated: SendTime is deprecated.
 	SendTime *string `json:"SendTime,omitnil,omitempty" name:"SendTime"`
 }
 
