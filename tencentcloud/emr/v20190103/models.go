@@ -15350,10 +15350,10 @@ type StageInfoDetail struct {
 	// <p>id，前端用</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// <p>开始时间</p>
+	// <p>结束时间</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>结束时间</p>
+	// <p>开始时间</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 }
 

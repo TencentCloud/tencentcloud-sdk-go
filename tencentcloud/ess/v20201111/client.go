@@ -15741,6 +15741,156 @@ func (c *Client) ModifyExtendedServiceWithContext(ctx context.Context, request *
     return
 }
 
+func NewModifyFlowApproverPinCodesRequest() (request *ModifyFlowApproverPinCodesRequest) {
+    request = &ModifyFlowApproverPinCodesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ess", APIVersion, "ModifyFlowApproverPinCodes")
+    
+    
+    return
+}
+
+func NewModifyFlowApproverPinCodesResponse() (response *ModifyFlowApproverPinCodesResponse) {
+    response = &ModifyFlowApproverPinCodesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyFlowApproverPinCodes
+// 在已发起的合同中，可对 PIN 码授权签类型签署方（本方企业 PIN 码授权、他方企业 PIN 码授权、个人 PIN 码授权）的 PinCode 进行更新操作，主要分为以下两个层面：
+//
+// 
+//
+//   1. <b> 批量层面</b>：单次最多可更新 100 个合同，各合同独立校验、独立返回结果，单个合同处理失败不影响其余合同。
+//
+//   2. <b> 签署方层面</b>：同一合同下各签署方独立校验、独立成败，<b>支持部分成功</b>；新 PIN 码与已记录一致的签署方幂等跳过，仍计为更新成功。
+//
+// 
+//
+// 典型的使用场景
+//
+// 
+//
+// 签署方进行 PIN码授权签署时 PIN 码校验失败（如签署人在合同发起后重置了 PIN 码），此时会通过 PIN码验证签署失败回调（PinCodeSignVerifyFailed）通知发起方；发起方在签署人设置好新 PIN 码后，可通过此接口更新合同中的 PIN 码凭据，更新成功后，若当前已轮到此签署方签署，则会重新触发签署；若尚未轮到，则会在轮到该签署方时使用更新后的 PIN码进行验证。注意签署是异步进行的，具体是否签署成功，可通过监听合同状态变更回调获取。
+//
+// 
+//
+//   此接口存在以下限制：
+//
+//   1. 执行操作的员工须为<font  color="red">发起方企业的超级管理员、法定代表人或合同发起人</font>。
+//
+//   2. 仅可操作<font  color="red">本企业发起</font>的合同。
+//
+//   3. 合同不能处于<font  color="red">已全部签署完成、已拒签、已过期、已撤回、拒绝填写、已解除等终态</font>。
+//
+//   4. 仅 PIN 码签类型的签署方支持更新，其他类型签署方该条更新失败。
+//
+//   5. 签署方不能处于<font  color="red">已签署、已拒签、已过期、已取消、已终止、拒绝填写等终态</font>。
+//
+//   6. <font  color="red">支持合同组，但须传子合同 ID</font>；由于各子合同的 FlowName 不同，PIN 码须按各子合同名称分别计算 HMAC 值。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_AGENOTACHIEVENORMALLEGAL = "FailedOperation.AgeNotAchieveNormalLegal"
+//  FAILEDOPERATION_NOTAVAILABLESIGNREVIEW = "FailedOperation.NotAvailableSignReview"
+//  FAILEDOPERATION_ORGANIZATIONEXPERIENCECHANGE = "FailedOperation.OrganizationExperienceChange"
+//  FAILEDOPERATION_ORGANIZATIONNAMECHANGED = "FailedOperation.OrganizationNameChanged"
+//  FAILEDOPERATION_ORGANIZATIONNAMENEEDCHANGE = "FailedOperation.OrganizationNameNeedChange"
+//  INTERNALERROR_DB = "InternalError.Db"
+//  INTERNALERROR_DBREAD = "InternalError.DbRead"
+//  INTERNALERROR_DECRYPTION = "InternalError.Decryption"
+//  INTERNALERROR_DEPENDSAPI = "InternalError.DependsApi"
+//  INTERNALERROR_DEPENDSDB = "InternalError.DependsDb"
+//  INTERNALERROR_ENCRYPTION = "InternalError.Encryption"
+//  INTERNALERROR_SYSTEM = "InternalError.System"
+//  INVALIDPARAMETER_PARAMERROR = "InvalidParameter.ParamError"
+//  OPERATIONDENIED = "OperationDenied"
+//  OPERATIONDENIED_FORBID = "OperationDenied.Forbid"
+//  OPERATIONDENIED_NOIDENTITYVERIFY = "OperationDenied.NoIdentityVerify"
+//  OPERATIONDENIED_NOLOGIN = "OperationDenied.NoLogin"
+//  OPERATIONDENIED_NOQUOTA = "OperationDenied.NoQuota"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION_NOPERMISSIONFEATURE = "UnauthorizedOperation.NoPermissionFeature"
+func (c *Client) ModifyFlowApproverPinCodes(request *ModifyFlowApproverPinCodesRequest) (response *ModifyFlowApproverPinCodesResponse, err error) {
+    return c.ModifyFlowApproverPinCodesWithContext(context.Background(), request)
+}
+
+// ModifyFlowApproverPinCodes
+// 在已发起的合同中，可对 PIN 码授权签类型签署方（本方企业 PIN 码授权、他方企业 PIN 码授权、个人 PIN 码授权）的 PinCode 进行更新操作，主要分为以下两个层面：
+//
+// 
+//
+//   1. <b> 批量层面</b>：单次最多可更新 100 个合同，各合同独立校验、独立返回结果，单个合同处理失败不影响其余合同。
+//
+//   2. <b> 签署方层面</b>：同一合同下各签署方独立校验、独立成败，<b>支持部分成功</b>；新 PIN 码与已记录一致的签署方幂等跳过，仍计为更新成功。
+//
+// 
+//
+// 典型的使用场景
+//
+// 
+//
+// 签署方进行 PIN码授权签署时 PIN 码校验失败（如签署人在合同发起后重置了 PIN 码），此时会通过 PIN码验证签署失败回调（PinCodeSignVerifyFailed）通知发起方；发起方在签署人设置好新 PIN 码后，可通过此接口更新合同中的 PIN 码凭据，更新成功后，若当前已轮到此签署方签署，则会重新触发签署；若尚未轮到，则会在轮到该签署方时使用更新后的 PIN码进行验证。注意签署是异步进行的，具体是否签署成功，可通过监听合同状态变更回调获取。
+//
+// 
+//
+//   此接口存在以下限制：
+//
+//   1. 执行操作的员工须为<font  color="red">发起方企业的超级管理员、法定代表人或合同发起人</font>。
+//
+//   2. 仅可操作<font  color="red">本企业发起</font>的合同。
+//
+//   3. 合同不能处于<font  color="red">已全部签署完成、已拒签、已过期、已撤回、拒绝填写、已解除等终态</font>。
+//
+//   4. 仅 PIN 码签类型的签署方支持更新，其他类型签署方该条更新失败。
+//
+//   5. 签署方不能处于<font  color="red">已签署、已拒签、已过期、已取消、已终止、拒绝填写等终态</font>。
+//
+//   6. <font  color="red">支持合同组，但须传子合同 ID</font>；由于各子合同的 FlowName 不同，PIN 码须按各子合同名称分别计算 HMAC 值。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_AGENOTACHIEVENORMALLEGAL = "FailedOperation.AgeNotAchieveNormalLegal"
+//  FAILEDOPERATION_NOTAVAILABLESIGNREVIEW = "FailedOperation.NotAvailableSignReview"
+//  FAILEDOPERATION_ORGANIZATIONEXPERIENCECHANGE = "FailedOperation.OrganizationExperienceChange"
+//  FAILEDOPERATION_ORGANIZATIONNAMECHANGED = "FailedOperation.OrganizationNameChanged"
+//  FAILEDOPERATION_ORGANIZATIONNAMENEEDCHANGE = "FailedOperation.OrganizationNameNeedChange"
+//  INTERNALERROR_DB = "InternalError.Db"
+//  INTERNALERROR_DBREAD = "InternalError.DbRead"
+//  INTERNALERROR_DECRYPTION = "InternalError.Decryption"
+//  INTERNALERROR_DEPENDSAPI = "InternalError.DependsApi"
+//  INTERNALERROR_DEPENDSDB = "InternalError.DependsDb"
+//  INTERNALERROR_ENCRYPTION = "InternalError.Encryption"
+//  INTERNALERROR_SYSTEM = "InternalError.System"
+//  INVALIDPARAMETER_PARAMERROR = "InvalidParameter.ParamError"
+//  OPERATIONDENIED = "OperationDenied"
+//  OPERATIONDENIED_FORBID = "OperationDenied.Forbid"
+//  OPERATIONDENIED_NOIDENTITYVERIFY = "OperationDenied.NoIdentityVerify"
+//  OPERATIONDENIED_NOLOGIN = "OperationDenied.NoLogin"
+//  OPERATIONDENIED_NOQUOTA = "OperationDenied.NoQuota"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION_NOPERMISSIONFEATURE = "UnauthorizedOperation.NoPermissionFeature"
+func (c *Client) ModifyFlowApproverPinCodesWithContext(ctx context.Context, request *ModifyFlowApproverPinCodesRequest) (response *ModifyFlowApproverPinCodesResponse, err error) {
+    if request == nil {
+        request = NewModifyFlowApproverPinCodesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ess", APIVersion, "ModifyFlowApproverPinCodes")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyFlowApproverPinCodes require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyFlowApproverPinCodesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyFlowDeadlineRequest() (request *ModifyFlowDeadlineRequest) {
     request = &ModifyFlowDeadlineRequest{
         BaseRequest: &tchttp.BaseRequest{},

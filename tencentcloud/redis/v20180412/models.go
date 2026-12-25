@@ -779,6 +779,14 @@ func (r *ClearInstanceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type CloneCustomAccountPasswordConfig struct {
+	// <p>自定义账号名称</p>
+	AccountName *string `json:"AccountName,omitnil,omitempty" name:"AccountName"`
+
+	// <p>自定义账号密码</p>
+	AccountPassword *string `json:"AccountPassword,omitnil,omitempty" name:"AccountPassword"`
+}
+
 // Predefined struct for user
 type CloneInstancesRequestParams struct {
 	// <p>指定待克隆的源实例 ID。例如：crs-xjhsdj****。请登录<a href="https://console.cloud.tencent.com/redis">Redis控制台</a>在实例列表复制实例 ID。</p>
@@ -855,6 +863,15 @@ type CloneInstancesRequestParams struct {
 
 	// <p>指实例类型</p><p>枚举值：</p><ul><li>local： 通用 I 型</li><li>localv2： 通用 II 型</li></ul><p>不传则默认和原实例类型保持一致</p>
 	ProductVersion *string `json:"ProductVersion,omitnil,omitempty" name:"ProductVersion"`
+
+	// <p>是否同步自定义账号和权限</p><p>默认值：false</p>
+	CloneCustomAccounts *bool `json:"CloneCustomAccounts,omitnil,omitempty" name:"CloneCustomAccounts"`
+
+	// <p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul>
+	CustomAccountPasswordMode *string `json:"CustomAccountPasswordMode,omitnil,omitempty" name:"CustomAccountPasswordMode"`
+
+	// <p>逐账号密码配置</p>
+	CustomAccountPasswordConfigs []*CloneCustomAccountPasswordConfig `json:"CustomAccountPasswordConfigs,omitnil,omitempty" name:"CustomAccountPasswordConfigs"`
 }
 
 type CloneInstancesRequest struct {
@@ -934,6 +951,15 @@ type CloneInstancesRequest struct {
 
 	// <p>指实例类型</p><p>枚举值：</p><ul><li>local： 通用 I 型</li><li>localv2： 通用 II 型</li></ul><p>不传则默认和原实例类型保持一致</p>
 	ProductVersion *string `json:"ProductVersion,omitnil,omitempty" name:"ProductVersion"`
+
+	// <p>是否同步自定义账号和权限</p><p>默认值：false</p>
+	CloneCustomAccounts *bool `json:"CloneCustomAccounts,omitnil,omitempty" name:"CloneCustomAccounts"`
+
+	// <p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul>
+	CustomAccountPasswordMode *string `json:"CustomAccountPasswordMode,omitnil,omitempty" name:"CustomAccountPasswordMode"`
+
+	// <p>逐账号密码配置</p>
+	CustomAccountPasswordConfigs []*CloneCustomAccountPasswordConfig `json:"CustomAccountPasswordConfigs,omitnil,omitempty" name:"CustomAccountPasswordConfigs"`
 }
 
 func (r *CloneInstancesRequest) ToJsonString() string {
@@ -973,6 +999,9 @@ func (r *CloneInstancesRequest) FromJsonString(s string) error {
 	delete(f, "EnableSSL")
 	delete(f, "SSLBindPrivateIPv4")
 	delete(f, "ProductVersion")
+	delete(f, "CloneCustomAccounts")
+	delete(f, "CustomAccountPasswordMode")
+	delete(f, "CustomAccountPasswordConfigs")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CloneInstancesRequest has unknown keys!", "")
 	}

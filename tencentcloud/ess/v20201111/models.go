@@ -233,6 +233,25 @@ type ApproverOption struct {
 	AddSignComponentUseSealSize *uint64 `json:"AddSignComponentUseSealSize,omitnil,omitempty" name:"AddSignComponentUseSealSize"`
 }
 
+type ApproverPinCode struct {
+	// <p>签署方的参与角色 ID，为 32 位字符串</p>
+	RecipientId *string `json:"RecipientId,omitnil,omitempty" name:"RecipientId"`
+
+	// <h2>PinCode计算规则</h2>  <p>当使用 PIN 码授权签进行身份验证时，需要按以下规则生成 <code>PinCode</code>。</p>  <h3 id="计算公式">计算公式</h3>  <pre><code class="language-text">PinCode = HMAC_SHA256(SHA256(PIN 码)，合同名称) </code></pre>  <p>示例： PinCode = HMAC_SHA256(SHA256("v0ZIwH8lRDLsWRHJWJT7PR05FoXdl4S2")，"给张三的入职合同")</p>  <table> <thead> <tr> <th>参数</th> <th>说明</th> </tr> </thead>  <tbody> <tr> <td><strong>PIN 码</strong></td> <td>企业员工、他方(合作方)企业、个人授权的 PIN 码</td> </tr>  <tr> <td><strong>合同名称</strong></td> <td>签署流程名称，即FlowName，<font color="#FF0000">需去除合同名称前后空格后再进行计算</font></td> </tr>   </tbody> </table>
+	PinCode *string `json:"PinCode,omitnil,omitempty" name:"PinCode"`
+}
+
+type ApproverPinUpdateResult struct {
+	// <p>签署方的参与角色 ID，为 32 位字符串</p>
+	RecipientId *string `json:"RecipientId,omitnil,omitempty" name:"RecipientId"`
+
+	// <p>是否成功</p>
+	Success *bool `json:"Success,omitnil,omitempty" name:"Success"`
+
+	// <p>失败原因，仅在更新失败时返回</p>
+	FailReason *string `json:"FailReason,omitnil,omitempty" name:"FailReason"`
+}
+
 type ApproverRestriction struct {
 	// 指定签署人名字
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
@@ -15503,6 +15522,14 @@ type FlowApproverDetail struct {
 	ForwardRecords []*ForwardRecord `json:"ForwardRecords,omitnil,omitempty" name:"ForwardRecords"`
 }
 
+type FlowApproverPinCodeInfo struct {
+	// <p>合同ID</p>
+	FlowId *string `json:"FlowId,omitnil,omitempty" name:"FlowId"`
+
+	// <p>签署方PinCode信息</p>
+	ApproverPinCodes []*ApproverPinCode `json:"ApproverPinCodes,omitnil,omitempty" name:"ApproverPinCodes"`
+}
+
 type FlowApproverUrlInfo struct {
 	// 签署短链接。
 	// 注意:
@@ -15874,6 +15901,17 @@ type FlowGroupUrlInfo struct {
 type FlowOperateLimit struct {
 	// 发起合同流程时，对签署完成后是否能发起对应的解除合同加以限制：<ul><li><b>false（默认值）</b>: 合同流程完成签署后，支持发起对应的解除协议。</li><li><b>true </b>: 合同流程完成签署后，<b>不支持</b>发起对应的解除协议。</li></ul>
 	NoRelease *bool `json:"NoRelease,omitnil,omitempty" name:"NoRelease"`
+}
+
+type FlowPinUpdateResult struct {
+	// <p>合同ID</p>
+	FlowId *string `json:"FlowId,omitnil,omitempty" name:"FlowId"`
+
+	// <p>此合同下签署人PinCode更新汇总结果状态</p><p>枚举值：</p><ul><li>0： 全部成功</li><li>1： 部分成功</li><li>2： 全部失败</li></ul>
+	ResultStatus *int64 `json:"ResultStatus,omitnil,omitempty" name:"ResultStatus"`
+
+	// <p>此合同下所有签署人PinCode更新的具体结果</p>
+	ApproverResults []*ApproverPinUpdateResult `json:"ApproverResults,omitnil,omitempty" name:"ApproverResults"`
 }
 
 type FlowRemarkItem struct {
@@ -16623,6 +16661,77 @@ func (r *ModifyExtendedServiceResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyExtendedServiceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyFlowApproverPinCodesRequestParams struct {
+	// <p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// <p>待更新的合同及其签署方PIN码，单次最多100个合同（合同组请传子合同id）</p>
+	FlowPinCodes []*FlowApproverPinCodeInfo `json:"FlowPinCodes,omitnil,omitempty" name:"FlowPinCodes"`
+
+	// <p>代理相关应用信息，如集团主企业代子企业操作的场景中ProxyOrganizationId必填</p>
+	Agent *Agent `json:"Agent,omitnil,omitempty" name:"Agent"`
+}
+
+type ModifyFlowApproverPinCodesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// <p>待更新的合同及其签署方PIN码，单次最多100个合同（合同组请传子合同id）</p>
+	FlowPinCodes []*FlowApproverPinCodeInfo `json:"FlowPinCodes,omitnil,omitempty" name:"FlowPinCodes"`
+
+	// <p>代理相关应用信息，如集团主企业代子企业操作的场景中ProxyOrganizationId必填</p>
+	Agent *Agent `json:"Agent,omitnil,omitempty" name:"Agent"`
+}
+
+func (r *ModifyFlowApproverPinCodesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyFlowApproverPinCodesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Operator")
+	delete(f, "FlowPinCodes")
+	delete(f, "Agent")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyFlowApproverPinCodesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyFlowApproverPinCodesResponseParams struct {
+	// <p>逐合同更新结果（顺序与请求一致）；同一合同下各签署方独立成败，允许部分成功</p>
+	FlowResults []*FlowPinUpdateResult `json:"FlowResults,omitnil,omitempty" name:"FlowResults"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyFlowApproverPinCodesResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyFlowApproverPinCodesResponseParams `json:"Response"`
+}
+
+func (r *ModifyFlowApproverPinCodesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyFlowApproverPinCodesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -18489,15 +18598,13 @@ type SignQrCode struct {
 }
 
 type SignUrl struct {
-	// 跳转至电子签名小程序签署的链接地址。
-	// 适用于客户端APP及小程序直接唤起电子签名小程序。
+	// <p>跳转至电子签名小程序签署的链接地址。<br>适用于客户端APP及小程序直接唤起电子签名小程序。</p>
 	AppSignUrl *string `json:"AppSignUrl,omitnil,omitempty" name:"AppSignUrl"`
 
-	// 签署链接有效时间，格式类似"2022-08-05 15:55:01"
+	// <p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p>
 	EffectiveTime *string `json:"EffectiveTime,omitnil,omitempty" name:"EffectiveTime"`
 
-	// 跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。
-	// 打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。
+	// <p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/xxxxx。<br>打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p>
 	HttpSignUrl *string `json:"HttpSignUrl,omitnil,omitempty" name:"HttpSignUrl"`
 }
 

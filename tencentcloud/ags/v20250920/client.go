@@ -2097,6 +2097,62 @@ func (c *Client) DescribeAPIKeyListWithContext(ctx context.Context, request *Des
     return
 }
 
+func NewDescribeAsyncTaskRequest() (request *DescribeAsyncTaskRequest) {
+    request = &DescribeAsyncTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ags", APIVersion, "DescribeAsyncTask")
+    
+    
+    return
+}
+
+func NewDescribeAsyncTaskResponse() (response *DescribeAsyncTaskResponse) {
+    response = &DescribeAsyncTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAsyncTask
+// 通用异步任务查询接口，用于查询指定异步任务的相关信息
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeAsyncTask(request *DescribeAsyncTaskRequest) (response *DescribeAsyncTaskResponse, err error) {
+    return c.DescribeAsyncTaskWithContext(context.Background(), request)
+}
+
+// DescribeAsyncTask
+// 通用异步任务查询接口，用于查询指定异步任务的相关信息
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeAsyncTaskWithContext(ctx context.Context, request *DescribeAsyncTaskRequest) (response *DescribeAsyncTaskResponse, err error) {
+    if request == nil {
+        request = NewDescribeAsyncTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ags", APIVersion, "DescribeAsyncTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAsyncTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAsyncTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeDeploymentRequest() (request *DescribeDeploymentRequest) {
     request = &DescribeDeploymentRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -4347,6 +4403,80 @@ func (c *Client) RejectRegistryRecordWithContext(ctx context.Context, request *R
     request.SetContext(ctx)
     
     response = NewRejectRegistryRecordResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewResizeSandboxInstanceRequest() (request *ResizeSandboxInstanceRequest) {
+    request = &ResizeSandboxInstanceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ags", APIVersion, "ResizeSandboxInstance")
+    
+    
+    return
+}
+
+func NewResizeSandboxInstanceResponse() (response *ResizeSandboxInstanceResponse) {
+    response = &ResizeSandboxInstanceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ResizeSandboxInstance
+// 沙箱实例资源升降配
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_RECORDID = "InvalidParameter.RecordId"
+//  INVALIDPARAMETER_REGISTRYID = "InvalidParameter.RegistryId"
+//  INVALIDPARAMETER_VERSIONID = "InvalidParameter.VersionId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_REGISTRYRECORD = "ResourceNotFound.RegistryRecord"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ResizeSandboxInstance(request *ResizeSandboxInstanceRequest) (response *ResizeSandboxInstanceResponse, err error) {
+    return c.ResizeSandboxInstanceWithContext(context.Background(), request)
+}
+
+// ResizeSandboxInstance
+// 沙箱实例资源升降配
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_RECORDID = "InvalidParameter.RecordId"
+//  INVALIDPARAMETER_REGISTRYID = "InvalidParameter.RegistryId"
+//  INVALIDPARAMETER_VERSIONID = "InvalidParameter.VersionId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_REGISTRYRECORD = "ResourceNotFound.RegistryRecord"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ResizeSandboxInstanceWithContext(ctx context.Context, request *ResizeSandboxInstanceRequest) (response *ResizeSandboxInstanceResponse, err error) {
+    if request == nil {
+        request = NewResizeSandboxInstanceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ags", APIVersion, "ResizeSandboxInstance")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ResizeSandboxInstance require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewResizeSandboxInstanceResponse()
     err = c.Send(request, response)
     return
 }

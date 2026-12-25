@@ -41,6 +41,9 @@ const (
 	// 参数取值不合法，或请求的资源不属于当前账号。
 	INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
 
+	// 参数取值错误。
+	INVALIDPARAMETERVALUE = "InvalidParameterValue"
+
 	// 超过配额限制。
 	LIMITEXCEEDED = "LimitExceeded"
 
@@ -52,6 +55,9 @@ const (
 
 	// 当前套餐不支持该操作，或已达到套餐配额上限。
 	LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+
+	// 缺少参数错误。
+	MISSINGPARAMETER = "MissingParameter"
 
 	// OperationDenied.DatabaseAccessNotApproved
 	OPERATIONDENIED_DATABASEACCESSNOTAPPROVED = "OperationDenied.DatabaseAccessNotApproved"
@@ -79,4 +85,7 @@ const (
 
 	// 未授权操作。
 	UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+
+	// 未知参数错误。
+	UNKNOWNPARAMETER = "UnknownParameter"
 )

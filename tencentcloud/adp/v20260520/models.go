@@ -12692,12 +12692,12 @@ type ModelParams struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Temperature *float64 `json:"Temperature,omitnil,omitempty" name:"Temperature"`
 
+	// <p>top_k</p>
+	TopK *int64 `json:"TopK,omitnil,omitempty" name:"TopK"`
+
 	// <p>top_p</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TopP *float64 `json:"TopP,omitnil,omitempty" name:"TopP"`
-
-	// <p>top_k</p>
-	TopK *int64 `json:"TopK,omitnil,omitempty" name:"TopK"`
 }
 
 type ModelProperty struct {

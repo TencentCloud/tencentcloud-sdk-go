@@ -365,6 +365,53 @@ func (r *ApproveRegistryRecordResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type AsyncTask struct {
+	// <p>异步任务 ID。变配任务的 ID 由 ResizeSandboxInstance 接口返回。</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>异步任务类型。SANDBOX_INSTANCE_RESIZE 表示沙箱实例变配。</p>
+	TaskType *string `json:"TaskType,omitnil,omitempty" name:"TaskType"`
+
+	// <p>任务关联的资源 ID。变配任务中为沙箱实例 ID。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>任务创建时间，采用 RFC 3339 格式，使用 UTC 时间。</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>任务结束时间，采用 RFC 3339 格式，使用 UTC 时间。任务尚未结束时不返回。</p>
+	FinishTime *string `json:"FinishTime,omitnil,omitempty" name:"FinishTime"`
+
+	// <p>任务失败时返回的错误码和错误描述。</p>
+	Error *AsyncTaskError `json:"Error,omitnil,omitempty" name:"Error"`
+
+	// <p>与任务类型对应的执行详情。沙箱实例变配任务可查看 Resize 字段。</p>
+	Details *AsyncTaskDetails `json:"Details,omitnil,omitempty" name:"Details"`
+}
+
+type AsyncTaskDetails struct {
+	// <p>沙箱实例变配任务详情，包含原规格、目标规格及是否保留内存。</p>
+	Resize *AsyncTaskResizeDetails `json:"Resize,omitnil,omitempty" name:"Resize"`
+}
+
+type AsyncTaskError struct {
+	// <p>任务失败的错误码。FailedOperation.ResizeRolledBack 表示变配失败，实例已回退至原规格。</p>
+	Code *string `json:"Code,omitnil,omitempty" name:"Code"`
+
+	// <p>任务失败的原因，可结合错误码判断是否需要检查实例状态后再重试。</p>
+	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
+}
+
+type AsyncTaskResizeDetails struct {
+	// <p>是否保留进程内存。当前仅支持 false，恢复后需重新启动业务进程。</p>
+	PreserveMemory *bool `json:"PreserveMemory,omitnil,omitempty" name:"PreserveMemory"`
+
+	// <p>本次变配前的主容器规格。</p>
+	SourceResources *ResizeResources `json:"SourceResources,omitnil,omitempty" name:"SourceResources"`
+
+	// <p>本次变配请求指定的主容器目标规格。</p>
+	TargetResources *ResizeResources `json:"TargetResources,omitnil,omitempty" name:"TargetResources"`
+}
+
 type CLSConfig struct {
 	// 沙箱工具日志推送所使用的CLS日志主题ID
 	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
@@ -3057,6 +3104,80 @@ func (r *DescribeAPIKeyListResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeAPIKeyListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAsyncTaskRequestParams struct {
+	// <p>异步任务 ID。查询变配结果时，传入 ResizeSandboxInstance 返回的 ResizeTaskId。未传入时须同时指定 TaskType 和 ResourceId。</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>异步任务类型。沙箱实例变配使用 SANDBOX_INSTANCE_RESIZE。按实例查询时须同时指定 ResourceId。</p>
+	TaskType *string `json:"TaskType,omitnil,omitempty" name:"TaskType"`
+
+	// <p>任务关联的资源 ID。查询沙箱实例变配任务时填写实例 ID，并指定 TaskType。未指定 TaskId 时返回该实例最近一次变配任务。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+}
+
+type DescribeAsyncTaskRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>异步任务 ID。查询变配结果时，传入 ResizeSandboxInstance 返回的 ResizeTaskId。未传入时须同时指定 TaskType 和 ResourceId。</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>异步任务类型。沙箱实例变配使用 SANDBOX_INSTANCE_RESIZE。按实例查询时须同时指定 ResourceId。</p>
+	TaskType *string `json:"TaskType,omitnil,omitempty" name:"TaskType"`
+
+	// <p>任务关联的资源 ID。查询沙箱实例变配任务时填写实例 ID，并指定 TaskType。未指定 TaskId 时返回该实例最近一次变配任务。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+}
+
+func (r *DescribeAsyncTaskRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAsyncTaskRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TaskId")
+	delete(f, "TaskType")
+	delete(f, "ResourceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAsyncTaskRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAsyncTaskResponseParams struct {
+	// <p>任务状态。NOT_FOUND 表示未找到匹配任务，PROCESSING 表示处理中，SUCCEEDED 表示成功，FAILED 表示失败。失败时可查看 AsyncTask.Error。</p>
+	TaskStatus *string `json:"TaskStatus,omitnil,omitempty" name:"TaskStatus"`
+
+	// <p>匹配的异步任务信息。TaskStatus 为 NOT_FOUND 时不返回此字段。</p>
+	AsyncTask *AsyncTask `json:"AsyncTask,omitnil,omitempty" name:"AsyncTask"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAsyncTaskResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAsyncTaskResponseParams `json:"Response"`
+}
+
+func (r *DescribeAsyncTaskResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAsyncTaskResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -6652,6 +6773,92 @@ func (r *RejectRegistryRecordResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *RejectRegistryRecordResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type ResizeResources struct {
+	// <p>沙箱实例主容器的 CPU 规格。可按核或毫核指定，例如 2 和 2000m 均表示 2 核。</p>
+	CPU *string `json:"CPU,omitnil,omitempty" name:"CPU"`
+
+	// <p>沙箱实例主容器的内存规格。使用 Gi 或 Mi 指定，例如 4Gi 和 4096Mi 均表示 4 GiB。</p>
+	Memory *string `json:"Memory,omitnil,omitempty" name:"Memory"`
+}
+
+// Predefined struct for user
+type ResizeSandboxInstanceRequestParams struct {
+	// <p>待变配的自定义沙箱实例 ID。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>主容器的目标规格。需同时指定 CPU 和内存。</p>
+	Resources *ResizeResources `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// <p>是否保留进程内存。当前仅支持传入 false，运行中的实例会重启，进程内存不会保留。</p>
+	PreserveMemory *bool `json:"PreserveMemory,omitnil,omitempty" name:"PreserveMemory"`
+
+	// <p>用于保证请求幂等性的客户端令牌，区分大小写，最长 64 个字符。重试同一请求时请保持令牌和请求参数不变。</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+type ResizeSandboxInstanceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>待变配的自定义沙箱实例 ID。</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>主容器的目标规格。需同时指定 CPU 和内存。</p>
+	Resources *ResizeResources `json:"Resources,omitnil,omitempty" name:"Resources"`
+
+	// <p>是否保留进程内存。当前仅支持传入 false，运行中的实例会重启，进程内存不会保留。</p>
+	PreserveMemory *bool `json:"PreserveMemory,omitnil,omitempty" name:"PreserveMemory"`
+
+	// <p>用于保证请求幂等性的客户端令牌，区分大小写，最长 64 个字符。重试同一请求时请保持令牌和请求参数不变。</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+func (r *ResizeSandboxInstanceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ResizeSandboxInstanceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "InstanceId")
+	delete(f, "Resources")
+	delete(f, "PreserveMemory")
+	delete(f, "ClientToken")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ResizeSandboxInstanceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ResizeSandboxInstanceResponseParams struct {
+	// <p>变配任务 ID。返回该 ID 表示请求已受理。将其作为 TaskId 传给 DescribeAsyncTask 可查询执行结果。</p>
+	ResizeTaskId *string `json:"ResizeTaskId,omitnil,omitempty" name:"ResizeTaskId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ResizeSandboxInstanceResponse struct {
+	*tchttp.BaseResponse
+	Response *ResizeSandboxInstanceResponseParams `json:"Response"`
+}
+
+func (r *ResizeSandboxInstanceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ResizeSandboxInstanceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

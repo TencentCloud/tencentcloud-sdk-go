@@ -21,59 +21,62 @@ import (
 )
 
 type ApiKeyDetail struct {
-	// API 密钥 ID。
+	// <p>API 密钥 ID。</p>
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// 名称。
+	// <p>名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// API 密钥值。接口返回脱敏值
+	// <p>API 密钥值。接口返回脱敏值</p>
 	ApiKey *string `json:"ApiKey,omitnil,omitempty" name:"ApiKey"`
 
-	// 备注。
+	// <p>备注。</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 平台类型。当前支持填值：maas
+	// <p>平台类型。当前支持填值：maas</p>
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// 主账号。
+	// <p>主账号。</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// 子账号。
+	// <p>子账号。</p>
 	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
 
-	// 状态。取值：enable（启用）、disable（禁用）。
+	// <p>状态。取值：enable（启用）、disable（禁用）。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。
+	// <p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p>
 	BindType *string `json:"BindType,omitnil,omitempty" name:"BindType"`
 
-	// 创建时间。格式：YYYY-MM-DD HH:mm:ss。
+	// <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 更新时间。格式：YYYY-MM-DD HH:mm:ss。
+	// <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 应用 ID。
+	// <p>应用 ID。</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// 是否可编辑。true 表示可编辑，false 表示不可编辑。
+	// <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
 	Editable *bool `json:"Editable,omitnil,omitempty" name:"Editable"`
 
-	// 绑定资源列表，区分 endpoint 和 model 类型。
+	// <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
 	BindingItems []*BindingItem `json:"BindingItems,omitnil,omitempty" name:"BindingItems"`
 
-	// IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。
+	// <p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p>
 	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
 
-	// 当Platform为maas时该字段为空
+	// <p>当Platform为maas时该字段为空</p>
 	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
 
-	// Token 限额信息多维度列表。未配置限额时不返回该字段。
+	// <p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p>
 	QuotaSet []*QuotaInfo `json:"QuotaSet,omitnil,omitempty" name:"QuotaSet"`
 
-	// Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+	// <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
 	QuotaStatus *string `json:"QuotaStatus,omitnil,omitempty" name:"QuotaStatus"`
+
+	// <p>所属企业空间 ID。</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
 }
 
 type BatchCreateFailedItem struct {
@@ -1874,6 +1877,12 @@ type DescribeModelQuotaResponseParams struct {
 	// <p>TPM 预留后付费 output 配额</p>
 	TPMOutputReservePostPaidLimit *int64 `json:"TPMOutputReservePostPaidLimit,omitnil,omitempty" name:"TPMOutputReservePostPaidLimit"`
 
+	// <p>是否开通 Flex 低优模式</p>
+	FlexEnabled *bool `json:"FlexEnabled,omitnil,omitempty" name:"FlexEnabled"`
+
+	// <p>当前用户该模型生效的 Flex TPM 额度</p>
+	FlexTpmLimit *int64 `json:"FlexTpmLimit,omitnil,omitempty" name:"FlexTpmLimit"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -3554,26 +3563,29 @@ type QuotaCreateItem struct {
 }
 
 type QuotaInfo struct {
-	// 限额包 ID。
+	// <p>限额包 ID。</p>
 	PkgId *string `json:"PkgId,omitnil,omitempty" name:"PkgId"`
 
-	// 限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。
+	// <p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。
+	// <p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p>
 	CycleUnit *string `json:"CycleUnit,omitnil,omitempty" name:"CycleUnit"`
 
-	// 维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。
+	// <p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p>
 	CycleCredits *string `json:"CycleCredits,omitnil,omitempty" name:"CycleCredits"`
 
-	// 维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。
+	// <p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p>
 	CycleUsed *string `json:"CycleUsed,omitnil,omitempty" name:"CycleUsed"`
 
-	// 限额生效起始时间。
+	// <p>限额生效起始时间。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 限额过期时间。
+	// <p>限额过期时间。</p>
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
+
+	// <p>月度重置日，1–31；仅月度周期返回。</p>
+	MonthStartDay *int64 `json:"MonthStartDay,omitnil,omitempty" name:"MonthStartDay"`
 }
 
 type QuotasDesired struct {

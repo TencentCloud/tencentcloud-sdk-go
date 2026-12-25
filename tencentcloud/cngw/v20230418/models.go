@@ -388,6 +388,32 @@ type AIGWGatewayVerifyOAuthConfig struct {
 	TokenHeader *string `json:"TokenHeader,omitnil,omitempty" name:"TokenHeader"`
 }
 
+type AIGWGroupToolItem struct {
+	// <p>MCP Tool所属的MCP Server的ID</p>
+	ServerId *string `json:"ServerId,omitnil,omitempty" name:"ServerId"`
+
+	// <p>MCP Tool的ID</p>
+	ToolId *string `json:"ToolId,omitnil,omitempty" name:"ToolId"`
+
+	// <p>MCP Tool在分组内的名称</p>
+	AliasName *string `json:"AliasName,omitnil,omitempty" name:"AliasName"`
+
+	// <p>MCP Tool在分组里的添加时间</p><p>参数格式：YYYY-MM-DD HH:mm:ss</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>MCP Tool的描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>MCP Tool所属的MCP Server的名称</p>
+	ServerName *string `json:"ServerName,omitnil,omitempty" name:"ServerName"`
+
+	// <p>MCP Tool的状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>MCP Tool的名称</p>
+	ToolName *string `json:"ToolName,omitnil,omitempty" name:"ToolName"`
+}
+
 type AIGWHeaderRule struct {
 	// <p>Header的Key</p>
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
@@ -822,6 +848,87 @@ type AIGWLLMModelServiceSubRoute struct {
 
 	// <p>指定模型路由（暂时只用在Token长度路由时的子路由选择）</p>
 	ModelServiceConfig *AIGWRouteModelServiceConfig `json:"ModelServiceConfig,omitnil,omitempty" name:"ModelServiceConfig"`
+}
+
+type AIGWLLMParamRewriteAction struct {
+	// <p>动作。取值：</p><ul><li>add：仅当目标不存在时写入</li><li>set：覆盖已有值，不存在则创建</li><li>remove：删除</li><li>rename：重命名<br>与旧接口相同。旧结构的 rename 仅响应 Body 支持，新路径写在 Value。有序规则的 rename 新路径写在 NewKey，不要传 Type 和 Value。</li></ul>
+	Operate *string `json:"Operate,omitnil,omitempty" name:"Operate"`
+
+	// <p>参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>参数类型。取值：</p><ul><li>string：字符串</li><li>number：数字</li><li>boolean：布尔</li><li>json：对象或数组</li><li>unset：仅 Legacy 为 true 的兼容动作使用<br>add 和 set 必填。remove 和 rename 不要传。查询参数只允许 string。</li></ul>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。</p>
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// <p>重命名后的参数路径。最大 128 字符。仅动作为 rename 时必填，不能与原路径相同，也不能互为父子路径。其他动作不要传。</p>
+	NewKey *string `json:"NewKey,omitnil,omitempty" name:"NewKey"`
+
+	// <p>是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。</p>
+	Legacy *bool `json:"Legacy,omitnil,omitempty" name:"Legacy"`
+}
+
+type AIGWLLMParamRewriteCondition struct {
+	// 位置。规则取值：
+	// - req-body：请求 Body
+	// - req-query：请求 Query
+	// - resp-body：响应 Body
+	// 条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。
+	Location *string `json:"Location,omitnil,omitempty" name:"Location"`
+
+	// 参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 比较方式。取值：
+	// - eq：等于
+	// - ne：不等于
+	// - exists：字段存在
+	// - absent：字段不存在
+	// 等于和不等于需要 Value。存在和不存在不要传 Value。
+	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// 条件值类型。取值：string、number、boolean、json。等于和不等于未传时按 string 处理。
+	ValueType *string `json:"ValueType,omitnil,omitempty" name:"ValueType"`
+
+	// 参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type AIGWLLMParamRewriteConfigV2 struct {
+	// 规则格式。取值：v2。
+	Schema *string `json:"Schema,omitnil,omitempty" name:"Schema"`
+
+	// 是否启用参数改写。true 表示启用，false 表示停用。停用后已保存的规则不生效。
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// 是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。
+	Legacy *bool `json:"Legacy,omitnil,omitempty" name:"Legacy"`
+
+	// 请求阶段规则列表。最多 32 条。规则位置只允许 req-body 或 req-query。
+	RequestRules []*AIGWLLMParamRewriteRuleV2 `json:"RequestRules,omitnil,omitempty" name:"RequestRules"`
+
+	// 响应阶段规则列表。最多 32 条。规则位置只允许 resp-body。非空数组按元素改写，空数组保持为空数组，空对象可以写入子字段。
+	ResponseRules []*AIGWLLMParamRewriteRuleV2 `json:"ResponseRules,omitnil,omitempty" name:"ResponseRules"`
+}
+
+type AIGWLLMParamRewriteRuleV2 struct {
+	// 规则 ID。
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// 位置。规则取值：
+	// - req-body：请求 Body
+	// - req-query：请求 Query
+	// - resp-body：响应 Body
+	// 条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。
+	Location *string `json:"Location,omitnil,omitempty" name:"Location"`
+
+	// 匹配条件列表。最多 5 条，全部满足才执行。条件按改写前的原始内容判断。
+	Conditions []*AIGWLLMParamRewriteCondition `json:"Conditions,omitnil,omitempty" name:"Conditions"`
+
+	// 动作列表。按数组顺序执行，后一条可以看到前一条的写入结果。
+	Actions []*AIGWLLMParamRewriteAction `json:"Actions,omitnil,omitempty" name:"Actions"`
 }
 
 type AIGWLLMQuotaFallbackTrigger struct {
@@ -2139,6 +2246,46 @@ type AIGWTokenLengthRouteRule struct {
 	Target *AIGWLLMModelServiceSubRoute `json:"Target,omitnil,omitempty" name:"Target"`
 }
 
+type AIGWToolGroup struct {
+	// <p>MCP Tool分组的冲突处理策略</p>
+	ConflictStrategy *string `json:"ConflictStrategy,omitnil,omitempty" name:"ConflictStrategy"`
+
+	// <p>MCP Tool分组的创建时间</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>MCP Tool分组的描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>MCP Tool分组的展示名称</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>MCP Tool分组ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>MCP Tool的访问端点</p>
+	MCPEndpoint *string `json:"MCPEndpoint,omitnil,omitempty" name:"MCPEndpoint"`
+
+	// <p>MCP Tool分组名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>MCP Tool分组的状态</p><p>枚举值：</p><ul><li>Online： 在线</li><li>Offline： 下线</li><li>Error： 健康检查失败</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>MCP Tool分组的工具数量上限</p>
+	ToolCountLimit *uint64 `json:"ToolCountLimit,omitnil,omitempty" name:"ToolCountLimit"`
+
+	// <p>MCP Tool分组的修改时间</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
+type AIGWToolGroupToolListResult struct {
+	// <p>MCP Tool分组内的Tool列表</p>
+	DataList []*AIGWGroupToolItem `json:"DataList,omitnil,omitempty" name:"DataList"`
+
+	// <p>MCP Tool分组内的Tool数量</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+}
+
 type AIGWTopConsumersItem struct {
 	// <p>消费者Id</p>
 	ConsumerId *string `json:"ConsumerId,omitnil,omitempty" name:"ConsumerId"`
@@ -2206,6 +2353,252 @@ type APIKeyValidity struct {
 
 	// <p>是否关闭临期提醒。true 时将提醒天数清空；须省略 ReminderDays 或传空数组，不允许与非空 ReminderDays 同时设置。false 或省略时沿用 ReminderDays 规则，有限期未传 ReminderDays 默认 [30,7,1]。本字段不修改密钥的有效期、启停状态或明文展示次数。</p>
 	DisableReminder *bool `json:"DisableReminder,omitnil,omitempty" name:"DisableReminder"`
+}
+
+// Predefined struct for user
+type AddAIGWAuthResourceToConsumerRequestParams struct {
+	// <p>消费者ID</p>
+	ConsumerId *string `json:"ConsumerId,omitnil,omitempty" name:"ConsumerId"`
+
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源ID列表</p>
+	ResourceIds []*string `json:"ResourceIds,omitnil,omitempty" name:"ResourceIds"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPSever： MCP服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+	ModelScopes []*AIGWModelScope `json:"ModelScopes,omitnil,omitempty" name:"ModelScopes"`
+}
+
+type AddAIGWAuthResourceToConsumerRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>消费者ID</p>
+	ConsumerId *string `json:"ConsumerId,omitnil,omitempty" name:"ConsumerId"`
+
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源ID列表</p>
+	ResourceIds []*string `json:"ResourceIds,omitnil,omitempty" name:"ResourceIds"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPSever： MCP服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+	ModelScopes []*AIGWModelScope `json:"ModelScopes,omitnil,omitempty" name:"ModelScopes"`
+}
+
+func (r *AddAIGWAuthResourceToConsumerRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddAIGWAuthResourceToConsumerRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ConsumerId")
+	delete(f, "GatewayId")
+	delete(f, "ResourceIds")
+	delete(f, "ResourceType")
+	delete(f, "ModelScopes")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddAIGWAuthResourceToConsumerRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type AddAIGWAuthResourceToConsumerResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type AddAIGWAuthResourceToConsumerResponse struct {
+	*tchttp.BaseResponse
+	Response *AddAIGWAuthResourceToConsumerResponseParams `json:"Response"`
+}
+
+func (r *AddAIGWAuthResourceToConsumerResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddAIGWAuthResourceToConsumerResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type AddAIGWConsumerAuthToResourceRequestParams struct {
+	// <p>消费者ID列表</p>
+	ConsumerIds []*string `json:"ConsumerIds,omitnil,omitempty" name:"ConsumerIds"`
+
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>AI网关模型可用范围</p>
+	ModelScopes []*AIGWModelScope `json:"ModelScopes,omitnil,omitempty" name:"ModelScopes"`
+}
+
+type AddAIGWConsumerAuthToResourceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>消费者ID列表</p>
+	ConsumerIds []*string `json:"ConsumerIds,omitnil,omitempty" name:"ConsumerIds"`
+
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>AI网关模型可用范围</p>
+	ModelScopes []*AIGWModelScope `json:"ModelScopes,omitnil,omitempty" name:"ModelScopes"`
+}
+
+func (r *AddAIGWConsumerAuthToResourceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddAIGWConsumerAuthToResourceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ConsumerIds")
+	delete(f, "GatewayId")
+	delete(f, "ResourceId")
+	delete(f, "ResourceType")
+	delete(f, "ModelScopes")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddAIGWConsumerAuthToResourceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type AddAIGWConsumerAuthToResourceResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type AddAIGWConsumerAuthToResourceResponse struct {
+	*tchttp.BaseResponse
+	Response *AddAIGWConsumerAuthToResourceResponseParams `json:"Response"`
+}
+
+func (r *AddAIGWConsumerAuthToResourceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddAIGWConsumerAuthToResourceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequestParams struct {
+	// <p>资源类型</p>
+	ConsumerGroupId *string `json:"ConsumerGroupId,omitnil,omitempty" name:"ConsumerGroupId"`
+
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源id, 最多10个</p>
+	ResourceIds []*string `json:"ResourceIds,omitnil,omitempty" name:"ResourceIds"`
+
+	// <p>资源类型：</p><ul><li>ModelAPI: 模型API</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+	ModelScopes []*AIGWModelScope `json:"ModelScopes,omitnil,omitempty" name:"ModelScopes"`
+}
+
+type AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>资源类型</p>
+	ConsumerGroupId *string `json:"ConsumerGroupId,omitnil,omitempty" name:"ConsumerGroupId"`
+
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源id, 最多10个</p>
+	ResourceIds []*string `json:"ResourceIds,omitnil,omitempty" name:"ResourceIds"`
+
+	// <p>资源类型：</p><ul><li>ModelAPI: 模型API</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+	ModelScopes []*AIGWModelScope `json:"ModelScopes,omitnil,omitempty" name:"ModelScopes"`
+}
+
+func (r *AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ConsumerGroupId")
+	delete(f, "GatewayId")
+	delete(f, "ResourceIds")
+	delete(f, "ResourceType")
+	delete(f, "ModelScopes")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse struct {
+	*tchttp.BaseResponse
+	Response *AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponseParams `json:"Response"`
+}
+
+func (r *AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -2358,6 +2751,77 @@ func (r *AddCloudNativeAPIGatewayConsumerInGroupResponse) ToJsonString() string 
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *AddCloudNativeAPIGatewayConsumerInGroupResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type AddCloudNativeAPIGatewayToolsToMCPToolGroupRequestParams struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>待导入的MCP Tool的ID</p>
+	ToolIdList []*string `json:"ToolIdList,omitnil,omitempty" name:"ToolIdList"`
+}
+
+type AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>待导入的MCP Tool的ID</p>
+	ToolIdList []*string `json:"ToolIdList,omitnil,omitempty" name:"ToolIdList"`
+}
+
+func (r *AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "GroupId")
+	delete(f, "ToolIdList")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type AddCloudNativeAPIGatewayToolsToMCPToolGroupResponseParams struct {
+	// <p>添加结果</p>
+	Result *bool `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse struct {
+	*tchttp.BaseResponse
+	Response *AddCloudNativeAPIGatewayToolsToMCPToolGroupResponseParams `json:"Response"`
+}
+
+func (r *AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -2737,6 +3201,23 @@ type CNAPIGwConsumerGroup struct {
 	EffectiveAllowedModels []*AIGWAllowedModel `json:"EffectiveAllowedModels,omitnil,omitempty" name:"EffectiveAllowedModels"`
 }
 
+type CNAPIGwConsumerGroupList struct {
+	// 总数
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 消费者分组信息
+	ConsumerGroups []*CNAPIGwConsumerGroup `json:"ConsumerGroups,omitnil,omitempty" name:"ConsumerGroups"`
+}
+
+type CNAPIGwConsumerList struct {
+	// 总数
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 消费者列表
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Consumers []*CNAPIGwConsumer `json:"Consumers,omitnil,omitempty" name:"Consumers"`
+}
+
 type CNAPIGwCreateCommonResult struct {
 	// <p>对应的id 值</p>
 	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
@@ -3067,6 +3548,11 @@ type CNAPIGwSecretKeyList struct {
 
 	// <p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p>
 	ExpiringSoonCount *int64 `json:"ExpiringSoonCount,omitnil,omitempty" name:"ExpiringSoonCount"`
+}
+
+type CertificateInfo struct {
+	// 唯一id
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 }
 
 // Predefined struct for user
@@ -3657,6 +4143,22 @@ type CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy struct {
 
 	// <p>当前权重路由条目中 ModelServiceId 对应的标准模型名称；为空表示未配置。仅对应 TIONE 模型服务时可配置。非空值最长 256 字节，支持中文、英文、数字、下划线和短横线，须以中文、英文或数字开头。同一网关内不同模型 API 不得使用相同的标准模型名称；同一模型 API 内同一模型服务在多处配置时须保持一致。</p>
 	StandardModelName *string `json:"StandardModelName,omitnil,omitempty" name:"StandardModelName"`
+}
+
+type CloudNativeAPIGatewayNodeConfig struct {
+	// <p>节点配置, 1c2g|2c4g|4c8g|8c16g。</p>
+	Specification *string `json:"Specification,omitnil,omitempty" name:"Specification"`
+
+	// <p>节点数量，2-9。</p>
+	Number *int64 `json:"Number,omitnil,omitempty" name:"Number"`
+}
+
+type CloudNativeAPIGatewayVpcConfig struct {
+	// 私有网络ID。
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// 子网ID。
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 }
 
 // Predefined struct for user
@@ -4299,6 +4801,116 @@ func (r *CreateCloudNativeAPIGatewayAIServiceSourceResponse) FromJsonString(s st
 }
 
 // Predefined struct for user
+type CreateCloudNativeAPIGatewayCertificateRequestParams struct {
+	// <p>ssl平台证书 Id</p>
+	CertId *string `json:"CertId,omitnil,omitempty" name:"CertId"`
+
+	// <p>网关ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>绑定的域名</p>
+	BindDomains []*string `json:"BindDomains,omitnil,omitempty" name:"BindDomains"`
+
+	// <p>证书名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>证书类型</p><p>枚举值：</p><ul><li>SVR：  服务证书</li><li>CA： CA证书</li></ul>
+	CertType *string `json:"CertType,omitnil,omitempty" name:"CertType"`
+
+	// <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 作为服务端证书</li><li>CLIENT： 作为客户端证书</li></ul><p>默认值：SERVER</p>
+	CertUsage *string `json:"CertUsage,omitnil,omitempty" name:"CertUsage"`
+
+	// <p>证书私钥（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+	//
+	// Deprecated: Key is deprecated.
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>证书PEM格式内容（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+	//
+	// Deprecated: Crt is deprecated.
+	Crt *string `json:"Crt,omitnil,omitempty" name:"Crt"`
+}
+
+type CreateCloudNativeAPIGatewayCertificateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>ssl平台证书 Id</p>
+	CertId *string `json:"CertId,omitnil,omitempty" name:"CertId"`
+
+	// <p>网关ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>绑定的域名</p>
+	BindDomains []*string `json:"BindDomains,omitnil,omitempty" name:"BindDomains"`
+
+	// <p>证书名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>证书类型</p><p>枚举值：</p><ul><li>SVR：  服务证书</li><li>CA： CA证书</li></ul>
+	CertType *string `json:"CertType,omitnil,omitempty" name:"CertType"`
+
+	// <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 作为服务端证书</li><li>CLIENT： 作为客户端证书</li></ul><p>默认值：SERVER</p>
+	CertUsage *string `json:"CertUsage,omitnil,omitempty" name:"CertUsage"`
+
+	// <p>证书私钥（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>证书PEM格式内容（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+	Crt *string `json:"Crt,omitnil,omitempty" name:"Crt"`
+}
+
+func (r *CreateCloudNativeAPIGatewayCertificateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayCertificateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "CertId")
+	delete(f, "GatewayId")
+	delete(f, "BindDomains")
+	delete(f, "Name")
+	delete(f, "CertType")
+	delete(f, "CertUsage")
+	delete(f, "Key")
+	delete(f, "Crt")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCloudNativeAPIGatewayCertificateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCloudNativeAPIGatewayCertificateResponseParams struct {
+	// <p>创建证书结果</p>
+	Result *CertificateInfo `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateCloudNativeAPIGatewayCertificateResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateCloudNativeAPIGatewayCertificateResponseParams `json:"Response"`
+}
+
+func (r *CreateCloudNativeAPIGatewayCertificateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayCertificateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateCloudNativeAPIGatewayConsumerGroupRequestParams struct {
 	// <p>网关实例id</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -4493,6 +5105,84 @@ func (r *CreateCloudNativeAPIGatewayConsumerResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateCloudNativeAPIGatewayConsumerResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequestParams struct {
+	// <p>网关 id。</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型 API ID，全局唯一标识</p>
+	ModelAPIId *string `json:"ModelAPIId,omitnil,omitempty" name:"ModelAPIId"`
+
+	// <p>关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。</p>
+	ModelServiceId *string `json:"ModelServiceId,omitnil,omitempty" name:"ModelServiceId"`
+
+	// <p>标准模型名称</p>
+	StandardModelName *string `json:"StandardModelName,omitnil,omitempty" name:"StandardModelName"`
+}
+
+type CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关 id。</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>模型 API ID，全局唯一标识</p>
+	ModelAPIId *string `json:"ModelAPIId,omitnil,omitempty" name:"ModelAPIId"`
+
+	// <p>关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。</p>
+	ModelServiceId *string `json:"ModelServiceId,omitnil,omitempty" name:"ModelServiceId"`
+
+	// <p>标准模型名称</p>
+	StandardModelName *string `json:"StandardModelName,omitnil,omitempty" name:"StandardModelName"`
+}
+
+func (r *CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ModelAPIId")
+	delete(f, "ModelServiceId")
+	delete(f, "StandardModelName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponseParams struct {
+	// <p>是否成功</p>
+	Result *bool `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponseParams `json:"Response"`
+}
+
+func (r *CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -5461,6 +6151,98 @@ func (r *CreateCloudNativeAPIGatewayMCPServerResponse) FromJsonString(s string) 
 }
 
 // Predefined struct for user
+type CreateCloudNativeAPIGatewayMCPToolGroupRequestParams struct {
+	// <p>MCP分组的展示名称</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP 分组名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Tool名称冲突处理策略</p><p>枚举值：</p><ul><li>AutoPrefix： 分组内已有的同名tool时自动增加MCP 名称作为前缀</li><li>Reject： 不允许存在同名的Tool</li></ul>
+	ConflictStrategy *string `json:"ConflictStrategy,omitnil,omitempty" name:"ConflictStrategy"`
+
+	// <p>MCP分组描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>MCP 分组内的允许的最大工具数量</p><p>取值范围：[1, 100]</p>
+	ToolCountLimit *uint64 `json:"ToolCountLimit,omitnil,omitempty" name:"ToolCountLimit"`
+}
+
+type CreateCloudNativeAPIGatewayMCPToolGroupRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>MCP分组的展示名称</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP 分组名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Tool名称冲突处理策略</p><p>枚举值：</p><ul><li>AutoPrefix： 分组内已有的同名tool时自动增加MCP 名称作为前缀</li><li>Reject： 不允许存在同名的Tool</li></ul>
+	ConflictStrategy *string `json:"ConflictStrategy,omitnil,omitempty" name:"ConflictStrategy"`
+
+	// <p>MCP分组描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>MCP 分组内的允许的最大工具数量</p><p>取值范围：[1, 100]</p>
+	ToolCountLimit *uint64 `json:"ToolCountLimit,omitnil,omitempty" name:"ToolCountLimit"`
+}
+
+func (r *CreateCloudNativeAPIGatewayMCPToolGroupRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayMCPToolGroupRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "DisplayName")
+	delete(f, "GatewayId")
+	delete(f, "Name")
+	delete(f, "ConflictStrategy")
+	delete(f, "Description")
+	delete(f, "ToolCountLimit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCloudNativeAPIGatewayMCPToolGroupRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCloudNativeAPIGatewayMCPToolGroupResponseParams struct {
+	// <p>MCP Tool分组的创建结果</p>
+	Result *CNAPIGwCreateCommonResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateCloudNativeAPIGatewayMCPToolGroupResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateCloudNativeAPIGatewayMCPToolGroupResponseParams `json:"Response"`
+}
+
+func (r *CreateCloudNativeAPIGatewayMCPToolGroupResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayMCPToolGroupResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateCloudNativeAPIGatewayMCPToolRequestParams struct {
 	// <p>网关实例 id</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -5578,6 +6360,179 @@ func (r *CreateCloudNativeAPIGatewayMCPToolResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *CreateCloudNativeAPIGatewayMCPToolResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCloudNativeAPIGatewayRequestParams struct {
+	// <p>云原生API网关名字, 最多支持60个字符。</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>云原生API网关类型, 目前只支持kong。</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>云原生API网关版本。参考值：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>
+	GatewayVersion *string `json:"GatewayVersion,omitnil,omitempty" name:"GatewayVersion"`
+
+	// <p>云原生API网关节点配置。</p>
+	NodeConfig *CloudNativeAPIGatewayNodeConfig `json:"NodeConfig,omitnil,omitempty" name:"NodeConfig"`
+
+	// <p>云原生API网关vpc配置。</p>
+	VpcConfig *CloudNativeAPIGatewayVpcConfig `json:"VpcConfig,omitnil,omitempty" name:"VpcConfig"`
+
+	// <p>云原生API网关描述信息, 最多支持120个字符。</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>标签列表</p>
+	Tags []*InstanceTagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>是否开启 CLS 日志。默认值：fasle</p>
+	EnableCls *bool `json:"EnableCls,omitnil,omitempty" name:"EnableCls"`
+
+	// <p>产品版本</p><p>枚举值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL： 专业版</li></ul>
+	FeatureVersion *string `json:"FeatureVersion,omitnil,omitempty" name:"FeatureVersion"`
+
+	// <p>公网出流量带宽，[1,2048]Mbps</p>
+	InternetMaxBandwidthOut *uint64 `json:"InternetMaxBandwidthOut,omitnil,omitempty" name:"InternetMaxBandwidthOut"`
+
+	// <p>实例实际的地域信息，默认值：ap-guangzhou</p>
+	EngineRegion *string `json:"EngineRegion,omitnil,omitempty" name:"EngineRegion"`
+
+	// <p>ingress Class名称</p>
+	IngressClassName *string `json:"IngressClassName,omitnil,omitempty" name:"IngressClassName"`
+
+	// <p>付费类型。参考值：<br>0：后付费（默认值）<br>1：预付费（接口暂不支持创建预付费实例）</p>
+	TradeType *int64 `json:"TradeType,omitnil,omitempty" name:"TradeType"`
+
+	// <p>公网相关配置</p>
+	InternetConfig *InternetConfig `json:"InternetConfig,omitnil,omitempty" name:"InternetConfig"`
+
+	// <p>关联的prometheus ID</p>
+	PromId *string `json:"PromId,omitnil,omitempty" name:"PromId"`
+
+	// <p>是否开启HTTP 80 端口访问</p>
+	EnableHttpPort *bool `json:"EnableHttpPort,omitnil,omitempty" name:"EnableHttpPort"`
+}
+
+type CreateCloudNativeAPIGatewayRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>云原生API网关名字, 最多支持60个字符。</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>云原生API网关类型, 目前只支持kong。</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>云原生API网关版本。参考值：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>
+	GatewayVersion *string `json:"GatewayVersion,omitnil,omitempty" name:"GatewayVersion"`
+
+	// <p>云原生API网关节点配置。</p>
+	NodeConfig *CloudNativeAPIGatewayNodeConfig `json:"NodeConfig,omitnil,omitempty" name:"NodeConfig"`
+
+	// <p>云原生API网关vpc配置。</p>
+	VpcConfig *CloudNativeAPIGatewayVpcConfig `json:"VpcConfig,omitnil,omitempty" name:"VpcConfig"`
+
+	// <p>云原生API网关描述信息, 最多支持120个字符。</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>标签列表</p>
+	Tags []*InstanceTagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>是否开启 CLS 日志。默认值：fasle</p>
+	EnableCls *bool `json:"EnableCls,omitnil,omitempty" name:"EnableCls"`
+
+	// <p>产品版本</p><p>枚举值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL： 专业版</li></ul>
+	FeatureVersion *string `json:"FeatureVersion,omitnil,omitempty" name:"FeatureVersion"`
+
+	// <p>公网出流量带宽，[1,2048]Mbps</p>
+	InternetMaxBandwidthOut *uint64 `json:"InternetMaxBandwidthOut,omitnil,omitempty" name:"InternetMaxBandwidthOut"`
+
+	// <p>实例实际的地域信息，默认值：ap-guangzhou</p>
+	EngineRegion *string `json:"EngineRegion,omitnil,omitempty" name:"EngineRegion"`
+
+	// <p>ingress Class名称</p>
+	IngressClassName *string `json:"IngressClassName,omitnil,omitempty" name:"IngressClassName"`
+
+	// <p>付费类型。参考值：<br>0：后付费（默认值）<br>1：预付费（接口暂不支持创建预付费实例）</p>
+	TradeType *int64 `json:"TradeType,omitnil,omitempty" name:"TradeType"`
+
+	// <p>公网相关配置</p>
+	InternetConfig *InternetConfig `json:"InternetConfig,omitnil,omitempty" name:"InternetConfig"`
+
+	// <p>关联的prometheus ID</p>
+	PromId *string `json:"PromId,omitnil,omitempty" name:"PromId"`
+
+	// <p>是否开启HTTP 80 端口访问</p>
+	EnableHttpPort *bool `json:"EnableHttpPort,omitnil,omitempty" name:"EnableHttpPort"`
+}
+
+func (r *CreateCloudNativeAPIGatewayRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Name")
+	delete(f, "Type")
+	delete(f, "GatewayVersion")
+	delete(f, "NodeConfig")
+	delete(f, "VpcConfig")
+	delete(f, "Description")
+	delete(f, "Tags")
+	delete(f, "EnableCls")
+	delete(f, "FeatureVersion")
+	delete(f, "InternetMaxBandwidthOut")
+	delete(f, "EngineRegion")
+	delete(f, "IngressClassName")
+	delete(f, "TradeType")
+	delete(f, "InternetConfig")
+	delete(f, "PromId")
+	delete(f, "EnableHttpPort")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCloudNativeAPIGatewayRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateCloudNativeAPIGatewayResponseParams struct {
+	// <p>创建云原生API网关实例响应结果。</p>
+	Result *CreateCloudNativeAPIGatewayResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateCloudNativeAPIGatewayResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateCloudNativeAPIGatewayResponseParams `json:"Response"`
+}
+
+func (r *CreateCloudNativeAPIGatewayResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateCloudNativeAPIGatewayResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type CreateCloudNativeAPIGatewayResult struct {
+	// 云原生API网关ID。
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 云原生网关状态。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 任务ID
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 
 // Predefined struct for user
@@ -6828,6 +7783,67 @@ func (r *DeleteCloudNativeAPIGatewayAIServiceSourceResponse) FromJsonString(s st
 }
 
 // Predefined struct for user
+type DeleteCloudNativeAPIGatewayCertificateRequestParams struct {
+	// 网关ID
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 证书Id
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+type DeleteCloudNativeAPIGatewayCertificateRequest struct {
+	*tchttp.BaseRequest
+	
+	// 网关ID
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 证书Id
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayCertificateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayCertificateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Id")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCloudNativeAPIGatewayCertificateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudNativeAPIGatewayCertificateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteCloudNativeAPIGatewayCertificateResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteCloudNativeAPIGatewayCertificateResponseParams `json:"Response"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayCertificateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayCertificateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteCloudNativeAPIGatewayConsumerGroupRequestParams struct {
 	// 网关实例id
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -7096,6 +8112,77 @@ func (r *DeleteCloudNativeAPIGatewayLLMCacheResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteCloudNativeAPIGatewayLLMCacheResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequestParams struct {
+	// 网关 id。
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 模型 API ID，全局唯一标识
+	ModelAPIId *string `json:"ModelAPIId,omitnil,omitempty" name:"ModelAPIId"`
+
+	// 关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。
+	ModelServiceId *string `json:"ModelServiceId,omitnil,omitempty" name:"ModelServiceId"`
+}
+
+type DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest struct {
+	*tchttp.BaseRequest
+	
+	// 网关 id。
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 模型 API ID，全局唯一标识
+	ModelAPIId *string `json:"ModelAPIId,omitnil,omitempty" name:"ModelAPIId"`
+
+	// 关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。
+	ModelServiceId *string `json:"ModelServiceId,omitnil,omitempty" name:"ModelServiceId"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ModelAPIId")
+	delete(f, "ModelServiceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponseParams struct {
+	// 是否成功
+	Result *bool `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponseParams `json:"Response"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -7427,6 +8514,70 @@ func (r *DeleteCloudNativeAPIGatewayMCPServerResponse) FromJsonString(s string) 
 }
 
 // Predefined struct for user
+type DeleteCloudNativeAPIGatewayMCPToolGroupRequestParams struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+}
+
+type DeleteCloudNativeAPIGatewayMCPToolGroupRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayMCPToolGroupRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayMCPToolGroupRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "GroupId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCloudNativeAPIGatewayMCPToolGroupRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudNativeAPIGatewayMCPToolGroupResponseParams struct {
+	// <p>删除结果</p>
+	Result *bool `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteCloudNativeAPIGatewayMCPToolGroupResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteCloudNativeAPIGatewayMCPToolGroupResponseParams `json:"Response"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayMCPToolGroupResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayMCPToolGroupResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteCloudNativeAPIGatewayMCPToolRequestParams struct {
 	// <p>网关实例ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -7570,6 +8721,81 @@ func (r *DeleteCloudNativeAPIGatewayMCPToolVersionResponse) ToJsonString() strin
 // because it has no param check, nor strict type check
 func (r *DeleteCloudNativeAPIGatewayMCPToolVersionResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudNativeAPIGatewayRequestParams struct {
+	// 云原生API网关实例ID。
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 是否删除实例关联的 CLS 日志主题。
+	DeleteClsTopic *bool `json:"DeleteClsTopic,omitnil,omitempty" name:"DeleteClsTopic"`
+}
+
+type DeleteCloudNativeAPIGatewayRequest struct {
+	*tchttp.BaseRequest
+	
+	// 云原生API网关实例ID。
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 是否删除实例关联的 CLS 日志主题。
+	DeleteClsTopic *bool `json:"DeleteClsTopic,omitnil,omitempty" name:"DeleteClsTopic"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "DeleteClsTopic")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCloudNativeAPIGatewayRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCloudNativeAPIGatewayResponseParams struct {
+	// 删除云原生API网关实例响应结果。
+	Result *DeleteCloudNativeAPIGatewayResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteCloudNativeAPIGatewayResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteCloudNativeAPIGatewayResponseParams `json:"Response"`
+}
+
+func (r *DeleteCloudNativeAPIGatewayResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCloudNativeAPIGatewayResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type DeleteCloudNativeAPIGatewayResult struct {
+	// <p>云原生网关ID。</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>云原生网关状态。</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>任务ID</p>
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 
 // Predefined struct for user
@@ -8938,6 +10164,233 @@ func (r *DescribeCloudNativeAPIGatewayAIServiceSourceListResponse) FromJsonStrin
 }
 
 // Predefined struct for user
+type DescribeCloudNativeAPIGatewayCertificateDetailsRequestParams struct {
+	// 网关ID
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 证书Id
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+type DescribeCloudNativeAPIGatewayCertificateDetailsRequest struct {
+	*tchttp.BaseRequest
+	
+	// 网关ID
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 证书Id
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayCertificateDetailsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayCertificateDetailsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Id")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayCertificateDetailsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayCertificateDetailsResponseParams struct {
+	// 证书详情
+	Result *KongCertificate `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayCertificateDetailsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayCertificateDetailsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayCertificateDetailsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayCertificateDetailsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayCertificatesRequestParams struct {
+	// <p>网关ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>列表数量</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>列表offset</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>过滤条件，多个过滤条件之间是与的关系，支持BindDomain ，Name</p>
+	Filters []*ListFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>
+	CertType *string `json:"CertType,omitnil,omitempty" name:"CertType"`
+
+	// <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul>
+	CertUsage *string `json:"CertUsage,omitnil,omitempty" name:"CertUsage"`
+}
+
+type DescribeCloudNativeAPIGatewayCertificatesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>列表数量</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>列表offset</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>过滤条件，多个过滤条件之间是与的关系，支持BindDomain ，Name</p>
+	Filters []*ListFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>
+	CertType *string `json:"CertType,omitnil,omitempty" name:"CertType"`
+
+	// <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul>
+	CertUsage *string `json:"CertUsage,omitnil,omitempty" name:"CertUsage"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayCertificatesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayCertificatesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	delete(f, "Filters")
+	delete(f, "CertType")
+	delete(f, "CertUsage")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayCertificatesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayCertificatesResponseParams struct {
+	// <p>无</p>
+	Result *KongCertificatesList `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayCertificatesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayCertificatesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayCertificatesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayCertificatesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayConsumerGroupListRequestParams struct {
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>整个合并列表的起始位置，从 0 开始。</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+type DescribeCloudNativeAPIGatewayConsumerGroupListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>整个合并列表的起始位置，从 0 开始。</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayConsumerGroupListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayConsumerGroupListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayConsumerGroupListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayConsumerGroupListResponseParams struct {
+	// <p>普通查询返回合并列表及总数，保持原字段结构。存量组保留 cg-*，部门用 UUID；部门 Status 映射为 Enable/Disable（soft_deleted 原样），BindCount 为直属成员数，缺失时间返回空字符串。SourceType 保持公共资源来源语义，实例内部门为 Private，SyncedVersion 为空。授权资源查询仍为原组列表。</p>
+	Result *CNAPIGwConsumerGroupList `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayConsumerGroupListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayConsumerGroupListResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayConsumerGroupListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayConsumerGroupListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeCloudNativeAPIGatewayConsumerGroupRequestParams struct {
 	// <p>网关实例id</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -8998,6 +10451,119 @@ func (r *DescribeCloudNativeAPIGatewayConsumerGroupResponse) ToJsonString() stri
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCloudNativeAPIGatewayConsumerGroupResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayConsumerListRequestParams struct {
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>页显示条数，最大20</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>起始位置</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>仅查询指定同步源产生的消费者。</p>
+	SyncSourceId *string `json:"SyncSourceId,omitnil,omitempty" name:"SyncSourceId"`
+
+	// <p>仅查询不属于外部同步源的消费者；不能与 SyncSourceId 同时设置。</p>
+	WithoutSyncSource *bool `json:"WithoutSyncSource,omitnil,omitempty" name:"WithoutSyncSource"`
+
+	// <p>消费者来源筛选：manual / sync（小写），与现有控制面校验一致。</p>
+	Origin *string `json:"Origin,omitnil,omitempty" name:"Origin"`
+
+	// <p>目录消费者状态筛选：active / disabled / soft_deleted（小写）。</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type DescribeCloudNativeAPIGatewayConsumerListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>页显示条数，最大20</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>起始位置</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>仅查询指定同步源产生的消费者。</p>
+	SyncSourceId *string `json:"SyncSourceId,omitnil,omitempty" name:"SyncSourceId"`
+
+	// <p>仅查询不属于外部同步源的消费者；不能与 SyncSourceId 同时设置。</p>
+	WithoutSyncSource *bool `json:"WithoutSyncSource,omitnil,omitempty" name:"WithoutSyncSource"`
+
+	// <p>消费者来源筛选：manual / sync（小写），与现有控制面校验一致。</p>
+	Origin *string `json:"Origin,omitnil,omitempty" name:"Origin"`
+
+	// <p>目录消费者状态筛选：active / disabled / soft_deleted（小写）。</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayConsumerListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayConsumerListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	delete(f, "ResourceId")
+	delete(f, "ResourceType")
+	delete(f, "SyncSourceId")
+	delete(f, "WithoutSyncSource")
+	delete(f, "Origin")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayConsumerListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayConsumerListResponseParams struct {
+	// <p>消费者列表</p>
+	Result *CNAPIGwConsumerList `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayConsumerListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayConsumerListResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayConsumerListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayConsumerListResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -9769,6 +11335,77 @@ func (r *DescribeCloudNativeAPIGatewayLLMModelServicesResponse) FromJsonString(s
 }
 
 // Predefined struct for user
+type DescribeCloudNativeAPIGatewayLLMParamRewritesV2RequestParams struct {
+	// <p>网关实例 ID。可通过 DescribeCloudNativeAPIGateways 接口获取。</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型。取值：</p><ul><li>ModelAPI：模型 API</li><li>ModelService：模型服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源 ID。模型 API 可通过 DescribeCloudNativeAPIGatewayLLMModelAPIs 接口获取，模型服务可通过 DescribeCloudNativeAPIGatewayLLMModelServices 接口获取。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+}
+
+type DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例 ID。可通过 DescribeCloudNativeAPIGateways 接口获取。</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型。取值：</p><ul><li>ModelAPI：模型 API</li><li>ModelService：模型服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源 ID。模型 API 可通过 DescribeCloudNativeAPIGatewayLLMModelAPIs 接口获取，模型服务可通过 DescribeCloudNativeAPIGatewayLLMModelServices 接口获取。</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ResourceType")
+	delete(f, "ResourceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayLLMParamRewritesV2ResponseParams struct {
+	// <p>查询结果。未配置或配置不可读时不返回该字段。资源上仍是旧结构时，本次响应会转换成有序规则，不会改写已保存的配置。</p>
+	Result *AIGWLLMParamRewriteConfigV2 `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayLLMParamRewritesV2ResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeCloudNativeAPIGatewayLLMTokenUsageListRequestParams struct {
 	// <p>网关实例Id</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -10387,6 +12024,155 @@ func (r *DescribeCloudNativeAPIGatewayMCPToolACLListResponse) FromJsonString(s s
 }
 
 // Predefined struct for user
+type DescribeCloudNativeAPIGatewayMCPToolGroupRequestParams struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+}
+
+type DescribeCloudNativeAPIGatewayMCPToolGroupRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayMCPToolGroupRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayMCPToolGroupRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "GroupId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayMCPToolGroupRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayMCPToolGroupResponseParams struct {
+	// <p>MCP Tool Group的详情</p>
+	Result *AIGWToolGroup `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayMCPToolGroupResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayMCPToolGroupResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayMCPToolGroupResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayMCPToolGroupResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequestParams struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>搜索的关键字</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>分页参数</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>分页参数</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+type DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>搜索的关键字</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>分页参数</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>分页参数</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "GroupId")
+	delete(f, "Keyword")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponseParams struct {
+	// <p>查询结果</p>
+	Result *AIGWToolGroupToolListResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeCloudNativeAPIGatewayMCPToolImportTaskRequestParams struct {
 	// <p>网关实例ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -10845,6 +12631,162 @@ func (r *DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse) FromJsonString(s
 }
 
 // Predefined struct for user
+type DescribeCloudNativeAPIGatewayRequestParams struct {
+	// 云原生API网关实例ID
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+}
+
+type DescribeCloudNativeAPIGatewayRequest struct {
+	*tchttp.BaseRequest
+	
+	// 云原生API网关实例ID
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudNativeAPIGatewayResponseParams struct {
+	// 获取云原生API网关基础信息响应结果。
+	Result *DescribeCloudNativeAPIGatewayResult `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudNativeAPIGatewayResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudNativeAPIGatewayResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudNativeAPIGatewayResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudNativeAPIGatewayResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type DescribeCloudNativeAPIGatewayResult struct {
+	// <p>云原生API网关ID。</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>云原生API网关状态。</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>云原生API网关名。</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>云原生API网关类型。</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>实例版本：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>
+	GatewayVersion *string `json:"GatewayVersion,omitnil,omitempty" name:"GatewayVersion"`
+
+	// <p>云原生API网关节点信息。</p>
+	NodeConfig *CloudNativeAPIGatewayNodeConfig `json:"NodeConfig,omitnil,omitempty" name:"NodeConfig"`
+
+	// <p>云原生API网关vpc配置。</p>
+	VpcConfig *CloudNativeAPIGatewayVpcConfig `json:"VpcConfig,omitnil,omitempty" name:"VpcConfig"`
+
+	// <p>云原生API网关描述。</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>云原生API网关创建时间。</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>实例的标签信息</p>
+	Tags []*InstanceTagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>是否开启 cls 日志</p>
+	EnableCls *bool `json:"EnableCls,omitnil,omitempty" name:"EnableCls"`
+
+	// <p>付费模式，0表示后付费，1预付费</p>
+	TradeType *int64 `json:"TradeType,omitnil,omitempty" name:"TradeType"`
+
+	// <p>实例版本，当前支持开发版、标准版、专业版【TRIAL、STANDARD、PROFESSIONAL】</p>
+	FeatureVersion *string `json:"FeatureVersion,omitnil,omitempty" name:"FeatureVersion"`
+
+	// <p>公网出流量带宽，[1,2048]Mbps</p>
+	InternetMaxBandwidthOut *uint64 `json:"InternetMaxBandwidthOut,omitnil,omitempty" name:"InternetMaxBandwidthOut"`
+
+	// <p>自动续费标记，0表示默认状态(用户未设置，即初始状态)；<br>1表示自动续费，2表示明确不自动续费(用户设置)，若业务无续费概念或无需自动续费，需要设置为0</p>
+	AutoRenewFlag *int64 `json:"AutoRenewFlag,omitnil,omitempty" name:"AutoRenewFlag"`
+
+	// <p>到期时间，预付费时使用</p>
+	CurDeadline *string `json:"CurDeadline,omitnil,omitempty" name:"CurDeadline"`
+
+	// <p>隔离时间，实例隔离时使用</p>
+	IsolateTime *string `json:"IsolateTime,omitnil,omitempty" name:"IsolateTime"`
+
+	// <p>是否开启客户端公网。</p>
+	EnableInternet *bool `json:"EnableInternet,omitnil,omitempty" name:"EnableInternet"`
+
+	// <p>实例实际的地域信息</p>
+	EngineRegion *string `json:"EngineRegion,omitnil,omitempty" name:"EngineRegion"`
+
+	// <p>Ingress class名称</p>
+	IngressClassName *string `json:"IngressClassName,omitnil,omitempty" name:"IngressClassName"`
+
+	// <p>公网计费方式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。</p>
+	InternetPayMode *string `json:"InternetPayMode,omitnil,omitempty" name:"InternetPayMode"`
+
+	// <p>云原生API网关小版本号</p>
+	GatewayMinorVersion *string `json:"GatewayMinorVersion,omitnil,omitempty" name:"GatewayMinorVersion"`
+
+	// <p>实例监听的端口信息</p>
+	InstancePort *InstancePort `json:"InstancePort,omitnil,omitempty" name:"InstancePort"`
+
+	// <p>公网CLB默认类型</p>
+	LoadBalancerType *string `json:"LoadBalancerType,omitnil,omitempty" name:"LoadBalancerType"`
+
+	// <p>公网IP地址列表</p>
+	PublicIpAddresses []*string `json:"PublicIpAddresses,omitnil,omitempty" name:"PublicIpAddresses"`
+
+	// <p>是否开启删除保护</p>
+	DeleteProtect *bool `json:"DeleteProtect,omitnil,omitempty" name:"DeleteProtect"`
+
+	// <p>表示可以升级的版本号</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AvailableVersions []*string `json:"AvailableVersions,omitnil,omitempty" name:"AvailableVersions"`
+
+	// <p>网关可以升级的版本号列表</p>
+	AvailableUpgradeVersions []*string `json:"AvailableUpgradeVersions,omitnil,omitempty" name:"AvailableUpgradeVersions"`
+
+	// <p>是否提示可升级</p>
+	AvailableUpgrade *bool `json:"AvailableUpgrade,omitnil,omitempty" name:"AvailableUpgrade"`
+
+	// <p>可回退的版本</p>
+	AvailableRollbackVersion *string `json:"AvailableRollbackVersion,omitnil,omitempty" name:"AvailableRollbackVersion"`
+
+	// <p>强制跳转HTTPS开关</p>
+	ForceHTTPSRedirect *bool `json:"ForceHTTPSRedirect,omitnil,omitempty" name:"ForceHTTPSRedirect"`
+
+	// <p>内网IP地址列表</p>
+	PrivateIpAddresses []*string `json:"PrivateIpAddresses,omitnil,omitempty" name:"PrivateIpAddresses"`
+}
+
+// Predefined struct for user
 type DescribeCloudNativeAPIGatewaySecretKeyListRequestParams struct {
 	// <p>实例 ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -11228,6 +13170,54 @@ type Filter struct {
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
+type InstancePort struct {
+	// 监听的 http 端口范围。
+	HttpPort *string `json:"HttpPort,omitnil,omitempty" name:"HttpPort"`
+
+	// 监听的 https 端口范围。
+	HttpsPort *string `json:"HttpsPort,omitnil,omitempty" name:"HttpsPort"`
+
+	// 监听的 tcp 端口范围。
+	TcpPort *string `json:"TcpPort,omitnil,omitempty" name:"TcpPort"`
+
+	// 监听的 udp 端口范围。
+	UdpPort *string `json:"UdpPort,omitnil,omitempty" name:"UdpPort"`
+}
+
+type InstanceTagInfo struct {
+	// 标签键
+	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
+
+	// 标签值
+	TagValue *string `json:"TagValue,omitnil,omitempty" name:"TagValue"`
+}
+
+type InternetConfig struct {
+	// 公网地址版本，可选："IPV4" | "IPV6" 。不填默认 IPV4 。
+	InternetAddressVersion *string `json:"InternetAddressVersion,omitnil,omitempty" name:"InternetAddressVersion"`
+
+	// 公网付费类型，当前仅可选："BANDWIDTH"。不填默认为 "BANDWIDTH"
+	InternetPayMode *string `json:"InternetPayMode,omitnil,omitempty" name:"InternetPayMode"`
+
+	// 公网带宽。
+	InternetMaxBandwidthOut *uint64 `json:"InternetMaxBandwidthOut,omitnil,omitempty" name:"InternetMaxBandwidthOut"`
+
+	// 负载均衡描述
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 负载均衡的规格类型，支持clb.c2.medium、clb.c3.small、clb.c3.medium、clb.c4.small、clb.c4.medium、clb.c4.large、clb.c4.xlarge，不传为共享型。
+	SlaType *string `json:"SlaType,omitnil,omitempty" name:"SlaType"`
+
+	// 负载均衡是否多可用区
+	MultiZoneFlag *bool `json:"MultiZoneFlag,omitnil,omitempty" name:"MultiZoneFlag"`
+
+	// 主可用区
+	MasterZoneId *string `json:"MasterZoneId,omitnil,omitempty" name:"MasterZoneId"`
+
+	// 备可用区
+	SlaveZoneId *string `json:"SlaveZoneId,omitnil,omitempty" name:"SlaveZoneId"`
+}
+
 type KVMapping struct {
 	// 键值映射的键
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
@@ -11242,6 +13232,70 @@ type KeyValue struct {
 
 	// 条件的Value
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type KongCertificate struct {
+	// 证书预览信息
+	Cert *KongCertificatesPreview `json:"Cert,omitnil,omitempty" name:"Cert"`
+}
+
+type KongCertificatesList struct {
+	// <p>证书列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CertificatesList []*KongCertificatesPreview `json:"CertificatesList,omitnil,omitempty" name:"CertificatesList"`
+
+	// <p>证书列表总数</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// <p>分页</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	//
+	// Deprecated: Pages is deprecated.
+	Pages *int64 `json:"Pages,omitnil,omitempty" name:"Pages"`
+}
+
+type KongCertificatesPreview struct {
+	// <p>绑定的域名</p>
+	BindDomains []*string `json:"BindDomains,omitnil,omitempty" name:"BindDomains"`
+
+	// <p>ssl平台证书Id</p>
+	CertId *string `json:"CertId,omitnil,omitempty" name:"CertId"`
+
+	// <p>证书来源：native(kong自定义证书)<br>                    ssl(ssl平台证书)</p>
+	CertSource *string `json:"CertSource,omitnil,omitempty" name:"CertSource"`
+
+	// <p>证书上传时间</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>证书pem格式</p>
+	Crt *string `json:"Crt,omitnil,omitempty" name:"Crt"`
+
+	// <p>证书过期时间</p>
+	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
+
+	// <p>证书预览ID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>证书签发时间</p>
+	IssueTime *string `json:"IssueTime,omitnil,omitempty" name:"IssueTime"`
+
+	// <p>证书私钥</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>证书名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>证书状态：expired(已过期)<br>                   active(生效中)</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>
+	CertType *string `json:"CertType,omitnil,omitempty" name:"CertType"`
+
+	// <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul><p>默认值：SERVER</p>
+	CertUsage *string `json:"CertUsage,omitnil,omitempty" name:"CertUsage"`
+
+	// <p>证书被引用的次数</p>
+	ReferCount *uint64 `json:"ReferCount,omitnil,omitempty" name:"ReferCount"`
 }
 
 type KongRoutePreview struct {
@@ -12079,6 +14133,117 @@ func (r *ModifyCloudNativeAPIGatewayAIServiceSourceResponse) FromJsonString(s st
 }
 
 // Predefined struct for user
+type ModifyCloudNativeAPIGatewayCertificateRequestParams struct {
+	// 网关实例ID，格式如 gateway-xxxxxxxx。可通过DescribeCloudNativeAPIGateways接口获取。
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 证书ID，用于唯一标识一个证书。可通过DescribeCloudNativeAPIGatewayCertificates接口获取。
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// SSL平台证书ID，当CertSource为ssl时必填。可在SSL证书管理控制台获取证书ID。
+	CertId *string `json:"CertId,omitnil,omitempty" name:"CertId"`
+
+	// 证书来源类型：
+	// - ssl：SSL平台证书（默认值），需同时提供CertId
+	// - native：自定义证书，需同时提供Key和Crt
+	CertSource *string `json:"CertSource,omitnil,omitempty" name:"CertSource"`
+
+	// 证书PEM格式的公钥内容，当CertSource为native时必填。需包含完整的证书链（含BEGIN CERTIFICATE和END CERTIFICATE标记）。
+	Crt *string `json:"Crt,omitnil,omitempty" name:"Crt"`
+
+	// 证书私钥内容，当CertSource为native时必填。需包含完整的私钥内容（含BEGIN PRIVATE KEY/END PRIVATE KEY或BEGIN RSA PRIVATE KEY/END RSA PRIVATE KEY标记）。
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 绑定的域名列表（已废弃）。如需修改证书的绑定域名，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+	//
+	// Deprecated: BindDomains is deprecated.
+	BindDomains []*string `json:"BindDomains,omitnil,omitempty" name:"BindDomains"`
+
+	// 证书名称（已废弃）。如需修改证书名称，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+	//
+	// Deprecated: Name is deprecated.
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type ModifyCloudNativeAPIGatewayCertificateRequest struct {
+	*tchttp.BaseRequest
+	
+	// 网关实例ID，格式如 gateway-xxxxxxxx。可通过DescribeCloudNativeAPIGateways接口获取。
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 证书ID，用于唯一标识一个证书。可通过DescribeCloudNativeAPIGatewayCertificates接口获取。
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// SSL平台证书ID，当CertSource为ssl时必填。可在SSL证书管理控制台获取证书ID。
+	CertId *string `json:"CertId,omitnil,omitempty" name:"CertId"`
+
+	// 证书来源类型：
+	// - ssl：SSL平台证书（默认值），需同时提供CertId
+	// - native：自定义证书，需同时提供Key和Crt
+	CertSource *string `json:"CertSource,omitnil,omitempty" name:"CertSource"`
+
+	// 证书PEM格式的公钥内容，当CertSource为native时必填。需包含完整的证书链（含BEGIN CERTIFICATE和END CERTIFICATE标记）。
+	Crt *string `json:"Crt,omitnil,omitempty" name:"Crt"`
+
+	// 证书私钥内容，当CertSource为native时必填。需包含完整的私钥内容（含BEGIN PRIVATE KEY/END PRIVATE KEY或BEGIN RSA PRIVATE KEY/END RSA PRIVATE KEY标记）。
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// 绑定的域名列表（已废弃）。如需修改证书的绑定域名，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+	BindDomains []*string `json:"BindDomains,omitnil,omitempty" name:"BindDomains"`
+
+	// 证书名称（已废弃）。如需修改证书名称，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayCertificateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayCertificateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "Id")
+	delete(f, "CertId")
+	delete(f, "CertSource")
+	delete(f, "Crt")
+	delete(f, "Key")
+	delete(f, "BindDomains")
+	delete(f, "Name")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCloudNativeAPIGatewayCertificateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCloudNativeAPIGatewayCertificateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyCloudNativeAPIGatewayCertificateResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyCloudNativeAPIGatewayCertificateResponseParams `json:"Response"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayCertificateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayCertificateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyCloudNativeAPIGatewayConsumerGroupRequestParams struct {
 	// 网关实例id
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -12889,6 +15054,81 @@ func (r *ModifyCloudNativeAPIGatewayLLMModelServiceResponse) FromJsonString(s st
 }
 
 // Predefined struct for user
+type ModifyCloudNativeAPIGatewayLLMParamRewritesV2RequestParams struct {
+	// <p>网关Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源Id</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>参数改写配置</p>
+	Config *AIGWLLMParamRewriteConfigV2 `json:"Config,omitnil,omitempty" name:"Config"`
+}
+
+type ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关Id</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>资源Id</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>参数改写配置</p>
+	Config *AIGWLLMParamRewriteConfigV2 `json:"Config,omitnil,omitempty" name:"Config"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "ResourceType")
+	delete(f, "ResourceId")
+	delete(f, "Config")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCloudNativeAPIGatewayLLMParamRewritesV2ResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response struct {
+	*tchttp.BaseResponse
+	Response *ModifyCloudNativeAPIGatewayLLMParamRewritesV2ResponseParams `json:"Response"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyCloudNativeAPIGatewayMCPRouteRequestParams struct {
 	// <p>网关ID</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -13568,6 +15808,98 @@ func (r *ModifyCloudNativeAPIGatewayMCPToolACLResponse) FromJsonString(s string)
 }
 
 // Predefined struct for user
+type ModifyCloudNativeAPIGatewayMCPToolGroupRequestParams struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>MCP Tool分组的命名冲突处理策略</p>
+	ConflictStrategy *string `json:"ConflictStrategy,omitnil,omitempty" name:"ConflictStrategy"`
+
+	// <p>MCP Tool分组的描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>MCP Tool分组的展示名称</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>MCP Tool分组内的工具数量上限</p>
+	ToolCountLimit *uint64 `json:"ToolCountLimit,omitnil,omitempty" name:"ToolCountLimit"`
+}
+
+type ModifyCloudNativeAPIGatewayMCPToolGroupRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>MCP Tool分组的命名冲突处理策略</p>
+	ConflictStrategy *string `json:"ConflictStrategy,omitnil,omitempty" name:"ConflictStrategy"`
+
+	// <p>MCP Tool分组的描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>MCP Tool分组的展示名称</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>MCP Tool分组内的工具数量上限</p>
+	ToolCountLimit *uint64 `json:"ToolCountLimit,omitnil,omitempty" name:"ToolCountLimit"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayMCPToolGroupRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayMCPToolGroupRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "GroupId")
+	delete(f, "ConflictStrategy")
+	delete(f, "Description")
+	delete(f, "DisplayName")
+	delete(f, "ToolCountLimit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCloudNativeAPIGatewayMCPToolGroupRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCloudNativeAPIGatewayMCPToolGroupResponseParams struct {
+	// <p>修改结果</p>
+	Result *bool `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyCloudNativeAPIGatewayMCPToolGroupResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyCloudNativeAPIGatewayMCPToolGroupResponseParams `json:"Response"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayMCPToolGroupResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayMCPToolGroupResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyCloudNativeAPIGatewayMCPToolRequestParams struct {
 	// <p>网关实例 id</p>
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -13770,6 +16102,95 @@ func (r *ModifyCloudNativeAPIGatewayMCPToolStatusResponse) FromJsonString(s stri
 }
 
 // Predefined struct for user
+type ModifyCloudNativeAPIGatewayRequestParams struct {
+	// 云原生API网关实例ID。
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 是否开启实例删除保护,默认false
+	DeleteProtect *bool `json:"DeleteProtect,omitnil,omitempty" name:"DeleteProtect"`
+
+	// 云原生API网关描述信息, 最多支持120个字符。
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 是否开启 CLS 日志。暂时取值只能是 true，即只能从关闭状态变成开启状态。
+	EnableCls *bool `json:"EnableCls,omitnil,omitempty" name:"EnableCls"`
+
+	// 公网计费模式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。
+	InternetPayMode *string `json:"InternetPayMode,omitnil,omitempty" name:"InternetPayMode"`
+
+	// 云原生API网关名字, 最多支持60个字符。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type ModifyCloudNativeAPIGatewayRequest struct {
+	*tchttp.BaseRequest
+	
+	// 云原生API网关实例ID。
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 是否开启实例删除保护,默认false
+	DeleteProtect *bool `json:"DeleteProtect,omitnil,omitempty" name:"DeleteProtect"`
+
+	// 云原生API网关描述信息, 最多支持120个字符。
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// 是否开启 CLS 日志。暂时取值只能是 true，即只能从关闭状态变成开启状态。
+	EnableCls *bool `json:"EnableCls,omitnil,omitempty" name:"EnableCls"`
+
+	// 公网计费模式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。
+	InternetPayMode *string `json:"InternetPayMode,omitnil,omitempty" name:"InternetPayMode"`
+
+	// 云原生API网关名字, 最多支持60个字符。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "DeleteProtect")
+	delete(f, "Description")
+	delete(f, "EnableCls")
+	delete(f, "InternetPayMode")
+	delete(f, "Name")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCloudNativeAPIGatewayRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCloudNativeAPIGatewayResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyCloudNativeAPIGatewayResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyCloudNativeAPIGatewayResponseParams `json:"Response"`
+}
+
+func (r *ModifyCloudNativeAPIGatewayResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCloudNativeAPIGatewayResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyCloudNativeAPIGatewaySecretKeyRequestParams struct {
 	// 实例 ID
 	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
@@ -13841,6 +16262,235 @@ func (r *ModifyCloudNativeAPIGatewaySecretKeyResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyCloudNativeAPIGatewaySecretKeyResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RemoveAIGWAuthResourceFromConsumerRequestParams struct {
+	// <p>消费者ID</p>
+	ConsumerId *string `json:"ConsumerId,omitnil,omitempty" name:"ConsumerId"`
+
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源ID列表</p>
+	ResourceIds []*string `json:"ResourceIds,omitnil,omitempty" name:"ResourceIds"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+}
+
+type RemoveAIGWAuthResourceFromConsumerRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>消费者ID</p>
+	ConsumerId *string `json:"ConsumerId,omitnil,omitempty" name:"ConsumerId"`
+
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源ID列表</p>
+	ResourceIds []*string `json:"ResourceIds,omitnil,omitempty" name:"ResourceIds"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+}
+
+func (r *RemoveAIGWAuthResourceFromConsumerRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RemoveAIGWAuthResourceFromConsumerRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ConsumerId")
+	delete(f, "GatewayId")
+	delete(f, "ResourceIds")
+	delete(f, "ResourceType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RemoveAIGWAuthResourceFromConsumerRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RemoveAIGWAuthResourceFromConsumerResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type RemoveAIGWAuthResourceFromConsumerResponse struct {
+	*tchttp.BaseResponse
+	Response *RemoveAIGWAuthResourceFromConsumerResponseParams `json:"Response"`
+}
+
+func (r *RemoveAIGWAuthResourceFromConsumerResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RemoveAIGWAuthResourceFromConsumerResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RemoveAIGWConsumerAuthFromResourceRequestParams struct {
+	// <p>消费者ID列表</p>
+	ConsumerIds []*string `json:"ConsumerIds,omitnil,omitempty" name:"ConsumerIds"`
+
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+}
+
+type RemoveAIGWConsumerAuthFromResourceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>消费者ID列表</p>
+	ConsumerIds []*string `json:"ConsumerIds,omitnil,omitempty" name:"ConsumerIds"`
+
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>资源ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+}
+
+func (r *RemoveAIGWConsumerAuthFromResourceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RemoveAIGWConsumerAuthFromResourceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ConsumerIds")
+	delete(f, "GatewayId")
+	delete(f, "ResourceId")
+	delete(f, "ResourceType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RemoveAIGWConsumerAuthFromResourceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RemoveAIGWConsumerAuthFromResourceResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type RemoveAIGWConsumerAuthFromResourceResponse struct {
+	*tchttp.BaseResponse
+	Response *RemoveAIGWConsumerAuthFromResourceResponseParams `json:"Response"`
+}
+
+func (r *RemoveAIGWConsumerAuthFromResourceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RemoveAIGWConsumerAuthFromResourceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequestParams struct {
+	// 分组id
+	ConsumerGroupId *string `json:"ConsumerGroupId,omitnil,omitempty" name:"ConsumerGroupId"`
+
+	// 网关实例id
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 资源ID列表
+	ResourceIds []*string `json:"ResourceIds,omitnil,omitempty" name:"ResourceIds"`
+
+	// 资源类型
+	// 
+	// - ModelAPI: 模型API
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+}
+
+type RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest struct {
+	*tchttp.BaseRequest
+	
+	// 分组id
+	ConsumerGroupId *string `json:"ConsumerGroupId,omitnil,omitempty" name:"ConsumerGroupId"`
+
+	// 网关实例id
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// 资源ID列表
+	ResourceIds []*string `json:"ResourceIds,omitnil,omitempty" name:"ResourceIds"`
+
+	// 资源类型
+	// 
+	// - ModelAPI: 模型API
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+}
+
+func (r *RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ConsumerGroupId")
+	delete(f, "GatewayId")
+	delete(f, "ResourceIds")
+	delete(f, "ResourceType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse struct {
+	*tchttp.BaseResponse
+	Response *RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponseParams `json:"Response"`
+}
+
+func (r *RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -13984,6 +16634,77 @@ func (r *RemoveCloudNativeAPIGatewayConsumerInGroupResponse) ToJsonString() stri
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *RemoveCloudNativeAPIGatewayConsumerInGroupResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequestParams struct {
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组的ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>待移除的Tools的ID</p>
+	ToolIdList []*string `json:"ToolIdList,omitnil,omitempty" name:"ToolIdList"`
+}
+
+type RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>网关实例ID</p>
+	GatewayId *string `json:"GatewayId,omitnil,omitempty" name:"GatewayId"`
+
+	// <p>MCP Tool分组的ID</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>待移除的Tools的ID</p>
+	ToolIdList []*string `json:"ToolIdList,omitnil,omitempty" name:"ToolIdList"`
+}
+
+func (r *RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "GatewayId")
+	delete(f, "GroupId")
+	delete(f, "ToolIdList")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponseParams struct {
+	// <p>Tool移除结果</p>
+	Result *bool `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse struct {
+	*tchttp.BaseResponse
+	Response *RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponseParams `json:"Response"`
+}
+
+func (r *RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

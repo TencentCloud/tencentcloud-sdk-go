@@ -368,6 +368,9 @@ const (
 	// 该客户池子暂无空闲，需要稍后重试
 	RESOURCEINSUFFICIENT_ENVPOOLEMPTY = "ResourceInsufficient.EnvPoolEmpty"
 
+	// 所选私有网络（VPC）下 HAVIP 配额不足，请释放未使用的 HAVIP 或提交工单联系网络团队提升配额。
+	RESOURCEINSUFFICIENT_HAVIPQUOTA = "ResourceInsufficient.HAVIPQuota"
+
 	// 资源不存在。
 	RESOURCENOTFOUND = "ResourceNotFound"
 

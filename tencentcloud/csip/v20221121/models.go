@@ -17054,15 +17054,21 @@ func (r *DeleteClusterResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteCosAkAssetRequestParams struct {
-	// 要删除的cos ak集合
+	// <p>要删除的cos ak集合</p>
 	CosAkSet []*CosAkSet `json:"CosAkSet,omitnil,omitempty" name:"CosAkSet"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type DeleteCosAkAssetRequest struct {
 	*tchttp.BaseRequest
 	
-	// 要删除的cos ak集合
+	// <p>要删除的cos ak集合</p>
 	CosAkSet []*CosAkSet `json:"CosAkSet,omitnil,omitempty" name:"CosAkSet"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 func (r *DeleteCosAkAssetRequest) ToJsonString() string {
@@ -17078,6 +17084,7 @@ func (r *DeleteCosAkAssetRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "CosAkSet")
+	delete(f, "MemberId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCosAkAssetRequest has unknown keys!", "")
 	}
@@ -17108,20 +17115,26 @@ func (r *DeleteCosAkAssetResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteCosPolicyRequestParams struct {
-	// 要删除的策略集合
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>要删除的策略集合</p>
 	PolicyIdSet []*int64 `json:"PolicyIdSet,omitnil,omitempty" name:"PolicyIdSet"`
 
-	// 是否删除所有
+	// <p>是否删除所有</p>
 	IsDeleteAll *int64 `json:"IsDeleteAll,omitnil,omitempty" name:"IsDeleteAll"`
 }
 
 type DeleteCosPolicyRequest struct {
 	*tchttp.BaseRequest
 	
-	// 要删除的策略集合
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>要删除的策略集合</p>
 	PolicyIdSet []*int64 `json:"PolicyIdSet,omitnil,omitempty" name:"PolicyIdSet"`
 
-	// 是否删除所有
+	// <p>是否删除所有</p>
 	IsDeleteAll *int64 `json:"IsDeleteAll,omitnil,omitempty" name:"IsDeleteAll"`
 }
 
@@ -17137,6 +17150,7 @@ func (r *DeleteCosPolicyRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
+	delete(f, "MemberId")
 	delete(f, "PolicyIdSet")
 	delete(f, "IsDeleteAll")
 	if len(f) > 0 {
@@ -32454,14 +32468,20 @@ func (r *DescribeCosAccessPermissionsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCosActionListRequestParams struct {
-	// 过滤器
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
 }
 
 type DescribeCosActionListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 过滤器
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤器</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
 }
 
@@ -32477,6 +32497,7 @@ func (r *DescribeCosActionListRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
+	delete(f, "MemberId")
 	delete(f, "Filter")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCosActionListRequest has unknown keys!", "")
@@ -32486,7 +32507,7 @@ func (r *DescribeCosActionListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCosActionListResponseParams struct {
-	// 列表
+	// <p>列表</p>
 	Data []*CosActionInfo `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -32907,12 +32928,15 @@ func (r *DescribeCosAssetSyncTaskResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCosAuditAppIdListRequestParams struct {
-
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type DescribeCosAuditAppIdListRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 func (r *DescribeCosAuditAppIdListRequest) ToJsonString() string {
@@ -32927,7 +32951,7 @@ func (r *DescribeCosAuditAppIdListRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "MemberId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCosAuditAppIdListRequest has unknown keys!", "")
 	}
@@ -32936,7 +32960,7 @@ func (r *DescribeCosAuditAppIdListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCosAuditAppIdListResponseParams struct {
-	// 已购买appid集合
+	// <p>已购买appid集合</p>
 	Data []*int64 `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -32964,6 +32988,9 @@ type DescribeCosAuditDictionaryListRequestParams struct {
 	// <p>字典类型（RootCategory：一级分类，IdentifyRule:敏感识别数据项）</p>
 	DictType *string `json:"DictType,omitnil,omitempty" name:"DictType"`
 
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
 	// <p>筛选条件</p>
 	Filters []*WhereFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
@@ -32973,6 +33000,9 @@ type DescribeCosAuditDictionaryListRequest struct {
 	
 	// <p>字典类型（RootCategory：一级分类，IdentifyRule:敏感识别数据项）</p>
 	DictType *string `json:"DictType,omitnil,omitempty" name:"DictType"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
 	// <p>筛选条件</p>
 	Filters []*WhereFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
@@ -32991,6 +33021,7 @@ func (r *DescribeCosAuditDictionaryListRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "DictType")
+	delete(f, "MemberId")
 	delete(f, "Filters")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCosAuditDictionaryListRequest has unknown keys!", "")
@@ -33025,12 +33056,15 @@ func (r *DescribeCosAuditDictionaryListResponse) FromJsonString(s string) error 
 
 // Predefined struct for user
 type DescribeCosAuditPayInfoRequestParams struct {
-
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type DescribeCosAuditPayInfoRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 func (r *DescribeCosAuditPayInfoRequest) ToJsonString() string {
@@ -33045,7 +33079,7 @@ func (r *DescribeCosAuditPayInfoRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "MemberId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCosAuditPayInfoRequest has unknown keys!", "")
 	}
@@ -33054,7 +33088,7 @@ func (r *DescribeCosAuditPayInfoRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCosAuditPayInfoResponseParams struct {
-	// cos审计支付信息
+	// <p>cos审计支付信息</p>
 	CosAuditPayInfo *CosAuditPayInfo `json:"CosAuditPayInfo,omitnil,omitempty" name:"CosAuditPayInfo"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -44800,14 +44834,20 @@ func (r *DescribeIpInvokeRecordDetailResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeIpInvokeRecordRequestParams struct {
-	// 过滤条件
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤条件</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
 }
 
 type DescribeIpInvokeRecordRequest struct {
 	*tchttp.BaseRequest
 	
-	// 过滤条件
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>过滤条件</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
 }
 
@@ -44823,6 +44863,7 @@ func (r *DescribeIpInvokeRecordRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
+	delete(f, "MemberId")
 	delete(f, "Filter")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeIpInvokeRecordRequest has unknown keys!", "")
@@ -66525,27 +66566,33 @@ func (r *ModifyAgentSecurityConfigResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyAlarmRiskStatusRequestParams struct {
-	// 告警或者风险id
+	// <p>告警或者风险id</p>
 	AlarmRiskIdSet []*CosAlarmRiskIdInfo `json:"AlarmRiskIdSet,omitnil,omitempty" name:"AlarmRiskIdSet"`
 
-	// 风险或告警状态  1 告警 2风险
+	// <p>风险或告警状态  1 告警 2风险</p>
 	AlarmRiskType *int64 `json:"AlarmRiskType,omitnil,omitempty" name:"AlarmRiskType"`
 
-	// 处置状态
+	// <p>处置状态</p>
 	HandleStatus *int64 `json:"HandleStatus,omitnil,omitempty" name:"HandleStatus"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type ModifyAlarmRiskStatusRequest struct {
 	*tchttp.BaseRequest
 	
-	// 告警或者风险id
+	// <p>告警或者风险id</p>
 	AlarmRiskIdSet []*CosAlarmRiskIdInfo `json:"AlarmRiskIdSet,omitnil,omitempty" name:"AlarmRiskIdSet"`
 
-	// 风险或告警状态  1 告警 2风险
+	// <p>风险或告警状态  1 告警 2风险</p>
 	AlarmRiskType *int64 `json:"AlarmRiskType,omitnil,omitempty" name:"AlarmRiskType"`
 
-	// 处置状态
+	// <p>处置状态</p>
 	HandleStatus *int64 `json:"HandleStatus,omitnil,omitempty" name:"HandleStatus"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 func (r *ModifyAlarmRiskStatusRequest) ToJsonString() string {
@@ -66563,6 +66610,7 @@ func (r *ModifyAlarmRiskStatusRequest) FromJsonString(s string) error {
 	delete(f, "AlarmRiskIdSet")
 	delete(f, "AlarmRiskType")
 	delete(f, "HandleStatus")
+	delete(f, "MemberId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAlarmRiskStatusRequest has unknown keys!", "")
 	}
@@ -68279,21 +68327,27 @@ func (r *ModifyClusterDefendStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyCosAuditBucketMonitorStatusRequestParams struct {
-	// 存储桶集合
+	// <p>存储桶集合</p>
 	BucketNameSet []*string `json:"BucketNameSet,omitnil,omitempty" name:"BucketNameSet"`
 
-	// 0 关闭 1 开启
+	// <p>0 关闭 1 开启</p>
 	MonitorStatus *uint64 `json:"MonitorStatus,omitnil,omitempty" name:"MonitorStatus"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type ModifyCosAuditBucketMonitorStatusRequest struct {
 	*tchttp.BaseRequest
 	
-	// 存储桶集合
+	// <p>存储桶集合</p>
 	BucketNameSet []*string `json:"BucketNameSet,omitnil,omitempty" name:"BucketNameSet"`
 
-	// 0 关闭 1 开启
+	// <p>0 关闭 1 开启</p>
 	MonitorStatus *uint64 `json:"MonitorStatus,omitnil,omitempty" name:"MonitorStatus"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 func (r *ModifyCosAuditBucketMonitorStatusRequest) ToJsonString() string {
@@ -68310,6 +68364,7 @@ func (r *ModifyCosAuditBucketMonitorStatusRequest) FromJsonString(s string) erro
 	}
 	delete(f, "BucketNameSet")
 	delete(f, "MonitorStatus")
+	delete(f, "MemberId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCosAuditBucketMonitorStatusRequest has unknown keys!", "")
 	}
@@ -68340,26 +68395,32 @@ func (r *ModifyCosAuditBucketMonitorStatusResponse) FromJsonString(s string) err
 
 // Predefined struct for user
 type ModifyCosAuditMonitorAccountRequestParams struct {
-	// 资源id
+	// <p>资源id</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// 需要监测的appid信息
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>需要监测的appid信息</p>
 	MonitorAppIdSet []*uint64 `json:"MonitorAppIdSet,omitnil,omitempty" name:"MonitorAppIdSet"`
 
-	// 选择存储桶映射关系
+	// <p>选择存储桶映射关系</p>
 	BindBucket []*CosBucketId `json:"BindBucket,omitnil,omitempty" name:"BindBucket"`
 }
 
 type ModifyCosAuditMonitorAccountRequest struct {
 	*tchttp.BaseRequest
 	
-	// 资源id
+	// <p>资源id</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// 需要监测的appid信息
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>需要监测的appid信息</p>
 	MonitorAppIdSet []*uint64 `json:"MonitorAppIdSet,omitnil,omitempty" name:"MonitorAppIdSet"`
 
-	// 选择存储桶映射关系
+	// <p>选择存储桶映射关系</p>
 	BindBucket []*CosBucketId `json:"BindBucket,omitnil,omitempty" name:"BindBucket"`
 }
 
@@ -68376,6 +68437,7 @@ func (r *ModifyCosAuditMonitorAccountRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "ResourceId")
+	delete(f, "MemberId")
 	delete(f, "MonitorAppIdSet")
 	delete(f, "BindBucket")
 	if len(f) > 0 {
@@ -68416,6 +68478,9 @@ type ModifyCosAuditObjectIdentifyStatusRequestParams struct {
 
 	// <p>图片识别状态</p>
 	ImageIdentifyStatus *int64 `json:"ImageIdentifyStatus,omitnil,omitempty" name:"ImageIdentifyStatus"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type ModifyCosAuditObjectIdentifyStatusRequest struct {
@@ -68429,6 +68494,9 @@ type ModifyCosAuditObjectIdentifyStatusRequest struct {
 
 	// <p>图片识别状态</p>
 	ImageIdentifyStatus *int64 `json:"ImageIdentifyStatus,omitnil,omitempty" name:"ImageIdentifyStatus"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 func (r *ModifyCosAuditObjectIdentifyStatusRequest) ToJsonString() string {
@@ -68446,6 +68514,7 @@ func (r *ModifyCosAuditObjectIdentifyStatusRequest) FromJsonString(s string) err
 	delete(f, "ResourceId")
 	delete(f, "TextIdentifyStatus")
 	delete(f, "ImageIdentifyStatus")
+	delete(f, "MemberId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCosAuditObjectIdentifyStatusRequest has unknown keys!", "")
 	}
@@ -68476,6 +68545,9 @@ func (r *ModifyCosAuditObjectIdentifyStatusResponse) FromJsonString(s string) er
 
 // Predefined struct for user
 type ModifyCosAuditObjectSampleRateRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
 	// <p>存储桶资产id集合</p>
 	BucketIdSet []*uint64 `json:"BucketIdSet,omitnil,omitempty" name:"BucketIdSet"`
 
@@ -68492,6 +68564,9 @@ type ModifyCosAuditObjectSampleRateRequestParams struct {
 type ModifyCosAuditObjectSampleRateRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
 	// <p>存储桶资产id集合</p>
 	BucketIdSet []*uint64 `json:"BucketIdSet,omitnil,omitempty" name:"BucketIdSet"`
 
@@ -68517,6 +68592,7 @@ func (r *ModifyCosAuditObjectSampleRateRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
+	delete(f, "MemberId")
 	delete(f, "BucketIdSet")
 	delete(f, "SampleRateSet")
 	delete(f, "TargetAppId")
@@ -68560,21 +68636,27 @@ func (r *ModifyCosAuditObjectSampleRateResponse) FromJsonString(s string) error 
 
 // Predefined struct for user
 type ModifyCosMarkInfoRequestParams struct {
-	// 需要修改的存储桶列表
+	// <p>需要修改的存储桶列表</p>
 	BucketNameSet []*CosBucketInfo `json:"BucketNameSet,omitnil,omitempty" name:"BucketNameSet"`
 
-	// 备注信息
+	// <p>备注信息</p>
 	MarkInfo *string `json:"MarkInfo,omitnil,omitempty" name:"MarkInfo"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type ModifyCosMarkInfoRequest struct {
 	*tchttp.BaseRequest
 	
-	// 需要修改的存储桶列表
+	// <p>需要修改的存储桶列表</p>
 	BucketNameSet []*CosBucketInfo `json:"BucketNameSet,omitnil,omitempty" name:"BucketNameSet"`
 
-	// 备注信息
+	// <p>备注信息</p>
 	MarkInfo *string `json:"MarkInfo,omitnil,omitempty" name:"MarkInfo"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 func (r *ModifyCosMarkInfoRequest) ToJsonString() string {
@@ -68591,6 +68673,7 @@ func (r *ModifyCosMarkInfoRequest) FromJsonString(s string) error {
 	}
 	delete(f, "BucketNameSet")
 	delete(f, "MarkInfo")
+	delete(f, "MemberId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCosMarkInfoRequest has unknown keys!", "")
 	}
@@ -75375,21 +75458,27 @@ func (r *ModifyPayConfigResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyPolicyStatusRequestParams struct {
-	// 策略id集合
+	// <p>策略id集合</p>
 	PolicyIdSet []*int64 `json:"PolicyIdSet,omitnil,omitempty" name:"PolicyIdSet"`
 
-	// 状态值
+	// <p>状态值</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type ModifyPolicyStatusRequest struct {
 	*tchttp.BaseRequest
 	
-	// 策略id集合
+	// <p>策略id集合</p>
 	PolicyIdSet []*int64 `json:"PolicyIdSet,omitnil,omitempty" name:"PolicyIdSet"`
 
-	// 状态值
+	// <p>状态值</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 func (r *ModifyPolicyStatusRequest) ToJsonString() string {
@@ -75406,6 +75495,7 @@ func (r *ModifyPolicyStatusRequest) FromJsonString(s string) error {
 	}
 	delete(f, "PolicyIdSet")
 	delete(f, "Status")
+	delete(f, "MemberId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyPolicyStatusRequest has unknown keys!", "")
 	}

@@ -7357,7 +7357,7 @@ type LoginEvent struct {
 }
 
 type LoginSetting struct {
-	// <p>登录会话超时，10分钟，20分钟，30分钟，默认20分钟</p>
+	// <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p><p>该字段准备废弃，推荐使用Timeout</p>
 	TimeOut *uint64 `json:"TimeOut,omitnil,omitempty" name:"TimeOut"`
 
 	// <p>连续密码错误次数，超过锁定账号，3-5</p>
@@ -7374,6 +7374,9 @@ type LoginSetting struct {
 
 	// <p>主机指纹校验开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
 	EnableDeviceFingerprintVerify *uint64 `json:"EnableDeviceFingerprintVerify,omitnil,omitempty" name:"EnableDeviceFingerprintVerify"`
+
+	// <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p>
+	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
 }
 
 // Predefined struct for user

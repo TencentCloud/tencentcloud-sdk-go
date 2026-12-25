@@ -2205,20 +2205,20 @@ func (r *PublishEventResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type PutEventsRequestParams struct {
-	// 事件列表
+	// <p>事件列表</p>
 	EventList []*Event `json:"EventList,omitnil,omitempty" name:"EventList"`
 
-	// 事件集ID
+	// <p>事件集ID</p>
 	EventBusId *string `json:"EventBusId,omitnil,omitempty" name:"EventBusId"`
 }
 
 type PutEventsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 事件列表
+	// <p>事件列表</p>
 	EventList []*Event `json:"EventList,omitnil,omitempty" name:"EventList"`
 
-	// 事件集ID
+	// <p>事件集ID</p>
 	EventBusId *string `json:"EventBusId,omitnil,omitempty" name:"EventBusId"`
 }
 
@@ -2242,8 +2242,17 @@ func (r *PutEventsRequest) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type PutEventsRespEventList struct {
+	// eventId
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
 // Predefined struct for user
 type PutEventsResponseParams struct {
+	// <p>eventList</p>
+	EventList []*PutEventsRespEventList `json:"EventList,omitnil,omitempty" name:"EventList"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }

@@ -271,6 +271,106 @@ func (c *Client) DeleteEtcdInstanceWithContext(ctx context.Context, request *Del
     return
 }
 
+func NewDeleteEtcdSnapshotRequest() (request *DeleteEtcdSnapshotRequest) {
+    request = &DeleteEtcdSnapshotRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cetcd", APIVersion, "DeleteEtcdSnapshot")
+    
+    
+    return
+}
+
+func NewDeleteEtcdSnapshotResponse() (response *DeleteEtcdSnapshotResponse) {
+    response = &DeleteEtcdSnapshotResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEtcdSnapshot
+// 删除etcd快照
+//
+// 可能返回的错误码:
+//  INTERNALERROR_UNEXPECTEDINTERNAL = "InternalError.UnexpectedInternal"
+func (c *Client) DeleteEtcdSnapshot(request *DeleteEtcdSnapshotRequest) (response *DeleteEtcdSnapshotResponse, err error) {
+    return c.DeleteEtcdSnapshotWithContext(context.Background(), request)
+}
+
+// DeleteEtcdSnapshot
+// 删除etcd快照
+//
+// 可能返回的错误码:
+//  INTERNALERROR_UNEXPECTEDINTERNAL = "InternalError.UnexpectedInternal"
+func (c *Client) DeleteEtcdSnapshotWithContext(ctx context.Context, request *DeleteEtcdSnapshotRequest) (response *DeleteEtcdSnapshotResponse, err error) {
+    if request == nil {
+        request = NewDeleteEtcdSnapshotRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cetcd", APIVersion, "DeleteEtcdSnapshot")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEtcdSnapshot require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEtcdSnapshotResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteEtcdSnapshotPolicyRequest() (request *DeleteEtcdSnapshotPolicyRequest) {
+    request = &DeleteEtcdSnapshotPolicyRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cetcd", APIVersion, "DeleteEtcdSnapshotPolicy")
+    
+    
+    return
+}
+
+func NewDeleteEtcdSnapshotPolicyResponse() (response *DeleteEtcdSnapshotPolicyResponse) {
+    response = &DeleteEtcdSnapshotPolicyResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEtcdSnapshotPolicy
+// 删除etcd快照策略
+//
+// 可能返回的错误码:
+//  INTERNALERROR_UNEXPECTEDINTERNAL = "InternalError.UnexpectedInternal"
+func (c *Client) DeleteEtcdSnapshotPolicy(request *DeleteEtcdSnapshotPolicyRequest) (response *DeleteEtcdSnapshotPolicyResponse, err error) {
+    return c.DeleteEtcdSnapshotPolicyWithContext(context.Background(), request)
+}
+
+// DeleteEtcdSnapshotPolicy
+// 删除etcd快照策略
+//
+// 可能返回的错误码:
+//  INTERNALERROR_UNEXPECTEDINTERNAL = "InternalError.UnexpectedInternal"
+func (c *Client) DeleteEtcdSnapshotPolicyWithContext(ctx context.Context, request *DeleteEtcdSnapshotPolicyRequest) (response *DeleteEtcdSnapshotPolicyResponse, err error) {
+    if request == nil {
+        request = NewDeleteEtcdSnapshotPolicyRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cetcd", APIVersion, "DeleteEtcdSnapshotPolicy")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEtcdSnapshotPolicy require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEtcdSnapshotPolicyResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeEtcdAvailableVersionsRequest() (request *DescribeEtcdAvailableVersionsRequest) {
     request = &DescribeEtcdAvailableVersionsRequest{
         BaseRequest: &tchttp.BaseRequest{},

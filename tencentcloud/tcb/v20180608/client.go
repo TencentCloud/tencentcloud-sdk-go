@@ -1253,6 +1253,7 @@ func NewCreateFunctionResponse() (response *CreateFunctionResponse) {
 //  RESOURCEINUSE = "ResourceInUse"
 //  RESOURCEINUSE_FUNCTION = "ResourceInUse.Function"
 //  RESOURCEINUSE_FUNCTIONNAME = "ResourceInUse.FunctionName"
+//  RESOURCEINSUFFICIENT_HAVIPQUOTA = "ResourceInsufficient.HAVIPQuota"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) CreateFunction(request *CreateFunctionRequest) (response *CreateFunctionResponse, err error) {
     return c.CreateFunctionWithContext(context.Background(), request)
@@ -1275,6 +1276,7 @@ func (c *Client) CreateFunction(request *CreateFunctionRequest) (response *Creat
 //  RESOURCEINUSE = "ResourceInUse"
 //  RESOURCEINUSE_FUNCTION = "ResourceInUse.Function"
 //  RESOURCEINUSE_FUNCTIONNAME = "ResourceInUse.FunctionName"
+//  RESOURCEINSUFFICIENT_HAVIPQUOTA = "ResourceInsufficient.HAVIPQuota"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) CreateFunctionWithContext(ctx context.Context, request *CreateFunctionRequest) (response *CreateFunctionResponse, err error) {
     if request == nil {
@@ -9481,6 +9483,7 @@ func NewUpdateFunctionConfigurationResponse() (response *UpdateFunctionConfigura
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE_ENVIRONMENTEXCEEDEDLIMIT = "InvalidParameterValue.EnvironmentExceededLimit"
 //  INVALIDPARAMETERVALUE_ENVIRONMENTSYSTEMPROTECT = "InvalidParameterValue.EnvironmentSystemProtect"
+//  RESOURCEINSUFFICIENT_HAVIPQUOTA = "ResourceInsufficient.HAVIPQuota"
 func (c *Client) UpdateFunctionConfiguration(request *UpdateFunctionConfigurationRequest) (response *UpdateFunctionConfigurationResponse, err error) {
     return c.UpdateFunctionConfigurationWithContext(context.Background(), request)
 }
@@ -9494,6 +9497,7 @@ func (c *Client) UpdateFunctionConfiguration(request *UpdateFunctionConfiguratio
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE_ENVIRONMENTEXCEEDEDLIMIT = "InvalidParameterValue.EnvironmentExceededLimit"
 //  INVALIDPARAMETERVALUE_ENVIRONMENTSYSTEMPROTECT = "InvalidParameterValue.EnvironmentSystemProtect"
+//  RESOURCEINSUFFICIENT_HAVIPQUOTA = "ResourceInsufficient.HAVIPQuota"
 func (c *Client) UpdateFunctionConfigurationWithContext(ctx context.Context, request *UpdateFunctionConfigurationRequest) (response *UpdateFunctionConfigurationResponse, err error) {
     if request == nil {
         request = NewUpdateFunctionConfigurationRequest()

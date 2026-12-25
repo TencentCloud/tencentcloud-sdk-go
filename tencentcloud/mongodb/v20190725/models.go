@@ -6899,6 +6899,9 @@ type InstanceUserInfo struct {
 
 	// <p>自定义描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>账号状态：LOCKED、UNLOCKED</p>
+	AccountStatus *string `json:"AccountStatus,omitnil,omitempty" name:"AccountStatus"`
 }
 
 // Predefined struct for user
@@ -9591,6 +9594,9 @@ type UpdateInstanceUserRequestParams struct {
 
 	// <p>用户描述（可选，为空则不修改描述）</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>账号状态：LOCKED、UNLOCKED</p>
+	AccountStatus *string `json:"AccountStatus,omitnil,omitempty" name:"AccountStatus"`
 }
 
 type UpdateInstanceUserRequest struct {
@@ -9619,6 +9625,9 @@ type UpdateInstanceUserRequest struct {
 
 	// <p>用户描述（可选，为空则不修改描述）</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>账号状态：LOCKED、UNLOCKED</p>
+	AccountStatus *string `json:"AccountStatus,omitnil,omitempty" name:"AccountStatus"`
 }
 
 func (r *UpdateInstanceUserRequest) ToJsonString() string {
@@ -9641,6 +9650,7 @@ func (r *UpdateInstanceUserRequest) FromJsonString(s string) error {
 	delete(f, "Roles")
 	delete(f, "AuthRole")
 	delete(f, "Description")
+	delete(f, "AccountStatus")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateInstanceUserRequest has unknown keys!", "")
 	}

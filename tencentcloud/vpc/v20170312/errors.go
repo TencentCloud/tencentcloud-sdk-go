@@ -1127,6 +1127,9 @@ const (
 	// 资源为托管弹性网卡，不可操作。
 	UNSUPPORTEDOPERATION_ENISERVICEMANAGED = "UnsupportedOperation.EniServiceManaged"
 
+	// 弹性网卡被流量镜像引用，请先移除相关流量镜像配置。
+	UNSUPPORTEDOPERATION_ENIUSEDBYTRAFFICMIRROR = "UnsupportedOperation.EniUsedByTrafficMirror"
+
 	// 存在云联网自定义路由表不允许删除该云联网
 	UNSUPPORTEDOPERATION_EXISTCCNCUSTOMROUTETABLESNOTSUPPORTDELETECCN = "UnsupportedOperation.ExistCcnCustomRouteTablesNotSupportDeleteCcn"
 

@@ -8172,6 +8172,12 @@ type CreateVpcEndPointRequestParams struct {
 
 	// 协议类型，支持 Ipv4，Ipv6，默认 Ipv4
 	IpAddressType *string `json:"IpAddressType,omitnil,omitempty" name:"IpAddressType"`
+
+	// 删除保护。
+	TerminationProtection *bool `json:"TerminationProtection,omitnil,omitempty" name:"TerminationProtection"`
+
+	// 流量保护。
+	TrafficProtection *bool `json:"TrafficProtection,omitnil,omitempty" name:"TrafficProtection"`
 }
 
 type CreateVpcEndPointRequest struct {
@@ -8200,6 +8206,12 @@ type CreateVpcEndPointRequest struct {
 
 	// 协议类型，支持 Ipv4，Ipv6，默认 Ipv4
 	IpAddressType *string `json:"IpAddressType,omitnil,omitempty" name:"IpAddressType"`
+
+	// 删除保护。
+	TerminationProtection *bool `json:"TerminationProtection,omitnil,omitempty" name:"TerminationProtection"`
+
+	// 流量保护。
+	TrafficProtection *bool `json:"TrafficProtection,omitnil,omitempty" name:"TrafficProtection"`
 }
 
 func (r *CreateVpcEndPointRequest) ToJsonString() string {
@@ -8222,6 +8234,8 @@ func (r *CreateVpcEndPointRequest) FromJsonString(s string) error {
 	delete(f, "SecurityGroupId")
 	delete(f, "Tags")
 	delete(f, "IpAddressType")
+	delete(f, "TerminationProtection")
+	delete(f, "TrafficProtection")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateVpcEndPointRequest has unknown keys!", "")
 	}
@@ -11150,6 +11164,9 @@ func (r *DeleteNetworkAclResponse) FromJsonString(s string) error {
 type DeleteNetworkInterfaceRequestParams struct {
 	// 弹性网卡实例ID，例如：eni-m6dyj72l。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
 	NetworkInterfaceId *string `json:"NetworkInterfaceId,omitnil,omitempty" name:"NetworkInterfaceId"`
+
+	// 忽略删除保护。
+	SkipTerminationProtection *bool `json:"SkipTerminationProtection,omitnil,omitempty" name:"SkipTerminationProtection"`
 }
 
 type DeleteNetworkInterfaceRequest struct {
@@ -11157,6 +11174,9 @@ type DeleteNetworkInterfaceRequest struct {
 	
 	// 弹性网卡实例ID，例如：eni-m6dyj72l。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
 	NetworkInterfaceId *string `json:"NetworkInterfaceId,omitnil,omitempty" name:"NetworkInterfaceId"`
+
+	// 忽略删除保护。
+	SkipTerminationProtection *bool `json:"SkipTerminationProtection,omitnil,omitempty" name:"SkipTerminationProtection"`
 }
 
 func (r *DeleteNetworkInterfaceRequest) ToJsonString() string {
@@ -11172,6 +11192,7 @@ func (r *DeleteNetworkInterfaceRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "NetworkInterfaceId")
+	delete(f, "SkipTerminationProtection")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteNetworkInterfaceRequest has unknown keys!", "")
 	}
@@ -12461,6 +12482,9 @@ type DeleteVpcEndPointRequestParams struct {
 
 	// 协议类型，支持 Ipv4，Ipv6，默认 Ipv4。
 	IpAddressType *string `json:"IpAddressType,omitnil,omitempty" name:"IpAddressType"`
+
+	// 忽略删除保护。
+	SkipTerminationProtection *bool `json:"SkipTerminationProtection,omitnil,omitempty" name:"SkipTerminationProtection"`
 }
 
 type DeleteVpcEndPointRequest struct {
@@ -12471,6 +12495,9 @@ type DeleteVpcEndPointRequest struct {
 
 	// 协议类型，支持 Ipv4，Ipv6，默认 Ipv4。
 	IpAddressType *string `json:"IpAddressType,omitnil,omitempty" name:"IpAddressType"`
+
+	// 忽略删除保护。
+	SkipTerminationProtection *bool `json:"SkipTerminationProtection,omitnil,omitempty" name:"SkipTerminationProtection"`
 }
 
 func (r *DeleteVpcEndPointRequest) ToJsonString() string {
@@ -12487,6 +12514,7 @@ func (r *DeleteVpcEndPointRequest) FromJsonString(s string) error {
 	}
 	delete(f, "EndPointId")
 	delete(f, "IpAddressType")
+	delete(f, "SkipTerminationProtection")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteVpcEndPointRequest has unknown keys!", "")
 	}
@@ -21870,13 +21898,15 @@ func (r *DescribeUsedIpAddressResponse) FromJsonString(s string) error {
 // Predefined struct for user
 type DescribeVpcEndPointRequestParams struct {
 	// 过滤条件。当前支持如下过滤条件：
-	// <li> end-point-service-id- String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
+	// <li> end-point-service-id - String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
 	// </li>
 	// <li>end-point-name - String - （过滤条件）终端节点实例名称。</li>
-	// <li> end-point-id- String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 
+	// <li> end-point-id - String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 
 	// 接口获取。</li>
-	// <li> vpc-id- String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
+	// <li> vpc-id - String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
 	// </li>
+	// <li>termination-protection - String - 删除保护。取值: true; false。</li>
+	// <li>traffic-protection - String - 流量保护。取值: true; false。</li>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认为0。
@@ -21903,13 +21933,15 @@ type DescribeVpcEndPointRequest struct {
 	*tchttp.BaseRequest
 	
 	// 过滤条件。当前支持如下过滤条件：
-	// <li> end-point-service-id- String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
+	// <li> end-point-service-id - String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
 	// </li>
 	// <li>end-point-name - String - （过滤条件）终端节点实例名称。</li>
-	// <li> end-point-id- String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 
+	// <li> end-point-id - String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 
 	// 接口获取。</li>
-	// <li> vpc-id- String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
+	// <li> vpc-id - String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
 	// </li>
+	// <li>termination-protection - String - 删除保护。取值: true; false。</li>
+	// <li>traffic-protection - String - 流量保护。取值: true; false。</li>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认为0。
@@ -23617,6 +23649,9 @@ type DetachNetworkInterfaceRequestParams struct {
 
 	// 用于保证请求幂等性的字符串。该字符串由客户生成，需保证不同请求之间唯一，最大值不超过64个ASCII字符。若不指定该参数，则无法保证请求的幂等性。	
 	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+
+	// 忽略删除保护。
+	SkipTerminationProtection *bool `json:"SkipTerminationProtection,omitnil,omitempty" name:"SkipTerminationProtection"`
 }
 
 type DetachNetworkInterfaceRequest struct {
@@ -23630,6 +23665,9 @@ type DetachNetworkInterfaceRequest struct {
 
 	// 用于保证请求幂等性的字符串。该字符串由客户生成，需保证不同请求之间唯一，最大值不超过64个ASCII字符。若不指定该参数，则无法保证请求的幂等性。	
 	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+
+	// 忽略删除保护。
+	SkipTerminationProtection *bool `json:"SkipTerminationProtection,omitnil,omitempty" name:"SkipTerminationProtection"`
 }
 
 func (r *DetachNetworkInterfaceRequest) ToJsonString() string {
@@ -23647,6 +23685,7 @@ func (r *DetachNetworkInterfaceRequest) FromJsonString(s string) error {
 	delete(f, "NetworkInterfaceId")
 	delete(f, "InstanceId")
 	delete(f, "ClientToken")
+	delete(f, "SkipTerminationProtection")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DetachNetworkInterfaceRequest has unknown keys!", "")
 	}
@@ -25446,6 +25485,12 @@ type EndPoint struct {
 
 	// 标签键值对。	
 	TagSet []*Tag `json:"TagSet,omitnil,omitempty" name:"TagSet"`
+
+	// 删除保护。
+	TerminationProtection *bool `json:"TerminationProtection,omitnil,omitempty" name:"TerminationProtection"`
+
+	// 流量保护。
+	TrafficProtection *bool `json:"TrafficProtection,omitnil,omitempty" name:"TrafficProtection"`
 }
 
 type EndPointService struct {
@@ -31847,6 +31892,12 @@ type ModifyVpcEndPointAttributeRequestParams struct {
 
 	// 协议类型，支持 Ipv4，Ipv6，默认 Ipv4。
 	IpAddressType *string `json:"IpAddressType,omitnil,omitempty" name:"IpAddressType"`
+
+	// 删除保护。
+	TerminationProtection *bool `json:"TerminationProtection,omitnil,omitempty" name:"TerminationProtection"`
+
+	// 流量保护。
+	TrafficProtection *bool `json:"TrafficProtection,omitnil,omitempty" name:"TrafficProtection"`
 }
 
 type ModifyVpcEndPointAttributeRequest struct {
@@ -31863,6 +31914,12 @@ type ModifyVpcEndPointAttributeRequest struct {
 
 	// 协议类型，支持 Ipv4，Ipv6，默认 Ipv4。
 	IpAddressType *string `json:"IpAddressType,omitnil,omitempty" name:"IpAddressType"`
+
+	// 删除保护。
+	TerminationProtection *bool `json:"TerminationProtection,omitnil,omitempty" name:"TerminationProtection"`
+
+	// 流量保护。
+	TrafficProtection *bool `json:"TrafficProtection,omitnil,omitempty" name:"TrafficProtection"`
 }
 
 func (r *ModifyVpcEndPointAttributeRequest) ToJsonString() string {
@@ -31881,6 +31938,8 @@ func (r *ModifyVpcEndPointAttributeRequest) FromJsonString(s string) error {
 	delete(f, "EndPointName")
 	delete(f, "SecurityGroupIds")
 	delete(f, "IpAddressType")
+	delete(f, "TerminationProtection")
+	delete(f, "TrafficProtection")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyVpcEndPointAttributeRequest has unknown keys!", "")
 	}

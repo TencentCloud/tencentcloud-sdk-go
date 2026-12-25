@@ -303,6 +303,41 @@ func (r *ApplyUserCertResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type AuthData struct {
+	// <p>成员类型:0个人，1企业</p>
+	MemberType *string `json:"MemberType,omitnil,omitempty" name:"MemberType"`
+
+	// <p>成员名称:个人姓名或企业名称</p>
+	MemberName *string `json:"MemberName,omitnil,omitempty" name:"MemberName"`
+
+	// <p>成员地域:0大陆、1港澳、2台湾、3外籍</p>
+	MemberArea *string `json:"MemberArea,omitnil,omitempty" name:"MemberArea"`
+
+	// <p>实名认证方式:0未知，1有效证件，2财富通，3银行卡，4微信，5手Q</p>
+	AuthType *string `json:"AuthType,omitnil,omitempty" name:"AuthType"`
+
+	// <p>企业认证类型:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>
+	AuthenticateType *string `json:"AuthenticateType,omitnil,omitempty" name:"AuthenticateType"`
+
+	// <p>证件类型:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>
+	IdCardType *string `json:"IdCardType,omitnil,omitempty" name:"IdCardType"`
+
+	// <p>证件号码:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>
+	IdCard *string `json:"IdCard,omitnil,omitempty" name:"IdCard"`
+
+	// <p>组织结构代码:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>
+	OrgCode *string `json:"OrgCode,omitnil,omitempty" name:"OrgCode"`
+
+	// <p>企业联系人</p>
+	Contact *string `json:"Contact,omitnil,omitempty" name:"Contact"`
+
+	// <p>实名认证通过时间</p>
+	PassTime *string `json:"PassTime,omitnil,omitempty" name:"PassTime"`
+
+	// <p>地址</p>
+	Address *string `json:"Address,omitnil,omitempty" name:"Address"`
+}
+
 type Block struct {
 	// 区块编号
 	BlockNum *uint64 `json:"BlockNum,omitnil,omitempty" name:"BlockNum"`
@@ -1071,6 +1106,87 @@ func (r *GetClusterSummaryResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type GetConsortiumMemberAuthDataRequestParams struct {
+	// <p>模块名</p>
+	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
+
+	// <p>操作名</p>
+	Operation *string `json:"Operation,omitnil,omitempty" name:"Operation"`
+
+	// <p>成员账号ID</p>
+	MemberUin *string `json:"MemberUin,omitnil,omitempty" name:"MemberUin"`
+
+	// <p>成员APPID</p>
+	MemberAppId *string `json:"MemberAppId,omitnil,omitempty" name:"MemberAppId"`
+}
+
+type GetConsortiumMemberAuthDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>模块名</p>
+	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
+
+	// <p>操作名</p>
+	Operation *string `json:"Operation,omitnil,omitempty" name:"Operation"`
+
+	// <p>成员账号ID</p>
+	MemberUin *string `json:"MemberUin,omitnil,omitempty" name:"MemberUin"`
+
+	// <p>成员APPID</p>
+	MemberAppId *string `json:"MemberAppId,omitnil,omitempty" name:"MemberAppId"`
+}
+
+func (r *GetConsortiumMemberAuthDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *GetConsortiumMemberAuthDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Module")
+	delete(f, "Operation")
+	delete(f, "MemberUin")
+	delete(f, "MemberAppId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "GetConsortiumMemberAuthDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type GetConsortiumMemberAuthDataResponseParams struct {
+	// <p>是否实名认证：0，无；1，有</p>
+	IsAuthenticated *uint64 `json:"IsAuthenticated,omitnil,omitempty" name:"IsAuthenticated"`
+
+	// <p>用户认证信息，IsAuthenticated=1时有效</p>
+	AuthData *AuthData `json:"AuthData,omitnil,omitempty" name:"AuthData"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type GetConsortiumMemberAuthDataResponse struct {
+	*tchttp.BaseResponse
+	Response *GetConsortiumMemberAuthDataResponseParams `json:"Response"`
+}
+
+func (r *GetConsortiumMemberAuthDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *GetConsortiumMemberAuthDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type GetInvokeTxRequestParams struct {
 	// 模块名，固定字段：transaction
 	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
@@ -1515,6 +1631,123 @@ func (r *InviteConsortiumMemberJoinFabricChannelResponse) ToJsonString() string 
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *InviteConsortiumMemberJoinFabricChannelResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type InviteConsortiumMemberRequestParams struct {
+	// <p>模块名称</p>
+	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
+
+	// <p>操作名</p>
+	Operation *string `json:"Operation,omitnil,omitempty" name:"Operation"`
+
+	// <p>成员名称</p>
+	MemberName *string `json:"MemberName,omitnil,omitempty" name:"MemberName"`
+
+	// <p>成员账号</p>
+	MemberUin *string `json:"MemberUin,omitnil,omitempty" name:"MemberUin"`
+
+	// <p>联盟ID</p>
+	ConsortiumId *uint64 `json:"ConsortiumId,omitnil,omitempty" name:"ConsortiumId"`
+
+	// <p>邀请成员Appid</p>
+	MemberAppId *string `json:"MemberAppId,omitnil,omitempty" name:"MemberAppId"`
+
+	// <p>成员电话</p>
+	PhoneNumber *string `json:"PhoneNumber,omitnil,omitempty" name:"PhoneNumber"`
+
+	// <p>成员邮箱</p>
+	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
+
+	// <p>备注</p>
+	Notes *string `json:"Notes,omitnil,omitempty" name:"Notes"`
+
+	// <p>邀请原因</p>
+	InviteReason *string `json:"InviteReason,omitnil,omitempty" name:"InviteReason"`
+}
+
+type InviteConsortiumMemberRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>模块名称</p>
+	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
+
+	// <p>操作名</p>
+	Operation *string `json:"Operation,omitnil,omitempty" name:"Operation"`
+
+	// <p>成员名称</p>
+	MemberName *string `json:"MemberName,omitnil,omitempty" name:"MemberName"`
+
+	// <p>成员账号</p>
+	MemberUin *string `json:"MemberUin,omitnil,omitempty" name:"MemberUin"`
+
+	// <p>联盟ID</p>
+	ConsortiumId *uint64 `json:"ConsortiumId,omitnil,omitempty" name:"ConsortiumId"`
+
+	// <p>邀请成员Appid</p>
+	MemberAppId *string `json:"MemberAppId,omitnil,omitempty" name:"MemberAppId"`
+
+	// <p>成员电话</p>
+	PhoneNumber *string `json:"PhoneNumber,omitnil,omitempty" name:"PhoneNumber"`
+
+	// <p>成员邮箱</p>
+	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
+
+	// <p>备注</p>
+	Notes *string `json:"Notes,omitnil,omitempty" name:"Notes"`
+
+	// <p>邀请原因</p>
+	InviteReason *string `json:"InviteReason,omitnil,omitempty" name:"InviteReason"`
+}
+
+func (r *InviteConsortiumMemberRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *InviteConsortiumMemberRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Module")
+	delete(f, "Operation")
+	delete(f, "MemberName")
+	delete(f, "MemberUin")
+	delete(f, "ConsortiumId")
+	delete(f, "MemberAppId")
+	delete(f, "PhoneNumber")
+	delete(f, "Email")
+	delete(f, "Notes")
+	delete(f, "InviteReason")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "InviteConsortiumMemberRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type InviteConsortiumMemberResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type InviteConsortiumMemberResponse struct {
+	*tchttp.BaseResponse
+	Response *InviteConsortiumMemberResponseParams `json:"Response"`
+}
+
+func (r *InviteConsortiumMemberResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *InviteConsortiumMemberResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

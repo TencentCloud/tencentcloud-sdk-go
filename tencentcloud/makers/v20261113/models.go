@@ -2055,6 +2055,66 @@ func (r *DeleteKVRecordResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DeletePlatformMiddlewareRequestParams struct {
+	// <p>工作空间ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+type DeletePlatformMiddlewareRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+func (r *DeletePlatformMiddlewareRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeletePlatformMiddlewareRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeletePlatformMiddlewareRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeletePlatformMiddlewareResponseParams struct {
+	// <p>工作空间ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>中间件生效状态。false为中间件已下线。</p>
+	Published *bool `json:"Published,omitnil,omitempty" name:"Published"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeletePlatformMiddlewareResponse struct {
+	*tchttp.BaseResponse
+	Response *DeletePlatformMiddlewareResponseParams `json:"Response"`
+}
+
+func (r *DeletePlatformMiddlewareResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeletePlatformMiddlewareResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteProjectCustomDomainsRequestParams struct {
 	// <p>Makers 站点 ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -4027,6 +4087,148 @@ func (r *DescribeKVRecordResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribePlatformMiddlewareRequestParams struct {
+	// <p>工作空间ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+type DescribePlatformMiddlewareRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+func (r *DescribePlatformMiddlewareRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePlatformMiddlewareRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePlatformMiddlewareRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePlatformMiddlewareResponseParams struct {
+	// <p>中间件列表。</p>
+	Scripts []*MiddlewareScript `json:"Scripts,omitnil,omitempty" name:"Scripts"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePlatformMiddlewareResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePlatformMiddlewareResponseParams `json:"Response"`
+}
+
+func (r *DescribePlatformMiddlewareResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePlatformMiddlewareResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePlatformMiddlewareTokenRequestParams struct {
+	// <p>工作空间ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>中间件文件名。</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+}
+
+type DescribePlatformMiddlewareTokenRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>中间件文件名。</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+}
+
+func (r *DescribePlatformMiddlewareTokenRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePlatformMiddlewareTokenRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "FileName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePlatformMiddlewareTokenRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePlatformMiddlewareTokenResponseParams struct {
+	// <p>腾讯云 COS 桶。</p>
+	Bucket *string `json:"Bucket,omitnil,omitempty" name:"Bucket"`
+
+	// <p>腾讯云 COS 地域。</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>实际上传路径，调用ModifyPlatformMiddleware时传入。</p>
+	SourceKey *string `json:"SourceKey,omitnil,omitempty" name:"SourceKey"`
+
+	// <p>腾讯云 COS 桶临时密钥ID。</p>
+	TmpSecretId *string `json:"TmpSecretId,omitnil,omitempty" name:"TmpSecretId"`
+
+	// <p>腾讯云 COS 桶临时密钥Key。</p>
+	TmpSecretKey *string `json:"TmpSecretKey,omitnil,omitempty" name:"TmpSecretKey"`
+
+	// <p>腾讯云 COS Token。</p>
+	SessionToken *string `json:"SessionToken,omitnil,omitempty" name:"SessionToken"`
+
+	// <p>临时秘钥过期时间戳。</p><p>单位：秒</p>
+	ExpiredTime *uint64 `json:"ExpiredTime,omitnil,omitempty" name:"ExpiredTime"`
+
+	// <p>可上传最大文件大小。</p><p>单位：字节</p>
+	MaxFileSizeBytes *uint64 `json:"MaxFileSizeBytes,omitnil,omitempty" name:"MaxFileSizeBytes"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePlatformMiddlewareTokenResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePlatformMiddlewareTokenResponseParams `json:"Response"`
+}
+
+func (r *DescribePlatformMiddlewareTokenResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePlatformMiddlewareTokenResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeProjectDatabasesRequestParams struct {
 	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -5144,6 +5346,23 @@ type MetricTypeValue struct {
 	Detail []*TimingDetail `json:"Detail,omitnil,omitempty" name:"Detail"`
 }
 
+type MiddlewareScript struct {
+	// <p>工作空间ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>中间件文件名。</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>中间件文件大小。</p>
+	FileSize *uint64 `json:"FileSize,omitnil,omitempty" name:"FileSize"`
+
+	// <p>最后一次上传时间。</p>
+	ModifiedOn *string `json:"ModifiedOn,omitnil,omitempty" name:"ModifiedOn"`
+
+	// <p>中间件生效状态。</p>
+	Published *bool `json:"Published,omitnil,omitempty" name:"Published"`
+}
+
 // Predefined struct for user
 type ModifyDatabaseBindingRequestParams struct {
 	// <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
@@ -5428,6 +5647,89 @@ func (r *ModifyEventSubscriptionsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyEventSubscriptionsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPlatformMiddlewareRequestParams struct {
+	// <p>工作空间ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>上传的中间件文件名。</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>DescribePlatformMiddlewareToken 返回的 SourceKey。<br>调用此接口前请务必先使用上述接口查询COS临时秘钥后再将中间件内容传至平台COS桶。</p>
+	SourceKey *string `json:"SourceKey,omitnil,omitempty" name:"SourceKey"`
+}
+
+type ModifyPlatformMiddlewareRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>工作空间ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>上传的中间件文件名。</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>DescribePlatformMiddlewareToken 返回的 SourceKey。<br>调用此接口前请务必先使用上述接口查询COS临时秘钥后再将中间件内容传至平台COS桶。</p>
+	SourceKey *string `json:"SourceKey,omitnil,omitempty" name:"SourceKey"`
+}
+
+func (r *ModifyPlatformMiddlewareRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPlatformMiddlewareRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "FileName")
+	delete(f, "SourceKey")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyPlatformMiddlewareRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPlatformMiddlewareResponseParams struct {
+	// <p>工作空间ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>上传的中间件文件名。</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>文件大小。</p>
+	FileSize *uint64 `json:"FileSize,omitnil,omitempty" name:"FileSize"`
+
+	// <p>最后一次上传时间。</p>
+	ModifiedOn *string `json:"ModifiedOn,omitnil,omitempty" name:"ModifiedOn"`
+
+	// <p>平台中间件生效状态。</p><p>枚举值：</p><ul><li>true： 已生效</li><li>false： 未生效</li></ul>
+	Published *bool `json:"Published,omitnil,omitempty" name:"Published"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyPlatformMiddlewareResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyPlatformMiddlewareResponseParams `json:"Response"`
+}
+
+func (r *ModifyPlatformMiddlewareResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPlatformMiddlewareResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

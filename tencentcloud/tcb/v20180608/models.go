@@ -1160,6 +1160,38 @@ type BuildStepStatus struct {
 	Duration *string `json:"Duration,omitnil,omitempty" name:"Duration"`
 }
 
+type CfsConfig struct {
+	// <p>文件系统配置列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CfsInsList []*CfsIns `json:"CfsInsList,omitnil,omitempty" name:"CfsInsList"`
+}
+
+type CfsIns struct {
+	// <p>文件系统ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CfsId *string `json:"CfsId,omitnil,omitempty" name:"CfsId"`
+
+	// <p>mount id</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MountInsId *string `json:"MountInsId,omitnil,omitempty" name:"MountInsId"`
+
+	// <p>本地mount路径</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LocalMountDir *string `json:"LocalMountDir,omitnil,omitempty" name:"LocalMountDir"`
+
+	// <p>远程mount地址</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	RemoteMountDir *string `json:"RemoteMountDir,omitnil,omitempty" name:"RemoteMountDir"`
+
+	// <p>用户id</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
+
+	// <p>用户组id</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	UserGroupId *string `json:"UserGroupId,omitnil,omitempty" name:"UserGroupId"`
+}
+
 // Predefined struct for user
 type CheckTcbServiceRequestParams struct {
 
@@ -2720,8 +2752,14 @@ type CreateFunctionRequestParams struct {
 	// <p>环境变量</p>
 	Environment *FunctionEnvironment `json:"Environment,omitnil,omitempty" name:"Environment"`
 
+	// <p>单实例多并发配置。只支持Web函数。</p>
+	InstanceConcurrencyConfig *InstanceConcurrencyConfig `json:"InstanceConcurrencyConfig,omitnil,omitempty" name:"InstanceConcurrencyConfig"`
+
 	// <p>函数初始化超时时间，默认 65s，镜像部署函数默认 90s。</p>
 	InitTimeout *int64 `json:"InitTimeout,omitnil,omitempty" name:"InitTimeout"`
+
+	// <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+	ProtocolParams *ProtocolParams `json:"ProtocolParams,omitnil,omitempty" name:"ProtocolParams"`
 
 	// <p>代码来源，支持ZipFile, Cos, Demo 其中之一</p>
 	CodeSource *string `json:"CodeSource,omitnil,omitempty" name:"CodeSource"`
@@ -2732,8 +2770,14 @@ type CreateFunctionRequestParams struct {
 	// <p>函数要关联的Layer版本列表，Layer会按照在列表中顺序依次覆盖。</p>
 	Layers []*FunctionLayer `json:"Layers,omitnil,omitempty" name:"Layers"`
 
+	// <p>死信队列参数</p>
+	DeadLetterConfig *DeadLetterConfig `json:"DeadLetterConfig,omitnil,omitempty" name:"DeadLetterConfig"`
+
 	// <p>公网访问配置</p>
 	PublicNetConfig *FunctionPublicNetConfig `json:"PublicNetConfig,omitnil,omitempty" name:"PublicNetConfig"`
+
+	// <p>文件系统配置参数，用于云函数挂载文件系统</p>
+	CfsConfig *CfsConfig `json:"CfsConfig,omitnil,omitempty" name:"CfsConfig"`
 
 	// <p>是否开启异步属性，TRUE 为开启，FALSE为关闭</p>
 	AsyncRunEnable *string `json:"AsyncRunEnable,omitnil,omitempty" name:"AsyncRunEnable"`
@@ -2749,6 +2793,9 @@ type CreateFunctionRequestParams struct {
 
 	// <p>是否开启Dns缓存能力。只支持EVENT函数。默认为FALSE，TRUE 为开启，FALSE为关闭</p>
 	DnsCache *string `json:"DnsCache,omitnil,omitempty" name:"DnsCache"`
+
+	// <p>内网访问配置</p>
+	IntranetConfig *IntranetConfigIn `json:"IntranetConfig,omitnil,omitempty" name:"IntranetConfig"`
 
 	// <p>EipConfig固定ip配置</p>
 	EipConfig *FunctionEipConfigFixed `json:"EipConfig,omitnil,omitempty" name:"EipConfig"`
@@ -2811,8 +2858,14 @@ type CreateFunctionRequest struct {
 	// <p>环境变量</p>
 	Environment *FunctionEnvironment `json:"Environment,omitnil,omitempty" name:"Environment"`
 
+	// <p>单实例多并发配置。只支持Web函数。</p>
+	InstanceConcurrencyConfig *InstanceConcurrencyConfig `json:"InstanceConcurrencyConfig,omitnil,omitempty" name:"InstanceConcurrencyConfig"`
+
 	// <p>函数初始化超时时间，默认 65s，镜像部署函数默认 90s。</p>
 	InitTimeout *int64 `json:"InitTimeout,omitnil,omitempty" name:"InitTimeout"`
+
+	// <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+	ProtocolParams *ProtocolParams `json:"ProtocolParams,omitnil,omitempty" name:"ProtocolParams"`
 
 	// <p>代码来源，支持ZipFile, Cos, Demo 其中之一</p>
 	CodeSource *string `json:"CodeSource,omitnil,omitempty" name:"CodeSource"`
@@ -2823,8 +2876,14 @@ type CreateFunctionRequest struct {
 	// <p>函数要关联的Layer版本列表，Layer会按照在列表中顺序依次覆盖。</p>
 	Layers []*FunctionLayer `json:"Layers,omitnil,omitempty" name:"Layers"`
 
+	// <p>死信队列参数</p>
+	DeadLetterConfig *DeadLetterConfig `json:"DeadLetterConfig,omitnil,omitempty" name:"DeadLetterConfig"`
+
 	// <p>公网访问配置</p>
 	PublicNetConfig *FunctionPublicNetConfig `json:"PublicNetConfig,omitnil,omitempty" name:"PublicNetConfig"`
+
+	// <p>文件系统配置参数，用于云函数挂载文件系统</p>
+	CfsConfig *CfsConfig `json:"CfsConfig,omitnil,omitempty" name:"CfsConfig"`
 
 	// <p>是否开启异步属性，TRUE 为开启，FALSE为关闭</p>
 	AsyncRunEnable *string `json:"AsyncRunEnable,omitnil,omitempty" name:"AsyncRunEnable"`
@@ -2840,6 +2899,9 @@ type CreateFunctionRequest struct {
 
 	// <p>是否开启Dns缓存能力。只支持EVENT函数。默认为FALSE，TRUE 为开启，FALSE为关闭</p>
 	DnsCache *string `json:"DnsCache,omitnil,omitempty" name:"DnsCache"`
+
+	// <p>内网访问配置</p>
+	IntranetConfig *IntranetConfigIn `json:"IntranetConfig,omitnil,omitempty" name:"IntranetConfig"`
 
 	// <p>EipConfig固定ip配置</p>
 	EipConfig *FunctionEipConfigFixed `json:"EipConfig,omitnil,omitempty" name:"EipConfig"`
@@ -2875,16 +2937,21 @@ func (r *CreateFunctionRequest) FromJsonString(s string) error {
 	delete(f, "Type")
 	delete(f, "ProtocolType")
 	delete(f, "Environment")
+	delete(f, "InstanceConcurrencyConfig")
 	delete(f, "InitTimeout")
+	delete(f, "ProtocolParams")
 	delete(f, "CodeSource")
 	delete(f, "VpcConfig")
 	delete(f, "Layers")
+	delete(f, "DeadLetterConfig")
 	delete(f, "PublicNetConfig")
+	delete(f, "CfsConfig")
 	delete(f, "AsyncRunEnable")
 	delete(f, "TraceEnable")
 	delete(f, "AutoCreateClsTopic")
 	delete(f, "AutoDeployClsTopicIndex")
 	delete(f, "DnsCache")
+	delete(f, "IntranetConfig")
 	delete(f, "EipConfig")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateFunctionRequest has unknown keys!", "")
@@ -3745,6 +3812,20 @@ type DbInstance struct {
 
 	// 数据库名；为空时使用连接器配置的默认数据库名
 	Schema *string `json:"Schema,omitnil,omitempty" name:"Schema"`
+}
+
+type DeadLetterConfig struct {
+	// <p>类型（如 cos、cmq）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>资源名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>过滤类型</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FilterType *string `json:"FilterType,omitnil,omitempty" name:"FilterType"`
 }
 
 // Predefined struct for user
@@ -6941,6 +7022,9 @@ func (r *DescribeEnvInfoRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeEnvInfoResponseParams struct {
+	// <p>环境资源详情</p>
+	EnvInfo *EnvInfoInner `json:"EnvInfo,omitnil,omitempty" name:"EnvInfo"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -9649,6 +9733,10 @@ type DropIndex struct {
 	IndexName *string `json:"IndexName,omitnil,omitempty" name:"IndexName"`
 }
 
+type EipConfig struct {
+
+}
+
 type EipOutConfig struct {
 	// <p>是否固定 EIP</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
@@ -9905,6 +9993,11 @@ type EnvInfo struct {
 
 	// <p>平台版套餐id</p>
 	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+type EnvInfoInner struct {
+	// <p>当前周期结束时间</p>
+	CircleEndTime *string `json:"CircleEndTime,omitnil,omitempty" name:"CircleEndTime"`
 }
 
 type EnvPkgCreditsUsage struct {
@@ -10354,11 +10447,27 @@ type GetFunctionResponseParams struct {
 	// <p>是否启用 L5 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
 	L5Enable *string `json:"L5Enable,omitnil,omitempty" name:"L5Enable"`
 
+	// <p>关联的 Layer（注意：文档字段名为 Layers）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Layers []*LayerVersionInfo `json:"Layers,omitnil,omitempty" name:"Layers"`
+
+	// <p>死信队列</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DeadLetterConfig *DeadLetterConfig `json:"DeadLetterConfig,omitnil,omitempty" name:"DeadLetterConfig"`
+
 	// <p>函数创建时间</p>
 	AddTime *string `json:"AddTime,omitnil,omitempty" name:"AddTime"`
 
+	// <p>公网访问配置</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublicNetConfig *PublicNetConfig `json:"PublicNetConfig,omitnil,omitempty" name:"PublicNetConfig"`
+
 	// <p>对应scf.GetFunction接口的OnsEnable，是否启用 Ons (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
 	OnsEnable *string `json:"OnsEnable,omitnil,omitempty" name:"OnsEnable"`
+
+	// <p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CfsConfig *CfsConfig `json:"CfsConfig,omitnil,omitempty" name:"CfsConfig"`
 
 	// <p>计费状态 (&quot;Available&quot; 等)</p>
 	AvailableStatus *string `json:"AvailableStatus,omitnil,omitempty" name:"AvailableStatus"`
@@ -10378,6 +10487,24 @@ type GetFunctionResponseParams struct {
 	// <p>镜像配置</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ImageConfig *AgentRuntimeCodeImageConfig `json:"ImageConfig,omitnil,omitempty" name:"ImageConfig"`
+
+	// <p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p>
+	ProtocolType *string `json:"ProtocolType,omitnil,omitempty" name:"ProtocolType"`
+
+	// <p>协议参数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ProtocolParams *ProtocolParams `json:"ProtocolParams,omitnil,omitempty" name:"ProtocolParams"`
+
+	// <p>单实例并发</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	InstanceConcurrencyConfig *InstanceConcurrencyConfig `json:"InstanceConcurrencyConfig,omitnil,omitempty" name:"InstanceConcurrencyConfig"`
+
+	// <p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
+	DnsCache *string `json:"DnsCache,omitnil,omitempty" name:"DnsCache"`
+
+	// <p>内网访问配置</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IntranetConfig *IntranetConfigOut `json:"IntranetConfig,omitnil,omitempty" name:"IntranetConfig"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -10852,12 +10979,87 @@ type Indexkey struct {
 	Direction *string `json:"Direction,omitnil,omitempty" name:"Direction"`
 }
 
+type InstanceConcurrencyConfig struct {
+	// <p>是否开启智能动态并发</p>
+	DynamicEnabled *string `json:"DynamicEnabled,omitnil,omitempty" name:"DynamicEnabled"`
+
+	// <p>单实例并发数最大值</p>
+	MaxConcurrency *uint64 `json:"MaxConcurrency,omitnil,omitempty" name:"MaxConcurrency"`
+
+	// <p>安全隔离开关</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	InstanceIsolationEnabled *string `json:"InstanceIsolationEnabled,omitnil,omitempty" name:"InstanceIsolationEnabled"`
+
+	// <p>基于会话：Session-Based ， 或者基于请求：Request-Based，二选一</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>动态并发参数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MixNodeConfig []*MixNodeConfig `json:"MixNodeConfig,omitnil,omitempty" name:"MixNodeConfig"`
+
+	// <p>会话配置参数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SessionConfig *SessionConfig `json:"SessionConfig,omitnil,omitempty" name:"SessionConfig"`
+}
+
+type IntranetConfigIn struct {
+	// <p>ENABLE 开启固定内网 IP，DISABLE 关闭</p>
+	IpFixed *string `json:"IpFixed,omitnil,omitempty" name:"IpFixed"`
+}
+
+type IntranetConfigOut struct {
+	// <p>是否固定内网 IP</p>
+	IpFixed *string `json:"IpFixed,omitnil,omitempty" name:"IpFixed"`
+
+	// <p>若已启用固定内网IP，则该字段返回使用的IP列表</p>
+	IpAddress []*string `json:"IpAddress,omitnil,omitempty" name:"IpAddress"`
+}
+
 type KVPair struct {
 	// 键
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
 	// 值
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type LayerVersionInfo struct {
+	// <p>适用的运行时列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CompatibleRuntimes []*string `json:"CompatibleRuntimes,omitnil,omitempty" name:"CompatibleRuntimes"`
+
+	// <p>创建时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AddTime *string `json:"AddTime,omitnil,omitempty" name:"AddTime"`
+
+	// <p>版本描述</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>许可证信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LicenseInfo *string `json:"LicenseInfo,omitnil,omitempty" name:"LicenseInfo"`
+
+	// <p>版本号（整数）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LayerVersion *int64 `json:"LayerVersion,omitnil,omitempty" name:"LayerVersion"`
+
+	// <p>层名称</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LayerName *string `json:"LayerName,omitnil,omitempty" name:"LayerName"`
+
+	// <p>状态（如 &quot;Active&quot;）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Stamp 字段</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Stamp *string `json:"Stamp,omitnil,omitempty" name:"Stamp"`
+
+	// <p>标签列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 // Predefined struct for user
@@ -11481,6 +11683,16 @@ type MigrationSummary struct {
 
 	// <p>migration 创建时间</p><p>deprecated</p>
 	CreatedBy *string `json:"CreatedBy,omitnil,omitempty" name:"CreatedBy"`
+}
+
+type MixNodeConfig struct {
+	// <p>GPU机型名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NodeSpec *string `json:"NodeSpec,omitnil,omitempty" name:"NodeSpec"`
+
+	// <p>并发个数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Num *uint64 `json:"Num,omitnil,omitempty" name:"Num"`
 }
 
 // Predefined struct for user
@@ -14025,6 +14237,11 @@ type PrivateConfig struct {
 	Language *string `json:"Language,omitnil,omitempty" name:"Language"`
 }
 
+type ProtocolParams struct {
+	// <p>协议参数（HTTP 函数）</p>
+	WSParams *WSParams `json:"WSParams,omitnil,omitempty" name:"WSParams"`
+}
+
 type Provider struct {
 	// 身份源的唯一标识符，用于在系统内区分不同的身份源。格式要求：2~32 位，仅支持小写英文字母和数字，不可包含空格或特殊字符。创建后不可修改
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
@@ -14212,6 +14429,16 @@ type ProviderResponseParametersMap struct {
 	// 用户角色/分组（groups）的映射字段名。对应 OIDC 标准中的 groups 字段，值为第三方平台返回的用户信息 JSON 中表示用户所属角色或分组的字段路径。支持字符串数组类型的返回值。
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Groups *string `json:"Groups,omitnil,omitempty" name:"Groups"`
+}
+
+type PublicNetConfig struct {
+	// 是否开启公网访问能力取值['DISABLE','ENABLE']
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PublicNetStatus *string `json:"PublicNetStatus,omitnil,omitempty" name:"PublicNetStatus"`
+
+	// Eip配置
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EipConfig *EipConfig `json:"EipConfig,omitnil,omitempty" name:"EipConfig"`
 }
 
 // Predefined struct for user
@@ -15112,6 +15339,47 @@ func (r *SearchClsLogResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type SessionConfig struct {
+	// <p>session 来源，三选一：&#39;HEADER&#39;, &#39;COOKIE&#39;, &#39;QUERY_STRING&#39;</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SessionSource *string `json:"SessionSource,omitnil,omitempty" name:"SessionSource"`
+
+	// <p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SessionName *string `json:"SessionName,omitnil,omitempty" name:"SessionName"`
+
+	// <p>最大并发会话数</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MaximumConcurrencySessionPerInstance *int64 `json:"MaximumConcurrencySessionPerInstance,omitnil,omitempty" name:"MaximumConcurrencySessionPerInstance"`
+
+	// <p>生命周期</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MaximumTTLInSeconds *int64 `json:"MaximumTTLInSeconds,omitnil,omitempty" name:"MaximumTTLInSeconds"`
+
+	// <p>空闲时长</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MaximumIdleTimeInSeconds *int64 `json:"MaximumIdleTimeInSeconds,omitnil,omitempty" name:"MaximumIdleTimeInSeconds"`
+
+	// <p>session 对应的路径信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SessionPath *string `json:"SessionPath,omitnil,omitempty" name:"SessionPath"`
+
+	// <p>自动销毁 FATAL、自动暂停PAUSE， 只有启动安全隔离的时候才会有</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	IdleTimeoutStrategy *string `json:"IdleTimeoutStrategy,omitnil,omitempty" name:"IdleTimeoutStrategy"`
+}
+
+type SessionSourceInfo struct {
+	// <p>session 来源</p><p>枚举值：</p><ul><li>HEADER： 请求头</li><li>COOKIE： 请求cookie</li><li>QUERY_STRING： 请求query</li></ul>
+	SessionSource *string `json:"SessionSource,omitnil,omitempty" name:"SessionSource"`
+
+	// <p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>
+	SessionName *string `json:"SessionName,omitnil,omitempty" name:"SessionName"`
+
+	// <p>session 对应的路径信息</p>
+	SessionPath *string `json:"SessionPath,omitnil,omitempty" name:"SessionPath"`
+}
+
 type StaticCmd struct {
 	// 构建命令
 	BuildCmd *string `json:"BuildCmd,omitnil,omitempty" name:"BuildCmd"`
@@ -15584,6 +15852,9 @@ type UpdateFunctionConfigurationRequestParams struct {
 	// <p>公网访问配置</p>
 	PublicNetConfig *FunctionPublicNetConfig `json:"PublicNetConfig,omitnil,omitempty" name:"PublicNetConfig"`
 
+	// <p>单实例多并发配置。只支持Web函数。</p>
+	InstanceConcurrencyConfig *InstanceConcurrencyConfig `json:"InstanceConcurrencyConfig,omitnil,omitempty" name:"InstanceConcurrencyConfig"`
+
 	// <p>函数运行环境，创建时指定，目前不支持修改。</p>
 	Runtime *string `json:"Runtime,omitnil,omitempty" name:"Runtime"`
 
@@ -15608,14 +15879,32 @@ type UpdateFunctionConfigurationRequestParams struct {
 	// <p>函数要关联的层版本列表，层的版本会按照在列表中顺序依次覆盖。</p>
 	Layers []*FunctionLayer `json:"Layers,omitnil,omitempty" name:"Layers"`
 
+	// <p>函数关联的死信队列信息</p>
+	DeadLetterConfig *DeadLetterConfig `json:"DeadLetterConfig,omitnil,omitempty" name:"DeadLetterConfig"`
+
+	// <p>文件系统配置入参，用于云函数绑定CFS文件系统</p>
+	CfsConfig *CfsConfig `json:"CfsConfig,omitnil,omitempty" name:"CfsConfig"`
+
 	// <p>函数初始化执行超时时间</p>
 	InitTimeout *int64 `json:"InitTimeout,omitnil,omitempty" name:"InitTimeout"`
+
+	// <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+	ProtocolParams *ProtocolParams `json:"ProtocolParams,omitnil,omitempty" name:"ProtocolParams"`
 
 	// <p>是否开启Dns缓存能力。只支持EVENT函数。</p><p>默认值：FALSE</p>
 	DnsCache *string `json:"DnsCache,omitnil,omitempty" name:"DnsCache"`
 
+	// <p>内网访问配置</p>
+	IntranetConfig *IntranetConfigIn `json:"IntranetConfig,omitnil,omitempty" name:"IntranetConfig"`
+
 	// <p>忽略系统日志上报</p>
 	IgnoreSysLog *string `json:"IgnoreSysLog,omitnil,omitempty" name:"IgnoreSysLog"`
+
+	// <p>session源配置</p>
+	SessionSourceConfig []*SessionSourceInfo `json:"SessionSourceConfig,omitnil,omitempty" name:"SessionSourceConfig"`
+
+	// <p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>
+	RequestType *string `json:"RequestType,omitnil,omitempty" name:"RequestType"`
 }
 
 type UpdateFunctionConfigurationRequest struct {
@@ -15645,6 +15934,9 @@ type UpdateFunctionConfigurationRequest struct {
 	// <p>公网访问配置</p>
 	PublicNetConfig *FunctionPublicNetConfig `json:"PublicNetConfig,omitnil,omitempty" name:"PublicNetConfig"`
 
+	// <p>单实例多并发配置。只支持Web函数。</p>
+	InstanceConcurrencyConfig *InstanceConcurrencyConfig `json:"InstanceConcurrencyConfig,omitnil,omitempty" name:"InstanceConcurrencyConfig"`
+
 	// <p>函数运行环境，创建时指定，目前不支持修改。</p>
 	Runtime *string `json:"Runtime,omitnil,omitempty" name:"Runtime"`
 
@@ -15669,14 +15961,32 @@ type UpdateFunctionConfigurationRequest struct {
 	// <p>函数要关联的层版本列表，层的版本会按照在列表中顺序依次覆盖。</p>
 	Layers []*FunctionLayer `json:"Layers,omitnil,omitempty" name:"Layers"`
 
+	// <p>函数关联的死信队列信息</p>
+	DeadLetterConfig *DeadLetterConfig `json:"DeadLetterConfig,omitnil,omitempty" name:"DeadLetterConfig"`
+
+	// <p>文件系统配置入参，用于云函数绑定CFS文件系统</p>
+	CfsConfig *CfsConfig `json:"CfsConfig,omitnil,omitempty" name:"CfsConfig"`
+
 	// <p>函数初始化执行超时时间</p>
 	InitTimeout *int64 `json:"InitTimeout,omitnil,omitempty" name:"InitTimeout"`
+
+	// <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+	ProtocolParams *ProtocolParams `json:"ProtocolParams,omitnil,omitempty" name:"ProtocolParams"`
 
 	// <p>是否开启Dns缓存能力。只支持EVENT函数。</p><p>默认值：FALSE</p>
 	DnsCache *string `json:"DnsCache,omitnil,omitempty" name:"DnsCache"`
 
+	// <p>内网访问配置</p>
+	IntranetConfig *IntranetConfigIn `json:"IntranetConfig,omitnil,omitempty" name:"IntranetConfig"`
+
 	// <p>忽略系统日志上报</p>
 	IgnoreSysLog *string `json:"IgnoreSysLog,omitnil,omitempty" name:"IgnoreSysLog"`
+
+	// <p>session源配置</p>
+	SessionSourceConfig []*SessionSourceInfo `json:"SessionSourceConfig,omitnil,omitempty" name:"SessionSourceConfig"`
+
+	// <p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>
+	RequestType *string `json:"RequestType,omitnil,omitempty" name:"RequestType"`
 }
 
 func (r *UpdateFunctionConfigurationRequest) ToJsonString() string {
@@ -15699,6 +16009,7 @@ func (r *UpdateFunctionConfigurationRequest) FromJsonString(s string) error {
 	delete(f, "Environment")
 	delete(f, "VpcConfig")
 	delete(f, "PublicNetConfig")
+	delete(f, "InstanceConcurrencyConfig")
 	delete(f, "Runtime")
 	delete(f, "Role")
 	delete(f, "InstallDependency")
@@ -15707,9 +16018,15 @@ func (r *UpdateFunctionConfigurationRequest) FromJsonString(s string) error {
 	delete(f, "Publish")
 	delete(f, "L5Enable")
 	delete(f, "Layers")
+	delete(f, "DeadLetterConfig")
+	delete(f, "CfsConfig")
 	delete(f, "InitTimeout")
+	delete(f, "ProtocolParams")
 	delete(f, "DnsCache")
+	delete(f, "IntranetConfig")
 	delete(f, "IgnoreSysLog")
+	delete(f, "SessionSourceConfig")
+	delete(f, "RequestType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateFunctionConfigurationRequest has unknown keys!", "")
 	}
@@ -16228,6 +16545,11 @@ func (r *VerifyPlatformHTTPServiceRouteResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *VerifyPlatformHTTPServiceRouteResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type WSParams struct {
+	// <p>空闲超时时间, 单位秒，默认15s。可配置范围1~1800s。</p>
+	IdleTimeOut *uint64 `json:"IdleTimeOut,omitnil,omitempty" name:"IdleTimeOut"`
 }
 
 type WxGatewayCustomConfig struct {

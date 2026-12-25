@@ -1916,65 +1916,71 @@ func (r *CreateInstanceDrillPairsResponse) FromJsonString(s string) error {
 }
 
 type CreateInstanceModel struct {
-	// 源CVM ID
+	// <p>源CVM ID</p>
 	SourceInstanceId *string `json:"SourceInstanceId,omitnil,omitempty" name:"SourceInstanceId"`
 
-	// 实例计费模式
+	// <p>实例计费模式</p>
 	InstanceChargeType *string `json:"InstanceChargeType,omitnil,omitempty" name:"InstanceChargeType"`
 
-	// 实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。
+	// <p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。</p>
 	Placement *Placement `json:"Placement,omitnil,omitempty" name:"Placement"`
 
-	// 镜像ID
+	// <p>镜像ID</p>
 	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
 
-	// 指定系统盘规格
+	// <p>指定系统盘规格</p>
 	SystemDisk *DiskModel `json:"SystemDisk,omitnil,omitempty" name:"SystemDisk"`
 
-	// 预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。
+	// <p>预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。</p>
 	InstanceChargePrepaid *InstanceChargePrepaid `json:"InstanceChargePrepaid,omitnil,omitempty" name:"InstanceChargePrepaid"`
 
-	// 实例类型
+	// <p>实例类型</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 指定数据盘规格列表
+	// <p>指定数据盘规格列表</p>
 	DataDisks []*DiskModel `json:"DataDisks,omitnil,omitempty" name:"DataDisks"`
 
-	// 私有网络相关信息配置
+	// <p>私有网络相关信息配置</p>
 	VirtualPrivateCloud *VirtualPrivateCloud `json:"VirtualPrivateCloud,omitnil,omitempty" name:"VirtualPrivateCloud"`
 
-	// 公网带宽相关信息设置
+	// <p>公网带宽相关信息设置</p>
 	InternetAccessible *InternetAccessible `json:"InternetAccessible,omitnil,omitempty" name:"InternetAccessible"`
 
-	// 实例显示名称。不传则新实例名为"未命名"。最大长度不能超60个字节。
+	// <p>实例显示名称。不传则新实例名为&quot;未命名&quot;。最大长度不能超60个字节。</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// 实例登录设置
+	// <p>实例登录设置</p>
 	LoginSettings *LoginSettings `json:"LoginSettings,omitnil,omitempty" name:"LoginSettings"`
 
-	// 增强服务配置
+	// <p>增强服务配置</p>
 	EnhancedService *EnhancedService `json:"EnhancedService,omitnil,omitempty" name:"EnhancedService"`
 
-	// 竞价实例最高出价
+	// <p>竞价实例最高出价</p>
 	SpotPrice *string `json:"SpotPrice,omitnil,omitempty" name:"SpotPrice"`
 
-	// 实例主机名
+	// <p>实例主机名</p>
 	HostName *string `json:"HostName,omitnil,omitempty" name:"HostName"`
 
-	// 提供给实例使用的用户数据
+	// <p>提供给实例使用的用户数据</p>
 	UserData *string `json:"UserData,omitnil,omitempty" name:"UserData"`
 
-	// 放置群组ID
+	// <p>放置群组ID</p>
 	DisasterRecoverGroupIds []*string `json:"DisasterRecoverGroupIds,omitnil,omitempty" name:"DisasterRecoverGroupIds"`
 
-	// 关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效
+	// <p>关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效</p>
 	StoppedMode *string `json:"StoppedMode,omitnil,omitempty" name:"StoppedMode"`
 
-	// 容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效
+	// <p>容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效</p>
 	CopyPairId *string `json:"CopyPairId,omitnil,omitempty" name:"CopyPairId"`
 
-	// 容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效
+	// <p>容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效</p>
 	RecoveryTime *string `json:"RecoveryTime,omitnil,omitempty" name:"RecoveryTime"`
+
+	// <p>创建复制对场景使用，目标端加密盘使用的 KMS ID 信息，只有生产端 CVM 包含加密盘时需要传。</p>
+	DiskKmsInfos []*DiskKmsInfo `json:"DiskKmsInfos,omitnil,omitempty" name:"DiskKmsInfos"`
+
+	// <p>实例所属安全组。若不指定该参数，则绑定指定项目下的默认安全组，如默认安全组不存在则将自动创建。</p>
+	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 }
 
 // Predefined struct for user
@@ -5513,14 +5519,22 @@ type DiskInfo struct {
 	ImageFormat *string `json:"ImageFormat,omitnil,omitempty" name:"ImageFormat"`
 }
 
+type DiskKmsInfo struct {
+	// <p>生产端云盘ID</p>
+	SourceDiskId *string `json:"SourceDiskId,omitnil,omitempty" name:"SourceDiskId"`
+
+	// <p>目标端云盘使用的 KMS ID，只有生产端为加密盘时需要传，不传使用默认 KMS。</p>
+	TargetKmsKeyId *string `json:"TargetKmsKeyId,omitnil,omitempty" name:"TargetKmsKeyId"`
+}
+
 type DiskModel struct {
-	// 云盘类型
+	// <p>云盘类型</p>
 	DiskType *string `json:"DiskType,omitnil,omitempty" name:"DiskType"`
 
-	// 云盘大小（单位GB，范围 (0, 32000]）
+	// <p>云盘大小（单位GB，范围 (0, 32000]）</p>
 	DiskSize *int64 `json:"DiskSize,omitnil,omitempty" name:"DiskSize"`
 
-	// 是否随实例删除（仅 DataDisks 元素能传）
+	// <p>是否随实例删除（仅 DataDisks 元素能传）</p>
 	DeleteWithInstance *bool `json:"DeleteWithInstance,omitnil,omitempty" name:"DeleteWithInstance"`
 }
 
@@ -5790,17 +5804,20 @@ type InstanceChargePrepaid struct {
 }
 
 type InternetAccessible struct {
-	// 网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。
+	// <p>网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。</p>
 	InternetChargeType *string `json:"InternetChargeType,omitnil,omitempty" name:"InternetChargeType"`
 
-	// 公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。
+	// <p>公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。</p>
 	InternetMaxBandwidthOut *int64 `json:"InternetMaxBandwidthOut,omitnil,omitempty" name:"InternetMaxBandwidthOut"`
 
-	// 是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。
+	// <p>是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。</p>
 	PublicIpAssigned *bool `json:"PublicIpAssigned,omitnil,omitempty" name:"PublicIpAssigned"`
 
-	// 网络模式：移动:"CMCC"、电信:"CTCC"、联通:"CUCC"。
+	// <p>网络模式：常规BGP线路：&quot;BGP&quot;、移动:&quot;CMCC&quot;、电信:&quot;CTCC&quot;、联通:&quot;CUCC&quot;。</p><p>枚举值：</p><ul><li>BGP： 常规BGP线路</li><li>CMCC： 移动线路</li><li>CTCC： 电信线路</li><li>CUCC： 联通线路</li></ul>
 	InternetServiceProvider *string `json:"InternetServiceProvider,omitnil,omitempty" name:"InternetServiceProvider"`
+
+	// <p>带宽包 ID，计费类型为 BANDWIDTH_PACKAGE 时必传</p>
+	BandwidthPackageId *string `json:"BandwidthPackageId,omitnil,omitempty" name:"BandwidthPackageId"`
 }
 
 type LoginSettings struct {

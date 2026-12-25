@@ -3633,6 +3633,12 @@ type CreateApiKeyRequestParams struct {
 
 	// <p>绑定的推理服务ID（可选，为空表示创建后不绑定任何服务）</p>
 	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
+
+	// <p>负载类型编号</p>
+	WorkloadId *string `json:"WorkloadId,omitnil,omitempty" name:"WorkloadId"`
+
+	// <p>lab 公钥</p>
+	PublicKey *string `json:"PublicKey,omitnil,omitempty" name:"PublicKey"`
 }
 
 type CreateApiKeyRequest struct {
@@ -3643,6 +3649,12 @@ type CreateApiKeyRequest struct {
 
 	// <p>绑定的推理服务ID（可选，为空表示创建后不绑定任何服务）</p>
 	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
+
+	// <p>负载类型编号</p>
+	WorkloadId *string `json:"WorkloadId,omitnil,omitempty" name:"WorkloadId"`
+
+	// <p>lab 公钥</p>
+	PublicKey *string `json:"PublicKey,omitnil,omitempty" name:"PublicKey"`
 }
 
 func (r *CreateApiKeyRequest) ToJsonString() string {
@@ -3659,6 +3671,8 @@ func (r *CreateApiKeyRequest) FromJsonString(s string) error {
 	}
 	delete(f, "Name")
 	delete(f, "ServiceId")
+	delete(f, "WorkloadId")
+	delete(f, "PublicKey")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateApiKeyRequest has unknown keys!", "")
 	}
@@ -3699,6 +3713,24 @@ type CreateApiKeyResponseParams struct {
 
 	// <p>子账号UIN（实际操作者）</p>
 	SubAccountUin *string `json:"SubAccountUin,omitnil,omitempty" name:"SubAccountUin"`
+
+	// <p>负载类型编号</p>
+	WorkloadId *string `json:"WorkloadId,omitnil,omitempty" name:"WorkloadId"`
+
+	// <p>apikey 过期时间</p>
+	ExpiresAt *int64 `json:"ExpiresAt,omitnil,omitempty" name:"ExpiresAt"`
+
+	// <p>通道类型</p>
+	TunnelUrl *string `json:"TunnelUrl,omitnil,omitempty" name:"TunnelUrl"`
+
+	// <p>Lab 上 SSH 服务的主机公钥</p>
+	HostKey *string `json:"HostKey,omitnil,omitempty" name:"HostKey"`
+
+	// <p>用户名称</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>访问地址</p>
+	DashboardUrl *string `json:"DashboardUrl,omitnil,omitempty" name:"DashboardUrl"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`

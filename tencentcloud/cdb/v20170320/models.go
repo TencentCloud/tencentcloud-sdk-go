@@ -170,25 +170,25 @@ func (r *AddTimeWindowResponse) FromJsonString(s string) error {
 }
 
 type AddressInfo struct {
-	// 地址的资源id标识。
+	// <p>地址的资源id标识。</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// 地址所在的vpc。
+	// <p>地址所在的vpc。</p>
 	UniqVpcId *string `json:"UniqVpcId,omitnil,omitempty" name:"UniqVpcId"`
 
-	// 地址所在的子网。
+	// <p>地址所在的子网。</p>
 	UniqSubnetId *string `json:"UniqSubnetId,omitnil,omitempty" name:"UniqSubnetId"`
 
-	// 地址的vip。
+	// <p>地址的vip。</p>
 	Vip *string `json:"Vip,omitnil,omitempty" name:"Vip"`
 
-	// 地址的端口。
+	// <p>地址的端口。</p>
 	VPort *int64 `json:"VPort,omitnil,omitempty" name:"VPort"`
 
-	// 外网地址域名。
+	// <p>外网地址域名。</p>
 	WanDomain *string `json:"WanDomain,omitnil,omitempty" name:"WanDomain"`
 
-	// 外网地址端口。
+	// <p>外网地址端口。</p>
 	WanPort *int64 `json:"WanPort,omitnil,omitempty" name:"WanPort"`
 }
 
@@ -16376,93 +16376,93 @@ type RoGroupAttr struct {
 }
 
 type RoInstanceInfo struct {
-	// RO组对应的主实例的ID
+	// <p>RO组对应的主实例的ID</p>
 	MasterInstanceId *string `json:"MasterInstanceId,omitnil,omitempty" name:"MasterInstanceId"`
 
-	// RO实例在RO组内的状态，可能的值：online-在线，offline-下线
+	// <p>RO实例在RO组内的状态，可能的值：online-在线，offline-下线</p>
 	RoStatus *string `json:"RoStatus,omitnil,omitempty" name:"RoStatus"`
 
-	// RO实例在RO组内上一次下线的时间
+	// <p>RO实例在RO组内上一次下线的时间</p>
 	OfflineTime *string `json:"OfflineTime,omitnil,omitempty" name:"OfflineTime"`
 
-	// RO实例在RO组内的权重
+	// <p>RO实例在RO组内的权重</p>
 	Weight *int64 `json:"Weight,omitnil,omitempty" name:"Weight"`
 
-	// RO实例所在区域名称，如ap-shanghai
+	// <p>RO实例所在区域名称，如ap-shanghai</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// RO可用区的正式名称，如 ap-shanghai-2
+	// <p>RO可用区的正式名称，如 ap-shanghai-2</p>
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// RO实例ID，格式如：cdbro-c1nl9rpv
+	// <p>RO实例ID，格式如：cdbro-c1nl9rpv</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中
+	// <p>RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例
+	// <p>实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例</p>
 	InstanceType *int64 `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// RO实例名称
+	// <p>RO实例名称</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// 按量计费状态，可能的取值：1-正常，2-欠费
+	// <p>按量计费状态，可能的取值：1-正常，2-欠费</p>
 	HourFeeStatus *int64 `json:"HourFeeStatus,omitnil,omitempty" name:"HourFeeStatus"`
 
-	// RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中
+	// <p>RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中</p>
 	TaskStatus *int64 `json:"TaskStatus,omitnil,omitempty" name:"TaskStatus"`
 
-	// RO实例内存大小，单位：MB
+	// <p>RO实例内存大小，单位：MB</p>
 	Memory *int64 `json:"Memory,omitnil,omitempty" name:"Memory"`
 
-	// RO实例硬盘大小，单位：GB
+	// <p>RO实例硬盘大小，单位：GB</p>
 	Volume *int64 `json:"Volume,omitnil,omitempty" name:"Volume"`
 
-	// 每次查询数量
+	// <p>每次查询数量</p>
 	Qps *int64 `json:"Qps,omitnil,omitempty" name:"Qps"`
 
-	// RO实例的内网IP地址
+	// <p>RO实例的内网IP地址</p>
 	Vip *string `json:"Vip,omitnil,omitempty" name:"Vip"`
 
-	// RO实例访问端口
+	// <p>RO实例访问端口</p>
 	Vport *int64 `json:"Vport,omitnil,omitempty" name:"Vport"`
 
-	// RO实例所在私有网络ID
+	// <p>RO实例所在私有网络ID</p>
 	VpcId *int64 `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// RO实例所在私有网络子网ID
+	// <p>RO实例所在私有网络子网ID</p>
 	SubnetId *int64 `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// RO实例规格描述，目前可取值 CUSTOM
+	// <p>RO实例规格描述，目前可取值 CUSTOM</p>
 	DeviceType *string `json:"DeviceType,omitnil,omitempty" name:"DeviceType"`
 
-	// RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0
+	// <p>RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0</p>
 	EngineVersion *string `json:"EngineVersion,omitnil,omitempty" name:"EngineVersion"`
 
-	// RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00
+	// <p>RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00</p>
 	DeadlineTime *string `json:"DeadlineTime,omitnil,omitempty" name:"DeadlineTime"`
 
-	// RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结
+	// <p>RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结</p>
 	PayType *int64 `json:"PayType,omitnil,omitempty" name:"PayType"`
 
-	// RO延迟复制状态。
+	// <p>RO延迟复制状态。</p>
 	ReplicationStatus *string `json:"ReplicationStatus,omitnil,omitempty" name:"ReplicationStatus"`
 }
 
 type RoVipInfo struct {
-	// 只读vip状态
+	// <p>只读vip状态</p>
 	RoVipStatus *int64 `json:"RoVipStatus,omitnil,omitempty" name:"RoVipStatus"`
 
-	// 只读vip的子网
+	// <p>只读vip的子网</p>
 	RoSubnetId *int64 `json:"RoSubnetId,omitnil,omitempty" name:"RoSubnetId"`
 
-	// 只读vip的私有网络
+	// <p>只读vip的私有网络</p>
 	RoVpcId *int64 `json:"RoVpcId,omitnil,omitempty" name:"RoVpcId"`
 
-	// 只读vip的端口号
+	// <p>只读vip的端口号</p>
 	RoVport *int64 `json:"RoVport,omitnil,omitempty" name:"RoVport"`
 
-	// 只读vip
+	// <p>只读vip</p>
 	RoVip *string `json:"RoVip,omitnil,omitempty" name:"RoVip"`
 }
 
