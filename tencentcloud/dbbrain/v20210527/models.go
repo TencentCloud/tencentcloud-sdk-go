@@ -12288,31 +12288,31 @@ type SlowLogHost struct {
 }
 
 type SlowLogInfoItem struct {
-	// 慢日志开始时间，格式: "yyyy-MM-dd HH:mm:ss"
+	// <p>慢日志记录时间，当product=mysql时，如果数据库版本&lt;=8.0.14 记录的是慢sql完成时间，否则记录的是开始执行时间，格式: &quot;yyyy-MM-dd HH:mm:ss&quot;</p>
 	Timestamp *string `json:"Timestamp,omitnil,omitempty" name:"Timestamp"`
 
-	// sql语句
+	// <p>sql语句</p>
 	SqlText *string `json:"SqlText,omitnil,omitempty" name:"SqlText"`
 
-	// 数据库
+	// <p>数据库</p>
 	Database *string `json:"Database,omitnil,omitempty" name:"Database"`
 
-	// User来源
+	// <p>User来源</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// IP来源
+	// <p>IP来源</p>
 	UserHost *string `json:"UserHost,omitnil,omitempty" name:"UserHost"`
 
-	// 执行时间,单位秒
+	// <p>执行时间,单位秒</p>
 	QueryTime *float64 `json:"QueryTime,omitnil,omitempty" name:"QueryTime"`
 
-	// 锁时间,单位秒
+	// <p>锁时间,单位秒</p>
 	LockTime *float64 `json:"LockTime,omitnil,omitempty" name:"LockTime"`
 
-	// 扫描行数
+	// <p>扫描行数</p>
 	RowsExamined *int64 `json:"RowsExamined,omitnil,omitempty" name:"RowsExamined"`
 
-	// 返回行数
+	// <p>返回行数</p>
 	RowsSent *int64 `json:"RowsSent,omitnil,omitempty" name:"RowsSent"`
 
 

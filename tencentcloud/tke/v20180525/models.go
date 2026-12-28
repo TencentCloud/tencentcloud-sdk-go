@@ -1344,10 +1344,10 @@ type ClusterExtraArgs struct {
 }
 
 type ClusterInternalLB struct {
-	// 是否开启内网访问LB
+	// <p>是否开启内网访问LB</p>
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 
-	// 内网访问LB关联的子网Id
+	// <p>内网访问LB关联的子网Id</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 }
@@ -1473,20 +1473,20 @@ type ClusterProperty struct {
 }
 
 type ClusterPublicLB struct {
-	// 是否开启公网访问LB
+	// <p>是否开启公网访问LB</p>
 	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
 
-	// 允许访问的来源CIDR列表
+	// <p>允许访问的来源CIDR列表</p>
 	AllowFromCidrs []*string `json:"AllowFromCidrs,omitnil,omitempty" name:"AllowFromCidrs"`
 
-	// 安全策略放通单个IP或CIDR(例如: "192.168.1.0/24",默认为拒绝所有)
-	SecurityPolicies []*string `json:"SecurityPolicies,omitnil,omitempty" name:"SecurityPolicies"`
-
-	// 外网访问相关的扩展参数，格式为json
+	// <p>外网访问相关的扩展参数，格式为json</p>
 	ExtraParam *string `json:"ExtraParam,omitnil,omitempty" name:"ExtraParam"`
 
-	// 新内外网功能，需要传递安全组
+	// <p>新内外网功能，需要传递安全组</p>
 	SecurityGroup *string `json:"SecurityGroup,omitnil,omitempty" name:"SecurityGroup"`
+
+	// <p>安全策略放通单个IP或CIDR(例如: &quot;192.168.1.0/24&quot;,默认为拒绝所有)</p>
+	SecurityPolicies []*string `json:"SecurityPolicies,omitnil,omitempty" name:"SecurityPolicies"`
 }
 
 type ClusterRollOutSequenceTag struct {
@@ -8486,20 +8486,20 @@ func (r *DescribeClusterInstancesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeClusterKubeconfigRequestParams struct {
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 默认false 获取内网，是否获取外网访问的kubeconfig
+	// <p>默认false 获取内网，是否获取外网访问的kubeconfig</p>
 	IsExtranet *bool `json:"IsExtranet,omitnil,omitempty" name:"IsExtranet"`
 }
 
 type DescribeClusterKubeconfigRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群ID
+	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// 默认false 获取内网，是否获取外网访问的kubeconfig
+	// <p>默认false 获取内网，是否获取外网访问的kubeconfig</p>
 	IsExtranet *bool `json:"IsExtranet,omitnil,omitempty" name:"IsExtranet"`
 }
 
@@ -8525,7 +8525,7 @@ func (r *DescribeClusterKubeconfigRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeClusterKubeconfigResponseParams struct {
-	// 子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）
+	// <p>子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）</p>
 	Kubeconfig *string `json:"Kubeconfig,omitnil,omitempty" name:"Kubeconfig"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -23624,6 +23624,60 @@ type SwitchInfo struct {
 
 	// 当前log-agent版本
 	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
+// Predefined struct for user
+type SyncClusterSecurityGroupVpcCIDRsRequestParams struct {
+	// <p>集群ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+}
+
+type SyncClusterSecurityGroupVpcCIDRsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集群ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+}
+
+func (r *SyncClusterSecurityGroupVpcCIDRsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SyncClusterSecurityGroupVpcCIDRsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ClusterId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SyncClusterSecurityGroupVpcCIDRsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type SyncClusterSecurityGroupVpcCIDRsResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type SyncClusterSecurityGroupVpcCIDRsResponse struct {
+	*tchttp.BaseResponse
+	Response *SyncClusterSecurityGroupVpcCIDRsResponseParams `json:"Response"`
+}
+
+func (r *SyncClusterSecurityGroupVpcCIDRsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SyncClusterSecurityGroupVpcCIDRsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user

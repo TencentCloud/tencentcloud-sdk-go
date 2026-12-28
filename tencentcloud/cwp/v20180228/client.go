@@ -15951,6 +15951,60 @@ func (c *Client) DescribeRansomDefenseTrendWithContext(ctx context.Context, requ
     return
 }
 
+func NewDescribeRaspAutoOpenConfigRequest() (request *DescribeRaspAutoOpenConfigRequest) {
+    request = &DescribeRaspAutoOpenConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cwp", APIVersion, "DescribeRaspAutoOpenConfig")
+    
+    
+    return
+}
+
+func NewDescribeRaspAutoOpenConfigResponse() (response *DescribeRaspAutoOpenConfigResponse) {
+    response = &DescribeRaspAutoOpenConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeRaspAutoOpenConfig
+// 查询新增资产自动开启应用防护配置
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeRaspAutoOpenConfig(request *DescribeRaspAutoOpenConfigRequest) (response *DescribeRaspAutoOpenConfigResponse, err error) {
+    return c.DescribeRaspAutoOpenConfigWithContext(context.Background(), request)
+}
+
+// DescribeRaspAutoOpenConfig
+// 查询新增资产自动开启应用防护配置
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeRaspAutoOpenConfigWithContext(ctx context.Context, request *DescribeRaspAutoOpenConfigRequest) (response *DescribeRaspAutoOpenConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeRaspAutoOpenConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cwp", APIVersion, "DescribeRaspAutoOpenConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeRaspAutoOpenConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeRaspAutoOpenConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeRaspEventCWPRequest() (request *DescribeRaspEventCWPRequest) {
     request = &DescribeRaspEventCWPRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -15975,7 +16029,8 @@ func NewDescribeRaspEventCWPResponse() (response *DescribeRaspEventCWPResponse) 
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 func (c *Client) DescribeRaspEventCWP(request *DescribeRaspEventCWPRequest) (response *DescribeRaspEventCWPResponse, err error) {
     return c.DescribeRaspEventCWPWithContext(context.Background(), request)
 }
@@ -15985,7 +16040,8 @@ func (c *Client) DescribeRaspEventCWP(request *DescribeRaspEventCWPRequest) (res
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 func (c *Client) DescribeRaspEventCWPWithContext(ctx context.Context, request *DescribeRaspEventCWPRequest) (response *DescribeRaspEventCWPResponse, err error) {
     if request == nil {
         request = NewDescribeRaspEventCWPRequest()
@@ -16027,7 +16083,8 @@ func NewDescribeRaspEventDetailCWPResponse() (response *DescribeRaspEventDetailC
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 func (c *Client) DescribeRaspEventDetailCWP(request *DescribeRaspEventDetailCWPRequest) (response *DescribeRaspEventDetailCWPResponse, err error) {
     return c.DescribeRaspEventDetailCWPWithContext(context.Background(), request)
 }
@@ -16037,7 +16094,8 @@ func (c *Client) DescribeRaspEventDetailCWP(request *DescribeRaspEventDetailCWPR
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 func (c *Client) DescribeRaspEventDetailCWPWithContext(ctx context.Context, request *DescribeRaspEventDetailCWPRequest) (response *DescribeRaspEventDetailCWPResponse, err error) {
     if request == nil {
         request = NewDescribeRaspEventDetailCWPRequest()
@@ -16079,7 +16137,8 @@ func NewDescribeRaspEventDetailTCSSResponse() (response *DescribeRaspEventDetail
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 func (c *Client) DescribeRaspEventDetailTCSS(request *DescribeRaspEventDetailTCSSRequest) (response *DescribeRaspEventDetailTCSSResponse, err error) {
     return c.DescribeRaspEventDetailTCSSWithContext(context.Background(), request)
 }
@@ -16089,7 +16148,8 @@ func (c *Client) DescribeRaspEventDetailTCSS(request *DescribeRaspEventDetailTCS
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 func (c *Client) DescribeRaspEventDetailTCSSWithContext(ctx context.Context, request *DescribeRaspEventDetailTCSSRequest) (response *DescribeRaspEventDetailTCSSResponse, err error) {
     if request == nil {
         request = NewDescribeRaspEventDetailTCSSRequest()
@@ -16131,7 +16191,8 @@ func NewDescribeRaspEventTCSSResponse() (response *DescribeRaspEventTCSSResponse
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 func (c *Client) DescribeRaspEventTCSS(request *DescribeRaspEventTCSSRequest) (response *DescribeRaspEventTCSSResponse, err error) {
     return c.DescribeRaspEventTCSSWithContext(context.Background(), request)
 }
@@ -16141,7 +16202,8 @@ func (c *Client) DescribeRaspEventTCSS(request *DescribeRaspEventTCSSRequest) (r
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 func (c *Client) DescribeRaspEventTCSSWithContext(ctx context.Context, request *DescribeRaspEventTCSSRequest) (response *DescribeRaspEventTCSSResponse, err error) {
     if request == nil {
         request = NewDescribeRaspEventTCSSRequest()
@@ -16183,7 +16245,8 @@ func NewDescribeRaspLicenseListResponse() (response *DescribeRaspLicenseListResp
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 func (c *Client) DescribeRaspLicenseList(request *DescribeRaspLicenseListRequest) (response *DescribeRaspLicenseListResponse, err error) {
     return c.DescribeRaspLicenseListWithContext(context.Background(), request)
 }
@@ -16193,7 +16256,8 @@ func (c *Client) DescribeRaspLicenseList(request *DescribeRaspLicenseListRequest
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 func (c *Client) DescribeRaspLicenseListWithContext(ctx context.Context, request *DescribeRaspLicenseListRequest) (response *DescribeRaspLicenseListResponse, err error) {
     if request == nil {
         request = NewDescribeRaspLicenseListRequest()
@@ -28667,6 +28731,60 @@ func (c *Client) ModifyRansomDefenseStrategyStatusWithContext(ctx context.Contex
     request.SetContext(ctx)
     
     response = NewModifyRansomDefenseStrategyStatusResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyRaspAutoOpenConfigRequest() (request *ModifyRaspAutoOpenConfigRequest) {
+    request = &ModifyRaspAutoOpenConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cwp", APIVersion, "ModifyRaspAutoOpenConfig")
+    
+    
+    return
+}
+
+func NewModifyRaspAutoOpenConfigResponse() (response *ModifyRaspAutoOpenConfigResponse) {
+    response = &ModifyRaspAutoOpenConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyRaspAutoOpenConfig
+// 新增或修改新增资产自动开启应用防护的开关与防护配置
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyRaspAutoOpenConfig(request *ModifyRaspAutoOpenConfigRequest) (response *ModifyRaspAutoOpenConfigResponse, err error) {
+    return c.ModifyRaspAutoOpenConfigWithContext(context.Background(), request)
+}
+
+// ModifyRaspAutoOpenConfig
+// 新增或修改新增资产自动开启应用防护的开关与防护配置
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyRaspAutoOpenConfigWithContext(ctx context.Context, request *ModifyRaspAutoOpenConfigRequest) (response *ModifyRaspAutoOpenConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyRaspAutoOpenConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cwp", APIVersion, "ModifyRaspAutoOpenConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyRaspAutoOpenConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyRaspAutoOpenConfigResponse()
     err = c.Send(request, response)
     return
 }

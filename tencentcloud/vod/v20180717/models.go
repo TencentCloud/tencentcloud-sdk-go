@@ -2017,6 +2017,20 @@ type AigcAudioReferenceAudioInfo struct {
 
 	// <p>音频文件 URL，需要外网可访问。当 Type 取值为 Url 时，本参数有效。</p>
 	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
+
+	// <p>参考类型。</p><p>枚举值：</p><ul><li>reference： 参考音乐控制音乐生成。</li><li>vocal： 参考音色控制音乐生成。</li><li>melody： 参考旋律控制音乐生成。</li></ul>
+	ReferenceType *string `json:"ReferenceType,omitnil,omitempty" name:"ReferenceType"`
+}
+
+type AigcAudioReferenceImageInfo struct {
+	// <p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>视频文件的媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。</p>
+	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
+
+	// <p>参考图片URL，需要外网可访问。当 Type 取值为 Url 时，本参数有效。</p>
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
 }
 
 type AigcAudioReferenceVideoInfo struct {
@@ -2074,6 +2088,9 @@ type AigcAudioTaskInput struct {
 
 	// <p>参考音频信息</p>
 	AudioInfos []*AigcAudioReferenceAudioInfo `json:"AudioInfos,omitnil,omitempty" name:"AudioInfos"`
+
+	// <p>参考图片信息。</p>
+	ImageInfos []*AigcAudioReferenceImageInfo `json:"ImageInfos,omitnil,omitempty" name:"ImageInfos"`
 
 	// <p>参考视频信息</p>
 	VideoInfos []*AigcAudioReferenceVideoInfo `json:"VideoInfos,omitnil,omitempty" name:"VideoInfos"`
@@ -6063,6 +6080,9 @@ type CreateAigcAudioTaskRequestParams struct {
 	// <p>参考视频信息</p>
 	VideoInfos []*AigcAudioReferenceVideoInfo `json:"VideoInfos,omitnil,omitempty" name:"VideoInfos"`
 
+	// <p>参考图片信息</p>
+	ImageInfos []*AigcAudioReferenceImageInfo `json:"ImageInfos,omitnil,omitempty" name:"ImageInfos"`
+
 	// <p>传入参考音频信息。</p><p>比如传入音频生成音乐时需要传入。</p>
 	AudioInfos []*AigcAudioReferenceAudioInfo `json:"AudioInfos,omitnil,omitempty" name:"AudioInfos"`
 
@@ -6094,6 +6114,9 @@ type CreateAigcAudioTaskRequest struct {
 	// <p>参考视频信息</p>
 	VideoInfos []*AigcAudioReferenceVideoInfo `json:"VideoInfos,omitnil,omitempty" name:"VideoInfos"`
 
+	// <p>参考图片信息</p>
+	ImageInfos []*AigcAudioReferenceImageInfo `json:"ImageInfos,omitnil,omitempty" name:"ImageInfos"`
+
 	// <p>传入参考音频信息。</p><p>比如传入音频生成音乐时需要传入。</p>
 	AudioInfos []*AigcAudioReferenceAudioInfo `json:"AudioInfos,omitnil,omitempty" name:"AudioInfos"`
 
@@ -6122,6 +6145,7 @@ func (r *CreateAigcAudioTaskRequest) FromJsonString(s string) error {
 	delete(f, "SceneType")
 	delete(f, "Prompt")
 	delete(f, "VideoInfos")
+	delete(f, "ImageInfos")
 	delete(f, "AudioInfos")
 	delete(f, "OutputConfig")
 	delete(f, "AdditionalParameters")

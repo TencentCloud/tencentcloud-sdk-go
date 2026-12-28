@@ -21,6 +21,70 @@ import (
 )
 
 // Predefined struct for user
+type AddDBCustomClusterContainerSubnetsRequestParams struct {
+	// <p>集群ID</p><p>参数格式：dbcc-vduu0jih</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>集群容器子网</p><p>参数格式：subnet-clk8il4i</p>
+	SubnetIds []*string `json:"SubnetIds,omitnil,omitempty" name:"SubnetIds"`
+}
+
+type AddDBCustomClusterContainerSubnetsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集群ID</p><p>参数格式：dbcc-vduu0jih</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>集群容器子网</p><p>参数格式：subnet-clk8il4i</p>
+	SubnetIds []*string `json:"SubnetIds,omitnil,omitempty" name:"SubnetIds"`
+}
+
+func (r *AddDBCustomClusterContainerSubnetsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddDBCustomClusterContainerSubnetsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ClusterId")
+	delete(f, "SubnetIds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AddDBCustomClusterContainerSubnetsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type AddDBCustomClusterContainerSubnetsResponseParams struct {
+	// <p>本次添加容器子网的任务ID</p>
+	TaskId *uint64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type AddDBCustomClusterContainerSubnetsResponse struct {
+	*tchttp.BaseResponse
+	Response *AddDBCustomClusterContainerSubnetsResponseParams `json:"Response"`
+}
+
+func (r *AddDBCustomClusterContainerSubnetsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *AddDBCustomClusterContainerSubnetsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type AddNodesToDBCustomClusterRequestParams struct {
 	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
@@ -226,6 +290,9 @@ type CreateDBCustomClusterRequestParams struct {
 	// <p>集群标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
+	// <p>组件配置</p>
+	Addons []*DBCustomAddonSpec `json:"Addons,omitnil,omitempty" name:"Addons"`
+
 	// <p>客户端Token</p>
 	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 
@@ -254,6 +321,9 @@ type CreateDBCustomClusterRequest struct {
 	// <p>集群标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
+	// <p>组件配置</p>
+	Addons []*DBCustomAddonSpec `json:"Addons,omitnil,omitempty" name:"Addons"`
+
 	// <p>客户端Token</p>
 	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 
@@ -281,6 +351,7 @@ func (r *CreateDBCustomClusterRequest) FromJsonString(s string) error {
 	delete(f, "ApiServerNetwork")
 	delete(f, "ClusterDescription")
 	delete(f, "Tags")
+	delete(f, "Addons")
 	delete(f, "ClientToken")
 	delete(f, "DryRun")
 	delete(f, "DeletionProtection")
@@ -645,6 +716,31 @@ func (r *CreateDBCustomNodesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type DBCustomAddon struct {
+	// <p>组件名称</p>
+	AddonName *string `json:"AddonName,omitnil,omitempty" name:"AddonName"`
+
+	// <p>组件展示名称</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>组件版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// <p>组件描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>是否默认启用</p><p>枚举值：</p><ul><li>true： 默认启用</li><li>false： 默认不启用</li></ul>
+	DefaultEnabled *bool `json:"DefaultEnabled,omitnil,omitempty" name:"DefaultEnabled"`
+}
+
+type DBCustomAddonSpec struct {
+	// <p>组件名称</p>
+	AddonName *string `json:"AddonName,omitnil,omitempty" name:"AddonName"`
+
+	// <p>启用状态</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+}
+
 type DBCustomCluster struct {
 	// <p>集群ID</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
@@ -679,6 +775,26 @@ type DBCustomCluster struct {
 
 	// <p>是否启用集群删除保护</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
 	DeletionProtection *bool `json:"DeletionProtection,omitnil,omitempty" name:"DeletionProtection"`
+}
+
+type DBCustomClusterAddon struct {
+	// <p>组件名称</p>
+	AddonName *string `json:"AddonName,omitnil,omitempty" name:"AddonName"`
+
+	// <p>展示名称</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>组件版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// <p>组件描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>下发状态</p><p>枚举值：</p><ul><li>true： 已下发至集群</li><li>false： 还未下发至集群</li></ul>
+	Applied *bool `json:"Applied,omitnil,omitempty" name:"Applied"`
 }
 
 type DBCustomClusterNode struct {
@@ -815,6 +931,9 @@ type DBCustomNode struct {
 
 	// <p>节点的操作系统镜像ID</p>
 	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>镜像类型</p><p>枚举值：</p><ul><li>PUBLIC_IMAGE： 公共镜像</li><li>PRIVATE_IMAGE： 私有镜像</li></ul>
+	ImageType *string `json:"ImageType,omitnil,omitempty" name:"ImageType"`
 
 	// <p>节点SSH Endpoint 所属的VPC ID</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
@@ -1110,6 +1229,195 @@ func (r *DeleteDBCustomNodesDisasterRecoverGroupResponse) ToJsonString() string 
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteDBCustomNodesDisasterRecoverGroupResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDBCustomAddonsRequestParams struct {
+
+}
+
+type DescribeDBCustomAddonsRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DescribeDBCustomAddonsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDBCustomAddonsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDBCustomAddonsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDBCustomAddonsResponseParams struct {
+	// <p>DB Custom 支持的组件列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AddonSet []*DBCustomAddon `json:"AddonSet,omitnil,omitempty" name:"AddonSet"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDBCustomAddonsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDBCustomAddonsResponseParams `json:"Response"`
+}
+
+func (r *DescribeDBCustomAddonsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDBCustomAddonsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDBCustomClusterAddonConfigRequestParams struct {
+	// <p>集群 ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>组件名称</p>
+	AddonName *string `json:"AddonName,omitnil,omitempty" name:"AddonName"`
+}
+
+type DescribeDBCustomClusterAddonConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集群 ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>组件名称</p>
+	AddonName *string `json:"AddonName,omitnil,omitempty" name:"AddonName"`
+}
+
+func (r *DescribeDBCustomClusterAddonConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDBCustomClusterAddonConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ClusterId")
+	delete(f, "AddonName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDBCustomClusterAddonConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDBCustomClusterAddonConfigResponseParams struct {
+	// <p>组件名称</p>
+	AddonName *string `json:"AddonName,omitnil,omitempty" name:"AddonName"`
+
+	// <p>组件配置</p>
+	AddonConfig *string `json:"AddonConfig,omitnil,omitempty" name:"AddonConfig"`
+
+	// <p>组件版本号</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// <p>组件启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>配置下发状态</p><p>枚举值：</p><ul><li>true： 已下发</li><li>false： 下发中</li></ul>
+	Applied *bool `json:"Applied,omitnil,omitempty" name:"Applied"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDBCustomClusterAddonConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDBCustomClusterAddonConfigResponseParams `json:"Response"`
+}
+
+func (r *DescribeDBCustomClusterAddonConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDBCustomClusterAddonConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDBCustomClusterAddonsRequestParams struct {
+	// <p>集群 ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+}
+
+type DescribeDBCustomClusterAddonsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集群 ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+}
+
+func (r *DescribeDBCustomClusterAddonsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDBCustomClusterAddonsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ClusterId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDBCustomClusterAddonsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDBCustomClusterAddonsResponseParams struct {
+	// <p>组件列表</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	AddonSet []*DBCustomClusterAddon `json:"AddonSet,omitnil,omitempty" name:"AddonSet"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDBCustomClusterAddonsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDBCustomClusterAddonsResponseParams `json:"Response"`
+}
+
+func (r *DescribeDBCustomClusterAddonsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDBCustomClusterAddonsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -3311,6 +3619,84 @@ type MetaResource struct {
 
 	// <p>POD数量</p><p>单位：个</p>
 	Pods *uint64 `json:"Pods,omitnil,omitempty" name:"Pods"`
+}
+
+// Predefined struct for user
+type ModifyDBCustomClusterAddonRequestParams struct {
+	// <p>集群 ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>组件名称</p>
+	AddonName *string `json:"AddonName,omitnil,omitempty" name:"AddonName"`
+
+	// <p>启用或禁用组件功能</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 禁用</li></ul>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>组件配置</p><p>需要填写完整的 Json 文本，如果需要清空规则，则直接传 &quot;{}&quot;。</p>
+	AddonConfig *string `json:"AddonConfig,omitnil,omitempty" name:"AddonConfig"`
+}
+
+type ModifyDBCustomClusterAddonRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集群 ID</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>组件名称</p>
+	AddonName *string `json:"AddonName,omitnil,omitempty" name:"AddonName"`
+
+	// <p>启用或禁用组件功能</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 禁用</li></ul>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// <p>组件配置</p><p>需要填写完整的 Json 文本，如果需要清空规则，则直接传 &quot;{}&quot;。</p>
+	AddonConfig *string `json:"AddonConfig,omitnil,omitempty" name:"AddonConfig"`
+}
+
+func (r *ModifyDBCustomClusterAddonRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDBCustomClusterAddonRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ClusterId")
+	delete(f, "AddonName")
+	delete(f, "Enabled")
+	delete(f, "AddonConfig")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyDBCustomClusterAddonRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyDBCustomClusterAddonResponseParams struct {
+	// <p>任务 ID</p>
+	TaskId *uint64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyDBCustomClusterAddonResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyDBCustomClusterAddonResponseParams `json:"Response"`
+}
+
+func (r *ModifyDBCustomClusterAddonResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDBCustomClusterAddonResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user

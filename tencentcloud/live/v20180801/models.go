@@ -2582,14 +2582,14 @@ type CreateAvatarEditingLiveRequestParams struct {
 	// <p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
-	// <p>编辑所需要的源图片</p>
-	ImageUrls []*string `json:"ImageUrls,omitnil,omitempty" name:"ImageUrls"`
+	// <p>编辑场景的原素材</p>
+	Images []*string `json:"Images,omitnil,omitempty" name:"Images"`
 
 	// <p>想编辑的内容提示词</p>
 	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
 
 	// <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
-	Enhance *string `json:"Enhance,omitnil,omitempty" name:"Enhance"`
+	Enhance *bool `json:"Enhance,omitnil,omitempty" name:"Enhance"`
 }
 
 type CreateAvatarEditingLiveRequest struct {
@@ -2610,14 +2610,14 @@ type CreateAvatarEditingLiveRequest struct {
 	// <p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
-	// <p>编辑所需要的源图片</p>
-	ImageUrls []*string `json:"ImageUrls,omitnil,omitempty" name:"ImageUrls"`
+	// <p>编辑场景的原素材</p>
+	Images []*string `json:"Images,omitnil,omitempty" name:"Images"`
 
 	// <p>想编辑的内容提示词</p>
 	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
 
 	// <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
-	Enhance *string `json:"Enhance,omitnil,omitempty" name:"Enhance"`
+	Enhance *bool `json:"Enhance,omitnil,omitempty" name:"Enhance"`
 }
 
 func (r *CreateAvatarEditingLiveRequest) ToJsonString() string {
@@ -2637,7 +2637,7 @@ func (r *CreateAvatarEditingLiveRequest) FromJsonString(s string) error {
 	delete(f, "EditingType")
 	delete(f, "PublishCdnUrl")
 	delete(f, "Model")
-	delete(f, "ImageUrls")
+	delete(f, "Images")
 	delete(f, "Prompt")
 	delete(f, "Enhance")
 	if len(f) > 0 {
@@ -26323,11 +26323,11 @@ type SwitchAvatarEditingSceneRequestParams struct {
 	// <p>想编辑的内容提示词</p>
 	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
 
-	// <p>编辑所需要的源图片</p>
-	ImageUrls []*string `json:"ImageUrls,omitnil,omitempty" name:"ImageUrls"`
+	// <p>编辑场景时的素材</p>
+	Images []*string `json:"Images,omitnil,omitempty" name:"Images"`
 
 	// <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
-	Enhance *string `json:"Enhance,omitnil,omitempty" name:"Enhance"`
+	Enhance *bool `json:"Enhance,omitnil,omitempty" name:"Enhance"`
 }
 
 type SwitchAvatarEditingSceneRequest struct {
@@ -26348,11 +26348,11 @@ type SwitchAvatarEditingSceneRequest struct {
 	// <p>想编辑的内容提示词</p>
 	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
 
-	// <p>编辑所需要的源图片</p>
-	ImageUrls []*string `json:"ImageUrls,omitnil,omitempty" name:"ImageUrls"`
+	// <p>编辑场景时的素材</p>
+	Images []*string `json:"Images,omitnil,omitempty" name:"Images"`
 
 	// <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
-	Enhance *string `json:"Enhance,omitnil,omitempty" name:"Enhance"`
+	Enhance *bool `json:"Enhance,omitnil,omitempty" name:"Enhance"`
 }
 
 func (r *SwitchAvatarEditingSceneRequest) ToJsonString() string {
@@ -26372,7 +26372,7 @@ func (r *SwitchAvatarEditingSceneRequest) FromJsonString(s string) error {
 	delete(f, "ImageUrl")
 	delete(f, "Model")
 	delete(f, "Prompt")
-	delete(f, "ImageUrls")
+	delete(f, "Images")
 	delete(f, "Enhance")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SwitchAvatarEditingSceneRequest has unknown keys!", "")

@@ -257,8 +257,23 @@ const (
 	// 源站不能和域名一致。
 	INVALIDPARAMETER_CONFLICTHOSTORIGIN = "InvalidParameter.ConflictHostOrigin"
 
+	// Content 和 ContentMD5 不能同时传入。
+	INVALIDPARAMETER_CONTENTANDCONTENTMD5CONFLICT = "InvalidParameter.ContentAndContentMD5Conflict"
+
+	// Content 和 ContentUploadId 不能同时传入。
+	INVALIDPARAMETER_CONTENTANDUPLOADIDCONFLICT = "InvalidParameter.ContentAndUploadIdConflict"
+
 	// 函数内容超过大小限制。
 	INVALIDPARAMETER_CONTENTEXCEEDSLIMIT = "InvalidParameter.ContentExceedsLimit"
+
+	// 上传的配置文件 MD5 与获取上传链接时声明的 ContentMD5 不一致。
+	INVALIDPARAMETER_CONTENTMD5MISMATCH = "InvalidParameter.ContentMD5Mismatch"
+
+	// 找不到该 MD5 对应的上传文件：未通过 GetConfigContentUploadUrl 为当前站点获取过上传链接、已超过 1 天，或已不在该站点最近 10 个上传文件之内。请重新调用 GetConfigContentUploadUrl 并上传。
+	INVALIDPARAMETER_CONTENTMD5NOTFOUND = "InvalidParameter.ContentMD5NotFound"
+
+	// 上传的配置文件大小与获取上传链接时声明的大小不一致。
+	INVALIDPARAMETER_CONTENTSIZEMISMATCH = "InvalidParameter.ContentSizeMismatch"
 
 	// 域名加速区域，无法支持该预热回源限速区域配置，请调整后重新提交。
 	INVALIDPARAMETER_DOMAINAREANOTSUPPORTPREFETCHORIGINLIMITAREA = "InvalidParameter.DomainAreaNotSupportPrefetchOriginLimitArea"
@@ -875,6 +890,9 @@ const (
 	// 过滤项过多。
 	INVALIDPARAMETER_TOOMANYFILTERS = "InvalidParameter.TooManyFilters"
 
+	// 指定的 UploadId 不存在或已过期，请重新申请上传链接并完成文件上传后重试。
+	INVALIDPARAMETER_UPLOADIDNOTFOUND = "InvalidParameter.UploadIdNotFound"
+
 	// 文件上传链接存在问题。
 	INVALIDPARAMETER_UPLOADURL = "InvalidParameter.UploadUrl"
 
@@ -1115,6 +1133,9 @@ const (
 	// 本次提交的资源数超过上限。
 	LIMITEXCEEDED_BATCHQUOTA = "LimitExceeded.BatchQuota"
 
+	// 配置内容大小超出限制。
+	LIMITEXCEEDED_CONTENTSIZEEXCEEDSLIMIT = "LimitExceeded.ContentSizeExceedsLimit"
+
 	// 实时日志自定义字段正则类型字段数量超过限制
 	LIMITEXCEEDED_CUSTOMLOGFIELDREGEXLIMITEXCEEDED = "LimitExceeded.CustomLogFieldRegexLimitExceeded"
 
@@ -1126,6 +1147,9 @@ const (
 
 	// 推理服务数量超限。
 	LIMITEXCEEDED_INFERENCESERVICE = "LimitExceeded.InferenceService"
+
+	// 大配置请求过多，请稍后重试。
+	LIMITEXCEEDED_LARGECONFIGCONCURRENCY = "LimitExceeded.LargeConfigConcurrency"
 
 	// 负载均衡数量超过限制。
 	LIMITEXCEEDED_LOADBALANCINGCOUNTLIMITEXCEEDED = "LimitExceeded.LoadBalancingCountLimitExceeded"

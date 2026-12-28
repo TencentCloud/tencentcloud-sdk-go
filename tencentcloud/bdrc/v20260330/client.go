@@ -75,7 +75,6 @@ func NewApplyBackupGroupResponse() (response *ApplyBackupGroupResponse) {
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
 //  INVALIDPARAMETER_SHOULDCONVERTBACKUPTOIMAGE = "InvalidParameter.ShouldConvertBackupToImage"
 //  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
-//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCEINUSE_RESOURCEBUSY = "ResourceInUse.ResourceBusy"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 //  RESOURCEUNAVAILABLE_NOTSUPPORTED = "ResourceUnavailable.NotSupported"
@@ -97,7 +96,6 @@ func (c *Client) ApplyBackupGroup(request *ApplyBackupGroupRequest) (response *A
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
 //  INVALIDPARAMETER_SHOULDCONVERTBACKUPTOIMAGE = "InvalidParameter.ShouldConvertBackupToImage"
 //  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
-//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCEINUSE_RESOURCEBUSY = "ResourceInUse.ResourceBusy"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 //  RESOURCEUNAVAILABLE_NOTSUPPORTED = "ResourceUnavailable.NotSupported"
@@ -146,13 +144,13 @@ func NewBindAutoBackupPolicyResponse() (response *BindAutoBackupPolicyResponse) 
 // 可能返回的错误码:
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
 //  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
-//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_AUTOBACKUPPOLICYNOTFOUND = "ResourceNotFound.AutoBackupPolicyNotFound"
 //  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
 //  RESOURCEUNAVAILABLE_NOTSUPPORTED = "ResourceUnavailable.NotSupported"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
 //  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
 func (c *Client) BindAutoBackupPolicy(request *BindAutoBackupPolicyRequest) (response *BindAutoBackupPolicyResponse, err error) {
     return c.BindAutoBackupPolicyWithContext(context.Background(), request)
@@ -164,13 +162,13 @@ func (c *Client) BindAutoBackupPolicy(request *BindAutoBackupPolicyRequest) (res
 // 可能返回的错误码:
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
 //  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
-//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_AUTOBACKUPPOLICYNOTFOUND = "ResourceNotFound.AutoBackupPolicyNotFound"
 //  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
 //  RESOURCEUNAVAILABLE_NOTSUPPORTED = "ResourceUnavailable.NotSupported"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
 //  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
 func (c *Client) BindAutoBackupPolicyWithContext(ctx context.Context, request *BindAutoBackupPolicyRequest) (response *BindAutoBackupPolicyResponse, err error) {
     if request == nil {
@@ -268,18 +266,16 @@ func NewCreateBackupGroupResponse() (response *CreateBackupGroupResponse) {
 // 可能返回的错误码:
 //  FAILEDOPERATION_TRADERESOURCEDELIVERYFAILED = "FailedOperation.TradeResourceDeliveryFailed"
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
-//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
-//  INVALIDPARAMETER_NOTHAVEPAYMENTRIGHT = "InvalidParameter.NotHavePaymentRight"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
 //  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
-//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCEINUSE_DISKROLLBACKING = "ResourceInUse.DiskRollbacking"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 //  RESOURCEUNAVAILABLE_BACKUPCREATING = "ResourceUnavailable.BackupCreating"
 //  RESOURCEUNAVAILABLE_SNAPSHOTCREATING = "ResourceUnavailable.SnapshotCreating"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 //  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
+//  UNAUTHORIZEDOPERATION_NOTHAVEPAYMENTRIGHT = "UnauthorizedOperation.NotHavePaymentRight"
 //  UNSUPPORTEDOPERATION_STATEERROR = "UnsupportedOperation.StateError"
 func (c *Client) CreateBackupGroup(request *CreateBackupGroupRequest) (response *CreateBackupGroupResponse, err error) {
     return c.CreateBackupGroupWithContext(context.Background(), request)
@@ -291,18 +287,16 @@ func (c *Client) CreateBackupGroup(request *CreateBackupGroupRequest) (response 
 // 可能返回的错误码:
 //  FAILEDOPERATION_TRADERESOURCEDELIVERYFAILED = "FailedOperation.TradeResourceDeliveryFailed"
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
-//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
-//  INVALIDPARAMETER_NOTHAVEPAYMENTRIGHT = "InvalidParameter.NotHavePaymentRight"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
 //  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
-//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCEINUSE_DISKROLLBACKING = "ResourceInUse.DiskRollbacking"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 //  RESOURCEUNAVAILABLE_BACKUPCREATING = "ResourceUnavailable.BackupCreating"
 //  RESOURCEUNAVAILABLE_SNAPSHOTCREATING = "ResourceUnavailable.SnapshotCreating"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 //  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
+//  UNAUTHORIZEDOPERATION_NOTHAVEPAYMENTRIGHT = "UnauthorizedOperation.NotHavePaymentRight"
 //  UNSUPPORTEDOPERATION_STATEERROR = "UnsupportedOperation.StateError"
 func (c *Client) CreateBackupGroupWithContext(ctx context.Context, request *CreateBackupGroupRequest) (response *CreateBackupGroupResponse, err error) {
     if request == nil {
@@ -599,6 +593,7 @@ func NewCreateFileBackupResponse() (response *CreateFileBackupResponse) {
 //
 // 可能返回的错误码:
 //  INTERNALERROR_BILLINGDELIVERYTIMEOUT = "InternalError.BillingDeliveryTimeout"
+//  INTERNALERROR_CFSCLOUDAPIERROR = "InternalError.CfsCloudApiError"
 //  INTERNALERROR_CLOUDAPITIMEOUT = "InternalError.CloudApiTimeout"
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
 //  INTERNALERROR_COSBUCKETCHECKFAILED = "InternalError.CosBucketCheckFailed"
@@ -609,6 +604,7 @@ func NewCreateFileBackupResponse() (response *CreateFileBackupResponse) {
 //  INVALIDPARAMETER_PATHNESTED = "InvalidParameter.PathNested"
 //  INVALIDPARAMETERVALUE_VAULTSTATEERROR = "InvalidParameterValue.VaultStateError"
 //  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_CFSFILESYSTEMQUOTA = "ResourceInsufficient.CfsFilesystemQuota"
 //  RESOURCENOTFOUND_AGENTNOTINSTALLED = "ResourceNotFound.AgentNotInstalled"
 //  RESOURCENOTFOUND_BACKUPPLANNOTEXIST = "ResourceNotFound.BackupPlanNotExist"
 //  RESOURCENOTFOUND_BACKUPSOURCENOTEXIST = "ResourceNotFound.BackupSourceNotExist"
@@ -634,6 +630,7 @@ func (c *Client) CreateFileBackup(request *CreateFileBackupRequest) (response *C
 //
 // 可能返回的错误码:
 //  INTERNALERROR_BILLINGDELIVERYTIMEOUT = "InternalError.BillingDeliveryTimeout"
+//  INTERNALERROR_CFSCLOUDAPIERROR = "InternalError.CfsCloudApiError"
 //  INTERNALERROR_CLOUDAPITIMEOUT = "InternalError.CloudApiTimeout"
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
 //  INTERNALERROR_COSBUCKETCHECKFAILED = "InternalError.CosBucketCheckFailed"
@@ -644,6 +641,7 @@ func (c *Client) CreateFileBackup(request *CreateFileBackupRequest) (response *C
 //  INVALIDPARAMETER_PATHNESTED = "InvalidParameter.PathNested"
 //  INVALIDPARAMETERVALUE_VAULTSTATEERROR = "InvalidParameterValue.VaultStateError"
 //  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_CFSFILESYSTEMQUOTA = "ResourceInsufficient.CfsFilesystemQuota"
 //  RESOURCENOTFOUND_AGENTNOTINSTALLED = "ResourceNotFound.AgentNotInstalled"
 //  RESOURCENOTFOUND_BACKUPPLANNOTEXIST = "ResourceNotFound.BackupPlanNotExist"
 //  RESOURCENOTFOUND_BACKUPSOURCENOTEXIST = "ResourceNotFound.BackupSourceNotExist"
@@ -702,11 +700,12 @@ func NewCreateFileBackupPlanResponse() (response *CreateFileBackupPlanResponse) 
 // 可能返回的错误码:
 //  INTERNALERROR_COSBUCKETCHECKFAILED = "InternalError.CosBucketCheckFailed"
 //  INTERNALERROR_CVMQUERYFAILED = "InternalError.CvmQueryFailed"
+//  INVALIDPARAMETER_EXCLUDEPATHCONFLICT = "InvalidParameter.ExcludePathConflict"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_PATHNESTED = "InvalidParameter.PathNested"
-//  INVALIDPARAMETER_POLICYNOTSUPPORTVAULT = "InvalidParameter.PolicyNotSupportVault"
 //  INVALIDPARAMETER_POLICYTYPEMISMATCH = "InvalidParameter.PolicyTypeMismatch"
 //  INVALIDPARAMETER_POLICYVAULTCONFLICT = "InvalidParameter.PolicyVaultConflict"
-//  INVALIDPARAMETERVALUE_CVMINSTANCENOTEXIST = "InvalidParameterValue.CvmInstanceNotExist"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_POLICYNOTAVAILABLE = "InvalidParameterValue.PolicyNotAvailable"
 //  INVALIDPARAMETERVALUE_VAULTSTATEERROR = "InvalidParameterValue.VaultStateError"
 //  RESOURCENOTFOUND_AGENTNOTINSTALLED = "ResourceNotFound.AgentNotInstalled"
@@ -728,11 +727,12 @@ func (c *Client) CreateFileBackupPlan(request *CreateFileBackupPlanRequest) (res
 // 可能返回的错误码:
 //  INTERNALERROR_COSBUCKETCHECKFAILED = "InternalError.CosBucketCheckFailed"
 //  INTERNALERROR_CVMQUERYFAILED = "InternalError.CvmQueryFailed"
+//  INVALIDPARAMETER_EXCLUDEPATHCONFLICT = "InvalidParameter.ExcludePathConflict"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_PATHNESTED = "InvalidParameter.PathNested"
-//  INVALIDPARAMETER_POLICYNOTSUPPORTVAULT = "InvalidParameter.PolicyNotSupportVault"
 //  INVALIDPARAMETER_POLICYTYPEMISMATCH = "InvalidParameter.PolicyTypeMismatch"
 //  INVALIDPARAMETER_POLICYVAULTCONFLICT = "InvalidParameter.PolicyVaultConflict"
-//  INVALIDPARAMETERVALUE_CVMINSTANCENOTEXIST = "InvalidParameterValue.CvmInstanceNotExist"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_POLICYNOTAVAILABLE = "InvalidParameterValue.PolicyNotAvailable"
 //  INVALIDPARAMETERVALUE_VAULTSTATEERROR = "InvalidParameterValue.VaultStateError"
 //  RESOURCENOTFOUND_AGENTNOTINSTALLED = "ResourceNotFound.AgentNotInstalled"
@@ -784,13 +784,15 @@ func NewCreateFileRestoreTaskResponse() (response *CreateFileRestoreTaskResponse
 // 创建恢复任务。
 //
 // 可能返回的错误码:
-//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CFSCLOUDAPIERROR = "InternalError.CfsCloudApiError"
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
 //  INTERNALERROR_COSBUCKETCHECKFAILED = "InternalError.CosBucketCheckFailed"
 //  INTERNALERROR_RESTORETASKENQUEUEPENDING = "InternalError.RestoreTaskEnqueuePending"
+//  INVALIDPARAMETER_RESOURCETYPEMISMATCH = "InvalidParameter.ResourceTypeMismatch"
 //  INVALIDPARAMETERVALUE_INVALIDCONFLICTSTRATEGY = "InvalidParameterValue.InvalidConflictStrategy"
 //  INVALIDPARAMETERVALUE_PATHTOOLONG = "InvalidParameterValue.PathTooLong"
 //  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_CFSFILESYSTEMQUOTA = "ResourceInsufficient.CfsFilesystemQuota"
 //  RESOURCENOTFOUND_AGENTNOTINSTALLED = "ResourceNotFound.AgentNotInstalled"
 //  RESOURCENOTFOUND_FILEBACKUPNOTEXIST = "ResourceNotFound.FileBackupNotExist"
 //  RESOURCENOTFOUND_RESTORETARGETNOTEXIST = "ResourceNotFound.RestoreTargetNotExist"
@@ -807,13 +809,15 @@ func (c *Client) CreateFileRestoreTask(request *CreateFileRestoreTaskRequest) (r
 // 创建恢复任务。
 //
 // 可能返回的错误码:
-//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CFSCLOUDAPIERROR = "InternalError.CfsCloudApiError"
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
 //  INTERNALERROR_COSBUCKETCHECKFAILED = "InternalError.CosBucketCheckFailed"
 //  INTERNALERROR_RESTORETASKENQUEUEPENDING = "InternalError.RestoreTaskEnqueuePending"
+//  INVALIDPARAMETER_RESOURCETYPEMISMATCH = "InvalidParameter.ResourceTypeMismatch"
 //  INVALIDPARAMETERVALUE_INVALIDCONFLICTSTRATEGY = "InvalidParameterValue.InvalidConflictStrategy"
 //  INVALIDPARAMETERVALUE_PATHTOOLONG = "InvalidParameterValue.PathTooLong"
 //  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_CFSFILESYSTEMQUOTA = "ResourceInsufficient.CfsFilesystemQuota"
 //  RESOURCENOTFOUND_AGENTNOTINSTALLED = "ResourceNotFound.AgentNotInstalled"
 //  RESOURCENOTFOUND_FILEBACKUPNOTEXIST = "ResourceNotFound.FileBackupNotExist"
 //  RESOURCENOTFOUND_RESTORETARGETNOTEXIST = "ResourceNotFound.RestoreTargetNotExist"
@@ -1119,7 +1123,6 @@ func NewDeleteBackupGroupsResponse() (response *DeleteBackupGroupsResponse) {
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
 //  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
-//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 //  RESOURCEUNAVAILABLE_NOTSUPPORTED = "ResourceUnavailable.NotSupported"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
@@ -1137,7 +1140,6 @@ func (c *Client) DeleteBackupGroups(request *DeleteBackupGroupsRequest) (respons
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
 //  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
-//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 //  RESOURCEUNAVAILABLE_NOTSUPPORTED = "ResourceUnavailable.NotSupported"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
@@ -1183,6 +1185,7 @@ func NewDeleteBackupVaultsResponse() (response *DeleteBackupVaultsResponse) {
 //
 // 可能返回的错误码:
 //  INTERNALERROR_COSERROR = "InternalError.CosError"
+//  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
 //  OPERATIONDENIED_BACKUPVAULTDELETING = "OperationDenied.BackupVaultDeleting"
 //  OPERATIONDENIED_BACKUPVAULTHASFILEBACKUP = "OperationDenied.BackupVaultHasFileBackup"
 //  OPERATIONDENIED_BACKUPVAULTHASPOLICY = "OperationDenied.BackupVaultHasPolicy"
@@ -1199,6 +1202,7 @@ func (c *Client) DeleteBackupVaults(request *DeleteBackupVaultsRequest) (respons
 //
 // 可能返回的错误码:
 //  INTERNALERROR_COSERROR = "InternalError.CosError"
+//  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
 //  OPERATIONDENIED_BACKUPVAULTDELETING = "OperationDenied.BackupVaultDeleting"
 //  OPERATIONDENIED_BACKUPVAULTHASFILEBACKUP = "OperationDenied.BackupVaultHasFileBackup"
 //  OPERATIONDENIED_BACKUPVAULTHASPOLICY = "OperationDenied.BackupVaultHasPolicy"
@@ -1585,6 +1589,7 @@ func NewDeleteFileBackupPlansResponse() (response *DeleteFileBackupPlansResponse
 //
 // 可能返回的错误码:
 //  INTERNALERROR_PARTIALDELETEFAILED = "InternalError.PartialDeleteFailed"
+//  UNSUPPORTEDOPERATION_TAGBOUNDPLANDELETEFORBIDDEN = "UnsupportedOperation.TagBoundPlanDeleteForbidden"
 func (c *Client) DeleteFileBackupPlans(request *DeleteFileBackupPlansRequest) (response *DeleteFileBackupPlansResponse, err error) {
     return c.DeleteFileBackupPlansWithContext(context.Background(), request)
 }
@@ -1594,6 +1599,7 @@ func (c *Client) DeleteFileBackupPlans(request *DeleteFileBackupPlansRequest) (r
 //
 // 可能返回的错误码:
 //  INTERNALERROR_PARTIALDELETEFAILED = "InternalError.PartialDeleteFailed"
+//  UNSUPPORTEDOPERATION_TAGBOUNDPLANDELETEFORBIDDEN = "UnsupportedOperation.TagBoundPlanDeleteForbidden"
 func (c *Client) DeleteFileBackupPlansWithContext(ctx context.Context, request *DeleteFileBackupPlansRequest) (response *DeleteFileBackupPlansResponse, err error) {
     if request == nil {
         request = NewDeleteFileBackupPlansRequest()
@@ -1806,11 +1812,11 @@ func NewDescribeBackupGroupRollbackTasksResponse() (response *DescribeBackupGrou
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
-//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER_INVALIDFILTER = "InvalidParameter.InvalidFilter"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeBackupGroupRollbackTasks(request *DescribeBackupGroupRollbackTasksRequest) (response *DescribeBackupGroupRollbackTasksResponse, err error) {
     return c.DescribeBackupGroupRollbackTasksWithContext(context.Background(), request)
@@ -1822,11 +1828,11 @@ func (c *Client) DescribeBackupGroupRollbackTasks(request *DescribeBackupGroupRo
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
-//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER_INVALIDFILTER = "InvalidParameter.InvalidFilter"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeBackupGroupRollbackTasksWithContext(ctx context.Context, request *DescribeBackupGroupRollbackTasksRequest) (response *DescribeBackupGroupRollbackTasksResponse, err error) {
     if request == nil {
@@ -1873,8 +1879,8 @@ func NewDescribeBackupGroupsResponse() (response *DescribeBackupGroupsResponse) 
 //  INVALIDPARAMETER_INVALIDFILTER = "InvalidParameter.InvalidFilter"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeBackupGroups(request *DescribeBackupGroupsRequest) (response *DescribeBackupGroupsResponse, err error) {
     return c.DescribeBackupGroupsWithContext(context.Background(), request)
@@ -1889,8 +1895,8 @@ func (c *Client) DescribeBackupGroups(request *DescribeBackupGroupsRequest) (res
 //  INVALIDPARAMETER_INVALIDFILTER = "InvalidParameter.InvalidFilter"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeBackupGroupsWithContext(ctx context.Context, request *DescribeBackupGroupsRequest) (response *DescribeBackupGroupsResponse, err error) {
     if request == nil {
@@ -1936,8 +1942,7 @@ func NewDescribeBackupGroupsDeniedActionsResponse() (response *DescribeBackupGro
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeBackupGroupsDeniedActions(request *DescribeBackupGroupsDeniedActionsRequest) (response *DescribeBackupGroupsDeniedActionsResponse, err error) {
     return c.DescribeBackupGroupsDeniedActionsWithContext(context.Background(), request)
@@ -1951,8 +1956,7 @@ func (c *Client) DescribeBackupGroupsDeniedActions(request *DescribeBackupGroups
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeBackupGroupsDeniedActionsWithContext(ctx context.Context, request *DescribeBackupGroupsDeniedActionsRequest) (response *DescribeBackupGroupsDeniedActionsResponse, err error) {
     if request == nil {
@@ -2285,8 +2289,7 @@ func NewDescribeCommonBackupPointsResponse() (response *DescribeCommonBackupPoin
 //  INVALIDPARAMETER_INVALIDFILTER = "InvalidParameter.InvalidFilter"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeCommonBackupPoints(request *DescribeCommonBackupPointsRequest) (response *DescribeCommonBackupPointsResponse, err error) {
     return c.DescribeCommonBackupPointsWithContext(context.Background(), request)
@@ -2301,8 +2304,7 @@ func (c *Client) DescribeCommonBackupPoints(request *DescribeCommonBackupPointsR
 //  INVALIDPARAMETER_INVALIDFILTER = "InvalidParameter.InvalidFilter"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeCommonBackupPointsWithContext(ctx context.Context, request *DescribeCommonBackupPointsRequest) (response *DescribeCommonBackupPointsResponse, err error) {
     if request == nil {
@@ -2466,12 +2468,7 @@ func NewDescribeDisasterRecoveryDrillGroupsResponse() (response *DescribeDisaste
 // 本接口用来查询容灾复制对
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
-//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
-//  RESOURCENOTFOUND_COPYPAIRNOTEXIST = "ResourceNotFound.CopyPairNotExist"
-//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
-//  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
 func (c *Client) DescribeDisasterRecoveryDrillGroups(request *DescribeDisasterRecoveryDrillGroupsRequest) (response *DescribeDisasterRecoveryDrillGroupsResponse, err error) {
     return c.DescribeDisasterRecoveryDrillGroupsWithContext(context.Background(), request)
 }
@@ -2480,12 +2477,7 @@ func (c *Client) DescribeDisasterRecoveryDrillGroups(request *DescribeDisasterRe
 // 本接口用来查询容灾复制对
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
-//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
-//  RESOURCENOTFOUND_COPYPAIRNOTEXIST = "ResourceNotFound.CopyPairNotExist"
-//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
-//  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
 func (c *Client) DescribeDisasterRecoveryDrillGroupsWithContext(ctx context.Context, request *DescribeDisasterRecoveryDrillGroupsRequest) (response *DescribeDisasterRecoveryDrillGroupsResponse, err error) {
     if request == nil {
         request = NewDescribeDisasterRecoveryDrillGroupsRequest()
@@ -2592,6 +2584,7 @@ func NewDescribeDisasterRecoveryProtectGroupsResponse() (response *DescribeDisas
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
 //  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
@@ -2607,6 +2600,7 @@ func (c *Client) DescribeDisasterRecoveryProtectGroups(request *DescribeDisaster
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
 //  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
@@ -2654,6 +2648,7 @@ func NewDescribeDisasterRecoverySitePairsResponse() (response *DescribeDisasterR
 //  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDFILTER = "InvalidParameter.InvalidFilter"
 //  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 func (c *Client) DescribeDisasterRecoverySitePairs(request *DescribeDisasterRecoverySitePairsRequest) (response *DescribeDisasterRecoverySitePairsResponse, err error) {
     return c.DescribeDisasterRecoverySitePairsWithContext(context.Background(), request)
 }
@@ -2666,6 +2661,7 @@ func (c *Client) DescribeDisasterRecoverySitePairs(request *DescribeDisasterReco
 //  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDFILTER = "InvalidParameter.InvalidFilter"
 //  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 func (c *Client) DescribeDisasterRecoverySitePairsWithContext(ctx context.Context, request *DescribeDisasterRecoverySitePairsRequest) (response *DescribeDisasterRecoverySitePairsResponse, err error) {
     if request == nil {
         request = NewDescribeDisasterRecoverySitePairsRequest()
@@ -3121,9 +3117,12 @@ func NewDescribeFileBackupsResponse() (response *DescribeFileBackupsResponse) {
 //
 // 可能返回的错误码:
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
-//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeFileBackups(request *DescribeFileBackupsRequest) (response *DescribeFileBackupsResponse, err error) {
     return c.DescribeFileBackupsWithContext(context.Background(), request)
 }
@@ -3133,9 +3132,12 @@ func (c *Client) DescribeFileBackups(request *DescribeFileBackupsRequest) (respo
 //
 // 可能返回的错误码:
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
-//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeFileBackupsWithContext(ctx context.Context, request *DescribeFileBackupsRequest) (response *DescribeFileBackupsResponse, err error) {
     if request == nil {
         request = NewDescribeFileBackupsRequest()
@@ -3177,9 +3179,10 @@ func NewDescribeFileBackupsDeniedActionsResponse() (response *DescribeFileBackup
 //
 // 可能返回的错误码:
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
-//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeFileBackupsDeniedActions(request *DescribeFileBackupsDeniedActionsRequest) (response *DescribeFileBackupsDeniedActionsResponse, err error) {
     return c.DescribeFileBackupsDeniedActionsWithContext(context.Background(), request)
 }
@@ -3189,9 +3192,10 @@ func (c *Client) DescribeFileBackupsDeniedActions(request *DescribeFileBackupsDe
 //
 // 可能返回的错误码:
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
-//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeFileBackupsDeniedActionsWithContext(ctx context.Context, request *DescribeFileBackupsDeniedActionsRequest) (response *DescribeFileBackupsDeniedActionsResponse, err error) {
     if request == nil {
         request = NewDescribeFileBackupsDeniedActionsRequest()
@@ -3233,9 +3237,11 @@ func NewDescribeFileRestoreTasksResponse() (response *DescribeFileRestoreTasksRe
 //
 // 可能返回的错误码:
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
-//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeFileRestoreTasks(request *DescribeFileRestoreTasksRequest) (response *DescribeFileRestoreTasksResponse, err error) {
     return c.DescribeFileRestoreTasksWithContext(context.Background(), request)
 }
@@ -3245,9 +3251,11 @@ func (c *Client) DescribeFileRestoreTasks(request *DescribeFileRestoreTasksReque
 //
 // 可能返回的错误码:
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
-//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 func (c *Client) DescribeFileRestoreTasksWithContext(ctx context.Context, request *DescribeFileRestoreTasksRequest) (response *DescribeFileRestoreTasksResponse, err error) {
     if request == nil {
         request = NewDescribeFileRestoreTasksRequest()
@@ -3288,9 +3296,10 @@ func NewDescribeJobsResponse() (response *DescribeJobsResponse) {
 // 本接口用于Agent查询相关Agent任务信息
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER = "InvalidParameter"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
+//  RESOURCENOTFOUND_JOB = "ResourceNotFound.Job"
 func (c *Client) DescribeJobs(request *DescribeJobsRequest) (response *DescribeJobsResponse, err error) {
     return c.DescribeJobsWithContext(context.Background(), request)
 }
@@ -3299,9 +3308,10 @@ func (c *Client) DescribeJobs(request *DescribeJobsRequest) (response *DescribeJ
 // 本接口用于Agent查询相关Agent任务信息
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER = "InvalidParameter"
-//  MISSINGPARAMETER = "MissingParameter"
+//  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
+//  RESOURCENOTFOUND_JOB = "ResourceNotFound.Job"
 func (c *Client) DescribeJobsWithContext(ctx context.Context, request *DescribeJobsRequest) (response *DescribeJobsResponse, err error) {
     if request == nil {
         request = NewDescribeJobsRequest()
@@ -3517,6 +3527,7 @@ func NewDescribeSecurityGroupMappingsResponse() (response *DescribeSecurityGroup
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDFILTER = "InvalidParameter.InvalidFilter"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
 //  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
@@ -3531,6 +3542,7 @@ func (c *Client) DescribeSecurityGroupMappings(request *DescribeSecurityGroupMap
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETER_INVALIDFILTER = "InvalidParameter.InvalidFilter"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
 //  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
@@ -3577,6 +3589,7 @@ func NewDescribeVpcMappingsResponse() (response *DescribeVpcMappingsResponse) {
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
 //  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
@@ -3591,6 +3604,7 @@ func (c *Client) DescribeVpcMappings(request *DescribeVpcMappingsRequest) (respo
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 //  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
 //  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
@@ -3760,7 +3774,6 @@ func NewModifyBackupAttributeResponse() (response *ModifyBackupAttributeResponse
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 //  RESOURCEUNAVAILABLE_NOTSUPPORTED = "ResourceUnavailable.NotSupported"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
@@ -3777,7 +3790,6 @@ func (c *Client) ModifyBackupAttribute(request *ModifyBackupAttributeRequest) (r
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
-//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 //  RESOURCEUNAVAILABLE_NOTSUPPORTED = "ResourceUnavailable.NotSupported"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
@@ -3822,9 +3834,11 @@ func NewModifyBackupVaultAttributeResponse() (response *ModifyBackupVaultAttribu
 // 修改备份库信息
 //
 // 可能返回的错误码:
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
+//  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
 //  RESOURCENOTFOUND_BACKUPVAULTNOTFOUND = "ResourceNotFound.BackupVaultNotFound"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
 //  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
 func (c *Client) ModifyBackupVaultAttribute(request *ModifyBackupVaultAttributeRequest) (response *ModifyBackupVaultAttributeResponse, err error) {
     return c.ModifyBackupVaultAttributeWithContext(context.Background(), request)
@@ -3834,9 +3848,11 @@ func (c *Client) ModifyBackupVaultAttribute(request *ModifyBackupVaultAttributeR
 // 修改备份库信息
 //
 // 可能返回的错误码:
-//  RESOURCENOTFOUND = "ResourceNotFound"
+//  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
+//  INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
 //  RESOURCENOTFOUND_BACKUPVAULTNOTFOUND = "ResourceNotFound.BackupVaultNotFound"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_HASNOSTRATEGY = "UnauthorizedOperation.HasNoStrategy"
 //  UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
 func (c *Client) ModifyBackupVaultAttributeWithContext(ctx context.Context, request *ModifyBackupVaultAttributeRequest) (response *ModifyBackupVaultAttributeResponse, err error) {
     if request == nil {
@@ -4064,8 +4080,9 @@ func NewModifyFileBackupAttributeResponse() (response *ModifyFileBackupAttribute
 // 修改文件备份信息
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETERVALUE_INVALIDFORMAT = "InvalidParameterValue.InvalidFormat"
-//  MISSINGPARAMETER = "MissingParameter"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_FILEBACKUPNOTEXIST = "ResourceNotFound.FileBackupNotExist"
 //  UNSUPPORTEDOPERATION_FILEBACKUPSTATEERROR = "UnsupportedOperation.FileBackupStateError"
 func (c *Client) ModifyFileBackupAttribute(request *ModifyFileBackupAttributeRequest) (response *ModifyFileBackupAttributeResponse, err error) {
@@ -4076,8 +4093,9 @@ func (c *Client) ModifyFileBackupAttribute(request *ModifyFileBackupAttributeReq
 // 修改文件备份信息
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETERVALUE_INVALIDFORMAT = "InvalidParameterValue.InvalidFormat"
-//  MISSINGPARAMETER = "MissingParameter"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_FILEBACKUPNOTEXIST = "ResourceNotFound.FileBackupNotExist"
 //  UNSUPPORTEDOPERATION_FILEBACKUPSTATEERROR = "UnsupportedOperation.FileBackupStateError"
 func (c *Client) ModifyFileBackupAttributeWithContext(ctx context.Context, request *ModifyFileBackupAttributeRequest) (response *ModifyFileBackupAttributeResponse, err error) {
@@ -4120,7 +4138,12 @@ func NewModifyFileBackupPlanResponse() (response *ModifyFileBackupPlanResponse) 
 // 本接口用于修改已有的备份计划配置
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_MISSINGFIELD = "InvalidParameter.MissingField"
+//  INVALIDPARAMETER_EXCLUDEPATHCONFLICT = "InvalidParameter.ExcludePathConflict"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  INVALIDPARAMETER_PATHNESTED = "InvalidParameter.PathNested"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_POLICYNOTAVAILABLE = "InvalidParameterValue.PolicyNotAvailable"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_BACKUPPLANNOTEXIST = "ResourceNotFound.BackupPlanNotExist"
 func (c *Client) ModifyFileBackupPlan(request *ModifyFileBackupPlanRequest) (response *ModifyFileBackupPlanResponse, err error) {
     return c.ModifyFileBackupPlanWithContext(context.Background(), request)
@@ -4130,7 +4153,12 @@ func (c *Client) ModifyFileBackupPlan(request *ModifyFileBackupPlanRequest) (res
 // 本接口用于修改已有的备份计划配置
 //
 // 可能返回的错误码:
-//  INVALIDPARAMETER_MISSINGFIELD = "InvalidParameter.MissingField"
+//  INVALIDPARAMETER_EXCLUDEPATHCONFLICT = "InvalidParameter.ExcludePathConflict"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  INVALIDPARAMETER_PATHNESTED = "InvalidParameter.PathNested"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_POLICYNOTAVAILABLE = "InvalidParameterValue.PolicyNotAvailable"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_BACKUPPLANNOTEXIST = "ResourceNotFound.BackupPlanNotExist"
 func (c *Client) ModifyFileBackupPlanWithContext(ctx context.Context, request *ModifyFileBackupPlanRequest) (response *ModifyFileBackupPlanResponse, err error) {
     if request == nil {
@@ -4304,9 +4332,11 @@ func NewReportAgentMetricsResponse() (response *ReportAgentMetricsResponse) {
 // 本接口用于上报Agent指标信息
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_INVALIDFORMAT = "InvalidParameterValue.InvalidFormat"
 //  INVALIDPARAMETERVALUE_INVALIDINSTANCEID = "InvalidParameterValue.InvalidInstanceId"
-//  MISSINGPARAMETER = "MissingParameter"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_GATEWAY = "ResourceNotFound.Gateway"
 func (c *Client) ReportAgentMetrics(request *ReportAgentMetricsRequest) (response *ReportAgentMetricsResponse, err error) {
     return c.ReportAgentMetricsWithContext(context.Background(), request)
@@ -4316,9 +4346,11 @@ func (c *Client) ReportAgentMetrics(request *ReportAgentMetricsRequest) (respons
 // 本接口用于上报Agent指标信息
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  INVALIDPARAMETERVALUE_INVALIDFORMAT = "InvalidParameterValue.InvalidFormat"
 //  INVALIDPARAMETERVALUE_INVALIDINSTANCEID = "InvalidParameterValue.InvalidInstanceId"
-//  MISSINGPARAMETER = "MissingParameter"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_GATEWAY = "ResourceNotFound.Gateway"
 func (c *Client) ReportAgentMetricsWithContext(ctx context.Context, request *ReportAgentMetricsRequest) (response *ReportAgentMetricsResponse, err error) {
     if request == nil {
@@ -4360,9 +4392,10 @@ func NewReportGatewayHeartbeatResponse() (response *ReportGatewayHeartbeatRespon
 // 本接口用于Agent心跳上报
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETERVALUE_INVALIDFORMAT = "InvalidParameterValue.InvalidFormat"
 //  INVALIDPARAMETERVALUE_INVALIDINSTANCEID = "InvalidParameterValue.InvalidInstanceId"
-//  MISSINGPARAMETER = "MissingParameter"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_GATEWAY = "ResourceNotFound.Gateway"
 func (c *Client) ReportGatewayHeartbeat(request *ReportGatewayHeartbeatRequest) (response *ReportGatewayHeartbeatResponse, err error) {
     return c.ReportGatewayHeartbeatWithContext(context.Background(), request)
@@ -4372,9 +4405,10 @@ func (c *Client) ReportGatewayHeartbeat(request *ReportGatewayHeartbeatRequest) 
 // 本接口用于Agent心跳上报
 //
 // 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETERVALUE_INVALIDFORMAT = "InvalidParameterValue.InvalidFormat"
 //  INVALIDPARAMETERVALUE_INVALIDINSTANCEID = "InvalidParameterValue.InvalidInstanceId"
-//  MISSINGPARAMETER = "MissingParameter"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_GATEWAY = "ResourceNotFound.Gateway"
 func (c *Client) ReportGatewayHeartbeatWithContext(ctx context.Context, request *ReportGatewayHeartbeatRequest) (response *ReportGatewayHeartbeatResponse, err error) {
     if request == nil {
@@ -4417,10 +4451,11 @@ func NewReportJobProgressResponse() (response *ReportJobProgressResponse) {
 //
 // 可能返回的错误码:
 //  INTERNALERROR_DATABASEDEADLOCK = "InternalError.DatabaseDeadlock"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETERVALUE_INVALIDFORMAT = "InvalidParameterValue.InvalidFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPROGRESS = "InvalidParameterValue.InvalidProgress"
 //  INVALIDPARAMETERVALUE_INVALIDSTATUSTRANSITION = "InvalidParameterValue.InvalidStatusTransition"
-//  MISSINGPARAMETER = "MissingParameter"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_JOB = "ResourceNotFound.Job"
 func (c *Client) ReportJobProgress(request *ReportJobProgressRequest) (response *ReportJobProgressResponse, err error) {
     return c.ReportJobProgressWithContext(context.Background(), request)
@@ -4431,10 +4466,11 @@ func (c *Client) ReportJobProgress(request *ReportJobProgressRequest) (response 
 //
 // 可能返回的错误码:
 //  INTERNALERROR_DATABASEDEADLOCK = "InternalError.DatabaseDeadlock"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
 //  INVALIDPARAMETERVALUE_INVALIDFORMAT = "InvalidParameterValue.InvalidFormat"
 //  INVALIDPARAMETERVALUE_INVALIDPROGRESS = "InvalidParameterValue.InvalidProgress"
 //  INVALIDPARAMETERVALUE_INVALIDSTATUSTRANSITION = "InvalidParameterValue.InvalidStatusTransition"
-//  MISSINGPARAMETER = "MissingParameter"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
 //  RESOURCENOTFOUND_JOB = "ResourceNotFound.Job"
 func (c *Client) ReportJobProgressWithContext(ctx context.Context, request *ReportJobProgressRequest) (response *ReportJobProgressResponse, err error) {
     if request == nil {
@@ -4618,9 +4654,8 @@ func NewRunInstancesWithBackupGroupResponse() (response *RunInstancesWithBackupG
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_SHOULDCONVERTBACKUPTOIMAGE = "InvalidParameter.ShouldConvertBackupToImage"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_DISKTYPENOTSUPPORTED = "InvalidParameterValue.DiskTypeNotSupported"
 //  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
-//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 //  RESOURCEUNAVAILABLE_NOTSUPPORTED = "ResourceUnavailable.NotSupported"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
@@ -4637,9 +4672,8 @@ func (c *Client) RunInstancesWithBackupGroup(request *RunInstancesWithBackupGrou
 //  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
 //  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
 //  INVALIDPARAMETER_SHOULDCONVERTBACKUPTOIMAGE = "InvalidParameter.ShouldConvertBackupToImage"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_DISKTYPENOTSUPPORTED = "InvalidParameterValue.DiskTypeNotSupported"
 //  INVALIDPARAMETERVALUE_INVALIDVALUE = "InvalidParameterValue.InvalidValue"
-//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 //  RESOURCEUNAVAILABLE_NOTSUPPORTED = "ResourceUnavailable.NotSupported"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"

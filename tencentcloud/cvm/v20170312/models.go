@@ -8876,82 +8876,62 @@ func (r *ProgramFpgaImageResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type PurchaseResourcePoolPacksRequestParams struct {
-	// 实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过[DescribeZones](https://cloud.tencent.com/document/product/213/15707)接口获取可用区列表。
+	// <p>实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过<a href="https://cloud.tencent.com/document/product/213/15707">DescribeZones</a>接口获取可用区列表。</p>
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// 实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。
+	// <p>实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。
+	// <p>实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。</p>
 	InstanceCount *uint64 `json:"InstanceCount,omitnil,omitempty" name:"InstanceCount"`
 
-	// 实例资源池预扣包的时长，单位：月。取值范围：1-60。
+	// <p>实例资源池预扣包的时长，单位：月。取值范围：1-60。</p>
 	Period *uint64 `json:"Period,omitnil,omitempty" name:"Period"`
 
-	// 实例资源池类型。取值范围：
-	// <li>EXCLUSIVE：独享（默认值）</li>
-	// <li>SHARED：共享</li>
-	// 注意：第一期仅支持EXCLUSIVE类型。
+	// <p>实例资源池类型。取值范围：</p><li>EXCLUSIVE：独享（默认值）</li><li>SHARED：共享</li>注意：第一期仅支持EXCLUSIVE类型。
 	ResourcePoolPackType *string `json:"ResourcePoolPackType,omitnil,omitempty" name:"ResourcePoolPackType"`
 
-	// 自动放置开关，默认开启（true）。
-	// <li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li>
-	// <li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>
+	// <p>自动放置开关，默认开启（true）。</p><li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li><li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>
 	AutoPlacement *bool `json:"AutoPlacement,omitnil,omitempty" name:"AutoPlacement"`
 
-	// 实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线"-"、下划线"_"。
+	// <p>实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线&quot;-&quot;、下划线&quot;_&quot;。</p>
 	DedicatedResourcePoolPackName *string `json:"DedicatedResourcePoolPackName,omitnil,omitempty" name:"DedicatedResourcePoolPackName"`
 
-	// 自动续费标识。取值范围：
-	// <li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li>
-	// <li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li>
-	// <li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>
+	// <p>自动续费标识。取值范围：</p><li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li><li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li><li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>
 	RenewFlag *string `json:"RenewFlag,omitnil,omitempty" name:"RenewFlag"`
 
-	// 试运行，用于校验请求参数是否正确。默认为false。
-	// <li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li>
-	// <li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>
+	// <p>试运行，用于校验请求参数是否正确。默认为false。</p><li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li><li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>
 	DryRun *bool `json:"DryRun,omitnil,omitempty" name:"DryRun"`
 }
 
 type PurchaseResourcePoolPacksRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过[DescribeZones](https://cloud.tencent.com/document/product/213/15707)接口获取可用区列表。
+	// <p>实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过<a href="https://cloud.tencent.com/document/product/213/15707">DescribeZones</a>接口获取可用区列表。</p>
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// 实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。
+	// <p>实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。
+	// <p>实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。</p>
 	InstanceCount *uint64 `json:"InstanceCount,omitnil,omitempty" name:"InstanceCount"`
 
-	// 实例资源池预扣包的时长，单位：月。取值范围：1-60。
+	// <p>实例资源池预扣包的时长，单位：月。取值范围：1-60。</p>
 	Period *uint64 `json:"Period,omitnil,omitempty" name:"Period"`
 
-	// 实例资源池类型。取值范围：
-	// <li>EXCLUSIVE：独享（默认值）</li>
-	// <li>SHARED：共享</li>
-	// 注意：第一期仅支持EXCLUSIVE类型。
+	// <p>实例资源池类型。取值范围：</p><li>EXCLUSIVE：独享（默认值）</li><li>SHARED：共享</li>注意：第一期仅支持EXCLUSIVE类型。
 	ResourcePoolPackType *string `json:"ResourcePoolPackType,omitnil,omitempty" name:"ResourcePoolPackType"`
 
-	// 自动放置开关，默认开启（true）。
-	// <li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li>
-	// <li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>
+	// <p>自动放置开关，默认开启（true）。</p><li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li><li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>
 	AutoPlacement *bool `json:"AutoPlacement,omitnil,omitempty" name:"AutoPlacement"`
 
-	// 实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线"-"、下划线"_"。
+	// <p>实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线&quot;-&quot;、下划线&quot;_&quot;。</p>
 	DedicatedResourcePoolPackName *string `json:"DedicatedResourcePoolPackName,omitnil,omitempty" name:"DedicatedResourcePoolPackName"`
 
-	// 自动续费标识。取值范围：
-	// <li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li>
-	// <li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li>
-	// <li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>
+	// <p>自动续费标识。取值范围：</p><li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li><li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li><li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>
 	RenewFlag *string `json:"RenewFlag,omitnil,omitempty" name:"RenewFlag"`
 
-	// 试运行，用于校验请求参数是否正确。默认为false。
-	// <li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li>
-	// <li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>
+	// <p>试运行，用于校验请求参数是否正确。默认为false。</p><li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li><li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>
 	DryRun *bool `json:"DryRun,omitnil,omitempty" name:"DryRun"`
 }
 
@@ -8984,7 +8964,7 @@ func (r *PurchaseResourcePoolPacksRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type PurchaseResourcePoolPacksResponseParams struct {
-	// 创建的实例资源池ID列表。形如：rpp-39kj2fsb。
+	// <p>创建的实例资源池ID列表。形如：rpp-39kj2fsb。</p>
 	DedicatedResourcePackIdSet []*string `json:"DedicatedResourcePackIdSet,omitnil,omitempty" name:"DedicatedResourcePackIdSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -9995,57 +9975,56 @@ type ResourceCount struct {
 }
 
 type ResourcePoolPack struct {
-	// 实例资源池ID。形如：rpp-rn99mzt2。
+	// <p>实例资源池ID。形如：rpp-rn99mzt2。</p>
 	DedicatedResourcePackId *string `json:"DedicatedResourcePackId,omitnil,omitempty" name:"DedicatedResourcePackId"`
 
-	// 实例资源池的名称。
+	// <p>实例资源池的名称。</p>
 	DedicatedResourcePackName *string `json:"DedicatedResourcePackName,omitnil,omitempty" name:"DedicatedResourcePackName"`
 
-	// 实例资源池预扣包所在可用区。形如：ap-guangzhou-6。
-	// 返回项：<a href="https://cloud.tencent.com/document/product/213/6091">可用区列表</a>
+	// <p>实例资源池预扣包所在可用区。形如：ap-guangzhou-6。<br>返回项：<a href="https://cloud.tencent.com/document/product/213/6091">可用区列表</a></p>
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// 实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。
+	// <p>实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 实例资源池预扣包的实例类型。形如：SA9。
+	// <p>实例资源池预扣包的实例类型。形如：SA9。</p>
 	InstanceFamily *string `json:"InstanceFamily,omitnil,omitempty" name:"InstanceFamily"`
 
-	// 实例资源池类型。
-	// 返回项：EXCLUSIVE (独享) | SHARED (共享)。
+	// <p>实例资源池类型。<br>返回项：EXCLUSIVE (独享) | SHARED (共享)。</p>
 	ResourcePoolPackType *string `json:"ResourcePoolPackType,omitnil,omitempty" name:"ResourcePoolPackType"`
 
-	// 实例资源池状态。
-	// 返回项：CREATING (创建中) | ACTIVE (运行中) | FAILED (创建失败) | RETIRED (已过期)。
+	// <p>实例资源池状态。<br>返回项：CREATING (创建中) | ACTIVE (运行中) | FAILED (创建失败) | RETIRED (已过期)。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 实例资源池总容量。
+	// <p>实例资源池总容量。</p>
 	TotalCapacity *ResourceCount `json:"TotalCapacity,omitnil,omitempty" name:"TotalCapacity"`
 
-	// 实例资源池剩余容量。
+	// <p>实例资源池剩余容量。</p>
 	AvailableCapacity *ResourceCount `json:"AvailableCapacity,omitnil,omitempty" name:"AvailableCapacity"`
 
-	// 底层物理机IP（已加密）。
+	// <p>底层物理机IP（已加密）。</p>
 	HostIp *string `json:"HostIp,omitnil,omitempty" name:"HostIp"`
 
-	// 机架ID（已加密）。
+	// <p>机架ID（已加密）。</p>
 	RackId *string `json:"RackId,omitnil,omitempty" name:"RackId"`
 
-	// 交换机ID（已加密）。
+	// <p>交换机ID（已加密）。</p>
 	SwitchId *string `json:"SwitchId,omitnil,omitempty" name:"SwitchId"`
 
-	// 自动放置开关状态。开启则在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。关闭则在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。
+	// <p>自动放置开关状态。开启则在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。关闭则在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</p>
 	AutoPlacement *bool `json:"AutoPlacement,omitnil,omitempty" name:"AutoPlacement"`
 
-	// 自动续费标识。
-	// 返回项：NOTIFY_AND_AUTO_RENEW (通知且自动续费) | NOTIFY_AND_MANUAL_RENEW (通知不自动续费) | DISABLE_NOTIFY_AND_MANUAL_RENEW (不通知不自动续费)。
+	// <p>自动续费标识。<br>返回项：NOTIFY_AND_AUTO_RENEW (通知且自动续费) | NOTIFY_AND_MANUAL_RENEW (通知不自动续费) | DISABLE_NOTIFY_AND_MANUAL_RENEW (不通知不自动续费)。</p>
 	RenewFlag *string `json:"RenewFlag,omitnil,omitempty" name:"RenewFlag"`
 
-	// 实例资源池预扣包创建时间。按照`ISO8601`标准表示，并且使用`UTC`时间。格式为：`YYYY-MM-DDThh:mm:ssZ`。
+	// <p>实例资源池预扣包创建时间。按照<code>ISO8601</code>标准表示，并且使用<code>UTC</code>时间。格式为：<code>YYYY-MM-DDThh:mm:ssZ</code>。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 实例资源池到期时间。按照`ISO8601`标准表示，并且使用`UTC`时间。格式为：`YYYY-MM-DDThh:mm:ssZ`。
+	// <p>实例资源池到期时间。按照<code>ISO8601</code>标准表示，并且使用<code>UTC</code>时间。格式为：<code>YYYY-MM-DDThh:mm:ssZ</code>。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>专有预扣资源实例的物理机ID。</p><p>参数格式：pm-6prezzv7。</p>
+	PhysicalMachineId *string `json:"PhysicalMachineId,omitnil,omitempty" name:"PhysicalMachineId"`
 }
 
 type ResourcePoolPackInstance struct {
@@ -10799,15 +10778,21 @@ func (r *TerminateInstancesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type TerminateResourcePoolPacksRequestParams struct {
-	// 实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。
+	// <p>实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>
 	DedicatedResourcePackIds []*string `json:"DedicatedResourcePackIds,omitnil,omitempty" name:"DedicatedResourcePackIds"`
+
+	// <p>专有预扣资源实例所在的物理机ID列表，每次请求的实例的上限为50。</p><p>参数格式：pm-6prezzv7</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>
+	PhysicalMachineIds []*string `json:"PhysicalMachineIds,omitnil,omitempty" name:"PhysicalMachineIds"`
 }
 
 type TerminateResourcePoolPacksRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。
+	// <p>实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>
 	DedicatedResourcePackIds []*string `json:"DedicatedResourcePackIds,omitnil,omitempty" name:"DedicatedResourcePackIds"`
+
+	// <p>专有预扣资源实例所在的物理机ID列表，每次请求的实例的上限为50。</p><p>参数格式：pm-6prezzv7</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>
+	PhysicalMachineIds []*string `json:"PhysicalMachineIds,omitnil,omitempty" name:"PhysicalMachineIds"`
 }
 
 func (r *TerminateResourcePoolPacksRequest) ToJsonString() string {
@@ -10823,6 +10808,7 @@ func (r *TerminateResourcePoolPacksRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "DedicatedResourcePackIds")
+	delete(f, "PhysicalMachineIds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "TerminateResourcePoolPacksRequest has unknown keys!", "")
 	}

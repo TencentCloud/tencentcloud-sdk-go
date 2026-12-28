@@ -1911,6 +1911,12 @@ type CreateInstancesRequestParams struct {
 
 	// <p>实例存储类型，可选值：PHYSICAL_LOCAL_SSD：物理机本地ssd硬盘 CLOUD_PREMIUM：高性能云硬盘 CLOUD_SSD：ssd云硬盘 CLOUD_HSSD：增强型ssd云硬盘</p>
 	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>自定义参数模板 ID（长度 0~64）</p>
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// <p>此次请求是否只执行预检</p>
+	DryRun *bool `json:"DryRun,omitnil,omitempty" name:"DryRun"`
 }
 
 type CreateInstancesRequest struct {
@@ -2014,6 +2020,12 @@ type CreateInstancesRequest struct {
 
 	// <p>实例存储类型，可选值：PHYSICAL_LOCAL_SSD：物理机本地ssd硬盘 CLOUD_PREMIUM：高性能云硬盘 CLOUD_SSD：ssd云硬盘 CLOUD_HSSD：增强型ssd云硬盘</p>
 	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
+
+	// <p>自定义参数模板 ID（长度 0~64）</p>
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// <p>此次请求是否只执行预检</p>
+	DryRun *bool `json:"DryRun,omitnil,omitempty" name:"DryRun"`
 }
 
 func (r *CreateInstancesRequest) ToJsonString() string {
@@ -2061,6 +2073,8 @@ func (r *CreateInstancesRequest) FromJsonString(s string) error {
 	delete(f, "NeedSupportIpv6")
 	delete(f, "DeletionProtection")
 	delete(f, "StorageType")
+	delete(f, "TemplateId")
+	delete(f, "DryRun")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateInstancesRequest has unknown keys!", "")
 	}
@@ -2100,33 +2114,51 @@ func (r *CreateInstancesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateParameterTemplateRequestParams struct {
-	// 模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@
+	// <p>模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>
 	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
 
-	// 数据库大版本号，例如：11，12，13。可通过[DescribeDBVersions](https://cloud.tencent.com/document/api/409/89018)接口获取
+	// <p>数据库大版本号，例如：11，12，13。可通过<a href="https://cloud.tencent.com/document/api/409/89018">DescribeDBVersions</a>接口获取</p>
 	DBMajorVersion *string `json:"DBMajorVersion,omitnil,omitempty" name:"DBMajorVersion"`
 
-	// 数据库引擎，例如：postgresql，mssql_compatible
+	// <p>数据库引擎，例如：postgresql，mssql_compatible</p>
 	DBEngine *string `json:"DBEngine,omitnil,omitempty" name:"DBEngine"`
 
-	// 参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@
+	// <p>参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>
 	TemplateDescription *string `json:"TemplateDescription,omitnil,omitempty" name:"TemplateDescription"`
+
+	// <p>复制已有模板时传入源模板 ID。与 <code>SourceInstanceId</code> 互斥，可同时传 <code>ParamList</code> 覆盖源模板中的同名参数。</p>
+	SourceTemplateId *string `json:"SourceTemplateId,omitnil,omitempty" name:"SourceTemplateId"`
+
+	// <p>从实例另存为模板时传入源实例 ID，并传入公共参数 <code>Region</code>。支持物理机本地盘实例。与 <code>SourceTemplateId</code> 互斥。</p>
+	SourceInstanceId *string `json:"SourceInstanceId,omitnil,omitempty" name:"SourceInstanceId"`
+
+	// <p>创建模板时指定的参数列表。复制模板或从实例另存时，列表中的参数会覆盖来源中的同名参数。每项用 Name 指定参数名，用 ExpectedValue 指定固定值。对于支持公式的参数，也可传入带花括号的公式，或传入空字符串使用平台默认公式。</p>
+	ParamList []*ParamEntry `json:"ParamList,omitnil,omitempty" name:"ParamList"`
 }
 
 type CreateParameterTemplateRequest struct {
 	*tchttp.BaseRequest
 	
-	// 模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@
+	// <p>模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>
 	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
 
-	// 数据库大版本号，例如：11，12，13。可通过[DescribeDBVersions](https://cloud.tencent.com/document/api/409/89018)接口获取
+	// <p>数据库大版本号，例如：11，12，13。可通过<a href="https://cloud.tencent.com/document/api/409/89018">DescribeDBVersions</a>接口获取</p>
 	DBMajorVersion *string `json:"DBMajorVersion,omitnil,omitempty" name:"DBMajorVersion"`
 
-	// 数据库引擎，例如：postgresql，mssql_compatible
+	// <p>数据库引擎，例如：postgresql，mssql_compatible</p>
 	DBEngine *string `json:"DBEngine,omitnil,omitempty" name:"DBEngine"`
 
-	// 参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@
+	// <p>参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>
 	TemplateDescription *string `json:"TemplateDescription,omitnil,omitempty" name:"TemplateDescription"`
+
+	// <p>复制已有模板时传入源模板 ID。与 <code>SourceInstanceId</code> 互斥，可同时传 <code>ParamList</code> 覆盖源模板中的同名参数。</p>
+	SourceTemplateId *string `json:"SourceTemplateId,omitnil,omitempty" name:"SourceTemplateId"`
+
+	// <p>从实例另存为模板时传入源实例 ID，并传入公共参数 <code>Region</code>。支持物理机本地盘实例。与 <code>SourceTemplateId</code> 互斥。</p>
+	SourceInstanceId *string `json:"SourceInstanceId,omitnil,omitempty" name:"SourceInstanceId"`
+
+	// <p>创建模板时指定的参数列表。复制模板或从实例另存时，列表中的参数会覆盖来源中的同名参数。每项用 Name 指定参数名，用 ExpectedValue 指定固定值。对于支持公式的参数，也可传入带花括号的公式，或传入空字符串使用平台默认公式。</p>
+	ParamList []*ParamEntry `json:"ParamList,omitnil,omitempty" name:"ParamList"`
 }
 
 func (r *CreateParameterTemplateRequest) ToJsonString() string {
@@ -2145,6 +2177,9 @@ func (r *CreateParameterTemplateRequest) FromJsonString(s string) error {
 	delete(f, "DBMajorVersion")
 	delete(f, "DBEngine")
 	delete(f, "TemplateDescription")
+	delete(f, "SourceTemplateId")
+	delete(f, "SourceInstanceId")
+	delete(f, "ParamList")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateParameterTemplateRequest has unknown keys!", "")
 	}
@@ -2153,7 +2188,7 @@ func (r *CreateParameterTemplateRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateParameterTemplateResponseParams struct {
-	// 参数模板ID，用于唯一确认参数模板
+	// <p>参数模板ID，用于唯一确认参数模板</p>
 	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -10729,71 +10764,83 @@ type ParamEntry struct {
 }
 
 type ParamInfo struct {
-	// 参数ID
+	// <p>参数ID</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 参数名
+	// <p>参数名</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 参数值类型：integer（整型）、real（浮点型）、bool（布尔型）、enum（枚举类型）、mutil_enum（枚举类型、支持多选）。
-	// 当参数类型为integer（整型）、real（浮点型）时，参数的取值范围根据返回值的Max、Min确定； 
-	// 当参数类型为bool（布尔型）时，参数设置值取值范围是true | false； 
-	// 当参数类型为enum（枚举类型）、mutil_enum（多枚举类型）时，参数的取值范围由返回值中的EnumValue确定。
+	// <p>参数值类型：integer（整型）、real（浮点型）、bool（布尔型）、enum（枚举类型）、mutil_enum（枚举类型、支持多选）。<br>当参数类型为integer（整型）、real（浮点型）时，参数的取值范围根据返回值的Max、Min确定；<br>当参数类型为bool（布尔型）时，参数设置值取值范围是true | false；<br>当参数类型为enum（枚举类型）、mutil_enum（多枚举类型）时，参数的取值范围由返回值中的EnumValue确定。</p>
 	ParamValueType *string `json:"ParamValueType,omitnil,omitempty" name:"ParamValueType"`
 
-	// 参数值 单位。参数没有单位时，该字段返回空
+	// <p>参数值 单位。参数没有单位时，该字段返回空</p>
 	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
 
-	// 参数默认值。以字符串形式返回
+	// <p>参数默认值。以字符串形式返回</p>
 	DefaultValue *string `json:"DefaultValue,omitnil,omitempty" name:"DefaultValue"`
 
-	// 参数当前运行值。以字符串形式返回
+	// <p>查询实例参数时返回当前运行值，公式表达式见 Func。查询模板时，固定值参数返回配置值，使用平台默认公式的参数返回空字符串，使用自定义公式的参数返回完整表达式。</p>
 	CurrentValue *string `json:"CurrentValue,omitnil,omitempty" name:"CurrentValue"`
 
-	// 数值类型（integer、real）参数，取值下界
+	// <p>数值类型参数允许的最大值。适用于 integer 和 real 类型。</p>
 	Max *float64 `json:"Max,omitnil,omitempty" name:"Max"`
 
-	// 枚举类型参数，取值范围
+	// <p>枚举类型参数的可选值列表。示例为 wal_level 参数的可选值。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	EnumValue []*string `json:"EnumValue,omitnil,omitempty" name:"EnumValue"`
 
-	// 数值类型（integer、real）参数，取值上界
+	// <p>数值类型参数允许的最小值。适用于 integer 和 real 类型。</p>
 	Min *float64 `json:"Min,omitnil,omitempty" name:"Min"`
 
-	// 参数中文描述
+	// <p>参数中文描述</p>
 	ParamDescriptionCH *string `json:"ParamDescriptionCH,omitnil,omitempty" name:"ParamDescriptionCH"`
 
-	// 参数英文描述
+	// <p>参数英文描述</p>
 	ParamDescriptionEN *string `json:"ParamDescriptionEN,omitnil,omitempty" name:"ParamDescriptionEN"`
 
-	// 参数修改，是否重启生效。（true为需要，false为不需要）
+	// <p>参数修改，是否重启生效。（true为需要，false为不需要）</p>
 	NeedReboot *bool `json:"NeedReboot,omitnil,omitempty" name:"NeedReboot"`
 
-	// 参数中文分类
+	// <p>参数中文分类</p>
 	ClassificationCN *string `json:"ClassificationCN,omitnil,omitempty" name:"ClassificationCN"`
 
-	// 参数英文分类
+	// <p>参数英文分类</p>
 	ClassificationEN *string `json:"ClassificationEN,omitnil,omitempty" name:"ClassificationEN"`
 
-	// 是否和规格相关。（true为相关，false为不想关）
+	// <p>参数是否与实例规格相关。true 表示相关，false 表示无关。</p>
 	SpecRelated *bool `json:"SpecRelated,omitnil,omitempty" name:"SpecRelated"`
 
-	// 是否为重点参数。（true为重点参数，修改是需要重点关注，可能会影响实例性能）
+	// <p>是否为重点参数。（true为重点参数，修改是需要重点关注，可能会影响实例性能）</p>
 	Advanced *bool `json:"Advanced,omitnil,omitempty" name:"Advanced"`
 
-	// 参数最后一次修改时间
+	// <p>参数最后一次修改时间</p>
 	LastModifyTime *string `json:"LastModifyTime,omitnil,omitempty" name:"LastModifyTime"`
 
-	// 参数主备制约，0：无主备制约关系，1:备机参数值需比主机大，2:主机参数值需比备机大
+	// <p>参数主备制约，0：无主备制约关系，1:备机参数值需比主机大，2:主机参数值需比备机大</p>
 	StandbyRelated *int64 `json:"StandbyRelated,omitnil,omitempty" name:"StandbyRelated"`
 
-	// 参数版本关联信息，内容为相应内核版本下的参数详细信息
+	// <p>参数版本关联信息，内容为相应内核版本下的参数详细信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	VersionRelationSet []*ParamVersionRelation `json:"VersionRelationSet,omitnil,omitempty" name:"VersionRelationSet"`
 
-	// 参数规格关联信息，内容为相应规格下的参数详细信息
+	// <p>参数规格关联信息，内容为相应规格下的参数详细信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SpecRelationSet []*ParamSpecRelation `json:"SpecRelationSet,omitnil,omitempty" name:"SpecRelationSet"`
+
+	// <p>该参数是否支持公式。<code>true</code> 表示支持公式。</p>
+	SupportFunc *bool `json:"SupportFunc,omitnil,omitempty" name:"SupportFunc"`
+
+	// <p>该参数当前是否使用公式。<code>true</code> 表示当前使用公式。</p>
+	IsFunc *bool `json:"IsFunc,omitnil,omitempty" name:"IsFunc"`
+
+	// <p>公式模板。%d 表示可调整的系数，分数的分子和分母各占一个 %d。仅在参数支持公式时返回。</p>
+	FuncPattern *string `json:"FuncPattern,omitnil,omitempty" name:"FuncPattern"`
+
+	// <p>当前使用的公式。采用公式模式且存在当前公式时返回。</p>
+	Func *string `json:"Func,omitnil,omitempty" name:"Func"`
+
+	// <p>平台默认公式的完整表达式，包含默认系数。仅在参数支持公式时返回。</p>
+	FuncPatternArgs *string `json:"FuncPatternArgs,omitnil,omitempty" name:"FuncPatternArgs"`
 }
 
 type ParamSpecRelation struct {

@@ -65,7 +65,7 @@ type CheckStep struct {
 	// 步骤名称
 	StepName *string `json:"StepName,omitnil,omitempty" name:"StepName"`
 
-	// 此检查步骤的结果，pass(校验通过)、failed(校验失败)、notStarted(校验还未开始进行)、blocked(检验阻塞)、warning(校验有告警，但仍通过)
+	// <p>检查步骤结果</p><p>枚举值：</p><ul><li>pass： 校验通过</li><li>failed： 校验失败</li><li>warning： 校验有告警，但仍通过</li><li>notStarted： 校验还未开始进行</li><li>blocked： 检验阻塞</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>running： 执行中</li></ul>
 	StepStatus *string `json:"StepStatus,omitnil,omitempty" name:"StepStatus"`
 
 	// 此检查步骤的错误消息
@@ -465,6 +465,9 @@ type ConfigureSubscribeJobRequestParams struct {
 
 	// <p>subnet id</p>
 	ConsumerSubnetId *string `json:"ConsumerSubnetId,omitnil,omitempty" name:"ConsumerSubnetId"`
+
+	// <p>消费接入点安全组 ids</p>
+	ConsumerSecurityGroupIds []*string `json:"ConsumerSecurityGroupIds,omitnil,omitempty" name:"ConsumerSecurityGroupIds"`
 }
 
 type ConfigureSubscribeJobRequest struct {
@@ -502,6 +505,9 @@ type ConfigureSubscribeJobRequest struct {
 
 	// <p>subnet id</p>
 	ConsumerSubnetId *string `json:"ConsumerSubnetId,omitnil,omitempty" name:"ConsumerSubnetId"`
+
+	// <p>消费接入点安全组 ids</p>
+	ConsumerSecurityGroupIds []*string `json:"ConsumerSecurityGroupIds,omitnil,omitempty" name:"ConsumerSecurityGroupIds"`
 }
 
 func (r *ConfigureSubscribeJobRequest) ToJsonString() string {
@@ -527,6 +533,7 @@ func (r *ConfigureSubscribeJobRequest) FromJsonString(s string) error {
 	delete(f, "ExtraAttr")
 	delete(f, "ConsumerVpcId")
 	delete(f, "ConsumerSubnetId")
+	delete(f, "ConsumerSecurityGroupIds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ConfigureSubscribeJobRequest has unknown keys!", "")
 	}
@@ -3600,7 +3607,7 @@ type DescribeSubscribeDetailResponseParams struct {
 	// <p>订阅的云数据库实例状态，只有订阅云数据库该值才有意义。可能值为：running, isolated, offline</p>
 	InstanceStatus *string `json:"InstanceStatus,omitnil,omitempty" name:"InstanceStatus"`
 
-	// <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
+	// <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>订阅任务状态，可能值为：未启动notStarted, 校验中checking, 校验不通过checkNotPass, 校验通过checkPass, 启动中starting, 运行中running, 异常出错error</p>
@@ -3709,6 +3716,9 @@ type DescribeSubscribeDetailResponseParams struct {
 	// <p>是否存在有效期内的未支付订单</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	HasUnpaidOrder *bool `json:"HasUnpaidOrder,omitnil,omitempty" name:"HasUnpaidOrder"`
+
+	// <p>消费接入点安全组 ids</p>
+	ConsumerSecurityGroupIds []*string `json:"ConsumerSecurityGroupIds,omitnil,omitempty" name:"ConsumerSecurityGroupIds"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -4668,7 +4678,7 @@ type DetailCheckItem struct {
 	// 检查项详细内容
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// pass(通过)，failed(失败), warning(校验有警告，但仍通过)
+	// <p>检查项结果</p><p>枚举值：</p><ul><li>pass： 通过</li><li>failed： 失败</li><li>warning： 校验有警告，但仍通过</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>notStarted： 未执行</li></ul>
 	CheckResult *string `json:"CheckResult,omitnil,omitempty" name:"CheckResult"`
 
 	// 检查项失败原因
@@ -4685,6 +4695,15 @@ type DetailCheckItem struct {
 
 	// 跳过风险文案
 	SkipInfo *string `json:"SkipInfo,omitnil,omitempty" name:"SkipInfo"`
+
+	// <p>检查项 ID</p>
+	CheckItemId *int64 `json:"CheckItemId,omitnil,omitempty" name:"CheckItemId"`
+
+	// <p>conductor 检查类型</p>
+	CheckItemType *string `json:"CheckItemType,omitnil,omitempty" name:"CheckItemType"`
+
+	// <p>是否允许跳过</p><p>仅 true 时输出</p>
+	Skippable *bool `json:"Skippable,omitnil,omitempty" name:"Skippable"`
 }
 
 type DiffChunkItem struct {
@@ -5127,20 +5146,29 @@ type GroupInfo struct {
 }
 
 type IncCompareAbstractInfo struct {
-	// 增量起始位点
+	// <p>增量起始位点</p>
 	StartPosition *string `json:"StartPosition,omitnil,omitempty" name:"StartPosition"`
 
-	// 增量当前位点
+	// <p>增量当前位点</p>
 	CurrentPosition *string `json:"CurrentPosition,omitnil,omitempty" name:"CurrentPosition"`
 
-	// 已校验行数
+	// <p>已校验行数</p>
 	CheckedRecord *uint64 `json:"CheckedRecord,omitnil,omitempty" name:"CheckedRecord"`
 
-	// 不一致行数
+	// <p>不一致行数</p>
 	DiffRecord *uint64 `json:"DiffRecord,omitnil,omitempty" name:"DiffRecord"`
 
-	// 不一致表的数量
+	// <p>不一致表的数量</p>
 	DiffTable *uint64 `json:"DiffTable,omitnil,omitempty" name:"DiffTable"`
+
+	// <p>时间范围增量校验起始时间，Unix 秒级时间戳</p><p>单位：秒</p>
+	StartPositionTime *int64 `json:"StartPositionTime,omitnil,omitempty" name:"StartPositionTime"`
+
+	// <p>时间范围增量校验当前进度时间，Unix 秒级时间戳</p><p>单位：秒</p>
+	CurrentPositionTime *int64 `json:"CurrentPositionTime,omitnil,omitempty" name:"CurrentPositionTime"`
+
+	// <p>跳过校验记录数：无主键表等场景未校验的记录数</p>
+	UnavailableRecord *int64 `json:"UnavailableRecord,omitnil,omitempty" name:"UnavailableRecord"`
 }
 
 // Predefined struct for user
@@ -7031,6 +7059,21 @@ type ProcessStepTip struct {
 
 	// <p>文档提示</p>
 	HelpDoc *string `json:"HelpDoc,omitnil,omitempty" name:"HelpDoc"`
+
+	// <p>检查项 ID</p>
+	CheckItemId *int64 `json:"CheckItemId,omitnil,omitempty" name:"CheckItemId"`
+
+	// <p>检查项名称</p>
+	CheckItemName *string `json:"CheckItemName,omitnil,omitempty" name:"CheckItemName"`
+
+	// <p>conductor 检查类型</p>
+	CheckItemType *string `json:"CheckItemType,omitnil,omitempty" name:"CheckItemType"`
+
+	// <p>检查项状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>是否允许跳过</p>
+	Skippable *bool `json:"Skippable,omitnil,omitempty" name:"Skippable"`
 }
 
 type RateLimit struct {
@@ -7102,22 +7145,22 @@ type RateLimitOption struct {
 	// <p>默认的全量导出BPS，目前仅支持mongodb链路，单位MB/s</p>
 	DefaultDumpBps *int64 `json:"DefaultDumpBps,omitnil,omitempty" name:"DefaultDumpBps"`
 
-	// <p>增量导入RPS，目前仅支持mongodb链路</p>
+	// <p>增量导入RPS，目前仅支持mongodb链路，注意：如果不设置或设置为0则表示保持当前值</p>
 	CurrentSinkerRps *int64 `json:"CurrentSinkerRps,omitnil,omitempty" name:"CurrentSinkerRps"`
 
 	// <p>默认的增量导入RPS，目前仅支持mongodb链路</p>
 	DefaultSinkerRps *int64 `json:"DefaultSinkerRps,omitnil,omitempty" name:"DefaultSinkerRps"`
 
-	// <p>当前导入BPS，暂时只有redis在用，单位MB/s</p>
+	// <p>当前导入BPS，暂时只有redis在用，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
 	CurrentLoadBps *int64 `json:"CurrentLoadBps,omitnil,omitempty" name:"CurrentLoadBps"`
 
-	// <p>目标库分片数，暂时只有redis在用</p>
+	// <p>目标库分片数，暂时只有redis在用，注意：如果不设置或设置为0则表示保持当前值</p>
 	CurrentDstShardCount *int64 `json:"CurrentDstShardCount,omitnil,omitempty" name:"CurrentDstShardCount"`
 
-	// <p>全量导出BPS，目前仅支持mongodb链路，单位MB/s</p>
+	// <p>全量导出BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
 	CurrentDumpBps *int64 `json:"CurrentDumpBps,omitnil,omitempty" name:"CurrentDumpBps"`
 
-	// <p>增量导入BPS，目前仅支持mongodb链路，单位MB/s</p>
+	// <p>增量导入BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
 	CurrentSinkerBps *int64 `json:"CurrentSinkerBps,omitnil,omitempty" name:"CurrentSinkerBps"`
 
 	// <p>默认的增量导入BPS，目前仅支持mongodb链路，单位MB/s</p>

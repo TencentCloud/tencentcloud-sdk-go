@@ -3498,6 +3498,7 @@ func NewDescribeDBInstancesAttributeResponse() (response *DescribeDBInstancesAtt
 // 可能返回的错误码:
 //  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
 //  FAILEDOPERATION_GCSERROR = "FailedOperation.GcsError"
+//  FAILEDOPERATION_OPERATIONTIMEOUTERROR = "FailedOperation.OperationTimeoutError"
 //  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
 //  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
@@ -3512,6 +3513,7 @@ func (c *Client) DescribeDBInstancesAttribute(request *DescribeDBInstancesAttrib
 // 可能返回的错误码:
 //  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
 //  FAILEDOPERATION_GCSERROR = "FailedOperation.GcsError"
+//  FAILEDOPERATION_OPERATIONTIMEOUTERROR = "FailedOperation.OperationTimeoutError"
 //  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
 //  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
 //  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
@@ -4731,6 +4733,164 @@ func (c *Client) DescribeLogInstanceListWithContext(ctx context.Context, request
     return
 }
 
+func NewDescribeLoginEventHistoryRequest() (request *DescribeLoginEventHistoryRequest) {
+    request = &DescribeLoginEventHistoryRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("sqlserver", APIVersion, "DescribeLoginEventHistory")
+    
+    
+    return
+}
+
+func NewDescribeLoginEventHistoryResponse() (response *DescribeLoginEventHistoryResponse) {
+    response = &DescribeLoginEventHistoryResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLoginEventHistory
+// 本接口（DescribeLoginEventHistory）用于查询实例在指定时间窗口内的账号登录事件历史明细，支持按账号、事件类型过滤、分页与排序。时间窗口跨度需 < 14 天。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  FAILEDOPERATION_GCSERROR = "FailedOperation.GcsError"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  INVALIDPARAMETERVALUE_ACTIONID = "InvalidParameterValue.ActionId"
+//  INVALIDPARAMETERVALUE_ENDTIME = "InvalidParameterValue.EndTime"
+//  INVALIDPARAMETERVALUE_INSTANCEID = "InvalidParameterValue.InstanceId"
+//  INVALIDPARAMETERVALUE_PAGEINDEX = "InvalidParameterValue.PageIndex"
+//  INVALIDPARAMETERVALUE_PAGESIZE = "InvalidParameterValue.PageSize"
+//  INVALIDPARAMETERVALUE_SORTCOLUMN = "InvalidParameterValue.SortColumn"
+//  INVALIDPARAMETERVALUE_SORTDIRECTION = "InvalidParameterValue.SortDirection"
+//  INVALIDPARAMETERVALUE_STARTTIME = "InvalidParameterValue.StartTime"
+//  INVALIDPARAMETERVALUE_TIMERANGE = "InvalidParameterValue.TimeRange"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+func (c *Client) DescribeLoginEventHistory(request *DescribeLoginEventHistoryRequest) (response *DescribeLoginEventHistoryResponse, err error) {
+    return c.DescribeLoginEventHistoryWithContext(context.Background(), request)
+}
+
+// DescribeLoginEventHistory
+// 本接口（DescribeLoginEventHistory）用于查询实例在指定时间窗口内的账号登录事件历史明细，支持按账号、事件类型过滤、分页与排序。时间窗口跨度需 < 14 天。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  FAILEDOPERATION_GCSERROR = "FailedOperation.GcsError"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  INVALIDPARAMETERVALUE_ACTIONID = "InvalidParameterValue.ActionId"
+//  INVALIDPARAMETERVALUE_ENDTIME = "InvalidParameterValue.EndTime"
+//  INVALIDPARAMETERVALUE_INSTANCEID = "InvalidParameterValue.InstanceId"
+//  INVALIDPARAMETERVALUE_PAGEINDEX = "InvalidParameterValue.PageIndex"
+//  INVALIDPARAMETERVALUE_PAGESIZE = "InvalidParameterValue.PageSize"
+//  INVALIDPARAMETERVALUE_SORTCOLUMN = "InvalidParameterValue.SortColumn"
+//  INVALIDPARAMETERVALUE_SORTDIRECTION = "InvalidParameterValue.SortDirection"
+//  INVALIDPARAMETERVALUE_STARTTIME = "InvalidParameterValue.StartTime"
+//  INVALIDPARAMETERVALUE_TIMERANGE = "InvalidParameterValue.TimeRange"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+func (c *Client) DescribeLoginEventHistoryWithContext(ctx context.Context, request *DescribeLoginEventHistoryRequest) (response *DescribeLoginEventHistoryResponse, err error) {
+    if request == nil {
+        request = NewDescribeLoginEventHistoryRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "sqlserver", APIVersion, "DescribeLoginEventHistory")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLoginEventHistory require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLoginEventHistoryResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLoginEventStatisticsRequest() (request *DescribeLoginEventStatisticsRequest) {
+    request = &DescribeLoginEventStatisticsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("sqlserver", APIVersion, "DescribeLoginEventStatistics")
+    
+    
+    return
+}
+
+func NewDescribeLoginEventStatisticsResponse() (response *DescribeLoginEventStatisticsResponse) {
+    response = &DescribeLoginEventStatisticsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLoginEventStatistics
+// 本接口（DescribeLoginEventStatistics）用于查询实例在指定时间窗口内的账号登录事件统计信息，返回两类结果集：OverallSet（整体概览，通常 1 行，不受分页影响）与 PerLoginSet（按账号聚合，分页后 ≤ PageSize 行），并返回 PerLoginEventSet 符合条件的总行数 TotalCount 便于前端分页。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  FAILEDOPERATION_GCSERROR = "FailedOperation.GcsError"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  INVALIDPARAMETERVALUE_ENDTIME = "InvalidParameterValue.EndTime"
+//  INVALIDPARAMETERVALUE_INSTANCEID = "InvalidParameterValue.InstanceId"
+//  INVALIDPARAMETERVALUE_PAGEINDEX = "InvalidParameterValue.PageIndex"
+//  INVALIDPARAMETERVALUE_PAGESIZE = "InvalidParameterValue.PageSize"
+//  INVALIDPARAMETERVALUE_SORTCOLUMN = "InvalidParameterValue.SortColumn"
+//  INVALIDPARAMETERVALUE_SORTDIRECTION = "InvalidParameterValue.SortDirection"
+//  INVALIDPARAMETERVALUE_STARTTIME = "InvalidParameterValue.StartTime"
+//  INVALIDPARAMETERVALUE_TIMERANGE = "InvalidParameterValue.TimeRange"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+func (c *Client) DescribeLoginEventStatistics(request *DescribeLoginEventStatisticsRequest) (response *DescribeLoginEventStatisticsResponse, err error) {
+    return c.DescribeLoginEventStatisticsWithContext(context.Background(), request)
+}
+
+// DescribeLoginEventStatistics
+// 本接口（DescribeLoginEventStatistics）用于查询实例在指定时间窗口内的账号登录事件统计信息，返回两类结果集：OverallSet（整体概览，通常 1 行，不受分页影响）与 PerLoginSet（按账号聚合，分页后 ≤ PageSize 行），并返回 PerLoginEventSet 符合条件的总行数 TotalCount 便于前端分页。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  FAILEDOPERATION_GCSERROR = "FailedOperation.GcsError"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  INVALIDPARAMETERVALUE_ENDTIME = "InvalidParameterValue.EndTime"
+//  INVALIDPARAMETERVALUE_INSTANCEID = "InvalidParameterValue.InstanceId"
+//  INVALIDPARAMETERVALUE_PAGEINDEX = "InvalidParameterValue.PageIndex"
+//  INVALIDPARAMETERVALUE_PAGESIZE = "InvalidParameterValue.PageSize"
+//  INVALIDPARAMETERVALUE_SORTCOLUMN = "InvalidParameterValue.SortColumn"
+//  INVALIDPARAMETERVALUE_SORTDIRECTION = "InvalidParameterValue.SortDirection"
+//  INVALIDPARAMETERVALUE_STARTTIME = "InvalidParameterValue.StartTime"
+//  INVALIDPARAMETERVALUE_TIMERANGE = "InvalidParameterValue.TimeRange"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+func (c *Client) DescribeLoginEventStatisticsWithContext(ctx context.Context, request *DescribeLoginEventStatisticsRequest) (response *DescribeLoginEventStatisticsResponse, err error) {
+    if request == nil {
+        request = NewDescribeLoginEventStatisticsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "sqlserver", APIVersion, "DescribeLoginEventStatistics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLoginEventStatistics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLoginEventStatisticsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeLogsRequest() (request *DescribeLogsRequest) {
     request = &DescribeLogsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -4754,20 +4914,20 @@ func NewDescribeLogsResponse() (response *DescribeLogsResponse) {
 // 查询日志
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_CREATEORDERFAILED = "FailedOperation.CreateOrderFailed"
 //  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
-//  FAILEDOPERATION_GETVPCFAILED = "FailedOperation.GetVpcFailed"
-//  INTERNALERROR_DBERROR = "InternalError.DBError"
-//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
+//  FAILEDOPERATION_GCSERROR = "FailedOperation.GcsError"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
 //  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
 //  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
-//  INVALIDPARAMETER_PAYORDERFAILED = "InvalidParameter.PayOrderFailed"
-//  INVALIDPARAMETERVALUE_ILLEGALREGION = "InvalidParameterValue.IllegalRegion"
-//  INVALIDPARAMETERVALUE_ILLEGALSPEC = "InvalidParameterValue.IllegalSpec"
-//  INVALIDPARAMETERVALUE_ILLEGALZONE = "InvalidParameterValue.IllegalZone"
-//  INVALIDPARAMETERVALUE_SECURITYGROUPIDISILLEGAL = "InvalidParameterValue.SecurityGroupIdIsIllegal"
-//  RESOURCENOTFOUND_VPCNOTEXIST = "ResourceNotFound.VpcNotExist"
-//  RESOURCEUNAVAILABLE_VPCNOTEXIST = "ResourceUnavailable.VpcNotExist"
+//  INVALIDPARAMETERVALUE_ENDTIME = "InvalidParameterValue.EndTime"
+//  INVALIDPARAMETERVALUE_INSTANCEID = "InvalidParameterValue.InstanceId"
+//  INVALIDPARAMETERVALUE_PAGEINDEX = "InvalidParameterValue.PageIndex"
+//  INVALIDPARAMETERVALUE_PAGESIZE = "InvalidParameterValue.PageSize"
+//  INVALIDPARAMETERVALUE_SORTCOLUMN = "InvalidParameterValue.SortColumn"
+//  INVALIDPARAMETERVALUE_SORTDIRECTION = "InvalidParameterValue.SortDirection"
+//  INVALIDPARAMETERVALUE_STARTTIME = "InvalidParameterValue.StartTime"
+//  INVALIDPARAMETERVALUE_TIMERANGE = "InvalidParameterValue.TimeRange"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
 //  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
 func (c *Client) DescribeLogs(request *DescribeLogsRequest) (response *DescribeLogsResponse, err error) {
     return c.DescribeLogsWithContext(context.Background(), request)
@@ -4777,20 +4937,20 @@ func (c *Client) DescribeLogs(request *DescribeLogsRequest) (response *DescribeL
 // 查询日志
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_CREATEORDERFAILED = "FailedOperation.CreateOrderFailed"
 //  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
-//  FAILEDOPERATION_GETVPCFAILED = "FailedOperation.GetVpcFailed"
-//  INTERNALERROR_DBERROR = "InternalError.DBError"
-//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
+//  FAILEDOPERATION_GCSERROR = "FailedOperation.GcsError"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
 //  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
 //  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
-//  INVALIDPARAMETER_PAYORDERFAILED = "InvalidParameter.PayOrderFailed"
-//  INVALIDPARAMETERVALUE_ILLEGALREGION = "InvalidParameterValue.IllegalRegion"
-//  INVALIDPARAMETERVALUE_ILLEGALSPEC = "InvalidParameterValue.IllegalSpec"
-//  INVALIDPARAMETERVALUE_ILLEGALZONE = "InvalidParameterValue.IllegalZone"
-//  INVALIDPARAMETERVALUE_SECURITYGROUPIDISILLEGAL = "InvalidParameterValue.SecurityGroupIdIsIllegal"
-//  RESOURCENOTFOUND_VPCNOTEXIST = "ResourceNotFound.VpcNotExist"
-//  RESOURCEUNAVAILABLE_VPCNOTEXIST = "ResourceUnavailable.VpcNotExist"
+//  INVALIDPARAMETERVALUE_ENDTIME = "InvalidParameterValue.EndTime"
+//  INVALIDPARAMETERVALUE_INSTANCEID = "InvalidParameterValue.InstanceId"
+//  INVALIDPARAMETERVALUE_PAGEINDEX = "InvalidParameterValue.PageIndex"
+//  INVALIDPARAMETERVALUE_PAGESIZE = "InvalidParameterValue.PageSize"
+//  INVALIDPARAMETERVALUE_SORTCOLUMN = "InvalidParameterValue.SortColumn"
+//  INVALIDPARAMETERVALUE_SORTDIRECTION = "InvalidParameterValue.SortDirection"
+//  INVALIDPARAMETERVALUE_STARTTIME = "InvalidParameterValue.StartTime"
+//  INVALIDPARAMETERVALUE_TIMERANGE = "InvalidParameterValue.TimeRange"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
 //  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
 func (c *Client) DescribeLogsWithContext(ctx context.Context, request *DescribeLogsRequest) (response *DescribeLogsResponse, err error) {
     if request == nil {
@@ -7377,6 +7537,66 @@ func (c *Client) ModifyDBInstanceNoteWithContext(ctx context.Context, request *M
     return
 }
 
+func NewModifyDBInstancePasswordPolicyRequest() (request *ModifyDBInstancePasswordPolicyRequest) {
+    request = &ModifyDBInstancePasswordPolicyRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("sqlserver", APIVersion, "ModifyDBInstancePasswordPolicy")
+    
+    
+    return
+}
+
+func NewModifyDBInstancePasswordPolicyResponse() (response *ModifyDBInstancePasswordPolicyResponse) {
+    response = &ModifyDBInstancePasswordPolicyResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyDBInstancePasswordPolicy
+// 为实例开启密码增强：下发 Windows 密码策略并将 SQL Server 登录的 CHECK_POLICY 置为 ON，主实例与其全部只读副本一并开启。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  INTERNALERROR_CREATEFLOWFAILED = "InternalError.CreateFlowFailed"
+//  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+func (c *Client) ModifyDBInstancePasswordPolicy(request *ModifyDBInstancePasswordPolicyRequest) (response *ModifyDBInstancePasswordPolicyResponse, err error) {
+    return c.ModifyDBInstancePasswordPolicyWithContext(context.Background(), request)
+}
+
+// ModifyDBInstancePasswordPolicy
+// 为实例开启密码增强：下发 Windows 密码策略并将 SQL Server 登录的 CHECK_POLICY 置为 ON，主实例与其全部只读副本一并开启。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  INTERNALERROR_CREATEFLOWFAILED = "InternalError.CreateFlowFailed"
+//  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+//  UNAUTHORIZEDOPERATION_PERMISSIONDENIED = "UnauthorizedOperation.PermissionDenied"
+func (c *Client) ModifyDBInstancePasswordPolicyWithContext(ctx context.Context, request *ModifyDBInstancePasswordPolicyRequest) (response *ModifyDBInstancePasswordPolicyResponse, err error) {
+    if request == nil {
+        request = NewModifyDBInstancePasswordPolicyRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "sqlserver", APIVersion, "ModifyDBInstancePasswordPolicy")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyDBInstancePasswordPolicy require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyDBInstancePasswordPolicyResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyDBInstanceProjectRequest() (request *ModifyDBInstanceProjectRequest) {
     request = &ModifyDBInstanceProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -8407,6 +8627,66 @@ func (c *Client) ModifyLogWithContext(ctx context.Context, request *ModifyLogReq
     request.SetContext(ctx)
     
     response = NewModifyLogResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLoginStatusRequest() (request *ModifyLoginStatusRequest) {
+    request = &ModifyLoginStatusRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("sqlserver", APIVersion, "ModifyLoginStatus")
+    
+    
+    return
+}
+
+func NewModifyLoginStatusResponse() (response *ModifyLoginStatusResponse) {
+    response = &ModifyLoginStatusResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLoginStatus
+// 修改账号锁定状态
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  FAILEDOPERATION_GCSERROR = "FailedOperation.GcsError"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
+//  RESOURCEUNAVAILABLE_ACCOUNTINVALIDSTATUS = "ResourceUnavailable.AccountInvalidStatus"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+func (c *Client) ModifyLoginStatus(request *ModifyLoginStatusRequest) (response *ModifyLoginStatusResponse, err error) {
+    return c.ModifyLoginStatusWithContext(context.Background(), request)
+}
+
+// ModifyLoginStatus
+// 修改账号锁定状态
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  FAILEDOPERATION_GCSERROR = "FailedOperation.GcsError"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_INPUTILLEGAL = "InvalidParameter.InputIllegal"
+//  RESOURCEUNAVAILABLE_ACCOUNTINVALIDSTATUS = "ResourceUnavailable.AccountInvalidStatus"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+func (c *Client) ModifyLoginStatusWithContext(ctx context.Context, request *ModifyLoginStatusRequest) (response *ModifyLoginStatusResponse, err error) {
+    if request == nil {
+        request = NewModifyLoginStatusRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "sqlserver", APIVersion, "ModifyLoginStatus")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLoginStatus require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLoginStatusResponse()
     err = c.Send(request, response)
     return
 }

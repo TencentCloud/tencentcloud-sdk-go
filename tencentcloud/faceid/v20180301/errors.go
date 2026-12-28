@@ -68,6 +68,9 @@ const (
 	// 图中人脸存在遮挡，请传入无遮挡人脸图片
 	FAILEDOPERATION_COVEREDFACE = "FailedOperation.CoveredFace"
 
+	// 日额度已用完
+	FAILEDOPERATION_DAILYQUOTAEXCEEDED = "FailedOperation.DailyQuotaExceeded"
+
 	// 数据库异常。
 	FAILEDOPERATION_DBERROR = "FailedOperation.DbError"
 
@@ -188,6 +191,9 @@ const (
 	// 视频实人检测没通过。
 	FAILEDOPERATION_LIVESSUNKNOWNERROR = "FailedOperation.LivessUnknownError"
 
+	// 月额度已用完
+	FAILEDOPERATION_MONTHLYQUOTAEXCEEDED = "FailedOperation.MonthlyQuotaExceeded"
+
 	// 输入的姓名有误。
 	FAILEDOPERATION_NAMEFORMATERROR = "FailedOperation.NameFormatError"
 
@@ -232,6 +238,9 @@ const (
 
 	// STS未授权。
 	FAILEDOPERATION_STSUNAUTHERRERROR = "FailedOperation.StsUnAuthErrError"
+
+	// 总额度已用完
+	FAILEDOPERATION_TOTALQUOTAEXCEEDED = "FailedOperation.TotalQuotaExceeded"
 
 	// 结果处理中，请稍后重试
 	FAILEDOPERATION_TRYAGAINLATER = "FailedOperation.TryAgainLater"

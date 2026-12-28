@@ -5253,11 +5253,11 @@ type FileVerification struct {
 }
 
 type ForceRedirectConfig struct {
-	// <p>on 或 off</p>
+	// on 或 off
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// <p>301、302、307、308</p>
+	// 301、302、307、308
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	RedirectStatusCode *int64 `json:"RedirectStatusCode,omitnil,omitempty" name:"RedirectStatusCode"`
 }
@@ -5277,19 +5277,19 @@ type GroupedTypeValueItem struct {
 }
 
 type HstsConfig struct {
-	// <p>on 或 off</p>
+	// on 或 off
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// <p>有效期，秒</p>
+	// 有效期，秒
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MaxAge *int64 `json:"MaxAge,omitnil,omitempty" name:"MaxAge"`
 
-	// <p>on 或 off</p>
+	// on 或 off
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IncludeSubDomains *string `json:"IncludeSubDomains,omitnil,omitempty" name:"IncludeSubDomains"`
 
-	// <p>on 或 off</p>
+	// on 或 off
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Preload *string `json:"Preload,omitnil,omitempty" name:"Preload"`
 }
@@ -5451,6 +5451,102 @@ func (r *ModifyDatabaseBindingResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyDatabaseBindingResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyDomainHttpConfigRequestParams struct {
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>要修改 HTTP 配置的域名</p>
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>IPv6 开关</p>
+	Ipv6 *SwitchConfig `json:"Ipv6,omitnil,omitempty" name:"Ipv6"`
+
+	// <p>HTTP/2 开关</p>
+	Http2 *SwitchConfig `json:"Http2,omitnil,omitempty" name:"Http2"`
+
+	// <p>OCSP 装订开关</p>
+	OcspStapling *SwitchConfig `json:"OcspStapling,omitnil,omitempty" name:"OcspStapling"`
+
+	// <p>强制 HTTPS 跳转</p>
+	ForceRedirect *ForceRedirectConfig `json:"ForceRedirect,omitnil,omitempty" name:"ForceRedirect"`
+
+	// <p>HSTS 配置</p>
+	Hsts *HstsConfig `json:"Hsts,omitnil,omitempty" name:"Hsts"`
+}
+
+type ModifyDomainHttpConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers 站点 ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>要修改 HTTP 配置的域名</p>
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>IPv6 开关</p>
+	Ipv6 *SwitchConfig `json:"Ipv6,omitnil,omitempty" name:"Ipv6"`
+
+	// <p>HTTP/2 开关</p>
+	Http2 *SwitchConfig `json:"Http2,omitnil,omitempty" name:"Http2"`
+
+	// <p>OCSP 装订开关</p>
+	OcspStapling *SwitchConfig `json:"OcspStapling,omitnil,omitempty" name:"OcspStapling"`
+
+	// <p>强制 HTTPS 跳转</p>
+	ForceRedirect *ForceRedirectConfig `json:"ForceRedirect,omitnil,omitempty" name:"ForceRedirect"`
+
+	// <p>HSTS 配置</p>
+	Hsts *HstsConfig `json:"Hsts,omitnil,omitempty" name:"Hsts"`
+}
+
+func (r *ModifyDomainHttpConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDomainHttpConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "Domain")
+	delete(f, "Ipv6")
+	delete(f, "Http2")
+	delete(f, "OcspStapling")
+	delete(f, "ForceRedirect")
+	delete(f, "Hsts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyDomainHttpConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyDomainHttpConfigResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyDomainHttpConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyDomainHttpConfigResponseParams `json:"Response"`
+}
+
+func (r *ModifyDomainHttpConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDomainHttpConfigResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -6583,7 +6679,7 @@ func (r *RotateDatabaseCredentialResponse) FromJsonString(s string) error {
 }
 
 type SwitchConfig struct {
-	// <p>on 或 off</p>
+	// on 或 off
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 }

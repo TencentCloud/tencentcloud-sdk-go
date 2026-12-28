@@ -98,231 +98,226 @@ type AllocationBillTrendDetail struct {
 }
 
 type AllocationDetail struct {
-	// 分账单元唯一标识
+	// <p>分账单元唯一标识</p>
 	TreeNodeUniqKey *string `json:"TreeNodeUniqKey,omitnil,omitempty" name:"TreeNodeUniqKey"`
 
-	// 分账单元名称
+	// <p>分账单元名称</p>
 	TreeNodeUniqKeyName *string `json:"TreeNodeUniqKeyName,omitnil,omitempty" name:"TreeNodeUniqKeyName"`
 
-	// 日期：结算日期
+	// <p>日期：结算日期</p>
 	BillDate *string `json:"BillDate,omitnil,omitempty" name:"BillDate"`
 
-	// 支付者 UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识
+	// <p>支付者 UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识</p>
 	PayerUin *string `json:"PayerUin,omitnil,omitempty" name:"PayerUin"`
 
-	// 使用者 UIN：实际使用资源的账号 ID
+	// <p>使用者 UIN：实际使用资源的账号 ID</p>
 	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
 
-	// 操作者 UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的ID或者角色 ID）
+	// <p>操作者 UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的ID或者角色 ID）</p>
 	OperateUin *string `json:"OperateUin,omitnil,omitempty" name:"OperateUin"`
 
-	// 产品编码
+	// <p>产品编码</p>
 	BusinessCode *string `json:"BusinessCode,omitnil,omitempty" name:"BusinessCode"`
 
-	// 产品名称：用户所采购的各类云产品
+	// <p>产品名称：用户所采购的各类云产品</p>
 	BusinessCodeName *string `json:"BusinessCodeName,omitnil,omitempty" name:"BusinessCodeName"`
 
-	// 计费模式编码
+	// <p>计费模式编码</p>
 	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// 计费模式：资源的计费模式，区分为包年包月和按量计费
+	// <p>计费模式：资源的计费模式，区分为包年包月和按量计费</p>
 	PayModeName *string `json:"PayModeName,omitnil,omitempty" name:"PayModeName"`
 
-	// 项目ID
+	// <p>项目ID</p>
 	ProjectId *uint64 `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 项目名称：资源归属的项目，用户在控制台给资源自主分配项目，未分配则是默认项目
+	// <p>项目名称：资源归属的项目，用户在控制台给资源自主分配项目，未分配则是默认项目</p>
 	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
 
-	// 地域ID
+	// <p>地域ID</p>
 	RegionId *uint64 `json:"RegionId,omitnil,omitempty" name:"RegionId"`
 
-	// 地域名称：资源所属地域
+	// <p>地域名称：资源所属地域</p>
 	RegionName *string `json:"RegionName,omitnil,omitempty" name:"RegionName"`
 
-	// 可用区ID
+	// <p>可用区ID</p>
 	ZoneId *uint64 `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// 可用区：资源所属可用区
+	// <p>可用区：资源所属可用区</p>
 	ZoneName *string `json:"ZoneName,omitnil,omitempty" name:"ZoneName"`
 
-	// 资源ID：不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID； 若该产品被分拆，则展示产品分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名
+	// <p>资源ID：不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID； 若该产品被分拆，则展示产品分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// 实例名称：用户在控制台为资源设置的名称，如未设置默认为空；若该产品被分拆，则展示分拆产品分拆后的分拆项资源别名
+	// <p>实例名称：用户在控制台为资源设置的名称，如未设置默认为空；若该产品被分拆，则展示分拆产品分拆后的分拆项资源别名</p>
 	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
 
-	// 实例类型编码
+	// <p>实例类型编码</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 实例类型：购买的产品服务对应的实例类型，包括资源包、RI、SP、竞价实例。常规实例默认展示“-”
+	// <p>实例类型：购买的产品服务对应的实例类型，包括资源包、RI、SP、竞价实例。常规实例默认展示“-”</p>
 	InstanceTypeName *string `json:"InstanceTypeName,omitnil,omitempty" name:"InstanceTypeName"`
 
-	// 分拆项 ID：涉及分拆产品的分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名
+	// <p>分拆项 ID：涉及分拆产品的分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	//
 	// Deprecated: SplitItemId is deprecated.
 	SplitItemId *string `json:"SplitItemId,omitnil,omitempty" name:"SplitItemId"`
 
-	// 分拆项名称：涉及分拆产品的分拆后的分拆项
+	// <p>分拆项名称：涉及分拆产品的分拆后的分拆项</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	//
 	// Deprecated: SplitItemName is deprecated.
 	SplitItemName *string `json:"SplitItemName,omitnil,omitempty" name:"SplitItemName"`
 
-	// 子产品编码
+	// <p>子产品编码</p>
 	ProductCode *string `json:"ProductCode,omitnil,omitempty" name:"ProductCode"`
 
-	// 子产品名称：用户采购的具体产品细分类型
+	// <p>子产品名称：用户采购的具体产品细分类型</p>
 	ProductCodeName *string `json:"ProductCodeName,omitnil,omitempty" name:"ProductCodeName"`
 
-	// 交易类型编码
+	// <p>交易类型编码</p>
 	ActionType *string `json:"ActionType,omitnil,omitempty" name:"ActionType"`
 
-	// 交易类型：明细交易类型
+	// <p>交易类型：明细交易类型</p>
 	ActionTypeName *string `json:"ActionTypeName,omitnil,omitempty" name:"ActionTypeName"`
 
-	// 订单 ID：包年包月计费模式下订购的订单号
+	// <p>订单 ID：包年包月计费模式下订购的订单号</p>
 	OrderId *string `json:"OrderId,omitnil,omitempty" name:"OrderId"`
 
-	// 交易 ID：结算扣费单号
+	// <p>交易 ID：结算扣费单号</p>
 	BillId *string `json:"BillId,omitnil,omitempty" name:"BillId"`
 
-	// 扣费时间：结算扣费时间
+	// <p>扣费时间：结算扣费时间</p>
 	PayTime *string `json:"PayTime,omitnil,omitempty" name:"PayTime"`
 
-	// 开始使用时间：产品服务开始使用时间
+	// <p>开始使用时间：产品服务开始使用时间</p>
 	FeeBeginTime *string `json:"FeeBeginTime,omitnil,omitempty" name:"FeeBeginTime"`
 
-	// 结束使用时间：产品服务结束使用时间
+	// <p>结束使用时间：产品服务结束使用时间</p>
 	FeeEndTime *string `json:"FeeEndTime,omitnil,omitempty" name:"FeeEndTime"`
 
-	// 组件类型编码
+	// <p>组件类型编码</p>
 	ComponentCode *string `json:"ComponentCode,omitnil,omitempty" name:"ComponentCode"`
 
-	// 组件类型：用户购买的产品或服务对应的组件大类
+	// <p>组件类型：用户购买的产品或服务对应的组件大类</p>
 	ComponentCodeName *string `json:"ComponentCodeName,omitnil,omitempty" name:"ComponentCodeName"`
 
-	// 组件刊例价：组件的官网原始单价（如客户享受一口价/合同价则默认不展示）
+	// <p>组件刊例价：组件的官网原始单价（如客户享受一口价/合同价则默认不展示）</p>
 	SinglePrice *string `json:"SinglePrice,omitnil,omitempty" name:"SinglePrice"`
 
-	// 组件单价：组件的折后单价，组件单价 = 刊例价 * 折扣
+	// <p>组件单价：组件的折后单价，组件单价 = 刊例价 * 折扣</p>
 	ContractPrice *string `json:"ContractPrice,omitnil,omitempty" name:"ContractPrice"`
 
-	// 组件价格单位：组件价格的单位，单位构成：元/用量单位/时长单位
+	// <p>组件价格单位：组件价格的单位，单位构成：元/用量单位/时长单位</p>
 	SinglePriceUnit *string `json:"SinglePriceUnit,omitnil,omitempty" name:"SinglePriceUnit"`
 
-	// 组件用量：该组件实际结算用量，组件用量=组件原始用量-抵扣用量（含资源包）
+	// <p>组件用量：该组件实际结算用量，组件用量=组件原始用量-抵扣用量（含资源包）</p>
 	UsedAmount *string `json:"UsedAmount,omitnil,omitempty" name:"UsedAmount"`
 
-	// 组件用量单位：组件用量对应的单位
+	// <p>组件用量单位：组件用量对应的单位</p>
 	UsedAmountUnit *string `json:"UsedAmountUnit,omitnil,omitempty" name:"UsedAmountUnit"`
 
-	// 使用时长：资源使用的时长，组件用量=组件原始使用时长-抵扣时长（含资源包）
+	// <p>使用时长：资源使用的时长，组件用量=组件原始使用时长-抵扣时长（含资源包）</p>
 	TimeSpan *string `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
 
-	// 时长单位：资源使用时长的单位
+	// <p>时长单位：资源使用时长的单位</p>
 	TimeUnit *string `json:"TimeUnit,omitnil,omitempty" name:"TimeUnit"`
 
-	// 备注属性（实例配置）：其他备注信息，如预留实例的预留实例类型和交易类型、CCN 产品的两端地域信息
+	// <p>备注属性（实例配置）：其他备注信息，如预留实例的预留实例类型和交易类型、CCN 产品的两端地域信息</p>
 	ReserveDetail *string `json:"ReserveDetail,omitnil,omitempty" name:"ReserveDetail"`
 
-	// 分拆项用量/时长占比：分拆项用量（时长）占比，分拆项用量（时长）/ 拆分前合计用量（时长）
+	// <p>分拆项用量/时长占比：分拆项用量（时长）占比，分拆项用量（时长）/ 拆分前合计用量（时长）</p>
 	SplitRatio *string `json:"SplitRatio,omitnil,omitempty" name:"SplitRatio"`
 
-	// 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+	// <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式，单位为元</p>
 	TotalCost *string `json:"TotalCost,omitnil,omitempty" name:"TotalCost"`
 
-	// 预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长
+	// <p>预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长</p>
 	RITimeSpan *string `json:"RITimeSpan,omitnil,omitempty" name:"RITimeSpan"`
 
-	// 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+	// <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额，单位为元</p>
 	RICost *string `json:"RICost,omitnil,omitempty" name:"RICost"`
 
-	// 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+	// <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率，单位为元</p>
 	SPCost *string `json:"SPCost,omitnil,omitempty" name:"SPCost"`
 
-	// 折扣率：本资源享受的折扣率（如客户享受一口价/合同价则默认不展示，退费场景也默认不展示）
+	// <p>折扣率：本资源享受的折扣率（如客户享受一口价/合同价则默认不展示，退费场景也默认不展示）</p>
 	Discount *string `json:"Discount,omitnil,omitempty" name:"Discount"`
 
-	// 混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价
+	// <p>混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价</p>
 	BlendedDiscount *string `json:"BlendedDiscount,omitnil,omitempty" name:"BlendedDiscount"`
 
-	// 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+	// <p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率，单位为元</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 
-	// 现金账户支出(元)：通过现金账户支付的金额
+	// <p>现金账户支出(元)：通过现金账户支付的金额</p>
 	CashPayAmount *string `json:"CashPayAmount,omitnil,omitempty" name:"CashPayAmount"`
 
-	// 代金券支出(元)：使用各类优惠券（如代金券、现金券等）支付的金额
+	// <p>代金券支出(元)：使用各类优惠券（如代金券、现金券等）支付的金额</p>
 	VoucherPayAmount *string `json:"VoucherPayAmount,omitnil,omitempty" name:"VoucherPayAmount"`
 
-	// 赠送账户支出(元)：使用赠送金支付的金额
+	// <p>赠送账户支出(元)：使用赠送金支付的金额</p>
 	IncentivePayAmount *string `json:"IncentivePayAmount,omitnil,omitempty" name:"IncentivePayAmount"`
 
-	// 分成账户支出(元)：通过分成金账户支付的金额
+	// <p>分成账户支出(元)：通过分成金账户支付的金额</p>
 	TransferPayAmount *string `json:"TransferPayAmount,omitnil,omitempty" name:"TransferPayAmount"`
 
-	// 分账标签：资源绑定的标签
+	// <p>分账标签：资源绑定的标签</p>
 	Tag []*BillTag `json:"Tag,omitnil,omitempty" name:"Tag"`
 
-	// 国内国际编码
+	// <p>国内国际编码</p>
 	RegionType *string `json:"RegionType,omitnil,omitempty" name:"RegionType"`
 
-	// 国内国际：资源所属区域类型（国内、国际）
+	// <p>国内国际：资源所属区域类型（国内、国际）</p>
 	RegionTypeName *string `json:"RegionTypeName,omitnil,omitempty" name:"RegionTypeName"`
 
-	// 组件名称编码
+	// <p>组件名称编码</p>
 	ItemCode *string `json:"ItemCode,omitnil,omitempty" name:"ItemCode"`
 
-	// 组件名称：用户购买的产品或服务，所包含的具体组件
+	// <p>组件名称：用户购买的产品或服务，所包含的具体组件</p>
 	ItemCodeName *string `json:"ItemCodeName,omitnil,omitempty" name:"ItemCodeName"`
 
-	// 关联单据ID：和本笔交易关联单据ID，如退费订单对应的原新购订单等
+	// <p>关联单据ID：和本笔交易关联单据ID，如退费订单对应的原新购订单等</p>
 	AssociatedOrder *string `json:"AssociatedOrder,omitnil,omitempty" name:"AssociatedOrder"`
 
-	// 价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+	// <p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
 	PriceInfo []*string `json:"PriceInfo,omitnil,omitempty" name:"PriceInfo"`
 
-	// 计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配
+	// <p>计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配</p>
 	Formula *string `json:"Formula,omitnil,omitempty" name:"Formula"`
 
-	// 计费规则：各产品详细的计费规则官网说明链接
+	// <p>计费规则：各产品详细的计费规则官网说明链接</p>
 	FormulaUrl *string `json:"FormulaUrl,omitnil,omitempty" name:"FormulaUrl"`
 
-	// 原始用量/时长：组件被资源包抵扣前的原始用量
-	// （目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）
+	// <p>原始用量/时长：组件被资源包抵扣前的原始用量<br>（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）</p>
 	RealTotalMeasure *string `json:"RealTotalMeasure,omitnil,omitempty" name:"RealTotalMeasure"`
 
-	// 抵扣用量/时长（含资源包）：组件被资源包抵扣的用量
-	// （目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）
+	// <p>抵扣用量/时长（含资源包）：组件被资源包抵扣的用量<br>（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）</p>
 	DeductedMeasure *string `json:"DeductedMeasure,omitnil,omitempty" name:"DeductedMeasure"`
 
-	// 配置描述：资源配置规格信息
+	// <p>配置描述：资源配置规格信息</p>
 	ComponentConfig *string `json:"ComponentConfig,omitnil,omitempty" name:"ComponentConfig"`
 
-	// 费用归集类型：费用来源类型，分摊、归集、未分配
-	// 0 - 分摊
-	// 1 - 归集
-	// 2 - 未分配
+	// <p>费用归集类型：费用来源类型，分摊、归集、未分配<br>0 - 分摊<br>1 - 归集<br>2 - 未分配</p>
 	AllocationType *uint64 `json:"AllocationType,omitnil,omitempty" name:"AllocationType"`
 
-	// 当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。
+	// <p>当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。</p>
 	DiscountObject *string `json:"DiscountObject,omitnil,omitempty" name:"DiscountObject"`
 
-	// 当前消费项的优惠类型，例如：折扣、合同价。
+	// <p>当前消费项的优惠类型，例如：折扣、合同价。</p>
 	DiscountType *string `json:"DiscountType,omitnil,omitempty" name:"DiscountType"`
 
-	// 对优惠类型的补充描述，例如：商务折扣8折，则优惠类型为“折扣”，优惠内容为“0.8”。
+	// <p>对优惠类型的补充描述，例如：商务折扣8折，则优惠类型为“折扣”，优惠内容为“0.8”。</p>
 	DiscountContent *string `json:"DiscountContent,omitnil,omitempty" name:"DiscountContent"`
 
-	// SPDeduction
+	// <p>节省计划抵扣金额，单位为元</p><p>节省计划抵扣金额：本产品或服务使用节省计划包抵扣的面值金额，单位为元</p>
 	SPDeduction *string `json:"SPDeduction,omitnil,omitempty" name:"SPDeduction"`
 
-	// SPDeduction
+	// <p>节省计划抵扣率</p><p>节省计划抵扣率：节省计划包抵扣面值占节省计划抵扣组件原价的比例</p>
 	SPDeductionRate *string `json:"SPDeductionRate,omitnil,omitempty" name:"SPDeductionRate"`
 
-	// 账单月
+	// <p>账单月</p>
 	BillMonth *string `json:"BillMonth,omitnil,omitempty" name:"BillMonth"`
 }
 
@@ -2877,14 +2872,14 @@ func (r *CreateAllocationRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAllocationTagRequestParams struct {
-	// 用户分账标签键
+	// <p>用户分账标签键</p>
 	TagKey []*string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 }
 
 type CreateAllocationTagRequest struct {
 	*tchttp.BaseRequest
 	
-	// 用户分账标签键
+	// <p>用户分账标签键</p>
 	TagKey []*string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 }
 

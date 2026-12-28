@@ -10243,26 +10243,26 @@ func (r *DescribeSkillCategoryListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSkillDetailRequestParams struct {
-	// skillID
+	// <p>skillID</p>
 	SkillId *string `json:"SkillId,omitnil,omitempty" name:"SkillId"`
 
-	// 空间ID
+	// <p>空间ID</p>
 	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 
-	// 版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)
+	// <p>版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)</p>
 	VersionFilterList []*Filter `json:"VersionFilterList,omitnil,omitempty" name:"VersionFilterList"`
 }
 
 type DescribeSkillDetailRequest struct {
 	*tchttp.BaseRequest
 	
-	// skillID
+	// <p>skillID</p>
 	SkillId *string `json:"SkillId,omitnil,omitempty" name:"SkillId"`
 
-	// 空间ID
+	// <p>空间ID</p>
 	SpaceId *string `json:"SpaceId,omitnil,omitempty" name:"SpaceId"`
 
-	// 版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)
+	// <p>版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)</p>
 	VersionFilterList []*Filter `json:"VersionFilterList,omitnil,omitempty" name:"VersionFilterList"`
 }
 
@@ -10289,7 +10289,7 @@ func (r *DescribeSkillDetailRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSkillDetailResponseParams struct {
-	// skill详情
+	// <p>skill详情</p>
 	SkillDetail *SkillDetail `json:"SkillDetail,omitnil,omitempty" name:"SkillDetail"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -14884,42 +14884,42 @@ type PlatformUsageSummary struct {
 }
 
 type Plugin struct {
-	// 插件配置
+	// <p>插件配置</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Config *PluginConfig `json:"Config,omitnil,omitempty" name:"Config"`
 
-	// 创建时间，unix时间戳
+	// <p>创建时间，unix时间戳</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 插件运营管理信息
+	// <p>插件运营管理信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Operation *PluginOperation `json:"Operation,omitnil,omitempty" name:"Operation"`
 
-	// 插件id
+	// <p>插件id</p>
 	PluginId *string `json:"PluginId,omitnil,omitempty" name:"PluginId"`
 
-	// 插件版本号
+	// <p>插件版本号</p>
 	PluginVersion *int64 `json:"PluginVersion,omitnil,omitempty" name:"PluginVersion"`
 
-	// 插件基础信息
+	// <p>插件基础信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Profile *PluginProfile `json:"Profile,omitnil,omitempty" name:"Profile"`
 
-	// 插件统计信息
+	// <p>插件统计信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Statistics *PluginStatistics `json:"Statistics,omitnil,omitempty" name:"Statistics"`
 
 	// <p>插件状态，1:可用，2:不可用 </p><p>枚举值：</p><ul><li>1： 可用</li><li>2： 不可用</li></ul>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 工具列表
+	// <p>工具列表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ToolList []*Tool `json:"ToolList,omitnil,omitempty" name:"ToolList"`
 
-	// 更新时间，Unix时间戳
+	// <p>更新时间，Unix时间戳</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 用户维度的插件状态信息
+	// <p>用户维度的插件状态信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	UserState *PluginUserState `json:"UserState,omitnil,omitempty" name:"UserState"`
 }

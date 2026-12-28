@@ -282,7 +282,7 @@ type BackupGroup struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// <p>创建备份组时刻实例的详情。</p>
+	// <p>创建备份组时刻实例的详情，只包括创建备份成功的盘信息。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	InstanceDetails *string `json:"InstanceDetails,omitnil,omitempty" name:"InstanceDetails"`
 
@@ -377,7 +377,7 @@ type BackupInfo struct {
 	// <p>资源ID</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// <p>备份状态，取值如下：<br>0 备份完成<br>1 创建中（备份进行中）<br>2 部分成功（指定的备份路径中部分目录不存在）<br>3 恢复中（该备份点正在被恢复任务使用）<br>92  已取消<br>98 创建失败<br>99 已删除<br>100 删除中</p>
+	// <p>备份状态，取值如下：<br>0 备份完成<br>1 创建中（备份进行中）<br>2 部分成功（指定的备份路径中部分目录不存在）<br>3 恢复中（该备份点正在被恢复任务使用）<br>92  已取消<br>98 创建失败<br>99 已删除<br>100 删除中<br>101 待回收（欠费隔离，由 life_state=isolated 派生，仅对外展示不落库）</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>备份路径</p>
@@ -465,11 +465,11 @@ type BackupInfo struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CloudResourceId *string `json:"CloudResourceId,omitnil,omitempty" name:"CloudResourceId"`
 
-	// <p>产品存储类型。CFS 资源返回文件系统存储类型；非 CFS 资源无存储类型，返回资源类型标识。</p><p>枚举值：</p><ul><li>SD： 文件系统通用标准型存储</li><li>HP： 文件系统通用性能性存储</li><li>TB： 文件系统Turbo标准型存储</li><li>TP： 文件系统Turbo性能型存储</li><li>THP： 文件系统Turbo吞吐型存储</li><li>CVM_AGENT： CVM 资源（非 CFS 资源时返回）</li><li>COS_AGENT： COS 资源（非 CFS 资源时返回）</li></ul>
+	// <p>产品存储类型。CFS 资源返回文件系统存储类型；非 CFS 资源无存储类型，返回资源类型标识。</p><p>枚举值：</p><ul><li>SD： 文件系统通用标准型存储</li><li>HP： 文件系统通用性能性存储</li><li>TB： 文件系统Turbo标准型存储</li><li>TP： 文件系统Turbo性能型存储</li><li>THP： 文件系统Turbo吞吐型存储</li><li>CVM_AGENT： CVM 资源（非 CFS 资源时返回）</li><li>COS_AGENT： COS 资源（非 CFS 资源时返回）</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机备份（非 CFS 资源时返回）</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份（非 CFS 资源时返回）</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份（非 CFS 资源时返回）</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ProductType *string `json:"ProductType,omitnil,omitempty" name:"ProductType"`
 
-	// <p>备份完成量</p><p>单位：MB</p>
+	// <p>备份完成量（归档阶段实际完成的数据量 archive.bytes_done），与 ScannedSize 同量纲。旧备份点（上线前）该值为 0。</p><p>单位：字节（B），未做 MB 换算</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	BackupCompletedSize *int64 `json:"BackupCompletedSize,omitnil,omitempty" name:"BackupCompletedSize"`
 
@@ -554,7 +554,7 @@ type BackupPolicyOverview struct {
 }
 
 type BackupResourceInfo struct {
-	// <p>资源类型</p><p>枚举值：</p><ul><li>CVM_AGENT： CVM文件备份</li><li>COS_AGENT： COS备份</li><li>CFS_AGENT： CFS文件备份</li><li>INSTANCE： CVM整机备份</li></ul>
+	// <p>资源类型</p><p>枚举值：</p><ul><li>CVM_AGENT： CVM文件备份</li><li>COS_AGENT： COS备份</li><li>CFS_AGENT： CFS文件备份</li><li>INSTANCE： CVM整机备份</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机文件备份</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份</li></ul><p>注：未登记的存量内部值可能原样返回。</p>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
 	// <p>资源ID</p>
@@ -1442,7 +1442,7 @@ type CreateFileBackupPlanRequestParams struct {
 	// <p>备份库ID</p>
 	BackupStorageId *string `json:"BackupStorageId,omitnil,omitempty" name:"BackupStorageId"`
 
-	// <p>计划名称</p>
+	// <p>计划名称，最长128个字符；不传时默认为 Untitled</p>
 	PlanName *string `json:"PlanName,omitnil,omitempty" name:"PlanName"`
 
 	// <p>实例配置列表，1~20 项，此参数必填。</p>
@@ -1461,7 +1461,7 @@ type CreateFileBackupPlanRequest struct {
 	// <p>备份库ID</p>
 	BackupStorageId *string `json:"BackupStorageId,omitnil,omitempty" name:"BackupStorageId"`
 
-	// <p>计划名称</p>
+	// <p>计划名称，最长128个字符；不传时默认为 Untitled</p>
 	PlanName *string `json:"PlanName,omitnil,omitempty" name:"PlanName"`
 
 	// <p>实例配置列表，1~20 项，此参数必填。</p>
@@ -1530,7 +1530,7 @@ type CreateFileBackupRequestParams struct {
 	// <p>备份路径列表，0~20 个。不传或传空数组时，CVM/CFS 默认 ["/"]（根目录），COS 默认整桶；COS 最多 1 个对象前缀。</p>
 	BackupPaths []*string `json:"BackupPaths,omitnil,omitempty" name:"BackupPaths"`
 
-	// <p>包含文件类型，0~20 个</p>
+	// <p>包含文件类型（CVM/CFS/COS 通用）。每项为点开头的扩展名（如 .log、.tar.gz），最长 64 字符，仅允许字母、数字与点，不支持通配符（如 *.log 非法）。传空列表表示不过滤文件类型。</p><p>示例值：[&quot;.log&quot;,&quot;.conf&quot;]</p>
 	IncludeFileTypes []*string `json:"IncludeFileTypes,omitnil,omitempty" name:"IncludeFileTypes"`
 
 	// <p>排除文件路径列表，0~20 个</p>
@@ -1570,7 +1570,7 @@ type CreateFileBackupRequest struct {
 	// <p>备份路径列表，0~20 个。不传或传空数组时，CVM/CFS 默认 ["/"]（根目录），COS 默认整桶；COS 最多 1 个对象前缀。</p>
 	BackupPaths []*string `json:"BackupPaths,omitnil,omitempty" name:"BackupPaths"`
 
-	// <p>包含文件类型，0~20 个</p>
+	// <p>包含文件类型（CVM/CFS/COS 通用）。每项为点开头的扩展名（如 .log、.tar.gz），最长 64 字符，仅允许字母、数字与点，不支持通配符（如 *.log 非法）。传空列表表示不过滤文件类型。</p><p>示例值：[&quot;.log&quot;,&quot;.conf&quot;]</p>
 	IncludeFileTypes []*string `json:"IncludeFileTypes,omitnil,omitempty" name:"IncludeFileTypes"`
 
 	// <p>排除文件路径列表，0~20 个</p>
@@ -1740,38 +1740,38 @@ func (r *CreateFileRestoreTaskResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateInstanceCopyPairRequestParams struct {
-	// 所属保护组
+	// <p>所属保护组</p>
 	ProtectGroupId *string `json:"ProtectGroupId,omitnil,omitempty" name:"ProtectGroupId"`
 
-	// 目标端CVM创建参数列表（1~10 个）
+	// <p>目标端CVM创建参数列表（1~10 个）</p>
 	CreateTargetInstanceParameters []*CreateInstanceModel `json:"CreateTargetInstanceParameters,omitnil,omitempty" name:"CreateTargetInstanceParameters"`
 
-	// 复制对名称，不传则新名称为"未命名"
+	// <p>复制对名称，不传则新名称为&quot;未命名&quot;</p>
 	InstanceCopyPairName *string `json:"InstanceCopyPairName,omitnil,omitempty" name:"InstanceCopyPairName"`
 
-	// 用于保证请求幂等性的字符串。该字符串由客户生成，需保证不同请求之间唯一，最大值不超过64个ASCII字符。若不指定该参数，则无法保证请求的幂等性
+	// <p>用于保证请求幂等性的字符串。该字符串由客户生成，需保证不同请求之间唯一，最大值不超过64个ASCII字符。若不指定该参数，则无法保证请求的幂等性</p>
 	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 
-	// 用户期望的RPO，单位分钟，目前仅支持15分钟
+	// <p>用户期望的RPO，单位分钟，目前仅支持15分钟</p>
 	RecoveryPointObjective *int64 `json:"RecoveryPointObjective,omitnil,omitempty" name:"RecoveryPointObjective"`
 }
 
 type CreateInstanceCopyPairRequest struct {
 	*tchttp.BaseRequest
 	
-	// 所属保护组
+	// <p>所属保护组</p>
 	ProtectGroupId *string `json:"ProtectGroupId,omitnil,omitempty" name:"ProtectGroupId"`
 
-	// 目标端CVM创建参数列表（1~10 个）
+	// <p>目标端CVM创建参数列表（1~10 个）</p>
 	CreateTargetInstanceParameters []*CreateInstanceModel `json:"CreateTargetInstanceParameters,omitnil,omitempty" name:"CreateTargetInstanceParameters"`
 
-	// 复制对名称，不传则新名称为"未命名"
+	// <p>复制对名称，不传则新名称为&quot;未命名&quot;</p>
 	InstanceCopyPairName *string `json:"InstanceCopyPairName,omitnil,omitempty" name:"InstanceCopyPairName"`
 
-	// 用于保证请求幂等性的字符串。该字符串由客户生成，需保证不同请求之间唯一，最大值不超过64个ASCII字符。若不指定该参数，则无法保证请求的幂等性
+	// <p>用于保证请求幂等性的字符串。该字符串由客户生成，需保证不同请求之间唯一，最大值不超过64个ASCII字符。若不指定该参数，则无法保证请求的幂等性</p>
 	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 
-	// 用户期望的RPO，单位分钟，目前仅支持15分钟
+	// <p>用户期望的RPO，单位分钟，目前仅支持15分钟</p>
 	RecoveryPointObjective *int64 `json:"RecoveryPointObjective,omitnil,omitempty" name:"RecoveryPointObjective"`
 }
 
@@ -1800,7 +1800,7 @@ func (r *CreateInstanceCopyPairRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateInstanceCopyPairResponseParams struct {
-	// 创建的CVM复制对ID列表
+	// <p>创建的CVM复制对ID列表</p>
 	CopyPairIds []*string `json:"CopyPairIds,omitnil,omitempty" name:"CopyPairIds"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -2852,13 +2852,13 @@ func (r *DescribeAutoBackupPoliciesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBackupGroupRollbackTasksRequestParams struct {
-	// <p>过滤条件，支持恢复任务ID（task-id）、备份组ID（backup-group-id）、源实例ID（source-instance-id）、目标实例ID（target-instance-id）、恢复状态（status）和回滚类型（rollback-type）过滤</p>
+	// <p>过滤条件。</p><ul><li>task-id - Array of String - 是否必填：否 - 按恢复任务ID过滤。</li><li>backup-group-id - Array of String - 是否必填：否 - 按备份组ID过滤。</li><li>source-instance-id - Array of String - 是否必填：否 - 按源实例ID过滤，如 ins-xxx。</li><li>target-instance-id - Array of String - 是否必填：否 - 按目标实例ID过滤，如 ins-xxx。</li><li>instance-id - Array of String - 是否必填：否 - 按实例ID过滤，同时匹配源实例和目标实例。</li><li>status - Array of String - 是否必填：否 - 按恢复任务状态过滤，取值：init（初始化）、migrating（恢复中）、done（已完成）、failed（失败）、partialSuccess（部分成功）。</li><li>rollback-type - Array of String - 是否必填：否 - 按恢复类型过滤，取值：ORIGINAL（原实例恢复）、NEW（新建实例恢复）。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>偏移量，默认0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量，默认20，最大1000</p>
+	// <p>返回数量，默认20，最大100</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>排序方式</p><p>枚举值：</p><ul><li>ASC： 升序排序</li><li>DESC： 降序排序</li></ul><p>默认值：DESC</p>
@@ -2871,13 +2871,13 @@ type DescribeBackupGroupRollbackTasksRequestParams struct {
 type DescribeBackupGroupRollbackTasksRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>过滤条件，支持恢复任务ID（task-id）、备份组ID（backup-group-id）、源实例ID（source-instance-id）、目标实例ID（target-instance-id）、恢复状态（status）和回滚类型（rollback-type）过滤</p>
+	// <p>过滤条件。</p><ul><li>task-id - Array of String - 是否必填：否 - 按恢复任务ID过滤。</li><li>backup-group-id - Array of String - 是否必填：否 - 按备份组ID过滤。</li><li>source-instance-id - Array of String - 是否必填：否 - 按源实例ID过滤，如 ins-xxx。</li><li>target-instance-id - Array of String - 是否必填：否 - 按目标实例ID过滤，如 ins-xxx。</li><li>instance-id - Array of String - 是否必填：否 - 按实例ID过滤，同时匹配源实例和目标实例。</li><li>status - Array of String - 是否必填：否 - 按恢复任务状态过滤，取值：init（初始化）、migrating（恢复中）、done（已完成）、failed（失败）、partialSuccess（部分成功）。</li><li>rollback-type - Array of String - 是否必填：否 - 按恢复类型过滤，取值：ORIGINAL（原实例恢复）、NEW（新建实例恢复）。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>偏移量，默认0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>返回数量，默认20，最大1000</p>
+	// <p>返回数量，默认20，最大100</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>排序方式</p><p>枚举值：</p><ul><li>ASC： 升序排序</li><li>DESC： 降序排序</li></ul><p>默认值：DESC</p>
@@ -2997,7 +2997,7 @@ func (r *DescribeBackupGroupsDeniedActionsResponse) FromJsonString(s string) err
 
 // Predefined struct for user
 type DescribeBackupGroupsRequestParams struct {
-	// 过滤条件。backup-group-id - Array of String - 是否必填：否 -（过滤条件）按备份组ID过滤 ;backup-group-state - Array of String - 是否必填：否 -（过滤条件）按备份组状态过滤。(NORMAL: 正常 | CREATING:创建中 | ROLLBACKING:回滚中) ;backup-group-name - Array of String - 是否必填：否 -（过滤条件）按备份组名称过滤 ;backup-id - Array of String - 是否必填：否 -（过滤条件）按备份组内的备份ID过滤
+	// <p>过滤条件。</p><ul><li>backup-group-id - Array of String - 是否必填：否 - 按备份组ID过滤。</li><li>backup-group-name - Array of String - 是否必填：否 - 按备份组名称过滤，支持模糊匹配，多个取值之间为“或”关系。</li><li>backup-group-state - Array of String - 是否必填：否 - 按备份组状态过滤，取值：NORMAL（正常）、CREATING（创建中）、ROLLBACKING（回滚中）、TORECYCLE（待回收）。</li><li>backup-id - Array of String - 是否必填：否 - 按备份组内的备份ID过滤。</li><li>instance-id - Array of String - 是否必填：否 - 按备份组所属实例ID过滤，如 ins-xxx。</li><li>auto-backup-policy-id - Array of String - 是否必填：否 - 按创建备份组的定期备份策略ID过滤。</li><li>create-time-range - Array of String - 是否必填：否 - 按创建时间范围过滤，需传入 2 个取值（起始时间、结束时间），格式为 YYYY-MM-DD HH:MM:SS。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded；其中 create-time-range 另有特定的取值数量要求，以该过滤条件的说明为准。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认0
@@ -3016,7 +3016,7 @@ type DescribeBackupGroupsRequestParams struct {
 type DescribeBackupGroupsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 过滤条件。backup-group-id - Array of String - 是否必填：否 -（过滤条件）按备份组ID过滤 ;backup-group-state - Array of String - 是否必填：否 -（过滤条件）按备份组状态过滤。(NORMAL: 正常 | CREATING:创建中 | ROLLBACKING:回滚中) ;backup-group-name - Array of String - 是否必填：否 -（过滤条件）按备份组名称过滤 ;backup-id - Array of String - 是否必填：否 -（过滤条件）按备份组内的备份ID过滤
+	// <p>过滤条件。</p><ul><li>backup-group-id - Array of String - 是否必填：否 - 按备份组ID过滤。</li><li>backup-group-name - Array of String - 是否必填：否 - 按备份组名称过滤，支持模糊匹配，多个取值之间为“或”关系。</li><li>backup-group-state - Array of String - 是否必填：否 - 按备份组状态过滤，取值：NORMAL（正常）、CREATING（创建中）、ROLLBACKING（回滚中）、TORECYCLE（待回收）。</li><li>backup-id - Array of String - 是否必填：否 - 按备份组内的备份ID过滤。</li><li>instance-id - Array of String - 是否必填：否 - 按备份组所属实例ID过滤，如 ins-xxx。</li><li>auto-backup-policy-id - Array of String - 是否必填：否 - 按创建备份组的定期备份策略ID过滤。</li><li>create-time-range - Array of String - 是否必填：否 - 按创建时间范围过滤，需传入 2 个取值（起始时间、结束时间），格式为 YYYY-MM-DD HH:MM:SS。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded；其中 create-time-range 另有特定的取值数量要求，以该过滤条件的说明为准。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认0
@@ -3626,7 +3626,7 @@ type DescribeCopyPairsRequestParams struct {
 	// <p>要查询复制对ID列表</p>
 	CopyPairIds []*string `json:"CopyPairIds,omitnil,omitempty" name:"CopyPairIds"`
 
-	// <p>过滤条件。支持的Name：disaster-recovery-site-pair-id、target-resource-id、source-resource-id、copy-pair-id、copy-pair-name</p>
+	// <p>过滤条件。</p><ul><li>copy-pair-id - Array of String - 是否必填：否 - 按复制对ID过滤。实例复制对（入参 CopyPairType 为 INSTANCE）取值格式为 cvmcopypair-xxxxxxxx，云硬盘/文件系统复制对取值格式为 copypair-xxxxxxxx，格式非法将报错。</li><li>copy-pair-name - Array of String - 是否必填：否 - 按复制对名称过滤，模糊匹配，多个取值之间为“或”关系。</li><li>copy-pair-state - Array of String - 是否必填：否 - 按复制对状态过滤，取值：CREATING（创建中）、INIT（初始化）、RUNNING（启动中）、FULL_COPYING（全量复制中）、INC_COPYING（增量同步中）、COPY_FAILED（复制失败）、STOPPED（已停止）、SWITCHING（故障切换中）、SWITCH_SUCCESS（故障切换成功）、SWITCH_FAILED（故障切换失败）、REVERSE_WATTING（切换方向待启动）、TORECYCLE（待回收）、DELETED（已删除）。传入 TORECYCLE 时额外返回处于隔离状态的复制对；未传 TORECYCLE 时不返回隔离状态的复制对。取值非法将报错。</li><li>source-resource-id - Array of String - 是否必填：否 - 按源端资源ID过滤，取值形态由入参 CopyPairType 决定：DISK 为云硬盘ID、CFS 为文件系统ID、INSTANCE 为实例ID。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-resource-id - Array of String - 是否必填：否 - 按目标端资源ID过滤，取值形态同 source-resource-id。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>protected-resource-id - Array of String - 是否必填：否 - 按受保护资源ID过滤，仅在入参 CopyPairType 为 INSTANCE（按源实例ID匹配）或 CFS（按源文件系统ID匹配）时生效。</li><li>disaster-recovery-site-pair-id - Array of String - 是否必填：否 - 按容灾站点对ID过滤，取值格式为 sitepair-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-protect-group-id - Array of String - 是否必填：否 - 按容灾保护组ID过滤，取值格式为 pg-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-type - Array of String - 是否必填：否 - 按容灾类型过滤，取值：CROSS_ZONE（跨可用区容灾）、CROSS_REGION（跨地域容灾）、CROSS_CLOUD（跨云容灾）。取值非法将报错。</li><li>create-from - Array of String - 是否必填：否 - 按复制对创建端过滤，取值：LOCAL（本端创建）、PEER（对端创建）。取值非法将报错。</li><li>source-zone - Array of String - 是否必填：否 - 按源端可用区过滤，取值为当前地域的可用区ID（如 ap-guangzhou-1），取值非法将报错。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-zone - Array of String - 是否必填：否 - 按目标端可用区过滤，取值为可用区ID；因可能为其他地域的可用区，不做取值校验。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>source-region - Array of String - 是否必填：否 - 按源端地域过滤，取值为地域ID（如 ap-guangzhou）；因可能为其他云的地域，不做取值校验。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-region - Array of String - 是否必填：否 - 按目标端地域过滤，取值为当前配置支持的地域ID，取值非法将报错。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>query-protected-resource - Array of String - 是否必填：否 - 查询本端受保护资源，取值：true、false（不区分大小写）。该过滤条件一经传入即生效，筛选出对端创建的正向复制对、本端创建的反向复制对以及全部跨可用区复制对；传 true 与传 false 效果相同。</li><li>if-can-failover - Array of String - 是否必填：否 - 按是否可执行故障切换过滤，取值：true、false（不区分大小写）。传 true 返回存在保护点且状态为 INC_COPYING、SWITCH_FAILED、STOPPED 的复制对，传 false 返回其余复制对；true 与 false 同时传入时该过滤条件不生效，返回全部复制对。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节</p>
@@ -3663,7 +3663,7 @@ type DescribeCopyPairsRequest struct {
 	// <p>要查询复制对ID列表</p>
 	CopyPairIds []*string `json:"CopyPairIds,omitnil,omitempty" name:"CopyPairIds"`
 
-	// <p>过滤条件。支持的Name：disaster-recovery-site-pair-id、target-resource-id、source-resource-id、copy-pair-id、copy-pair-name</p>
+	// <p>过滤条件。</p><ul><li>copy-pair-id - Array of String - 是否必填：否 - 按复制对ID过滤。实例复制对（入参 CopyPairType 为 INSTANCE）取值格式为 cvmcopypair-xxxxxxxx，云硬盘/文件系统复制对取值格式为 copypair-xxxxxxxx，格式非法将报错。</li><li>copy-pair-name - Array of String - 是否必填：否 - 按复制对名称过滤，模糊匹配，多个取值之间为“或”关系。</li><li>copy-pair-state - Array of String - 是否必填：否 - 按复制对状态过滤，取值：CREATING（创建中）、INIT（初始化）、RUNNING（启动中）、FULL_COPYING（全量复制中）、INC_COPYING（增量同步中）、COPY_FAILED（复制失败）、STOPPED（已停止）、SWITCHING（故障切换中）、SWITCH_SUCCESS（故障切换成功）、SWITCH_FAILED（故障切换失败）、REVERSE_WATTING（切换方向待启动）、TORECYCLE（待回收）、DELETED（已删除）。传入 TORECYCLE 时额外返回处于隔离状态的复制对；未传 TORECYCLE 时不返回隔离状态的复制对。取值非法将报错。</li><li>source-resource-id - Array of String - 是否必填：否 - 按源端资源ID过滤，取值形态由入参 CopyPairType 决定：DISK 为云硬盘ID、CFS 为文件系统ID、INSTANCE 为实例ID。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-resource-id - Array of String - 是否必填：否 - 按目标端资源ID过滤，取值形态同 source-resource-id。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>protected-resource-id - Array of String - 是否必填：否 - 按受保护资源ID过滤，仅在入参 CopyPairType 为 INSTANCE（按源实例ID匹配）或 CFS（按源文件系统ID匹配）时生效。</li><li>disaster-recovery-site-pair-id - Array of String - 是否必填：否 - 按容灾站点对ID过滤，取值格式为 sitepair-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-protect-group-id - Array of String - 是否必填：否 - 按容灾保护组ID过滤，取值格式为 pg-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-type - Array of String - 是否必填：否 - 按容灾类型过滤，取值：CROSS_ZONE（跨可用区容灾）、CROSS_REGION（跨地域容灾）、CROSS_CLOUD（跨云容灾）。取值非法将报错。</li><li>create-from - Array of String - 是否必填：否 - 按复制对创建端过滤，取值：LOCAL（本端创建）、PEER（对端创建）。取值非法将报错。</li><li>source-zone - Array of String - 是否必填：否 - 按源端可用区过滤，取值为当前地域的可用区ID（如 ap-guangzhou-1），取值非法将报错。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-zone - Array of String - 是否必填：否 - 按目标端可用区过滤，取值为可用区ID；因可能为其他地域的可用区，不做取值校验。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>source-region - Array of String - 是否必填：否 - 按源端地域过滤，取值为地域ID（如 ap-guangzhou）；因可能为其他云的地域，不做取值校验。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-region - Array of String - 是否必填：否 - 按目标端地域过滤，取值为当前配置支持的地域ID，取值非法将报错。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>query-protected-resource - Array of String - 是否必填：否 - 查询本端受保护资源，取值：true、false（不区分大小写）。该过滤条件一经传入即生效，筛选出对端创建的正向复制对、本端创建的反向复制对以及全部跨可用区复制对；传 true 与传 false 效果相同。</li><li>if-can-failover - Array of String - 是否必填：否 - 按是否可执行故障切换过滤，取值：true、false（不区分大小写）。传 true 返回存在保护点且状态为 INC_COPYING、SWITCH_FAILED、STOPPED 的复制对，传 false 返回其余复制对；true 与 false 同时传入时该过滤条件不生效，返回全部复制对。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节</p>
@@ -3756,7 +3756,7 @@ type DescribeDisasterRecoveryDrillGroupsRequestParams struct {
 	// 要查询的容灾演练组ID列表。
 	DrillGroupIds []*string `json:"DrillGroupIds,omitnil,omitempty" name:"DrillGroupIds"`
 
-	// 过滤条件，详见定期快照过滤条件表。
+	// <p>过滤条件。</p><ul><li>disaster-recovery-drill-group-id - Array of String - 是否必填：否 - 按演练组ID过滤，取值格式为 dg-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-drill-group-name - Array of String - 是否必填：否 - 按演练组名称过滤，模糊匹配，多个取值之间为“或”关系。</li><li>disaster-recovery-drill-group-state - Array of String - 是否必填：否 - 按演练组状态过滤，取值：NORMAL（可用）。已删除的演练组不会返回。</li><li>disaster-recovery-site-pair-id - Array of String - 是否必填：否 - 按容灾站点对ID过滤，取值格式为 sitepair-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-protect-group-id - Array of String - 是否必填：否 - 按容灾保护组ID过滤，取值格式为 pg-xxxxxxxx，格式非法将报错。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节。
@@ -3781,7 +3781,7 @@ type DescribeDisasterRecoveryDrillGroupsRequest struct {
 	// 要查询的容灾演练组ID列表。
 	DrillGroupIds []*string `json:"DrillGroupIds,omitnil,omitempty" name:"DrillGroupIds"`
 
-	// 过滤条件，详见定期快照过滤条件表。
+	// <p>过滤条件。</p><ul><li>disaster-recovery-drill-group-id - Array of String - 是否必填：否 - 按演练组ID过滤，取值格式为 dg-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-drill-group-name - Array of String - 是否必填：否 - 按演练组名称过滤，模糊匹配，多个取值之间为“或”关系。</li><li>disaster-recovery-drill-group-state - Array of String - 是否必填：否 - 按演练组状态过滤，取值：NORMAL（可用）。已删除的演练组不会返回。</li><li>disaster-recovery-site-pair-id - Array of String - 是否必填：否 - 按容灾站点对ID过滤，取值格式为 sitepair-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-protect-group-id - Array of String - 是否必填：否 - 按容灾保护组ID过滤，取值格式为 pg-xxxxxxxx，格式非法将报错。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节。
@@ -3918,7 +3918,7 @@ type DescribeDisasterRecoveryProtectGroupsRequestParams struct {
 	// <p>要查询的容灾保护组ID列表。</p>
 	ProtectGroupIds []*string `json:"ProtectGroupIds,omitnil,omitempty" name:"ProtectGroupIds"`
 
-	// <p>过滤条件（过滤项由 core handler 定义，如 disaster-recovery-protect-group-id 等）。</p>
+	// <p>过滤条件。</p><ul><li>disaster-recovery-protect-group-id - Array of String - 是否必填：否 - 按容灾保护组ID过滤，取值格式为 pg-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-protect-group-name - Array of String - 是否必填：否 - 按容灾保护组名称过滤，模糊匹配，多个取值之间为“或”关系。</li><li>disaster-recovery-site-pair-id - Array of String - 是否必填：否 - 按容灾站点对ID过滤，取值格式为 sitepair-xxxxxxxx，格式非法将报错。</li><li>source-resource-id - Array of String - 是否必填：否 - 按保护组内复制对的源端资源ID过滤，取值形态由入参 ProtectGroupType 决定：DISK 为云硬盘ID、CFS 为文件系统ID、INSTANCE 为实例ID。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-resource-id - Array of String - 是否必填：否 - 按保护组内复制对的目标端资源ID过滤，取值形态同 source-resource-id。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>disaster-recovery-type - Array of String - 是否必填：否 - 按容灾类型过滤，取值：CROSS_ZONE（跨可用区容灾）、CROSS_REGION（跨地域容灾）、CROSS_CLOUD（跨云容灾）。取值非法将报错。</li><li>source-zone - Array of String - 是否必填：否 - 按源端可用区过滤，取值为当前地域的可用区ID（如 ap-guangzhou-1），取值非法将报错。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-zone - Array of String - 是否必填：否 - 按目标端可用区过滤，取值为可用区ID；因可能为其他地域的可用区，不做取值校验。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>source-region - Array of String - 是否必填：否 - 按源端地域过滤，取值为地域ID（如 ap-guangzhou）；因可能为其他云的地域，不做取值校验。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-region - Array of String - 是否必填：否 - 按目标端地域过滤，取值为地域ID；因可能为其他云的地域，不做取值校验。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节。</p>
@@ -3943,7 +3943,7 @@ type DescribeDisasterRecoveryProtectGroupsRequest struct {
 	// <p>要查询的容灾保护组ID列表。</p>
 	ProtectGroupIds []*string `json:"ProtectGroupIds,omitnil,omitempty" name:"ProtectGroupIds"`
 
-	// <p>过滤条件（过滤项由 core handler 定义，如 disaster-recovery-protect-group-id 等）。</p>
+	// <p>过滤条件。</p><ul><li>disaster-recovery-protect-group-id - Array of String - 是否必填：否 - 按容灾保护组ID过滤，取值格式为 pg-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-protect-group-name - Array of String - 是否必填：否 - 按容灾保护组名称过滤，模糊匹配，多个取值之间为“或”关系。</li><li>disaster-recovery-site-pair-id - Array of String - 是否必填：否 - 按容灾站点对ID过滤，取值格式为 sitepair-xxxxxxxx，格式非法将报错。</li><li>source-resource-id - Array of String - 是否必填：否 - 按保护组内复制对的源端资源ID过滤，取值形态由入参 ProtectGroupType 决定：DISK 为云硬盘ID、CFS 为文件系统ID、INSTANCE 为实例ID。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-resource-id - Array of String - 是否必填：否 - 按保护组内复制对的目标端资源ID过滤，取值形态同 source-resource-id。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>disaster-recovery-type - Array of String - 是否必填：否 - 按容灾类型过滤，取值：CROSS_ZONE（跨可用区容灾）、CROSS_REGION（跨地域容灾）、CROSS_CLOUD（跨云容灾）。取值非法将报错。</li><li>source-zone - Array of String - 是否必填：否 - 按源端可用区过滤，取值为当前地域的可用区ID（如 ap-guangzhou-1），取值非法将报错。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-zone - Array of String - 是否必填：否 - 按目标端可用区过滤，取值为可用区ID；因可能为其他地域的可用区，不做取值校验。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>source-region - Array of String - 是否必填：否 - 按源端地域过滤，取值为地域ID（如 ap-guangzhou）；因可能为其他云的地域，不做取值校验。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li><li>target-region - Array of String - 是否必填：否 - 按目标端地域过滤，取值为地域ID；因可能为其他云的地域，不做取值校验。后端自动兼容数据方向：正向复制按源端匹配，反向复制按目标端匹配。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节。</p>
@@ -4077,7 +4077,7 @@ type DescribeDisasterRecoverySitePairsRequestParams struct {
 	// <p>要查询的容灾策略ID列表。</p>
 	SitePairIds []*string `json:"SitePairIds,omitnil,omitempty" name:"SitePairIds"`
 
-	// <p>过滤条件，详见定期快照过滤条件表。</p>
+	// <p>过滤条件。</p><ul><li>disaster-recovery-site-pair-id - Array of String - 是否必填：否 - 按容灾站点对ID过滤，取值格式为 sitepair-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-site-pair-name - Array of String - 是否必填：否 - 按容灾站点对名称过滤，模糊匹配，多个取值之间为“或”关系。</li><li>disaster-recovery-site-pair-state - Array of String - 是否必填：否 - 按容灾站点对状态过滤，取值：NORMAL（可用）。已删除的站点对不会返回。</li><li>disaster-recovery-type - Array of String - 是否必填：否 - 按容灾类型过滤，取值：CROSS_ZONE（跨可用区容灾）、CROSS_REGION（跨地域容灾）、CROSS_CLOUD（跨云容灾）。取值非法将报错。</li><li>create-from - Array of String - 是否必填：否 - 按站点对创建端过滤，取值：LOCAL（本端创建）、PEER（对端创建）。</li><li>source-zone - Array of String - 是否必填：否 - 按源端可用区过滤，取值为可用区ID（如 ap-guangzhou-1）；因可能为其他地域的可用区，不做取值校验。</li><li>target-zone - Array of String - 是否必填：否 - 按目标端可用区过滤，取值为可用区ID；因可能为其他地域的可用区，不做取值校验。</li><li>source-region - Array of String - 是否必填：否 - 按源端地域过滤，取值为地域ID（如 ap-guangzhou）；因可能为其他云的地域，不做取值校验。</li><li>target-region - Array of String - 是否必填：否 - 按目标端地域过滤，取值为地域ID；因可能为其他云的地域，不做取值校验。</li><li>source-cloud-name - Array of String - 是否必填：否 - 按源端云名称过滤，仅在入参 IsCrossCloud 为 true 时支持，其余场景传入将报错。</li><li>target-cloud-name - Array of String - 是否必填：否 - 按目标端云名称过滤，仅在入参 IsCrossCloud 为 true 时支持，其余场景传入将报错。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节。</p>
@@ -4102,7 +4102,7 @@ type DescribeDisasterRecoverySitePairsRequest struct {
 	// <p>要查询的容灾策略ID列表。</p>
 	SitePairIds []*string `json:"SitePairIds,omitnil,omitempty" name:"SitePairIds"`
 
-	// <p>过滤条件，详见定期快照过滤条件表。</p>
+	// <p>过滤条件。</p><ul><li>disaster-recovery-site-pair-id - Array of String - 是否必填：否 - 按容灾站点对ID过滤，取值格式为 sitepair-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-site-pair-name - Array of String - 是否必填：否 - 按容灾站点对名称过滤，模糊匹配，多个取值之间为“或”关系。</li><li>disaster-recovery-site-pair-state - Array of String - 是否必填：否 - 按容灾站点对状态过滤，取值：NORMAL（可用）。已删除的站点对不会返回。</li><li>disaster-recovery-type - Array of String - 是否必填：否 - 按容灾类型过滤，取值：CROSS_ZONE（跨可用区容灾）、CROSS_REGION（跨地域容灾）、CROSS_CLOUD（跨云容灾）。取值非法将报错。</li><li>create-from - Array of String - 是否必填：否 - 按站点对创建端过滤，取值：LOCAL（本端创建）、PEER（对端创建）。</li><li>source-zone - Array of String - 是否必填：否 - 按源端可用区过滤，取值为可用区ID（如 ap-guangzhou-1）；因可能为其他地域的可用区，不做取值校验。</li><li>target-zone - Array of String - 是否必填：否 - 按目标端可用区过滤，取值为可用区ID；因可能为其他地域的可用区，不做取值校验。</li><li>source-region - Array of String - 是否必填：否 - 按源端地域过滤，取值为地域ID（如 ap-guangzhou）；因可能为其他云的地域，不做取值校验。</li><li>target-region - Array of String - 是否必填：否 - 按目标端地域过滤，取值为地域ID；因可能为其他云的地域，不做取值校验。</li><li>source-cloud-name - Array of String - 是否必填：否 - 按源端云名称过滤，仅在入参 IsCrossCloud 为 true 时支持，其余场景传入将报错。</li><li>target-cloud-name - Array of String - 是否必填：否 - 按目标端云名称过滤，仅在入参 IsCrossCloud 为 true 时支持，其余场景传入将报错。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节。</p>
@@ -4370,7 +4370,7 @@ type DescribeDrillPairsRequestParams struct {
 	// 要查询演练对ID列表。
 	DrillPairIds []*string `json:"DrillPairIds,omitnil,omitempty" name:"DrillPairIds"`
 
-	// 过滤条件。
+	// <p>过滤条件。</p><ul><li>drill-pair-id - Array of String - 是否必填：否 - 按演练对ID过滤，取值格式为 drillpair-xxxxxxxx，格式非法将报错。</li><li>drill-pair-name - Array of String - 是否必填：否 - 按演练对名称过滤，模糊匹配，多个取值之间为“或”关系。</li><li>drill-pair-state - Array of String - 是否必填：否 - 按演练对状态过滤，取值：CREATING（演练中）、NORMAL（演练成功）、FAILED（演练失败）。取值非法将报错。</li><li>copy-pair-id - Array of String - 是否必填：否 - 按演练对所属复制对ID过滤，取值格式为 copypair-xxxxxxxx，格式非法将报错。</li><li>drill-group-id - Array of String - 是否必填：否 - 按演练组ID过滤，取值格式为 dg-xxxxxxxx，格式非法将报错。</li><li>protect-group-id - Array of String - 是否必填：否 - 按容灾保护组ID过滤，取值格式为 pg-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-site-pair-id - Array of String - 是否必填：否 - 按容灾站点对ID过滤，取值格式为 sitepair-xxxxxxxx，格式非法将报错。</li><li>source-resource-id - Array of String - 是否必填：否 - 按源端资源ID过滤，取值形态由入参 DrillPairType 决定：DISK 为云硬盘ID、CFS 为文件系统ID、INSTANCE 为实例ID。</li><li>target-resource-id - Array of String - 是否必填：否 - 按演练产生的资源ID过滤，取值形态同 source-resource-id。</li><li>disaster-recovery-type - Array of String - 是否必填：否 - 按容灾类型过滤，取值：CROSS_ZONE（跨可用区容灾）、CROSS_REGION（跨地域容灾）、CROSS_CLOUD（跨云容灾）。取值非法将报错。</li><li>source-zone - Array of String - 是否必填：否 - 按源端可用区过滤，取值为当前地域的可用区ID（如 ap-guangzhou-1），取值非法将报错。</li><li>target-zone - Array of String - 是否必填：否 - 按目标端可用区过滤，取值为可用区ID；因可能为其他地域的可用区，不做取值校验。</li><li>target-region - Array of String - 是否必填：否 - 按目标端地域过滤，取值为当前配置支持的地域ID，取值非法将报错。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节。
@@ -4395,7 +4395,7 @@ type DescribeDrillPairsRequest struct {
 	// 要查询演练对ID列表。
 	DrillPairIds []*string `json:"DrillPairIds,omitnil,omitempty" name:"DrillPairIds"`
 
-	// 过滤条件。
+	// <p>过滤条件。</p><ul><li>drill-pair-id - Array of String - 是否必填：否 - 按演练对ID过滤，取值格式为 drillpair-xxxxxxxx，格式非法将报错。</li><li>drill-pair-name - Array of String - 是否必填：否 - 按演练对名称过滤，模糊匹配，多个取值之间为“或”关系。</li><li>drill-pair-state - Array of String - 是否必填：否 - 按演练对状态过滤，取值：CREATING（演练中）、NORMAL（演练成功）、FAILED（演练失败）。取值非法将报错。</li><li>copy-pair-id - Array of String - 是否必填：否 - 按演练对所属复制对ID过滤，取值格式为 copypair-xxxxxxxx，格式非法将报错。</li><li>drill-group-id - Array of String - 是否必填：否 - 按演练组ID过滤，取值格式为 dg-xxxxxxxx，格式非法将报错。</li><li>protect-group-id - Array of String - 是否必填：否 - 按容灾保护组ID过滤，取值格式为 pg-xxxxxxxx，格式非法将报错。</li><li>disaster-recovery-site-pair-id - Array of String - 是否必填：否 - 按容灾站点对ID过滤，取值格式为 sitepair-xxxxxxxx，格式非法将报错。</li><li>source-resource-id - Array of String - 是否必填：否 - 按源端资源ID过滤，取值形态由入参 DrillPairType 决定：DISK 为云硬盘ID、CFS 为文件系统ID、INSTANCE 为实例ID。</li><li>target-resource-id - Array of String - 是否必填：否 - 按演练产生的资源ID过滤，取值形态同 source-resource-id。</li><li>disaster-recovery-type - Array of String - 是否必填：否 - 按容灾类型过滤，取值：CROSS_ZONE（跨可用区容灾）、CROSS_REGION（跨地域容灾）、CROSS_CLOUD（跨云容灾）。取值非法将报错。</li><li>source-zone - Array of String - 是否必填：否 - 按源端可用区过滤，取值为当前地域的可用区ID（如 ap-guangzhou-1），取值非法将报错。</li><li>target-zone - Array of String - 是否必填：否 - 按目标端可用区过滤，取值为可用区ID；因可能为其他地域的可用区，不做取值校验。</li><li>target-region - Array of String - 是否必填：否 - 按目标端地域过滤，取值为当前配置支持的地域ID，取值非法将报错。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节。
@@ -4735,10 +4735,10 @@ type DescribeFileBackupsRequestParams struct {
 	// <p>排序方式</p><p>枚举值：</p><ul><li>DESC： 降序排序</li><li>ASC： 升序排序</li></ul><p>默认值：DESC</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>过滤条件。支持: backup-id, plan-id, instance-id, status, backup-type, auto-backup-policy-id</p>
+	// <p>过滤条件。</p><ul><li>backup-id - Array of String - 是否必填：否 - 按备份点ID过滤。</li><li>plan-id - Array of String - 是否必填：否 - 按备份计划ID过滤。</li><li>instance-id - Array of String - 是否必填：否 - 按备份点所属数据源过滤。支持两类取值：① 数据源ID（如 bs-xxx），按备份点创建时记录的数据源快照精确匹配，数据源移除后重新添加会生成新的数据源ID，新ID不会匹配到此前已创建的备份点；② 云资源ID，支持 CVM 实例ID（如 ins-xxx）、CFS 文件系统ID（如 cfs-xxx）、COS 存储桶名称，按资源匹配，同一资源多次添加为数据源所产生的备份点均会命中。多个取值之间为“或”关系。</li><li>resource-id - Array of String - 是否必填：否 - 按备份点所属数据源过滤。支持两类取值：① 数据源ID（如 bs-xxx），按备份点创建时记录的数据源快照精确匹配，数据源移除后重新添加会生成新的数据源ID，新ID不会匹配到此前已创建的备份点；② 云资源ID，支持 CVM 实例ID（如 ins-xxx）、CFS 文件系统ID（如 cfs-xxx）、COS 存储桶名称，按资源匹配，同一资源多次添加为数据源所产生的备份点均会命中。多个取值之间为“或”关系。</li><li>status - Array of String - 是否必填：否 - 按备份点状态过滤，支持状态码或状态名（不区分大小写），取值：0 或 NORMAL/SUCCESS（备份完成）、1 或 CREATING/RUNNING（备份中）、2 或 PARTIAL_SUCCESS（部分成功）、3 或 RESTORING（恢复中）、92 或 CANCELED/CANCELLED（已取消）、98 或 CREATE_FAILED/FAILED（创建失败）、101 或 TORECYCLE（待回收）。</li><li>backup-type - Array of String - 是否必填：否 - 按备份类型过滤，取值：full（全量备份）、inc（增量备份）。</li><li>resource-type - Array of String - 是否必填：否 - 按资源类型过滤，取值：CVM_AGENT（CVM 文件备份）、CFS_AGENT（文件系统备份）、COS_AGENT（COS 备份）。</li><li>backup-storage-id - Array of String - 是否必填：否 - 按备份库ID过滤。</li><li>auto-backup-policy-id - Array of String - 是否必填：否 - 按创建备份点的定期备份策略ID过滤。</li><li>product-type - Array of String - 是否必填：否 - 按产品存储类型过滤，取值：SD、HP、TB、TP、THP（文件系统存储类型），CVM_AGENT、COS_AGENT（非文件系统资源）。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>资源类型</p><p>枚举值：</p><ul><li>CVM_AGENT： CVM文件备份</li><li>CFS_AGENT： 文件系统备份</li><li>COS_AGENT： COS备份</li></ul><p>默认值：CVM_AGENT</p>
+	// <p>资源类型</p><p>枚举值：</p><ul><li>CVM_AGENT： CVM文件备份</li><li>CFS_AGENT： 文件系统备份</li><li>COS_AGENT： COS备份</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机备份</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份</li></ul><p>默认值：CVM_AGENT</p>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 }
 
@@ -4757,10 +4757,10 @@ type DescribeFileBackupsRequest struct {
 	// <p>排序方式</p><p>枚举值：</p><ul><li>DESC： 降序排序</li><li>ASC： 升序排序</li></ul><p>默认值：DESC</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>过滤条件。支持: backup-id, plan-id, instance-id, status, backup-type, auto-backup-policy-id</p>
+	// <p>过滤条件。</p><ul><li>backup-id - Array of String - 是否必填：否 - 按备份点ID过滤。</li><li>plan-id - Array of String - 是否必填：否 - 按备份计划ID过滤。</li><li>instance-id - Array of String - 是否必填：否 - 按备份点所属数据源过滤。支持两类取值：① 数据源ID（如 bs-xxx），按备份点创建时记录的数据源快照精确匹配，数据源移除后重新添加会生成新的数据源ID，新ID不会匹配到此前已创建的备份点；② 云资源ID，支持 CVM 实例ID（如 ins-xxx）、CFS 文件系统ID（如 cfs-xxx）、COS 存储桶名称，按资源匹配，同一资源多次添加为数据源所产生的备份点均会命中。多个取值之间为“或”关系。</li><li>resource-id - Array of String - 是否必填：否 - 按备份点所属数据源过滤。支持两类取值：① 数据源ID（如 bs-xxx），按备份点创建时记录的数据源快照精确匹配，数据源移除后重新添加会生成新的数据源ID，新ID不会匹配到此前已创建的备份点；② 云资源ID，支持 CVM 实例ID（如 ins-xxx）、CFS 文件系统ID（如 cfs-xxx）、COS 存储桶名称，按资源匹配，同一资源多次添加为数据源所产生的备份点均会命中。多个取值之间为“或”关系。</li><li>status - Array of String - 是否必填：否 - 按备份点状态过滤，支持状态码或状态名（不区分大小写），取值：0 或 NORMAL/SUCCESS（备份完成）、1 或 CREATING/RUNNING（备份中）、2 或 PARTIAL_SUCCESS（部分成功）、3 或 RESTORING（恢复中）、92 或 CANCELED/CANCELLED（已取消）、98 或 CREATE_FAILED/FAILED（创建失败）、101 或 TORECYCLE（待回收）。</li><li>backup-type - Array of String - 是否必填：否 - 按备份类型过滤，取值：full（全量备份）、inc（增量备份）。</li><li>resource-type - Array of String - 是否必填：否 - 按资源类型过滤，取值：CVM_AGENT（CVM 文件备份）、CFS_AGENT（文件系统备份）、COS_AGENT（COS 备份）。</li><li>backup-storage-id - Array of String - 是否必填：否 - 按备份库ID过滤。</li><li>auto-backup-policy-id - Array of String - 是否必填：否 - 按创建备份点的定期备份策略ID过滤。</li><li>product-type - Array of String - 是否必填：否 - 按产品存储类型过滤，取值：SD、HP、TB、TP、THP（文件系统存储类型），CVM_AGENT、COS_AGENT（非文件系统资源）。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>资源类型</p><p>枚举值：</p><ul><li>CVM_AGENT： CVM文件备份</li><li>CFS_AGENT： 文件系统备份</li><li>COS_AGENT： COS备份</li></ul><p>默认值：CVM_AGENT</p>
+	// <p>资源类型</p><p>枚举值：</p><ul><li>CVM_AGENT： CVM文件备份</li><li>CFS_AGENT： 文件系统备份</li><li>COS_AGENT： COS备份</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机备份</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份</li></ul><p>默认值：CVM_AGENT</p>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 }
 
@@ -4818,7 +4818,7 @@ func (r *DescribeFileBackupsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeFileRestoreTasksRequestParams struct {
-	// <p>过滤条件。支持: backup-id, task-id, instance-id, &quot;         &quot;target-instance-id, status</p>
+	// <p>过滤条件。</p><ul><li>task-id - Array of String - 是否必填：否 - 按恢复任务ID过滤。</li><li>backup-id - Array of String - 是否必填：否 - 按恢复所用的备份点ID过滤。</li><li>instance-id - Array of String - 是否必填：否 - 按恢复任务的备份源所属数据源过滤。支持两类取值：① 数据源ID（如 bs-xxx），按恢复任务创建时记录的数据源快照精确匹配，数据源移除后重新添加会生成新的数据源ID，新ID不会匹配到此前已创建的恢复任务；② 云资源ID，支持 CVM 实例ID（如 ins-xxx）、CFS 文件系统ID（如 cfs-xxx）、COS 存储桶名称，按资源匹配，同一资源多次添加为数据源所产生的恢复任务均会命中。多个取值之间为“或”关系。未直接记录来源的存量恢复任务，通过其所使用的备份点反查命中。</li><li>target-instance-id - Array of String - 是否必填：否 - 按恢复目标所属数据源过滤。支持两类取值：① 数据源ID（如 bs-xxx），按恢复任务创建时记录的目标数据源快照精确匹配，数据源移除后重新添加会生成新的数据源ID，新ID不会匹配到此前已创建的恢复任务；② 云资源ID，支持 CVM 实例ID（如 ins-xxx）、CFS 文件系统ID（如 cfs-xxx）、COS 存储桶名称，按资源匹配，同一资源多次作为恢复目标所产生的恢复任务均会命中。多个取值之间为“或”关系。</li><li>status - Array of String - 是否必填：否 - 按恢复任务状态过滤，取值：creating（创建中）、running（恢复中）、success（成功）、failed（失败）、cancelled（已取消）、create_failed（创建失败）。</li><li>resource-type - Array of String - 是否必填：否 - 按资源类型过滤，取值：CVM_AGENT（CVM 文件备份）、CFS_AGENT（文件系统备份）、COS_AGENT（COS 备份）。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>偏移量，默认0</p>
@@ -4833,14 +4833,14 @@ type DescribeFileRestoreTasksRequestParams struct {
 	// <p>排序字段</p><p>枚举值：</p><ul><li>CREATE_TIME： 创建时间</li><li>CreatedTime： 创建时间</li></ul><p>默认值：CREATE_TIME</p>
 	OrderField *string `json:"OrderField,omitnil,omitempty" name:"OrderField"`
 
-	// <p>资源类型</p><p>枚举值：</p><ul><li>CVM_AGENT： CVM 文件备份</li><li>CFS_AGENT： 文件系统备份</li><li>COS_AGENT： COS备份</li></ul><p>默认值：CVM_AGENT</p>
+	// <p>资源类型</p><p>枚举值：</p><ul><li>CVM_AGENT： CVM文件备份</li><li>CFS_AGENT： 文件系统备份</li><li>COS_AGENT： COS备份</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机备份</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份</li></ul><p>默认值：CVM_AGENT</p>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 }
 
 type DescribeFileRestoreTasksRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>过滤条件。支持: backup-id, task-id, instance-id, &quot;         &quot;target-instance-id, status</p>
+	// <p>过滤条件。</p><ul><li>task-id - Array of String - 是否必填：否 - 按恢复任务ID过滤。</li><li>backup-id - Array of String - 是否必填：否 - 按恢复所用的备份点ID过滤。</li><li>instance-id - Array of String - 是否必填：否 - 按恢复任务的备份源所属数据源过滤。支持两类取值：① 数据源ID（如 bs-xxx），按恢复任务创建时记录的数据源快照精确匹配，数据源移除后重新添加会生成新的数据源ID，新ID不会匹配到此前已创建的恢复任务；② 云资源ID，支持 CVM 实例ID（如 ins-xxx）、CFS 文件系统ID（如 cfs-xxx）、COS 存储桶名称，按资源匹配，同一资源多次添加为数据源所产生的恢复任务均会命中。多个取值之间为“或”关系。未直接记录来源的存量恢复任务，通过其所使用的备份点反查命中。</li><li>target-instance-id - Array of String - 是否必填：否 - 按恢复目标所属数据源过滤。支持两类取值：① 数据源ID（如 bs-xxx），按恢复任务创建时记录的目标数据源快照精确匹配，数据源移除后重新添加会生成新的数据源ID，新ID不会匹配到此前已创建的恢复任务；② 云资源ID，支持 CVM 实例ID（如 ins-xxx）、CFS 文件系统ID（如 cfs-xxx）、COS 存储桶名称，按资源匹配，同一资源多次作为恢复目标所产生的恢复任务均会命中。多个取值之间为“或”关系。</li><li>status - Array of String - 是否必填：否 - 按恢复任务状态过滤，取值：creating（创建中）、running（恢复中）、success（成功）、failed（失败）、cancelled（已取消）、create_failed（创建失败）。</li><li>resource-type - Array of String - 是否必填：否 - 按资源类型过滤，取值：CVM_AGENT（CVM 文件备份）、CFS_AGENT（文件系统备份）、COS_AGENT（COS 备份）。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>偏移量，默认0</p>
@@ -4855,7 +4855,7 @@ type DescribeFileRestoreTasksRequest struct {
 	// <p>排序字段</p><p>枚举值：</p><ul><li>CREATE_TIME： 创建时间</li><li>CreatedTime： 创建时间</li></ul><p>默认值：CREATE_TIME</p>
 	OrderField *string `json:"OrderField,omitnil,omitempty" name:"OrderField"`
 
-	// <p>资源类型</p><p>枚举值：</p><ul><li>CVM_AGENT： CVM 文件备份</li><li>CFS_AGENT： 文件系统备份</li><li>COS_AGENT： COS备份</li></ul><p>默认值：CVM_AGENT</p>
+	// <p>资源类型</p><p>枚举值：</p><ul><li>CVM_AGENT： CVM文件备份</li><li>CFS_AGENT： 文件系统备份</li><li>COS_AGENT： COS备份</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机备份</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份</li></ul><p>默认值：CVM_AGENT</p>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 }
 
@@ -5169,7 +5169,7 @@ type DescribeSecurityGroupMappingsRequestParams struct {
 	// 安全组映射所属的站点对ID。
 	SitePairId *string `json:"SitePairId,omitnil,omitempty" name:"SitePairId"`
 
-	// 过滤条件。支持的Name：src-security-group-id、target-security-group-id
+	// <p>过滤条件。</p><ul><li>src-security-group-id - Array of String - 是否必填：否 - 按源端安全组ID过滤，精确匹配，多个取值之间为“或”关系。</li><li>target-security-group-id - Array of String - 是否必填：否 - 按目标端安全组ID过滤，精确匹配，多个取值之间为“或”关系。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节
@@ -5191,7 +5191,7 @@ type DescribeSecurityGroupMappingsRequest struct {
 	// 安全组映射所属的站点对ID。
 	SitePairId *string `json:"SitePairId,omitnil,omitempty" name:"SitePairId"`
 
-	// 过滤条件。支持的Name：src-security-group-id、target-security-group-id
+	// <p>过滤条件。</p><ul><li>src-security-group-id - Array of String - 是否必填：否 - 按源端安全组ID过滤，精确匹配，多个取值之间为“或”关系。</li><li>target-security-group-id - Array of String - 是否必填：否 - 按目标端安全组ID过滤，精确匹配，多个取值之间为“或”关系。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节
@@ -5264,7 +5264,7 @@ type DescribeVpcMappingsRequestParams struct {
 	// 要查询的站点对id
 	SitePairId *string `json:"SitePairId,omitnil,omitempty" name:"SitePairId"`
 
-	// 过滤条件。支持: source-vpc-id, target-vpc-id, source-subnet-id, target-subnet-id
+	// <p>过滤条件。</p><ul><li>source-vpc-id - Array of String - 是否必填：否 - 按源端私有网络ID过滤，精确匹配，多个取值之间为“或”关系。</li><li>target-vpc-id - Array of String - 是否必填：否 - 按目标端私有网络ID过滤，精确匹配，多个取值之间为“或”关系。</li><li>source-subnet-id - Array of String - 是否必填：否 - 按源端子网ID过滤，精确匹配，多个取值之间为“或”关系。</li><li>target-subnet-id - Array of String - 是否必填：否 - 按目标端子网ID过滤，精确匹配，多个取值之间为“或”关系。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节。
@@ -5280,7 +5280,7 @@ type DescribeVpcMappingsRequest struct {
 	// 要查询的站点对id
 	SitePairId *string `json:"SitePairId,omitnil,omitempty" name:"SitePairId"`
 
-	// 过滤条件。支持: source-vpc-id, target-vpc-id, source-subnet-id, target-subnet-id
+	// <p>过滤条件。</p><ul><li>source-vpc-id - Array of String - 是否必填：否 - 按源端私有网络ID过滤，精确匹配，多个取值之间为“或”关系。</li><li>target-vpc-id - Array of String - 是否必填：否 - 按目标端私有网络ID过滤，精确匹配，多个取值之间为“或”关系。</li><li>source-subnet-id - Array of String - 是否必填：否 - 按源端子网ID过滤，精确匹配，多个取值之间为“或”关系。</li><li>target-subnet-id - Array of String - 是否必填：否 - 按目标端子网ID过滤，精确匹配，多个取值之间为“或”关系。</li></ul><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
 	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// 偏移量，默认为0。关于Offset的更进一步介绍请参考 API 简介中的相关小节。
@@ -5966,7 +5966,7 @@ type ModifyBackupAttributeRequestParams struct {
 	// 是否为永久保留的备份。
 	IsPermanent *bool `json:"IsPermanent,omitnil,omitempty" name:"IsPermanent"`
 
-	// 备份到期时间。
+	// <p>备份到期时间，ISO 8601 格式字符串，如 2026-01-01T00:00:00+08:00。</p><p><b>注意</b>：COS / CSP 类型备份不支持修改到期时间——传入该值后不会生效，备份仍按永久保留处理。</p>
 	Deadline *string `json:"Deadline,omitnil,omitempty" name:"Deadline"`
 }
 
@@ -5982,7 +5982,7 @@ type ModifyBackupAttributeRequest struct {
 	// 是否为永久保留的备份。
 	IsPermanent *bool `json:"IsPermanent,omitnil,omitempty" name:"IsPermanent"`
 
-	// 备份到期时间。
+	// <p>备份到期时间，ISO 8601 格式字符串，如 2026-01-01T00:00:00+08:00。</p><p><b>注意</b>：COS / CSP 类型备份不支持修改到期时间——传入该值后不会生效，备份仍按永久保留处理。</p>
 	Deadline *string `json:"Deadline,omitnil,omitempty" name:"Deadline"`
 }
 
@@ -6123,6 +6123,9 @@ type ModifyCopyPairAttributeRequestParams struct {
 
 	// <p>是否自动生成密码，与LoginSettings互斥，不能同时使用（仅容灾端CVM未创建时可修改）</p>
 	UseDefaultPassword *bool `json:"UseDefaultPassword,omitnil,omitempty" name:"UseDefaultPassword"`
+
+	// <p>容灾端 CVM Host Name，传空字符串代表改为默认生成（仅容灾端CVM未创建时可修改）</p>
+	HostName *string `json:"HostName,omitnil,omitempty" name:"HostName"`
 }
 
 type ModifyCopyPairAttributeRequest struct {
@@ -6151,6 +6154,9 @@ type ModifyCopyPairAttributeRequest struct {
 
 	// <p>是否自动生成密码，与LoginSettings互斥，不能同时使用（仅容灾端CVM未创建时可修改）</p>
 	UseDefaultPassword *bool `json:"UseDefaultPassword,omitnil,omitempty" name:"UseDefaultPassword"`
+
+	// <p>容灾端 CVM Host Name，传空字符串代表改为默认生成（仅容灾端CVM未创建时可修改）</p>
+	HostName *string `json:"HostName,omitnil,omitempty" name:"HostName"`
 }
 
 func (r *ModifyCopyPairAttributeRequest) ToJsonString() string {
@@ -6173,6 +6179,7 @@ func (r *ModifyCopyPairAttributeRequest) FromJsonString(s string) error {
 	delete(f, "UseDefaultPrivateIp")
 	delete(f, "LoginSettings")
 	delete(f, "UseDefaultPassword")
+	delete(f, "HostName")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCopyPairAttributeRequest has unknown keys!", "")
 	}
@@ -6328,13 +6335,13 @@ type ModifyFileBackupAttributeRequestParams struct {
 	// 备份ID
 	BackupId *string `json:"BackupId,omitnil,omitempty" name:"BackupId"`
 
-	// 备份的名称。
+	// <p>备份的名称，最长128个字符</p>
 	BackupName *string `json:"BackupName,omitnil,omitempty" name:"BackupName"`
 
 	// 是否为永久保留的备份。
 	IsPermanent *bool `json:"IsPermanent,omitnil,omitempty" name:"IsPermanent"`
 
-	// 备份到期时间。
+	// 备份到期时间，ISO 8601 格式字符串，如 2026-01-01T00:00:00+08:00。
 	Deadline *string `json:"Deadline,omitnil,omitempty" name:"Deadline"`
 }
 
@@ -6344,13 +6351,13 @@ type ModifyFileBackupAttributeRequest struct {
 	// 备份ID
 	BackupId *string `json:"BackupId,omitnil,omitempty" name:"BackupId"`
 
-	// 备份的名称。
+	// <p>备份的名称，最长128个字符</p>
 	BackupName *string `json:"BackupName,omitnil,omitempty" name:"BackupName"`
 
 	// 是否为永久保留的备份。
 	IsPermanent *bool `json:"IsPermanent,omitnil,omitempty" name:"IsPermanent"`
 
-	// 备份到期时间。
+	// 备份到期时间，ISO 8601 格式字符串，如 2026-01-01T00:00:00+08:00。
 	Deadline *string `json:"Deadline,omitnil,omitempty" name:"Deadline"`
 }
 
@@ -6408,13 +6415,13 @@ type ModifyFileBackupPlanRequestParams struct {
 	// Deprecated: PolicyId is deprecated.
 	PolicyId *string `json:"PolicyId,omitnil,omitempty" name:"PolicyId"`
 
-	// <p>计划名称</p>
+	// <p>计划名称，最长128个字符</p>
 	PlanName *string `json:"PlanName,omitnil,omitempty" name:"PlanName"`
 
-	// <p>备份路径列表，1~20 个</p>
+	// <p>备份路径列表，0~20 个。不传表示不修改；传空数组时 CVM/CFS 计划按 ["/"]（根目录）处理，COS 计划按整桶处理；COS 计划最多 1 个对象前缀。</p>
 	BackupPaths []*string `json:"BackupPaths,omitnil,omitempty" name:"BackupPaths"`
 
-	// <p>包含文件类型，0~20 个</p>
+	// <p>包含文件类型，0~20 个。每项为点开头的扩展名（如 .log、.tar.gz），最长 64 字符，仅允许字母、数字与点，不支持通配符（如 *.log 非法）。</p><p>示例值：[&quot;.log&quot;]</p>
 	IncludeFileTypes []*string `json:"IncludeFileTypes,omitnil,omitempty" name:"IncludeFileTypes"`
 
 	// <p>排除文件路径列表，0~20 个</p>
@@ -6447,13 +6454,13 @@ type ModifyFileBackupPlanRequest struct {
 	// <p>备份策略ID</p>
 	PolicyId *string `json:"PolicyId,omitnil,omitempty" name:"PolicyId"`
 
-	// <p>计划名称</p>
+	// <p>计划名称，最长128个字符</p>
 	PlanName *string `json:"PlanName,omitnil,omitempty" name:"PlanName"`
 
-	// <p>备份路径列表，1~20 个</p>
+	// <p>备份路径列表，0~20 个。不传表示不修改；传空数组时 CVM/CFS 计划按 ["/"]（根目录）处理，COS 计划按整桶处理；COS 计划最多 1 个对象前缀。</p>
 	BackupPaths []*string `json:"BackupPaths,omitnil,omitempty" name:"BackupPaths"`
 
-	// <p>包含文件类型，0~20 个</p>
+	// <p>包含文件类型，0~20 个。每项为点开头的扩展名（如 .log、.tar.gz），最长 64 字符，仅允许字母、数字与点，不支持通配符（如 *.log 非法）。</p><p>示例值：[&quot;.log&quot;]</p>
 	IncludeFileTypes []*string `json:"IncludeFileTypes,omitnil,omitempty" name:"IncludeFileTypes"`
 
 	// <p>排除文件路径列表，0~20 个</p>
@@ -7098,7 +7105,7 @@ type ResourcePlan struct {
 	// <p>备份路径，[0,20]</p>
 	BackupPaths []*string `json:"BackupPaths,omitnil,omitempty" name:"BackupPaths"`
 
-	// <p>包含文件类型，[0,20]</p>
+	// <p>包含文件类型，0~20 个。每项为点开头的扩展名（如 .log、.tar.gz），最长 64 字符，仅允许字母、数字与点，不支持通配符（如 *.log 非法）。</p><p>示例值：[&quot;.log&quot;]</p>
 	IncludeFileTypes []*string `json:"IncludeFileTypes,omitnil,omitempty" name:"IncludeFileTypes"`
 
 	// <p>排除路径，[0,20]</p>
@@ -7343,15 +7350,21 @@ func (r *RunFailoverCopyPairsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RunInstancesWithBackupGroupRequestParams struct {
-	// 备份组ID
+	// <p>备份组ID</p>
 	BackupGroupId *string `json:"BackupGroupId,omitnil,omitempty" name:"BackupGroupId"`
+
+	// <p>公网带宽相关信息设置</p>
+	InternetAccessible *InternetAccessible `json:"InternetAccessible,omitnil,omitempty" name:"InternetAccessible"`
 }
 
 type RunInstancesWithBackupGroupRequest struct {
 	*tchttp.BaseRequest
 	
-	// 备份组ID
+	// <p>备份组ID</p>
 	BackupGroupId *string `json:"BackupGroupId,omitnil,omitempty" name:"BackupGroupId"`
+
+	// <p>公网带宽相关信息设置</p>
+	InternetAccessible *InternetAccessible `json:"InternetAccessible,omitnil,omitempty" name:"InternetAccessible"`
 }
 
 func (r *RunInstancesWithBackupGroupRequest) ToJsonString() string {
@@ -7367,6 +7380,7 @@ func (r *RunInstancesWithBackupGroupRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "BackupGroupId")
+	delete(f, "InternetAccessible")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RunInstancesWithBackupGroupRequest has unknown keys!", "")
 	}
@@ -7375,7 +7389,7 @@ func (r *RunInstancesWithBackupGroupRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RunInstancesWithBackupGroupResponseParams struct {
-	// 创建的实例ID
+	// <p>创建的实例ID</p>
 	InstanceIdSet []*string `json:"InstanceIdSet,omitnil,omitempty" name:"InstanceIdSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

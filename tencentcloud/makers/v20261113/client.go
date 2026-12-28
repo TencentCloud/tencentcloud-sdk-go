@@ -3121,6 +3121,64 @@ func (c *Client) ModifyDatabaseBindingWithContext(ctx context.Context, request *
     return
 }
 
+func NewModifyDomainHttpConfigRequest() (request *ModifyDomainHttpConfigRequest) {
+    request = &ModifyDomainHttpConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyDomainHttpConfig")
+    
+    
+    return
+}
+
+func NewModifyDomainHttpConfigResponse() (response *ModifyDomainHttpConfigResponse) {
+    response = &ModifyDomainHttpConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyDomainHttpConfig
+// 修改域名的 HTTP 配置，包括 IPv6、HTTP/2、OCSP 装订、强制 HTTPS 跳转与 HSTS。未传的配置项保持原值。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyDomainHttpConfig(request *ModifyDomainHttpConfigRequest) (response *ModifyDomainHttpConfigResponse, err error) {
+    return c.ModifyDomainHttpConfigWithContext(context.Background(), request)
+}
+
+// ModifyDomainHttpConfig
+// 修改域名的 HTTP 配置，包括 IPv6、HTTP/2、OCSP 装订、强制 HTTPS 跳转与 HSTS。未传的配置项保持原值。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyDomainHttpConfigWithContext(ctx context.Context, request *ModifyDomainHttpConfigRequest) (response *ModifyDomainHttpConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyDomainHttpConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyDomainHttpConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyDomainHttpConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyDomainHttpConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyEnvironmentRequest() (request *ModifyEnvironmentRequest) {
     request = &ModifyEnvironmentRequest{
         BaseRequest: &tchttp.BaseRequest{},

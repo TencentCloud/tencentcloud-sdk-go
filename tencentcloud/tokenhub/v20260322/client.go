@@ -72,11 +72,19 @@ func NewCreateApiKeyResponse() (response *CreateApiKeyResponse) {
 // 创建一个新的 API 密钥，创建成功后返回 API 密钥 ID。需指定平台类型、绑定方式和初始状态。
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACEMODELNOTINSCOPE = "OperationDenied.WorkspaceModelNotInScope"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) CreateApiKey(request *CreateApiKeyRequest) (response *CreateApiKeyResponse, err error) {
     return c.CreateApiKeyWithContext(context.Background(), request)
@@ -90,11 +98,19 @@ func (c *Client) CreateApiKey(request *CreateApiKeyRequest) (response *CreateApi
 // 创建一个新的 API 密钥，创建成功后返回 API 密钥 ID。需指定平台类型、绑定方式和初始状态。
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACEMODELNOTINSCOPE = "OperationDenied.WorkspaceModelNotInScope"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) CreateApiKeyWithContext(ctx context.Context, request *CreateApiKeyRequest) (response *CreateApiKeyResponse, err error) {
     if request == nil {
@@ -133,50 +149,76 @@ func NewCreateEndpointResponse() (response *CreateEndpointResponse) {
 }
 
 // CreateEndpoint
-// 创建推理服务，并可指定所属企业空间。不传 WorkspaceId 时，推理服务会创建在账号默认空间。
+// <p>创建推理服务，并可指定所属企业空间。不传 WorkspaceId 时，推理服务会创建在账号默认空间。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
 //  FAILEDOPERATION_CREATEINSTANCEFAILED = "FailedOperation.CreateInstanceFailed"
 //  FAILEDOPERATION_ENABLEPOSTPAIDFAILED = "FailedOperation.EnablePostPaidFailed"
 //  FAILEDOPERATION_ENDPOINTALREADYEXISTS = "FailedOperation.EndpointAlreadyExists"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  FAILEDOPERATION_FREEQUOTAEXHAUSTED = "FailedOperation.FreeQuotaExhausted"
 //  FAILEDOPERATION_PACKAGEQUERYFAILED = "FailedOperation.PackageQueryFailed"
 //  FAILEDOPERATION_PURCHASETPMFAILED = "FailedOperation.PurchaseTpmFailed"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_CHARGEDETAILMISMATCH = "InvalidParameter.ChargeDetailMismatch"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETER_MODELIDNOTFOUND = "InvalidParameter.ModelIdNotFound"
 //  INVALIDPARAMETER_QPMLIMITEXCEEDED = "InvalidParameter.QPMLimitExceeded"
 //  INVALIDPARAMETER_TPMBELOWQUOTA = "InvalidParameter.TPMBelowQuota"
 //  INVALIDPARAMETER_TPMLIMITEXCEEDED = "InvalidParameter.TPMLimitExceeded"
+//  INVALIDPARAMETER_WORKSPACETPMEXCEEDED = "InvalidParameter.WorkspaceTpmExceeded"
 //  INVALIDPARAMETERVALUE_ENDPOINTNAMETOOLONG = "InvalidParameterValue.EndpointNameTooLong"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  LIMITEXCEEDED_ENDPOINTQUOTA = "LimitExceeded.EndpointQuota"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_AICCNOTSUPPORTED = "OperationDenied.AICCNotSupported"
+//  OPERATIONDENIED_ACCOUNTUNVERIFIED = "OperationDenied.AccountUnverified"
+//  OPERATIONDENIED_NOFREEPACKAGE = "OperationDenied.NoFreePackage"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACEMODELNOTINSCOPE = "OperationDenied.WorkspaceModelNotInScope"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) CreateEndpoint(request *CreateEndpointRequest) (response *CreateEndpointResponse, err error) {
     return c.CreateEndpointWithContext(context.Background(), request)
 }
 
 // CreateEndpoint
-// 创建推理服务，并可指定所属企业空间。不传 WorkspaceId 时，推理服务会创建在账号默认空间。
+// <p>创建推理服务，并可指定所属企业空间。不传 WorkspaceId 时，推理服务会创建在账号默认空间。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
 //  FAILEDOPERATION_CREATEINSTANCEFAILED = "FailedOperation.CreateInstanceFailed"
 //  FAILEDOPERATION_ENABLEPOSTPAIDFAILED = "FailedOperation.EnablePostPaidFailed"
 //  FAILEDOPERATION_ENDPOINTALREADYEXISTS = "FailedOperation.EndpointAlreadyExists"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  FAILEDOPERATION_FREEQUOTAEXHAUSTED = "FailedOperation.FreeQuotaExhausted"
 //  FAILEDOPERATION_PACKAGEQUERYFAILED = "FailedOperation.PackageQueryFailed"
 //  FAILEDOPERATION_PURCHASETPMFAILED = "FailedOperation.PurchaseTpmFailed"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_CHARGEDETAILMISMATCH = "InvalidParameter.ChargeDetailMismatch"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETER_MODELIDNOTFOUND = "InvalidParameter.ModelIdNotFound"
 //  INVALIDPARAMETER_QPMLIMITEXCEEDED = "InvalidParameter.QPMLimitExceeded"
 //  INVALIDPARAMETER_TPMBELOWQUOTA = "InvalidParameter.TPMBelowQuota"
 //  INVALIDPARAMETER_TPMLIMITEXCEEDED = "InvalidParameter.TPMLimitExceeded"
+//  INVALIDPARAMETER_WORKSPACETPMEXCEEDED = "InvalidParameter.WorkspaceTpmExceeded"
 //  INVALIDPARAMETERVALUE_ENDPOINTNAMETOOLONG = "InvalidParameterValue.EndpointNameTooLong"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  LIMITEXCEEDED_ENDPOINTQUOTA = "LimitExceeded.EndpointQuota"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_AICCNOTSUPPORTED = "OperationDenied.AICCNotSupported"
+//  OPERATIONDENIED_ACCOUNTUNVERIFIED = "OperationDenied.AccountUnverified"
+//  OPERATIONDENIED_NOFREEPACKAGE = "OperationDenied.NoFreePackage"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACEMODELNOTINSCOPE = "OperationDenied.WorkspaceModelNotInScope"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) CreateEndpointWithContext(ctx context.Context, request *CreateEndpointRequest) (response *CreateEndpointResponse, err error) {
     if request == nil {
@@ -645,36 +687,50 @@ func NewDeleteEndpointResponse() (response *DeleteEndpointResponse) {
 }
 
 // DeleteEndpoint
-// 删除推理服务。
-//
-// 
-//
-// 删除指定的推理服务端点，操作不可逆。调用接口后，若通过 DescribeEndpoint 接口查询不到对应的端点，则表示删除成功。
+// <p>删除推理服务。 删除指定的推理服务端点，操作不可逆。调用接口后，若通过 DescribeEndpoint 接口查询不到对应的端点，则表示删除成功。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_CHARGEDETAILMISMATCH = "InvalidParameter.ChargeDetailMismatch"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_AICCNOTSUPPORTED = "OperationDenied.AICCNotSupported"
+//  OPERATIONDENIED_ACCOUNTUNVERIFIED = "OperationDenied.AccountUnverified"
+//  OPERATIONDENIED_NOFREEPACKAGE = "OperationDenied.NoFreePackage"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
 //  RESOURCENOTFOUND_ENDPOINTNOTFOUND = "ResourceNotFound.EndpointNotFound"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DeleteEndpoint(request *DeleteEndpointRequest) (response *DeleteEndpointResponse, err error) {
     return c.DeleteEndpointWithContext(context.Background(), request)
 }
 
 // DeleteEndpoint
-// 删除推理服务。
-//
-// 
-//
-// 删除指定的推理服务端点，操作不可逆。调用接口后，若通过 DescribeEndpoint 接口查询不到对应的端点，则表示删除成功。
+// <p>删除推理服务。 删除指定的推理服务端点，操作不可逆。调用接口后，若通过 DescribeEndpoint 接口查询不到对应的端点，则表示删除成功。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_CHARGEDETAILMISMATCH = "InvalidParameter.ChargeDetailMismatch"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_AICCNOTSUPPORTED = "OperationDenied.AICCNotSupported"
+//  OPERATIONDENIED_ACCOUNTUNVERIFIED = "OperationDenied.AccountUnverified"
+//  OPERATIONDENIED_NOFREEPACKAGE = "OperationDenied.NoFreePackage"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
 //  RESOURCENOTFOUND_ENDPOINTNOTFOUND = "ResourceNotFound.EndpointNotFound"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DeleteEndpointWithContext(ctx context.Context, request *DeleteEndpointRequest) (response *DeleteEndpointResponse, err error) {
     if request == nil {
@@ -916,11 +972,19 @@ func NewDescribeApiKeyResponse() (response *DescribeApiKeyResponse) {
 // 根据 API 密钥 ID 或密钥值查询 API 密钥详情，返回明文密钥。ApiKeyId 和 ApiKey 至少需传入其一，优先使用 ApiKeyId。
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_APIKEYNOTFOUND = "ResourceNotFound.ApiKeyNotFound"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeApiKey(request *DescribeApiKeyRequest) (response *DescribeApiKeyResponse, err error) {
     return c.DescribeApiKeyWithContext(context.Background(), request)
@@ -930,11 +994,19 @@ func (c *Client) DescribeApiKey(request *DescribeApiKeyRequest) (response *Descr
 // 根据 API 密钥 ID 或密钥值查询 API 密钥详情，返回明文密钥。ApiKeyId 和 ApiKey 至少需传入其一，优先使用 ApiKeyId。
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_APIKEYNOTFOUND = "ResourceNotFound.ApiKeyNotFound"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeApiKeyWithContext(ctx context.Context, request *DescribeApiKeyRequest) (response *DescribeApiKeyResponse, err error) {
     if request == nil {
@@ -973,32 +1045,48 @@ func NewDescribeApiKeyListResponse() (response *DescribeApiKeyListResponse) {
 }
 
 // DescribeApiKeyList
-// 查询 API 密钥列表。
+// <p>查询 API 密钥列表。
 //
 // 
 //
-// 查询当前用户的 API 密钥列表，密钥值脱敏展示。支持分页、过滤和排序。
+// 查询当前用户的 API 密钥列表，密钥值脱敏展示。支持分页、过滤和排序。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeApiKeyList(request *DescribeApiKeyListRequest) (response *DescribeApiKeyListResponse, err error) {
     return c.DescribeApiKeyListWithContext(context.Background(), request)
 }
 
 // DescribeApiKeyList
-// 查询 API 密钥列表。
+// <p>查询 API 密钥列表。
 //
 // 
 //
-// 查询当前用户的 API 密钥列表，密钥值脱敏展示。支持分页、过滤和排序。
+// 查询当前用户的 API 密钥列表，密钥值脱敏展示。支持分页、过滤和排序。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeApiKeyListWithContext(ctx context.Context, request *DescribeApiKeyListRequest) (response *DescribeApiKeyListResponse, err error) {
     if request == nil {
@@ -1044,11 +1132,22 @@ func NewDescribeEndpointResponse() (response *DescribeEndpointResponse) {
 // 根据推理服务 ID 查询推理服务的详细信息，包括计费信息、免费额度、API 调用地址等。
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_CHARGEDETAILMISMATCH = "InvalidParameter.ChargeDetailMismatch"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_AICCNOTSUPPORTED = "OperationDenied.AICCNotSupported"
+//  OPERATIONDENIED_ACCOUNTUNVERIFIED = "OperationDenied.AccountUnverified"
+//  OPERATIONDENIED_NOFREEPACKAGE = "OperationDenied.NoFreePackage"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
 //  RESOURCENOTFOUND_ENDPOINTNOTFOUND = "ResourceNotFound.EndpointNotFound"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeEndpoint(request *DescribeEndpointRequest) (response *DescribeEndpointResponse, err error) {
     return c.DescribeEndpointWithContext(context.Background(), request)
@@ -1062,11 +1161,22 @@ func (c *Client) DescribeEndpoint(request *DescribeEndpointRequest) (response *D
 // 根据推理服务 ID 查询推理服务的详细信息，包括计费信息、免费额度、API 调用地址等。
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_CHARGEDETAILMISMATCH = "InvalidParameter.ChargeDetailMismatch"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_AICCNOTSUPPORTED = "OperationDenied.AICCNotSupported"
+//  OPERATIONDENIED_ACCOUNTUNVERIFIED = "OperationDenied.AccountUnverified"
+//  OPERATIONDENIED_NOFREEPACKAGE = "OperationDenied.NoFreePackage"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
 //  RESOURCENOTFOUND_ENDPOINTNOTFOUND = "ResourceNotFound.EndpointNotFound"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeEndpointWithContext(ctx context.Context, request *DescribeEndpointRequest) (response *DescribeEndpointResponse, err error) {
     if request == nil {
@@ -1305,14 +1415,25 @@ func NewDescribeModelEndpointListResponse() (response *DescribeModelEndpointList
 //
 // 
 //
-// 以模型为基准展示所有在线文本类型模型的接入点概览，支持按状态、计费方式、创建来源等条件筛选，使用 Offset/Limit 分页。
+// 以模型为基准展示所有在线文本类型模型的接入点概览，支持按状态、计费方式、创建来源等条件筛选，使用 Offset/Limit 分页。支持按 Scope、WorkspaceId 控制查询范围。
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_CHARGEDETAILMISMATCH = "InvalidParameter.ChargeDetailMismatch"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETER_LIMIT = "InvalidParameter.Limit"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_AICCNOTSUPPORTED = "OperationDenied.AICCNotSupported"
+//  OPERATIONDENIED_ACCOUNTUNVERIFIED = "OperationDenied.AccountUnverified"
+//  OPERATIONDENIED_NOFREEPACKAGE = "OperationDenied.NoFreePackage"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeModelEndpointList(request *DescribeModelEndpointListRequest) (response *DescribeModelEndpointListResponse, err error) {
     return c.DescribeModelEndpointListWithContext(context.Background(), request)
@@ -1323,14 +1444,25 @@ func (c *Client) DescribeModelEndpointList(request *DescribeModelEndpointListReq
 //
 // 
 //
-// 以模型为基准展示所有在线文本类型模型的接入点概览，支持按状态、计费方式、创建来源等条件筛选，使用 Offset/Limit 分页。
+// 以模型为基准展示所有在线文本类型模型的接入点概览，支持按状态、计费方式、创建来源等条件筛选，使用 Offset/Limit 分页。支持按 Scope、WorkspaceId 控制查询范围。
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_CHARGEDETAILMISMATCH = "InvalidParameter.ChargeDetailMismatch"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETER_LIMIT = "InvalidParameter.Limit"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_AICCNOTSUPPORTED = "OperationDenied.AICCNotSupported"
+//  OPERATIONDENIED_ACCOUNTUNVERIFIED = "OperationDenied.AccountUnverified"
+//  OPERATIONDENIED_NOFREEPACKAGE = "OperationDenied.NoFreePackage"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeModelEndpointListWithContext(ctx context.Context, request *DescribeModelEndpointListRequest) (response *DescribeModelEndpointListResponse, err error) {
     if request == nil {
@@ -1369,34 +1501,48 @@ func NewDescribeModelListResponse() (response *DescribeModelListResponse) {
 }
 
 // DescribeModelList
-// 查询模型列表。
+// <p>查询模型列表。
 //
 // 
 //
-// 支持按模型 ID、模型名称等条件筛选，支持分页和排序。
+// 支持按模型 ID、模型名称等条件筛选，支持分页和排序。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeModelList(request *DescribeModelListRequest) (response *DescribeModelListResponse, err error) {
     return c.DescribeModelListWithContext(context.Background(), request)
 }
 
 // DescribeModelList
-// 查询模型列表。
+// <p>查询模型列表。
 //
 // 
 //
-// 支持按模型 ID、模型名称等条件筛选，支持分页和排序。
+// 支持按模型 ID、模型名称等条件筛选，支持分页和排序。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeModelListWithContext(ctx context.Context, request *DescribeModelListRequest) (response *DescribeModelListResponse, err error) {
     if request == nil {
@@ -1951,7 +2097,7 @@ func NewDescribeUsageRankListResponse() (response *DescribeUsageRankListResponse
 }
 
 // DescribeUsageRankList
-// 查询用量排行列表。
+// <p>查询用量排行列表。
 //
 // 
 //
@@ -1979,23 +2125,31 @@ func NewDescribeUsageRankListResponse() (response *DescribeUsageRankListResponse
 //
 // - PageStats：当前翻页内对象的整段聚合值。
 //
-// - TopList：按MetricKeys[0]降序的对象列表，含整段聚合值与逐时间点曲线。
+// - TopList：按MetricKeys[0]降序的对象列表，含整段聚合值与逐时间点曲线。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_BARADERROR = "InternalError.BaradError"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETER_PERIODEXCEEDSSPAN = "InvalidParameter.PeriodExceedsSpan"
 //  INVALIDPARAMETER_PERIODTOOFINEFORDATA = "InvalidParameter.PeriodTooFineForData"
 //  INVALIDPARAMETER_TOOMANYOBJECTS = "InvalidParameter.TooManyObjects"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeUsageRankList(request *DescribeUsageRankListRequest) (response *DescribeUsageRankListResponse, err error) {
     return c.DescribeUsageRankListWithContext(context.Background(), request)
 }
 
 // DescribeUsageRankList
-// 查询用量排行列表。
+// <p>查询用量排行列表。
 //
 // 
 //
@@ -2023,16 +2177,24 @@ func (c *Client) DescribeUsageRankList(request *DescribeUsageRankListRequest) (r
 //
 // - PageStats：当前翻页内对象的整段聚合值。
 //
-// - TopList：按MetricKeys[0]降序的对象列表，含整段聚合值与逐时间点曲线。
+// - TopList：按MetricKeys[0]降序的对象列表，含整段聚合值与逐时间点曲线。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  INTERNALERROR_BARADERROR = "InternalError.BaradError"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETER_PERIODEXCEEDSSPAN = "InvalidParameter.PeriodExceedsSpan"
 //  INVALIDPARAMETER_PERIODTOOFINEFORDATA = "InvalidParameter.PeriodTooFineForData"
 //  INVALIDPARAMETER_TOOMANYOBJECTS = "InvalidParameter.TooManyObjects"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
 //  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) DescribeUsageRankListWithContext(ctx context.Context, request *DescribeUsageRankListRequest) (response *DescribeUsageRankListResponse, err error) {
     if request == nil {
@@ -2267,7 +2429,7 @@ func NewModifyEndpointResponse() (response *ModifyEndpointResponse) {
 }
 
 // ModifyEndpoint
-// 修改推理服务。
+// <p>修改推理服务。
 //
 // 
 //
@@ -2281,16 +2443,19 @@ func NewModifyEndpointResponse() (response *ModifyEndpointResponse) {
 //
 // - 不支持通过本接口修改 TPM 预付费保障包的 quota（TpmInputLimit/TpmOutputLimit/TimeSpan），这些值仅可在创建推理服务时指定。
 //
-// - 当 RetryTPMPurchase 为 true 时，系统会异步重试 TPM 包购买，调用后需轮询推理服务状态确认结果。
+// - 当 RetryTPMPurchase 为 true 时，系统会异步重试 TPM 包购买，调用后需轮询推理服务状态确认结果。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
 //  FAILEDOPERATION_ENDPOINTNOTFOUND = "FailedOperation.EndpointNotFound"
 //  FAILEDOPERATION_ENDPOINTNOTHEALTHY = "FailedOperation.EndpointNotHealthy"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  FAILEDOPERATION_NOTPMPACKAGE = "FailedOperation.NoTPMPackage"
 //  FAILEDOPERATION_OPERATIONDENIED = "FailedOperation.OperationDenied"
 //  FAILEDOPERATION_SETRENEWFLAGFAILED = "FailedOperation.SetRenewFlagFailed"
 //  FAILEDOPERATION_TPMPACKAGEPENDING = "FailedOperation.TPMPackagePending"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_CHARGEDETAILMISMATCH = "InvalidParameter.ChargeDetailMismatch"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETER_QPMLIMITEXCEEDED = "InvalidParameter.QPMLimitExceeded"
 //  INVALIDPARAMETER_TPMINPUTBELOWQUOTA = "InvalidParameter.TPMInputBelowQuota"
@@ -2299,17 +2464,27 @@ func NewModifyEndpointResponse() (response *ModifyEndpointResponse) {
 //  INVALIDPARAMETER_TPMOUTPUTBELOWQUOTA = "InvalidParameter.TPMOutputBelowQuota"
 //  INVALIDPARAMETER_TPMOUTPUTLIMITEXCEEDED = "InvalidParameter.TPMOutputLimitExceeded"
 //  INVALIDPARAMETER_TPMPREQUOTAMODIFYNOTSUPPORTED = "InvalidParameter.TPMPreQuotaModifyNotSupported"
+//  INVALIDPARAMETER_WORKSPACETPMEXCEEDED = "InvalidParameter.WorkspaceTpmExceeded"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_AICCNOTSUPPORTED = "OperationDenied.AICCNotSupported"
+//  OPERATIONDENIED_ACCOUNTUNVERIFIED = "OperationDenied.AccountUnverified"
 //  OPERATIONDENIED_INSUFFICIENTBALANCE = "OperationDenied.InsufficientBalance"
+//  OPERATIONDENIED_NOFREEPACKAGE = "OperationDenied.NoFreePackage"
 //  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
 //  OPERATIONDENIED_QUOTALIMITEXCEEDED = "OperationDenied.QuotaLimitExceeded"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
 //  RESOURCENOTFOUND_ENDPOINTNOTFOUND = "ResourceNotFound.EndpointNotFound"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) ModifyEndpoint(request *ModifyEndpointRequest) (response *ModifyEndpointResponse, err error) {
     return c.ModifyEndpointWithContext(context.Background(), request)
 }
 
 // ModifyEndpoint
-// 修改推理服务。
+// <p>修改推理服务。
 //
 // 
 //
@@ -2323,16 +2498,19 @@ func (c *Client) ModifyEndpoint(request *ModifyEndpointRequest) (response *Modif
 //
 // - 不支持通过本接口修改 TPM 预付费保障包的 quota（TpmInputLimit/TpmOutputLimit/TimeSpan），这些值仅可在创建推理服务时指定。
 //
-// - 当 RetryTPMPurchase 为 true 时，系统会异步重试 TPM 包购买，调用后需轮询推理服务状态确认结果。
+// - 当 RetryTPMPurchase 为 true 时，系统会异步重试 TPM 包购买，调用后需轮询推理服务状态确认结果。</p>
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_CAMPOLICYQUERYFAILED = "FailedOperation.CamPolicyQueryFailed"
 //  FAILEDOPERATION_ENDPOINTNOTFOUND = "FailedOperation.EndpointNotFound"
 //  FAILEDOPERATION_ENDPOINTNOTHEALTHY = "FailedOperation.EndpointNotHealthy"
+//  FAILEDOPERATION_FAILEDOPERATION = "FailedOperation.FailedOperation"
 //  FAILEDOPERATION_NOTPMPACKAGE = "FailedOperation.NoTPMPackage"
 //  FAILEDOPERATION_OPERATIONDENIED = "FailedOperation.OperationDenied"
 //  FAILEDOPERATION_SETRENEWFLAGFAILED = "FailedOperation.SetRenewFlagFailed"
 //  FAILEDOPERATION_TPMPACKAGEPENDING = "FailedOperation.TPMPackagePending"
 //  INTERNALERROR_INTERNALERROR = "InternalError.InternalError"
+//  INVALIDPARAMETER_CHARGEDETAILMISMATCH = "InvalidParameter.ChargeDetailMismatch"
 //  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 //  INVALIDPARAMETER_QPMLIMITEXCEEDED = "InvalidParameter.QPMLimitExceeded"
 //  INVALIDPARAMETER_TPMINPUTBELOWQUOTA = "InvalidParameter.TPMInputBelowQuota"
@@ -2341,10 +2519,20 @@ func (c *Client) ModifyEndpoint(request *ModifyEndpointRequest) (response *Modif
 //  INVALIDPARAMETER_TPMOUTPUTBELOWQUOTA = "InvalidParameter.TPMOutputBelowQuota"
 //  INVALIDPARAMETER_TPMOUTPUTLIMITEXCEEDED = "InvalidParameter.TPMOutputLimitExceeded"
 //  INVALIDPARAMETER_TPMPREQUOTAMODIFYNOTSUPPORTED = "InvalidParameter.TPMPreQuotaModifyNotSupported"
+//  INVALIDPARAMETER_WORKSPACETPMEXCEEDED = "InvalidParameter.WorkspaceTpmExceeded"
+//  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE = "InvalidParameterValue.InvalidParameterValue"
+//  MISSINGPARAMETER_MISSINGPARAMETER = "MissingParameter.MissingParameter"
+//  OPERATIONDENIED_AICCNOTSUPPORTED = "OperationDenied.AICCNotSupported"
+//  OPERATIONDENIED_ACCOUNTUNVERIFIED = "OperationDenied.AccountUnverified"
 //  OPERATIONDENIED_INSUFFICIENTBALANCE = "OperationDenied.InsufficientBalance"
+//  OPERATIONDENIED_NOFREEPACKAGE = "OperationDenied.NoFreePackage"
 //  OPERATIONDENIED_OPERATIONDENIED = "OperationDenied.OperationDenied"
 //  OPERATIONDENIED_QUOTALIMITEXCEEDED = "OperationDenied.QuotaLimitExceeded"
+//  OPERATIONDENIED_WORKSPACENOTMEMBER = "OperationDenied.WorkspaceNotMember"
+//  OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = "OperationDenied.WorkspaceRoleInsufficient"
+//  OPERATIONDENIED_WORKSPACEROOTONLY = "OperationDenied.WorkspaceRootOnly"
 //  RESOURCENOTFOUND_ENDPOINTNOTFOUND = "ResourceNotFound.EndpointNotFound"
+//  RESOURCENOTFOUND_WORKSPACENOTFOUND = "ResourceNotFound.WorkspaceNotFound"
 //  UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = "UnauthorizedOperation.UnauthorizedOperation"
 func (c *Client) ModifyEndpointWithContext(ctx context.Context, request *ModifyEndpointRequest) (response *ModifyEndpointResponse, err error) {
     if request == nil {

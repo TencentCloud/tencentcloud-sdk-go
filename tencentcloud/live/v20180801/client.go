@@ -1351,7 +1351,7 @@ func NewCreateAvatarEditingLiveResponse() (response *CreateAvatarEditingLiveResp
 }
 
 // CreateAvatarEditingLive
-// 调用该接口，用于创建数字人直播间。
+// 调用该接口，用于创建实时编辑。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1362,7 +1362,7 @@ func (c *Client) CreateAvatarEditingLive(request *CreateAvatarEditingLiveRequest
 }
 
 // CreateAvatarEditingLive
-// 调用该接口，用于创建数字人直播间。
+// 调用该接口，用于创建实时编辑。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -7775,7 +7775,7 @@ func NewDescribeAvatarEditingLiveResponse() (response *DescribeAvatarEditingLive
 }
 
 // DescribeAvatarEditingLive
-// 调用该接口，查询数字人直播间信息列表。
+// 调用该接口，查询实时编辑视频流状态。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -7785,7 +7785,7 @@ func (c *Client) DescribeAvatarEditingLive(request *DescribeAvatarEditingLiveReq
 }
 
 // DescribeAvatarEditingLive
-// 调用该接口，查询数字人直播间信息列表。
+// 调用该接口，查询实时编辑视频流状态。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -19843,7 +19843,7 @@ func NewStopAvatarEditingLiveResponse() (response *StopAvatarEditingLiveResponse
 }
 
 // StopAvatarEditingLive
-// 调用该接口，用于停止数字人直播间。
+// 调用该接口，用于停止实时编辑。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -19870,7 +19870,7 @@ func (c *Client) StopAvatarEditingLive(request *StopAvatarEditingLiveRequest) (r
 }
 
 // StopAvatarEditingLive
-// 调用该接口，用于停止数字人直播间。
+// 调用该接口，用于停止实时编辑。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -20689,7 +20689,7 @@ func NewSwitchAvatarEditingSceneResponse() (response *SwitchAvatarEditingSceneRe
 }
 
 // SwitchAvatarEditingScene
-// 调用该接口，用于临时驱动数字人播报。
+// 调用该接口，用于切换实时编辑场景。
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"
@@ -20707,7 +20707,7 @@ func (c *Client) SwitchAvatarEditingScene(request *SwitchAvatarEditingSceneReque
 }
 
 // SwitchAvatarEditingScene
-// 调用该接口，用于临时驱动数字人播报。
+// 调用该接口，用于切换实时编辑场景。
 //
 // 可能返回的错误码:
 //  INTERNALERROR = "InternalError"

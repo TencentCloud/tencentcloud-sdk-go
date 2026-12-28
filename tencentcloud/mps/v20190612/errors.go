@@ -23,6 +23,9 @@ const (
 	// 操作失败。
 	FAILEDOPERATION = "FailedOperation"
 
+	// 账号已欠费或停服，无法提交任务。
+	FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+
 	// 操作失败：bucket 已经设置通知。
 	FAILEDOPERATION_BUCKETNOTIFYALREADYEXIST = "FailedOperation.BucketNotifyAlreadyExist"
 
@@ -59,6 +62,9 @@ const (
 	// 用户状态已停服
 	FAILEDOPERATION_USERARREARS = "FailedOperation.UserArrears"
 
+	// 下游模型服务调用超时。
+	FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
+
 	// 内部错误。
 	INTERNALERROR = "InternalError"
 
@@ -73,6 +79,9 @@ const (
 
 	// InternalError.GetSSAIUsagePartialFailed
 	INTERNALERROR_GETSSAIUSAGEPARTIALFAILED = "InternalError.GetSSAIUsagePartialFailed"
+
+	// 模型推理失败。
+	INTERNALERROR_MODELINFERENCE = "InternalError.ModelInference"
 
 	// 识别出错
 	INTERNALERROR_RECOGNITIONERROR = "InternalError.RecognitionError"
@@ -112,6 +121,12 @@ const (
 
 	// InvalidParameter.InputOutputId
 	INVALIDPARAMETER_INPUTOUTPUTID = "InvalidParameter.InputOutputId"
+
+	// 入口识别不命中（既不是 Tokenhub / Pubnet，也不是云 API 异步）
+	INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+
+	// 参数错误：GenerateType 取值非法。
+	INVALIDPARAMETER_INVALIDGENERATETYPE = "InvalidParameter.InvalidGenerateType"
 
 	// InvalidParameter.InvalidParameterChannelId
 	INVALIDPARAMETER_INVALIDPARAMETERCHANNELID = "InvalidParameter.InvalidParameterChannelId"
@@ -172,6 +187,9 @@ const (
 
 	// InvalidParameter.Type
 	INVALIDPARAMETER_TYPE = "InvalidParameter.Type"
+
+	// 不支持的功能
+	INVALIDPARAMETER_UNSUPPORTEDFEATURE = "InvalidParameter.UnsupportedFeature"
 
 	// InvalidParameter.Url
 	INVALIDPARAMETER_URL = "InvalidParameter.Url"
@@ -554,6 +572,9 @@ const (
 	// 水印原点距离视频图像坐标原点的垂直位置。支持 %、px 两种格式。
 	INVALIDPARAMETERVALUE_YPOS = "InvalidParameterValue.YPos"
 
+	// 超过配额限制。
+	LIMITEXCEEDED = "LimitExceeded"
+
 	// 无法创建任务，当前正在执行的任务数达到上限
 	LIMITEXCEEDED_CREATETASK = "LimitExceeded.CreateTask"
 
@@ -587,6 +608,9 @@ const (
 	// 资源不存在：人物。
 	RESOURCENOTFOUND_PERSON = "ResourceNotFound.Person"
 
+	// 任务不存在或已过期。
+	RESOURCENOTFOUND_TASKID = "ResourceNotFound.TaskId"
+
 	// 任务不存在
 	RESOURCENOTFOUND_TASKNOTFOUND = "ResourceNotFound.TaskNotFound"
 
@@ -598,6 +622,9 @@ const (
 
 	// 资源不存在：关键词。
 	RESOURCENOTFOUND_WORD = "ResourceNotFound.Word"
+
+	// 资源不可用：当前没有可用的下游账号。
+	RESOURCEUNAVAILABLE_NOAVAILABLEACCOUNT = "ResourceUnavailable.NoAvailableAccount"
 
 	// 未授权操作。
 	UNAUTHORIZEDOPERATION = "UnauthorizedOperation"

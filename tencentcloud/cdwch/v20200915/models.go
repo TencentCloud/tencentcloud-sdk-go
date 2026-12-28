@@ -2372,53 +2372,56 @@ type InstanceInfo struct {
 }
 
 type InstanceNode struct {
-	// IP地址
+	// <p>IP地址</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// 机型，如 S1
+	// <p>机型，如 S1</p>
 	Spec *string `json:"Spec,omitnil,omitempty" name:"Spec"`
 
-	// cpu核数
+	// <p>cpu核数</p>
 	Core *int64 `json:"Core,omitnil,omitempty" name:"Core"`
 
-	// 内存大小
+	// <p>内存大小</p>
 	Memory *int64 `json:"Memory,omitnil,omitempty" name:"Memory"`
 
-	// 磁盘类型
+	// <p>磁盘类型</p>
 	DiskType *string `json:"DiskType,omitnil,omitempty" name:"DiskType"`
 
-	// 磁盘大小
+	// <p>磁盘大小</p>
 	DiskSize *int64 `json:"DiskSize,omitnil,omitempty" name:"DiskSize"`
 
-	// 所属clickhouse cluster名称
+	// <p>所属clickhouse cluster名称</p>
 	Cluster *string `json:"Cluster,omitnil,omitempty" name:"Cluster"`
 
-	// 节点所属的分组信息
+	// <p>节点所属的分组信息</p>
 	NodeGroups []*GroupInfo `json:"NodeGroups,omitnil,omitempty" name:"NodeGroups"`
 
-	// VPC IP
+	// <p>VPC IP</p>
 	Rip *string `json:"Rip,omitnil,omitempty" name:"Rip"`
 
-	// ture的时候表示该节点上部署了chPROXY进程
+	// <p>ture的时候表示该节点上部署了chPROXY进程</p>
 	IsCHProxy *bool `json:"IsCHProxy,omitnil,omitempty" name:"IsCHProxy"`
 
-	// 节点状态
+	// <p>节点状态</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 节点uuid
+	// <p>节点uuid</p>
 	UUID *string `json:"UUID,omitnil,omitempty" name:"UUID"`
 
-	// 区
+	// <p>区</p>
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// 去描述
+	// <p>去描述</p>
 	ZoneDesc *string `json:"ZoneDesc,omitnil,omitempty" name:"ZoneDesc"`
 
-	// 真实资源id
+	// <p>真实资源id</p>
 	RealResourceId *string `json:"RealResourceId,omitnil,omitempty" name:"RealResourceId"`
 
-	// 子网信息
+	// <p>子网信息</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>私有链接的直连ip</p>
+	DirectIP *string `json:"DirectIP,omitnil,omitempty" name:"DirectIP"`
 }
 
 type InstanceStateInfo struct {

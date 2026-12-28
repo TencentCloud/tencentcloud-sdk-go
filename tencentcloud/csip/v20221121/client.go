@@ -463,6 +463,86 @@ func (c *Client) BatchModifyBaselinePolicyWithContext(ctx context.Context, reque
     return
 }
 
+func NewBatchModifyImageBuildRiskWhitelistRequest() (request *BatchModifyImageBuildRiskWhitelistRequest) {
+    request = &BatchModifyImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "BatchModifyImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewBatchModifyImageBuildRiskWhitelistResponse() (response *BatchModifyImageBuildRiskWhitelistResponse) {
+    response = &BatchModifyImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BatchModifyImageBuildRiskWhitelist
+// 批量修改容器镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyImageBuildRiskWhitelist(request *BatchModifyImageBuildRiskWhitelistRequest) (response *BatchModifyImageBuildRiskWhitelistResponse, err error) {
+    return c.BatchModifyImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// BatchModifyImageBuildRiskWhitelist
+// 批量修改容器镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyImageBuildRiskWhitelistWithContext(ctx context.Context, request *BatchModifyImageBuildRiskWhitelistRequest) (response *BatchModifyImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewBatchModifyImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "BatchModifyImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BatchModifyImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBatchModifyImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewBatchModifyImageRegistryTimedScanTaskConfigRequest() (request *BatchModifyImageRegistryTimedScanTaskConfigRequest) {
     request = &BatchModifyImageRegistryTimedScanTaskConfigRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -539,6 +619,86 @@ func (c *Client) BatchModifyImageRegistryTimedScanTaskConfigWithContext(ctx cont
     request.SetContext(ctx)
     
     response = NewBatchModifyImageRegistryTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewBatchModifyImageSensitiveFileWhitelistRequest() (request *BatchModifyImageSensitiveFileWhitelistRequest) {
+    request = &BatchModifyImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "BatchModifyImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewBatchModifyImageSensitiveFileWhitelistResponse() (response *BatchModifyImageSensitiveFileWhitelistResponse) {
+    response = &BatchModifyImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BatchModifyImageSensitiveFileWhitelist
+// 批量修改容器镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyImageSensitiveFileWhitelist(request *BatchModifyImageSensitiveFileWhitelistRequest) (response *BatchModifyImageSensitiveFileWhitelistResponse, err error) {
+    return c.BatchModifyImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// BatchModifyImageSensitiveFileWhitelist
+// 批量修改容器镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyImageSensitiveFileWhitelistWithContext(ctx context.Context, request *BatchModifyImageSensitiveFileWhitelistRequest) (response *BatchModifyImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewBatchModifyImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "BatchModifyImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BatchModifyImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBatchModifyImageSensitiveFileWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -779,6 +939,406 @@ func (c *Client) BatchModifyImageVulWhitelistWithContext(ctx context.Context, re
     request.SetContext(ctx)
     
     response = NewBatchModifyImageVulWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewBatchModifyLocalImageBuildRiskWhitelistRequest() (request *BatchModifyLocalImageBuildRiskWhitelistRequest) {
+    request = &BatchModifyLocalImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "BatchModifyLocalImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewBatchModifyLocalImageBuildRiskWhitelistResponse() (response *BatchModifyLocalImageBuildRiskWhitelistResponse) {
+    response = &BatchModifyLocalImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BatchModifyLocalImageBuildRiskWhitelist
+// 批量修改本地镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyLocalImageBuildRiskWhitelist(request *BatchModifyLocalImageBuildRiskWhitelistRequest) (response *BatchModifyLocalImageBuildRiskWhitelistResponse, err error) {
+    return c.BatchModifyLocalImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// BatchModifyLocalImageBuildRiskWhitelist
+// 批量修改本地镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyLocalImageBuildRiskWhitelistWithContext(ctx context.Context, request *BatchModifyLocalImageBuildRiskWhitelistRequest) (response *BatchModifyLocalImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewBatchModifyLocalImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "BatchModifyLocalImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BatchModifyLocalImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBatchModifyLocalImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewBatchModifyLocalImageSensitiveFileWhitelistRequest() (request *BatchModifyLocalImageSensitiveFileWhitelistRequest) {
+    request = &BatchModifyLocalImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "BatchModifyLocalImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewBatchModifyLocalImageSensitiveFileWhitelistResponse() (response *BatchModifyLocalImageSensitiveFileWhitelistResponse) {
+    response = &BatchModifyLocalImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BatchModifyLocalImageSensitiveFileWhitelist
+// 批量修改本地镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyLocalImageSensitiveFileWhitelist(request *BatchModifyLocalImageSensitiveFileWhitelistRequest) (response *BatchModifyLocalImageSensitiveFileWhitelistResponse, err error) {
+    return c.BatchModifyLocalImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// BatchModifyLocalImageSensitiveFileWhitelist
+// 批量修改本地镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyLocalImageSensitiveFileWhitelistWithContext(ctx context.Context, request *BatchModifyLocalImageSensitiveFileWhitelistRequest) (response *BatchModifyLocalImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewBatchModifyLocalImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "BatchModifyLocalImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BatchModifyLocalImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBatchModifyLocalImageSensitiveFileWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewBatchModifyLocalImageTimedScanTaskConfigRequest() (request *BatchModifyLocalImageTimedScanTaskConfigRequest) {
+    request = &BatchModifyLocalImageTimedScanTaskConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "BatchModifyLocalImageTimedScanTaskConfig")
+    
+    
+    return
+}
+
+func NewBatchModifyLocalImageTimedScanTaskConfigResponse() (response *BatchModifyLocalImageTimedScanTaskConfigResponse) {
+    response = &BatchModifyLocalImageTimedScanTaskConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BatchModifyLocalImageTimedScanTaskConfig
+// 批量修改本地镜像定时扫描任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyLocalImageTimedScanTaskConfig(request *BatchModifyLocalImageTimedScanTaskConfigRequest) (response *BatchModifyLocalImageTimedScanTaskConfigResponse, err error) {
+    return c.BatchModifyLocalImageTimedScanTaskConfigWithContext(context.Background(), request)
+}
+
+// BatchModifyLocalImageTimedScanTaskConfig
+// 批量修改本地镜像定时扫描任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyLocalImageTimedScanTaskConfigWithContext(ctx context.Context, request *BatchModifyLocalImageTimedScanTaskConfigRequest) (response *BatchModifyLocalImageTimedScanTaskConfigResponse, err error) {
+    if request == nil {
+        request = NewBatchModifyLocalImageTimedScanTaskConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "BatchModifyLocalImageTimedScanTaskConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BatchModifyLocalImageTimedScanTaskConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBatchModifyLocalImageTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewBatchModifyLocalImageVirusWhitelistRequest() (request *BatchModifyLocalImageVirusWhitelistRequest) {
+    request = &BatchModifyLocalImageVirusWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "BatchModifyLocalImageVirusWhitelist")
+    
+    
+    return
+}
+
+func NewBatchModifyLocalImageVirusWhitelistResponse() (response *BatchModifyLocalImageVirusWhitelistResponse) {
+    response = &BatchModifyLocalImageVirusWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BatchModifyLocalImageVirusWhitelist
+// 批量修改本地镜像木马白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyLocalImageVirusWhitelist(request *BatchModifyLocalImageVirusWhitelistRequest) (response *BatchModifyLocalImageVirusWhitelistResponse, err error) {
+    return c.BatchModifyLocalImageVirusWhitelistWithContext(context.Background(), request)
+}
+
+// BatchModifyLocalImageVirusWhitelist
+// 批量修改本地镜像木马白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyLocalImageVirusWhitelistWithContext(ctx context.Context, request *BatchModifyLocalImageVirusWhitelistRequest) (response *BatchModifyLocalImageVirusWhitelistResponse, err error) {
+    if request == nil {
+        request = NewBatchModifyLocalImageVirusWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "BatchModifyLocalImageVirusWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BatchModifyLocalImageVirusWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBatchModifyLocalImageVirusWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewBatchModifyLocalImageVulWhitelistRequest() (request *BatchModifyLocalImageVulWhitelistRequest) {
+    request = &BatchModifyLocalImageVulWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "BatchModifyLocalImageVulWhitelist")
+    
+    
+    return
+}
+
+func NewBatchModifyLocalImageVulWhitelistResponse() (response *BatchModifyLocalImageVulWhitelistResponse) {
+    response = &BatchModifyLocalImageVulWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BatchModifyLocalImageVulWhitelist
+// 批量修改本地镜像漏洞白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyLocalImageVulWhitelist(request *BatchModifyLocalImageVulWhitelistRequest) (response *BatchModifyLocalImageVulWhitelistResponse, err error) {
+    return c.BatchModifyLocalImageVulWhitelistWithContext(context.Background(), request)
+}
+
+// BatchModifyLocalImageVulWhitelist
+// 批量修改本地镜像漏洞白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyLocalImageVulWhitelistWithContext(ctx context.Context, request *BatchModifyLocalImageVulWhitelistRequest) (response *BatchModifyLocalImageVulWhitelistResponse, err error) {
+    if request == nil {
+        request = NewBatchModifyLocalImageVulWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "BatchModifyLocalImageVulWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BatchModifyLocalImageVulWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBatchModifyLocalImageVulWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -5607,6 +6167,326 @@ func (c *Client) CreateImageAssociatedHostListExportJobWithContext(ctx context.C
     return
 }
 
+func NewCreateImageAssociatedSuperNodeListExportJobRequest() (request *CreateImageAssociatedSuperNodeListExportJobRequest) {
+    request = &CreateImageAssociatedSuperNodeListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateImageAssociatedSuperNodeListExportJob")
+    
+    
+    return
+}
+
+func NewCreateImageAssociatedSuperNodeListExportJobResponse() (response *CreateImageAssociatedSuperNodeListExportJobResponse) {
+    response = &CreateImageAssociatedSuperNodeListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateImageAssociatedSuperNodeListExportJob
+// 创建镜像关联超级节点导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageAssociatedSuperNodeListExportJob(request *CreateImageAssociatedSuperNodeListExportJobRequest) (response *CreateImageAssociatedSuperNodeListExportJobResponse, err error) {
+    return c.CreateImageAssociatedSuperNodeListExportJobWithContext(context.Background(), request)
+}
+
+// CreateImageAssociatedSuperNodeListExportJob
+// 创建镜像关联超级节点导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageAssociatedSuperNodeListExportJobWithContext(ctx context.Context, request *CreateImageAssociatedSuperNodeListExportJobRequest) (response *CreateImageAssociatedSuperNodeListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateImageAssociatedSuperNodeListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateImageAssociatedSuperNodeListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateImageAssociatedSuperNodeListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateImageAssociatedSuperNodeListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateImageBuildRiskListExportJobRequest() (request *CreateImageBuildRiskListExportJobRequest) {
+    request = &CreateImageBuildRiskListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateImageBuildRiskListExportJob")
+    
+    
+    return
+}
+
+func NewCreateImageBuildRiskListExportJobResponse() (response *CreateImageBuildRiskListExportJobResponse) {
+    response = &CreateImageBuildRiskListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateImageBuildRiskListExportJob
+// 创建镜像构建指令风险导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageBuildRiskListExportJob(request *CreateImageBuildRiskListExportJobRequest) (response *CreateImageBuildRiskListExportJobResponse, err error) {
+    return c.CreateImageBuildRiskListExportJobWithContext(context.Background(), request)
+}
+
+// CreateImageBuildRiskListExportJob
+// 创建镜像构建指令风险导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageBuildRiskListExportJobWithContext(ctx context.Context, request *CreateImageBuildRiskListExportJobRequest) (response *CreateImageBuildRiskListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateImageBuildRiskListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateImageBuildRiskListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateImageBuildRiskListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateImageBuildRiskListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateImageBuildRiskWhitelistRequest() (request *CreateImageBuildRiskWhitelistRequest) {
+    request = &CreateImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewCreateImageBuildRiskWhitelistResponse() (response *CreateImageBuildRiskWhitelistResponse) {
+    response = &CreateImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateImageBuildRiskWhitelist
+// 创建容器镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageBuildRiskWhitelist(request *CreateImageBuildRiskWhitelistRequest) (response *CreateImageBuildRiskWhitelistResponse, err error) {
+    return c.CreateImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// CreateImageBuildRiskWhitelist
+// 创建容器镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageBuildRiskWhitelistWithContext(ctx context.Context, request *CreateImageBuildRiskWhitelistRequest) (response *CreateImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewCreateImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateImageCICDAccessTokenRequest() (request *CreateImageCICDAccessTokenRequest) {
+    request = &CreateImageCICDAccessTokenRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateImageCICDAccessToken")
+    
+    
+    return
+}
+
+func NewCreateImageCICDAccessTokenResponse() (response *CreateImageCICDAccessTokenResponse) {
+    response = &CreateImageCICDAccessTokenResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateImageCICDAccessToken
+// 创建镜像扫描CICD访问Token
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageCICDAccessToken(request *CreateImageCICDAccessTokenRequest) (response *CreateImageCICDAccessTokenResponse, err error) {
+    return c.CreateImageCICDAccessTokenWithContext(context.Background(), request)
+}
+
+// CreateImageCICDAccessToken
+// 创建镜像扫描CICD访问Token
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageCICDAccessTokenWithContext(ctx context.Context, request *CreateImageCICDAccessTokenRequest) (response *CreateImageCICDAccessTokenResponse, err error) {
+    if request == nil {
+        request = NewCreateImageCICDAccessTokenRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateImageCICDAccessToken")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateImageCICDAccessToken require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateImageCICDAccessTokenResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateImageComponentListExportJobRequest() (request *CreateImageComponentListExportJobRequest) {
     request = &CreateImageComponentListExportJobRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -6083,6 +6963,166 @@ func (c *Client) CreateImageRegistryTimedScanTaskConfigWithContext(ctx context.C
     request.SetContext(ctx)
     
     response = NewCreateImageRegistryTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateImageSensitiveFileListExportJobRequest() (request *CreateImageSensitiveFileListExportJobRequest) {
+    request = &CreateImageSensitiveFileListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateImageSensitiveFileListExportJob")
+    
+    
+    return
+}
+
+func NewCreateImageSensitiveFileListExportJobResponse() (response *CreateImageSensitiveFileListExportJobResponse) {
+    response = &CreateImageSensitiveFileListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateImageSensitiveFileListExportJob
+// 创建镜像敏感文件列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageSensitiveFileListExportJob(request *CreateImageSensitiveFileListExportJobRequest) (response *CreateImageSensitiveFileListExportJobResponse, err error) {
+    return c.CreateImageSensitiveFileListExportJobWithContext(context.Background(), request)
+}
+
+// CreateImageSensitiveFileListExportJob
+// 创建镜像敏感文件列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageSensitiveFileListExportJobWithContext(ctx context.Context, request *CreateImageSensitiveFileListExportJobRequest) (response *CreateImageSensitiveFileListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateImageSensitiveFileListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateImageSensitiveFileListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateImageSensitiveFileListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateImageSensitiveFileListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateImageSensitiveFileWhitelistRequest() (request *CreateImageSensitiveFileWhitelistRequest) {
+    request = &CreateImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewCreateImageSensitiveFileWhitelistResponse() (response *CreateImageSensitiveFileWhitelistResponse) {
+    response = &CreateImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateImageSensitiveFileWhitelist
+// 创建容器镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageSensitiveFileWhitelist(request *CreateImageSensitiveFileWhitelistRequest) (response *CreateImageSensitiveFileWhitelistResponse, err error) {
+    return c.CreateImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// CreateImageSensitiveFileWhitelist
+// 创建容器镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageSensitiveFileWhitelistWithContext(ctx context.Context, request *CreateImageSensitiveFileWhitelistRequest) (response *CreateImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewCreateImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateImageSensitiveFileWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -6643,6 +7683,1606 @@ func (c *Client) CreateImageVulWhitelistWithContext(ctx context.Context, request
     request.SetContext(ctx)
     
     response = NewCreateImageVulWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageAssetComponentListExportJobRequest() (request *CreateLocalImageAssetComponentListExportJobRequest) {
+    request = &CreateLocalImageAssetComponentListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageAssetComponentListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageAssetComponentListExportJobResponse() (response *CreateLocalImageAssetComponentListExportJobResponse) {
+    response = &CreateLocalImageAssetComponentListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageAssetComponentListExportJob
+// 创建本地镜像资产中组件列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssetComponentListExportJob(request *CreateLocalImageAssetComponentListExportJobRequest) (response *CreateLocalImageAssetComponentListExportJobResponse, err error) {
+    return c.CreateLocalImageAssetComponentListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageAssetComponentListExportJob
+// 创建本地镜像资产中组件列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssetComponentListExportJobWithContext(ctx context.Context, request *CreateLocalImageAssetComponentListExportJobRequest) (response *CreateLocalImageAssetComponentListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageAssetComponentListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageAssetComponentListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageAssetComponentListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageAssetComponentListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageAssetComponentRelatedImageListExportJobRequest() (request *CreateLocalImageAssetComponentRelatedImageListExportJobRequest) {
+    request = &CreateLocalImageAssetComponentRelatedImageListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageAssetComponentRelatedImageListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageAssetComponentRelatedImageListExportJobResponse() (response *CreateLocalImageAssetComponentRelatedImageListExportJobResponse) {
+    response = &CreateLocalImageAssetComponentRelatedImageListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageAssetComponentRelatedImageListExportJob
+// 创建本地镜像组件关联镜像列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssetComponentRelatedImageListExportJob(request *CreateLocalImageAssetComponentRelatedImageListExportJobRequest) (response *CreateLocalImageAssetComponentRelatedImageListExportJobResponse, err error) {
+    return c.CreateLocalImageAssetComponentRelatedImageListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageAssetComponentRelatedImageListExportJob
+// 创建本地镜像组件关联镜像列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssetComponentRelatedImageListExportJobWithContext(ctx context.Context, request *CreateLocalImageAssetComponentRelatedImageListExportJobRequest) (response *CreateLocalImageAssetComponentRelatedImageListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageAssetComponentRelatedImageListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageAssetComponentRelatedImageListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageAssetComponentRelatedImageListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageAssetComponentRelatedImageListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageAssetListExportJobRequest() (request *CreateLocalImageAssetListExportJobRequest) {
+    request = &CreateLocalImageAssetListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageAssetListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageAssetListExportJobResponse() (response *CreateLocalImageAssetListExportJobResponse) {
+    response = &CreateLocalImageAssetListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageAssetListExportJob
+// 创建本地镜像资产列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssetListExportJob(request *CreateLocalImageAssetListExportJobRequest) (response *CreateLocalImageAssetListExportJobResponse, err error) {
+    return c.CreateLocalImageAssetListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageAssetListExportJob
+// 创建本地镜像资产列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssetListExportJobWithContext(ctx context.Context, request *CreateLocalImageAssetListExportJobRequest) (response *CreateLocalImageAssetListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageAssetListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageAssetListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageAssetListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageAssetListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageAssociatedClusterListExportJobRequest() (request *CreateLocalImageAssociatedClusterListExportJobRequest) {
+    request = &CreateLocalImageAssociatedClusterListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageAssociatedClusterListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageAssociatedClusterListExportJobResponse() (response *CreateLocalImageAssociatedClusterListExportJobResponse) {
+    response = &CreateLocalImageAssociatedClusterListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageAssociatedClusterListExportJob
+// 创建本地镜像关联集群信息导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssociatedClusterListExportJob(request *CreateLocalImageAssociatedClusterListExportJobRequest) (response *CreateLocalImageAssociatedClusterListExportJobResponse, err error) {
+    return c.CreateLocalImageAssociatedClusterListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageAssociatedClusterListExportJob
+// 创建本地镜像关联集群信息导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssociatedClusterListExportJobWithContext(ctx context.Context, request *CreateLocalImageAssociatedClusterListExportJobRequest) (response *CreateLocalImageAssociatedClusterListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageAssociatedClusterListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageAssociatedClusterListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageAssociatedClusterListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageAssociatedClusterListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageAssociatedContainerListExportJobRequest() (request *CreateLocalImageAssociatedContainerListExportJobRequest) {
+    request = &CreateLocalImageAssociatedContainerListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageAssociatedContainerListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageAssociatedContainerListExportJobResponse() (response *CreateLocalImageAssociatedContainerListExportJobResponse) {
+    response = &CreateLocalImageAssociatedContainerListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageAssociatedContainerListExportJob
+// 创建本地镜像关联容器资产导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssociatedContainerListExportJob(request *CreateLocalImageAssociatedContainerListExportJobRequest) (response *CreateLocalImageAssociatedContainerListExportJobResponse, err error) {
+    return c.CreateLocalImageAssociatedContainerListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageAssociatedContainerListExportJob
+// 创建本地镜像关联容器资产导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssociatedContainerListExportJobWithContext(ctx context.Context, request *CreateLocalImageAssociatedContainerListExportJobRequest) (response *CreateLocalImageAssociatedContainerListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageAssociatedContainerListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageAssociatedContainerListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageAssociatedContainerListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageAssociatedContainerListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageAssociatedHostListExportJobRequest() (request *CreateLocalImageAssociatedHostListExportJobRequest) {
+    request = &CreateLocalImageAssociatedHostListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageAssociatedHostListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageAssociatedHostListExportJobResponse() (response *CreateLocalImageAssociatedHostListExportJobResponse) {
+    response = &CreateLocalImageAssociatedHostListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageAssociatedHostListExportJob
+// 创建本地镜像关联主机资产列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssociatedHostListExportJob(request *CreateLocalImageAssociatedHostListExportJobRequest) (response *CreateLocalImageAssociatedHostListExportJobResponse, err error) {
+    return c.CreateLocalImageAssociatedHostListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageAssociatedHostListExportJob
+// 创建本地镜像关联主机资产列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssociatedHostListExportJobWithContext(ctx context.Context, request *CreateLocalImageAssociatedHostListExportJobRequest) (response *CreateLocalImageAssociatedHostListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageAssociatedHostListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageAssociatedHostListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageAssociatedHostListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageAssociatedHostListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageAssociatedSuperNodeListExportJobRequest() (request *CreateLocalImageAssociatedSuperNodeListExportJobRequest) {
+    request = &CreateLocalImageAssociatedSuperNodeListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageAssociatedSuperNodeListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageAssociatedSuperNodeListExportJobResponse() (response *CreateLocalImageAssociatedSuperNodeListExportJobResponse) {
+    response = &CreateLocalImageAssociatedSuperNodeListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageAssociatedSuperNodeListExportJob
+// 创建本地镜像关联超级节点导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssociatedSuperNodeListExportJob(request *CreateLocalImageAssociatedSuperNodeListExportJobRequest) (response *CreateLocalImageAssociatedSuperNodeListExportJobResponse, err error) {
+    return c.CreateLocalImageAssociatedSuperNodeListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageAssociatedSuperNodeListExportJob
+// 创建本地镜像关联超级节点导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageAssociatedSuperNodeListExportJobWithContext(ctx context.Context, request *CreateLocalImageAssociatedSuperNodeListExportJobRequest) (response *CreateLocalImageAssociatedSuperNodeListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageAssociatedSuperNodeListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageAssociatedSuperNodeListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageAssociatedSuperNodeListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageAssociatedSuperNodeListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageBuildRiskListExportJobRequest() (request *CreateLocalImageBuildRiskListExportJobRequest) {
+    request = &CreateLocalImageBuildRiskListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageBuildRiskListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageBuildRiskListExportJobResponse() (response *CreateLocalImageBuildRiskListExportJobResponse) {
+    response = &CreateLocalImageBuildRiskListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageBuildRiskListExportJob
+// 创建本地镜像构建指令风险列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageBuildRiskListExportJob(request *CreateLocalImageBuildRiskListExportJobRequest) (response *CreateLocalImageBuildRiskListExportJobResponse, err error) {
+    return c.CreateLocalImageBuildRiskListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageBuildRiskListExportJob
+// 创建本地镜像构建指令风险列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageBuildRiskListExportJobWithContext(ctx context.Context, request *CreateLocalImageBuildRiskListExportJobRequest) (response *CreateLocalImageBuildRiskListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageBuildRiskListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageBuildRiskListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageBuildRiskListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageBuildRiskListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageBuildRiskWhitelistRequest() (request *CreateLocalImageBuildRiskWhitelistRequest) {
+    request = &CreateLocalImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewCreateLocalImageBuildRiskWhitelistResponse() (response *CreateLocalImageBuildRiskWhitelistResponse) {
+    response = &CreateLocalImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageBuildRiskWhitelist
+// 创建本地镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageBuildRiskWhitelist(request *CreateLocalImageBuildRiskWhitelistRequest) (response *CreateLocalImageBuildRiskWhitelistResponse, err error) {
+    return c.CreateLocalImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// CreateLocalImageBuildRiskWhitelist
+// 创建本地镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageBuildRiskWhitelistWithContext(ctx context.Context, request *CreateLocalImageBuildRiskWhitelistRequest) (response *CreateLocalImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageComponentListExportJobRequest() (request *CreateLocalImageComponentListExportJobRequest) {
+    request = &CreateLocalImageComponentListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageComponentListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageComponentListExportJobResponse() (response *CreateLocalImageComponentListExportJobResponse) {
+    response = &CreateLocalImageComponentListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageComponentListExportJob
+// 创建本地镜像组件列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageComponentListExportJob(request *CreateLocalImageComponentListExportJobRequest) (response *CreateLocalImageComponentListExportJobResponse, err error) {
+    return c.CreateLocalImageComponentListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageComponentListExportJob
+// 创建本地镜像组件列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageComponentListExportJobWithContext(ctx context.Context, request *CreateLocalImageComponentListExportJobRequest) (response *CreateLocalImageComponentListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageComponentListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageComponentListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageComponentListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageComponentListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageScanTaskRequest() (request *CreateLocalImageScanTaskRequest) {
+    request = &CreateLocalImageScanTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageScanTask")
+    
+    
+    return
+}
+
+func NewCreateLocalImageScanTaskResponse() (response *CreateLocalImageScanTaskResponse) {
+    response = &CreateLocalImageScanTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageScanTask
+// 创建本地镜像扫描任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageScanTask(request *CreateLocalImageScanTaskRequest) (response *CreateLocalImageScanTaskResponse, err error) {
+    return c.CreateLocalImageScanTaskWithContext(context.Background(), request)
+}
+
+// CreateLocalImageScanTask
+// 创建本地镜像扫描任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageScanTaskWithContext(ctx context.Context, request *CreateLocalImageScanTaskRequest) (response *CreateLocalImageScanTaskResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageScanTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageScanTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageScanTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageScanTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageSensitiveFileListExportJobRequest() (request *CreateLocalImageSensitiveFileListExportJobRequest) {
+    request = &CreateLocalImageSensitiveFileListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageSensitiveFileListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageSensitiveFileListExportJobResponse() (response *CreateLocalImageSensitiveFileListExportJobResponse) {
+    response = &CreateLocalImageSensitiveFileListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageSensitiveFileListExportJob
+// 创建本地镜像敏感文件列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageSensitiveFileListExportJob(request *CreateLocalImageSensitiveFileListExportJobRequest) (response *CreateLocalImageSensitiveFileListExportJobResponse, err error) {
+    return c.CreateLocalImageSensitiveFileListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageSensitiveFileListExportJob
+// 创建本地镜像敏感文件列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageSensitiveFileListExportJobWithContext(ctx context.Context, request *CreateLocalImageSensitiveFileListExportJobRequest) (response *CreateLocalImageSensitiveFileListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageSensitiveFileListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageSensitiveFileListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageSensitiveFileListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageSensitiveFileListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageSensitiveFileWhitelistRequest() (request *CreateLocalImageSensitiveFileWhitelistRequest) {
+    request = &CreateLocalImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewCreateLocalImageSensitiveFileWhitelistResponse() (response *CreateLocalImageSensitiveFileWhitelistResponse) {
+    response = &CreateLocalImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageSensitiveFileWhitelist
+// 创建本地镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageSensitiveFileWhitelist(request *CreateLocalImageSensitiveFileWhitelistRequest) (response *CreateLocalImageSensitiveFileWhitelistResponse, err error) {
+    return c.CreateLocalImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// CreateLocalImageSensitiveFileWhitelist
+// 创建本地镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageSensitiveFileWhitelistWithContext(ctx context.Context, request *CreateLocalImageSensitiveFileWhitelistRequest) (response *CreateLocalImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageSensitiveFileWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageSyncTaskRequest() (request *CreateLocalImageSyncTaskRequest) {
+    request = &CreateLocalImageSyncTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageSyncTask")
+    
+    
+    return
+}
+
+func NewCreateLocalImageSyncTaskResponse() (response *CreateLocalImageSyncTaskResponse) {
+    response = &CreateLocalImageSyncTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageSyncTask
+// 创建本地镜像同步任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageSyncTask(request *CreateLocalImageSyncTaskRequest) (response *CreateLocalImageSyncTaskResponse, err error) {
+    return c.CreateLocalImageSyncTaskWithContext(context.Background(), request)
+}
+
+// CreateLocalImageSyncTask
+// 创建本地镜像同步任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageSyncTaskWithContext(ctx context.Context, request *CreateLocalImageSyncTaskRequest) (response *CreateLocalImageSyncTaskResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageSyncTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageSyncTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageSyncTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageSyncTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageTimedScanTaskConfigRequest() (request *CreateLocalImageTimedScanTaskConfigRequest) {
+    request = &CreateLocalImageTimedScanTaskConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageTimedScanTaskConfig")
+    
+    
+    return
+}
+
+func NewCreateLocalImageTimedScanTaskConfigResponse() (response *CreateLocalImageTimedScanTaskConfigResponse) {
+    response = &CreateLocalImageTimedScanTaskConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageTimedScanTaskConfig
+// 创建本地镜像扫描任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageTimedScanTaskConfig(request *CreateLocalImageTimedScanTaskConfigRequest) (response *CreateLocalImageTimedScanTaskConfigResponse, err error) {
+    return c.CreateLocalImageTimedScanTaskConfigWithContext(context.Background(), request)
+}
+
+// CreateLocalImageTimedScanTaskConfig
+// 创建本地镜像扫描任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageTimedScanTaskConfigWithContext(ctx context.Context, request *CreateLocalImageTimedScanTaskConfigRequest) (response *CreateLocalImageTimedScanTaskConfigResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageTimedScanTaskConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageTimedScanTaskConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageTimedScanTaskConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageVirusListExportJobRequest() (request *CreateLocalImageVirusListExportJobRequest) {
+    request = &CreateLocalImageVirusListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageVirusListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageVirusListExportJobResponse() (response *CreateLocalImageVirusListExportJobResponse) {
+    response = &CreateLocalImageVirusListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageVirusListExportJob
+// 创建本地镜像木马病毒列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageVirusListExportJob(request *CreateLocalImageVirusListExportJobRequest) (response *CreateLocalImageVirusListExportJobResponse, err error) {
+    return c.CreateLocalImageVirusListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageVirusListExportJob
+// 创建本地镜像木马病毒列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageVirusListExportJobWithContext(ctx context.Context, request *CreateLocalImageVirusListExportJobRequest) (response *CreateLocalImageVirusListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageVirusListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageVirusListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageVirusListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageVirusListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageVirusWhitelistRequest() (request *CreateLocalImageVirusWhitelistRequest) {
+    request = &CreateLocalImageVirusWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageVirusWhitelist")
+    
+    
+    return
+}
+
+func NewCreateLocalImageVirusWhitelistResponse() (response *CreateLocalImageVirusWhitelistResponse) {
+    response = &CreateLocalImageVirusWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageVirusWhitelist
+// 创建本地镜像木马白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageVirusWhitelist(request *CreateLocalImageVirusWhitelistRequest) (response *CreateLocalImageVirusWhitelistResponse, err error) {
+    return c.CreateLocalImageVirusWhitelistWithContext(context.Background(), request)
+}
+
+// CreateLocalImageVirusWhitelist
+// 创建本地镜像木马白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageVirusWhitelistWithContext(ctx context.Context, request *CreateLocalImageVirusWhitelistRequest) (response *CreateLocalImageVirusWhitelistResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageVirusWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageVirusWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageVirusWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageVirusWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageVulListExportJobRequest() (request *CreateLocalImageVulListExportJobRequest) {
+    request = &CreateLocalImageVulListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageVulListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageVulListExportJobResponse() (response *CreateLocalImageVulListExportJobResponse) {
+    response = &CreateLocalImageVulListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageVulListExportJob
+// 创建本地镜像漏洞列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageVulListExportJob(request *CreateLocalImageVulListExportJobRequest) (response *CreateLocalImageVulListExportJobResponse, err error) {
+    return c.CreateLocalImageVulListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageVulListExportJob
+// 创建本地镜像漏洞列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageVulListExportJobWithContext(ctx context.Context, request *CreateLocalImageVulListExportJobRequest) (response *CreateLocalImageVulListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageVulListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageVulListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageVulListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageVulListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageVulSummaryListExportJobRequest() (request *CreateLocalImageVulSummaryListExportJobRequest) {
+    request = &CreateLocalImageVulSummaryListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageVulSummaryListExportJob")
+    
+    
+    return
+}
+
+func NewCreateLocalImageVulSummaryListExportJobResponse() (response *CreateLocalImageVulSummaryListExportJobResponse) {
+    response = &CreateLocalImageVulSummaryListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageVulSummaryListExportJob
+// 创建本地镜像漏洞概览列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageVulSummaryListExportJob(request *CreateLocalImageVulSummaryListExportJobRequest) (response *CreateLocalImageVulSummaryListExportJobResponse, err error) {
+    return c.CreateLocalImageVulSummaryListExportJobWithContext(context.Background(), request)
+}
+
+// CreateLocalImageVulSummaryListExportJob
+// 创建本地镜像漏洞概览列表导出任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageVulSummaryListExportJobWithContext(ctx context.Context, request *CreateLocalImageVulSummaryListExportJobRequest) (response *CreateLocalImageVulSummaryListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageVulSummaryListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageVulSummaryListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageVulSummaryListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageVulSummaryListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateLocalImageVulWhitelistRequest() (request *CreateLocalImageVulWhitelistRequest) {
+    request = &CreateLocalImageVulWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateLocalImageVulWhitelist")
+    
+    
+    return
+}
+
+func NewCreateLocalImageVulWhitelistResponse() (response *CreateLocalImageVulWhitelistResponse) {
+    response = &CreateLocalImageVulWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocalImageVulWhitelist
+// 创建本地镜像漏洞白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageVulWhitelist(request *CreateLocalImageVulWhitelistRequest) (response *CreateLocalImageVulWhitelistResponse, err error) {
+    return c.CreateLocalImageVulWhitelistWithContext(context.Background(), request)
+}
+
+// CreateLocalImageVulWhitelist
+// 创建本地镜像漏洞白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateLocalImageVulWhitelistWithContext(ctx context.Context, request *CreateLocalImageVulWhitelistRequest) (response *CreateLocalImageVulWhitelistResponse, err error) {
+    if request == nil {
+        request = NewCreateLocalImageVulWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateLocalImageVulWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocalImageVulWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocalImageVulWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -10179,6 +12819,166 @@ func (c *Client) DeleteIaCFileWithContext(ctx context.Context, request *DeleteIa
     return
 }
 
+func NewDeleteImageBuildRiskWhitelistRequest() (request *DeleteImageBuildRiskWhitelistRequest) {
+    request = &DeleteImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DeleteImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewDeleteImageBuildRiskWhitelistResponse() (response *DeleteImageBuildRiskWhitelistResponse) {
+    response = &DeleteImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteImageBuildRiskWhitelist
+// 删除容器镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteImageBuildRiskWhitelist(request *DeleteImageBuildRiskWhitelistRequest) (response *DeleteImageBuildRiskWhitelistResponse, err error) {
+    return c.DeleteImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// DeleteImageBuildRiskWhitelist
+// 删除容器镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteImageBuildRiskWhitelistWithContext(ctx context.Context, request *DeleteImageBuildRiskWhitelistRequest) (response *DeleteImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDeleteImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DeleteImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteImageCICDAccessTokenRequest() (request *DeleteImageCICDAccessTokenRequest) {
+    request = &DeleteImageCICDAccessTokenRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DeleteImageCICDAccessToken")
+    
+    
+    return
+}
+
+func NewDeleteImageCICDAccessTokenResponse() (response *DeleteImageCICDAccessTokenResponse) {
+    response = &DeleteImageCICDAccessTokenResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteImageCICDAccessToken
+// 删除镜像扫描CICD访问token
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteImageCICDAccessToken(request *DeleteImageCICDAccessTokenRequest) (response *DeleteImageCICDAccessTokenResponse, err error) {
+    return c.DeleteImageCICDAccessTokenWithContext(context.Background(), request)
+}
+
+// DeleteImageCICDAccessToken
+// 删除镜像扫描CICD访问token
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteImageCICDAccessTokenWithContext(ctx context.Context, request *DeleteImageCICDAccessTokenRequest) (response *DeleteImageCICDAccessTokenResponse, err error) {
+    if request == nil {
+        request = NewDeleteImageCICDAccessTokenRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DeleteImageCICDAccessToken")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteImageCICDAccessToken require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteImageCICDAccessTokenResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteImageRegistryRequest() (request *DeleteImageRegistryRequest) {
     request = &DeleteImageRegistryRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -10419,6 +13219,86 @@ func (c *Client) DeleteImageRegistryTimedScanTaskConfigWithContext(ctx context.C
     return
 }
 
+func NewDeleteImageSensitiveFileWhitelistRequest() (request *DeleteImageSensitiveFileWhitelistRequest) {
+    request = &DeleteImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DeleteImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewDeleteImageSensitiveFileWhitelistResponse() (response *DeleteImageSensitiveFileWhitelistResponse) {
+    response = &DeleteImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteImageSensitiveFileWhitelist
+// 删除容器镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteImageSensitiveFileWhitelist(request *DeleteImageSensitiveFileWhitelistRequest) (response *DeleteImageSensitiveFileWhitelistResponse, err error) {
+    return c.DeleteImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// DeleteImageSensitiveFileWhitelist
+// 删除容器镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteImageSensitiveFileWhitelistWithContext(ctx context.Context, request *DeleteImageSensitiveFileWhitelistRequest) (response *DeleteImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDeleteImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DeleteImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteImageSensitiveFileWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteImageSensitiveWhitelistRequest() (request *DeleteImageSensitiveWhitelistRequest) {
     request = &DeleteImageSensitiveWhitelistRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -10655,6 +13535,486 @@ func (c *Client) DeleteImageVulWhitelistWithContext(ctx context.Context, request
     request.SetContext(ctx)
     
     response = NewDeleteImageVulWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteLocalImageBuildRiskWhitelistRequest() (request *DeleteLocalImageBuildRiskWhitelistRequest) {
+    request = &DeleteLocalImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DeleteLocalImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewDeleteLocalImageBuildRiskWhitelistResponse() (response *DeleteLocalImageBuildRiskWhitelistResponse) {
+    response = &DeleteLocalImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteLocalImageBuildRiskWhitelist
+// 删除本地镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageBuildRiskWhitelist(request *DeleteLocalImageBuildRiskWhitelistRequest) (response *DeleteLocalImageBuildRiskWhitelistResponse, err error) {
+    return c.DeleteLocalImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// DeleteLocalImageBuildRiskWhitelist
+// 删除本地镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageBuildRiskWhitelistWithContext(ctx context.Context, request *DeleteLocalImageBuildRiskWhitelistRequest) (response *DeleteLocalImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDeleteLocalImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DeleteLocalImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteLocalImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteLocalImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteLocalImageScanTaskRequest() (request *DeleteLocalImageScanTaskRequest) {
+    request = &DeleteLocalImageScanTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DeleteLocalImageScanTask")
+    
+    
+    return
+}
+
+func NewDeleteLocalImageScanTaskResponse() (response *DeleteLocalImageScanTaskResponse) {
+    response = &DeleteLocalImageScanTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteLocalImageScanTask
+// 删除本地镜像扫描任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageScanTask(request *DeleteLocalImageScanTaskRequest) (response *DeleteLocalImageScanTaskResponse, err error) {
+    return c.DeleteLocalImageScanTaskWithContext(context.Background(), request)
+}
+
+// DeleteLocalImageScanTask
+// 删除本地镜像扫描任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageScanTaskWithContext(ctx context.Context, request *DeleteLocalImageScanTaskRequest) (response *DeleteLocalImageScanTaskResponse, err error) {
+    if request == nil {
+        request = NewDeleteLocalImageScanTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DeleteLocalImageScanTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteLocalImageScanTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteLocalImageScanTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteLocalImageSensitiveFileWhitelistRequest() (request *DeleteLocalImageSensitiveFileWhitelistRequest) {
+    request = &DeleteLocalImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DeleteLocalImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewDeleteLocalImageSensitiveFileWhitelistResponse() (response *DeleteLocalImageSensitiveFileWhitelistResponse) {
+    response = &DeleteLocalImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteLocalImageSensitiveFileWhitelist
+// 删除本地镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageSensitiveFileWhitelist(request *DeleteLocalImageSensitiveFileWhitelistRequest) (response *DeleteLocalImageSensitiveFileWhitelistResponse, err error) {
+    return c.DeleteLocalImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// DeleteLocalImageSensitiveFileWhitelist
+// 删除本地镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageSensitiveFileWhitelistWithContext(ctx context.Context, request *DeleteLocalImageSensitiveFileWhitelistRequest) (response *DeleteLocalImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDeleteLocalImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DeleteLocalImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteLocalImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteLocalImageSensitiveFileWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteLocalImageTimedScanTaskConfigRequest() (request *DeleteLocalImageTimedScanTaskConfigRequest) {
+    request = &DeleteLocalImageTimedScanTaskConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DeleteLocalImageTimedScanTaskConfig")
+    
+    
+    return
+}
+
+func NewDeleteLocalImageTimedScanTaskConfigResponse() (response *DeleteLocalImageTimedScanTaskConfigResponse) {
+    response = &DeleteLocalImageTimedScanTaskConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteLocalImageTimedScanTaskConfig
+// 删除本地镜像定时扫描任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageTimedScanTaskConfig(request *DeleteLocalImageTimedScanTaskConfigRequest) (response *DeleteLocalImageTimedScanTaskConfigResponse, err error) {
+    return c.DeleteLocalImageTimedScanTaskConfigWithContext(context.Background(), request)
+}
+
+// DeleteLocalImageTimedScanTaskConfig
+// 删除本地镜像定时扫描任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageTimedScanTaskConfigWithContext(ctx context.Context, request *DeleteLocalImageTimedScanTaskConfigRequest) (response *DeleteLocalImageTimedScanTaskConfigResponse, err error) {
+    if request == nil {
+        request = NewDeleteLocalImageTimedScanTaskConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DeleteLocalImageTimedScanTaskConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteLocalImageTimedScanTaskConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteLocalImageTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteLocalImageVirusWhitelistRequest() (request *DeleteLocalImageVirusWhitelistRequest) {
+    request = &DeleteLocalImageVirusWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DeleteLocalImageVirusWhitelist")
+    
+    
+    return
+}
+
+func NewDeleteLocalImageVirusWhitelistResponse() (response *DeleteLocalImageVirusWhitelistResponse) {
+    response = &DeleteLocalImageVirusWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteLocalImageVirusWhitelist
+// 删除本地镜像木马白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageVirusWhitelist(request *DeleteLocalImageVirusWhitelistRequest) (response *DeleteLocalImageVirusWhitelistResponse, err error) {
+    return c.DeleteLocalImageVirusWhitelistWithContext(context.Background(), request)
+}
+
+// DeleteLocalImageVirusWhitelist
+// 删除本地镜像木马白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageVirusWhitelistWithContext(ctx context.Context, request *DeleteLocalImageVirusWhitelistRequest) (response *DeleteLocalImageVirusWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDeleteLocalImageVirusWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DeleteLocalImageVirusWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteLocalImageVirusWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteLocalImageVirusWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteLocalImageVulWhitelistRequest() (request *DeleteLocalImageVulWhitelistRequest) {
+    request = &DeleteLocalImageVulWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DeleteLocalImageVulWhitelist")
+    
+    
+    return
+}
+
+func NewDeleteLocalImageVulWhitelistResponse() (response *DeleteLocalImageVulWhitelistResponse) {
+    response = &DeleteLocalImageVulWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteLocalImageVulWhitelist
+// 删除本地镜像漏洞白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageVulWhitelist(request *DeleteLocalImageVulWhitelistRequest) (response *DeleteLocalImageVulWhitelistResponse, err error) {
+    return c.DeleteLocalImageVulWhitelistWithContext(context.Background(), request)
+}
+
+// DeleteLocalImageVulWhitelist
+// 删除本地镜像漏洞白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DeleteLocalImageVulWhitelistWithContext(ctx context.Context, request *DeleteLocalImageVulWhitelistRequest) (response *DeleteLocalImageVulWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDeleteLocalImageVulWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DeleteLocalImageVulWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteLocalImageVulWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteLocalImageVulWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -20295,6 +23655,94 @@ func (c *Client) DescribeClusterContainerWebServiceListWithContext(ctx context.C
     return
 }
 
+func NewDescribeClusterDefendQuotaInfoRequest() (request *DescribeClusterDefendQuotaInfoRequest) {
+    request = &DescribeClusterDefendQuotaInfoRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeClusterDefendQuotaInfo")
+    
+    
+    return
+}
+
+func NewDescribeClusterDefendQuotaInfoResponse() (response *DescribeClusterDefendQuotaInfoResponse) {
+    response = &DescribeClusterDefendQuotaInfoResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeClusterDefendQuotaInfo
+// 查询集群防护额度信息，用于开启容器防护前展示各账号可用的主机旗舰版授权与容器防护核数。
+//
+// 
+//
+// 按额度来源分组返回：共用同一主机旗舰版授权池与同一容器防护核数池的账号归为一组，每组返回两类额度的订单账号、购买量、用量、剩余量及共享账号列表。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 账号自身有有效订单时使用自身订单额度，否则使用共享给该账号的订单额度；主机旗舰版授权与容器防护核数分别共享，同一账号的两类额度可能来自不同订单账号；
+//
+// 2. 用量为订单账号与全部共享账号的合计，与开启集群防护时的额度校验口径一致；
+//
+// 3. 两类额度均无有效订单的账号各自单独成组，HasOrder 返回 false；
+//
+// 4. AppIDList 中存在当前账号无权访问的账号时，返回 InvalidParameter 错误；
+//
+// 5. 两类额度分别回显订单弹性扩容是否开启（ElasticEnabled），与计费方式无关（主机取自动扩容总开关，容器取容器弹性扩容开关），true 仅表示订单已开启该开关，超额部分是否可继续使用及是否按量计费还取决于订单状态、到期时间与后付费资源开通情况，由开启防护的额度校验与计费链路判定。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeClusterDefendQuotaInfo(request *DescribeClusterDefendQuotaInfoRequest) (response *DescribeClusterDefendQuotaInfoResponse, err error) {
+    return c.DescribeClusterDefendQuotaInfoWithContext(context.Background(), request)
+}
+
+// DescribeClusterDefendQuotaInfo
+// 查询集群防护额度信息，用于开启容器防护前展示各账号可用的主机旗舰版授权与容器防护核数。
+//
+// 
+//
+// 按额度来源分组返回：共用同一主机旗舰版授权池与同一容器防护核数池的账号归为一组，每组返回两类额度的订单账号、购买量、用量、剩余量及共享账号列表。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 账号自身有有效订单时使用自身订单额度，否则使用共享给该账号的订单额度；主机旗舰版授权与容器防护核数分别共享，同一账号的两类额度可能来自不同订单账号；
+//
+// 2. 用量为订单账号与全部共享账号的合计，与开启集群防护时的额度校验口径一致；
+//
+// 3. 两类额度均无有效订单的账号各自单独成组，HasOrder 返回 false；
+//
+// 4. AppIDList 中存在当前账号无权访问的账号时，返回 InvalidParameter 错误；
+//
+// 5. 两类额度分别回显订单弹性扩容是否开启（ElasticEnabled），与计费方式无关（主机取自动扩容总开关，容器取容器弹性扩容开关），true 仅表示订单已开启该开关，超额部分是否可继续使用及是否按量计费还取决于订单状态、到期时间与后付费资源开通情况，由开启防护的额度校验与计费链路判定。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeClusterDefendQuotaInfoWithContext(ctx context.Context, request *DescribeClusterDefendQuotaInfoRequest) (response *DescribeClusterDefendQuotaInfoResponse, err error) {
+    if request == nil {
+        request = NewDescribeClusterDefendQuotaInfoRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeClusterDefendQuotaInfo")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeClusterDefendQuotaInfo require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeClusterDefendQuotaInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeClusterDetailRequest() (request *DescribeClusterDetailRequest) {
     request = &DescribeClusterDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -29533,6 +32981,60 @@ func (c *Client) DescribeHighBaseLineRiskListWithContext(ctx context.Context, re
     return
 }
 
+func NewDescribeHostImageListRequest() (request *DescribeHostImageListRequest) {
+    request = &DescribeHostImageListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeHostImageList")
+    
+    
+    return
+}
+
+func NewDescribeHostImageListResponse() (response *DescribeHostImageListResponse) {
+    response = &DescribeHostImageListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeHostImageList
+// 查询本地镜像列表，返回镜像基础信息和关联容器/主机统计。ClusterCaMD5 为空时查全量镜像（不富化风险信息），不为空时按集群过滤并富化扫描状态+漏洞/木马/敏感信息计数+扫描时间。Filter 支持 4 类过滤：Host / ImageId / ImageName / HasRunningContainer。排序字段白名单：CreateTime / ContainerCount / HostCount / ImageName。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeHostImageList(request *DescribeHostImageListRequest) (response *DescribeHostImageListResponse, err error) {
+    return c.DescribeHostImageListWithContext(context.Background(), request)
+}
+
+// DescribeHostImageList
+// 查询本地镜像列表，返回镜像基础信息和关联容器/主机统计。ClusterCaMD5 为空时查全量镜像（不富化风险信息），不为空时按集群过滤并富化扫描状态+漏洞/木马/敏感信息计数+扫描时间。Filter 支持 4 类过滤：Host / ImageId / ImageName / HasRunningContainer。排序字段白名单：CreateTime / ContainerCount / HostCount / ImageName。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeHostImageListWithContext(ctx context.Context, request *DescribeHostImageListRequest) (response *DescribeHostImageListResponse, err error) {
+    if request == nil {
+        request = NewDescribeHostImageListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeHostImageList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeHostImageList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeHostImageListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeHostKBRiskListRequest() (request *DescribeHostKBRiskListRequest) {
     request = &DescribeHostKBRiskListRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -30463,6 +33965,406 @@ func (c *Client) DescribeImageAssociatedHostListWithContext(ctx context.Context,
     request.SetContext(ctx)
     
     response = NewDescribeImageAssociatedHostListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageAssociatedSuperNodeListRequest() (request *DescribeImageAssociatedSuperNodeListRequest) {
+    request = &DescribeImageAssociatedSuperNodeListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageAssociatedSuperNodeList")
+    
+    
+    return
+}
+
+func NewDescribeImageAssociatedSuperNodeListResponse() (response *DescribeImageAssociatedSuperNodeListResponse) {
+    response = &DescribeImageAssociatedSuperNodeListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageAssociatedSuperNodeList
+// 查询镜像关联超级节点
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageAssociatedSuperNodeList(request *DescribeImageAssociatedSuperNodeListRequest) (response *DescribeImageAssociatedSuperNodeListResponse, err error) {
+    return c.DescribeImageAssociatedSuperNodeListWithContext(context.Background(), request)
+}
+
+// DescribeImageAssociatedSuperNodeList
+// 查询镜像关联超级节点
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageAssociatedSuperNodeListWithContext(ctx context.Context, request *DescribeImageAssociatedSuperNodeListRequest) (response *DescribeImageAssociatedSuperNodeListResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageAssociatedSuperNodeListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageAssociatedSuperNodeList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageAssociatedSuperNodeList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageAssociatedSuperNodeListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageBuildRiskDetailRequest() (request *DescribeImageBuildRiskDetailRequest) {
+    request = &DescribeImageBuildRiskDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageBuildRiskDetail")
+    
+    
+    return
+}
+
+func NewDescribeImageBuildRiskDetailResponse() (response *DescribeImageBuildRiskDetailResponse) {
+    response = &DescribeImageBuildRiskDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageBuildRiskDetail
+// 查询镜像构建指令风险详情
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageBuildRiskDetail(request *DescribeImageBuildRiskDetailRequest) (response *DescribeImageBuildRiskDetailResponse, err error) {
+    return c.DescribeImageBuildRiskDetailWithContext(context.Background(), request)
+}
+
+// DescribeImageBuildRiskDetail
+// 查询镜像构建指令风险详情
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageBuildRiskDetailWithContext(ctx context.Context, request *DescribeImageBuildRiskDetailRequest) (response *DescribeImageBuildRiskDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageBuildRiskDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageBuildRiskDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageBuildRiskDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageBuildRiskDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageBuildRiskListRequest() (request *DescribeImageBuildRiskListRequest) {
+    request = &DescribeImageBuildRiskListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageBuildRiskList")
+    
+    
+    return
+}
+
+func NewDescribeImageBuildRiskListResponse() (response *DescribeImageBuildRiskListResponse) {
+    response = &DescribeImageBuildRiskListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageBuildRiskList
+// 查询镜像构建指令风险列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageBuildRiskList(request *DescribeImageBuildRiskListRequest) (response *DescribeImageBuildRiskListResponse, err error) {
+    return c.DescribeImageBuildRiskListWithContext(context.Background(), request)
+}
+
+// DescribeImageBuildRiskList
+// 查询镜像构建指令风险列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageBuildRiskListWithContext(ctx context.Context, request *DescribeImageBuildRiskListRequest) (response *DescribeImageBuildRiskListResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageBuildRiskListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageBuildRiskList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageBuildRiskList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageBuildRiskListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageBuildRiskWhitelistRequest() (request *DescribeImageBuildRiskWhitelistRequest) {
+    request = &DescribeImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewDescribeImageBuildRiskWhitelistResponse() (response *DescribeImageBuildRiskWhitelistResponse) {
+    response = &DescribeImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageBuildRiskWhitelist
+// 查询容器镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageBuildRiskWhitelist(request *DescribeImageBuildRiskWhitelistRequest) (response *DescribeImageBuildRiskWhitelistResponse, err error) {
+    return c.DescribeImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// DescribeImageBuildRiskWhitelist
+// 查询容器镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageBuildRiskWhitelistWithContext(ctx context.Context, request *DescribeImageBuildRiskWhitelistRequest) (response *DescribeImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageCICDAccessTokenListRequest() (request *DescribeImageCICDAccessTokenListRequest) {
+    request = &DescribeImageCICDAccessTokenListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageCICDAccessTokenList")
+    
+    
+    return
+}
+
+func NewDescribeImageCICDAccessTokenListResponse() (response *DescribeImageCICDAccessTokenListResponse) {
+    response = &DescribeImageCICDAccessTokenListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageCICDAccessTokenList
+// 查询镜像扫描CICD访问token列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageCICDAccessTokenList(request *DescribeImageCICDAccessTokenListRequest) (response *DescribeImageCICDAccessTokenListResponse, err error) {
+    return c.DescribeImageCICDAccessTokenListWithContext(context.Background(), request)
+}
+
+// DescribeImageCICDAccessTokenList
+// 查询镜像扫描CICD访问token列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageCICDAccessTokenListWithContext(ctx context.Context, request *DescribeImageCICDAccessTokenListRequest) (response *DescribeImageCICDAccessTokenListResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageCICDAccessTokenListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageCICDAccessTokenList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageCICDAccessTokenList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageCICDAccessTokenListResponse()
     err = c.Send(request, response)
     return
 }
@@ -31423,6 +35325,326 @@ func (c *Client) DescribeImageRegistryTimedScanTaskPreviewWithContext(ctx contex
     request.SetContext(ctx)
     
     response = NewDescribeImageRegistryTimedScanTaskPreviewResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageSensitiveFileCategoryListRequest() (request *DescribeImageSensitiveFileCategoryListRequest) {
+    request = &DescribeImageSensitiveFileCategoryListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageSensitiveFileCategoryList")
+    
+    
+    return
+}
+
+func NewDescribeImageSensitiveFileCategoryListResponse() (response *DescribeImageSensitiveFileCategoryListResponse) {
+    response = &DescribeImageSensitiveFileCategoryListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageSensitiveFileCategoryList
+// 查询镜像敏感文件分类列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileCategoryList(request *DescribeImageSensitiveFileCategoryListRequest) (response *DescribeImageSensitiveFileCategoryListResponse, err error) {
+    return c.DescribeImageSensitiveFileCategoryListWithContext(context.Background(), request)
+}
+
+// DescribeImageSensitiveFileCategoryList
+// 查询镜像敏感文件分类列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileCategoryListWithContext(ctx context.Context, request *DescribeImageSensitiveFileCategoryListRequest) (response *DescribeImageSensitiveFileCategoryListResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageSensitiveFileCategoryListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageSensitiveFileCategoryList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageSensitiveFileCategoryList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageSensitiveFileCategoryListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageSensitiveFileDetailRequest() (request *DescribeImageSensitiveFileDetailRequest) {
+    request = &DescribeImageSensitiveFileDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageSensitiveFileDetail")
+    
+    
+    return
+}
+
+func NewDescribeImageSensitiveFileDetailResponse() (response *DescribeImageSensitiveFileDetailResponse) {
+    response = &DescribeImageSensitiveFileDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageSensitiveFileDetail
+// 查询镜像敏感文件详情
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileDetail(request *DescribeImageSensitiveFileDetailRequest) (response *DescribeImageSensitiveFileDetailResponse, err error) {
+    return c.DescribeImageSensitiveFileDetailWithContext(context.Background(), request)
+}
+
+// DescribeImageSensitiveFileDetail
+// 查询镜像敏感文件详情
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileDetailWithContext(ctx context.Context, request *DescribeImageSensitiveFileDetailRequest) (response *DescribeImageSensitiveFileDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageSensitiveFileDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageSensitiveFileDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageSensitiveFileDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageSensitiveFileDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageSensitiveFileListRequest() (request *DescribeImageSensitiveFileListRequest) {
+    request = &DescribeImageSensitiveFileListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageSensitiveFileList")
+    
+    
+    return
+}
+
+func NewDescribeImageSensitiveFileListResponse() (response *DescribeImageSensitiveFileListResponse) {
+    response = &DescribeImageSensitiveFileListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageSensitiveFileList
+// 查询镜像敏感文件列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileList(request *DescribeImageSensitiveFileListRequest) (response *DescribeImageSensitiveFileListResponse, err error) {
+    return c.DescribeImageSensitiveFileListWithContext(context.Background(), request)
+}
+
+// DescribeImageSensitiveFileList
+// 查询镜像敏感文件列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileListWithContext(ctx context.Context, request *DescribeImageSensitiveFileListRequest) (response *DescribeImageSensitiveFileListResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageSensitiveFileListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageSensitiveFileList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageSensitiveFileList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageSensitiveFileListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageSensitiveFileWhitelistRequest() (request *DescribeImageSensitiveFileWhitelistRequest) {
+    request = &DescribeImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewDescribeImageSensitiveFileWhitelistResponse() (response *DescribeImageSensitiveFileWhitelistResponse) {
+    response = &DescribeImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageSensitiveFileWhitelist
+// 查询容器镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileWhitelist(request *DescribeImageSensitiveFileWhitelistRequest) (response *DescribeImageSensitiveFileWhitelistResponse, err error) {
+    return c.DescribeImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// DescribeImageSensitiveFileWhitelist
+// 查询容器镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileWhitelistWithContext(ctx context.Context, request *DescribeImageSensitiveFileWhitelistRequest) (response *DescribeImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageSensitiveFileWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -32729,6 +36951,2166 @@ func (c *Client) DescribeListenerListWithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeLocalImageAssetComponentListRequest() (request *DescribeLocalImageAssetComponentListRequest) {
+    request = &DescribeLocalImageAssetComponentListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssetComponentList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssetComponentListResponse() (response *DescribeLocalImageAssetComponentListResponse) {
+    response = &DescribeLocalImageAssetComponentListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssetComponentList
+// 查询本地镜像资产中组件列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetComponentList(request *DescribeLocalImageAssetComponentListRequest) (response *DescribeLocalImageAssetComponentListResponse, err error) {
+    return c.DescribeLocalImageAssetComponentListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssetComponentList
+// 查询本地镜像资产中组件列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetComponentListWithContext(ctx context.Context, request *DescribeLocalImageAssetComponentListRequest) (response *DescribeLocalImageAssetComponentListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssetComponentListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssetComponentList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssetComponentList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssetComponentListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssetComponentRelatedImageListRequest() (request *DescribeLocalImageAssetComponentRelatedImageListRequest) {
+    request = &DescribeLocalImageAssetComponentRelatedImageListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssetComponentRelatedImageList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssetComponentRelatedImageListResponse() (response *DescribeLocalImageAssetComponentRelatedImageListResponse) {
+    response = &DescribeLocalImageAssetComponentRelatedImageListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssetComponentRelatedImageList
+// 查询本地镜像组件关联镜像列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetComponentRelatedImageList(request *DescribeLocalImageAssetComponentRelatedImageListRequest) (response *DescribeLocalImageAssetComponentRelatedImageListResponse, err error) {
+    return c.DescribeLocalImageAssetComponentRelatedImageListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssetComponentRelatedImageList
+// 查询本地镜像组件关联镜像列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetComponentRelatedImageListWithContext(ctx context.Context, request *DescribeLocalImageAssetComponentRelatedImageListRequest) (response *DescribeLocalImageAssetComponentRelatedImageListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssetComponentRelatedImageListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssetComponentRelatedImageList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssetComponentRelatedImageList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssetComponentRelatedImageListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssetDetailRequest() (request *DescribeLocalImageAssetDetailRequest) {
+    request = &DescribeLocalImageAssetDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssetDetail")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssetDetailResponse() (response *DescribeLocalImageAssetDetailResponse) {
+    response = &DescribeLocalImageAssetDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssetDetail
+// 查询本地镜像资产详情
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetDetail(request *DescribeLocalImageAssetDetailRequest) (response *DescribeLocalImageAssetDetailResponse, err error) {
+    return c.DescribeLocalImageAssetDetailWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssetDetail
+// 查询本地镜像资产详情
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetDetailWithContext(ctx context.Context, request *DescribeLocalImageAssetDetailRequest) (response *DescribeLocalImageAssetDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssetDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssetDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssetDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssetDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssetListRequest() (request *DescribeLocalImageAssetListRequest) {
+    request = &DescribeLocalImageAssetListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssetList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssetListResponse() (response *DescribeLocalImageAssetListResponse) {
+    response = &DescribeLocalImageAssetListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssetList
+// 查询本地镜像资产列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetList(request *DescribeLocalImageAssetListRequest) (response *DescribeLocalImageAssetListResponse, err error) {
+    return c.DescribeLocalImageAssetListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssetList
+// 查询本地镜像资产列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetListWithContext(ctx context.Context, request *DescribeLocalImageAssetListRequest) (response *DescribeLocalImageAssetListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssetListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssetList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssetList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssetListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssetOverviewRequest() (request *DescribeLocalImageAssetOverviewRequest) {
+    request = &DescribeLocalImageAssetOverviewRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssetOverview")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssetOverviewResponse() (response *DescribeLocalImageAssetOverviewResponse) {
+    response = &DescribeLocalImageAssetOverviewResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssetOverview
+// 查询本地镜像资产总览
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetOverview(request *DescribeLocalImageAssetOverviewRequest) (response *DescribeLocalImageAssetOverviewResponse, err error) {
+    return c.DescribeLocalImageAssetOverviewWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssetOverview
+// 查询本地镜像资产总览
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetOverviewWithContext(ctx context.Context, request *DescribeLocalImageAssetOverviewRequest) (response *DescribeLocalImageAssetOverviewResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssetOverviewRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssetOverview")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssetOverview require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssetOverviewResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssociatedAssetCountRequest() (request *DescribeLocalImageAssociatedAssetCountRequest) {
+    request = &DescribeLocalImageAssociatedAssetCountRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssociatedAssetCount")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssociatedAssetCountResponse() (response *DescribeLocalImageAssociatedAssetCountResponse) {
+    response = &DescribeLocalImageAssociatedAssetCountResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssociatedAssetCount
+// 查询本地镜像关联资产数
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedAssetCount(request *DescribeLocalImageAssociatedAssetCountRequest) (response *DescribeLocalImageAssociatedAssetCountResponse, err error) {
+    return c.DescribeLocalImageAssociatedAssetCountWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssociatedAssetCount
+// 查询本地镜像关联资产数
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedAssetCountWithContext(ctx context.Context, request *DescribeLocalImageAssociatedAssetCountRequest) (response *DescribeLocalImageAssociatedAssetCountResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssociatedAssetCountRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssociatedAssetCount")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssociatedAssetCount require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssociatedAssetCountResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssociatedClusterListRequest() (request *DescribeLocalImageAssociatedClusterListRequest) {
+    request = &DescribeLocalImageAssociatedClusterListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssociatedClusterList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssociatedClusterListResponse() (response *DescribeLocalImageAssociatedClusterListResponse) {
+    response = &DescribeLocalImageAssociatedClusterListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssociatedClusterList
+// 查询本地镜像关联集群信息
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedClusterList(request *DescribeLocalImageAssociatedClusterListRequest) (response *DescribeLocalImageAssociatedClusterListResponse, err error) {
+    return c.DescribeLocalImageAssociatedClusterListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssociatedClusterList
+// 查询本地镜像关联集群信息
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedClusterListWithContext(ctx context.Context, request *DescribeLocalImageAssociatedClusterListRequest) (response *DescribeLocalImageAssociatedClusterListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssociatedClusterListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssociatedClusterList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssociatedClusterList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssociatedClusterListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssociatedContainerListRequest() (request *DescribeLocalImageAssociatedContainerListRequest) {
+    request = &DescribeLocalImageAssociatedContainerListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssociatedContainerList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssociatedContainerListResponse() (response *DescribeLocalImageAssociatedContainerListResponse) {
+    response = &DescribeLocalImageAssociatedContainerListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssociatedContainerList
+// 查询本地镜像关联容器资产
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedContainerList(request *DescribeLocalImageAssociatedContainerListRequest) (response *DescribeLocalImageAssociatedContainerListResponse, err error) {
+    return c.DescribeLocalImageAssociatedContainerListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssociatedContainerList
+// 查询本地镜像关联容器资产
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedContainerListWithContext(ctx context.Context, request *DescribeLocalImageAssociatedContainerListRequest) (response *DescribeLocalImageAssociatedContainerListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssociatedContainerListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssociatedContainerList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssociatedContainerList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssociatedContainerListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssociatedHostListRequest() (request *DescribeLocalImageAssociatedHostListRequest) {
+    request = &DescribeLocalImageAssociatedHostListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssociatedHostList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssociatedHostListResponse() (response *DescribeLocalImageAssociatedHostListResponse) {
+    response = &DescribeLocalImageAssociatedHostListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssociatedHostList
+// 查询本地镜像关联主机资产列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedHostList(request *DescribeLocalImageAssociatedHostListRequest) (response *DescribeLocalImageAssociatedHostListResponse, err error) {
+    return c.DescribeLocalImageAssociatedHostListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssociatedHostList
+// 查询本地镜像关联主机资产列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedHostListWithContext(ctx context.Context, request *DescribeLocalImageAssociatedHostListRequest) (response *DescribeLocalImageAssociatedHostListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssociatedHostListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssociatedHostList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssociatedHostList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssociatedHostListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssociatedSuperNodeListRequest() (request *DescribeLocalImageAssociatedSuperNodeListRequest) {
+    request = &DescribeLocalImageAssociatedSuperNodeListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssociatedSuperNodeList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssociatedSuperNodeListResponse() (response *DescribeLocalImageAssociatedSuperNodeListResponse) {
+    response = &DescribeLocalImageAssociatedSuperNodeListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssociatedSuperNodeList
+// 查询本地镜像关联超级节点
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedSuperNodeList(request *DescribeLocalImageAssociatedSuperNodeListRequest) (response *DescribeLocalImageAssociatedSuperNodeListResponse, err error) {
+    return c.DescribeLocalImageAssociatedSuperNodeListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssociatedSuperNodeList
+// 查询本地镜像关联超级节点
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedSuperNodeListWithContext(ctx context.Context, request *DescribeLocalImageAssociatedSuperNodeListRequest) (response *DescribeLocalImageAssociatedSuperNodeListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssociatedSuperNodeListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssociatedSuperNodeList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssociatedSuperNodeList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssociatedSuperNodeListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageBuildRiskListRequest() (request *DescribeLocalImageBuildRiskListRequest) {
+    request = &DescribeLocalImageBuildRiskListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageBuildRiskList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageBuildRiskListResponse() (response *DescribeLocalImageBuildRiskListResponse) {
+    response = &DescribeLocalImageBuildRiskListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageBuildRiskList
+// 查询本地镜像构建指令风险列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageBuildRiskList(request *DescribeLocalImageBuildRiskListRequest) (response *DescribeLocalImageBuildRiskListResponse, err error) {
+    return c.DescribeLocalImageBuildRiskListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageBuildRiskList
+// 查询本地镜像构建指令风险列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageBuildRiskListWithContext(ctx context.Context, request *DescribeLocalImageBuildRiskListRequest) (response *DescribeLocalImageBuildRiskListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageBuildRiskListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageBuildRiskList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageBuildRiskList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageBuildRiskListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageBuildRiskWhitelistRequest() (request *DescribeLocalImageBuildRiskWhitelistRequest) {
+    request = &DescribeLocalImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageBuildRiskWhitelistResponse() (response *DescribeLocalImageBuildRiskWhitelistResponse) {
+    response = &DescribeLocalImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageBuildRiskWhitelist
+// 查询本地镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageBuildRiskWhitelist(request *DescribeLocalImageBuildRiskWhitelistRequest) (response *DescribeLocalImageBuildRiskWhitelistResponse, err error) {
+    return c.DescribeLocalImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageBuildRiskWhitelist
+// 查询本地镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageBuildRiskWhitelistWithContext(ctx context.Context, request *DescribeLocalImageBuildRiskWhitelistRequest) (response *DescribeLocalImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageComponentListRequest() (request *DescribeLocalImageComponentListRequest) {
+    request = &DescribeLocalImageComponentListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageComponentList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageComponentListResponse() (response *DescribeLocalImageComponentListResponse) {
+    response = &DescribeLocalImageComponentListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageComponentList
+// 查询本地镜像组件列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageComponentList(request *DescribeLocalImageComponentListRequest) (response *DescribeLocalImageComponentListResponse, err error) {
+    return c.DescribeLocalImageComponentListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageComponentList
+// 查询本地镜像组件列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageComponentListWithContext(ctx context.Context, request *DescribeLocalImageComponentListRequest) (response *DescribeLocalImageComponentListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageComponentListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageComponentList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageComponentList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageComponentListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageLastSyncTimeRequest() (request *DescribeLocalImageLastSyncTimeRequest) {
+    request = &DescribeLocalImageLastSyncTimeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageLastSyncTime")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageLastSyncTimeResponse() (response *DescribeLocalImageLastSyncTimeResponse) {
+    response = &DescribeLocalImageLastSyncTimeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageLastSyncTime
+// 查询本地镜像最后同步时间
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageLastSyncTime(request *DescribeLocalImageLastSyncTimeRequest) (response *DescribeLocalImageLastSyncTimeResponse, err error) {
+    return c.DescribeLocalImageLastSyncTimeWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageLastSyncTime
+// 查询本地镜像最后同步时间
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageLastSyncTimeWithContext(ctx context.Context, request *DescribeLocalImageLastSyncTimeRequest) (response *DescribeLocalImageLastSyncTimeResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageLastSyncTimeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageLastSyncTime")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageLastSyncTime require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageLastSyncTimeResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageLayerListRequest() (request *DescribeLocalImageLayerListRequest) {
+    request = &DescribeLocalImageLayerListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageLayerList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageLayerListResponse() (response *DescribeLocalImageLayerListResponse) {
+    response = &DescribeLocalImageLayerListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageLayerList
+// 查询本地镜像层信息列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageLayerList(request *DescribeLocalImageLayerListRequest) (response *DescribeLocalImageLayerListResponse, err error) {
+    return c.DescribeLocalImageLayerListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageLayerList
+// 查询本地镜像层信息列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageLayerListWithContext(ctx context.Context, request *DescribeLocalImageLayerListRequest) (response *DescribeLocalImageLayerListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageLayerListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageLayerList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageLayerList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageLayerListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageScanSubTaskListRequest() (request *DescribeLocalImageScanSubTaskListRequest) {
+    request = &DescribeLocalImageScanSubTaskListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageScanSubTaskList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageScanSubTaskListResponse() (response *DescribeLocalImageScanSubTaskListResponse) {
+    response = &DescribeLocalImageScanSubTaskListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageScanSubTaskList
+// 查询本地镜像扫描子任务信息
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageScanSubTaskList(request *DescribeLocalImageScanSubTaskListRequest) (response *DescribeLocalImageScanSubTaskListResponse, err error) {
+    return c.DescribeLocalImageScanSubTaskListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageScanSubTaskList
+// 查询本地镜像扫描子任务信息
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageScanSubTaskListWithContext(ctx context.Context, request *DescribeLocalImageScanSubTaskListRequest) (response *DescribeLocalImageScanSubTaskListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageScanSubTaskListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageScanSubTaskList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageScanSubTaskList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageScanSubTaskListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageScanTaskListRequest() (request *DescribeLocalImageScanTaskListRequest) {
+    request = &DescribeLocalImageScanTaskListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageScanTaskList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageScanTaskListResponse() (response *DescribeLocalImageScanTaskListResponse) {
+    response = &DescribeLocalImageScanTaskListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageScanTaskList
+// 查询本地镜像扫描任务列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageScanTaskList(request *DescribeLocalImageScanTaskListRequest) (response *DescribeLocalImageScanTaskListResponse, err error) {
+    return c.DescribeLocalImageScanTaskListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageScanTaskList
+// 查询本地镜像扫描任务列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageScanTaskListWithContext(ctx context.Context, request *DescribeLocalImageScanTaskListRequest) (response *DescribeLocalImageScanTaskListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageScanTaskListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageScanTaskList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageScanTaskList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageScanTaskListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageSensitiveFileDetailRequest() (request *DescribeLocalImageSensitiveFileDetailRequest) {
+    request = &DescribeLocalImageSensitiveFileDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageSensitiveFileDetail")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageSensitiveFileDetailResponse() (response *DescribeLocalImageSensitiveFileDetailResponse) {
+    response = &DescribeLocalImageSensitiveFileDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageSensitiveFileDetail
+// 查询本地镜像敏感文件详情
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageSensitiveFileDetail(request *DescribeLocalImageSensitiveFileDetailRequest) (response *DescribeLocalImageSensitiveFileDetailResponse, err error) {
+    return c.DescribeLocalImageSensitiveFileDetailWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageSensitiveFileDetail
+// 查询本地镜像敏感文件详情
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageSensitiveFileDetailWithContext(ctx context.Context, request *DescribeLocalImageSensitiveFileDetailRequest) (response *DescribeLocalImageSensitiveFileDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageSensitiveFileDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageSensitiveFileDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageSensitiveFileDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageSensitiveFileDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageSensitiveFileListRequest() (request *DescribeLocalImageSensitiveFileListRequest) {
+    request = &DescribeLocalImageSensitiveFileListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageSensitiveFileList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageSensitiveFileListResponse() (response *DescribeLocalImageSensitiveFileListResponse) {
+    response = &DescribeLocalImageSensitiveFileListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageSensitiveFileList
+// 查询本地镜像敏感文件列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageSensitiveFileList(request *DescribeLocalImageSensitiveFileListRequest) (response *DescribeLocalImageSensitiveFileListResponse, err error) {
+    return c.DescribeLocalImageSensitiveFileListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageSensitiveFileList
+// 查询本地镜像敏感文件列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageSensitiveFileListWithContext(ctx context.Context, request *DescribeLocalImageSensitiveFileListRequest) (response *DescribeLocalImageSensitiveFileListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageSensitiveFileListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageSensitiveFileList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageSensitiveFileList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageSensitiveFileListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageSensitiveFileWhitelistRequest() (request *DescribeLocalImageSensitiveFileWhitelistRequest) {
+    request = &DescribeLocalImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageSensitiveFileWhitelistResponse() (response *DescribeLocalImageSensitiveFileWhitelistResponse) {
+    response = &DescribeLocalImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageSensitiveFileWhitelist
+// 查询本地镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageSensitiveFileWhitelist(request *DescribeLocalImageSensitiveFileWhitelistRequest) (response *DescribeLocalImageSensitiveFileWhitelistResponse, err error) {
+    return c.DescribeLocalImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageSensitiveFileWhitelist
+// 查询本地镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageSensitiveFileWhitelistWithContext(ctx context.Context, request *DescribeLocalImageSensitiveFileWhitelistRequest) (response *DescribeLocalImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageSensitiveFileWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageTimedScanTaskConfigRequest() (request *DescribeLocalImageTimedScanTaskConfigRequest) {
+    request = &DescribeLocalImageTimedScanTaskConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageTimedScanTaskConfig")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageTimedScanTaskConfigResponse() (response *DescribeLocalImageTimedScanTaskConfigResponse) {
+    response = &DescribeLocalImageTimedScanTaskConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageTimedScanTaskConfig
+// 查看本地镜像定时扫描任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageTimedScanTaskConfig(request *DescribeLocalImageTimedScanTaskConfigRequest) (response *DescribeLocalImageTimedScanTaskConfigResponse, err error) {
+    return c.DescribeLocalImageTimedScanTaskConfigWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageTimedScanTaskConfig
+// 查看本地镜像定时扫描任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageTimedScanTaskConfigWithContext(ctx context.Context, request *DescribeLocalImageTimedScanTaskConfigRequest) (response *DescribeLocalImageTimedScanTaskConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageTimedScanTaskConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageTimedScanTaskConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageTimedScanTaskConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageTimedScanTaskPreviewRequest() (request *DescribeLocalImageTimedScanTaskPreviewRequest) {
+    request = &DescribeLocalImageTimedScanTaskPreviewRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageTimedScanTaskPreview")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageTimedScanTaskPreviewResponse() (response *DescribeLocalImageTimedScanTaskPreviewResponse) {
+    response = &DescribeLocalImageTimedScanTaskPreviewResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageTimedScanTaskPreview
+// 查询本地镜像定时扫描任务预览
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageTimedScanTaskPreview(request *DescribeLocalImageTimedScanTaskPreviewRequest) (response *DescribeLocalImageTimedScanTaskPreviewResponse, err error) {
+    return c.DescribeLocalImageTimedScanTaskPreviewWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageTimedScanTaskPreview
+// 查询本地镜像定时扫描任务预览
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageTimedScanTaskPreviewWithContext(ctx context.Context, request *DescribeLocalImageTimedScanTaskPreviewRequest) (response *DescribeLocalImageTimedScanTaskPreviewResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageTimedScanTaskPreviewRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageTimedScanTaskPreview")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageTimedScanTaskPreview require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageTimedScanTaskPreviewResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageVirusListRequest() (request *DescribeLocalImageVirusListRequest) {
+    request = &DescribeLocalImageVirusListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageVirusList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageVirusListResponse() (response *DescribeLocalImageVirusListResponse) {
+    response = &DescribeLocalImageVirusListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageVirusList
+// 查询本地镜像木马病毒列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVirusList(request *DescribeLocalImageVirusListRequest) (response *DescribeLocalImageVirusListResponse, err error) {
+    return c.DescribeLocalImageVirusListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageVirusList
+// 查询本地镜像木马病毒列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVirusListWithContext(ctx context.Context, request *DescribeLocalImageVirusListRequest) (response *DescribeLocalImageVirusListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageVirusListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageVirusList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageVirusList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageVirusListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageVirusWhitelistRequest() (request *DescribeLocalImageVirusWhitelistRequest) {
+    request = &DescribeLocalImageVirusWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageVirusWhitelist")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageVirusWhitelistResponse() (response *DescribeLocalImageVirusWhitelistResponse) {
+    response = &DescribeLocalImageVirusWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageVirusWhitelist
+// 查询本地镜像木马白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVirusWhitelist(request *DescribeLocalImageVirusWhitelistRequest) (response *DescribeLocalImageVirusWhitelistResponse, err error) {
+    return c.DescribeLocalImageVirusWhitelistWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageVirusWhitelist
+// 查询本地镜像木马白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVirusWhitelistWithContext(ctx context.Context, request *DescribeLocalImageVirusWhitelistRequest) (response *DescribeLocalImageVirusWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageVirusWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageVirusWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageVirusWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageVirusWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageVulListRequest() (request *DescribeLocalImageVulListRequest) {
+    request = &DescribeLocalImageVulListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageVulList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageVulListResponse() (response *DescribeLocalImageVulListResponse) {
+    response = &DescribeLocalImageVulListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageVulList
+// 查询本地镜像漏洞列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulList(request *DescribeLocalImageVulListRequest) (response *DescribeLocalImageVulListResponse, err error) {
+    return c.DescribeLocalImageVulListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageVulList
+// 查询本地镜像漏洞列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulListWithContext(ctx context.Context, request *DescribeLocalImageVulListRequest) (response *DescribeLocalImageVulListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageVulListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageVulList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageVulList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageVulListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageVulSummaryListRequest() (request *DescribeLocalImageVulSummaryListRequest) {
+    request = &DescribeLocalImageVulSummaryListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageVulSummaryList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageVulSummaryListResponse() (response *DescribeLocalImageVulSummaryListResponse) {
+    response = &DescribeLocalImageVulSummaryListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageVulSummaryList
+// 查询本地镜像漏洞概览列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulSummaryList(request *DescribeLocalImageVulSummaryListRequest) (response *DescribeLocalImageVulSummaryListResponse, err error) {
+    return c.DescribeLocalImageVulSummaryListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageVulSummaryList
+// 查询本地镜像漏洞概览列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulSummaryListWithContext(ctx context.Context, request *DescribeLocalImageVulSummaryListRequest) (response *DescribeLocalImageVulSummaryListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageVulSummaryListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageVulSummaryList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageVulSummaryList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageVulSummaryListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageVulWhitelistRequest() (request *DescribeLocalImageVulWhitelistRequest) {
+    request = &DescribeLocalImageVulWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageVulWhitelist")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageVulWhitelistResponse() (response *DescribeLocalImageVulWhitelistResponse) {
+    response = &DescribeLocalImageVulWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageVulWhitelist
+// 查询本地镜像漏洞白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulWhitelist(request *DescribeLocalImageVulWhitelistRequest) (response *DescribeLocalImageVulWhitelistResponse, err error) {
+    return c.DescribeLocalImageVulWhitelistWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageVulWhitelist
+// 查询本地镜像漏洞白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulWhitelistWithContext(ctx context.Context, request *DescribeLocalImageVulWhitelistRequest) (response *DescribeLocalImageVulWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageVulWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageVulWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageVulWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageVulWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeLogAnalysisAccessAutoSyncConfigRequest() (request *DescribeLogAnalysisAccessAutoSyncConfigRequest) {
     request = &DescribeLogAnalysisAccessAutoSyncConfigRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -32752,15 +39134,22 @@ func NewDescribeLogAnalysisAccessAutoSyncConfigResponse() (response *DescribeLog
 // 查询当前集团的日志存储配置自动同步策略。开启后，源账号的日志接入与存储配置将自动同步给存量及新纳管的集团成员账号。
 //
 // 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
 //  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) DescribeLogAnalysisAccessAutoSyncConfig(request *DescribeLogAnalysisAccessAutoSyncConfigRequest) (response *DescribeLogAnalysisAccessAutoSyncConfigResponse, err error) {
     return c.DescribeLogAnalysisAccessAutoSyncConfigWithContext(context.Background(), request)
 }
@@ -32769,15 +39158,22 @@ func (c *Client) DescribeLogAnalysisAccessAutoSyncConfig(request *DescribeLogAna
 // 查询当前集团的日志存储配置自动同步策略。开启后，源账号的日志接入与存储配置将自动同步给存量及新纳管的集团成员账号。
 //
 // 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
 //  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
 func (c *Client) DescribeLogAnalysisAccessAutoSyncConfigWithContext(ctx context.Context, request *DescribeLogAnalysisAccessAutoSyncConfigRequest) (response *DescribeLogAnalysisAccessAutoSyncConfigResponse, err error) {
     if request == nil {
         request = NewDescribeLogAnalysisAccessAutoSyncConfigRequest()
@@ -33605,6 +40001,116 @@ func (c *Client) DescribeLogAnalysisPayInfoWithContext(ctx context.Context, requ
     return
 }
 
+func NewDescribeLogAnalysisSearchRequest() (request *DescribeLogAnalysisSearchRequest) {
+    request = &DescribeLogAnalysisSearchRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisSearch")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisSearchResponse() (response *DescribeLogAnalysisSearchResponse) {
+    response = &DescribeLogAnalysisSearchResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisSearch
+// 日志分析检索接口v3
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisSearch(request *DescribeLogAnalysisSearchRequest) (response *DescribeLogAnalysisSearchResponse, err error) {
+    return c.DescribeLogAnalysisSearchWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisSearch
+// 日志分析检索接口v3
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisSearchWithContext(ctx context.Context, request *DescribeLogAnalysisSearchRequest) (response *DescribeLogAnalysisSearchResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisSearchRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisSearch")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisSearch require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisSearchResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeLogAnalysisSplunkDeliveryRequest() (request *DescribeLogAnalysisSplunkDeliveryRequest) {
     request = &DescribeLogAnalysisSplunkDeliveryRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -33628,11 +40134,37 @@ func NewDescribeLogAnalysisSplunkDeliveryResponse() (response *DescribeLogAnalys
 // 获取当前账号的 SPLUNK 投递配置（仅目标地址类配置）及投递的日志类型开关
 //
 // 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DescribeLogAnalysisSplunkDelivery(request *DescribeLogAnalysisSplunkDeliveryRequest) (response *DescribeLogAnalysisSplunkDeliveryResponse, err error) {
     return c.DescribeLogAnalysisSplunkDeliveryWithContext(context.Background(), request)
 }
@@ -33641,11 +40173,37 @@ func (c *Client) DescribeLogAnalysisSplunkDelivery(request *DescribeLogAnalysisS
 // 获取当前账号的 SPLUNK 投递配置（仅目标地址类配置）及投递的日志类型开关
 //
 // 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DescribeLogAnalysisSplunkDeliveryWithContext(ctx context.Context, request *DescribeLogAnalysisSplunkDeliveryRequest) (response *DescribeLogAnalysisSplunkDeliveryResponse, err error) {
     if request == nil {
         request = NewDescribeLogAnalysisSplunkDeliveryRequest()
@@ -35763,6 +42321,84 @@ func (c *Client) DescribePortScanTaskCountWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewDescribePortScanTaskCountResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePostPayStatusRequest() (request *DescribePostPayStatusRequest) {
+    request = &DescribePostPayStatusRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribePostPayStatus")
+    
+    
+    return
+}
+
+func NewDescribePostPayStatusResponse() (response *DescribePostPayStatusResponse) {
+    response = &DescribePostPayStatusResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePostPayStatus
+// 批量查询当前账号各后付费模块的资源状态。仅查询当前账号，不使用成员选择器，也不查询预付费额度、业务开关或用量。
+//
+// 
+//
+// 每个模块返回最新的正常或隔离资源，已销毁的资源视为未开通。请求中的重复模块自动去重，返回顺序与首次出现的顺序一致。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePostPayStatus(request *DescribePostPayStatusRequest) (response *DescribePostPayStatusResponse, err error) {
+    return c.DescribePostPayStatusWithContext(context.Background(), request)
+}
+
+// DescribePostPayStatus
+// 批量查询当前账号各后付费模块的资源状态。仅查询当前账号，不使用成员选择器，也不查询预付费额度、业务开关或用量。
+//
+// 
+//
+// 每个模块返回最新的正常或隔离资源，已销毁的资源视为未开通。请求中的重复模块自动去重，返回顺序与首次出现的顺序一致。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePostPayStatusWithContext(ctx context.Context, request *DescribePostPayStatusRequest) (response *DescribePostPayStatusResponse, err error) {
+    if request == nil {
+        request = NewDescribePostPayStatusRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribePostPayStatus")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePostPayStatus require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePostPayStatusResponse()
     err = c.Send(request, response)
     return
 }
@@ -39907,6 +46543,94 @@ func (c *Client) DescribeSecurityScoreRuleWithContext(ctx context.Context, reque
     return
 }
 
+func NewDescribeShareQuotaInfoRequest() (request *DescribeShareQuotaInfoRequest) {
+    request = &DescribeShareQuotaInfoRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeShareQuotaInfo")
+    
+    
+    return
+}
+
+func NewDescribeShareQuotaInfoResponse() (response *DescribeShareQuotaInfoResponse) {
+    response = &DescribeShareQuotaInfoResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeShareQuotaInfo
+// 查询当前账号各计费模块的共享配额信息，用于「编辑共享配额」弹窗回显。
+//
+// 
+//
+// 返回各模块当前已共享的账号列表、可共享给所选账号的账号集合、所选账号的账号信息，以及单账号场景下该账号不能共享的原因。配额数值（总量、已用量）请调用 DescribeCSCPayInfo 查询。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 仅管理员或委派管理员可调用，普通成员调用返回参数错误；
+//
+// 2. 目标账号集合取公共参数 MemberId 转换后的集团成员账号（未传 MemberId 时退化为当前登录账号自身），用于计算各模块可共享账号集合，需在组织成员范围内；
+//
+// 3. 可共享账号已排除操作者自身、已自行购买该模块配额的账号、已被其他账号共享该模块配额的账号；
+//
+// 4. 操作者无有效订单的模块，HasOrder 返回 false，该模块不可共享（前端置灰），且不计算可共享账号集合；
+//
+// 5. 目标账号为单个成员时，NonShareableReason 返回该账号不能共享到对应模块的原因（NO_ORDER/SELF/SELF_BOUGHT/SHARED_BY_OTHER），可共享时为空字符串；目标账号为多个成员时不返回逐账号原因，该字段为空字符串。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeShareQuotaInfo(request *DescribeShareQuotaInfoRequest) (response *DescribeShareQuotaInfoResponse, err error) {
+    return c.DescribeShareQuotaInfoWithContext(context.Background(), request)
+}
+
+// DescribeShareQuotaInfo
+// 查询当前账号各计费模块的共享配额信息，用于「编辑共享配额」弹窗回显。
+//
+// 
+//
+// 返回各模块当前已共享的账号列表、可共享给所选账号的账号集合、所选账号的账号信息，以及单账号场景下该账号不能共享的原因。配额数值（总量、已用量）请调用 DescribeCSCPayInfo 查询。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 仅管理员或委派管理员可调用，普通成员调用返回参数错误；
+//
+// 2. 目标账号集合取公共参数 MemberId 转换后的集团成员账号（未传 MemberId 时退化为当前登录账号自身），用于计算各模块可共享账号集合，需在组织成员范围内；
+//
+// 3. 可共享账号已排除操作者自身、已自行购买该模块配额的账号、已被其他账号共享该模块配额的账号；
+//
+// 4. 操作者无有效订单的模块，HasOrder 返回 false，该模块不可共享（前端置灰），且不计算可共享账号集合；
+//
+// 5. 目标账号为单个成员时，NonShareableReason 返回该账号不能共享到对应模块的原因（NO_ORDER/SELF/SELF_BOUGHT/SHARED_BY_OTHER），可共享时为空字符串；目标账号为多个成员时不返回逐账号原因，该字段为空字符串。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeShareQuotaInfoWithContext(ctx context.Context, request *DescribeShareQuotaInfoRequest) (response *DescribeShareQuotaInfoResponse, err error) {
+    if request == nil {
+        request = NewDescribeShareQuotaInfoRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeShareQuotaInfo")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeShareQuotaInfo require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeShareQuotaInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeSkillScanAlertDetailRequest() (request *DescribeSkillScanAlertDetailRequest) {
     request = &DescribeSkillScanAlertDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -40163,6 +46887,58 @@ func (c *Client) DescribeSkillScanTaskListWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewDescribeSkillScanTaskListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeSkillScanUsageStatRequest() (request *DescribeSkillScanUsageStatRequest) {
+    request = &DescribeSkillScanUsageStatRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeSkillScanUsageStat")
+    
+    
+    return
+}
+
+func NewDescribeSkillScanUsageStatResponse() (response *DescribeSkillScanUsageStatResponse) {
+    response = &DescribeSkillScanUsageStatResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeSkillScanUsageStat
+// 统计指定时间段内 Skill 扫描任务的用量总和，返回总消耗次数、预付费消耗次数与后付费消耗次数。默认统计本月数据，可通过 StartTime / EndTime 指定时间范围。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeSkillScanUsageStat(request *DescribeSkillScanUsageStatRequest) (response *DescribeSkillScanUsageStatResponse, err error) {
+    return c.DescribeSkillScanUsageStatWithContext(context.Background(), request)
+}
+
+// DescribeSkillScanUsageStat
+// 统计指定时间段内 Skill 扫描任务的用量总和，返回总消耗次数、预付费消耗次数与后付费消耗次数。默认统计本月数据，可通过 StartTime / EndTime 指定时间范围。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeSkillScanUsageStatWithContext(ctx context.Context, request *DescribeSkillScanUsageStatRequest) (response *DescribeSkillScanUsageStatResponse, err error) {
+    if request == nil {
+        request = NewDescribeSkillScanUsageStatRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeSkillScanUsageStat")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeSkillScanUsageStat require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeSkillScanUsageStatResponse()
     err = c.Send(request, response)
     return
 }
@@ -41459,6 +48235,130 @@ func (c *Client) DescribeUserDspmInfoListWithContext(ctx context.Context, reques
     return
 }
 
+func NewDescribeUserImageScanInfoListRequest() (request *DescribeUserImageScanInfoListRequest) {
+    request = &DescribeUserImageScanInfoListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeUserImageScanInfoList")
+    
+    
+    return
+}
+
+func NewDescribeUserImageScanInfoListResponse() (response *DescribeUserImageScanInfoListResponse) {
+    response = &DescribeUserImageScanInfoListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeUserImageScanInfoList
+// 查询集团成员账号的容器镜像扫描配额信息，用于多账号配额列表展示。
+//
+// 
+//
+// 返回各账号的配额来源（自行购买或被共享）、所属订单的配额和已使用量，以及账号信息。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 目标账号取公共参数 MemberId 转换后的集团成员账号，未传 MemberId 时为当前登录账号自身；重复的成员会去重，结果按 AppID 升序返回；
+//
+// 2. 账号自行购买了容器镜像扫描（包含正式、隔离、试用中的订单）时按自行购买返回；未自行购买但被其他账号共享时按被共享返回；两者都没有时配额字段为 0；
+//
+// 3. 容器镜像扫描配额按订单统一计算，不按账号拆分：ImageScanNum、UsedCount 均为账号所属订单的值，被共享账号返回共享来源订单的值，同一订单下的账号返回相同数值；
+//
+// 4. 订单剩余可扫描次数 = ImageScanNum - UsedCount，试用中的订单与正式订单口径相同；
+//
+// 5. TrialStatus 表示账号所属订单是否试用中：0 非试用（正式、隔离订单或无订单）、1 试用中；试用订单与正式订单的配额字段口径相同，前端据此区分试用中的账号；
+//
+// 6. 账号信息获取失败时 Uin、NickName、Role、Department 返回空字符串、CloudType 返回 0，配额信息仍正常返回。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserImageScanInfoList(request *DescribeUserImageScanInfoListRequest) (response *DescribeUserImageScanInfoListResponse, err error) {
+    return c.DescribeUserImageScanInfoListWithContext(context.Background(), request)
+}
+
+// DescribeUserImageScanInfoList
+// 查询集团成员账号的容器镜像扫描配额信息，用于多账号配额列表展示。
+//
+// 
+//
+// 返回各账号的配额来源（自行购买或被共享）、所属订单的配额和已使用量，以及账号信息。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 目标账号取公共参数 MemberId 转换后的集团成员账号，未传 MemberId 时为当前登录账号自身；重复的成员会去重，结果按 AppID 升序返回；
+//
+// 2. 账号自行购买了容器镜像扫描（包含正式、隔离、试用中的订单）时按自行购买返回；未自行购买但被其他账号共享时按被共享返回；两者都没有时配额字段为 0；
+//
+// 3. 容器镜像扫描配额按订单统一计算，不按账号拆分：ImageScanNum、UsedCount 均为账号所属订单的值，被共享账号返回共享来源订单的值，同一订单下的账号返回相同数值；
+//
+// 4. 订单剩余可扫描次数 = ImageScanNum - UsedCount，试用中的订单与正式订单口径相同；
+//
+// 5. TrialStatus 表示账号所属订单是否试用中：0 非试用（正式、隔离订单或无订单）、1 试用中；试用订单与正式订单的配额字段口径相同，前端据此区分试用中的账号；
+//
+// 6. 账号信息获取失败时 Uin、NickName、Role、Department 返回空字符串、CloudType 返回 0，配额信息仍正常返回。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserImageScanInfoListWithContext(ctx context.Context, request *DescribeUserImageScanInfoListRequest) (response *DescribeUserImageScanInfoListResponse, err error) {
+    if request == nil {
+        request = NewDescribeUserImageScanInfoListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeUserImageScanInfoList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeUserImageScanInfoList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeUserImageScanInfoListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeUserInfoRequest() (request *DescribeUserInfoRequest) {
     request = &DescribeUserInfoRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -41539,6 +48439,126 @@ func (c *Client) DescribeUserInfoWithContext(ctx context.Context, request *Descr
     request.SetContext(ctx)
     
     response = NewDescribeUserInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeUserNetScanInfoListRequest() (request *DescribeUserNetScanInfoListRequest) {
+    request = &DescribeUserNetScanInfoListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeUserNetScanInfoList")
+    
+    
+    return
+}
+
+func NewDescribeUserNetScanInfoListResponse() (response *DescribeUserNetScanInfoListResponse) {
+    response = &DescribeUserNetScanInfoListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeUserNetScanInfoList
+// 查询集团成员账号的网络风险扫描配额信息，用于多账号配额列表展示。
+//
+// 
+//
+// 返回各账号的配额来源（自行购买或被共享）、所属订单的配额和本周期已使用量，以及账号信息。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 目标账号取公共参数 MemberId 转换后的集团成员账号，未传 MemberId 时为当前登录账号自身；重复的成员会去重，结果按 AppID 升序返回；
+//
+// 2. 账号自行购买了网络风险扫描（包含正式、隔离、试用中的订单）时按自行购买返回；未自行购买但被其他账号共享时按被共享返回；两者都没有时配额字段为 0；
+//
+// 3. 网络风险扫描配额按订单统一计算，不按账号拆分：NetScanNum、UsedCount 均为账号所属订单的值，被共享账号返回共享来源订单的值，同一订单下的账号返回相同数值；
+//
+// 4. 试用订单的试用配额同样通过 NetScanNum 返回，订单剩余可扫描次数 = NetScanNum - UsedCount；
+//
+// 5. 账号信息获取失败时 Uin、NickName、Role、Department 返回空字符串、CloudType 返回 0，配额信息仍正常返回。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserNetScanInfoList(request *DescribeUserNetScanInfoListRequest) (response *DescribeUserNetScanInfoListResponse, err error) {
+    return c.DescribeUserNetScanInfoListWithContext(context.Background(), request)
+}
+
+// DescribeUserNetScanInfoList
+// 查询集团成员账号的网络风险扫描配额信息，用于多账号配额列表展示。
+//
+// 
+//
+// 返回各账号的配额来源（自行购买或被共享）、所属订单的配额和本周期已使用量，以及账号信息。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 目标账号取公共参数 MemberId 转换后的集团成员账号，未传 MemberId 时为当前登录账号自身；重复的成员会去重，结果按 AppID 升序返回；
+//
+// 2. 账号自行购买了网络风险扫描（包含正式、隔离、试用中的订单）时按自行购买返回；未自行购买但被其他账号共享时按被共享返回；两者都没有时配额字段为 0；
+//
+// 3. 网络风险扫描配额按订单统一计算，不按账号拆分：NetScanNum、UsedCount 均为账号所属订单的值，被共享账号返回共享来源订单的值，同一订单下的账号返回相同数值；
+//
+// 4. 试用订单的试用配额同样通过 NetScanNum 返回，订单剩余可扫描次数 = NetScanNum - UsedCount；
+//
+// 5. 账号信息获取失败时 Uin、NickName、Role、Department 返回空字符串、CloudType 返回 0，配额信息仍正常返回。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserNetScanInfoListWithContext(ctx context.Context, request *DescribeUserNetScanInfoListRequest) (response *DescribeUserNetScanInfoListResponse, err error) {
+    if request == nil {
+        request = NewDescribeUserNetScanInfoListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeUserNetScanInfoList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeUserNetScanInfoList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeUserNetScanInfoListResponse()
     err = c.Send(request, response)
     return
 }
@@ -49003,6 +56023,166 @@ func (c *Client) ModifyIaCTokenPeriodWithContext(ctx context.Context, request *M
     return
 }
 
+func NewModifyImageBuildRiskWhitelistRequest() (request *ModifyImageBuildRiskWhitelistRequest) {
+    request = &ModifyImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewModifyImageBuildRiskWhitelistResponse() (response *ModifyImageBuildRiskWhitelistResponse) {
+    response = &ModifyImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyImageBuildRiskWhitelist
+// 修改容器镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyImageBuildRiskWhitelist(request *ModifyImageBuildRiskWhitelistRequest) (response *ModifyImageBuildRiskWhitelistResponse, err error) {
+    return c.ModifyImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// ModifyImageBuildRiskWhitelist
+// 修改容器镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyImageBuildRiskWhitelistWithContext(ctx context.Context, request *ModifyImageBuildRiskWhitelistRequest) (response *ModifyImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewModifyImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyImageCICDAccessTokenRequest() (request *ModifyImageCICDAccessTokenRequest) {
+    request = &ModifyImageCICDAccessTokenRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyImageCICDAccessToken")
+    
+    
+    return
+}
+
+func NewModifyImageCICDAccessTokenResponse() (response *ModifyImageCICDAccessTokenResponse) {
+    response = &ModifyImageCICDAccessTokenResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyImageCICDAccessToken
+// 修改镜像扫描CICD访问Token
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyImageCICDAccessToken(request *ModifyImageCICDAccessTokenRequest) (response *ModifyImageCICDAccessTokenResponse, err error) {
+    return c.ModifyImageCICDAccessTokenWithContext(context.Background(), request)
+}
+
+// ModifyImageCICDAccessToken
+// 修改镜像扫描CICD访问Token
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyImageCICDAccessTokenWithContext(ctx context.Context, request *ModifyImageCICDAccessTokenRequest) (response *ModifyImageCICDAccessTokenResponse, err error) {
+    if request == nil {
+        request = NewModifyImageCICDAccessTokenRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyImageCICDAccessToken")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyImageCICDAccessToken require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyImageCICDAccessTokenResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyImageRegistryRequest() (request *ModifyImageRegistryRequest) {
     request = &ModifyImageRegistryRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -49159,6 +56339,86 @@ func (c *Client) ModifyImageRegistryTimedScanTaskConfigWithContext(ctx context.C
     request.SetContext(ctx)
     
     response = NewModifyImageRegistryTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyImageSensitiveFileWhitelistRequest() (request *ModifyImageSensitiveFileWhitelistRequest) {
+    request = &ModifyImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewModifyImageSensitiveFileWhitelistResponse() (response *ModifyImageSensitiveFileWhitelistResponse) {
+    response = &ModifyImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyImageSensitiveFileWhitelist
+// 修改容器镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyImageSensitiveFileWhitelist(request *ModifyImageSensitiveFileWhitelistRequest) (response *ModifyImageSensitiveFileWhitelistResponse, err error) {
+    return c.ModifyImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// ModifyImageSensitiveFileWhitelist
+// 修改容器镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyImageSensitiveFileWhitelistWithContext(ctx context.Context, request *ModifyImageSensitiveFileWhitelistRequest) (response *ModifyImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewModifyImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyImageSensitiveFileWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -49399,6 +56659,406 @@ func (c *Client) ModifyImageVulWhitelistWithContext(ctx context.Context, request
     request.SetContext(ctx)
     
     response = NewModifyImageVulWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLocalImageBuildRiskWhitelistRequest() (request *ModifyLocalImageBuildRiskWhitelistRequest) {
+    request = &ModifyLocalImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLocalImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewModifyLocalImageBuildRiskWhitelistResponse() (response *ModifyLocalImageBuildRiskWhitelistResponse) {
+    response = &ModifyLocalImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLocalImageBuildRiskWhitelist
+// 修改本地镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageBuildRiskWhitelist(request *ModifyLocalImageBuildRiskWhitelistRequest) (response *ModifyLocalImageBuildRiskWhitelistResponse, err error) {
+    return c.ModifyLocalImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// ModifyLocalImageBuildRiskWhitelist
+// 修改本地镜像构建指令风险白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageBuildRiskWhitelistWithContext(ctx context.Context, request *ModifyLocalImageBuildRiskWhitelistRequest) (response *ModifyLocalImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewModifyLocalImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLocalImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLocalImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLocalImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLocalImageSensitiveFileWhitelistRequest() (request *ModifyLocalImageSensitiveFileWhitelistRequest) {
+    request = &ModifyLocalImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLocalImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewModifyLocalImageSensitiveFileWhitelistResponse() (response *ModifyLocalImageSensitiveFileWhitelistResponse) {
+    response = &ModifyLocalImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLocalImageSensitiveFileWhitelist
+// 修改本地镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageSensitiveFileWhitelist(request *ModifyLocalImageSensitiveFileWhitelistRequest) (response *ModifyLocalImageSensitiveFileWhitelistResponse, err error) {
+    return c.ModifyLocalImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// ModifyLocalImageSensitiveFileWhitelist
+// 修改本地镜像敏感文件白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageSensitiveFileWhitelistWithContext(ctx context.Context, request *ModifyLocalImageSensitiveFileWhitelistRequest) (response *ModifyLocalImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewModifyLocalImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLocalImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLocalImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLocalImageSensitiveFileWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLocalImageTimedScanTaskConfigRequest() (request *ModifyLocalImageTimedScanTaskConfigRequest) {
+    request = &ModifyLocalImageTimedScanTaskConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLocalImageTimedScanTaskConfig")
+    
+    
+    return
+}
+
+func NewModifyLocalImageTimedScanTaskConfigResponse() (response *ModifyLocalImageTimedScanTaskConfigResponse) {
+    response = &ModifyLocalImageTimedScanTaskConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLocalImageTimedScanTaskConfig
+// 修改本地镜像定时扫描任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageTimedScanTaskConfig(request *ModifyLocalImageTimedScanTaskConfigRequest) (response *ModifyLocalImageTimedScanTaskConfigResponse, err error) {
+    return c.ModifyLocalImageTimedScanTaskConfigWithContext(context.Background(), request)
+}
+
+// ModifyLocalImageTimedScanTaskConfig
+// 修改本地镜像定时扫描任务配置
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageTimedScanTaskConfigWithContext(ctx context.Context, request *ModifyLocalImageTimedScanTaskConfigRequest) (response *ModifyLocalImageTimedScanTaskConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyLocalImageTimedScanTaskConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLocalImageTimedScanTaskConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLocalImageTimedScanTaskConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLocalImageTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLocalImageVirusWhitelistRequest() (request *ModifyLocalImageVirusWhitelistRequest) {
+    request = &ModifyLocalImageVirusWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLocalImageVirusWhitelist")
+    
+    
+    return
+}
+
+func NewModifyLocalImageVirusWhitelistResponse() (response *ModifyLocalImageVirusWhitelistResponse) {
+    response = &ModifyLocalImageVirusWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLocalImageVirusWhitelist
+// 修改本地镜像木马白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageVirusWhitelist(request *ModifyLocalImageVirusWhitelistRequest) (response *ModifyLocalImageVirusWhitelistResponse, err error) {
+    return c.ModifyLocalImageVirusWhitelistWithContext(context.Background(), request)
+}
+
+// ModifyLocalImageVirusWhitelist
+// 修改本地镜像木马白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageVirusWhitelistWithContext(ctx context.Context, request *ModifyLocalImageVirusWhitelistRequest) (response *ModifyLocalImageVirusWhitelistResponse, err error) {
+    if request == nil {
+        request = NewModifyLocalImageVirusWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLocalImageVirusWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLocalImageVirusWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLocalImageVirusWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLocalImageVulWhitelistRequest() (request *ModifyLocalImageVulWhitelistRequest) {
+    request = &ModifyLocalImageVulWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLocalImageVulWhitelist")
+    
+    
+    return
+}
+
+func NewModifyLocalImageVulWhitelistResponse() (response *ModifyLocalImageVulWhitelistResponse) {
+    response = &ModifyLocalImageVulWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLocalImageVulWhitelist
+// 修改本地镜像漏洞白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageVulWhitelist(request *ModifyLocalImageVulWhitelistRequest) (response *ModifyLocalImageVulWhitelistResponse, err error) {
+    return c.ModifyLocalImageVulWhitelistWithContext(context.Background(), request)
+}
+
+// ModifyLocalImageVulWhitelist
+// 修改本地镜像漏洞白名单
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageVulWhitelistWithContext(ctx context.Context, request *ModifyLocalImageVulWhitelistRequest) (response *ModifyLocalImageVulWhitelistResponse, err error) {
+    if request == nil {
+        request = NewModifyLocalImageVulWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLocalImageVulWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLocalImageVulWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLocalImageVulWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -52307,6 +59967,116 @@ func (c *Client) ModifySecurityScoreRuleWithContext(ctx context.Context, request
     return
 }
 
+func NewModifyShareQuotaRequest() (request *ModifyShareQuotaRequest) {
+    request = &ModifyShareQuotaRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyShareQuota")
+    
+    
+    return
+}
+
+func NewModifyShareQuotaResponse() (response *ModifyShareQuotaResponse) {
+    response = &ModifyShareQuotaResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyShareQuota
+// 修改当前账号各计费模块的共享账号列表，用于「编辑共享配额」弹窗提交。
+//
+// 
+//
+// 按模块全量替换共享账号集合：传入某个模块最终的共享账号列表，不在列表中的账号将取消共享；传入空数组表示关闭该模块的共享。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 仅管理员或委派管理员可调用，普通成员调用返回参数错误；
+//
+// 2. 共享账号需在组织成员范围内且可由订单账号管理，不要求在本次 MemberId 所选列表中，重复账号自动去重，同一模块不可重复传入；
+//
+// 3. 不可管理账号及冲突账号自动剔除且不阻断请求，剔除原因如下：
+//
+// SELF：共享账号包含操作者自身
+//
+// NOT_MANAGED：该账号不在当前订单账号的可管理范围内
+//
+// SELF_BOUGHT：该账号已自行购买本模块配额
+//
+// SHARED_BY_OTHER：该账号已被其他账号共享本模块配额
+//
+// 4. 各模块独立处理，单个模块失败不影响其他模块，可通过 ModuleResults 的 Status 与 Msg 判断各模块结果；
+//
+// 5. 传入的账号被全部剔除时仍执行全量替换（共享列表会被置空），ModuleResults 对应项 Msg 返回 all shared appids skipped；
+//
+// 6. 仅支持上述统一共享模块。请求包含 COS_AUDIT 或其他不支持的模块时整体返回参数错误，不写入任何模块；COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyShareQuota(request *ModifyShareQuotaRequest) (response *ModifyShareQuotaResponse, err error) {
+    return c.ModifyShareQuotaWithContext(context.Background(), request)
+}
+
+// ModifyShareQuota
+// 修改当前账号各计费模块的共享账号列表，用于「编辑共享配额」弹窗提交。
+//
+// 
+//
+// 按模块全量替换共享账号集合：传入某个模块最终的共享账号列表，不在列表中的账号将取消共享；传入空数组表示关闭该模块的共享。
+//
+// 
+//
+// 补充说明：
+//
+// 1. 仅管理员或委派管理员可调用，普通成员调用返回参数错误；
+//
+// 2. 共享账号需在组织成员范围内且可由订单账号管理，不要求在本次 MemberId 所选列表中，重复账号自动去重，同一模块不可重复传入；
+//
+// 3. 不可管理账号及冲突账号自动剔除且不阻断请求，剔除原因如下：
+//
+// SELF：共享账号包含操作者自身
+//
+// NOT_MANAGED：该账号不在当前订单账号的可管理范围内
+//
+// SELF_BOUGHT：该账号已自行购买本模块配额
+//
+// SHARED_BY_OTHER：该账号已被其他账号共享本模块配额
+//
+// 4. 各模块独立处理，单个模块失败不影响其他模块，可通过 ModuleResults 的 Status 与 Msg 判断各模块结果；
+//
+// 5. 传入的账号被全部剔除时仍执行全量替换（共享列表会被置空），ModuleResults 对应项 Msg 返回 all shared appids skipped；
+//
+// 6. 仅支持上述统一共享模块。请求包含 COS_AUDIT 或其他不支持的模块时整体返回参数错误，不写入任何模块；COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyShareQuotaWithContext(ctx context.Context, request *ModifyShareQuotaRequest) (response *ModifyShareQuotaResponse, err error) {
+    if request == nil {
+        request = NewModifyShareQuotaRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyShareQuota")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyShareQuota require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyShareQuotaResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyShareUserAKRequest() (request *ModifyShareUserAKRequest) {
     request = &ModifyShareUserAKRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -54085,6 +61855,86 @@ func (c *Client) StopImageRegistryScanTaskWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewStopImageRegistryScanTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewStopLocalImageScanTaskRequest() (request *StopLocalImageScanTaskRequest) {
+    request = &StopLocalImageScanTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "StopLocalImageScanTask")
+    
+    
+    return
+}
+
+func NewStopLocalImageScanTaskResponse() (response *StopLocalImageScanTaskResponse) {
+    response = &StopLocalImageScanTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// StopLocalImageScanTask
+// 停止本地镜像扫描任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) StopLocalImageScanTask(request *StopLocalImageScanTaskRequest) (response *StopLocalImageScanTaskResponse, err error) {
+    return c.StopLocalImageScanTaskWithContext(context.Background(), request)
+}
+
+// StopLocalImageScanTask
+// 停止本地镜像扫描任务
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) StopLocalImageScanTaskWithContext(ctx context.Context, request *StopLocalImageScanTaskRequest) (response *StopLocalImageScanTaskResponse, err error) {
+    if request == nil {
+        request = NewStopLocalImageScanTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "StopLocalImageScanTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("StopLocalImageScanTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewStopLocalImageScanTaskResponse()
     err = c.Send(request, response)
     return
 }

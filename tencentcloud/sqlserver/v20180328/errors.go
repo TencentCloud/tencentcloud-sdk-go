@@ -47,6 +47,9 @@ const (
 	// 不支持此类操作。
 	FAILEDOPERATION_NOTSUPPORT = "FailedOperation.NotSupport"
 
+	// 操作超时
+	FAILEDOPERATION_OPERATIONTIMEOUTERROR = "FailedOperation.OperationTimeoutError"
+
 	// 查询订单失败。
 	FAILEDOPERATION_QUERYORDERFAILED = "FailedOperation.QueryOrderFailed"
 
@@ -134,6 +137,9 @@ const (
 	// 账户备注内容不合法。
 	INVALIDPARAMETERVALUE_ACCOUNTREMARKISILLEGAL = "InvalidParameterValue.AccountRemarkIsIllegal"
 
+	// InvalidParameterValue.ActionId
+	INVALIDPARAMETERVALUE_ACTIONID = "InvalidParameterValue.ActionId"
+
 	// 管理员账号只能申请一个。
 	INVALIDPARAMETERVALUE_ADMINACCOUNTNOTUNIQUE = "InvalidParameterValue.AdminAccountNotUnique"
 
@@ -170,6 +176,9 @@ const (
 	// 数据库备注内容不合法。
 	INVALIDPARAMETERVALUE_DATABASEREMARKISILLEGAL = "InvalidParameterValue.DataBaseRemarkIsIllegal"
 
+	// InvalidParameterValue.EndTime
+	INVALIDPARAMETERVALUE_ENDTIME = "InvalidParameterValue.EndTime"
+
 	// 参数错误，GRANT 值非法。
 	INVALIDPARAMETERVALUE_GRANTISILLEGAL = "InvalidParameterValue.GrantIsIllegal"
 
@@ -185,6 +194,9 @@ const (
 	// 实例扩容容量低于当前容量。
 	INVALIDPARAMETERVALUE_INSTANCEEXPANDVOLUMELOW = "InvalidParameterValue.InstanceExpandVolumeLow"
 
+	// InvalidParameterValue.InstanceId
+	INVALIDPARAMETERVALUE_INSTANCEID = "InvalidParameterValue.InstanceId"
+
 	// 实例名称存在非法字符。
 	INVALIDPARAMETERVALUE_INSTANCENAMEISILLEGAL = "InvalidParameterValue.InstanceNameIsIllegal"
 
@@ -196,6 +208,12 @@ const (
 
 	// 是CVM类型。
 	INVALIDPARAMETERVALUE_ONCVMTYPENOTSUPPORTED = "InvalidParameterValue.OnCvmTypeNotSupported"
+
+	// InvalidParameterValue.PageIndex
+	INVALIDPARAMETERVALUE_PAGEINDEX = "InvalidParameterValue.PageIndex"
+
+	// InvalidParameterValue.PageSize
+	INVALIDPARAMETERVALUE_PAGESIZE = "InvalidParameterValue.PageSize"
 
 	// 参数类型错误。
 	INVALIDPARAMETERVALUE_PARAMETERTYPEERROR = "InvalidParameterValue.ParameterTypeError"
@@ -217,6 +235,18 @@ const (
 
 	// 安全组ID非法。
 	INVALIDPARAMETERVALUE_SECURITYGROUPIDISILLEGAL = "InvalidParameterValue.SecurityGroupIdIsIllegal"
+
+	// InvalidParameterValue.SortColumn
+	INVALIDPARAMETERVALUE_SORTCOLUMN = "InvalidParameterValue.SortColumn"
+
+	// InvalidParameterValue.SortDirection
+	INVALIDPARAMETERVALUE_SORTDIRECTION = "InvalidParameterValue.SortDirection"
+
+	// InvalidParameterValue.StartTime
+	INVALIDPARAMETERVALUE_STARTTIME = "InvalidParameterValue.StartTime"
+
+	// InvalidParameterValue.TimeRange
+	INVALIDPARAMETERVALUE_TIMERANGE = "InvalidParameterValue.TimeRange"
 
 	// 数据库超过限制。
 	LIMITEXCEEDED_TOOMANYDB = "LimitExceeded.TooManyDB"

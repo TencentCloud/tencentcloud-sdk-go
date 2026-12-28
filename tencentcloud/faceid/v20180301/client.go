@@ -1833,8 +1833,11 @@ func NewIdCardVerificationResponse() (response *IdCardVerificationResponse) {
 //
 // 可能返回的错误码:
 //  AUTHFAILURE_INVALIDAUTHORIZATION = "AuthFailure.InvalidAuthorization"
+//  FAILEDOPERATION_DAILYQUOTAEXCEEDED = "FailedOperation.DailyQuotaExceeded"
 //  FAILEDOPERATION_DECRYPTSYSTEMERROR = "FailedOperation.DecryptSystemError"
+//  FAILEDOPERATION_MONTHLYQUOTAEXCEEDED = "FailedOperation.MonthlyQuotaExceeded"
 //  FAILEDOPERATION_STSUNAUTHERRERROR = "FailedOperation.StsUnAuthErrError"
+//  FAILEDOPERATION_TOTALQUOTAEXCEEDED = "FailedOperation.TotalQuotaExceeded"
 //  FAILEDOPERATION_UNKNOWN = "FailedOperation.UnKnown"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETER_UNSUPPORTENCRYPTFIELD = "InvalidParameter.UnsupportEncryptField"
@@ -1852,8 +1855,11 @@ func (c *Client) IdCardVerification(request *IdCardVerificationRequest) (respons
 //
 // 可能返回的错误码:
 //  AUTHFAILURE_INVALIDAUTHORIZATION = "AuthFailure.InvalidAuthorization"
+//  FAILEDOPERATION_DAILYQUOTAEXCEEDED = "FailedOperation.DailyQuotaExceeded"
 //  FAILEDOPERATION_DECRYPTSYSTEMERROR = "FailedOperation.DecryptSystemError"
+//  FAILEDOPERATION_MONTHLYQUOTAEXCEEDED = "FailedOperation.MonthlyQuotaExceeded"
 //  FAILEDOPERATION_STSUNAUTHERRERROR = "FailedOperation.StsUnAuthErrError"
+//  FAILEDOPERATION_TOTALQUOTAEXCEEDED = "FailedOperation.TotalQuotaExceeded"
 //  FAILEDOPERATION_UNKNOWN = "FailedOperation.UnKnown"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETER_UNSUPPORTENCRYPTFIELD = "InvalidParameter.UnsupportEncryptField"

@@ -45,6 +45,62 @@ func NewClient(credential common.CredentialIface, region string, clientProfile *
 }
 
 
+func NewAddDBCustomClusterContainerSubnetsRequest() (request *AddDBCustomClusterContainerSubnetsRequest) {
+    request = &AddDBCustomClusterContainerSubnetsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("dbdc", APIVersion, "AddDBCustomClusterContainerSubnets")
+    
+    
+    return
+}
+
+func NewAddDBCustomClusterContainerSubnetsResponse() (response *AddDBCustomClusterContainerSubnetsResponse) {
+    response = &AddDBCustomClusterContainerSubnetsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// AddDBCustomClusterContainerSubnets
+// 该接口（AddDBCustomClusterContainerSubnets）用于增加 DB Custom 集群的容器子网。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) AddDBCustomClusterContainerSubnets(request *AddDBCustomClusterContainerSubnetsRequest) (response *AddDBCustomClusterContainerSubnetsResponse, err error) {
+    return c.AddDBCustomClusterContainerSubnetsWithContext(context.Background(), request)
+}
+
+// AddDBCustomClusterContainerSubnets
+// 该接口（AddDBCustomClusterContainerSubnets）用于增加 DB Custom 集群的容器子网。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) AddDBCustomClusterContainerSubnetsWithContext(ctx context.Context, request *AddDBCustomClusterContainerSubnetsRequest) (response *AddDBCustomClusterContainerSubnetsResponse, err error) {
+    if request == nil {
+        request = NewAddDBCustomClusterContainerSubnetsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "dbdc", APIVersion, "AddDBCustomClusterContainerSubnets")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("AddDBCustomClusterContainerSubnets require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewAddDBCustomClusterContainerSubnetsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewAddNodesToDBCustomClusterRequest() (request *AddNodesToDBCustomClusterRequest) {
     request = &AddNodesToDBCustomClusterRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -433,6 +489,174 @@ func (c *Client) DeleteDBCustomNodesDisasterRecoverGroupWithContext(ctx context.
     request.SetContext(ctx)
     
     response = NewDeleteDBCustomNodesDisasterRecoverGroupResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDBCustomAddonsRequest() (request *DescribeDBCustomAddonsRequest) {
+    request = &DescribeDBCustomAddonsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("dbdc", APIVersion, "DescribeDBCustomAddons")
+    
+    
+    return
+}
+
+func NewDescribeDBCustomAddonsResponse() (response *DescribeDBCustomAddonsResponse) {
+    response = &DescribeDBCustomAddonsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDBCustomAddons
+// 该接口（DescribeDBCustomAddons）用于查询 DB Custom 支持的组件列表。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeDBCustomAddons(request *DescribeDBCustomAddonsRequest) (response *DescribeDBCustomAddonsResponse, err error) {
+    return c.DescribeDBCustomAddonsWithContext(context.Background(), request)
+}
+
+// DescribeDBCustomAddons
+// 该接口（DescribeDBCustomAddons）用于查询 DB Custom 支持的组件列表。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeDBCustomAddonsWithContext(ctx context.Context, request *DescribeDBCustomAddonsRequest) (response *DescribeDBCustomAddonsResponse, err error) {
+    if request == nil {
+        request = NewDescribeDBCustomAddonsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "dbdc", APIVersion, "DescribeDBCustomAddons")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDBCustomAddons require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDBCustomAddonsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDBCustomClusterAddonConfigRequest() (request *DescribeDBCustomClusterAddonConfigRequest) {
+    request = &DescribeDBCustomClusterAddonConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("dbdc", APIVersion, "DescribeDBCustomClusterAddonConfig")
+    
+    
+    return
+}
+
+func NewDescribeDBCustomClusterAddonConfigResponse() (response *DescribeDBCustomClusterAddonConfigResponse) {
+    response = &DescribeDBCustomClusterAddonConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDBCustomClusterAddonConfig
+// 该接口（DescribeDBCustomClusterAddonConfig）用于查询 DB Custom 集群中组件的配置。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeDBCustomClusterAddonConfig(request *DescribeDBCustomClusterAddonConfigRequest) (response *DescribeDBCustomClusterAddonConfigResponse, err error) {
+    return c.DescribeDBCustomClusterAddonConfigWithContext(context.Background(), request)
+}
+
+// DescribeDBCustomClusterAddonConfig
+// 该接口（DescribeDBCustomClusterAddonConfig）用于查询 DB Custom 集群中组件的配置。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeDBCustomClusterAddonConfigWithContext(ctx context.Context, request *DescribeDBCustomClusterAddonConfigRequest) (response *DescribeDBCustomClusterAddonConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeDBCustomClusterAddonConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "dbdc", APIVersion, "DescribeDBCustomClusterAddonConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDBCustomClusterAddonConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDBCustomClusterAddonConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDBCustomClusterAddonsRequest() (request *DescribeDBCustomClusterAddonsRequest) {
+    request = &DescribeDBCustomClusterAddonsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("dbdc", APIVersion, "DescribeDBCustomClusterAddons")
+    
+    
+    return
+}
+
+func NewDescribeDBCustomClusterAddonsResponse() (response *DescribeDBCustomClusterAddonsResponse) {
+    response = &DescribeDBCustomClusterAddonsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDBCustomClusterAddons
+// 该接口（DescribeDBCustomClusterAddons）用于查询 DB Custom 集群的组件列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeDBCustomClusterAddons(request *DescribeDBCustomClusterAddonsRequest) (response *DescribeDBCustomClusterAddonsResponse, err error) {
+    return c.DescribeDBCustomClusterAddonsWithContext(context.Background(), request)
+}
+
+// DescribeDBCustomClusterAddons
+// 该接口（DescribeDBCustomClusterAddons）用于查询 DB Custom 集群的组件列表
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeDBCustomClusterAddonsWithContext(ctx context.Context, request *DescribeDBCustomClusterAddonsRequest) (response *DescribeDBCustomClusterAddonsResponse, err error) {
+    if request == nil {
+        request = NewDescribeDBCustomClusterAddonsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "dbdc", APIVersion, "DescribeDBCustomClusterAddons")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDBCustomClusterAddons require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDBCustomClusterAddonsResponse()
     err = c.Send(request, response)
     return
 }
@@ -1791,6 +2015,62 @@ func (c *Client) IsolateDBCustomNodeWithContext(ctx context.Context, request *Is
     request.SetContext(ctx)
     
     response = NewIsolateDBCustomNodeResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyDBCustomClusterAddonRequest() (request *ModifyDBCustomClusterAddonRequest) {
+    request = &ModifyDBCustomClusterAddonRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("dbdc", APIVersion, "ModifyDBCustomClusterAddon")
+    
+    
+    return
+}
+
+func NewModifyDBCustomClusterAddonResponse() (response *ModifyDBCustomClusterAddonResponse) {
+    response = &ModifyDBCustomClusterAddonResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyDBCustomClusterAddon
+// 该接口（ModifyDBCustomClusterAddon）用于修改 DB Custom 集群中组件的配置。包括：开启/关闭集群中的某个组件，或者修改组件的运行配置。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyDBCustomClusterAddon(request *ModifyDBCustomClusterAddonRequest) (response *ModifyDBCustomClusterAddonResponse, err error) {
+    return c.ModifyDBCustomClusterAddonWithContext(context.Background(), request)
+}
+
+// ModifyDBCustomClusterAddon
+// 该接口（ModifyDBCustomClusterAddon）用于修改 DB Custom 集群中组件的配置。包括：开启/关闭集群中的某个组件，或者修改组件的运行配置。
+//
+// 可能返回的错误码:
+//  AUTHFAILURE = "AuthFailure"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyDBCustomClusterAddonWithContext(ctx context.Context, request *ModifyDBCustomClusterAddonRequest) (response *ModifyDBCustomClusterAddonResponse, err error) {
+    if request == nil {
+        request = NewModifyDBCustomClusterAddonRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "dbdc", APIVersion, "ModifyDBCustomClusterAddon")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyDBCustomClusterAddon require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyDBCustomClusterAddonResponse()
     err = c.Send(request, response)
     return
 }

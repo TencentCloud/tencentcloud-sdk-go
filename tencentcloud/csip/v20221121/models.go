@@ -3975,6 +3975,74 @@ func (r *BatchModifyBaselinePolicyResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type BatchModifyImageBuildRiskWhitelistRequestParams struct {
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type BatchModifyImageBuildRiskWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *BatchModifyImageBuildRiskWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyImageBuildRiskWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "BatchModifyImageBuildRiskWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyImageBuildRiskWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type BatchModifyImageBuildRiskWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *BatchModifyImageBuildRiskWhitelistResponseParams `json:"Response"`
+}
+
+func (r *BatchModifyImageBuildRiskWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyImageBuildRiskWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type BatchModifyImageRegistryTimedScanTaskConfigRequestParams struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
@@ -4060,6 +4128,74 @@ func (r *BatchModifyImageRegistryTimedScanTaskConfigResponse) ToJsonString() str
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *BatchModifyImageRegistryTimedScanTaskConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyImageSensitiveFileWhitelistRequestParams struct {
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type BatchModifyImageSensitiveFileWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *BatchModifyImageSensitiveFileWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyImageSensitiveFileWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "BatchModifyImageSensitiveFileWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyImageSensitiveFileWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type BatchModifyImageSensitiveFileWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *BatchModifyImageSensitiveFileWhitelistResponseParams `json:"Response"`
+}
+
+func (r *BatchModifyImageSensitiveFileWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyImageSensitiveFileWhitelistResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -4264,6 +4400,367 @@ func (r *BatchModifyImageVulWhitelistResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *BatchModifyImageVulWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyLocalImageBuildRiskWhitelistRequestParams struct {
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type BatchModifyLocalImageBuildRiskWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *BatchModifyLocalImageBuildRiskWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyLocalImageBuildRiskWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "BatchModifyLocalImageBuildRiskWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyLocalImageBuildRiskWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type BatchModifyLocalImageBuildRiskWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *BatchModifyLocalImageBuildRiskWhitelistResponseParams `json:"Response"`
+}
+
+func (r *BatchModifyLocalImageBuildRiskWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyLocalImageBuildRiskWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyLocalImageSensitiveFileWhitelistRequestParams struct {
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type BatchModifyLocalImageSensitiveFileWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *BatchModifyLocalImageSensitiveFileWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyLocalImageSensitiveFileWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "BatchModifyLocalImageSensitiveFileWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyLocalImageSensitiveFileWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type BatchModifyLocalImageSensitiveFileWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *BatchModifyLocalImageSensitiveFileWhitelistResponseParams `json:"Response"`
+}
+
+func (r *BatchModifyLocalImageSensitiveFileWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyLocalImageSensitiveFileWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyLocalImageTimedScanTaskConfigRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>任务id</p>
+	Id []*uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>是否启用</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+	ScanType []*string `json:"ScanType,omitnil,omitempty" name:"ScanType"`
+
+	// <p>定时任务调度配置</p>
+	Schedule *ImageScanScheduleConfig `json:"Schedule,omitnil,omitempty" name:"Schedule"`
+
+	// <p>超时时间，单位秒</p>
+	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
+}
+
+type BatchModifyLocalImageTimedScanTaskConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>任务id</p>
+	Id []*uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>是否启用</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+	ScanType []*string `json:"ScanType,omitnil,omitempty" name:"ScanType"`
+
+	// <p>定时任务调度配置</p>
+	Schedule *ImageScanScheduleConfig `json:"Schedule,omitnil,omitempty" name:"Schedule"`
+
+	// <p>超时时间，单位秒</p>
+	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
+}
+
+func (r *BatchModifyLocalImageTimedScanTaskConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyLocalImageTimedScanTaskConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Enable")
+	delete(f, "ScanType")
+	delete(f, "Schedule")
+	delete(f, "Timeout")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "BatchModifyLocalImageTimedScanTaskConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyLocalImageTimedScanTaskConfigResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type BatchModifyLocalImageTimedScanTaskConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *BatchModifyLocalImageTimedScanTaskConfigResponseParams `json:"Response"`
+}
+
+func (r *BatchModifyLocalImageTimedScanTaskConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyLocalImageTimedScanTaskConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyLocalImageVirusWhitelistRequestParams struct {
+	// <p>木马白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type BatchModifyLocalImageVirusWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>木马白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *BatchModifyLocalImageVirusWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyLocalImageVirusWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "BatchModifyLocalImageVirusWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyLocalImageVirusWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type BatchModifyLocalImageVirusWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *BatchModifyLocalImageVirusWhitelistResponseParams `json:"Response"`
+}
+
+func (r *BatchModifyLocalImageVirusWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyLocalImageVirusWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyLocalImageVulWhitelistRequestParams struct {
+	// <p>漏洞白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type BatchModifyLocalImageVulWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>漏洞白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *BatchModifyLocalImageVulWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyLocalImageVulWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "BatchModifyLocalImageVulWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type BatchModifyLocalImageVulWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type BatchModifyLocalImageVulWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *BatchModifyLocalImageVulWhitelistResponseParams `json:"Response"`
+}
+
+func (r *BatchModifyLocalImageVulWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *BatchModifyLocalImageVulWhitelistResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -4527,6 +5024,20 @@ type CICDToken struct {
 
 	// <p>最近扫描时间</p>
 	LastScanTime *string `json:"LastScanTime,omitnil,omitempty" name:"LastScanTime"`
+}
+
+type CLSConfigDetailV2 struct {
+	// <p>账号 AppId</p>
+	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
+
+	// <p>CLS 账号 UIN</p>
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// <p>地域</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>成员 ID</p>
+	MemberId *string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type CLSRegionGroupInfo struct {
@@ -5783,6 +6294,63 @@ type ClusterCustomParameters struct {
 	// 是否精确匹配
 	// 默认值：false
 	ExactMatch *bool `json:"ExactMatch,omitnil,omitempty" name:"ExactMatch"`
+}
+
+type ClusterDefendQuotaGroup struct {
+	// 本组账号 AppID 列表，为请求账号中属于本组的账号。最多与请求账号数相同，不重复，顺序与请求一致。
+	AppIDList []*int64 `json:"AppIDList,omitnil,omitempty" name:"AppIDList"`
+
+	// 主机旗舰版授权额度池。
+	HostLicense *ClusterDefendQuotaPool `json:"HostLicense,omitnil,omitempty" name:"HostLicense"`
+
+	// 容器防护核数额度池。
+	ContainerCore *ClusterDefendQuotaPool `json:"ContainerCore,omitnil,omitempty" name:"ContainerCore"`
+}
+
+type ClusterDefendQuotaPool struct {
+	// 是否存在有效订单。true 表示存在有效订单（含正常、隔离、试用中），false 表示无有效订单，此时其余数值字段为 0、SharedAppList 为空数组。
+	HasOrder *bool `json:"HasOrder,omitnil,omitempty" name:"HasOrder"`
+
+	// 额度是否来自试用订单。true 表示试用中，此类额度不可共享、不可直接扩容，到期后额度失效。
+	IsTrial *bool `json:"IsTrial,omitnil,omitempty" name:"IsTrial"`
+
+	// 额度池订单是否已开启弹性扩容，与计费方式无关。主机池取订单的自动扩容总开关（预付费自动加购与后付费弹性两种模式都为已开启），容器池取容器弹性扩容开关。true 表示订单已开启弹性扩容，false 表示未开启，无有效订单时也为 false。该字段仅回显订单开关，超额部分是否可继续使用及是否按量计费，还取决于订单状态、到期时间与后付费资源开通情况，由开启防护的额度校验与计费链路判定。
+	ElasticEnabled *bool `json:"ElasticEnabled,omitnil,omitempty" name:"ElasticEnabled"`
+
+	// 订单账号 AppID。无有效订单时为 0。
+	OwnerAppID *int64 `json:"OwnerAppID,omitnil,omitempty" name:"OwnerAppID"`
+
+	// 订单账号 UIN。无有效订单时为空字符串。
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// 订单账号昵称。无有效订单时为空字符串。
+	OwnerNickName *string `json:"OwnerNickName,omitnil,omitempty" name:"OwnerNickName"`
+
+	// 是否可直接扩容。true 表示当前登录账号为订单账号且订单非试用订单；false 表示需前往订单账号扩容或试用订单需先购买转正。
+	CanExpand *bool `json:"CanExpand,omitnil,omitempty" name:"CanExpand"`
+
+	// 购买量。主机旗舰版授权单位为个，容器防护核数单位为核。
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// 用量，为订单账号与全部共享账号的合计。主机旗舰版授权为已绑定授权数，单位为个；容器防护核数为已开启防护集群的计费核数之和（向上取整），单位为核。
+	Used *int64 `json:"Used,omitnil,omitempty" name:"Used"`
+
+	// 剩余量，等于购买量减用量，最小为 0。
+	Remain *int64 `json:"Remain,omitnil,omitempty" name:"Remain"`
+
+	// 共享账号列表，不含订单账号，不重复。无共享或无有效订单时为空数组。
+	SharedAppList []*ClusterDefendQuotaShareApp `json:"SharedAppList,omitnil,omitempty" name:"SharedAppList"`
+}
+
+type ClusterDefendQuotaShareApp struct {
+	// 账号 AppID。
+	AppID *int64 `json:"AppID,omitnil,omitempty" name:"AppID"`
+
+	// 账号 UIN。
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// 账号昵称。
+	NickName *string `json:"NickName,omitnil,omitempty" name:"NickName"`
 }
 
 type ClusterIDWithAppIdItem struct {
@@ -13244,6 +13812,322 @@ func (r *CreateImageAssociatedHostListExportJobResponse) FromJsonString(s string
 }
 
 // Predefined struct for user
+type CreateImageAssociatedSuperNodeListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateImageAssociatedSuperNodeListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateImageAssociatedSuperNodeListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageAssociatedSuperNodeListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateImageAssociatedSuperNodeListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageAssociatedSuperNodeListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateImageAssociatedSuperNodeListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateImageAssociatedSuperNodeListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateImageAssociatedSuperNodeListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageAssociatedSuperNodeListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageBuildRiskListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateImageBuildRiskListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateImageBuildRiskListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageBuildRiskListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateImageBuildRiskListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageBuildRiskListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateImageBuildRiskListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateImageBuildRiskListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateImageBuildRiskListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageBuildRiskListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageBuildRiskWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>构建风险规则id</p>
+	BuildRuleIds []*uint64 `json:"BuildRuleIds,omitnil,omitempty" name:"BuildRuleIds"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type CreateImageBuildRiskWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>构建风险规则id</p>
+	BuildRuleIds []*uint64 `json:"BuildRuleIds,omitnil,omitempty" name:"BuildRuleIds"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *CreateImageBuildRiskWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageBuildRiskWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "BuildRuleIds")
+	delete(f, "Scope")
+	delete(f, "Remark")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateImageBuildRiskWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageBuildRiskWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateImageBuildRiskWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateImageBuildRiskWhitelistResponseParams `json:"Response"`
+}
+
+func (r *CreateImageBuildRiskWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageBuildRiskWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageCICDAccessTokenRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>CI/CD名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>扫描结果存储时长(30/60/90/120/150/180天)</p><p>单位：天</p>
+	Period *uint64 `json:"Period,omitnil,omitempty" name:"Period"`
+}
+
+type CreateImageCICDAccessTokenRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>CI/CD名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>扫描结果存储时长(30/60/90/120/150/180天)</p><p>单位：天</p>
+	Period *uint64 `json:"Period,omitnil,omitempty" name:"Period"`
+}
+
+func (r *CreateImageCICDAccessTokenRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageCICDAccessTokenRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Name")
+	delete(f, "Period")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateImageCICDAccessTokenRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageCICDAccessTokenResponseParams struct {
+	// <p>接入Token</p>
+	Token *string `json:"Token,omitnil,omitempty" name:"Token"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateImageCICDAccessTokenResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateImageCICDAccessTokenResponseParams `json:"Response"`
+}
+
+func (r *CreateImageCICDAccessTokenResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageCICDAccessTokenResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateImageComponentListExportJobRequestParams struct {
 	// <p>镜像id</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
@@ -13807,6 +14691,166 @@ func (r *CreateImageRegistryTimedScanTaskConfigResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateImageRegistryTimedScanTaskConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageSensitiveFileListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateImageSensitiveFileListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateImageSensitiveFileListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageSensitiveFileListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateImageSensitiveFileListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageSensitiveFileListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateImageSensitiveFileListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateImageSensitiveFileListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateImageSensitiveFileListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageSensitiveFileListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageSensitiveFileWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感文件聚合Id</p>
+	SecretFileAggIds []*string `json:"SecretFileAggIds,omitnil,omitempty" name:"SecretFileAggIds"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type CreateImageSensitiveFileWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感文件聚合Id</p>
+	SecretFileAggIds []*string `json:"SecretFileAggIds,omitnil,omitempty" name:"SecretFileAggIds"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *CreateImageSensitiveFileWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageSensitiveFileWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "SecretFileAggIds")
+	delete(f, "Scope")
+	delete(f, "Remark")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateImageSensitiveFileWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateImageSensitiveFileWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateImageSensitiveFileWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateImageSensitiveFileWhitelistResponseParams `json:"Response"`
+}
+
+func (r *CreateImageSensitiveFileWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateImageSensitiveFileWhitelistResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -14400,6 +15444,1692 @@ func (r *CreateImageVulWhitelistResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateImageVulWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssetComponentListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>保存文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageAssetComponentListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>保存文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageAssetComponentListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssetComponentListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageAssetComponentListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssetComponentListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageAssetComponentListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageAssetComponentListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageAssetComponentListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssetComponentListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssetComponentRelatedImageListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>组件id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageAssetComponentRelatedImageListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>组件id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageAssetComponentRelatedImageListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssetComponentRelatedImageListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageAssetComponentRelatedImageListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssetComponentRelatedImageListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageAssetComponentRelatedImageListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageAssetComponentRelatedImageListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageAssetComponentRelatedImageListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssetComponentRelatedImageListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssetListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageAssetListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageAssetListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssetListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageAssetListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssetListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageAssetListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageAssetListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageAssetListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssetListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssociatedClusterListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageAssociatedClusterListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageAssociatedClusterListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssociatedClusterListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageAssociatedClusterListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssociatedClusterListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageAssociatedClusterListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageAssociatedClusterListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageAssociatedClusterListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssociatedClusterListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssociatedContainerListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageAssociatedContainerListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageAssociatedContainerListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssociatedContainerListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageAssociatedContainerListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssociatedContainerListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageAssociatedContainerListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageAssociatedContainerListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageAssociatedContainerListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssociatedContainerListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssociatedHostListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageAssociatedHostListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageAssociatedHostListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssociatedHostListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageAssociatedHostListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssociatedHostListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageAssociatedHostListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageAssociatedHostListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageAssociatedHostListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssociatedHostListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssociatedSuperNodeListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageAssociatedSuperNodeListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageAssociatedSuperNodeListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssociatedSuperNodeListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageAssociatedSuperNodeListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageAssociatedSuperNodeListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageAssociatedSuperNodeListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageAssociatedSuperNodeListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageAssociatedSuperNodeListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageAssociatedSuperNodeListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageBuildRiskListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageBuildRiskListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageBuildRiskListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageBuildRiskListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageBuildRiskListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageBuildRiskListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageBuildRiskListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageBuildRiskListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageBuildRiskListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageBuildRiskListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageBuildRiskWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>构建风险规则id</p>
+	BuildRuleIds []*uint64 `json:"BuildRuleIds,omitnil,omitempty" name:"BuildRuleIds"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type CreateLocalImageBuildRiskWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>构建风险规则id</p>
+	BuildRuleIds []*uint64 `json:"BuildRuleIds,omitnil,omitempty" name:"BuildRuleIds"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *CreateLocalImageBuildRiskWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageBuildRiskWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "BuildRuleIds")
+	delete(f, "Scope")
+	delete(f, "Remark")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageBuildRiskWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageBuildRiskWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageBuildRiskWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageBuildRiskWhitelistResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageBuildRiskWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageBuildRiskWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageComponentListExportJobRequestParams struct {
+	// <p>镜像id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageComponentListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>镜像id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageComponentListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageComponentListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Id")
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageComponentListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageComponentListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageComponentListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageComponentListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageComponentListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageComponentListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageScanTaskRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>扫描类型</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+	ScanType []*string `json:"ScanType,omitnil,omitempty" name:"ScanType"`
+
+	// <p>超时时间，单位秒</p>
+	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
+
+	// <p>任务名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>扫描目标镜像过滤配置</p>
+	Target *ImageScanAssetTarget `json:"Target,omitnil,omitempty" name:"Target"`
+
+	// <p>筛选项</p>
+	Filter *ImageScanRegistryFilter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type CreateLocalImageScanTaskRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>扫描类型</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+	ScanType []*string `json:"ScanType,omitnil,omitempty" name:"ScanType"`
+
+	// <p>超时时间，单位秒</p>
+	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
+
+	// <p>任务名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>扫描目标镜像过滤配置</p>
+	Target *ImageScanAssetTarget `json:"Target,omitnil,omitempty" name:"Target"`
+
+	// <p>筛选项</p>
+	Filter *ImageScanRegistryFilter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *CreateLocalImageScanTaskRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageScanTaskRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "ScanType")
+	delete(f, "Timeout")
+	delete(f, "Name")
+	delete(f, "Target")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageScanTaskRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageScanTaskResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageScanTaskResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageScanTaskResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageScanTaskResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageScanTaskResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageSensitiveFileListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageSensitiveFileListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageSensitiveFileListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageSensitiveFileListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageSensitiveFileListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageSensitiveFileListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageSensitiveFileListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageSensitiveFileListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageSensitiveFileListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageSensitiveFileListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageSensitiveFileWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感文件聚合Id</p>
+	SecretFileAggIds []*string `json:"SecretFileAggIds,omitnil,omitempty" name:"SecretFileAggIds"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type CreateLocalImageSensitiveFileWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感文件聚合Id</p>
+	SecretFileAggIds []*string `json:"SecretFileAggIds,omitnil,omitempty" name:"SecretFileAggIds"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *CreateLocalImageSensitiveFileWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageSensitiveFileWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "SecretFileAggIds")
+	delete(f, "Scope")
+	delete(f, "Remark")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageSensitiveFileWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageSensitiveFileWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageSensitiveFileWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageSensitiveFileWhitelistResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageSensitiveFileWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageSensitiveFileWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageSyncTaskRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>同步模式</p><p>枚举值：</p><ul><li>CLUSTER： 按集群同步</li><li>ALL： 全量同步</li></ul>
+	SyncMode *string `json:"SyncMode,omitnil,omitempty" name:"SyncMode"`
+
+	// <p>需要同步的集群CaMd5</p>
+	ClusterCaMd5 []*string `json:"ClusterCaMd5,omitnil,omitempty" name:"ClusterCaMd5"`
+
+	// <p>排除同步的集群CaMd5</p>
+	ExcludeClusterCaMd5 []*string `json:"ExcludeClusterCaMd5,omitnil,omitempty" name:"ExcludeClusterCaMd5"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type CreateLocalImageSyncTaskRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>同步模式</p><p>枚举值：</p><ul><li>CLUSTER： 按集群同步</li><li>ALL： 全量同步</li></ul>
+	SyncMode *string `json:"SyncMode,omitnil,omitempty" name:"SyncMode"`
+
+	// <p>需要同步的集群CaMd5</p>
+	ClusterCaMd5 []*string `json:"ClusterCaMd5,omitnil,omitempty" name:"ClusterCaMd5"`
+
+	// <p>排除同步的集群CaMd5</p>
+	ExcludeClusterCaMd5 []*string `json:"ExcludeClusterCaMd5,omitnil,omitempty" name:"ExcludeClusterCaMd5"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *CreateLocalImageSyncTaskRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageSyncTaskRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "SyncMode")
+	delete(f, "ClusterCaMd5")
+	delete(f, "ExcludeClusterCaMd5")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageSyncTaskRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageSyncTaskResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageSyncTaskResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageSyncTaskResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageSyncTaskResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageSyncTaskResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageTimedScanTaskConfigRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>任务名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>扫描类别</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+	ScanType []*string `json:"ScanType,omitnil,omitempty" name:"ScanType"`
+
+	// <p>定时任务调度配置</p>
+	Schedule *ImageScanScheduleConfig `json:"Schedule,omitnil,omitempty" name:"Schedule"`
+
+	// <p>扫描目标镜像过滤配置</p>
+	Target *ImageScanAssetTarget `json:"Target,omitnil,omitempty" name:"Target"`
+
+	// <p>镜像过滤配置</p>
+	Filter *ImageScanRegistryFilter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>CreateImageRegistryTimedScanTaskConfig</p>
+	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
+}
+
+type CreateLocalImageTimedScanTaskConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>任务名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>扫描类别</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+	ScanType []*string `json:"ScanType,omitnil,omitempty" name:"ScanType"`
+
+	// <p>定时任务调度配置</p>
+	Schedule *ImageScanScheduleConfig `json:"Schedule,omitnil,omitempty" name:"Schedule"`
+
+	// <p>扫描目标镜像过滤配置</p>
+	Target *ImageScanAssetTarget `json:"Target,omitnil,omitempty" name:"Target"`
+
+	// <p>镜像过滤配置</p>
+	Filter *ImageScanRegistryFilter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>CreateImageRegistryTimedScanTaskConfig</p>
+	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
+}
+
+func (r *CreateLocalImageTimedScanTaskConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageTimedScanTaskConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Name")
+	delete(f, "Enable")
+	delete(f, "ScanType")
+	delete(f, "Schedule")
+	delete(f, "Target")
+	delete(f, "Filter")
+	delete(f, "Timeout")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageTimedScanTaskConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageTimedScanTaskConfigResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageTimedScanTaskConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageTimedScanTaskConfigResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageTimedScanTaskConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageTimedScanTaskConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageVirusListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageVirusListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageVirusListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageVirusListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageVirusListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageVirusListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageVirusListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageVirusListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageVirusListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageVirusListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageVirusWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>木马白名单md5</p>
+	Md5List []*string `json:"Md5List,omitnil,omitempty" name:"Md5List"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>镜像id</p>
+	ImageIds []*uint64 `json:"ImageIds,omitnil,omitempty" name:"ImageIds"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>木马id</p>
+	VirusId []*uint64 `json:"VirusId,omitnil,omitempty" name:"VirusId"`
+
+	// <p>木马白名单名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>状态</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type CreateLocalImageVirusWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>木马白名单md5</p>
+	Md5List []*string `json:"Md5List,omitnil,omitempty" name:"Md5List"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>镜像id</p>
+	ImageIds []*uint64 `json:"ImageIds,omitnil,omitempty" name:"ImageIds"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>木马id</p>
+	VirusId []*uint64 `json:"VirusId,omitnil,omitempty" name:"VirusId"`
+
+	// <p>木马白名单名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>状态</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+func (r *CreateLocalImageVirusWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageVirusWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Md5List")
+	delete(f, "Scope")
+	delete(f, "ImageIds")
+	delete(f, "Remark")
+	delete(f, "VirusId")
+	delete(f, "Name")
+	delete(f, "Status")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageVirusWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageVirusWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageVirusWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageVirusWhitelistResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageVirusWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageVirusWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageVulListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageVulListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageVulListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageVulListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageVulListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageVulListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageVulListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageVulListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageVulListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageVulListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageVulSummaryListExportJobRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+type CreateLocalImageVulSummaryListExportJobRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+	Save *uint64 `json:"Save,omitnil,omitempty" name:"Save"`
+
+	// <p>导出文件名</p>
+	ExportName *string `json:"ExportName,omitnil,omitempty" name:"ExportName"`
+}
+
+func (r *CreateLocalImageVulSummaryListExportJobRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageVulSummaryListExportJobRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "Save")
+	delete(f, "ExportName")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageVulSummaryListExportJobRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageVulSummaryListExportJobResponseParams struct {
+	// <p>导出任务ID</p>
+	JobID *string `json:"JobID,omitnil,omitempty" name:"JobID"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageVulSummaryListExportJobResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageVulSummaryListExportJobResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageVulSummaryListExportJobResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageVulSummaryListExportJobResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageVulWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>漏洞id</p>
+	PocId []*string `json:"PocId,omitnil,omitempty" name:"PocId"`
+
+	// <p>生效镜像id</p>
+	ImageIds []*string `json:"ImageIds,omitnil,omitempty" name:"ImageIds"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+}
+
+type CreateLocalImageVulWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>漏洞id</p>
+	PocId []*string `json:"PocId,omitnil,omitempty" name:"PocId"`
+
+	// <p>生效镜像id</p>
+	ImageIds []*string `json:"ImageIds,omitnil,omitempty" name:"ImageIds"`
+
+	// <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+}
+
+func (r *CreateLocalImageVulWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageVulWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "PocId")
+	delete(f, "ImageIds")
+	delete(f, "Scope")
+	delete(f, "Status")
+	delete(f, "Remark")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocalImageVulWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocalImageVulWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocalImageVulWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocalImageVulWhitelistResponseParams `json:"Response"`
+}
+
+func (r *CreateLocalImageVulWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocalImageVulWhitelistResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -15725,7 +18455,7 @@ type CreateVulFixTaskRequestParams struct {
 	// <p>快照保存天数，CreateSnapshot为true时有效</p>
 	SaveDays *int64 `json:"SaveDays,omitnil,omitempty" name:"SaveDays"`
 
-	// <p>不打快照的实例ID</p>
+	// <p>不保留快照的实例ID</p>
 	SkipSnapshotInstanceIds []*string `json:"SkipSnapshotInstanceIds,omitnil,omitempty" name:"SkipSnapshotInstanceIds"`
 }
 
@@ -15750,7 +18480,7 @@ type CreateVulFixTaskRequest struct {
 	// <p>快照保存天数，CreateSnapshot为true时有效</p>
 	SaveDays *int64 `json:"SaveDays,omitnil,omitempty" name:"SaveDays"`
 
-	// <p>不打快照的实例ID</p>
+	// <p>不保留快照的实例ID</p>
 	SkipSnapshotInstanceIds []*string `json:"SkipSnapshotInstanceIds,omitnil,omitempty" name:"SkipSnapshotInstanceIds"`
 }
 
@@ -18738,6 +21468,128 @@ func (r *DeleteIaCFileResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DeleteImageBuildRiskWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+type DeleteImageBuildRiskWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+func (r *DeleteImageBuildRiskWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteImageBuildRiskWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "RuleId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteImageBuildRiskWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteImageBuildRiskWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteImageBuildRiskWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteImageBuildRiskWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DeleteImageBuildRiskWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteImageBuildRiskWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteImageCICDAccessTokenRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>删除Token ID列表</p>
+	Id []*uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+type DeleteImageCICDAccessTokenRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>删除Token ID列表</p>
+	Id []*uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+func (r *DeleteImageCICDAccessTokenRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteImageCICDAccessTokenRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteImageCICDAccessTokenRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteImageCICDAccessTokenResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteImageCICDAccessTokenResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteImageCICDAccessTokenResponseParams `json:"Response"`
+}
+
+func (r *DeleteImageCICDAccessTokenResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteImageCICDAccessTokenResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteImageRegistryRequestParams struct {
 	// <p>镜像仓库id</p>
 	RegistryId []*uint64 `json:"RegistryId,omitnil,omitempty" name:"RegistryId"`
@@ -18921,6 +21773,67 @@ func (r *DeleteImageRegistryTimedScanTaskConfigResponse) FromJsonString(s string
 }
 
 // Predefined struct for user
+type DeleteImageSensitiveFileWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+type DeleteImageSensitiveFileWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+func (r *DeleteImageSensitiveFileWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteImageSensitiveFileWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "RuleId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteImageSensitiveFileWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteImageSensitiveFileWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteImageSensitiveFileWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteImageSensitiveFileWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DeleteImageSensitiveFileWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteImageSensitiveFileWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteImageSensitiveWhitelistRequestParams struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
@@ -19100,6 +22013,372 @@ func (r *DeleteImageVulWhitelistResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteImageVulWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageBuildRiskWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+type DeleteLocalImageBuildRiskWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+func (r *DeleteLocalImageBuildRiskWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageBuildRiskWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "RuleId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteLocalImageBuildRiskWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageBuildRiskWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteLocalImageBuildRiskWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteLocalImageBuildRiskWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DeleteLocalImageBuildRiskWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageBuildRiskWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageScanTaskRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>扫描任务id</p>
+	TaskId []*uint64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DeleteLocalImageScanTaskRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>扫描任务id</p>
+	TaskId []*uint64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DeleteLocalImageScanTaskRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageScanTaskRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteLocalImageScanTaskRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageScanTaskResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteLocalImageScanTaskResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteLocalImageScanTaskResponseParams `json:"Response"`
+}
+
+func (r *DeleteLocalImageScanTaskResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageScanTaskResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageSensitiveFileWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+type DeleteLocalImageSensitiveFileWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感信息白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+func (r *DeleteLocalImageSensitiveFileWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageSensitiveFileWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "RuleId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteLocalImageSensitiveFileWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageSensitiveFileWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteLocalImageSensitiveFileWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteLocalImageSensitiveFileWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DeleteLocalImageSensitiveFileWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageSensitiveFileWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageTimedScanTaskConfigRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>定时任务id</p>
+	Ids []*uint64 `json:"Ids,omitnil,omitempty" name:"Ids"`
+}
+
+type DeleteLocalImageTimedScanTaskConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>定时任务id</p>
+	Ids []*uint64 `json:"Ids,omitnil,omitempty" name:"Ids"`
+}
+
+func (r *DeleteLocalImageTimedScanTaskConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageTimedScanTaskConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Ids")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteLocalImageTimedScanTaskConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageTimedScanTaskConfigResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteLocalImageTimedScanTaskConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteLocalImageTimedScanTaskConfigResponseParams `json:"Response"`
+}
+
+func (r *DeleteLocalImageTimedScanTaskConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageTimedScanTaskConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageVirusWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>木马白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+type DeleteLocalImageVirusWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>木马白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+func (r *DeleteLocalImageVirusWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageVirusWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "RuleId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteLocalImageVirusWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageVirusWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteLocalImageVirusWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteLocalImageVirusWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DeleteLocalImageVirusWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageVirusWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageVulWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>漏洞白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+type DeleteLocalImageVulWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>漏洞白名单id</p>
+	RuleId []*uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+}
+
+func (r *DeleteLocalImageVulWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageVulWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "RuleId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteLocalImageVulWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteLocalImageVulWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteLocalImageVulWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteLocalImageVulWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DeleteLocalImageVulWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteLocalImageVulWhitelistResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -30782,6 +34061,70 @@ func (r *DescribeClusterContainerWebServiceListResponse) FromJsonString(s string
 }
 
 // Predefined struct for user
+type DescribeClusterDefendQuotaInfoRequestParams struct {
+	// 待开启防护集群所属账号 AppID 列表。最多为当前账号可访问的成员账号数，重复值自动去重，不能包含 0，必须在当前账号可访问的成员范围内；不传时取 MemberId 对应的成员账号（未传 MemberId 时为当前登录账号）。可通过 DescribeClusterListV2 接口返回项中的 AppID 字段获取。
+	AppIDList []*int64 `json:"AppIDList,omitnil,omitempty" name:"AppIDList"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeClusterDefendQuotaInfoRequest struct {
+	*tchttp.BaseRequest
+	
+	// 待开启防护集群所属账号 AppID 列表。最多为当前账号可访问的成员账号数，重复值自动去重，不能包含 0，必须在当前账号可访问的成员范围内；不传时取 MemberId 对应的成员账号（未传 MemberId 时为当前登录账号）。可通过 DescribeClusterListV2 接口返回项中的 AppID 字段获取。
+	AppIDList []*int64 `json:"AppIDList,omitnil,omitempty" name:"AppIDList"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeClusterDefendQuotaInfoRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeClusterDefendQuotaInfoRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AppIDList")
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeClusterDefendQuotaInfoRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeClusterDefendQuotaInfoResponseParams struct {
+	// 集群防护额度分组列表，按请求账号首次出现的顺序返回，最多与请求账号数相同。
+	GroupList []*ClusterDefendQuotaGroup `json:"GroupList,omitnil,omitempty" name:"GroupList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeClusterDefendQuotaInfoResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeClusterDefendQuotaInfoResponseParams `json:"Response"`
+}
+
+func (r *DescribeClusterDefendQuotaInfoResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeClusterDefendQuotaInfoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeClusterDetailRequestParams struct {
 	// <p>集群资产id</p>
 	//
@@ -42256,6 +45599,80 @@ func (r *DescribeHighBaseLineRiskListResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeHostImageListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>集群 CA 证书 MD5（32 位十六进制）。为空表示查全量镜像（不富化风险信息）；不为空时按集群过滤并富化扫描状态+漏洞/木马/敏感信息计数+扫描时间。入参限制：长度必须等于 32 个字符</p>
+	ClusterCaMD5 *string `json:"ClusterCaMD5,omitnil,omitempty" name:"ClusterCaMD5"`
+
+	// <p>通用 ListFilter 结构（含 Filters 数组 + ListFindOption 分页）。支持的过滤字段：Host / ImageId / ImageName / HasRunningContainer。排序字段：CreateTime / ContainerCount / HostCount / ImageName，默认 id</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeHostImageListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>集群 CA 证书 MD5（32 位十六进制）。为空表示查全量镜像（不富化风险信息）；不为空时按集群过滤并富化扫描状态+漏洞/木马/敏感信息计数+扫描时间。入参限制：长度必须等于 32 个字符</p>
+	ClusterCaMD5 *string `json:"ClusterCaMD5,omitnil,omitempty" name:"ClusterCaMD5"`
+
+	// <p>通用 ListFilter 结构（含 Filters 数组 + ListFindOption 分页）。支持的过滤字段：Host / ImageId / ImageName / HasRunningContainer。排序字段：CreateTime / ContainerCount / HostCount / ImageName，默认 id</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeHostImageListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeHostImageListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "ClusterCaMD5")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeHostImageListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeHostImageListResponseParams struct {
+	// <p>镜像总数（filter 后）。</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>镜像列表。</p>
+	List []*LocalImageListItem `json:"List,omitnil,omitempty" name:"List"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeHostImageListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeHostImageListResponseParams `json:"Response"`
+}
+
+func (r *DescribeHostImageListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeHostImageListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeHostKBRiskListRequestParams struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
@@ -43353,6 +46770,345 @@ func (r *DescribeImageAssociatedHostListResponse) FromJsonString(s string) error
 }
 
 // Predefined struct for user
+type DescribeImageAssociatedSuperNodeListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeImageAssociatedSuperNodeListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeImageAssociatedSuperNodeListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageAssociatedSuperNodeListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeImageAssociatedSuperNodeListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageAssociatedSuperNodeListResponseParams struct {
+	// <p>超级节点列表</p>
+	NodeList []*ImageAssociatedSuperNode `json:"NodeList,omitnil,omitempty" name:"NodeList"`
+
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeImageAssociatedSuperNodeListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeImageAssociatedSuperNodeListResponseParams `json:"Response"`
+}
+
+func (r *DescribeImageAssociatedSuperNodeListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageAssociatedSuperNodeListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageBuildRiskDetailRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>风险id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+type DescribeImageBuildRiskDetailRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>风险id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+func (r *DescribeImageBuildRiskDetailRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageBuildRiskDetailRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeImageBuildRiskDetailRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageBuildRiskDetailResponseParams struct {
+	// <p>构建风险详情</p>
+	Detail *ImageBuildRiskDetail `json:"Detail,omitnil,omitempty" name:"Detail"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeImageBuildRiskDetailResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeImageBuildRiskDetailResponseParams `json:"Response"`
+}
+
+func (r *DescribeImageBuildRiskDetailResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageBuildRiskDetailResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageBuildRiskListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeImageBuildRiskListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeImageBuildRiskListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageBuildRiskListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeImageBuildRiskListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageBuildRiskListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>构建风险列表</p>
+	BuildRiskList []*ImageBuildRisk `json:"BuildRiskList,omitnil,omitempty" name:"BuildRiskList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeImageBuildRiskListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeImageBuildRiskListResponseParams `json:"Response"`
+}
+
+func (r *DescribeImageBuildRiskListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageBuildRiskListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageBuildRiskWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeImageBuildRiskWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeImageBuildRiskWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageBuildRiskWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeImageBuildRiskWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageBuildRiskWhitelistResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>构建风险白名单列表</p>
+	WhiteList []*ImageBuildRiskWhitelist `json:"WhiteList,omitnil,omitempty" name:"WhiteList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeImageBuildRiskWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeImageBuildRiskWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DescribeImageBuildRiskWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageBuildRiskWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageCICDAccessTokenListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeImageCICDAccessTokenListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeImageCICDAccessTokenListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageCICDAccessTokenListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeImageCICDAccessTokenListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageCICDAccessTokenListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>CI/CD Token列表</p>
+	TokenList []*ImageCICDAccessToken `json:"TokenList,omitnil,omitempty" name:"TokenList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeImageCICDAccessTokenListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeImageCICDAccessTokenListResponseParams `json:"Response"`
+}
+
+func (r *DescribeImageCICDAccessTokenListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageCICDAccessTokenListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeImageComponentListRequestParams struct {
 	// <p>镜像id</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
@@ -44236,6 +47992,261 @@ func (r *DescribeImageRegistryTimedScanTaskPreviewResponse) ToJsonString() strin
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeImageRegistryTimedScanTaskPreviewResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageSensitiveFileCategoryListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeImageSensitiveFileCategoryListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeImageSensitiveFileCategoryListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageSensitiveFileCategoryListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeImageSensitiveFileCategoryListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageSensitiveFileCategoryListResponseParams struct {
+	// <p>镜像敏感文件分类列表</p>
+	List []*ImageSensitiveFileCategoryItem `json:"List,omitnil,omitempty" name:"List"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeImageSensitiveFileCategoryListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeImageSensitiveFileCategoryListResponseParams `json:"Response"`
+}
+
+func (r *DescribeImageSensitiveFileCategoryListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageSensitiveFileCategoryListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageSensitiveFileDetailRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感文件id</p>
+	SecretFileAggId *string `json:"SecretFileAggId,omitnil,omitempty" name:"SecretFileAggId"`
+}
+
+type DescribeImageSensitiveFileDetailRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感文件id</p>
+	SecretFileAggId *string `json:"SecretFileAggId,omitnil,omitempty" name:"SecretFileAggId"`
+}
+
+func (r *DescribeImageSensitiveFileDetailRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageSensitiveFileDetailRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "SecretFileAggId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeImageSensitiveFileDetailRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageSensitiveFileDetailResponseParams struct {
+	// <p>敏感文件详情</p>
+	Detail *ImageSensitiveFileDetail `json:"Detail,omitnil,omitempty" name:"Detail"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeImageSensitiveFileDetailResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeImageSensitiveFileDetailResponseParams `json:"Response"`
+}
+
+func (r *DescribeImageSensitiveFileDetailResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageSensitiveFileDetailResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageSensitiveFileListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeImageSensitiveFileListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeImageSensitiveFileListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageSensitiveFileListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeImageSensitiveFileListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageSensitiveFileListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>敏感文件列表</p>
+	SensitiveFileList []*ImageSensitiveFile `json:"SensitiveFileList,omitnil,omitempty" name:"SensitiveFileList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeImageSensitiveFileListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeImageSensitiveFileListResponseParams `json:"Response"`
+}
+
+func (r *DescribeImageSensitiveFileListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageSensitiveFileListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageSensitiveFileWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeImageSensitiveFileWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeImageSensitiveFileWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageSensitiveFileWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeImageSensitiveFileWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeImageSensitiveFileWhitelistResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>敏感信息白名单列表</p>
+	WhiteList []*ImageSensitiveFileWhitelist `json:"WhiteList,omitnil,omitempty" name:"WhiteList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeImageSensitiveFileWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeImageSensitiveFileWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DescribeImageSensitiveFileWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeImageSensitiveFileWhitelistResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -45468,6 +49479,1905 @@ func (r *DescribeListenerListResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeLocalImageAssetComponentListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageAssetComponentListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageAssetComponentListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssetComponentListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageAssetComponentListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssetComponentListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>资产组件信息列表</p>
+	ComponentList []*LocalAssetComponent `json:"ComponentList,omitnil,omitempty" name:"ComponentList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageAssetComponentListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageAssetComponentListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageAssetComponentListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssetComponentListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssetComponentRelatedImageListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>组件id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageAssetComponentRelatedImageListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>组件id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageAssetComponentRelatedImageListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssetComponentRelatedImageListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageAssetComponentRelatedImageListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssetComponentRelatedImageListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>包含组件的镜像信息</p>
+	ImageList []*LocalImageAssetInfo `json:"ImageList,omitnil,omitempty" name:"ImageList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageAssetComponentRelatedImageListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageAssetComponentRelatedImageListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageAssetComponentRelatedImageListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssetComponentRelatedImageListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssetDetailRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+type DescribeLocalImageAssetDetailRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+}
+
+func (r *DescribeLocalImageAssetDetailRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssetDetailRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageAssetDetailRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssetDetailResponseParams struct {
+	// <p>镜像详情</p>
+	Detail *LocalImageAssetDetail `json:"Detail,omitnil,omitempty" name:"Detail"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageAssetDetailResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageAssetDetailResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageAssetDetailResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssetDetailResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssetListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageAssetListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageAssetListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssetListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageAssetListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssetListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>镜像信息</p>
+	ImageList []*LocalImageAssetInfo `json:"ImageList,omitnil,omitempty" name:"ImageList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageAssetListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageAssetListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageAssetListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssetListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssetOverviewRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeLocalImageAssetOverviewRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeLocalImageAssetOverviewRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssetOverviewRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageAssetOverviewRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssetOverviewResponseParams struct {
+	// <p>镜像总数</p>
+	ImageCnt *uint64 `json:"ImageCnt,omitnil,omitempty" name:"ImageCnt"`
+
+	// <p>已扫描镜像数</p>
+	ImageScannedCnt *uint64 `json:"ImageScannedCnt,omitnil,omitempty" name:"ImageScannedCnt"`
+
+	// <p>组件数</p>
+	ComponentCnt *uint64 `json:"ComponentCnt,omitnil,omitempty" name:"ComponentCnt"`
+
+	// <p>漏洞数</p>
+	VulCnt *uint64 `json:"VulCnt,omitnil,omitempty" name:"VulCnt"`
+
+	// <p>木马数</p>
+	VirusCnt *uint64 `json:"VirusCnt,omitnil,omitempty" name:"VirusCnt"`
+
+	// <p>定时扫描配置数</p>
+	TimedScanTaskConfigCnt *uint64 `json:"TimedScanTaskConfigCnt,omitnil,omitempty" name:"TimedScanTaskConfigCnt"`
+
+	// <p>总配额</p>
+	TotalQuota *uint64 `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
+
+	// <p>已使用配额</p>
+	UsedQuota *uint64 `json:"UsedQuota,omitnil,omitempty" name:"UsedQuota"`
+
+	// <p>剩余配额</p>
+	RemainingQuota *uint64 `json:"RemainingQuota,omitnil,omitempty" name:"RemainingQuota"`
+
+	// <p>试用配额</p>
+	TrialQuota *uint64 `json:"TrialQuota,omitnil,omitempty" name:"TrialQuota"`
+
+	// <p>有风险的镜像数</p>
+	RiskImageCnt *uint64 `json:"RiskImageCnt,omitnil,omitempty" name:"RiskImageCnt"`
+
+	// <p>敏感文件数</p>
+	SecretFileCnt *uint64 `json:"SecretFileCnt,omitnil,omitempty" name:"SecretFileCnt"`
+
+	// <p>构建风险数</p>
+	BuildRiskCnt *uint64 `json:"BuildRiskCnt,omitnil,omitempty" name:"BuildRiskCnt"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageAssetOverviewResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageAssetOverviewResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageAssetOverviewResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssetOverviewResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssociatedAssetCountRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id []*uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>预览数据镜像Id</p>
+	PreviewId []*uint64 `json:"PreviewId,omitnil,omitempty" name:"PreviewId"`
+}
+
+type DescribeLocalImageAssociatedAssetCountRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id []*uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>预览数据镜像Id</p>
+	PreviewId []*uint64 `json:"PreviewId,omitnil,omitempty" name:"PreviewId"`
+}
+
+func (r *DescribeLocalImageAssociatedAssetCountRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssociatedAssetCountRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "PreviewId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageAssociatedAssetCountRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssociatedAssetCountResponseParams struct {
+	// <p>镜像关联资产统计数</p>
+	ImageCountList []*LocalImageAssociatedAssetCount `json:"ImageCountList,omitnil,omitempty" name:"ImageCountList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageAssociatedAssetCountResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageAssociatedAssetCountResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageAssociatedAssetCountResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssociatedAssetCountResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssociatedClusterListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageAssociatedClusterListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageAssociatedClusterListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssociatedClusterListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageAssociatedClusterListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssociatedClusterListResponseParams struct {
+	// <p>本地镜像关联集群信息</p>
+	ClusterList []*ImageAssociatedCluster `json:"ClusterList,omitnil,omitempty" name:"ClusterList"`
+
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageAssociatedClusterListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageAssociatedClusterListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageAssociatedClusterListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssociatedClusterListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssociatedContainerListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageAssociatedContainerListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageAssociatedContainerListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssociatedContainerListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageAssociatedContainerListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssociatedContainerListResponseParams struct {
+	// <p>镜像关联容器信息</p>
+	ContainerList []*ImageAssociatedContainer `json:"ContainerList,omitnil,omitempty" name:"ContainerList"`
+
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageAssociatedContainerListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageAssociatedContainerListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageAssociatedContainerListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssociatedContainerListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssociatedHostListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageAssociatedHostListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageAssociatedHostListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssociatedHostListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageAssociatedHostListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssociatedHostListResponseParams struct {
+	// <p>镜像关联主机信息列表</p>
+	HostList []*ImageAssociatedHostAsset `json:"HostList,omitnil,omitempty" name:"HostList"`
+
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageAssociatedHostListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageAssociatedHostListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageAssociatedHostListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssociatedHostListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssociatedSuperNodeListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageAssociatedSuperNodeListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageAssociatedSuperNodeListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssociatedSuperNodeListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageAssociatedSuperNodeListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageAssociatedSuperNodeListResponseParams struct {
+	// <p>超级节点列表</p>
+	NodeList []*ImageAssociatedSuperNode `json:"NodeList,omitnil,omitempty" name:"NodeList"`
+
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageAssociatedSuperNodeListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageAssociatedSuperNodeListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageAssociatedSuperNodeListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageAssociatedSuperNodeListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageBuildRiskListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageBuildRiskListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageBuildRiskListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageBuildRiskListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageBuildRiskListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageBuildRiskListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>构建风险列表</p>
+	BuildRiskList []*LocalImageBuildRisk `json:"BuildRiskList,omitnil,omitempty" name:"BuildRiskList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageBuildRiskListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageBuildRiskListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageBuildRiskListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageBuildRiskListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageBuildRiskWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageBuildRiskWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageBuildRiskWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageBuildRiskWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageBuildRiskWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageBuildRiskWhitelistResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>构建风险白名单列表</p>
+	WhiteList []*ImageBuildRiskWhitelist `json:"WhiteList,omitnil,omitempty" name:"WhiteList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageBuildRiskWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageBuildRiskWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageBuildRiskWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageBuildRiskWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageComponentListRequestParams struct {
+	// <p>镜像id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageComponentListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>镜像id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageComponentListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageComponentListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Id")
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageComponentListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageComponentListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>组件信息列表</p>
+	ComponentList []*ImageComponent `json:"ComponentList,omitnil,omitempty" name:"ComponentList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageComponentListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageComponentListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageComponentListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageComponentListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageLastSyncTimeRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeLocalImageLastSyncTimeRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeLocalImageLastSyncTimeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageLastSyncTimeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageLastSyncTimeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageLastSyncTimeResponseParams struct {
+	// <p>最后同步时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LastSyncTime *string `json:"LastSyncTime,omitnil,omitempty" name:"LastSyncTime"`
+
+	// <p>是否同步中</p>
+	IsSyncing *bool `json:"IsSyncing,omitnil,omitempty" name:"IsSyncing"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageLastSyncTimeResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageLastSyncTimeResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageLastSyncTimeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageLastSyncTimeResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageLayerListRequestParams struct {
+	// <p>镜像id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageLayerListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>镜像id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageLayerListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageLayerListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Id")
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageLayerListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageLayerListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>镜像层信息</p>
+	LayerList []*LocalImageLayer `json:"LayerList,omitnil,omitempty" name:"LayerList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageLayerListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageLayerListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageLayerListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageLayerListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageScanSubTaskListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>扫描任务id</p>
+	TaskId *uint64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type DescribeLocalImageScanSubTaskListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>扫描任务id</p>
+	TaskId *uint64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *DescribeLocalImageScanSubTaskListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageScanSubTaskListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageScanSubTaskListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageScanSubTaskListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>扫描子任务列表</p>
+	SubTaskList []*LocalImageScanSubTaskInfo `json:"SubTaskList,omitnil,omitempty" name:"SubTaskList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageScanSubTaskListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageScanSubTaskListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageScanSubTaskListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageScanSubTaskListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageScanTaskListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageScanTaskListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageScanTaskListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageScanTaskListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageScanTaskListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageScanTaskListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>扫描任务列表</p>
+	TaskList []*LocalImageScanTaskInfo `json:"TaskList,omitnil,omitempty" name:"TaskList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageScanTaskListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageScanTaskListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageScanTaskListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageScanTaskListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageSensitiveFileDetailRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感文件id</p>
+	SecretFileAggId *string `json:"SecretFileAggId,omitnil,omitempty" name:"SecretFileAggId"`
+}
+
+type DescribeLocalImageSensitiveFileDetailRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>敏感文件id</p>
+	SecretFileAggId *string `json:"SecretFileAggId,omitnil,omitempty" name:"SecretFileAggId"`
+}
+
+func (r *DescribeLocalImageSensitiveFileDetailRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageSensitiveFileDetailRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "SecretFileAggId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageSensitiveFileDetailRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageSensitiveFileDetailResponseParams struct {
+	// <p>敏感文件详情</p>
+	Detail *LocalImageSensitiveFileDetail `json:"Detail,omitnil,omitempty" name:"Detail"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageSensitiveFileDetailResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageSensitiveFileDetailResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageSensitiveFileDetailResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageSensitiveFileDetailResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageSensitiveFileListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageSensitiveFileListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageSensitiveFileListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageSensitiveFileListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageSensitiveFileListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageSensitiveFileListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>敏感文件列表</p>
+	SensitiveFileList []*LocalImageSensitiveFile `json:"SensitiveFileList,omitnil,omitempty" name:"SensitiveFileList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageSensitiveFileListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageSensitiveFileListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageSensitiveFileListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageSensitiveFileListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageSensitiveFileWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageSensitiveFileWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageSensitiveFileWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageSensitiveFileWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageSensitiveFileWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageSensitiveFileWhitelistResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>敏感信息白名单列表</p>
+	WhiteList []*ImageSensitiveFileWhitelist `json:"WhiteList,omitnil,omitempty" name:"WhiteList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageSensitiveFileWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageSensitiveFileWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageSensitiveFileWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageSensitiveFileWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageTimedScanTaskConfigRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageTimedScanTaskConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageTimedScanTaskConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageTimedScanTaskConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageTimedScanTaskConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageTimedScanTaskConfigResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>定时任务列表</p>
+	TaskInfo []*LocalImageTimedScanTaskInfo `json:"TaskInfo,omitnil,omitempty" name:"TaskInfo"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageTimedScanTaskConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageTimedScanTaskConfigResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageTimedScanTaskConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageTimedScanTaskConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageTimedScanTaskPreviewRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>定时任务配置Id</p>
+	TaskId *uint64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>预览类型</p>
+	TargetType *string `json:"TargetType,omitnil,omitempty" name:"TargetType"`
+}
+
+type DescribeLocalImageTimedScanTaskPreviewRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>定时任务配置Id</p>
+	TaskId *uint64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>预览类型</p>
+	TargetType *string `json:"TargetType,omitnil,omitempty" name:"TargetType"`
+}
+
+func (r *DescribeLocalImageTimedScanTaskPreviewRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageTimedScanTaskPreviewRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "TaskId")
+	delete(f, "TargetType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageTimedScanTaskPreviewRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageTimedScanTaskPreviewResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>预览镜像列表</p>
+	Images []*LocalTimedScanTaskPreviewInfo `json:"Images,omitnil,omitempty" name:"Images"`
+
+	// <p>预览数据更新时间</p>
+	PreviewUpdatedAt *string `json:"PreviewUpdatedAt,omitnil,omitempty" name:"PreviewUpdatedAt"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageTimedScanTaskPreviewResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageTimedScanTaskPreviewResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageTimedScanTaskPreviewResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageTimedScanTaskPreviewResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageVirusListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageVirusListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageVirusListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageVirusListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageVirusListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageVirusListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>木马列表</p>
+	VirusList []*LocalImageVirus `json:"VirusList,omitnil,omitempty" name:"VirusList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageVirusListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageVirusListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageVirusListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageVirusListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageVirusWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageVirusWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageVirusWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageVirusWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageVirusWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageVirusWhitelistResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>木马白名单列表</p>
+	WhiteList []*ImageVirusWhitelist `json:"WhiteList,omitnil,omitempty" name:"WhiteList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageVirusWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageVirusWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageVirusWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageVirusWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageVulListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageVulListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageVulListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageVulListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageVulListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageVulListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>漏洞列表</p>
+	ImageVulList []*LocalImageVul `json:"ImageVulList,omitnil,omitempty" name:"ImageVulList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageVulListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageVulListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageVulListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageVulListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageVulSummaryListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageVulSummaryListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageVulSummaryListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageVulSummaryListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageVulSummaryListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageVulSummaryListResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>漏洞概览列表</p>
+	ImageVulSummaryList []*LocalImageVulSummary `json:"ImageVulSummaryList,omitnil,omitempty" name:"ImageVulSummaryList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageVulSummaryListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageVulSummaryListResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageVulSummaryListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageVulSummaryListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageVulWhitelistRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type DescribeLocalImageVulWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>筛选项</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+func (r *DescribeLocalImageVulWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageVulWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLocalImageVulWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLocalImageVulWhitelistResponseParams struct {
+	// <p>总数</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>漏洞白名单列表</p>
+	WhiteList []*ImageVulWhitelist `json:"WhiteList,omitnil,omitempty" name:"WhiteList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLocalImageVulWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLocalImageVulWhitelistResponseParams `json:"Response"`
+}
+
+func (r *DescribeLocalImageVulWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLocalImageVulWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeLogAnalysisAccessAutoSyncConfigRequestParams struct {
 
 }
@@ -45829,6 +51739,18 @@ func (r *DescribeLogAnalysisCLSDeliveryRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeLogAnalysisCLSDeliveryResponseParams struct {
+	// <p>多账号场景下数据来源成员AppId列表</p>
+	SourceAppIds []*int64 `json:"SourceAppIds,omitnil,omitempty" name:"SourceAppIds"`
+
+	// <p>CLS接入配置</p>
+	CLSConfig *CLSConfigDetailV2 `json:"CLSConfig,omitnil,omitempty" name:"CLSConfig"`
+
+	// <p>按日志分类聚合的投递配置</p>
+	DeliveryCategories []*LogAnalysisDeliveryCategory `json:"DeliveryCategories,omitnil,omitempty" name:"DeliveryCategories"`
+
+	// <p>投递配置总数</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -46282,6 +52204,195 @@ func (r *DescribeLogAnalysisPayInfoResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeLogAnalysisPayInfoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLogAnalysisSearchRequestParams struct {
+	// <p>开始时间</p>
+	From *int64 `json:"From,omitnil,omitempty" name:"From"`
+
+	// <p>结束时间</p>
+	To *int64 `json:"To,omitnil,omitempty" name:"To"`
+
+	// <p>查询条件</p>
+	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
+
+	// <p>语法</p>
+	SyntaxRule *int64 `json:"SyntaxRule,omitnil,omitempty" name:"SyntaxRule"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>主题</p>
+	Topics []*LogContextInfo `json:"Topics,omitnil,omitempty" name:"Topics"`
+
+	// <p>排序</p>
+	Sort *string `json:"Sort,omitnil,omitempty" name:"Sort"`
+
+	// <p>limit</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>offset</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>采样</p>
+	SamplingRate *float64 `json:"SamplingRate,omitnil,omitempty" name:"SamplingRate"`
+
+	// <p>是否高亮</p>
+	HighLight *bool `json:"HighLight,omitnil,omitempty" name:"HighLight"`
+
+	// <p>是否采用新分析</p>
+	UseNewAnalysis *bool `json:"UseNewAnalysis,omitnil,omitempty" name:"UseNewAnalysis"`
+
+	// <p>查询优化</p>
+	QueryOptimize *int64 `json:"QueryOptimize,omitnil,omitempty" name:"QueryOptimize"`
+
+	// <p>主题id</p>
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// <p>上下文信息</p>
+	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
+
+	// <p>查询类型</p>
+	SubQueryTypes []*string `json:"SubQueryTypes,omitnil,omitempty" name:"SubQueryTypes"`
+}
+
+type DescribeLogAnalysisSearchRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>开始时间</p>
+	From *int64 `json:"From,omitnil,omitempty" name:"From"`
+
+	// <p>结束时间</p>
+	To *int64 `json:"To,omitnil,omitempty" name:"To"`
+
+	// <p>查询条件</p>
+	Query *string `json:"Query,omitnil,omitempty" name:"Query"`
+
+	// <p>语法</p>
+	SyntaxRule *int64 `json:"SyntaxRule,omitnil,omitempty" name:"SyntaxRule"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>主题</p>
+	Topics []*LogContextInfo `json:"Topics,omitnil,omitempty" name:"Topics"`
+
+	// <p>排序</p>
+	Sort *string `json:"Sort,omitnil,omitempty" name:"Sort"`
+
+	// <p>limit</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>offset</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>采样</p>
+	SamplingRate *float64 `json:"SamplingRate,omitnil,omitempty" name:"SamplingRate"`
+
+	// <p>是否高亮</p>
+	HighLight *bool `json:"HighLight,omitnil,omitempty" name:"HighLight"`
+
+	// <p>是否采用新分析</p>
+	UseNewAnalysis *bool `json:"UseNewAnalysis,omitnil,omitempty" name:"UseNewAnalysis"`
+
+	// <p>查询优化</p>
+	QueryOptimize *int64 `json:"QueryOptimize,omitnil,omitempty" name:"QueryOptimize"`
+
+	// <p>主题id</p>
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// <p>上下文信息</p>
+	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
+
+	// <p>查询类型</p>
+	SubQueryTypes []*string `json:"SubQueryTypes,omitnil,omitempty" name:"SubQueryTypes"`
+}
+
+func (r *DescribeLogAnalysisSearchRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLogAnalysisSearchRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "From")
+	delete(f, "To")
+	delete(f, "Query")
+	delete(f, "SyntaxRule")
+	delete(f, "MemberId")
+	delete(f, "Topics")
+	delete(f, "Sort")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	delete(f, "SamplingRate")
+	delete(f, "HighLight")
+	delete(f, "UseNewAnalysis")
+	delete(f, "QueryOptimize")
+	delete(f, "TopicId")
+	delete(f, "Context")
+	delete(f, "SubQueryTypes")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLogAnalysisSearchRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLogAnalysisSearchResponseParams struct {
+	// <p>上下文</p>
+	Context *string `json:"Context,omitnil,omitempty" name:"Context"`
+
+	// <p>listover</p>
+	ListOver *bool `json:"ListOver,omitnil,omitempty" name:"ListOver"`
+
+	// <p>是否采用分析</p>
+	Analysis *bool `json:"Analysis,omitnil,omitempty" name:"Analysis"`
+
+	// <p>结果</p>
+	Results []*LogSearchResult `json:"Results,omitnil,omitempty" name:"Results"`
+
+	// <p>列名</p>
+	ColNames []*string `json:"ColNames,omitnil,omitempty" name:"ColNames"`
+
+	// <p>分析结果</p>
+	AnalysisResults []*LogItems `json:"AnalysisResults,omitnil,omitempty" name:"AnalysisResults"`
+
+	// <p>分析记录</p>
+	AnalysisRecords []*string `json:"AnalysisRecords,omitnil,omitempty" name:"AnalysisRecords"`
+
+	// <p>列名</p>
+	Columns []*LogColumn `json:"Columns,omitnil,omitempty" name:"Columns"`
+
+	// <p>采样</p>
+	SamplingRate *float64 `json:"SamplingRate,omitnil,omitempty" name:"SamplingRate"`
+
+	// <p>主题信息</p>
+	Topics *LogSearchTopics `json:"Topics,omitnil,omitempty" name:"Topics"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLogAnalysisSearchResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLogAnalysisSearchResponseParams `json:"Response"`
+}
+
+func (r *DescribeLogAnalysisSearchResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLogAnalysisSearchResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -49007,6 +55118,73 @@ func (r *DescribePortScanTaskCountResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribePostPayStatusRequestParams struct {
+	// 后付费模块列表。单次请求支持 1～100 项，重复项自动去重。
+	// 枚举值：
+	// COS_AUDIT_POST：对象存储异常检测后付费
+	// SKILL_SCAN_POST：Skill 安全检测后付费
+	// CONTAINER_POST：容器安全弹性扩容后付费
+	// CWP_POST：主机安全弹性扩容后付费
+	ModuleList []*string `json:"ModuleList,omitnil,omitempty" name:"ModuleList"`
+}
+
+type DescribePostPayStatusRequest struct {
+	*tchttp.BaseRequest
+	
+	// 后付费模块列表。单次请求支持 1～100 项，重复项自动去重。
+	// 枚举值：
+	// COS_AUDIT_POST：对象存储异常检测后付费
+	// SKILL_SCAN_POST：Skill 安全检测后付费
+	// CONTAINER_POST：容器安全弹性扩容后付费
+	// CWP_POST：主机安全弹性扩容后付费
+	ModuleList []*string `json:"ModuleList,omitnil,omitempty" name:"ModuleList"`
+}
+
+func (r *DescribePostPayStatusRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePostPayStatusRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ModuleList")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePostPayStatusRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePostPayStatusResponseParams struct {
+	// 后付费资源信息。每个去重后的请求模块返回一项，顺序与请求一致；未开通的模块也返回。
+	Data []*PostPayResourceInfo `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePostPayStatusResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePostPayStatusResponseParams `json:"Response"`
+}
+
+func (r *DescribePostPayStatusResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePostPayStatusResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribePreventUninstallGlobalConfRequestParams struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
@@ -51224,10 +57402,10 @@ func (r *DescribeRiskLoginDetectConfigEDRRequest) FromJsonString(s string) error
 
 // Predefined struct for user
 type DescribeRiskLoginDetectConfigEDRResponseParams struct {
-	// <p>海外IP登录开关：0-关 1-开</p>
+	// <p>境外IP登录开关：0-关 1-开</p>
 	OverseasIPEnable *uint64 `json:"OverseasIPEnable,omitnil,omitempty" name:"OverseasIPEnable"`
 
-	// <p>海外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	// <p>境外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
 	OverseasIPLevel *uint64 `json:"OverseasIPLevel,omitnil,omitempty" name:"OverseasIPLevel"`
 
 	// <p>IP非常用登录地开关：0-关 1-开</p>
@@ -53714,6 +59892,66 @@ func (r *DescribeSecurityScoreRuleResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeShareQuotaInfoRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeShareQuotaInfoRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeShareQuotaInfoRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeShareQuotaInfoRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeShareQuotaInfoRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeShareQuotaInfoResponseParams struct {
+	// 统一共享计费模块的共享信息列表，按模块枚举值升序返回，共 8 个，不包含 COS 审计。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+	List []*ShareQuotaModuleInfo `json:"List,omitnil,omitempty" name:"List"`
+
+	// 目标账号集合的账号信息列表，顺序与 MemberId 转换后的 AppID 列表排序去重后的顺序一致，最多为组织成员数。
+	AppInfoList []*ShareQuotaAppInfo `json:"AppInfoList,omitnil,omitempty" name:"AppInfoList"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeShareQuotaInfoResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeShareQuotaInfoResponseParams `json:"Response"`
+}
+
+func (r *DescribeShareQuotaInfoResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeShareQuotaInfoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeSkillScanAlertDetailRequestParams struct {
 	// <p>告警记录 ID<br>取值参考：通过 DescribeSkillScanAlertList 接口获取</p>
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
@@ -54276,6 +60514,88 @@ func (r *DescribeSkillScanTaskListResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeSkillScanTaskListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSkillScanUsageStatRequestParams struct {
+	// 开始时间，统计上传时间不早于该时刻的任务
+	// 参数格式：YYYY-MM-DD HH:mm:ss
+	// 最大长度：128 字符
+	// 建议与 EndTime 同时传入；未传入时默认统计本月数据
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// 结束时间，统计上传时间不晚于该时刻的任务
+	// 参数格式：YYYY-MM-DD HH:mm:ss
+	// 最大长度：128 字符
+	// 建议与 StartTime 同时传入；未传入时默认统计本月数据
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+}
+
+type DescribeSkillScanUsageStatRequest struct {
+	*tchttp.BaseRequest
+	
+	// 开始时间，统计上传时间不早于该时刻的任务
+	// 参数格式：YYYY-MM-DD HH:mm:ss
+	// 最大长度：128 字符
+	// 建议与 EndTime 同时传入；未传入时默认统计本月数据
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// 结束时间，统计上传时间不晚于该时刻的任务
+	// 参数格式：YYYY-MM-DD HH:mm:ss
+	// 最大长度：128 字符
+	// 建议与 StartTime 同时传入；未传入时默认统计本月数据
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+}
+
+func (r *DescribeSkillScanUsageStatRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSkillScanUsageStatRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSkillScanUsageStatRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSkillScanUsageStatResponseParams struct {
+	// 总消耗次数总和
+	DeductCount *int64 `json:"DeductCount,omitnil,omitempty" name:"DeductCount"`
+
+	// 预付费消耗次数总和
+	PrepaidCount *int64 `json:"PrepaidCount,omitnil,omitempty" name:"PrepaidCount"`
+
+	// 后付费消耗次数总和
+	PostpaidCount *int64 `json:"PostpaidCount,omitnil,omitempty" name:"PostpaidCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeSkillScanUsageStatResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeSkillScanUsageStatResponseParams `json:"Response"`
+}
+
+func (r *DescribeSkillScanUsageStatResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSkillScanUsageStatResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -55548,6 +61868,66 @@ func (r *DescribeUserDspmInfoListResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeUserImageScanInfoListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeUserImageScanInfoListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeUserImageScanInfoListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUserImageScanInfoListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeUserImageScanInfoListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUserImageScanInfoListResponseParams struct {
+	// 各账号的容器镜像扫描配额信息列表，按 AppID 升序返回，最多为组织成员数。
+	List []*UserImageScanInfo `json:"List,omitnil,omitempty" name:"List"`
+
+	// 列表中的账号总数。
+	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeUserImageScanInfoListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeUserImageScanInfoListResponseParams `json:"Response"`
+}
+
+func (r *DescribeUserImageScanInfoListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUserImageScanInfoListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeUserInfoRequestParams struct {
 
 }
@@ -55598,6 +61978,66 @@ func (r *DescribeUserInfoResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeUserInfoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUserNetScanInfoListRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeUserNetScanInfoListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeUserNetScanInfoListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUserNetScanInfoListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeUserNetScanInfoListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeUserNetScanInfoListResponseParams struct {
+	// 各账号的网络风险扫描配额信息列表，按 AppID 升序返回，最多为组织成员数。
+	List []*UserNetScanInfo `json:"List,omitnil,omitempty" name:"List"`
+
+	// 列表中的账号总数。
+	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeUserNetScanInfoListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeUserNetScanInfoListResponseParams `json:"Response"`
+}
+
+func (r *DescribeUserNetScanInfoListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeUserNetScanInfoListResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -62543,6 +68983,32 @@ type ImageAssociatedAssetCount struct {
 	SuperNodeHostCount *uint64 `json:"SuperNodeHostCount,omitnil,omitempty" name:"SuperNodeHostCount"`
 }
 
+type ImageAssociatedCluster struct {
+	// <p>集群id</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>集群名</p>
+	ClusterName *string `json:"ClusterName,omitnil,omitempty" name:"ClusterName"`
+
+	// <p>pod所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>pod所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>pod所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>集群类型</p><p>枚举值：</p><ul><li>TKE_MANAGED_CLUSTER： TKE标准集群</li><li>TKE_INDEPENDENT_CLUSTER： TKE标准集群（Master 自维护）</li><li>TKE_SERVERLESS_CLUSTER： TKE Serverless 集群</li><li>SELF_BUILT： 腾讯云自建集群</li><li>SELF_BUILT_OTHER： 非腾讯云集群</li></ul>
+	ClusterType *string `json:"ClusterType,omitnil,omitempty" name:"ClusterType"`
+
+	// <p>集群唯一Id</p>
+	ClusterCaMd5 *string `json:"ClusterCaMd5,omitnil,omitempty" name:"ClusterCaMd5"`
+
+	// <p>集群状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Exception： 异常</li><li>Unknown： 未知</li><li>Creating： 创建中</li></ul>
+	ClusterStatus *string `json:"ClusterStatus,omitnil,omitempty" name:"ClusterStatus"`
+}
+
 type ImageAssociatedContainer struct {
 	// <p>容器id</p>
 	ContainerId *string `json:"ContainerId,omitnil,omitempty" name:"ContainerId"`
@@ -62620,6 +69086,238 @@ type ImageAssociatedHostAsset struct {
 
 	// <p>主机状态</p>
 	InstanceState *string `json:"InstanceState,omitnil,omitempty" name:"InstanceState"`
+}
+
+type ImageAssociatedSuperNode struct {
+	// <p>实例Id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>实例名</p>
+	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
+
+	// <p>pod所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>pod所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>pod所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>客户端状态</p>
+	ClientStatus *string `json:"ClientStatus,omitnil,omitempty" name:"ClientStatus"`
+
+	// <p>节点Id</p>
+	NodeId *string `json:"NodeId,omitnil,omitempty" name:"NodeId"`
+
+	// <p>节点名</p>
+	NodeName *string `json:"NodeName,omitnil,omitempty" name:"NodeName"`
+
+	// <p>节点状态</p>
+	RunStatus *string `json:"RunStatus,omitnil,omitempty" name:"RunStatus"`
+
+	// <p>集群id</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>集群唯一Id</p>
+	ClusterCaMd5 *string `json:"ClusterCaMd5,omitnil,omitempty" name:"ClusterCaMd5"`
+
+	// <p>节点唯一Id</p>
+	UniqueID *string `json:"UniqueID,omitnil,omitempty" name:"UniqueID"`
+
+	// <p>节点所在网段</p>
+	CidrBlock *string `json:"CidrBlock,omitnil,omitempty" name:"CidrBlock"`
+}
+
+type ImageBuildRisk struct {
+	// <p>镜像Id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>规则Id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>规则名</p>
+	RuleName *string `json:"RuleName,omitnil,omitempty" name:"RuleName"`
+
+	// <p>规则描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>指令内容</p>
+	Instruction *string `json:"Instruction,omitnil,omitempty" name:"Instruction"`
+
+	// <p>镜像id</p>
+	ImageId *uint64 `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>镜像层Id</p>
+	LayerId *string `json:"LayerId,omitnil,omitempty" name:"LayerId"`
+
+	// <p>镜像层序号</p>
+	LayerIndex *uint64 `json:"LayerIndex,omitnil,omitempty" name:"LayerIndex"`
+
+	// <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
+
+	// <p>影响仓库镜像数</p>
+	AffectedRegistryImageCount *uint64 `json:"AffectedRegistryImageCount,omitnil,omitempty" name:"AffectedRegistryImageCount"`
+
+	// <p>影响CICD镜像数</p>
+	AffectedCICDImageCount *uint64 `json:"AffectedCICDImageCount,omitnil,omitempty" name:"AffectedCICDImageCount"`
+
+	// <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	FirstFoundTime *string `json:"FirstFoundTime,omitnil,omitempty" name:"FirstFoundTime"`
+
+	// <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestFoundTime *string `json:"LatestFoundTime,omitnil,omitempty" name:"LatestFoundTime"`
+
+	// <p>所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+}
+
+type ImageBuildRiskDetail struct {
+	// <p>镜像Id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>构建风险规则Id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>规则名</p>
+	RuleName *string `json:"RuleName,omitnil,omitempty" name:"RuleName"`
+
+	// <p>规则描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>指令内容</p>
+	Instruction *string `json:"Instruction,omitnil,omitempty" name:"Instruction"`
+
+	// <p>镜像id</p>
+	ImageId *uint64 `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>镜像层Id</p>
+	LayerId *string `json:"LayerId,omitnil,omitempty" name:"LayerId"`
+
+	// <p>镜像层序号</p>
+	LayerIndex *uint64 `json:"LayerIndex,omitnil,omitempty" name:"LayerIndex"`
+
+	// <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
+
+	// <p>影响仓库镜像数</p>
+	AffectedRegistryImageCount *uint64 `json:"AffectedRegistryImageCount,omitnil,omitempty" name:"AffectedRegistryImageCount"`
+
+	// <p>影响CICD镜像数</p>
+	AffectedCICDImageCount *uint64 `json:"AffectedCICDImageCount,omitnil,omitempty" name:"AffectedCICDImageCount"`
+
+	// <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	FirstFoundTime *string `json:"FirstFoundTime,omitnil,omitempty" name:"FirstFoundTime"`
+
+	// <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestFoundTime *string `json:"LatestFoundTime,omitnil,omitempty" name:"LatestFoundTime"`
+
+	// <p>修复建议</p>
+	FixSuggestion *string `json:"FixSuggestion,omitnil,omitempty" name:"FixSuggestion"`
+
+	// <p>镜像名</p>
+	ImageName *string `json:"ImageName,omitnil,omitempty" name:"ImageName"`
+
+	// <p>镜像Tag</p>
+	ImageTag *string `json:"ImageTag,omitnil,omitempty" name:"ImageTag"`
+}
+
+type ImageBuildRiskWhitelist struct {
+	// <p>敏感信息白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>风险规则id</p>
+	BuildRuleId *uint64 `json:"BuildRuleId,omitnil,omitempty" name:"BuildRuleId"`
+
+	// <p>风险规则名</p>
+	RuleName *string `json:"RuleName,omitnil,omitempty" name:"RuleName"`
+
+	// <p>构建风险白名单名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>白名单所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>白名单所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>白名单所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>白名单范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 白名单失效</li><li>1： 白名单生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
+type ImageCICDAccessToken struct {
+	// <p>CI/CD Token Id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>CI/CD名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>脱敏后的CI/CD Token</p>
+	Token *string `json:"Token,omitnil,omitempty" name:"Token"`
+
+	// <p>扫描结果存储时长</p><p>单位：天</p>
+	Period *uint64 `json:"Period,omitnil,omitempty" name:"Period"`
+
+	// <p>已扫描镜像数</p>
+	ImageCnt *uint64 `json:"ImageCnt,omitnil,omitempty" name:"ImageCnt"`
+
+	// <p>已扫描文件数</p>
+	IaCFileCnt *uint64 `json:"IaCFileCnt,omitnil,omitempty" name:"IaCFileCnt"`
+
+	// <p>所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>最近扫描状态</p><p>枚举值：</p><ul><li>NOT_SCANNED： 未扫描</li><li>SCANNING： 扫描中</li><li>SCAN_EXCEPTION： 扫描异常</li><li>FINISHED： 已扫描</li></ul>
+	LastScanStatus *string `json:"LastScanStatus,omitnil,omitempty" name:"LastScanStatus"`
+
+	// <p>CICD最后扫描状态</p>
+	LastCICDScanStatus *string `json:"LastCICDScanStatus,omitnil,omitempty" name:"LastCICDScanStatus"`
+
+	// <p>CICD最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LastCICDScanTime *string `json:"LastCICDScanTime,omitnil,omitempty" name:"LastCICDScanTime"`
+
+	// <p>CICD最后扫描失败原因</p>
+	CICDScanFailReason *string `json:"CICDScanFailReason,omitnil,omitempty" name:"CICDScanFailReason"`
+
+	// <p>CICD最后扫描失败解决方案</p>
+	CICDScanSolution *string `json:"CICDScanSolution,omitnil,omitempty" name:"CICDScanSolution"`
+
+	// <p>IaC最后扫描状态</p>
+	LastIaCScanStatus *string `json:"LastIaCScanStatus,omitnil,omitempty" name:"LastIaCScanStatus"`
+
+	// <p>IaC最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LastIaCScanTime *string `json:"LastIaCScanTime,omitnil,omitempty" name:"LastIaCScanTime"`
+
+	// <p>IaC最后扫描失败原因</p>
+	IaCScanFailReason *string `json:"IaCScanFailReason,omitnil,omitempty" name:"IaCScanFailReason"`
+
+	// <p>IaC最后扫描失败解决方案</p>
+	IaCScanSolution *string `json:"IaCScanSolution,omitnil,omitempty" name:"IaCScanSolution"`
 }
 
 type ImageComponent struct {
@@ -63056,6 +69754,157 @@ type ImageScanScheduleConfig struct {
 
 	// <p>时区</p>
 	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
+}
+
+type ImageSensitiveFile struct {
+	// <p>镜像Id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>镜像层Id</p>
+	LayerId *string `json:"LayerId,omitnil,omitempty" name:"LayerId"`
+
+	// <p>类别</p>
+	Category []*string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
+
+	// <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	FirstFoundTime *string `json:"FirstFoundTime,omitnil,omitempty" name:"FirstFoundTime"`
+
+	// <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestFoundTime *string `json:"LatestFoundTime,omitnil,omitempty" name:"LatestFoundTime"`
+
+	// <p>文件路径</p>
+	FilePath *string `json:"FilePath,omitnil,omitempty" name:"FilePath"`
+
+	// <p>文件名</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>影响仓库镜像数</p>
+	AffectedRegistryImageCount *uint64 `json:"AffectedRegistryImageCount,omitnil,omitempty" name:"AffectedRegistryImageCount"`
+
+	// <p>影响CICD镜像数</p>
+	AffectedCICDImageCount *uint64 `json:"AffectedCICDImageCount,omitnil,omitempty" name:"AffectedCICDImageCount"`
+
+	// <p>风险文件md5</p>
+	FileMd5 *string `json:"FileMd5,omitnil,omitempty" name:"FileMd5"`
+
+	// <p>风险文件聚合id</p>
+	SecretFileAggId *string `json:"SecretFileAggId,omitnil,omitempty" name:"SecretFileAggId"`
+}
+
+type ImageSensitiveFileCategoryItem struct {
+	// <p>镜像敏感文件中文分类</p>
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// <p>镜像敏感文件英文分类</p>
+	CategoryEn *string `json:"CategoryEn,omitnil,omitempty" name:"CategoryEn"`
+}
+
+type ImageSensitiveFileDetail struct {
+	// <p>镜像Id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>敏感文件路径</p>
+	FilePath *string `json:"FilePath,omitnil,omitempty" name:"FilePath"`
+
+	// <p>敏感文件名</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>敏感文件md5</p>
+	FileMd5 *string `json:"FileMd5,omitnil,omitempty" name:"FileMd5"`
+
+	// <p>镜像层Id</p>
+	LayerId *string `json:"LayerId,omitnil,omitempty" name:"LayerId"`
+
+	// <p>命中规则分类</p>
+	Category []*string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
+
+	// <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	FirstFoundTime *string `json:"FirstFoundTime,omitnil,omitempty" name:"FirstFoundTime"`
+
+	// <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestFoundTime *string `json:"LatestFoundTime,omitnil,omitempty" name:"LatestFoundTime"`
+
+	// <p>敏感文件命中详情</p>
+	MatchDetails []*ImageSensitiveFileMatchDetail `json:"MatchDetails,omitnil,omitempty" name:"MatchDetails"`
+
+	// <p>敏感文件聚合id</p>
+	SecretFileAggId *string `json:"SecretFileAggId,omitnil,omitempty" name:"SecretFileAggId"`
+
+	// <p>影响仓库镜像数</p>
+	AffectedRegistryImageCount *uint64 `json:"AffectedRegistryImageCount,omitnil,omitempty" name:"AffectedRegistryImageCount"`
+
+	// <p>影响CICD镜像数</p>
+	AffectedCICDImageCount *uint64 `json:"AffectedCICDImageCount,omitnil,omitempty" name:"AffectedCICDImageCount"`
+}
+
+type ImageSensitiveFileMatchDetail struct {
+	// <p>风险起始所在行号</p>
+	StartLine *uint64 `json:"StartLine,omitnil,omitempty" name:"StartLine"`
+
+	// <p>风险结束所在行号</p>
+	EndLine *uint64 `json:"EndLine,omitnil,omitempty" name:"EndLine"`
+
+	// <p>脱敏后的风险信息</p>
+	MatchData *string `json:"MatchData,omitnil,omitempty" name:"MatchData"`
+
+	// <p>命中规则id</p>
+	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>命中规则名</p>
+	RuleName *string `json:"RuleName,omitnil,omitempty" name:"RuleName"`
+
+	// <p>命中规则分类</p>
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// <p>规则描述信息</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>风险修复建议</p>
+	FixSuggestion *string `json:"FixSuggestion,omitnil,omitempty" name:"FixSuggestion"`
+
+	// <p>风险级别</p><p>枚举值：</p><ul><li>LOW： 低风险</li><li>MEDIUM： 中分线</li><li>HIGH： 高风险</li><li>CRITICAL： 严重风险</li></ul>
+	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
+}
+
+type ImageSensitiveFileWhitelist struct {
+	// <p>敏感信息白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>白名单所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>白名单所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>白名单所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>白名单范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>白名单生效镜像id</p>
+	ImageIds []*uint64 `json:"ImageIds,omitnil,omitempty" name:"ImageIds"`
+
+	// <p>文件Md5</p>
+	Md5 *string `json:"Md5,omitnil,omitempty" name:"Md5"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>生效状态</p><p>枚举值：</p><ul><li>0： 白名单失效</li><li>1： 白名单生效</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>敏感信息白名单名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }
 
 type ImageSensitiveInfo struct {
@@ -64136,6 +70985,707 @@ type LighthouseFirewallRule struct {
 
 	// <p>描述</p>
 	FirewallRuleDescription *string `json:"FirewallRuleDescription,omitnil,omitempty" name:"FirewallRuleDescription"`
+}
+
+type LocalAssetComponent struct {
+	// <p>组件名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>组件版本</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// <p>组件类型</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	FirstFoundTime *string `json:"FirstFoundTime,omitnil,omitempty" name:"FirstFoundTime"`
+
+	// <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestFoundTime *string `json:"LatestFoundTime,omitnil,omitempty" name:"LatestFoundTime"`
+
+	// <p>组件id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>组件所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>组件所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>组件所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>影响本地镜像数</p>
+	AffectedLocalImageCount *uint64 `json:"AffectedLocalImageCount,omitnil,omitempty" name:"AffectedLocalImageCount"`
+}
+
+type LocalImageAssetDetail struct {
+	// <p>镜像摘要</p>
+	ImageDigest *string `json:"ImageDigest,omitnil,omitempty" name:"ImageDigest"`
+
+	// <p>仓库地址</p>
+	ImageRepoAddress *string `json:"ImageRepoAddress,omitnil,omitempty" name:"ImageRepoAddress"`
+
+	// <p>镜像名</p>
+	ImageName *string `json:"ImageName,omitnil,omitempty" name:"ImageName"`
+
+	// <p>镜像tag</p>
+	ImageTag *string `json:"ImageTag,omitnil,omitempty" name:"ImageTag"`
+
+	// <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestScanTime *string `json:"LatestScanTime,omitnil,omitempty" name:"LatestScanTime"`
+
+	// <p>扫描状态</p><p>枚举值：</p><ul><li>0： 初始状态</li><li>1： 已下发</li><li>2： 扫描中</li><li>3： 扫描完成</li><li>4： 扫描超时</li><li>5： 扫描失败</li></ul>
+	ScanStatus *uint64 `json:"ScanStatus,omitnil,omitempty" name:"ScanStatus"`
+
+	// <p>漏洞数</p>
+	VulCnt *uint64 `json:"VulCnt,omitnil,omitempty" name:"VulCnt"`
+
+	// <p>木马数</p>
+	VirusCnt *uint64 `json:"VirusCnt,omitnil,omitempty" name:"VirusCnt"`
+
+	// <p>镜像大小</p>
+	ImageSize *uint64 `json:"ImageSize,omitnil,omitempty" name:"ImageSize"`
+
+	// <p>镜像id</p>
+	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>镜像创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	ImageCreateTime *string `json:"ImageCreateTime,omitnil,omitempty" name:"ImageCreateTime"`
+
+	// <p>id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>镜像所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>镜像所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>镜像所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>低风险漏洞数</p>
+	LowLevelVulCnt *uint64 `json:"LowLevelVulCnt,omitnil,omitempty" name:"LowLevelVulCnt"`
+
+	// <p>中风险漏洞数</p>
+	MediumLevelVulCnt *uint64 `json:"MediumLevelVulCnt,omitnil,omitempty" name:"MediumLevelVulCnt"`
+
+	// <p>高风险漏洞数</p>
+	HighLevelVulCnt *uint64 `json:"HighLevelVulCnt,omitnil,omitempty" name:"HighLevelVulCnt"`
+
+	// <p>严重风险漏洞数</p>
+	CriticalLevelVulCnt *uint64 `json:"CriticalLevelVulCnt,omitnil,omitempty" name:"CriticalLevelVulCnt"`
+
+	// <p>低危木马数</p>
+	LowLevelVirusCnt *uint64 `json:"LowLevelVirusCnt,omitnil,omitempty" name:"LowLevelVirusCnt"`
+
+	// <p>中危木马数</p>
+	MediumLevelVirusCnt *uint64 `json:"MediumLevelVirusCnt,omitnil,omitempty" name:"MediumLevelVirusCnt"`
+
+	// <p>高危木马数</p>
+	HighLevelVirusCnt *uint64 `json:"HighLevelVirusCnt,omitnil,omitempty" name:"HighLevelVirusCnt"`
+
+	// <p>严重木马数</p>
+	CriticalLevelVirusCnt *uint64 `json:"CriticalLevelVirusCnt,omitnil,omitempty" name:"CriticalLevelVirusCnt"`
+
+	// <p>应急漏洞数</p>
+	EmergencyVulCnt *uint64 `json:"EmergencyVulCnt,omitnil,omitempty" name:"EmergencyVulCnt"`
+
+	// <p>敏感文件数</p>
+	SecretFileCnt *uint64 `json:"SecretFileCnt,omitnil,omitempty" name:"SecretFileCnt"`
+
+	// <p>构建风险数</p>
+	BuildRiskCnt *uint64 `json:"BuildRiskCnt,omitnil,omitempty" name:"BuildRiskCnt"`
+}
+
+type LocalImageAssetInfo struct {
+	// <p>id</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>镜像id</p>
+	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>镜像名</p>
+	ImageName *string `json:"ImageName,omitnil,omitempty" name:"ImageName"`
+
+	// <p>镜像大小</p>
+	ImageSize *uint64 `json:"ImageSize,omitnil,omitempty" name:"ImageSize"`
+
+	// <p>是否是最新镜像</p>
+	IsLatestImage *bool `json:"IsLatestImage,omitnil,omitempty" name:"IsLatestImage"`
+
+	// <p>漏洞数</p>
+	VulCnt *uint64 `json:"VulCnt,omitnil,omitempty" name:"VulCnt"`
+
+	// <p>木马数</p>
+	VirusCnt *uint64 `json:"VirusCnt,omitnil,omitempty" name:"VirusCnt"`
+
+	// <p>镜像仓库地址</p>
+	ImageRepoAddress *string `json:"ImageRepoAddress,omitnil,omitempty" name:"ImageRepoAddress"`
+
+	// <p>镜像摘要</p>
+	ImageDigest *string `json:"ImageDigest,omitnil,omitempty" name:"ImageDigest"`
+
+	// <p>镜像tag</p>
+	ImageTag *string `json:"ImageTag,omitnil,omitempty" name:"ImageTag"`
+
+	// <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestScanTime *string `json:"LatestScanTime,omitnil,omitempty" name:"LatestScanTime"`
+
+	// <p>扫描状态</p><p>枚举值：</p><ul><li>INIT： 未扫描</li><li>SCANNING： 扫描中</li><li>FINISH： 扫描成功</li><li>TIMEOUT： 扫描超时</li><li>FAILED： 扫描失败</li><li>STOPPING： 终止中</li><li>CANCELLED： 扫描已取消</li><li>CREATING： 扫描任务创建中</li><li>LICENSE_NOT_ENOUGH： 授权不足</li></ul>
+	ScanStatus *string `json:"ScanStatus,omitnil,omitempty" name:"ScanStatus"`
+
+	// <p>镜像创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	ImageCreateTime *string `json:"ImageCreateTime,omitnil,omitempty" name:"ImageCreateTime"`
+
+	// <p>低风险漏洞数</p>
+	LowLevelVulCnt *uint64 `json:"LowLevelVulCnt,omitnil,omitempty" name:"LowLevelVulCnt"`
+
+	// <p>中风险漏洞数</p>
+	MediumLevelVulCnt *uint64 `json:"MediumLevelVulCnt,omitnil,omitempty" name:"MediumLevelVulCnt"`
+
+	// <p>高风险漏洞数</p>
+	HighLevelVulCnt *uint64 `json:"HighLevelVulCnt,omitnil,omitempty" name:"HighLevelVulCnt"`
+
+	// <p>严重风险漏洞数</p>
+	CriticalLevelVulCnt *uint64 `json:"CriticalLevelVulCnt,omitnil,omitempty" name:"CriticalLevelVulCnt"`
+
+	// <p>低危木马数</p>
+	LowLevelVirusCnt *uint64 `json:"LowLevelVirusCnt,omitnil,omitempty" name:"LowLevelVirusCnt"`
+
+	// <p>中危木马数</p>
+	MediumLevelVirusCnt *uint64 `json:"MediumLevelVirusCnt,omitnil,omitempty" name:"MediumLevelVirusCnt"`
+
+	// <p>高危木马数</p>
+	HighLevelVirusCnt *uint64 `json:"HighLevelVirusCnt,omitnil,omitempty" name:"HighLevelVirusCnt"`
+
+	// <p>严重木马数</p>
+	CriticalLevelVirusCnt *uint64 `json:"CriticalLevelVirusCnt,omitnil,omitempty" name:"CriticalLevelVirusCnt"`
+
+	// <p>应急漏洞数</p>
+	EmergencyVulCnt *uint64 `json:"EmergencyVulCnt,omitnil,omitempty" name:"EmergencyVulCnt"`
+
+	// <p>风险数</p>
+	RiskCnt *uint64 `json:"RiskCnt,omitnil,omitempty" name:"RiskCnt"`
+
+	// <p>扫描失败原因</p>
+	ScanFailReason *string `json:"ScanFailReason,omitnil,omitempty" name:"ScanFailReason"`
+
+	// <p>扫描失败解决方案</p>
+	ScanSolution *string `json:"ScanSolution,omitnil,omitempty" name:"ScanSolution"`
+
+	// <p>最近扫描任务Id</p>
+	ScanTaskId *uint64 `json:"ScanTaskId,omitnil,omitempty" name:"ScanTaskId"`
+
+	// <p>敏感文件数</p>
+	SecretFileCnt *uint64 `json:"SecretFileCnt,omitnil,omitempty" name:"SecretFileCnt"`
+
+	// <p>构建风险数</p>
+	BuildRiskCnt *uint64 `json:"BuildRiskCnt,omitnil,omitempty" name:"BuildRiskCnt"`
+
+	// <p>高危敏感文件数</p>
+	HighLevelSecretFileCnt *uint64 `json:"HighLevelSecretFileCnt,omitnil,omitempty" name:"HighLevelSecretFileCnt"`
+
+	// <p>严重敏感文件数</p>
+	CriticalLevelSecretFileCnt *uint64 `json:"CriticalLevelSecretFileCnt,omitnil,omitempty" name:"CriticalLevelSecretFileCnt"`
+
+	// <p>高危构建风险数</p>
+	HighLevelBuildRiskCnt *uint64 `json:"HighLevelBuildRiskCnt,omitnil,omitempty" name:"HighLevelBuildRiskCnt"`
+
+	// <p>严重构建风险数</p>
+	CriticalLevelBuildRiskCnt *uint64 `json:"CriticalLevelBuildRiskCnt,omitnil,omitempty" name:"CriticalLevelBuildRiskCnt"`
+}
+
+type LocalImageAssociatedAssetCount struct {
+	// <p>镜像id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>镜像关联主机数</p>
+	HostCount *uint64 `json:"HostCount,omitnil,omitempty" name:"HostCount"`
+
+	// <p>镜像关联容器数</p>
+	ContainerCount *uint64 `json:"ContainerCount,omitnil,omitempty" name:"ContainerCount"`
+
+	// <p>镜像所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>镜像所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>镜像所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>镜像关联超级节点数</p>
+	SuperNodeHostCount *uint64 `json:"SuperNodeHostCount,omitnil,omitempty" name:"SuperNodeHostCount"`
+
+	// <p>镜像关联集群数</p>
+	ClusterCount *uint64 `json:"ClusterCount,omitnil,omitempty" name:"ClusterCount"`
+}
+
+type LocalImageBuildRisk struct {
+	// <p>镜像Id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>规则Id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>规则名</p>
+	RuleName *string `json:"RuleName,omitnil,omitempty" name:"RuleName"`
+
+	// <p>规则描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>指令内容</p>
+	Instruction *string `json:"Instruction,omitnil,omitempty" name:"Instruction"`
+
+	// <p>镜像id</p>
+	ImageId *uint64 `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
+
+	// <p>影响本地镜像数</p>
+	AffectedLocalImageCount *uint64 `json:"AffectedLocalImageCount,omitnil,omitempty" name:"AffectedLocalImageCount"`
+
+	// <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	FirstFoundTime *string `json:"FirstFoundTime,omitnil,omitempty" name:"FirstFoundTime"`
+
+	// <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestFoundTime *string `json:"LatestFoundTime,omitnil,omitempty" name:"LatestFoundTime"`
+
+	// <p>所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+}
+
+type LocalImageLayer struct {
+	// <p>镜像层序号</p>
+	LayerIndex *uint64 `json:"LayerIndex,omitnil,omitempty" name:"LayerIndex"`
+
+	// <p>镜像层id</p>
+	LayerId *string `json:"LayerId,omitnil,omitempty" name:"LayerId"`
+
+	// <p>镜像层命令行</p>
+	LayerCmd *string `json:"LayerCmd,omitnil,omitempty" name:"LayerCmd"`
+
+	// <p>镜像层大小</p>
+	Size *uint64 `json:"Size,omitnil,omitempty" name:"Size"`
+
+	// <p>镜像层创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LayerCreateTime *string `json:"LayerCreateTime,omitnil,omitempty" name:"LayerCreateTime"`
+}
+
+type LocalImageListItem struct {
+	// <p>所属账号 appid。</p>
+	AppID *uint64 `json:"AppID,omitnil,omitempty" name:"AppID"`
+
+	// <p>镜像 ID。</p>
+	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>镜像名。</p>
+	ImageName *string `json:"ImageName,omitnil,omitempty" name:"ImageName"`
+
+	// <p>镜像版本（tag），从 image_name 按 : 解析取最后一段。</p>
+	ImageVersion *string `json:"ImageVersion,omitnil,omitempty" name:"ImageVersion"`
+
+	// <p>关联容器数。</p>
+	ContainerCount *uint64 `json:"ContainerCount,omitnil,omitempty" name:"ContainerCount"`
+
+	// <p>关联主机数。</p>
+	HostCount *uint64 `json:"HostCount,omitnil,omitempty" name:"HostCount"`
+
+	// <p>最近同步时间</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>所属账号昵称。</p>
+	NickName *string `json:"NickName,omitnil,omitempty" name:"NickName"`
+
+	// <p>镜像大小</p><p>单位：字节</p>
+	ImageSize *uint64 `json:"ImageSize,omitnil,omitempty" name:"ImageSize"`
+}
+
+type LocalImageScanSubTaskInfo struct {
+	// <p>任务子id</p>
+	SubTaskId *uint64 `json:"SubTaskId,omitnil,omitempty" name:"SubTaskId"`
+
+	// <p>镜像id</p>
+	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>镜像名</p>
+	ImageName *string `json:"ImageName,omitnil,omitempty" name:"ImageName"`
+
+	// <p>任务状态</p><p>枚举值：</p><ul><li>FINISHED： 扫描完成</li><li>SCANNING： 扫描中</li><li>CANCELLED： 已取消</li><li>SCAN_EXCEPTION： 扫描异常</li></ul>
+	ScanStatus *string `json:"ScanStatus,omitnil,omitempty" name:"ScanStatus"`
+
+	// <p>失败原因</p>
+	FailedReason *string `json:"FailedReason,omitnil,omitempty" name:"FailedReason"`
+
+	// <p>解决方案</p>
+	Solution *string `json:"Solution,omitnil,omitempty" name:"Solution"`
+
+	// <p>定时任务所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>定时任务所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>定时任务所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>是否最新镜像</p>
+	IsLatestImage *bool `json:"IsLatestImage,omitnil,omitempty" name:"IsLatestImage"`
+
+	// <p>镜像地址</p>
+	ImageRepoAddress *string `json:"ImageRepoAddress,omitnil,omitempty" name:"ImageRepoAddress"`
+
+	// <p>镜像tag</p>
+	ImageTag *string `json:"ImageTag,omitnil,omitempty" name:"ImageTag"`
+}
+
+type LocalImageScanTaskInfo struct {
+	// <p>任务id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>定时扫描任务id</p>
+	TimedScanConfigId *uint64 `json:"TimedScanConfigId,omitnil,omitempty" name:"TimedScanConfigId"`
+
+	// <p>自动匹配模式</p><p>枚举值：</p><ul><li>BY_CLUSTER： 按集群选择</li><li>LATEST_VERSION： 仅扫描最新版本镜像</li><li>LOCAL_IMAGE： 本地镜像</li></ul>
+	AutoMatchMode []*string `json:"AutoMatchMode,omitnil,omitempty" name:"AutoMatchMode"`
+
+	// <p>扫描资产模式</p><p>枚举值：</p><ul><li>ALL： 全部</li><li>MANUAL： 手动选择</li><li>AUTO_MATCH： 自动匹配</li></ul>
+	ScopeMode *string `json:"ScopeMode,omitnil,omitempty" name:"ScopeMode"`
+
+	// <p>任务触发类型</p><p>枚举值：</p><ul><li>TIMED： 定时任务</li><li>MANUAL： 手动触发</li></ul>
+	TriggerType *string `json:"TriggerType,omitnil,omitempty" name:"TriggerType"`
+
+	// <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+	ScanType []*string `json:"ScanType,omitnil,omitempty" name:"ScanType"`
+
+	// <p>扫描的镜像id</p>
+	ImageIds []*uint64 `json:"ImageIds,omitnil,omitempty" name:"ImageIds"`
+
+	// <p>任务状态</p><p>枚举值：</p><ul><li>RUNNING： 执行中</li><li>SUCCESS： 任务成功</li><li>TIMEOUT： 任务超时</li><li>FAILED： 任务失败</li><li>CANCELLED： 已取消</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>定时任务所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>定时任务所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>定时任务所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>扫描镜像数</p>
+	ScanImageCount *uint64 `json:"ScanImageCount,omitnil,omitempty" name:"ScanImageCount"`
+
+	// <p>扫描成功镜像数</p>
+	SuccessImageCount *uint64 `json:"SuccessImageCount,omitnil,omitempty" name:"SuccessImageCount"`
+
+	// <p>扫描失败镜像数</p>
+	FailureImageCount *uint64 `json:"FailureImageCount,omitnil,omitempty" name:"FailureImageCount"`
+
+	// <p>任务忽略的镜像数</p>
+	IgnoredImageCount *uint64 `json:"IgnoredImageCount,omitnil,omitempty" name:"IgnoredImageCount"`
+
+	// <p>任务被取消镜像数</p>
+	CancelledImageCount *uint64 `json:"CancelledImageCount,omitnil,omitempty" name:"CancelledImageCount"`
+
+	// <p>扫描启动时间</p><p>参数格式：hh:mm</p>
+	ScanStartTime *string `json:"ScanStartTime,omitnil,omitempty" name:"ScanStartTime"`
+
+	// <p>扫描停止时间</p><p>参数格式：hh:mm</p>
+	ScanEndTime *string `json:"ScanEndTime,omitnil,omitempty" name:"ScanEndTime"`
+
+	// <p>超时时间，单位秒</p>
+	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
+
+	// <p>任务取消原因</p>
+	CancelReason *string `json:"CancelReason,omitnil,omitempty" name:"CancelReason"`
+
+	// <p>任务名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>扫描任务调度配置</p>
+	Schedule *ImageScanScheduleConfig `json:"Schedule,omitnil,omitempty" name:"Schedule"`
+
+	// <p>扫描任务目标</p>
+	Target *ImageScanAssetTarget `json:"Target,omitnil,omitempty" name:"Target"`
+
+	// <p>扫描任务过滤配置</p>
+	Filter *ImageScanRegistryFilter `json:"Filter,omitnil,omitempty" name:"Filter"`
+}
+
+type LocalImageSensitiveFile struct {
+	// <p>镜像Id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>类别</p>
+	Category []*string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
+
+	// <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	FirstFoundTime *string `json:"FirstFoundTime,omitnil,omitempty" name:"FirstFoundTime"`
+
+	// <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestFoundTime *string `json:"LatestFoundTime,omitnil,omitempty" name:"LatestFoundTime"`
+
+	// <p>文件路径</p>
+	FilePath *string `json:"FilePath,omitnil,omitempty" name:"FilePath"`
+
+	// <p>文件名</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>影响本地镜像数</p>
+	AffectedLocalImageCount *uint64 `json:"AffectedLocalImageCount,omitnil,omitempty" name:"AffectedLocalImageCount"`
+
+	// <p>风险文件md5</p>
+	FileMd5 *string `json:"FileMd5,omitnil,omitempty" name:"FileMd5"`
+
+	// <p>风险文件聚合id</p>
+	SecretFileAggId *string `json:"SecretFileAggId,omitnil,omitempty" name:"SecretFileAggId"`
+}
+
+type LocalImageSensitiveFileDetail struct {
+	// <p>镜像Id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>敏感文件路径</p>
+	FilePath *string `json:"FilePath,omitnil,omitempty" name:"FilePath"`
+
+	// <p>敏感文件名</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>敏感文件md5</p>
+	FileMd5 *string `json:"FileMd5,omitnil,omitempty" name:"FileMd5"`
+
+	// <p>命中规则分类</p>
+	Category []*string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
+
+	// <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	FirstFoundTime *string `json:"FirstFoundTime,omitnil,omitempty" name:"FirstFoundTime"`
+
+	// <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestFoundTime *string `json:"LatestFoundTime,omitnil,omitempty" name:"LatestFoundTime"`
+
+	// <p>敏感文件命中详情</p>
+	MatchDetails []*ImageSensitiveFileMatchDetail `json:"MatchDetails,omitnil,omitempty" name:"MatchDetails"`
+
+	// <p>敏感文件聚合id</p>
+	SecretFileAggId *string `json:"SecretFileAggId,omitnil,omitempty" name:"SecretFileAggId"`
+
+	// <p>影响本地镜像数</p>
+	AffectedLocalImageCount *uint64 `json:"AffectedLocalImageCount,omitnil,omitempty" name:"AffectedLocalImageCount"`
+}
+
+type LocalImageTimedScanTaskInfo struct {
+	// <p>任务id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>任务名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>是否启用</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+	ScanType []*string `json:"ScanType,omitnil,omitempty" name:"ScanType"`
+
+	// <p>定时任务调度配置</p>
+	Schedule *ImageScanScheduleConfig `json:"Schedule,omitnil,omitempty" name:"Schedule"`
+
+	// <p>扫描目标镜像过滤配置</p>
+	Target *ImageScanAssetTarget `json:"Target,omitnil,omitempty" name:"Target"`
+
+	// <p>镜像过滤配置</p>
+	Filter *ImageScanRegistryFilter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>超时时间，单位秒</p>
+	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
+
+	// <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LastScanTime *string `json:"LastScanTime,omitnil,omitempty" name:"LastScanTime"`
+
+	// <p>定时任务所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>定时任务所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>定时任务所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>配置创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>配置更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
+type LocalImageVirus struct {
+	// <p>木马路径</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>风险级别</p>
+	RiskLevel *string `json:"RiskLevel,omitnil,omitempty" name:"RiskLevel"`
+
+	// <p>类别</p>
+	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
+
+	// <p>木马名</p>
+	VirusName *string `json:"VirusName,omitnil,omitempty" name:"VirusName"`
+
+	// <p>木马Tag</p>
+	Tags *string `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>文件类型</p>
+	FileType *string `json:"FileType,omitnil,omitempty" name:"FileType"`
+
+	// <p>文件名</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
+
+	// <p>文件md5</p>
+	FileMd5 *string `json:"FileMd5,omitnil,omitempty" name:"FileMd5"`
+
+	// <p>文件大小</p>
+	FileSize *uint64 `json:"FileSize,omitnil,omitempty" name:"FileSize"`
+
+	// <p>首次检测时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	FirstDetectedTime *string `json:"FirstDetectedTime,omitnil,omitempty" name:"FirstDetectedTime"`
+
+	// <p>最后检测时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestDetectedTime *string `json:"LatestDetectedTime,omitnil,omitempty" name:"LatestDetectedTime"`
+
+	// <p>镜像id</p>
+	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>检出平台</p>
+	CheckPlatform *string `json:"CheckPlatform,omitnil,omitempty" name:"CheckPlatform"`
+
+	// <p>木马记录id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>木马处置建议</p>
+	Suggestion *string `json:"Suggestion,omitnil,omitempty" name:"Suggestion"`
+
+	// <p>木马描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>木马类型</p>
+	VirusType *string `json:"VirusType,omitnil,omitempty" name:"VirusType"`
+
+	// <p>影响本地镜像数</p>
+	AffectedLocalImageCount *uint64 `json:"AffectedLocalImageCount,omitnil,omitempty" name:"AffectedLocalImageCount"`
+}
+
+type LocalImageVul struct {
+	// <p>所有者账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>所有者账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>所有者账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>记录id</p>
+	ID *uint64 `json:"ID,omitnil,omitempty" name:"ID"`
+
+	// <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	FirstFoundTime *string `json:"FirstFoundTime,omitnil,omitempty" name:"FirstFoundTime"`
+
+	// <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestFoundTime *string `json:"LatestFoundTime,omitnil,omitempty" name:"LatestFoundTime"`
+
+	// <p>漏洞详情</p>
+	VulInfo *ImageVulBaseInfo `json:"VulInfo,omitnil,omitempty" name:"VulInfo"`
+
+	// <p>镜像id</p>
+	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+}
+
+type LocalImageVulSummary struct {
+	// <p>所有者账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>所有者账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>所有者账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	FirstFoundTime *string `json:"FirstFoundTime,omitnil,omitempty" name:"FirstFoundTime"`
+
+	// <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+	LatestFoundTime *string `json:"LatestFoundTime,omitnil,omitempty" name:"LatestFoundTime"`
+
+	// <p>漏洞信息</p>
+	VulInfo *ImageVulBaseInfo `json:"VulInfo,omitnil,omitempty" name:"VulInfo"`
+
+	// <p>记录id</p>
+	ID *uint64 `json:"ID,omitnil,omitempty" name:"ID"`
+
+	// <p>影响本地镜像数</p>
+	AffectedLocalImageCount *uint64 `json:"AffectedLocalImageCount,omitnil,omitempty" name:"AffectedLocalImageCount"`
+}
+
+type LocalTimedScanTaskPreviewInfo struct {
+	// <p>预览数据id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>镜像id</p>
+	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>镜像名</p>
+	ImageName *string `json:"ImageName,omitnil,omitempty" name:"ImageName"`
+
+	// <p>定时任务所属账号名</p>
+	OwnerAccountName *string `json:"OwnerAccountName,omitnil,omitempty" name:"OwnerAccountName"`
+
+	// <p>定时任务所属账号uin</p>
+	OwnerUin *string `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>定时任务所属账号appid</p>
+	OwnerAppId *uint64 `json:"OwnerAppId,omitnil,omitempty" name:"OwnerAppId"`
+
+	// <p>是否最新镜像</p>
+	IsLatestImage *bool `json:"IsLatestImage,omitnil,omitempty" name:"IsLatestImage"`
+
+	// <p>镜像地址</p>
+	ImageRepoAddress *string `json:"ImageRepoAddress,omitnil,omitempty" name:"ImageRepoAddress"`
+
+	// <p>镜像tag</p>
+	ImageTag *string `json:"ImageTag,omitnil,omitempty" name:"ImageTag"`
 }
 
 type Location struct {
@@ -72407,6 +79957,163 @@ func (r *ModifyIaCTokenPeriodResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifyImageBuildRiskWhitelistRequestParams struct {
+	// <p>木马白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>白名单名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type ModifyImageBuildRiskWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>木马白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>白名单名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+func (r *ModifyImageBuildRiskWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyImageBuildRiskWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "Scope")
+	delete(f, "Remark")
+	delete(f, "Status")
+	delete(f, "Name")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyImageBuildRiskWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyImageBuildRiskWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyImageBuildRiskWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyImageBuildRiskWhitelistResponseParams `json:"Response"`
+}
+
+func (r *ModifyImageBuildRiskWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyImageBuildRiskWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyImageCICDAccessTokenRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像仓库id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>扫描结果存储时长</p>
+	Period *uint64 `json:"Period,omitnil,omitempty" name:"Period"`
+}
+
+type ModifyImageCICDAccessTokenRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像仓库id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>扫描结果存储时长</p>
+	Period *uint64 `json:"Period,omitnil,omitempty" name:"Period"`
+}
+
+func (r *ModifyImageCICDAccessTokenRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyImageCICDAccessTokenRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Period")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyImageCICDAccessTokenRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyImageCICDAccessTokenResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyImageCICDAccessTokenResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyImageCICDAccessTokenResponseParams `json:"Response"`
+}
+
+func (r *ModifyImageCICDAccessTokenResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyImageCICDAccessTokenResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyImageRegistryRequestParams struct {
 	// <p>集团账号的成员id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
@@ -72675,6 +80382,95 @@ func (r *ModifyImageRegistryTimedScanTaskConfigResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyImageRegistryTimedScanTaskConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyImageSensitiveFileWhitelistRequestParams struct {
+	// <p>木马白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>白名单名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type ModifyImageSensitiveFileWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>木马白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>白名单名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+func (r *ModifyImageSensitiveFileWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyImageSensitiveFileWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "Scope")
+	delete(f, "Remark")
+	delete(f, "Status")
+	delete(f, "Name")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyImageSensitiveFileWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyImageSensitiveFileWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyImageSensitiveFileWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyImageSensitiveFileWhitelistResponseParams `json:"Response"`
+}
+
+func (r *ModifyImageSensitiveFileWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyImageSensitiveFileWhitelistResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -72970,6 +80766,493 @@ func (r *ModifyImageVulWhitelistResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyImageVulWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLocalImageBuildRiskWhitelistRequestParams struct {
+	// <p>木马白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>白名单名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type ModifyLocalImageBuildRiskWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>木马白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>白名单名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+func (r *ModifyLocalImageBuildRiskWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLocalImageBuildRiskWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "Scope")
+	delete(f, "Remark")
+	delete(f, "Status")
+	delete(f, "Name")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLocalImageBuildRiskWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLocalImageBuildRiskWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyLocalImageBuildRiskWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyLocalImageBuildRiskWhitelistResponseParams `json:"Response"`
+}
+
+func (r *ModifyLocalImageBuildRiskWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLocalImageBuildRiskWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLocalImageSensitiveFileWhitelistRequestParams struct {
+	// <p>木马白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>白名单名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type ModifyLocalImageSensitiveFileWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>木马白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>白名单生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>白名单名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+func (r *ModifyLocalImageSensitiveFileWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLocalImageSensitiveFileWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "Scope")
+	delete(f, "Remark")
+	delete(f, "Status")
+	delete(f, "Name")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLocalImageSensitiveFileWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLocalImageSensitiveFileWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyLocalImageSensitiveFileWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyLocalImageSensitiveFileWhitelistResponseParams `json:"Response"`
+}
+
+func (r *ModifyLocalImageSensitiveFileWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLocalImageSensitiveFileWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLocalImageTimedScanTaskConfigRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>任务id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>任务名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>是否启用</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+	ScanType []*string `json:"ScanType,omitnil,omitempty" name:"ScanType"`
+
+	// <p>定时任务调度配置</p>
+	Schedule *ImageScanScheduleConfig `json:"Schedule,omitnil,omitempty" name:"Schedule"`
+
+	// <p>扫描目标镜像过滤配置</p>
+	Target *ImageScanAssetTarget `json:"Target,omitnil,omitempty" name:"Target"`
+
+	// <p>镜像过滤配置</p>
+	Filter *ImageScanRegistryFilter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>超时时间，单位秒</p>
+	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
+}
+
+type ModifyLocalImageTimedScanTaskConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>任务id</p>
+	Id *uint64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>任务名</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>是否启用</p>
+	Enable *bool `json:"Enable,omitnil,omitempty" name:"Enable"`
+
+	// <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+	ScanType []*string `json:"ScanType,omitnil,omitempty" name:"ScanType"`
+
+	// <p>定时任务调度配置</p>
+	Schedule *ImageScanScheduleConfig `json:"Schedule,omitnil,omitempty" name:"Schedule"`
+
+	// <p>扫描目标镜像过滤配置</p>
+	Target *ImageScanAssetTarget `json:"Target,omitnil,omitempty" name:"Target"`
+
+	// <p>镜像过滤配置</p>
+	Filter *ImageScanRegistryFilter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>超时时间，单位秒</p>
+	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
+}
+
+func (r *ModifyLocalImageTimedScanTaskConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLocalImageTimedScanTaskConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Id")
+	delete(f, "Name")
+	delete(f, "Enable")
+	delete(f, "ScanType")
+	delete(f, "Schedule")
+	delete(f, "Target")
+	delete(f, "Filter")
+	delete(f, "Timeout")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLocalImageTimedScanTaskConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLocalImageTimedScanTaskConfigResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyLocalImageTimedScanTaskConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyLocalImageTimedScanTaskConfigResponseParams `json:"Response"`
+}
+
+func (r *ModifyLocalImageTimedScanTaskConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLocalImageTimedScanTaskConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLocalImageVirusWhitelistRequestParams struct {
+	// <p>木马白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>木马白名单md5</p>
+	Md5List []*string `json:"Md5List,omitnil,omitempty" name:"Md5List"`
+
+	// <p>白名单生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>生效白名单的镜像id列表</p>
+	ImageIds []*string `json:"ImageIds,omitnil,omitempty" name:"ImageIds"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>白名单名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+type ModifyLocalImageVirusWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>木马白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>木马白名单md5</p>
+	Md5List []*string `json:"Md5List,omitnil,omitempty" name:"Md5List"`
+
+	// <p>白名单生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>生效白名单的镜像id列表</p>
+	ImageIds []*string `json:"ImageIds,omitnil,omitempty" name:"ImageIds"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>白名单名称</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+}
+
+func (r *ModifyLocalImageVirusWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLocalImageVirusWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "Md5List")
+	delete(f, "Scope")
+	delete(f, "ImageIds")
+	delete(f, "Remark")
+	delete(f, "Status")
+	delete(f, "Name")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLocalImageVirusWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLocalImageVirusWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyLocalImageVirusWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyLocalImageVirusWhitelistResponseParams `json:"Response"`
+}
+
+func (r *ModifyLocalImageVirusWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLocalImageVirusWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLocalImageVulWhitelistRequestParams struct {
+	// <p>漏洞白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>漏洞id</p>
+	PocId *string `json:"PocId,omitnil,omitempty" name:"PocId"`
+
+	// <p>镜像id</p>
+	ImageIds []*string `json:"ImageIds,omitnil,omitempty" name:"ImageIds"`
+
+	// <p>生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+}
+
+type ModifyLocalImageVulWhitelistRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>漏洞白名单id</p>
+	RuleId *uint64 `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>漏洞id</p>
+	PocId *string `json:"PocId,omitnil,omitempty" name:"PocId"`
+
+	// <p>镜像id</p>
+	ImageIds []*string `json:"ImageIds,omitnil,omitempty" name:"ImageIds"`
+
+	// <p>生效范围</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>白名单状态</p>
+	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>备注</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+}
+
+func (r *ModifyLocalImageVulWhitelistRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLocalImageVulWhitelistRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RuleId")
+	delete(f, "MemberId")
+	delete(f, "PocId")
+	delete(f, "ImageIds")
+	delete(f, "Scope")
+	delete(f, "Status")
+	delete(f, "Remark")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLocalImageVulWhitelistRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLocalImageVulWhitelistResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyLocalImageVulWhitelistResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyLocalImageVulWhitelistResponseParams `json:"Response"`
+}
+
+func (r *ModifyLocalImageVulWhitelistResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLocalImageVulWhitelistResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -76083,10 +84366,10 @@ func (r *ModifyRiskCenterScanTaskResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyRiskLoginDetectConfigEDRRequestParams struct {
-	// <p>海外IP登录开关：0-关 1-开</p>
+	// <p>境外IP登录开关：0-关 1-开</p>
 	OverseasIPEnable *uint64 `json:"OverseasIPEnable,omitnil,omitempty" name:"OverseasIPEnable"`
 
-	// <p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	// <p>境外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
 	OverseasIPLevel *uint64 `json:"OverseasIPLevel,omitnil,omitempty" name:"OverseasIPLevel"`
 
 	// <p>IP非常用登录地开关：0-关 1-开</p>
@@ -76132,10 +84415,10 @@ type ModifyRiskLoginDetectConfigEDRRequestParams struct {
 type ModifyRiskLoginDetectConfigEDRRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>海外IP登录开关：0-关 1-开</p>
+	// <p>境外IP登录开关：0-关 1-开</p>
 	OverseasIPEnable *uint64 `json:"OverseasIPEnable,omitnil,omitempty" name:"OverseasIPEnable"`
 
-	// <p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+	// <p>境外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
 	OverseasIPLevel *uint64 `json:"OverseasIPLevel,omitnil,omitempty" name:"OverseasIPLevel"`
 
 	// <p>IP非常用登录地开关：0-关 1-开</p>
@@ -77395,6 +85678,122 @@ func (r *ModifySecurityScoreRuleResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifySecurityScoreRuleResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type ModifyShareQuotaModule struct {
+	// 计费模块
+	// 枚举值：
+	// AKSK：云API异常监测
+	// DNS：DNS威胁监测
+	// SDL：日志分析
+	// DSPM：数据安全态势管理
+	// CSPM：云安全态势管理
+	// CWP：主机安全
+	// IMAGE_SCAN：容器镜像扫描
+	// CONTAINER：容器安全
+	// NET_SCAN：网络漏洞扫描
+	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
+
+	// 该模块最终的共享账号 AppID 列表（全量替换）。
+	// 入参限制：需为组织内成员账号，最多为组织成员数，重复账号自动去重；不可管理账号以 NOT_MANAGED 剔除。账号可以不在本次 MemberId 所选列表内，但必须在订单账号的可管理范围内。传空数组（或省略该字段）表示关闭该模块共享。
+	SharedAppIDList []*int64 `json:"SharedAppIDList,omitnil,omitempty" name:"SharedAppIDList"`
+}
+
+type ModifyShareQuotaModuleResult struct {
+	// 计费模块
+	// 枚举值：
+	// AKSK：云API异常监测
+	// DNS：DNS威胁监测
+	// SDL：日志分析
+	// DSPM：数据安全态势管理
+	// CSPM：云安全态势管理
+	// CWP：主机安全
+	// IMAGE_SCAN：容器镜像扫描
+	// CONTAINER：容器安全
+	// NET_SCAN：网络漏洞扫描
+	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
+
+	// 该模块是否写入成功。true 表示成功，false 表示失败，失败原因见 Msg。
+	Status *bool `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 模块级结果说明。写入成功为 success；传入账号被全部剔除时为 all shared appids skipped；失败时为失败原因（如 no active order）。
+	Msg *string `json:"Msg,omitnil,omitempty" name:"Msg"`
+
+	// 该模块实际写入共享的账号 AppID 列表（已剔除冲突账号）。最多为组织成员数，不支持重复；模块失败时为空数组。
+	SuccessAppIDList []*int64 `json:"SuccessAppIDList,omitnil,omitempty" name:"SuccessAppIDList"`
+
+	// 该模块被剔除的账号及原因列表。最多为组织成员数；无剔除时为空数组。
+	SkippedAppIDList []*SkippedAppInfo `json:"SkippedAppIDList,omitnil,omitempty" name:"SkippedAppIDList"`
+}
+
+// Predefined struct for user
+type ModifyShareQuotaRequestParams struct {
+	// 各计费模块的共享账号编辑项。至少需传入一项，同一模块不可重复传入。
+	ModuleList []*ModifyShareQuotaModule `json:"ModuleList,omitnil,omitempty" name:"ModuleList"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type ModifyShareQuotaRequest struct {
+	*tchttp.BaseRequest
+	
+	// 各计费模块的共享账号编辑项。至少需传入一项，同一模块不可重复传入。
+	ModuleList []*ModifyShareQuotaModule `json:"ModuleList,omitnil,omitempty" name:"ModuleList"`
+
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *ModifyShareQuotaRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyShareQuotaRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ModuleList")
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyShareQuotaRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyShareQuotaResponseParams struct {
+	// 请求处理结果。取值：0（请求已被正常处理，含部分账号被剔除或部分模块写入失败），明细见 ModuleResults。
+	Result *int64 `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// 请求级结果说明。全部模块写入成功时为 success；任一模块失败时为 partial failure: <模块名列表>，模块级明细见 ModuleResults。
+	Msg *string `json:"Msg,omitnil,omitempty" name:"Msg"`
+
+	// 各模块处理结果列表，顺序与请求 ModuleList 一致，最多 8 个。
+	ModuleResults []*ModifyShareQuotaModuleResult `json:"ModuleResults,omitnil,omitempty" name:"ModuleResults"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyShareQuotaResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyShareQuotaResponseParams `json:"Response"`
+}
+
+func (r *ModifyShareQuotaResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyShareQuotaResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -79246,6 +87645,34 @@ type PortViewPortRisk struct {
 
 	// 服务
 	Service *string `json:"Service,omitnil,omitempty" name:"Service"`
+}
+
+type PostPayResourceInfo struct {
+	// 后付费模块
+	// 枚举值：
+	// COS_AUDIT_POST：对象存储异常检测后付费
+	// SKILL_SCAN_POST：Skill 安全检测后付费
+	// CONTAINER_POST：容器安全弹性扩容后付费
+	// CWP_POST：主机安全弹性扩容后付费
+	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
+
+	// 后付费资源状态
+	// 枚举值：
+	// NOT_OPENED：未开通
+	// NORMAL：正常
+	// ISOLATED：隔离
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// 后付费资源 ID。未开通时为空字符串。
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// 资源开始时间。无资源或开始时间为空时返回 1970-01-01T00:00:00Z。
+	// 参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）
+	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
+
+	// 该资源当前已开通的计费项，正常与隔离状态均返回；未开通时为空数组。
+	// 后付费购买不限制计费项，是否生效取决于是否包含与预付费配置对应的预期项，可据此判断是否需要变配。
+	InquireKeys []*string `json:"InquireKeys,omitnil,omitempty" name:"InquireKeys"`
 }
 
 type ProductAccessStatus struct {
@@ -81624,6 +90051,44 @@ type SeverityItem struct {
 	DeductScore *int64 `json:"DeductScore,omitnil,omitempty" name:"DeductScore"`
 }
 
+type ShareQuotaAppInfo struct {
+	// 账号 AppID。
+	AppID *int64 `json:"AppID,omitnil,omitempty" name:"AppID"`
+
+	// 账号 UIN。
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// 账号昵称。多云账号优先返回账号自填的标识名。
+	NickName *string `json:"NickName,omitnil,omitempty" name:"NickName"`
+
+	// 账号所属云类型
+	// 枚举值：
+	// 0：腾讯云
+	// 1：亚马逊云
+	// 2：微软云
+	// 3：谷歌云
+	// 4：阿里云
+	// 5：华为云
+	CloudType *int64 `json:"CloudType,omitnil,omitempty" name:"CloudType"`
+}
+
+type ShareQuotaModuleInfo struct {
+	// <p>计费模块<br>枚举值：<br>AKSK：云API异常监测<br>DNS：DNS威胁监测<br>SDL：日志分析<br>DSPM：数据安全态势管理<br>CSPM：云安全态势管理<br>CWP：主机安全<br>IMAGE_SCAN：容器镜像扫描<br>CONTAINER：容器安全<br>NET_SCAN：网络漏洞扫描</p>
+	Module *string `json:"Module,omitnil,omitempty" name:"Module"`
+
+	// <p>该模块是否有有效订单。true 表示有有效订单、可共享，false 表示无有效订单、不可共享。</p>
+	HasOrder *bool `json:"HasOrder,omitnil,omitempty" name:"HasOrder"`
+
+	// <p>该模块当前已共享的账号 AppID 列表。最多为组织成员数，不支持重复；无有效订单时返回空数组。</p>
+	SharedAppIDList []*int64 `json:"SharedAppIDList,omitnil,omitempty" name:"SharedAppIDList"`
+
+	// <p>该模块可共享给目标账号集合的 AppID 列表。最多为组织成员数，已排除操作者自身、已自行购买该模块配额的账号、已被其他账号共享该模块配额的账号；操作者无有效订单时返回空数组。</p>
+	ShareableAppIDList []*int64 `json:"ShareableAppIDList,omitnil,omitempty" name:"ShareableAppIDList"`
+
+	// <p>不能共享原因。仅当目标账号为单个成员时返回，可共享时为空字符串；不可共享时取值与 ModifyShareQuota 接口的剔除原因一致：<br>SELF：目标账号为操作者自身<br>SELF_BOUGHT：目标账号已自行购买该模块配额<br>SHARED_BY_OTHER：目标账号已被其他账号共享该模块配额<br>NO_ORDER：操作者无该模块有效订单<br>目标账号为多个成员时恒为空字符串，可共享账号请通过 ShareableAppIDList 判断。</p>
+	NonShareableReason *string `json:"NonShareableReason,omitnil,omitempty" name:"NonShareableReason"`
+}
+
 type SkillCapabilityTag struct {
 	// 能力标签标识
 	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
@@ -81827,6 +90292,19 @@ type SkillState struct {
 
 	// SKILL安装/卸载结果描述信息
 	SkillInstallResult *string `json:"SkillInstallResult,omitnil,omitempty" name:"SkillInstallResult"`
+}
+
+type SkippedAppInfo struct {
+	// 账号 AppID。
+	AppID *int64 `json:"AppID,omitnil,omitempty" name:"AppID"`
+
+	// 剔除原因
+	// 枚举值：
+	// SELF：共享账号包含操作者自身
+	// NOT_MANAGED：该账号不在当前订单账号的可管理范围内
+	// SELF_BOUGHT：该账号已自行购买本模块配额
+	// SHARED_BY_OTHER：该账号已被其他账号共享本模块配额
+	Reason *string `json:"Reason,omitnil,omitempty" name:"Reason"`
 }
 
 type SourceIPAsset struct {
@@ -82372,6 +90850,74 @@ func (r *StopImageRegistryScanTaskResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *StopImageRegistryScanTaskResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StopLocalImageScanTaskRequestParams struct {
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	ImageId []*string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>扫描任务id</p>
+	TaskId *uint64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+type StopLocalImageScanTaskRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>集团账号的成员id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>镜像id</p>
+	ImageId []*string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
+
+	// <p>扫描任务id</p>
+	TaskId *uint64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+}
+
+func (r *StopLocalImageScanTaskRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopLocalImageScanTaskRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "ImageId")
+	delete(f, "TaskId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "StopLocalImageScanTaskRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type StopLocalImageScanTaskResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type StopLocalImageScanTaskResponse struct {
+	*tchttp.BaseResponse
+	Response *StopLocalImageScanTaskResponseParams `json:"Response"`
+}
+
+func (r *StopLocalImageScanTaskResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *StopLocalImageScanTaskResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -84734,6 +93280,71 @@ type UserDspmInfo struct {
 	NodeName *string `json:"NodeName,omitnil,omitempty" name:"NodeName"`
 }
 
+type UserImageScanInfo struct {
+	// 账号 AppID。
+	AppID *int64 `json:"AppID,omitnil,omitempty" name:"AppID"`
+
+	// 账号 UIN。账号不在集团成员中时为空字符串。
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// 账号昵称。账号不在集团成员中时为空字符串。
+	NickName *string `json:"NickName,omitnil,omitempty" name:"NickName"`
+
+	// 所属订单的容器镜像扫描配额，单位：次。正式订单为购买量，试用订单为试用发放量。无配额时为 0。
+	ImageScanNum *int64 `json:"ImageScanNum,omitnil,omitempty" name:"ImageScanNum"`
+
+	// 所属订单在当前计费周期内已使用的配额，单位：次。按计费周期重置。无配额时为 0。
+	UsedCount *int64 `json:"UsedCount,omitnil,omitempty" name:"UsedCount"`
+
+	// 所属订单是否为试用订单
+	// 枚举值：
+	// 0：非试用（正式、隔离订单或无订单）
+	// 1：试用中
+	// 试用订单与正式订单的配额字段口径相同，前端据此区分试用中的账号。
+	TrialStatus *int64 `json:"TrialStatus,omitnil,omitempty" name:"TrialStatus"`
+
+	// 是否被其他账号共享容器镜像扫描配额
+	// 枚举值：
+	// 1：被共享
+	// 2：未被共享
+	// 账号已自行购买时恒为 2。
+	IsShared *int64 `json:"IsShared,omitnil,omitempty" name:"IsShared"`
+
+	// 是否自行购买容器镜像扫描配额（包含正式、隔离、试用中的订单）
+	// 枚举值：
+	// 1：自行购买
+	// 2：未自行购买
+	IsSelfBuy *int64 `json:"IsSelfBuy,omitnil,omitempty" name:"IsSelfBuy"`
+
+	// 配额所属订单的账号 AppID。自行购买时为账号自身，被共享时为共享来源账号，无配额时为 0。
+	ShareFromAppID *int64 `json:"ShareFromAppID,omitnil,omitempty" name:"ShareFromAppID"`
+
+	// ShareFromAppID 对应账号的昵称。无配额或该账号不在集团成员中时为空字符串。
+	ShareFromNickName *string `json:"ShareFromNickName,omitnil,omitempty" name:"ShareFromNickName"`
+
+	// 账号在集团中的角色
+	// 枚举值：
+	// admin：管理员
+	// delegatedAdmin：委派管理员
+	// member：普通成员
+	// 账号不在集团成员中时为空字符串。
+	Role *string `json:"Role,omitnil,omitempty" name:"Role"`
+
+	// 账号所属部门名称。未设置部门时为空字符串。
+	Department *string `json:"Department,omitnil,omitempty" name:"Department"`
+
+	// 账号所属云类型
+	// 枚举值：
+	// 0：腾讯云
+	// 1：亚马逊云
+	// 2：微软云
+	// 3：谷歌云
+	// 4：阿里云
+	// 5：华为云
+	// 6：腾讯私有云
+	CloudType *int64 `json:"CloudType,omitnil,omitempty" name:"CloudType"`
+}
+
 type UserItem struct {
 	// <p>登录用户appid</p>
 	AppID *uint64 `json:"AppID,omitnil,omitempty" name:"AppID"`
@@ -84770,6 +93381,61 @@ type UserItem struct {
 
 	// <p>是否试用订单</p>
 	IsTrialOrder *uint64 `json:"IsTrialOrder,omitnil,omitempty" name:"IsTrialOrder"`
+}
+
+type UserNetScanInfo struct {
+	// 账号 AppID。
+	AppID *int64 `json:"AppID,omitnil,omitempty" name:"AppID"`
+
+	// 账号 UIN。账号不在集团成员中时为空字符串。
+	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// 账号昵称。账号不在集团成员中时为空字符串。
+	NickName *string `json:"NickName,omitnil,omitempty" name:"NickName"`
+
+	// 所属订单的网络风险扫描配额，单位：次。试用订单为试用配额。无配额时为 0。
+	NetScanNum *int64 `json:"NetScanNum,omitnil,omitempty" name:"NetScanNum"`
+
+	// 所属订单在当前计费周期内已使用的配额，单位：次。按计费周期重置，包含共享账号的消耗。无配额时为 0。
+	UsedCount *int64 `json:"UsedCount,omitnil,omitempty" name:"UsedCount"`
+
+	// 是否被其他账号共享网络风险扫描配额
+	// 枚举值：
+	// 1：被共享
+	// 2：未被共享
+	// 账号已自行购买时恒为 2。
+	IsShared *int64 `json:"IsShared,omitnil,omitempty" name:"IsShared"`
+
+	// 是否自行购买网络风险扫描配额（包含正式、隔离、试用中的订单）
+	// 枚举值：
+	// 1：自行购买
+	// 2：未自行购买
+	IsSelfBuy *int64 `json:"IsSelfBuy,omitnil,omitempty" name:"IsSelfBuy"`
+
+	// 配额所属订单的账号 AppID。自行购买时为账号自身，被共享时为共享来源账号，无配额时为 0。
+	ShareFromAppID *int64 `json:"ShareFromAppID,omitnil,omitempty" name:"ShareFromAppID"`
+
+	// 账号在集团中的角色
+	// 枚举值：
+	// admin：管理员
+	// delegatedAdmin：委派管理员
+	// member：普通成员
+	// 账号不在集团成员中时为空字符串。
+	Role *string `json:"Role,omitnil,omitempty" name:"Role"`
+
+	// 账号所属部门名称。未设置部门时为空字符串。
+	Department *string `json:"Department,omitnil,omitempty" name:"Department"`
+
+	// 账号所属云类型
+	// 枚举值：
+	// 0：腾讯云
+	// 1：亚马逊云
+	// 2：微软云
+	// 3：谷歌云
+	// 4：阿里云
+	// 5：华为云
+	// 6：腾讯私有云
+	CloudType *int64 `json:"CloudType,omitnil,omitempty" name:"CloudType"`
 }
 
 type UserSecurityLakeInfo struct {

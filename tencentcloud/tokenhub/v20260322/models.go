@@ -1113,38 +1113,38 @@ func (r *DeleteTokenPlanApiKeyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeApiKeyListRequestParams struct {
-	// 平台类型。当前支持填值：maas
+	// <p>平台类型。当前支持填值：maas</p>
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// 返回数量，默认为 20，最大值为 100。
+	// <p>返回数量，默认为 20，最大值为 100。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量，默认为 0。
+	// <p>偏移量，默认为 0。</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。
+	// <p>过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。</p>
 	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 排序条件列表。支持的排序字段：apiKeyName
+	// <p>排序条件列表。支持的排序字段：apiKeyName</p>
 	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
 }
 
 type DescribeApiKeyListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 平台类型。当前支持填值：maas
+	// <p>平台类型。当前支持填值：maas</p>
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// 返回数量，默认为 20，最大值为 100。
+	// <p>返回数量，默认为 20，最大值为 100。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 偏移量，默认为 0。
+	// <p>偏移量，默认为 0。</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。
+	// <p>过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。</p>
 	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// 排序条件列表。支持的排序字段：apiKeyName
+	// <p>排序条件列表。支持的排序字段：apiKeyName</p>
 	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
 }
 
@@ -1173,10 +1173,10 @@ func (r *DescribeApiKeyListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeApiKeyListResponseParams struct {
-	// API 密钥列表。
+	// <p>API 密钥列表。</p>
 	ApiKeySet []*ApiKeyDetail `json:"ApiKeySet,omitnil,omitempty" name:"ApiKeySet"`
 
-	// 符合条件的 API 密钥总数。
+	// <p>符合条件的 API 密钥总数。</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -1201,26 +1201,26 @@ func (r *DescribeApiKeyListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeApiKeyRequestParams struct {
-	// 平台类型。当前支持填值：maas
+	// <p>平台类型。当前支持填值：maas</p>
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。
+	// <p>API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。</p>
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// API 密钥明文，与 ApiKeyId 至少需传入其一。
+	// <p>API 密钥明文，与 ApiKeyId 至少需传入其一。</p>
 	ApiKey *string `json:"ApiKey,omitnil,omitempty" name:"ApiKey"`
 }
 
 type DescribeApiKeyRequest struct {
 	*tchttp.BaseRequest
 	
-	// 平台类型。当前支持填值：maas
+	// <p>平台类型。当前支持填值：maas</p>
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。
+	// <p>API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。</p>
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// API 密钥明文，与 ApiKeyId 至少需传入其一。
+	// <p>API 密钥明文，与 ApiKeyId 至少需传入其一。</p>
 	ApiKey *string `json:"ApiKey,omitnil,omitempty" name:"ApiKey"`
 }
 
@@ -1247,58 +1247,58 @@ func (r *DescribeApiKeyRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeApiKeyResponseParams struct {
-	// API 密钥 ID。
+	// <p>API 密钥 ID。</p>
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// 名称。
+	// <p>名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// API 密钥值（明文）。
+	// <p>API 密钥值（明文）。</p>
 	ApiKey *string `json:"ApiKey,omitnil,omitempty" name:"ApiKey"`
 
-	// 备注。
+	// <p>备注。</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// 平台类型。枚举：maas
+	// <p>平台类型。枚举：maas</p>
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// 主账号。
+	// <p>主账号。</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// 子账号。
+	// <p>子账号。</p>
 	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
 
-	// 状态。取值：enable（启用）、disable（禁用）。
+	// <p>状态。取值：enable（启用）、disable（禁用）。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。
+	// <p>绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。</p>
 	BindType *string `json:"BindType,omitnil,omitempty" name:"BindType"`
 
-	// 创建时间。格式：YYYY-MM-DD HH:mm:ss。
+	// <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 更新时间。格式：YYYY-MM-DD HH:mm:ss。
+	// <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// 应用 ID。
+	// <p>应用 ID。</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// 是否可编辑。true 表示可编辑，false 表示不可编辑。
+	// <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
 	Editable *bool `json:"Editable,omitnil,omitempty" name:"Editable"`
 
-	// 绑定资源列表，区分 endpoint 和 model 类型。
+	// <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
 	BindingItems []*BindingItem `json:"BindingItems,omitnil,omitempty" name:"BindingItems"`
 
-	// IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。
+	// <p>IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。</p>
 	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
 
-	// 当Platform为maas时该字段为空
+	// <p>当Platform为maas时该字段为空</p>
 	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
 
-	// Token 限额多维度信息。未配置限额时不返回该字段。
+	// <p>Token 限额多维度信息。未配置限额时不返回该字段。</p>
 	QuotaSet []*QuotaInfo `json:"QuotaSet,omitnil,omitempty" name:"QuotaSet"`
 
-	// Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+	// <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
 	QuotaStatus *string `json:"QuotaStatus,omitnil,omitempty" name:"QuotaStatus"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

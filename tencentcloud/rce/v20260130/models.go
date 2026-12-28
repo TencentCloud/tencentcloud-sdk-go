@@ -243,6 +243,9 @@ type AssessDeviceRiskPremiumRsp struct {
 	// <p>IP环境基础信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Environment *Environment `json:"Environment,omitnil,omitempty" name:"Environment"`
+
+	// <p>额外信息</p>
+	ExtraInfo []*Cust `json:"ExtraInfo,omitnil,omitempty" name:"ExtraInfo"`
 }
 
 // Predefined struct for user
@@ -319,6 +322,9 @@ type AssessDeviceRiskRsp struct {
 	// <p>IP环境基础信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Environment *Environment `json:"Environment,omitnil,omitempty" name:"Environment"`
+
+	// <p>额外信息</p>
+	ExtraInfo []*Cust `json:"ExtraInfo,omitnil,omitempty" name:"ExtraInfo"`
 }
 
 // Predefined struct for user

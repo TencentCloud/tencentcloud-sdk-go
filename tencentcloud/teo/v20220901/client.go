@@ -1097,53 +1097,15 @@ func NewCreateConfigGroupVersionResponse() (response *CreateConfigGroupVersionRe
 // CreateConfigGroupVersion
 // 在版本管理模式下，用于创建指定配置组的新版本。
 //
-// 可能返回的错误码:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_CONFIGCONDITIONSYNTAXERROR = "FailedOperation.ConfigConditionSyntaxError"
-//  FAILEDOPERATION_CONFIGCONDITIONUNKNOWNTARGET = "FailedOperation.ConfigConditionUnknownTarget"
-//  FAILEDOPERATION_CONFIGCONDITIONVALUEEMPTYERROR = "FailedOperation.ConfigConditionValueEmptyError"
-//  FAILEDOPERATION_CONFIGDUPLICATEKEYERROR = "FailedOperation.ConfigDuplicateKeyError"
-//  FAILEDOPERATION_CONFIGFIELDTYPEERROR = "FailedOperation.ConfigFieldTypeError"
-//  FAILEDOPERATION_CONFIGFORMATERROR = "FailedOperation.ConfigFormatError"
-//  FAILEDOPERATION_CONFIGJSONFORMATERROR = "FailedOperation.ConfigJSONFormatError"
-//  FAILEDOPERATION_CONFIGMALFORMEDCONTENT = "FailedOperation.ConfigMalformedContent"
-//  FAILEDOPERATION_CONFIGPARAMVALIDATEERRORS = "FailedOperation.ConfigParamValidateErrors"
-//  FAILEDOPERATION_CONFIGTIMEPARSINGERROR = "FailedOperation.ConfigTimeParsingError"
-//  FAILEDOPERATION_CONFIGUNKNOWNFIELD = "FailedOperation.ConfigUnknownField"
-//  FAILEDOPERATION_CONFIGUNSUPPORTEDACTION = "FailedOperation.ConfigUnsupportedAction"
-//  FAILEDOPERATION_CONFIGUNSUPPORTEDFORMATVERSION = "FailedOperation.ConfigUnsupportedFormatVersion"
-//  FAILEDOPERATION_MISSINGCONFIGCHUNK = "FailedOperation.MissingConfigChunk"
-//  FAILEDOPERATION_UNKNOWNCONFIGGROUPTYPE = "FailedOperation.UnknownConfigGroupType"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_DUPLICATERULE = "InvalidParameter.DuplicateRule"
-//  INVALIDPARAMETER_ERRINVALIDCONDITIONVALUEBADVALUE = "InvalidParameter.ErrInvalidConditionValueBadValue"
-//  INVALIDPARAMETER_INVALIDCACHEKEYQUERYSTRINGACTION = "InvalidParameter.InvalidCacheKeyQueryStringAction"
-//  INVALIDPARAMETER_INVALIDCONDITIONS = "InvalidParameter.InvalidConditions"
-//  INVALIDPARAMETER_INVALIDDYNAMICROUTINE = "InvalidParameter.InvalidDynamicRoutine"
-//  INVALIDPARAMETER_INVALIDIPV6SWITCH = "InvalidParameter.InvalidIpv6Switch"
-//  INVALIDPARAMETER_INVALIDMAXAGEFOLLOWORIGIN = "InvalidParameter.InvalidMaxAgeFollowOrigin"
-//  INVALIDPARAMETER_INVALIDSTANDARDDEBUG = "InvalidParameter.InvalidStandardDebug"
-//  INVALIDPARAMETER_POSTMAXSIZELIMITEXCEEDED = "InvalidParameter.PostMaxSizeLimitExceeded"
-//  INVALIDPARAMETER_STATUSCODECACHEINVALIDSTATUSCODE = "InvalidParameter.StatusCodeCacheInvalidStatusCode"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED_RULELIMITEXCEEDED = "LimitExceeded.RuleLimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  OPERATIONDENIED_ACCELERATEMAINLANDIPV6CONFLICT = "OperationDenied.AccelerateMainlandIpv6Conflict"
-//  OPERATIONDENIED_CONFIGLOCKED = "OperationDenied.ConfigLocked"
-//  OPERATIONDENIED_ERRZONEISALREADYPAUSED = "OperationDenied.ErrZoneIsAlreadyPaused"
-//  OPERATIONDENIED_NOTINVERSIONCONTROLWHITELIST = "OperationDenied.NotInVersionControlWhiteList"
-//  OPERATIONDENIED_OWNERSHIPVERIFICATIONNOTPASSED = "OperationDenied.OwnershipVerificationNotPassed"
-//  OPERATIONDENIED_VERSIONCONTROLLOCKED = "OperationDenied.VersionControlLocked"
-//  OPERATIONDENIED_WORKMODENOTINVERSIONCONTROL = "OperationDenied.WorkModeNotInVersionControl"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE_FUNCTIONNOTFOUND = "ResourceUnavailable.FunctionNotFound"
-func (c *Client) CreateConfigGroupVersion(request *CreateConfigGroupVersionRequest) (response *CreateConfigGroupVersionResponse, err error) {
-    return c.CreateConfigGroupVersionWithContext(context.Background(), request)
-}
-
-// CreateConfigGroupVersion
-// 在版本管理模式下，用于创建指定配置组的新版本。
+// 
+//
+// 配置内容有两种提交方式，请根据待提交版本配置的大小通过 InputType 参数指定：
+//
+// 
+//
+// - InputType 为 Content（或不传）：仅适用于不超过 10 MB 的配置，通过本接口的 Content 参数直接提交版本配置。
+//
+// - InputType 为 UploadId：适用于不超过 20 MB 的配置，一般在配置文件大小超过 10 MB 时使用。需先调用创建站点大配置文件上传链接接口（CreateLargeContentUpload）获取临时上传链接（UploadUrl）和上传编号（UploadId），并参考该接口出参 UploadUrl 的上传指引完成配置文件上传；上传完成后，将该接口返回的 UploadId 传入本接口的 UploadId 参数以完成创建指定配置组的新版本。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1163,6 +1125,11 @@ func (c *Client) CreateConfigGroupVersion(request *CreateConfigGroupVersionReque
 //  FAILEDOPERATION_MISSINGCONFIGCHUNK = "FailedOperation.MissingConfigChunk"
 //  FAILEDOPERATION_UNKNOWNCONFIGGROUPTYPE = "FailedOperation.UnknownConfigGroupType"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONTENTANDCONTENTMD5CONFLICT = "InvalidParameter.ContentAndContentMD5Conflict"
+//  INVALIDPARAMETER_CONTENTANDUPLOADIDCONFLICT = "InvalidParameter.ContentAndUploadIdConflict"
+//  INVALIDPARAMETER_CONTENTMD5MISMATCH = "InvalidParameter.ContentMD5Mismatch"
+//  INVALIDPARAMETER_CONTENTMD5NOTFOUND = "InvalidParameter.ContentMD5NotFound"
+//  INVALIDPARAMETER_CONTENTSIZEMISMATCH = "InvalidParameter.ContentSizeMismatch"
 //  INVALIDPARAMETER_DUPLICATERULE = "InvalidParameter.DuplicateRule"
 //  INVALIDPARAMETER_ERRINVALIDCONDITIONVALUEBADVALUE = "InvalidParameter.ErrInvalidConditionValueBadValue"
 //  INVALIDPARAMETER_INVALIDCACHEKEYQUERYSTRINGACTION = "InvalidParameter.InvalidCacheKeyQueryStringAction"
@@ -1173,7 +1140,76 @@ func (c *Client) CreateConfigGroupVersion(request *CreateConfigGroupVersionReque
 //  INVALIDPARAMETER_INVALIDSTANDARDDEBUG = "InvalidParameter.InvalidStandardDebug"
 //  INVALIDPARAMETER_POSTMAXSIZELIMITEXCEEDED = "InvalidParameter.PostMaxSizeLimitExceeded"
 //  INVALIDPARAMETER_STATUSCODECACHEINVALIDSTATUSCODE = "InvalidParameter.StatusCodeCacheInvalidStatusCode"
+//  INVALIDPARAMETER_UPLOADIDNOTFOUND = "InvalidParameter.UploadIdNotFound"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED_CONTENTSIZEEXCEEDSLIMIT = "LimitExceeded.ContentSizeExceedsLimit"
+//  LIMITEXCEEDED_LARGECONFIGCONCURRENCY = "LimitExceeded.LargeConfigConcurrency"
+//  LIMITEXCEEDED_RULELIMITEXCEEDED = "LimitExceeded.RuleLimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  OPERATIONDENIED_ACCELERATEMAINLANDIPV6CONFLICT = "OperationDenied.AccelerateMainlandIpv6Conflict"
+//  OPERATIONDENIED_CONFIGLOCKED = "OperationDenied.ConfigLocked"
+//  OPERATIONDENIED_ERRZONEISALREADYPAUSED = "OperationDenied.ErrZoneIsAlreadyPaused"
+//  OPERATIONDENIED_NOTINVERSIONCONTROLWHITELIST = "OperationDenied.NotInVersionControlWhiteList"
+//  OPERATIONDENIED_OWNERSHIPVERIFICATIONNOTPASSED = "OperationDenied.OwnershipVerificationNotPassed"
+//  OPERATIONDENIED_VERSIONCONTROLLOCKED = "OperationDenied.VersionControlLocked"
+//  OPERATIONDENIED_WORKMODENOTINVERSIONCONTROL = "OperationDenied.WorkModeNotInVersionControl"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE_FUNCTIONNOTFOUND = "ResourceUnavailable.FunctionNotFound"
+func (c *Client) CreateConfigGroupVersion(request *CreateConfigGroupVersionRequest) (response *CreateConfigGroupVersionResponse, err error) {
+    return c.CreateConfigGroupVersionWithContext(context.Background(), request)
+}
+
+// CreateConfigGroupVersion
+// 在版本管理模式下，用于创建指定配置组的新版本。
+//
+// 
+//
+// 配置内容有两种提交方式，请根据待提交版本配置的大小通过 InputType 参数指定：
+//
+// 
+//
+// - InputType 为 Content（或不传）：仅适用于不超过 10 MB 的配置，通过本接口的 Content 参数直接提交版本配置。
+//
+// - InputType 为 UploadId：适用于不超过 20 MB 的配置，一般在配置文件大小超过 10 MB 时使用。需先调用创建站点大配置文件上传链接接口（CreateLargeContentUpload）获取临时上传链接（UploadUrl）和上传编号（UploadId），并参考该接口出参 UploadUrl 的上传指引完成配置文件上传；上传完成后，将该接口返回的 UploadId 传入本接口的 UploadId 参数以完成创建指定配置组的新版本。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CONFIGCONDITIONSYNTAXERROR = "FailedOperation.ConfigConditionSyntaxError"
+//  FAILEDOPERATION_CONFIGCONDITIONUNKNOWNTARGET = "FailedOperation.ConfigConditionUnknownTarget"
+//  FAILEDOPERATION_CONFIGCONDITIONVALUEEMPTYERROR = "FailedOperation.ConfigConditionValueEmptyError"
+//  FAILEDOPERATION_CONFIGDUPLICATEKEYERROR = "FailedOperation.ConfigDuplicateKeyError"
+//  FAILEDOPERATION_CONFIGFIELDTYPEERROR = "FailedOperation.ConfigFieldTypeError"
+//  FAILEDOPERATION_CONFIGFORMATERROR = "FailedOperation.ConfigFormatError"
+//  FAILEDOPERATION_CONFIGJSONFORMATERROR = "FailedOperation.ConfigJSONFormatError"
+//  FAILEDOPERATION_CONFIGMALFORMEDCONTENT = "FailedOperation.ConfigMalformedContent"
+//  FAILEDOPERATION_CONFIGPARAMVALIDATEERRORS = "FailedOperation.ConfigParamValidateErrors"
+//  FAILEDOPERATION_CONFIGTIMEPARSINGERROR = "FailedOperation.ConfigTimeParsingError"
+//  FAILEDOPERATION_CONFIGUNKNOWNFIELD = "FailedOperation.ConfigUnknownField"
+//  FAILEDOPERATION_CONFIGUNSUPPORTEDACTION = "FailedOperation.ConfigUnsupportedAction"
+//  FAILEDOPERATION_CONFIGUNSUPPORTEDFORMATVERSION = "FailedOperation.ConfigUnsupportedFormatVersion"
+//  FAILEDOPERATION_MISSINGCONFIGCHUNK = "FailedOperation.MissingConfigChunk"
+//  FAILEDOPERATION_UNKNOWNCONFIGGROUPTYPE = "FailedOperation.UnknownConfigGroupType"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONTENTANDCONTENTMD5CONFLICT = "InvalidParameter.ContentAndContentMD5Conflict"
+//  INVALIDPARAMETER_CONTENTANDUPLOADIDCONFLICT = "InvalidParameter.ContentAndUploadIdConflict"
+//  INVALIDPARAMETER_CONTENTMD5MISMATCH = "InvalidParameter.ContentMD5Mismatch"
+//  INVALIDPARAMETER_CONTENTMD5NOTFOUND = "InvalidParameter.ContentMD5NotFound"
+//  INVALIDPARAMETER_CONTENTSIZEMISMATCH = "InvalidParameter.ContentSizeMismatch"
+//  INVALIDPARAMETER_DUPLICATERULE = "InvalidParameter.DuplicateRule"
+//  INVALIDPARAMETER_ERRINVALIDCONDITIONVALUEBADVALUE = "InvalidParameter.ErrInvalidConditionValueBadValue"
+//  INVALIDPARAMETER_INVALIDCACHEKEYQUERYSTRINGACTION = "InvalidParameter.InvalidCacheKeyQueryStringAction"
+//  INVALIDPARAMETER_INVALIDCONDITIONS = "InvalidParameter.InvalidConditions"
+//  INVALIDPARAMETER_INVALIDDYNAMICROUTINE = "InvalidParameter.InvalidDynamicRoutine"
+//  INVALIDPARAMETER_INVALIDIPV6SWITCH = "InvalidParameter.InvalidIpv6Switch"
+//  INVALIDPARAMETER_INVALIDMAXAGEFOLLOWORIGIN = "InvalidParameter.InvalidMaxAgeFollowOrigin"
+//  INVALIDPARAMETER_INVALIDSTANDARDDEBUG = "InvalidParameter.InvalidStandardDebug"
+//  INVALIDPARAMETER_POSTMAXSIZELIMITEXCEEDED = "InvalidParameter.PostMaxSizeLimitExceeded"
+//  INVALIDPARAMETER_STATUSCODECACHEINVALIDSTATUSCODE = "InvalidParameter.StatusCodeCacheInvalidStatusCode"
+//  INVALIDPARAMETER_UPLOADIDNOTFOUND = "InvalidParameter.UploadIdNotFound"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED_CONTENTSIZEEXCEEDSLIMIT = "LimitExceeded.ContentSizeExceedsLimit"
+//  LIMITEXCEEDED_LARGECONFIGCONCURRENCY = "LimitExceeded.LargeConfigConcurrency"
 //  LIMITEXCEEDED_RULELIMITEXCEEDED = "LimitExceeded.RuleLimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
@@ -1243,6 +1279,11 @@ func NewCreateContentIdentifierResponse() (response *CreateContentIdentifierResp
 //  FAILEDOPERATION_MISSINGCONFIGCHUNK = "FailedOperation.MissingConfigChunk"
 //  FAILEDOPERATION_UNKNOWNCONFIGGROUPTYPE = "FailedOperation.UnknownConfigGroupType"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONTENTANDCONTENTMD5CONFLICT = "InvalidParameter.ContentAndContentMD5Conflict"
+//  INVALIDPARAMETER_CONTENTANDUPLOADIDCONFLICT = "InvalidParameter.ContentAndUploadIdConflict"
+//  INVALIDPARAMETER_CONTENTMD5MISMATCH = "InvalidParameter.ContentMD5Mismatch"
+//  INVALIDPARAMETER_CONTENTMD5NOTFOUND = "InvalidParameter.ContentMD5NotFound"
+//  INVALIDPARAMETER_CONTENTSIZEMISMATCH = "InvalidParameter.ContentSizeMismatch"
 //  INVALIDPARAMETER_DUPLICATERULE = "InvalidParameter.DuplicateRule"
 //  INVALIDPARAMETER_ERRINVALIDCONDITIONVALUEBADVALUE = "InvalidParameter.ErrInvalidConditionValueBadValue"
 //  INVALIDPARAMETER_INVALIDCACHEKEYQUERYSTRINGACTION = "InvalidParameter.InvalidCacheKeyQueryStringAction"
@@ -1253,7 +1294,10 @@ func NewCreateContentIdentifierResponse() (response *CreateContentIdentifierResp
 //  INVALIDPARAMETER_INVALIDSTANDARDDEBUG = "InvalidParameter.InvalidStandardDebug"
 //  INVALIDPARAMETER_POSTMAXSIZELIMITEXCEEDED = "InvalidParameter.PostMaxSizeLimitExceeded"
 //  INVALIDPARAMETER_STATUSCODECACHEINVALIDSTATUSCODE = "InvalidParameter.StatusCodeCacheInvalidStatusCode"
+//  INVALIDPARAMETER_UPLOADIDNOTFOUND = "InvalidParameter.UploadIdNotFound"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED_CONTENTSIZEEXCEEDSLIMIT = "LimitExceeded.ContentSizeExceedsLimit"
+//  LIMITEXCEEDED_LARGECONFIGCONCURRENCY = "LimitExceeded.LargeConfigConcurrency"
 //  LIMITEXCEEDED_RULELIMITEXCEEDED = "LimitExceeded.RuleLimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
@@ -1291,6 +1335,11 @@ func (c *Client) CreateContentIdentifier(request *CreateContentIdentifierRequest
 //  FAILEDOPERATION_MISSINGCONFIGCHUNK = "FailedOperation.MissingConfigChunk"
 //  FAILEDOPERATION_UNKNOWNCONFIGGROUPTYPE = "FailedOperation.UnknownConfigGroupType"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONTENTANDCONTENTMD5CONFLICT = "InvalidParameter.ContentAndContentMD5Conflict"
+//  INVALIDPARAMETER_CONTENTANDUPLOADIDCONFLICT = "InvalidParameter.ContentAndUploadIdConflict"
+//  INVALIDPARAMETER_CONTENTMD5MISMATCH = "InvalidParameter.ContentMD5Mismatch"
+//  INVALIDPARAMETER_CONTENTMD5NOTFOUND = "InvalidParameter.ContentMD5NotFound"
+//  INVALIDPARAMETER_CONTENTSIZEMISMATCH = "InvalidParameter.ContentSizeMismatch"
 //  INVALIDPARAMETER_DUPLICATERULE = "InvalidParameter.DuplicateRule"
 //  INVALIDPARAMETER_ERRINVALIDCONDITIONVALUEBADVALUE = "InvalidParameter.ErrInvalidConditionValueBadValue"
 //  INVALIDPARAMETER_INVALIDCACHEKEYQUERYSTRINGACTION = "InvalidParameter.InvalidCacheKeyQueryStringAction"
@@ -1301,7 +1350,10 @@ func (c *Client) CreateContentIdentifier(request *CreateContentIdentifierRequest
 //  INVALIDPARAMETER_INVALIDSTANDARDDEBUG = "InvalidParameter.InvalidStandardDebug"
 //  INVALIDPARAMETER_POSTMAXSIZELIMITEXCEEDED = "InvalidParameter.PostMaxSizeLimitExceeded"
 //  INVALIDPARAMETER_STATUSCODECACHEINVALIDSTATUSCODE = "InvalidParameter.StatusCodeCacheInvalidStatusCode"
+//  INVALIDPARAMETER_UPLOADIDNOTFOUND = "InvalidParameter.UploadIdNotFound"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED_CONTENTSIZEEXCEEDSLIMIT = "LimitExceeded.ContentSizeExceedsLimit"
+//  LIMITEXCEEDED_LARGECONFIGCONCURRENCY = "LimitExceeded.LargeConfigConcurrency"
 //  LIMITEXCEEDED_RULELIMITEXCEEDED = "LimitExceeded.RuleLimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
@@ -1371,6 +1423,11 @@ func NewCreateCustomGroupResponse() (response *CreateCustomGroupResponse) {
 //  FAILEDOPERATION_MISSINGCONFIGCHUNK = "FailedOperation.MissingConfigChunk"
 //  FAILEDOPERATION_UNKNOWNCONFIGGROUPTYPE = "FailedOperation.UnknownConfigGroupType"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONTENTANDCONTENTMD5CONFLICT = "InvalidParameter.ContentAndContentMD5Conflict"
+//  INVALIDPARAMETER_CONTENTANDUPLOADIDCONFLICT = "InvalidParameter.ContentAndUploadIdConflict"
+//  INVALIDPARAMETER_CONTENTMD5MISMATCH = "InvalidParameter.ContentMD5Mismatch"
+//  INVALIDPARAMETER_CONTENTMD5NOTFOUND = "InvalidParameter.ContentMD5NotFound"
+//  INVALIDPARAMETER_CONTENTSIZEMISMATCH = "InvalidParameter.ContentSizeMismatch"
 //  INVALIDPARAMETER_DUPLICATERULE = "InvalidParameter.DuplicateRule"
 //  INVALIDPARAMETER_ERRINVALIDCONDITIONVALUEBADVALUE = "InvalidParameter.ErrInvalidConditionValueBadValue"
 //  INVALIDPARAMETER_INVALIDCACHEKEYQUERYSTRINGACTION = "InvalidParameter.InvalidCacheKeyQueryStringAction"
@@ -1381,7 +1438,10 @@ func NewCreateCustomGroupResponse() (response *CreateCustomGroupResponse) {
 //  INVALIDPARAMETER_INVALIDSTANDARDDEBUG = "InvalidParameter.InvalidStandardDebug"
 //  INVALIDPARAMETER_POSTMAXSIZELIMITEXCEEDED = "InvalidParameter.PostMaxSizeLimitExceeded"
 //  INVALIDPARAMETER_STATUSCODECACHEINVALIDSTATUSCODE = "InvalidParameter.StatusCodeCacheInvalidStatusCode"
+//  INVALIDPARAMETER_UPLOADIDNOTFOUND = "InvalidParameter.UploadIdNotFound"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED_CONTENTSIZEEXCEEDSLIMIT = "LimitExceeded.ContentSizeExceedsLimit"
+//  LIMITEXCEEDED_LARGECONFIGCONCURRENCY = "LimitExceeded.LargeConfigConcurrency"
 //  LIMITEXCEEDED_RULELIMITEXCEEDED = "LimitExceeded.RuleLimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
@@ -1419,6 +1479,11 @@ func (c *Client) CreateCustomGroup(request *CreateCustomGroupRequest) (response 
 //  FAILEDOPERATION_MISSINGCONFIGCHUNK = "FailedOperation.MissingConfigChunk"
 //  FAILEDOPERATION_UNKNOWNCONFIGGROUPTYPE = "FailedOperation.UnknownConfigGroupType"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONTENTANDCONTENTMD5CONFLICT = "InvalidParameter.ContentAndContentMD5Conflict"
+//  INVALIDPARAMETER_CONTENTANDUPLOADIDCONFLICT = "InvalidParameter.ContentAndUploadIdConflict"
+//  INVALIDPARAMETER_CONTENTMD5MISMATCH = "InvalidParameter.ContentMD5Mismatch"
+//  INVALIDPARAMETER_CONTENTMD5NOTFOUND = "InvalidParameter.ContentMD5NotFound"
+//  INVALIDPARAMETER_CONTENTSIZEMISMATCH = "InvalidParameter.ContentSizeMismatch"
 //  INVALIDPARAMETER_DUPLICATERULE = "InvalidParameter.DuplicateRule"
 //  INVALIDPARAMETER_ERRINVALIDCONDITIONVALUEBADVALUE = "InvalidParameter.ErrInvalidConditionValueBadValue"
 //  INVALIDPARAMETER_INVALIDCACHEKEYQUERYSTRINGACTION = "InvalidParameter.InvalidCacheKeyQueryStringAction"
@@ -1429,7 +1494,10 @@ func (c *Client) CreateCustomGroup(request *CreateCustomGroupRequest) (response 
 //  INVALIDPARAMETER_INVALIDSTANDARDDEBUG = "InvalidParameter.InvalidStandardDebug"
 //  INVALIDPARAMETER_POSTMAXSIZELIMITEXCEEDED = "InvalidParameter.PostMaxSizeLimitExceeded"
 //  INVALIDPARAMETER_STATUSCODECACHEINVALIDSTATUSCODE = "InvalidParameter.StatusCodeCacheInvalidStatusCode"
+//  INVALIDPARAMETER_UPLOADIDNOTFOUND = "InvalidParameter.UploadIdNotFound"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED_CONTENTSIZEEXCEEDSLIMIT = "LimitExceeded.ContentSizeExceedsLimit"
+//  LIMITEXCEEDED_LARGECONFIGCONCURRENCY = "LimitExceeded.LargeConfigConcurrency"
 //  LIMITEXCEEDED_RULELIMITEXCEEDED = "LimitExceeded.RuleLimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
@@ -7209,7 +7277,17 @@ func NewDescribeConfigGroupVersionDetailResponse() (response *DescribeConfigGrou
 }
 
 // DescribeConfigGroupVersionDetail
-// 在版本管理模式下，用于获取版本的详细信息，包括版本 ID、描述、状态、创建时间、所属配置组信息以及版本配置文件的内容。版本管理功能内测中，当前仅白名单开放。
+// 在版本管理模式下，用于获取版本的详细信息，包括版本 ID、描述、状态、创建时间、所属配置组信息以及版本配置文件的内容。
+//
+// 
+//
+// 版本配置文件的内容根据文件大小采用以下两种返回方式：
+//
+// 
+//
+// - 不超过 10 MB：同时返回 Content（版本文件的内容）和 ContentDownloadUrl（版本文件的下载链接）参数，您可以通过任一参数获取版本配置文件的内容。
+//
+// - 超过 10 MB：仅返回 ContentDownloadUrl 参数，Content 为空。您可以通过 ContentDownloadUrl 返回的下载链接获取版本配置文件，具体下载方式请参考出参 ContentDownloadUrl 的参数描述。
 //
 // 可能返回的错误码:
 //  RESOURCENOTFOUND = "ResourceNotFound"
@@ -7218,7 +7296,17 @@ func (c *Client) DescribeConfigGroupVersionDetail(request *DescribeConfigGroupVe
 }
 
 // DescribeConfigGroupVersionDetail
-// 在版本管理模式下，用于获取版本的详细信息，包括版本 ID、描述、状态、创建时间、所属配置组信息以及版本配置文件的内容。版本管理功能内测中，当前仅白名单开放。
+// 在版本管理模式下，用于获取版本的详细信息，包括版本 ID、描述、状态、创建时间、所属配置组信息以及版本配置文件的内容。
+//
+// 
+//
+// 版本配置文件的内容根据文件大小采用以下两种返回方式：
+//
+// 
+//
+// - 不超过 10 MB：同时返回 Content（版本文件的内容）和 ContentDownloadUrl（版本文件的下载链接）参数，您可以通过任一参数获取版本配置文件的内容。
+//
+// - 超过 10 MB：仅返回 ContentDownloadUrl 参数，Content 为空。您可以通过 ContentDownloadUrl 返回的下载链接获取版本配置文件，具体下载方式请参考出参 ContentDownloadUrl 的参数描述。
 //
 // 可能返回的错误码:
 //  RESOURCENOTFOUND = "ResourceNotFound"
@@ -8921,6 +9009,60 @@ func (c *Client) DescribeInferenceServiceDeploymentRecordsWithContext(ctx contex
     request.SetContext(ctx)
     
     response = NewDescribeInferenceServiceDeploymentRecordsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeInferenceServiceInstancesRequest() (request *DescribeInferenceServiceInstancesRequest) {
+    request = &DescribeInferenceServiceInstancesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "DescribeInferenceServiceInstances")
+    
+    
+    return
+}
+
+func NewDescribeInferenceServiceInstancesResponse() (response *DescribeInferenceServiceInstancesResponse) {
+    response = &DescribeInferenceServiceInstancesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeInferenceServiceInstances
+// 用于查询指定推理服务的实例列表，常用于查看推理服务的部署实例及其运行状态。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETERVALUE_ZONENOTFOUND = "InvalidParameterValue.ZoneNotFound"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND_INFERENCESERVICE = "ResourceNotFound.InferenceService"
+func (c *Client) DescribeInferenceServiceInstances(request *DescribeInferenceServiceInstancesRequest) (response *DescribeInferenceServiceInstancesResponse, err error) {
+    return c.DescribeInferenceServiceInstancesWithContext(context.Background(), request)
+}
+
+// DescribeInferenceServiceInstances
+// 用于查询指定推理服务的实例列表，常用于查看推理服务的部署实例及其运行状态。
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETERVALUE_ZONENOTFOUND = "InvalidParameterValue.ZoneNotFound"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND_INFERENCESERVICE = "ResourceNotFound.InferenceService"
+func (c *Client) DescribeInferenceServiceInstancesWithContext(ctx context.Context, request *DescribeInferenceServiceInstancesRequest) (response *DescribeInferenceServiceInstancesResponse, err error) {
+    if request == nil {
+        request = NewDescribeInferenceServiceInstancesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "DescribeInferenceServiceInstances")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeInferenceServiceInstances require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeInferenceServiceInstancesResponse()
     err = c.Send(request, response)
     return
 }
@@ -12705,7 +12847,15 @@ func NewExportZoneConfigResponse() (response *ExportZoneConfigResponse) {
 }
 
 // ExportZoneConfig
-// 导出站点配置接口，本接口支持用户根据需要的配置项进行配置导出，导出的配置用于导入站点配置接口（ImportZoneConfig）进行配置导入。
+// 导出站点配置接口，本接口支持用户根据需要的配置项进行配置导出，导出的配置用于导入站点配置接口（[ImportZoneConfig](https://cloud.tencent.com/document/product/1552/113229)）进行配置导入。
+//
+// 
+//
+// 导出的配置内容根据配置文件大小采用以下两种返回方式：
+//
+// - 不超过 10 MB：同时返回 Content（导出的配置内容）和 ContentDownloadUrl（配置文件下载链接）参数，您可以通过任一参数获取导出的配置内容。
+//
+// - 超过 10 MB：仅返回 ContentDownloadUrl 参数，Content 为空。您可以通过 ContentDownloadUrl 返回的下载链接获取配置文件，具体下载方式请参考出参 ContentDownloadUrl 的参数描述。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -12723,7 +12873,15 @@ func (c *Client) ExportZoneConfig(request *ExportZoneConfigRequest) (response *E
 }
 
 // ExportZoneConfig
-// 导出站点配置接口，本接口支持用户根据需要的配置项进行配置导出，导出的配置用于导入站点配置接口（ImportZoneConfig）进行配置导入。
+// 导出站点配置接口，本接口支持用户根据需要的配置项进行配置导出，导出的配置用于导入站点配置接口（[ImportZoneConfig](https://cloud.tencent.com/document/product/1552/113229)）进行配置导入。
+//
+// 
+//
+// 导出的配置内容根据配置文件大小采用以下两种返回方式：
+//
+// - 不超过 10 MB：同时返回 Content（导出的配置内容）和 ContentDownloadUrl（配置文件下载链接）参数，您可以通过任一参数获取导出的配置内容。
+//
+// - 超过 10 MB：仅返回 ContentDownloadUrl 参数，Content 为空。您可以通过 ContentDownloadUrl 返回的下载链接获取配置文件，具体下载方式请参考出参 ContentDownloadUrl 的参数描述。
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -12891,23 +13049,51 @@ func NewImportZoneConfigResponse() (response *ImportZoneConfigResponse) {
 }
 
 // ImportZoneConfig
-// 导入站点配置接口，本接口支持站点配置文件的快速导入，发起导入后接口会返回对应的任务 ID（TaskId），用户需通过查询站点配置导入结果接口（DescribeZoneConfigImportResult）获取本次导入任务执行的结果。
+// 导入站点配置接口，本接口支持站点配置文件的快速导入，发起导入后接口会返回对应的任务 ID（TaskId），用户需通过查询站点配置导入结果接口（[DescribeZoneConfigImportResult](https://cloud.tencent.com/document/product/1552/113231)）获取本次导入任务执行的结果。
+//
+// 
+//
+// 配置内容支持以下两种提交方式，请根据待导入配置内容的大小通过 InputType 参数指定：
+//
+// 
+//
+// - InputType 为 Content（或不传）：仅适用于不超过 10 MB 的配置，通过本接口的 Content 参数直接提交待导入的配置内容。
+//
+// - InputType 为 UploadId：适用于不超过 20 MB 的配置，一般在配置文件大小超过 10 MB 时使用。需先调用创建站点大配置文件上传链接接口（CreateLargeContentUpload）获取临时上传链接（UploadUrl）和上传编号（UploadId），并参考该接口出参 UploadUrl 的上传指引完成配置文件上传；上传完成后，将该接口返回的 UploadId 传入本接口的 UploadId 参数以完成配置的导入。
 //
 // 可能返回的错误码:
-//  OPERATIONDENIED = "OperationDenied"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNAUTHORIZEDOPERATION_CAMUNAUTHORIZED = "UnauthorizedOperation.CamUnauthorized"
+//  INVALIDPARAMETER_CONTENTANDCONTENTMD5CONFLICT = "InvalidParameter.ContentAndContentMD5Conflict"
+//  INVALIDPARAMETER_CONTENTANDUPLOADIDCONFLICT = "InvalidParameter.ContentAndUploadIdConflict"
+//  INVALIDPARAMETER_CONTENTMD5MISMATCH = "InvalidParameter.ContentMD5Mismatch"
+//  INVALIDPARAMETER_CONTENTMD5NOTFOUND = "InvalidParameter.ContentMD5NotFound"
+//  INVALIDPARAMETER_CONTENTSIZEMISMATCH = "InvalidParameter.ContentSizeMismatch"
+//  LIMITEXCEEDED_CONTENTSIZEEXCEEDSLIMIT = "LimitExceeded.ContentSizeExceedsLimit"
+//  LIMITEXCEEDED_LARGECONFIGCONCURRENCY = "LimitExceeded.LargeConfigConcurrency"
 func (c *Client) ImportZoneConfig(request *ImportZoneConfigRequest) (response *ImportZoneConfigResponse, err error) {
     return c.ImportZoneConfigWithContext(context.Background(), request)
 }
 
 // ImportZoneConfig
-// 导入站点配置接口，本接口支持站点配置文件的快速导入，发起导入后接口会返回对应的任务 ID（TaskId），用户需通过查询站点配置导入结果接口（DescribeZoneConfigImportResult）获取本次导入任务执行的结果。
+// 导入站点配置接口，本接口支持站点配置文件的快速导入，发起导入后接口会返回对应的任务 ID（TaskId），用户需通过查询站点配置导入结果接口（[DescribeZoneConfigImportResult](https://cloud.tencent.com/document/product/1552/113231)）获取本次导入任务执行的结果。
+//
+// 
+//
+// 配置内容支持以下两种提交方式，请根据待导入配置内容的大小通过 InputType 参数指定：
+//
+// 
+//
+// - InputType 为 Content（或不传）：仅适用于不超过 10 MB 的配置，通过本接口的 Content 参数直接提交待导入的配置内容。
+//
+// - InputType 为 UploadId：适用于不超过 20 MB 的配置，一般在配置文件大小超过 10 MB 时使用。需先调用创建站点大配置文件上传链接接口（CreateLargeContentUpload）获取临时上传链接（UploadUrl）和上传编号（UploadId），并参考该接口出参 UploadUrl 的上传指引完成配置文件上传；上传完成后，将该接口返回的 UploadId 传入本接口的 UploadId 参数以完成配置的导入。
 //
 // 可能返回的错误码:
-//  OPERATIONDENIED = "OperationDenied"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  UNAUTHORIZEDOPERATION_CAMUNAUTHORIZED = "UnauthorizedOperation.CamUnauthorized"
+//  INVALIDPARAMETER_CONTENTANDCONTENTMD5CONFLICT = "InvalidParameter.ContentAndContentMD5Conflict"
+//  INVALIDPARAMETER_CONTENTANDUPLOADIDCONFLICT = "InvalidParameter.ContentAndUploadIdConflict"
+//  INVALIDPARAMETER_CONTENTMD5MISMATCH = "InvalidParameter.ContentMD5Mismatch"
+//  INVALIDPARAMETER_CONTENTMD5NOTFOUND = "InvalidParameter.ContentMD5NotFound"
+//  INVALIDPARAMETER_CONTENTSIZEMISMATCH = "InvalidParameter.ContentSizeMismatch"
+//  LIMITEXCEEDED_CONTENTSIZEEXCEEDSLIMIT = "LimitExceeded.ContentSizeExceedsLimit"
+//  LIMITEXCEEDED_LARGECONFIGCONCURRENCY = "LimitExceeded.LargeConfigConcurrency"
 func (c *Client) ImportZoneConfigWithContext(ctx context.Context, request *ImportZoneConfigRequest) (response *ImportZoneConfigResponse, err error) {
     if request == nil {
         request = NewImportZoneConfigRequest()

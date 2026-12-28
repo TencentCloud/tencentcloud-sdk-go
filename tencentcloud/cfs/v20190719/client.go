@@ -3861,12 +3861,13 @@ func NewScaleUpFileSystemResponse() (response *ScaleUpFileSystemResponse) {
 }
 
 // ScaleUpFileSystem
-// 该接口用于对turbo 文件系统扩容使用,该接口只支持扩容不支持缩容。turbo标准型扩容步长是10240GIB，turbo性能型扩容步长是5120GIB
+// 该接口用于 Turbo系列文件系统扩容，Turbo系列文件系统仅支持扩容，不支持缩容。Turbo标准型扩容步长是10240GIB（10TiB），Turbo性能型扩容步长是5120GIB（5TiB）
 //
 // 可能返回的错误码:
 //  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_CACHESIZEINVALID = "InvalidParameterValue.CacheSizeInvalid"
 //  INVALIDPARAMETERVALUE_INVALIDFSSTATUS = "InvalidParameterValue.InvalidFsStatus"
 //  INVALIDPARAMETERVALUE_INVALIDSCALEUPTARGETCAPACITY = "InvalidParameterValue.InvalidScaleupTargetCapacity"
 //  INVALIDPARAMETERVALUE_INVALIDTURBOCAPACITY = "InvalidParameterValue.InvalidTurboCapacity"
@@ -3882,12 +3883,13 @@ func (c *Client) ScaleUpFileSystem(request *ScaleUpFileSystemRequest) (response 
 }
 
 // ScaleUpFileSystem
-// 该接口用于对turbo 文件系统扩容使用,该接口只支持扩容不支持缩容。turbo标准型扩容步长是10240GIB，turbo性能型扩容步长是5120GIB
+// 该接口用于 Turbo系列文件系统扩容，Turbo系列文件系统仅支持扩容，不支持缩容。Turbo标准型扩容步长是10240GIB（10TiB），Turbo性能型扩容步长是5120GIB（5TiB）
 //
 // 可能返回的错误码:
 //  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_CACHESIZEINVALID = "InvalidParameterValue.CacheSizeInvalid"
 //  INVALIDPARAMETERVALUE_INVALIDFSSTATUS = "InvalidParameterValue.InvalidFsStatus"
 //  INVALIDPARAMETERVALUE_INVALIDSCALEUPTARGETCAPACITY = "InvalidParameterValue.InvalidScaleupTargetCapacity"
 //  INVALIDPARAMETERVALUE_INVALIDTURBOCAPACITY = "InvalidParameterValue.InvalidTurboCapacity"

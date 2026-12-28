@@ -2745,6 +2745,12 @@ type BashEventsInfoNew struct {
 
 	// <p>高危命令事件类型</p><p>枚举值：</p><ul><li>filemon： 文件监控事件</li><li>connect： 外联行为事件</li><li>process： 进程启动事件</li></ul>
 	BashType *string `json:"BashType,omitnil,omitempty" name:"BashType"`
+
+	// <p>完整版执行命令</p>
+	LargeCmd *string `json:"LargeCmd,omitnil,omitempty" name:"LargeCmd"`
+
+	// <p>完整版执行命令(解码后)</p>
+	LargeCmdDecoded *string `json:"LargeCmdDecoded,omitnil,omitempty" name:"LargeCmdDecoded"`
 }
 
 type BashPolicy struct {
@@ -23936,6 +23942,66 @@ func (r *DescribeRansomDefenseTrendResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeRaspAutoOpenConfigRequestParams struct {
+
+}
+
+type DescribeRaspAutoOpenConfigRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DescribeRaspAutoOpenConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeRaspAutoOpenConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeRaspAutoOpenConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeRaspAutoOpenConfigResponseParams struct {
+	// <p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+	HostSwitch *uint64 `json:"HostSwitch,omitnil,omitempty" name:"HostSwitch"`
+
+	// <p>容器资产(容器主机节点+超级节点)自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+	ContainerSwitch *uint64 `json:"ContainerSwitch,omitnil,omitempty" name:"ContainerSwitch"`
+
+	// <p>防护配置，未配置时为默认配置</p>
+	Config *RaspAutoOpenProtectionConfig `json:"Config,omitnil,omitempty" name:"Config"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeRaspAutoOpenConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeRaspAutoOpenConfigResponseParams `json:"Response"`
+}
+
+func (r *DescribeRaspAutoOpenConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeRaspAutoOpenConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeRaspEventCWPRequestParams struct {
 	// 过滤条件：Keywords: ip或者主机名, VulKeywords漏洞名或者CveId模糊查询;AttackTypeKeywords攻击类型名模糊查询;Quuid，VulId，EventType，Status精确匹配，CreateBeginTime，CreateEndTime时间段查询
 	// Source区分内存马注入和漏洞防御，rasp：漏洞防御，memshell_inject：内存马注入
@@ -42444,6 +42510,74 @@ func (r *ModifyRansomDefenseStrategyStatusResponse) FromJsonString(s string) err
 }
 
 // Predefined struct for user
+type ModifyRaspAutoOpenConfigRequestParams struct {
+	// <p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+	HostSwitch *uint64 `json:"HostSwitch,omitnil,omitempty" name:"HostSwitch"`
+
+	// <p>容器资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+	ContainerSwitch *uint64 `json:"ContainerSwitch,omitnil,omitempty" name:"ContainerSwitch"`
+
+	// <p>防护配置</p>
+	Config *RaspAutoOpenProtectionConfig `json:"Config,omitnil,omitempty" name:"Config"`
+}
+
+type ModifyRaspAutoOpenConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+	HostSwitch *uint64 `json:"HostSwitch,omitnil,omitempty" name:"HostSwitch"`
+
+	// <p>容器资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+	ContainerSwitch *uint64 `json:"ContainerSwitch,omitnil,omitempty" name:"ContainerSwitch"`
+
+	// <p>防护配置</p>
+	Config *RaspAutoOpenProtectionConfig `json:"Config,omitnil,omitempty" name:"Config"`
+}
+
+func (r *ModifyRaspAutoOpenConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyRaspAutoOpenConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "HostSwitch")
+	delete(f, "ContainerSwitch")
+	delete(f, "Config")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyRaspAutoOpenConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyRaspAutoOpenConfigResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyRaspAutoOpenConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyRaspAutoOpenConfigResponseParams `json:"Response"`
+}
+
+func (r *ModifyRaspAutoOpenConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyRaspAutoOpenConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyRaspMaxCpuRequestParams struct {
 	// rasp当前最大cpu限制，大于0，小于等于100，默认100表示不限制
 	RaspMaxCpu *uint64 `json:"RaspMaxCpu,omitnil,omitempty" name:"RaspMaxCpu"`
@@ -45111,6 +45245,32 @@ type RaspAttackTypeListItem struct {
 
 	// 漏洞对应的功能类型，rasp:漏洞防御,memshell_inject:内存马注入
 	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+}
+
+type RaspAutoOpenProtectionConfig struct {
+	// <p>应用攻击防护 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+	VulDefEnable *uint64 `json:"VulDefEnable,omitnil,omitempty" name:"VulDefEnable"`
+
+	// <p>检测模式 0:标准 1:重保</p><p>枚举值：</p><ul><li>0： 标准</li><li>1： 重保</li></ul>
+	VulDefMode *uint64 `json:"VulDefMode,omitnil,omitempty" name:"VulDefMode"`
+
+	// <p>拦截动作 0:仅告警 1:全量拦截 2:仅拦截标准模式告警</p><p>枚举值：</p><ul><li>0： 仅告警</li><li>1： 全量拦截</li><li>2： 仅拦截标准模式告警</li></ul>
+	VulDefAction *uint64 `json:"VulDefAction,omitnil,omitempty" name:"VulDefAction"`
+
+	// <p>内存马扫描 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+	MemShellDefEnable *uint64 `json:"MemShellDefEnable,omitnil,omitempty" name:"MemShellDefEnable"`
+
+	// <p>更多防护 0:不注入会重启的进程 1:注入</p><p>枚举值：</p><ul><li>0： 不注入会重启的进程</li><li>1： 注入</li></ul>
+	SafeInject *uint64 `json:"SafeInject,omitnil,omitempty" name:"SafeInject"`
+
+	// <p>CPU阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>
+	PerformanceLimitCpu *uint64 `json:"PerformanceLimitCpu,omitnil,omitempty" name:"PerformanceLimitCpu"`
+
+	// <p>内存阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>
+	PerformanceLimitMem *uint64 `json:"PerformanceLimitMem,omitnil,omitempty" name:"PerformanceLimitMem"`
+
+	// <p>剩余内存阈值，单位MB，取值100-1024</p><p>取值范围：[100, 1024]</p><p>单位：MB</p><p>默认值：500</p>
+	PerformanceLimitMemAmount *uint64 `json:"PerformanceLimitMemAmount,omitnil,omitempty" name:"PerformanceLimitMemAmount"`
 }
 
 type RaspEvent struct {

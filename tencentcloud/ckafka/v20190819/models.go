@@ -5257,6 +5257,9 @@ type DescribeConnectResourcesRequestParams struct {
 
 	// <p>连接源的关键字查询, 根据地域查询本地域内连接管理列表中的连接(仅支持包含region输入的连接源)</p>
 	ResourceRegion *string `json:"ResourceRegion,omitnil,omitempty" name:"ResourceRegion"`
+
+	// <p>自建连接过滤标识 true:过滤自建连接 false:不过滤自建连接</p>
+	SelfBuilt *bool `json:"SelfBuilt,omitnil,omitempty" name:"SelfBuilt"`
 }
 
 type DescribeConnectResourcesRequest struct {
@@ -5276,6 +5279,9 @@ type DescribeConnectResourcesRequest struct {
 
 	// <p>连接源的关键字查询, 根据地域查询本地域内连接管理列表中的连接(仅支持包含region输入的连接源)</p>
 	ResourceRegion *string `json:"ResourceRegion,omitnil,omitempty" name:"ResourceRegion"`
+
+	// <p>自建连接过滤标识 true:过滤自建连接 false:不过滤自建连接</p>
+	SelfBuilt *bool `json:"SelfBuilt,omitnil,omitempty" name:"SelfBuilt"`
 }
 
 func (r *DescribeConnectResourcesRequest) ToJsonString() string {
@@ -5295,6 +5301,7 @@ func (r *DescribeConnectResourcesRequest) FromJsonString(s string) error {
 	delete(f, "Offset")
 	delete(f, "Limit")
 	delete(f, "ResourceRegion")
+	delete(f, "SelfBuilt")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeConnectResourcesRequest has unknown keys!", "")
 	}
@@ -10209,13 +10216,13 @@ type ModifyDatahubTaskRequestParams struct {
 	// <p>任务描述信息</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>任务并发上限</p>
+	// <p>任务并发上限，数据同步限流生效值，内网约一个并发20MB/s</p>
 	TasksMax *int64 `json:"TasksMax,omitnil,omitempty" name:"TasksMax"`
 
-	// <p>数据同步限流值上限</p>单位：MB/s
+	// <p>数据同步限流值上限,根据TasksMax参数预估参考值，可不传，实际不生效，内网约为一个并发20MB/s</p><p>单位：MB/s</p>
 	SyncThrottleLimit *int64 `json:"SyncThrottleLimit,omitnil,omitempty" name:"SyncThrottleLimit"`
 
-	// <p>开启自动扩容</p>枚举值：<ul><li> true： 自动扩容</li><li> false： 手动扩容</li></ul>
+	// <p>开启自动扩容</p><p>枚举值：</p><ul><li>true： 自动扩容</li><li>false： 手动扩容</li></ul>
 	AutoExpandFlag *bool `json:"AutoExpandFlag,omitnil,omitempty" name:"AutoExpandFlag"`
 }
 
@@ -10231,13 +10238,13 @@ type ModifyDatahubTaskRequest struct {
 	// <p>任务描述信息</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// <p>任务并发上限</p>
+	// <p>任务并发上限，数据同步限流生效值，内网约一个并发20MB/s</p>
 	TasksMax *int64 `json:"TasksMax,omitnil,omitempty" name:"TasksMax"`
 
-	// <p>数据同步限流值上限</p>单位：MB/s
+	// <p>数据同步限流值上限,根据TasksMax参数预估参考值，可不传，实际不生效，内网约为一个并发20MB/s</p><p>单位：MB/s</p>
 	SyncThrottleLimit *int64 `json:"SyncThrottleLimit,omitnil,omitempty" name:"SyncThrottleLimit"`
 
-	// <p>开启自动扩容</p>枚举值：<ul><li> true： 自动扩容</li><li> false： 手动扩容</li></ul>
+	// <p>开启自动扩容</p><p>枚举值：</p><ul><li>true： 自动扩容</li><li>false： 手动扩容</li></ul>
 	AutoExpandFlag *bool `json:"AutoExpandFlag,omitnil,omitempty" name:"AutoExpandFlag"`
 }
 

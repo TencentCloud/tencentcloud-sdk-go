@@ -3623,6 +3623,20 @@ type ConnectionStateTimeouts struct {
 	TCPTimeWaitTimeout *uint64 `json:"TCPTimeWaitTimeout,omitnil,omitempty" name:"TCPTimeWaitTimeout"`
 }
 
+type ConnectionTrackingSpecification struct {
+	// <p>TCP ESTABLISHED 状态的连接跟踪超时时间，单位：秒。取值范围 [60, 432000]，默认值 1200。</p>
+	TcpEstablishedTimeout *uint64 `json:"TcpEstablishedTimeout,omitnil,omitempty" name:"TcpEstablishedTimeout"`
+
+	// <p>TCP TIME_WAIT 状态的连接跟踪超时时间，单位：秒。取值范围 [10, 120]，默认值 60。</p>
+	TcpTimeWaitTimeout *uint64 `json:"TcpTimeWaitTimeout,omitnil,omitempty" name:"TcpTimeWaitTimeout"`
+
+	// <p>TCP CLOSE 状态的连接跟踪超时时间，单位：秒。取值范围 [3, 30]，默认值 10。</p>
+	TcpClosedTimeout *uint64 `json:"TcpClosedTimeout,omitnil,omitempty" name:"TcpClosedTimeout"`
+
+	// <p>UDP的连接跟踪超时时间，单位：秒。取值范围 [10, 180]，默认值 180。</p>
+	UdpTimeout *uint64 `json:"UdpTimeout,omitnil,omitempty" name:"UdpTimeout"`
+}
+
 // Predefined struct for user
 type CreateAddressTemplateGroupRequestParams struct {
 	// IP地址模板集合名称。
@@ -8048,56 +8062,26 @@ func (r *CreateTrafficMirrorResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateTrafficPackagesRequestParams struct {
-	// 流量包规格。可选值:
-	// <li>10: 10GB流量，有效期一个月</li>
-	// <li>50: 50GB流量，有效期一个月</li>
-	// <li>512: 512GB流量，有效期一个月</li>
-	// <li>1024: 1TB流量，有效期一个月</li>
-	// <li>5120: 5TB流量，有效期一个月</li>
-	// <li>51200: 50TB流量，有效期一个月</li>
-	// <li>60: 60GB流量，有效期半年</li>
-	// <li>300: 300GB流量，有效期半年</li>
-	// <li>3072: 3TB流量，有效期半年</li>
-	// <li>6144: 6TB流量，有效期半年</li>
-	// <li>30720: 30TB流量，有效期半年</li>
-	// <li>61440: 60TB流量，有效期半年</li>
-	// <li>307200: 300TB流量，有效期半年</li>
+	// <p>流量包规格。可选值:</p><li>10: 10GB流量，有效期一个月</li><li>50: 50GB流量，有效期一个月</li><li>512: 512GB流量，有效期一个月</li><li>1024: 1TB流量，有效期一个月</li><li>5120: 5TB流量，有效期一个月</li><li>51200: 50TB流量，有效期一个月</li><li>60: 60GB流量，有效期半年</li><li>300: 300GB流量，有效期半年</li><li>3072: 3TB流量，有效期半年</li><li>6144: 6TB流量，有效期半年</li><li>30720: 30TB流量，有效期半年</li><li>61440: 60TB流量，有效期半年</li><li>307200: 300TB流量，有效期半年</li>
 	TrafficAmount *uint64 `json:"TrafficAmount,omitnil,omitempty" name:"TrafficAmount"`
 
-	// 流量包数量，可选范围 1~20。
+	// <p>流量包数量，可选范围 1~20。</p>
 	TrafficPackageCount *uint64 `json:"TrafficPackageCount,omitnil,omitempty" name:"TrafficPackageCount"`
 
-	// 抵扣类型，默认为 FULL_TIME，可选值: 
-	// <li>FULL_TIME: 全时流量包</li>
-	// <li>IDLE_TIME: 闲时流量包</li>
+	// <p>抵扣类型，默认为 FULL_TIME，可选值: </p><li>FULL_TIME: 全时流量包</li><li>IDLE_TIME: 闲时流量包</li>
 	DeductType *string `json:"DeductType,omitnil,omitempty" name:"DeductType"`
 }
 
 type CreateTrafficPackagesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 流量包规格。可选值:
-	// <li>10: 10GB流量，有效期一个月</li>
-	// <li>50: 50GB流量，有效期一个月</li>
-	// <li>512: 512GB流量，有效期一个月</li>
-	// <li>1024: 1TB流量，有效期一个月</li>
-	// <li>5120: 5TB流量，有效期一个月</li>
-	// <li>51200: 50TB流量，有效期一个月</li>
-	// <li>60: 60GB流量，有效期半年</li>
-	// <li>300: 300GB流量，有效期半年</li>
-	// <li>3072: 3TB流量，有效期半年</li>
-	// <li>6144: 6TB流量，有效期半年</li>
-	// <li>30720: 30TB流量，有效期半年</li>
-	// <li>61440: 60TB流量，有效期半年</li>
-	// <li>307200: 300TB流量，有效期半年</li>
+	// <p>流量包规格。可选值:</p><li>10: 10GB流量，有效期一个月</li><li>50: 50GB流量，有效期一个月</li><li>512: 512GB流量，有效期一个月</li><li>1024: 1TB流量，有效期一个月</li><li>5120: 5TB流量，有效期一个月</li><li>51200: 50TB流量，有效期一个月</li><li>60: 60GB流量，有效期半年</li><li>300: 300GB流量，有效期半年</li><li>3072: 3TB流量，有效期半年</li><li>6144: 6TB流量，有效期半年</li><li>30720: 30TB流量，有效期半年</li><li>61440: 60TB流量，有效期半年</li><li>307200: 300TB流量，有效期半年</li>
 	TrafficAmount *uint64 `json:"TrafficAmount,omitnil,omitempty" name:"TrafficAmount"`
 
-	// 流量包数量，可选范围 1~20。
+	// <p>流量包数量，可选范围 1~20。</p>
 	TrafficPackageCount *uint64 `json:"TrafficPackageCount,omitnil,omitempty" name:"TrafficPackageCount"`
 
-	// 抵扣类型，默认为 FULL_TIME，可选值: 
-	// <li>FULL_TIME: 全时流量包</li>
-	// <li>IDLE_TIME: 闲时流量包</li>
+	// <p>抵扣类型，默认为 FULL_TIME，可选值: </p><li>FULL_TIME: 全时流量包</li><li>IDLE_TIME: 闲时流量包</li>
 	DeductType *string `json:"DeductType,omitnil,omitempty" name:"DeductType"`
 }
 
@@ -8124,7 +8108,7 @@ func (r *CreateTrafficPackagesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateTrafficPackagesResponseParams struct {
-	// 创建的流量包ID列表。
+	// <p>创建的流量包ID列表。</p>
 	TrafficPackageSet []*string `json:"TrafficPackageSet,omitnil,omitempty" name:"TrafficPackageSet"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -15182,122 +15166,122 @@ func (r *DescribeCrossBorderCcnRegionBandwidthLimitsResponse) FromJsonString(s s
 
 // Predefined struct for user
 type DescribeCrossBorderComplianceRequestParams struct {
-	// （精确匹配）服务商，可选值：`UNICOM`。
+	// <p>（精确匹配）服务商，可选值：<code>UNICOM</code>。</p>
 	ServiceProvider *string `json:"ServiceProvider,omitnil,omitempty" name:"ServiceProvider"`
 
-	// （精确匹配）合规化审批单`ID`。
+	// <p>（精确匹配）合规化审批单<code>ID</code>。</p>
 	ComplianceId *uint64 `json:"ComplianceId,omitnil,omitempty" name:"ComplianceId"`
 
-	// （模糊查询）公司名称。
+	// <p>（模糊查询）公司名称。</p>
 	Company *string `json:"Company,omitnil,omitempty" name:"Company"`
 
-	// （精确匹配）统一社会信用代码。
+	// <p>（精确匹配）统一社会信用代码。</p>
 	UniformSocialCreditCode *string `json:"UniformSocialCreditCode,omitnil,omitempty" name:"UniformSocialCreditCode"`
 
-	// （模糊查询）法定代表人。
+	// <p>（模糊查询）法定代表人。</p>
 	LegalPerson *string `json:"LegalPerson,omitnil,omitempty" name:"LegalPerson"`
 
-	// （精确查询）法人身份证号。
+	// <p>（精确查询）法人身份证号。</p>
 	LegalPersonId *string `json:"LegalPersonId,omitnil,omitempty" name:"LegalPersonId"`
 
-	// （模糊查询）发证机关。
+	// <p>（模糊查询）发证机关。</p>
 	IssuingAuthority *string `json:"IssuingAuthority,omitnil,omitempty" name:"IssuingAuthority"`
 
-	// （模糊查询）营业执照住所。
+	// <p>（模糊查询）营业执照住所。</p>
 	BusinessAddress *string `json:"BusinessAddress,omitnil,omitempty" name:"BusinessAddress"`
 
-	// （精确匹配）邮编。
+	// <p>（精确匹配）邮编。</p>
 	PostCode *uint64 `json:"PostCode,omitnil,omitempty" name:"PostCode"`
 
-	// （模糊查询）经办人。
+	// <p>（模糊查询）经办人。</p>
 	Manager *string `json:"Manager,omitnil,omitempty" name:"Manager"`
 
-	// （精确查询）经办人身份证号。
+	// <p>（精确查询）经办人身份证号。</p>
 	ManagerId *string `json:"ManagerId,omitnil,omitempty" name:"ManagerId"`
 
-	// （模糊查询）经办人身份证地址。
+	// <p>（模糊查询）经办人身份证地址。</p>
 	ManagerAddress *string `json:"ManagerAddress,omitnil,omitempty" name:"ManagerAddress"`
 
-	// （精确匹配）经办人联系电话。
+	// <p>（精确匹配）经办人联系电话。</p>
 	ManagerTelephone *string `json:"ManagerTelephone,omitnil,omitempty" name:"ManagerTelephone"`
 
-	// （精确匹配）电子邮箱。
+	// <p>（精确匹配）电子邮箱。</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
 
-	// （精确匹配）服务开始日期，如：`2020-07-28`。
+	// <p>（精确匹配）服务开始日期，如：<code>2020-07-28</code>。</p>
 	ServiceStartDate *string `json:"ServiceStartDate,omitnil,omitempty" name:"ServiceStartDate"`
 
-	// （精确匹配）服务结束日期，如：`2021-07-28`。
+	// <p>（精确匹配）服务结束日期，如：<code>2021-07-28</code>。</p>
 	ServiceEndDate *string `json:"ServiceEndDate,omitnil,omitempty" name:"ServiceEndDate"`
 
-	// （精确匹配）状态。待审批：`PENDING`，通过：`APPROVED `，拒绝：`DENY`。
+	// <p>（精确匹配）状态。待审批：<code>PENDING</code>，通过：<code>APPROVED</code>，拒绝：<code>DENY</code>。</p>
 	State *string `json:"State,omitnil,omitempty" name:"State"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 返回数量
+	// <p>返回数量</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type DescribeCrossBorderComplianceRequest struct {
 	*tchttp.BaseRequest
 	
-	// （精确匹配）服务商，可选值：`UNICOM`。
+	// <p>（精确匹配）服务商，可选值：<code>UNICOM</code>。</p>
 	ServiceProvider *string `json:"ServiceProvider,omitnil,omitempty" name:"ServiceProvider"`
 
-	// （精确匹配）合规化审批单`ID`。
+	// <p>（精确匹配）合规化审批单<code>ID</code>。</p>
 	ComplianceId *uint64 `json:"ComplianceId,omitnil,omitempty" name:"ComplianceId"`
 
-	// （模糊查询）公司名称。
+	// <p>（模糊查询）公司名称。</p>
 	Company *string `json:"Company,omitnil,omitempty" name:"Company"`
 
-	// （精确匹配）统一社会信用代码。
+	// <p>（精确匹配）统一社会信用代码。</p>
 	UniformSocialCreditCode *string `json:"UniformSocialCreditCode,omitnil,omitempty" name:"UniformSocialCreditCode"`
 
-	// （模糊查询）法定代表人。
+	// <p>（模糊查询）法定代表人。</p>
 	LegalPerson *string `json:"LegalPerson,omitnil,omitempty" name:"LegalPerson"`
 
-	// （精确查询）法人身份证号。
+	// <p>（精确查询）法人身份证号。</p>
 	LegalPersonId *string `json:"LegalPersonId,omitnil,omitempty" name:"LegalPersonId"`
 
-	// （模糊查询）发证机关。
+	// <p>（模糊查询）发证机关。</p>
 	IssuingAuthority *string `json:"IssuingAuthority,omitnil,omitempty" name:"IssuingAuthority"`
 
-	// （模糊查询）营业执照住所。
+	// <p>（模糊查询）营业执照住所。</p>
 	BusinessAddress *string `json:"BusinessAddress,omitnil,omitempty" name:"BusinessAddress"`
 
-	// （精确匹配）邮编。
+	// <p>（精确匹配）邮编。</p>
 	PostCode *uint64 `json:"PostCode,omitnil,omitempty" name:"PostCode"`
 
-	// （模糊查询）经办人。
+	// <p>（模糊查询）经办人。</p>
 	Manager *string `json:"Manager,omitnil,omitempty" name:"Manager"`
 
-	// （精确查询）经办人身份证号。
+	// <p>（精确查询）经办人身份证号。</p>
 	ManagerId *string `json:"ManagerId,omitnil,omitempty" name:"ManagerId"`
 
-	// （模糊查询）经办人身份证地址。
+	// <p>（模糊查询）经办人身份证地址。</p>
 	ManagerAddress *string `json:"ManagerAddress,omitnil,omitempty" name:"ManagerAddress"`
 
-	// （精确匹配）经办人联系电话。
+	// <p>（精确匹配）经办人联系电话。</p>
 	ManagerTelephone *string `json:"ManagerTelephone,omitnil,omitempty" name:"ManagerTelephone"`
 
-	// （精确匹配）电子邮箱。
+	// <p>（精确匹配）电子邮箱。</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
 
-	// （精确匹配）服务开始日期，如：`2020-07-28`。
+	// <p>（精确匹配）服务开始日期，如：<code>2020-07-28</code>。</p>
 	ServiceStartDate *string `json:"ServiceStartDate,omitnil,omitempty" name:"ServiceStartDate"`
 
-	// （精确匹配）服务结束日期，如：`2021-07-28`。
+	// <p>（精确匹配）服务结束日期，如：<code>2021-07-28</code>。</p>
 	ServiceEndDate *string `json:"ServiceEndDate,omitnil,omitempty" name:"ServiceEndDate"`
 
-	// （精确匹配）状态。待审批：`PENDING`，通过：`APPROVED `，拒绝：`DENY`。
+	// <p>（精确匹配）状态。待审批：<code>PENDING</code>，通过：<code>APPROVED</code>，拒绝：<code>DENY</code>。</p>
 	State *string `json:"State,omitnil,omitempty" name:"State"`
 
-	// 偏移量
+	// <p>偏移量</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 返回数量
+	// <p>返回数量</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -15340,10 +15324,10 @@ func (r *DescribeCrossBorderComplianceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCrossBorderComplianceResponseParams struct {
-	// 合规化审批单列表。
+	// <p>合规化审批单列表。</p>
 	CrossBorderComplianceSet []*CrossBorderCompliance `json:"CrossBorderComplianceSet,omitnil,omitempty" name:"CrossBorderComplianceSet"`
 
-	// 合规化审批单总数。
+	// <p>合规化审批单总数。</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -30400,39 +30384,45 @@ func (r *ModifyNetworkAclQuintupleEntriesResponse) FromJsonString(s string) erro
 
 // Predefined struct for user
 type ModifyNetworkInterfaceAttributeRequestParams struct {
-	// 弹性网卡实例ID，例如：eni-pxir56ns。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
+	// <p>弹性网卡实例ID，例如：eni-pxir56ns。可通过<a href="https://cloud.tencent.com/document/product/215/15817">DescribeNetworkInterfaces</a>接口获取。</p>
 	NetworkInterfaceId *string `json:"NetworkInterfaceId,omitnil,omitempty" name:"NetworkInterfaceId"`
 
-	// 弹性网卡名称，最大长度不能超过60个字节。
+	// <p>弹性网卡名称，最大长度不能超过60个字节。</p>
 	NetworkInterfaceName *string `json:"NetworkInterfaceName,omitnil,omitempty" name:"NetworkInterfaceName"`
 
-	// 弹性网卡描述，可任意命名，但不得超过60个字符。
+	// <p>弹性网卡描述，可任意命名，但不得超过60个字符。</p>
 	NetworkInterfaceDescription *string `json:"NetworkInterfaceDescription,omitnil,omitempty" name:"NetworkInterfaceDescription"`
 
-	// 指定绑定的安全组，例如:['sg-1dd51d']。可通过[DescribeSecurityGroups](https://cloud.tencent.com/document/product/215/15808)接口获取。
+	// <p>指定绑定的安全组，例如:[&#39;sg-1dd51d&#39;]。可通过<a href="https://cloud.tencent.com/document/product/215/15808">DescribeSecurityGroups</a>接口获取。</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// 网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。
+	// <p>网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。</p>
 	TrunkingFlag *string `json:"TrunkingFlag,omitnil,omitempty" name:"TrunkingFlag"`
+
+	// <p>连接跟踪超时时间配置，单位：秒。</p><p>只修改结构体内填写的字段，未填写的字段保持原值不变。</p>
+	ConnectionTrackingSpecification *ConnectionTrackingSpecification `json:"ConnectionTrackingSpecification,omitnil,omitempty" name:"ConnectionTrackingSpecification"`
 }
 
 type ModifyNetworkInterfaceAttributeRequest struct {
 	*tchttp.BaseRequest
 	
-	// 弹性网卡实例ID，例如：eni-pxir56ns。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
+	// <p>弹性网卡实例ID，例如：eni-pxir56ns。可通过<a href="https://cloud.tencent.com/document/product/215/15817">DescribeNetworkInterfaces</a>接口获取。</p>
 	NetworkInterfaceId *string `json:"NetworkInterfaceId,omitnil,omitempty" name:"NetworkInterfaceId"`
 
-	// 弹性网卡名称，最大长度不能超过60个字节。
+	// <p>弹性网卡名称，最大长度不能超过60个字节。</p>
 	NetworkInterfaceName *string `json:"NetworkInterfaceName,omitnil,omitempty" name:"NetworkInterfaceName"`
 
-	// 弹性网卡描述，可任意命名，但不得超过60个字符。
+	// <p>弹性网卡描述，可任意命名，但不得超过60个字符。</p>
 	NetworkInterfaceDescription *string `json:"NetworkInterfaceDescription,omitnil,omitempty" name:"NetworkInterfaceDescription"`
 
-	// 指定绑定的安全组，例如:['sg-1dd51d']。可通过[DescribeSecurityGroups](https://cloud.tencent.com/document/product/215/15808)接口获取。
+	// <p>指定绑定的安全组，例如:[&#39;sg-1dd51d&#39;]。可通过<a href="https://cloud.tencent.com/document/product/215/15808">DescribeSecurityGroups</a>接口获取。</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// 网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。
+	// <p>网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。</p>
 	TrunkingFlag *string `json:"TrunkingFlag,omitnil,omitempty" name:"TrunkingFlag"`
+
+	// <p>连接跟踪超时时间配置，单位：秒。</p><p>只修改结构体内填写的字段，未填写的字段保持原值不变。</p>
+	ConnectionTrackingSpecification *ConnectionTrackingSpecification `json:"ConnectionTrackingSpecification,omitnil,omitempty" name:"ConnectionTrackingSpecification"`
 }
 
 func (r *ModifyNetworkInterfaceAttributeRequest) ToJsonString() string {
@@ -30452,6 +30442,7 @@ func (r *ModifyNetworkInterfaceAttributeRequest) FromJsonString(s string) error 
 	delete(f, "NetworkInterfaceDescription")
 	delete(f, "SecurityGroupIds")
 	delete(f, "TrunkingFlag")
+	delete(f, "ConnectionTrackingSpecification")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyNetworkInterfaceAttributeRequest has unknown keys!", "")
 	}
@@ -37196,34 +37187,34 @@ type TrafficMirrorTargetResourceInfo struct {
 }
 
 type TrafficPackage struct {
-	// 流量包唯一ID
+	// <p>流量包唯一ID</p>
 	TrafficPackageId *string `json:"TrafficPackageId,omitnil,omitempty" name:"TrafficPackageId"`
 
-	// 流量包名称
+	// <p>流量包名称</p>
 	TrafficPackageName *string `json:"TrafficPackageName,omitnil,omitempty" name:"TrafficPackageName"`
 
-	// 流量包总量，单位GB
+	// <p>流量包总量，单位GB</p>
 	TotalAmount *float64 `json:"TotalAmount,omitnil,omitempty" name:"TotalAmount"`
 
-	// 流量包剩余量，单位GB
+	// <p>流量包剩余量，单位GB</p>
 	RemainingAmount *float64 `json:"RemainingAmount,omitnil,omitempty" name:"RemainingAmount"`
 
-	// 流量包状态，可能的值有: AVAILABLE-可用状态， EXPIRED-已过期， EXHAUSTED-已用完， REFUNDED-已退还， DELETED-已删除
+	// <p>流量包状态，可能的值有: AVAILABLE-可用状态， EXPIRED-已过期， EXHAUSTED-已用完， REFUNDED-已退还， DELETED-已删除</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 流量包创建时间
+	// <p>流量包创建时间</p>
 	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
-	// 流量包截止时间
+	// <p>流量包截止时间</p>
 	Deadline *string `json:"Deadline,omitnil,omitempty" name:"Deadline"`
 
-	// 已使用的流量，单位GB
+	// <p>已使用的流量，单位GB</p>
 	UsedAmount *float64 `json:"UsedAmount,omitnil,omitempty" name:"UsedAmount"`
 
-	// 流量包标签
+	// <p>流量包标签</p>
 	TagSet []*Tag `json:"TagSet,omitnil,omitempty" name:"TagSet"`
 
-	// 区分闲时流量包与全时流量包
+	// <p>区分闲时流量包与全时流量包</p>
 	DeductType *string `json:"DeductType,omitnil,omitempty" name:"DeductType"`
 }
 

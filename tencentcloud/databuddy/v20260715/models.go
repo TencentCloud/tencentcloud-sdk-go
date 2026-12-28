@@ -336,6 +336,32 @@ type AnalysisAgentHealth struct {
 	RunningCheckId *string `json:"RunningCheckId,omitnil,omitempty" name:"RunningCheckId"`
 }
 
+type AnalysisAgentModelChange struct {
+	// 当前编辑者目录中的完整模型 ID，不能是 Auto。
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+
+	// 未传保留原状态；允许禁用全部真实模型。
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+
+	// 未传保留原覆盖；空串清除覆盖；非空须为模型支持的强度档位。
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DefaultEffort *string `json:"DefaultEffort,omitnil,omitempty" name:"DefaultEffort"`
+}
+
+type AnalysisAgentModelPolicyPatch struct {
+	// 必填：ListAgentModels 编辑视图返回的 PolicyRevision，初始为 0。
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	ExpectedRevision *string `json:"ExpectedRevision,omitnil,omitempty" name:"ExpectedRevision"`
+
+	// 未传保留原默认（若本次禁用它则改为 Auto）；空串或 Auto 模型 ID 表示显式选择 Auto。
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	DefaultModelId *string `json:"DefaultModelId,omitnil,omitempty" name:"DefaultModelId"`
+
+	// 只提交有变动的模型；未提交的模型配置不变。
+	Changes []*AnalysisAgentModelChange `json:"Changes,omitnil,omitempty" name:"Changes"`
+}
+
 type AnalysisSpaceListItem struct {
 	// <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
 	AnalysisSpaceId *string `json:"AnalysisSpaceId,omitnil,omitempty" name:"AnalysisSpaceId"`
@@ -2302,6 +2328,8 @@ type CreateScheduledTaskRequestParams struct {
 	Files []*ScheduledTaskFile `json:"Files,omitnil,omitempty" name:"Files"`
 
 	// <p>标准时区，如 <code>Asia/Shanghai</code></p>
+	//
+	// Deprecated: Timezone is deprecated.
 	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
 
 	// <p>是否开启失败告警</p>
@@ -2315,6 +2343,9 @@ type CreateScheduledTaskRequestParams struct {
 
 	// <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>
 	Tags *string `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>调度时区（IANA，如 Asia/Shanghai）。不传时使用部署地域默认时区；与 Timezone 同传时必须同值。</p>
+	TimeZone *string `json:"TimeZone,omitnil,omitempty" name:"TimeZone"`
 }
 
 type CreateScheduledTaskRequest struct {
@@ -2373,6 +2404,9 @@ type CreateScheduledTaskRequest struct {
 
 	// <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>
 	Tags *string `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>调度时区（IANA，如 Asia/Shanghai）。不传时使用部署地域默认时区；与 Timezone 同传时必须同值。</p>
+	TimeZone *string `json:"TimeZone,omitnil,omitempty" name:"TimeZone"`
 }
 
 func (r *CreateScheduledTaskRequest) ToJsonString() string {
@@ -2405,6 +2439,7 @@ func (r *CreateScheduledTaskRequest) FromJsonString(s string) error {
 	delete(f, "AlarmChannels")
 	delete(f, "Prompts")
 	delete(f, "Tags")
+	delete(f, "TimeZone")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateScheduledTaskRequest has unknown keys!", "")
 	}
@@ -4335,6 +4370,12 @@ type DeleteViewRequestParams struct {
 
 	// 调用时所在workspace唯一id
 	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// 数据源连接ID，可选（融合版新增字段）；分析版 catalog 不支持删除视图，传入非空（或 CatalogSource=CONNECTION）时返回 CATALOG_SOURCE_NOT_SUPPORTED。
+	ConnectionId *string `json:"ConnectionId,omitnil,omitempty" name:"ConnectionId"`
+
+	// 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum；仅 METALAKE 支持删除视图，其它取值一律返回不支持错误。
+	CatalogSource *string `json:"CatalogSource,omitnil,omitempty" name:"CatalogSource"`
 }
 
 type DeleteViewRequest struct {
@@ -4351,6 +4392,12 @@ type DeleteViewRequest struct {
 
 	// 调用时所在workspace唯一id
 	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// 数据源连接ID，可选（融合版新增字段）；分析版 catalog 不支持删除视图，传入非空（或 CatalogSource=CONNECTION）时返回 CATALOG_SOURCE_NOT_SUPPORTED。
+	ConnectionId *string `json:"ConnectionId,omitnil,omitempty" name:"ConnectionId"`
+
+	// 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum；仅 METALAKE 支持删除视图，其它取值一律返回不支持错误。
+	CatalogSource *string `json:"CatalogSource,omitnil,omitempty" name:"CatalogSource"`
 }
 
 func (r *DeleteViewRequest) ToJsonString() string {
@@ -4369,6 +4416,8 @@ func (r *DeleteViewRequest) FromJsonString(s string) error {
 	delete(f, "SchemaName")
 	delete(f, "ViewName")
 	delete(f, "WorkspaceId")
+	delete(f, "ConnectionId")
+	delete(f, "CatalogSource")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteViewRequest has unknown keys!", "")
 	}
@@ -7229,6 +7278,12 @@ type GetViewRequestParams struct {
 
 	// <p>数据获取选项，可选，控制是否返回权限信息及按权限过滤</p>
 	FetchOption *FetchOption `json:"FetchOption,omitnil,omitempty" name:"FetchOption"`
+
+	// 数据源连接ID，可选（融合版新增字段）；非空 → 走分析版路径（CONNECTION），从直连数据源实时查询 view 详情；空 / 缺省 → 由 CatalogSource 决定路由，未传 CatalogSource 时默认走专业版 TCLake（METALAKE）路径
+	ConnectionId *string `json:"ConnectionId,omitnil,omitempty" name:"ConnectionId"`
+
+	// 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；说明：CatalogSource 非空时，ConnectionId 将被忽略，仅当 CatalogSource 为空且 ConnectionId 非空时才按 CONNECTION 兜底路由。
+	CatalogSource *string `json:"CatalogSource,omitnil,omitempty" name:"CatalogSource"`
 }
 
 type GetViewRequest struct {
@@ -7248,6 +7303,12 @@ type GetViewRequest struct {
 
 	// <p>数据获取选项，可选，控制是否返回权限信息及按权限过滤</p>
 	FetchOption *FetchOption `json:"FetchOption,omitnil,omitempty" name:"FetchOption"`
+
+	// 数据源连接ID，可选（融合版新增字段）；非空 → 走分析版路径（CONNECTION），从直连数据源实时查询 view 详情；空 / 缺省 → 由 CatalogSource 决定路由，未传 CatalogSource 时默认走专业版 TCLake（METALAKE）路径
+	ConnectionId *string `json:"ConnectionId,omitnil,omitempty" name:"ConnectionId"`
+
+	// 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；说明：CatalogSource 非空时，ConnectionId 将被忽略，仅当 CatalogSource 为空且 ConnectionId 非空时才按 CONNECTION 兜底路由。
+	CatalogSource *string `json:"CatalogSource,omitnil,omitempty" name:"CatalogSource"`
 }
 
 func (r *GetViewRequest) ToJsonString() string {
@@ -7267,6 +7328,8 @@ func (r *GetViewRequest) FromJsonString(s string) error {
 	delete(f, "ViewName")
 	delete(f, "WorkspaceId")
 	delete(f, "FetchOption")
+	delete(f, "ConnectionId")
+	delete(f, "CatalogSource")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "GetViewRequest has unknown keys!", "")
 	}
@@ -13933,6 +13996,8 @@ type ScheduledTaskDetail struct {
 	MCPIds *string `json:"MCPIds,omitnil,omitempty" name:"MCPIds"`
 
 	// <p>标准时区</p>
+	//
+	// Deprecated: Timezone is deprecated.
 	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
 
 	// <p>失败告警开关</p>
@@ -13946,6 +14011,9 @@ type ScheduledTaskDetail struct {
 
 	// <p>任务标签，英文逗号分隔；无标签时为空。</p>
 	Tags *string `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>实际生效的调度时区（IANA，如 Asia/Shanghai）。兼容期内与 Timezone 返回同值。</p>
+	TimeZone *string `json:"TimeZone,omitnil,omitempty" name:"TimeZone"`
 }
 
 type ScheduledTaskFile struct {
@@ -15383,6 +15451,9 @@ type UpdateAnalysisSpaceRequestParams struct {
 
 	// <p>分析报告偏好（可选）：TRACEABLE=分析溯源，PRESENTATION=汇报与分享；未传表示不修改。</p>
 	ReportStyle *string `json:"ReportStyle,omitnil,omitempty" name:"ReportStyle"`
+
+	// <p>未传不修改模型策略。提交时须携带版本及至少一项变更。</p>
+	ModelPolicyPatch *AnalysisAgentModelPolicyPatch `json:"ModelPolicyPatch,omitnil,omitempty" name:"ModelPolicyPatch"`
 }
 
 type UpdateAnalysisSpaceRequest struct {
@@ -15423,6 +15494,9 @@ type UpdateAnalysisSpaceRequest struct {
 
 	// <p>分析报告偏好（可选）：TRACEABLE=分析溯源，PRESENTATION=汇报与分享；未传表示不修改。</p>
 	ReportStyle *string `json:"ReportStyle,omitnil,omitempty" name:"ReportStyle"`
+
+	// <p>未传不修改模型策略。提交时须携带版本及至少一项变更。</p>
+	ModelPolicyPatch *AnalysisAgentModelPolicyPatch `json:"ModelPolicyPatch,omitnil,omitempty" name:"ModelPolicyPatch"`
 }
 
 func (r *UpdateAnalysisSpaceRequest) ToJsonString() string {
@@ -15449,6 +15523,7 @@ func (r *UpdateAnalysisSpaceRequest) FromJsonString(s string) error {
 	delete(f, "ShowSql")
 	delete(f, "Avatar")
 	delete(f, "ReportStyle")
+	delete(f, "ModelPolicyPatch")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateAnalysisSpaceRequest has unknown keys!", "")
 	}
@@ -15483,6 +15558,10 @@ func (r *UpdateAnalysisSpaceResponse) FromJsonString(s string) error {
 type UpdateAnalysisSpaceRsp struct {
 	// 已更新的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
 	AnalysisSpaceId *string `json:"AnalysisSpaceId,omitnil,omitempty" name:"AnalysisSpaceId"`
+
+	// 仅提交模型策略时返回更新后的版本。
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	PolicyRevision *string `json:"PolicyRevision,omitnil,omitempty" name:"PolicyRevision"`
 }
 
 // Predefined struct for user
@@ -16610,6 +16689,8 @@ type UpdateScheduledTaskRequestParams struct {
 	Files []*ScheduledTaskFile `json:"Files,omitnil,omitempty" name:"Files"`
 
 	// <p>标准时区</p>
+	//
+	// Deprecated: Timezone is deprecated.
 	Timezone *string `json:"Timezone,omitnil,omitempty" name:"Timezone"`
 
 	// <p>失败告警开关</p>
@@ -16623,6 +16704,12 @@ type UpdateScheduledTaskRequestParams struct {
 
 	// <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>
 	AnalysisSpaceId *string `json:"AnalysisSpaceId,omitnil,omitempty" name:"AnalysisSpaceId"`
+
+	// <p>调度时区（IANA，如 Asia/Shanghai）。不传保持原值，空串恢复部署地域默认时区；与 Timezone 同传时必须同值。</p>
+	TimeZone *string `json:"TimeZone,omitnil,omitempty" name:"TimeZone"`
+
+	// <p>任务标签（英文逗号分隔，最多 256 字符，不含控制字符；不传保留，空串清空，非空覆盖）。</p>
+	Tags *string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type UpdateScheduledTaskRequest struct {
@@ -16651,6 +16738,12 @@ type UpdateScheduledTaskRequest struct {
 
 	// <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>
 	AnalysisSpaceId *string `json:"AnalysisSpaceId,omitnil,omitempty" name:"AnalysisSpaceId"`
+
+	// <p>调度时区（IANA，如 Asia/Shanghai）。不传保持原值，空串恢复部署地域默认时区；与 Timezone 同传时必须同值。</p>
+	TimeZone *string `json:"TimeZone,omitnil,omitempty" name:"TimeZone"`
+
+	// <p>任务标签（英文逗号分隔，最多 256 字符，不含控制字符；不传保留，空串清空，非空覆盖）。</p>
+	Tags *string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 func (r *UpdateScheduledTaskRequest) ToJsonString() string {
@@ -16673,6 +16766,8 @@ func (r *UpdateScheduledTaskRequest) FromJsonString(s string) error {
 	delete(f, "AlarmChannels")
 	delete(f, "Prompts")
 	delete(f, "AnalysisSpaceId")
+	delete(f, "TimeZone")
+	delete(f, "Tags")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateScheduledTaskRequest has unknown keys!", "")
 	}
@@ -17237,6 +17332,12 @@ type UpdateViewRequestParams struct {
 
 	// 新描述，可选，为空表示不修改注释
 	NewComment *string `json:"NewComment,omitnil,omitempty" name:"NewComment"`
+
+	// 数据源连接ID，可选（融合版新增字段）
+	ConnectionId *string `json:"ConnectionId,omitnil,omitempty" name:"ConnectionId"`
+
+	// 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；行为说明：METALAKE 下发 tcLake 引擎（支持改视图名+描述）；CONNECTION 外接直连数据源不支持修改视图，一律返回 CATALOG_SOURCE_NOT_SUPPORTED；SETATS 待支持。
+	CatalogSource *string `json:"CatalogSource,omitnil,omitempty" name:"CatalogSource"`
 }
 
 type UpdateViewRequest struct {
@@ -17259,6 +17360,12 @@ type UpdateViewRequest struct {
 
 	// 新描述，可选，为空表示不修改注释
 	NewComment *string `json:"NewComment,omitnil,omitempty" name:"NewComment"`
+
+	// 数据源连接ID，可选（融合版新增字段）
+	ConnectionId *string `json:"ConnectionId,omitnil,omitempty" name:"ConnectionId"`
+
+	// 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；行为说明：METALAKE 下发 tcLake 引擎（支持改视图名+描述）；CONNECTION 外接直连数据源不支持修改视图，一律返回 CATALOG_SOURCE_NOT_SUPPORTED；SETATS 待支持。
+	CatalogSource *string `json:"CatalogSource,omitnil,omitempty" name:"CatalogSource"`
 }
 
 func (r *UpdateViewRequest) ToJsonString() string {
@@ -17279,6 +17386,8 @@ func (r *UpdateViewRequest) FromJsonString(s string) error {
 	delete(f, "WorkspaceId")
 	delete(f, "NewName")
 	delete(f, "NewComment")
+	delete(f, "ConnectionId")
+	delete(f, "CatalogSource")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateViewRequest has unknown keys!", "")
 	}
@@ -18877,6 +18986,12 @@ type WorkspaceUserInfo struct {
 
 	// <p>合并后标签（用户直绑 + 用户组继承）</p>
 	Tags []*UserTagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>CAM用户绑定的手机号</p>
+	PhoneNum *string `json:"PhoneNum,omitnil,omitempty" name:"PhoneNum"`
+
+	// <p>CAM用户绑定的邮箱地址</p>
+	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
 }
 
 type YamlDetail struct {

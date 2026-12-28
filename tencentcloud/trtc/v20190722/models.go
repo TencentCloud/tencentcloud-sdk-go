@@ -244,6 +244,9 @@ type AsyncTextToSpeechRequestParams struct {
 
 	// <p>需要合成的语言，默认为空，表示自动识别</p><p>枚举值：</p><ul><li>zh： 中文</li><li>en： 英文</li><li>ja： 日语</li><li>ko： 韩语</li><li>yue： 粤语</li><li>ms： 马来语</li><li>ar： 阿拉伯语</li><li>id： 印尼语</li><li>th： 泰语</li><li>vi： 越南语</li></ul>
 	LanguageCode *string `json:"LanguageCode,omitnil,omitempty" name:"LanguageCode"`
+
+	// <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+	TextNormMode *uint64 `json:"TextNormMode,omitnil,omitempty" name:"TextNormMode"`
 }
 
 type AsyncTextToSpeechRequest struct {
@@ -275,6 +278,9 @@ type AsyncTextToSpeechRequest struct {
 
 	// <p>需要合成的语言，默认为空，表示自动识别</p><p>枚举值：</p><ul><li>zh： 中文</li><li>en： 英文</li><li>ja： 日语</li><li>ko： 韩语</li><li>yue： 粤语</li><li>ms： 马来语</li><li>ar： 阿拉伯语</li><li>id： 印尼语</li><li>th： 泰语</li><li>vi： 越南语</li></ul>
 	LanguageCode *string `json:"LanguageCode,omitnil,omitempty" name:"LanguageCode"`
+
+	// <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+	TextNormMode *uint64 `json:"TextNormMode,omitnil,omitempty" name:"TextNormMode"`
 }
 
 func (r *AsyncTextToSpeechRequest) ToJsonString() string {
@@ -298,6 +304,7 @@ func (r *AsyncTextToSpeechRequest) FromJsonString(s string) error {
 	delete(f, "PronunciationDict")
 	delete(f, "AlignmentMode")
 	delete(f, "LanguageCode")
+	delete(f, "TextNormMode")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "AsyncTextToSpeechRequest has unknown keys!", "")
 	}
@@ -9323,6 +9330,9 @@ type TextToSpeechRequestParams struct {
 	// <p>字幕级别</p><p>枚举值：</p><ul><li>0： 无字幕</li><li>1： 句子级别字幕</li><li>2： 词级别字幕，目前只有flow_01_ex支持词级别字幕</li></ul><p>默认值：0</p>
 	AlignmentMode *uint64 `json:"AlignmentMode,omitnil,omitempty" name:"AlignmentMode"`
 
+	// <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+	TextNormMode *uint64 `json:"TextNormMode,omitnil,omitempty" name:"TextNormMode"`
+
 	// <p>json字符串，用于拓展用法</p>
 	ExtraParams *string `json:"ExtraParams,omitnil,omitempty" name:"ExtraParams"`
 }
@@ -9357,6 +9367,9 @@ type TextToSpeechRequest struct {
 	// <p>字幕级别</p><p>枚举值：</p><ul><li>0： 无字幕</li><li>1： 句子级别字幕</li><li>2： 词级别字幕，目前只有flow_01_ex支持词级别字幕</li></ul><p>默认值：0</p>
 	AlignmentMode *uint64 `json:"AlignmentMode,omitnil,omitempty" name:"AlignmentMode"`
 
+	// <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+	TextNormMode *uint64 `json:"TextNormMode,omitnil,omitempty" name:"TextNormMode"`
+
 	// <p>json字符串，用于拓展用法</p>
 	ExtraParams *string `json:"ExtraParams,omitnil,omitempty" name:"ExtraParams"`
 }
@@ -9382,6 +9395,7 @@ func (r *TextToSpeechRequest) FromJsonString(s string) error {
 	delete(f, "Language")
 	delete(f, "PronunciationDict")
 	delete(f, "AlignmentMode")
+	delete(f, "TextNormMode")
 	delete(f, "ExtraParams")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "TextToSpeechRequest has unknown keys!", "")
@@ -9454,6 +9468,9 @@ type TextToSpeechSSERequestParams struct {
 	// <p>字幕级别</p><p>枚举值：</p><ul><li>0： 无字幕</li><li>1： 句子级别字幕</li><li>2： 词级别字幕，目前只有flow_01_ex支持</li></ul><p>默认值：0</p>
 	AlignmentMode *uint64 `json:"AlignmentMode,omitnil,omitempty" name:"AlignmentMode"`
 
+	// <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+	TextNormMode *uint64 `json:"TextNormMode,omitnil,omitempty" name:"TextNormMode"`
+
 	// <p>json字符串，用于拓展用法</p>
 	ExtraParams *string `json:"ExtraParams,omitnil,omitempty" name:"ExtraParams"`
 }
@@ -9488,6 +9505,9 @@ type TextToSpeechSSERequest struct {
 	// <p>字幕级别</p><p>枚举值：</p><ul><li>0： 无字幕</li><li>1： 句子级别字幕</li><li>2： 词级别字幕，目前只有flow_01_ex支持</li></ul><p>默认值：0</p>
 	AlignmentMode *uint64 `json:"AlignmentMode,omitnil,omitempty" name:"AlignmentMode"`
 
+	// <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+	TextNormMode *uint64 `json:"TextNormMode,omitnil,omitempty" name:"TextNormMode"`
+
 	// <p>json字符串，用于拓展用法</p>
 	ExtraParams *string `json:"ExtraParams,omitnil,omitempty" name:"ExtraParams"`
 }
@@ -9513,6 +9533,7 @@ func (r *TextToSpeechSSERequest) FromJsonString(s string) error {
 	delete(f, "Language")
 	delete(f, "PronunciationDict")
 	delete(f, "AlignmentMode")
+	delete(f, "TextNormMode")
 	delete(f, "ExtraParams")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "TextToSpeechSSERequest has unknown keys!", "")

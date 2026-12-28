@@ -1,4 +1,4 @@
-# Release v1.3.240
+# Release v1.3.241
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -844,6 +844,25 @@
 
 ## 灾备中心(bdrc) 版本：2026-03-30
 
+### 第 10 次发布
+
+发布时间：2026-12-29 01:09:56
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ModifyCopyPairAttribute](https://cloud.tencent.com/document/api/1824/136754)
+
+	* 新增入参：HostName
+
+* [RunInstancesWithBackupGroup](https://cloud.tencent.com/document/api/1824/136785)
+
+	* 新增入参：InternetAccessible
+
+
 ### 第 9 次发布
 
 发布时间：2026-12-25 01:11:09
@@ -1191,6 +1210,25 @@
 
 
 
+## 腾讯云数据仓库TCHouse-C(cdwch) 版本：2020-09-15
+
+### 第 46 次发布
+
+发布时间：2026-12-29 01:17:28
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [InstanceNode](https://cloud.tencent.com/document/api/1299/83429#InstanceNode)
+
+	* 新增成员：DirectIP
+
+
+
+
 ## 腾讯云数据仓库 TCHouse-D(cdwdoris) 版本：2021-12-28
 
 ### 第 69 次发布
@@ -1324,6 +1362,23 @@
 
 
 ## 文件存储(cfs) 版本：2019-07-19
+
+### 第 65 次发布
+
+发布时间：2026-12-28 01:19:53
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ScaleUpFileSystem](https://cloud.tencent.com/document/api/582/90456)
+
+	* 新增入参：TargetCacheSize
+
+	* 新增出参：TargetCacheSize
+
 
 ### 第 64 次发布
 
@@ -1482,6 +1537,21 @@
 
 
 ## 消息队列 CKafka 版(ckafka) 版本：2019-08-19
+
+### 第 156 次发布
+
+发布时间：2026-12-28 01:22:31
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeConnectResources](https://cloud.tencent.com/document/api/597/77797)
+
+	* 新增入参：SelfBuilt
+
 
 ### 第 155 次发布
 
@@ -1812,6 +1882,29 @@
 
 
 ## 日志服务(cls) 版本：2020-10-16
+
+### 第 192 次发布
+
+发布时间：2026-12-28 01:25:15
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [SampleRuleInfo](https://cloud.tencent.com/document/api/614/56471#SampleRuleInfo)
+
+修改数据结构：
+
+* [ContainerStdoutInfo](https://cloud.tencent.com/document/api/614/56471#ContainerStdoutInfo)
+
+	* 新增成员：ContainerSource
+
+* [ExtractRuleInfo](https://cloud.tencent.com/document/api/614/56471#ExtractRuleInfo)
+
+	* 新增成员：SampleRate, SampleRules
+
 
 ### 第 191 次发布
 
@@ -2275,6 +2368,173 @@
 
 
 ## 云安全中心(csip) 版本：2022-11-21
+
+### 第 134 次发布
+
+发布时间：2026-12-29 01:28:23
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [BatchModifyImageBuildRiskWhitelist](https://cloud.tencent.com/document/api/664/143006)
+* [BatchModifyImageSensitiveFileWhitelist](https://cloud.tencent.com/document/api/664/143005)
+* [BatchModifyLocalImageBuildRiskWhitelist](https://cloud.tencent.com/document/api/664/142980)
+* [BatchModifyLocalImageSensitiveFileWhitelist](https://cloud.tencent.com/document/api/664/142979)
+* [BatchModifyLocalImageTimedScanTaskConfig](https://cloud.tencent.com/document/api/664/142978)
+* [BatchModifyLocalImageVirusWhitelist](https://cloud.tencent.com/document/api/664/142977)
+* [BatchModifyLocalImageVulWhitelist](https://cloud.tencent.com/document/api/664/142976)
+* [CreateImageAssociatedSuperNodeListExportJob](https://cloud.tencent.com/document/api/664/143004)
+* [CreateImageBuildRiskListExportJob](https://cloud.tencent.com/document/api/664/143003)
+* [CreateImageBuildRiskWhitelist](https://cloud.tencent.com/document/api/664/143002)
+* [CreateImageCICDAccessToken](https://cloud.tencent.com/document/api/664/143001)
+* [CreateImageSensitiveFileListExportJob](https://cloud.tencent.com/document/api/664/143000)
+* [CreateImageSensitiveFileWhitelist](https://cloud.tencent.com/document/api/664/142999)
+* [CreateLocalImageAssetComponentListExportJob](https://cloud.tencent.com/document/api/664/142975)
+* [CreateLocalImageAssetComponentRelatedImageListExportJob](https://cloud.tencent.com/document/api/664/142974)
+* [CreateLocalImageAssetListExportJob](https://cloud.tencent.com/document/api/664/142973)
+* [CreateLocalImageAssociatedClusterListExportJob](https://cloud.tencent.com/document/api/664/142972)
+* [CreateLocalImageAssociatedContainerListExportJob](https://cloud.tencent.com/document/api/664/142971)
+* [CreateLocalImageAssociatedHostListExportJob](https://cloud.tencent.com/document/api/664/142970)
+* [CreateLocalImageAssociatedSuperNodeListExportJob](https://cloud.tencent.com/document/api/664/142969)
+* [CreateLocalImageBuildRiskListExportJob](https://cloud.tencent.com/document/api/664/142968)
+* [CreateLocalImageBuildRiskWhitelist](https://cloud.tencent.com/document/api/664/142967)
+* [CreateLocalImageComponentListExportJob](https://cloud.tencent.com/document/api/664/142966)
+* [CreateLocalImageScanTask](https://cloud.tencent.com/document/api/664/142965)
+* [CreateLocalImageSensitiveFileListExportJob](https://cloud.tencent.com/document/api/664/142964)
+* [CreateLocalImageSensitiveFileWhitelist](https://cloud.tencent.com/document/api/664/142963)
+* [CreateLocalImageSyncTask](https://cloud.tencent.com/document/api/664/142962)
+* [CreateLocalImageTimedScanTaskConfig](https://cloud.tencent.com/document/api/664/142961)
+* [CreateLocalImageVirusListExportJob](https://cloud.tencent.com/document/api/664/142960)
+* [CreateLocalImageVirusWhitelist](https://cloud.tencent.com/document/api/664/142959)
+* [CreateLocalImageVulListExportJob](https://cloud.tencent.com/document/api/664/142958)
+* [CreateLocalImageVulSummaryListExportJob](https://cloud.tencent.com/document/api/664/142957)
+* [CreateLocalImageVulWhitelist](https://cloud.tencent.com/document/api/664/142956)
+* [DeleteImageBuildRiskWhitelist](https://cloud.tencent.com/document/api/664/142998)
+* [DeleteImageCICDAccessToken](https://cloud.tencent.com/document/api/664/142997)
+* [DeleteImageSensitiveFileWhitelist](https://cloud.tencent.com/document/api/664/142996)
+* [DeleteLocalImageBuildRiskWhitelist](https://cloud.tencent.com/document/api/664/142955)
+* [DeleteLocalImageScanTask](https://cloud.tencent.com/document/api/664/142954)
+* [DeleteLocalImageSensitiveFileWhitelist](https://cloud.tencent.com/document/api/664/142953)
+* [DeleteLocalImageTimedScanTaskConfig](https://cloud.tencent.com/document/api/664/142952)
+* [DeleteLocalImageVirusWhitelist](https://cloud.tencent.com/document/api/664/142951)
+* [DeleteLocalImageVulWhitelist](https://cloud.tencent.com/document/api/664/142950)
+* [DescribeClusterDefendQuotaInfo](https://cloud.tencent.com/document/api/664/143008)
+* [DescribeHostImageList](https://cloud.tencent.com/document/api/664/143007)
+* [DescribeImageAssociatedSuperNodeList](https://cloud.tencent.com/document/api/664/142995)
+* [DescribeImageBuildRiskDetail](https://cloud.tencent.com/document/api/664/142994)
+* [DescribeImageBuildRiskList](https://cloud.tencent.com/document/api/664/142993)
+* [DescribeImageBuildRiskWhitelist](https://cloud.tencent.com/document/api/664/142992)
+* [DescribeImageCICDAccessTokenList](https://cloud.tencent.com/document/api/664/142991)
+* [DescribeImageSensitiveFileCategoryList](https://cloud.tencent.com/document/api/664/142990)
+* [DescribeImageSensitiveFileDetail](https://cloud.tencent.com/document/api/664/142989)
+* [DescribeImageSensitiveFileList](https://cloud.tencent.com/document/api/664/142988)
+* [DescribeImageSensitiveFileWhitelist](https://cloud.tencent.com/document/api/664/142987)
+* [DescribeLocalImageAssetComponentList](https://cloud.tencent.com/document/api/664/142949)
+* [DescribeLocalImageAssetComponentRelatedImageList](https://cloud.tencent.com/document/api/664/142948)
+* [DescribeLocalImageAssetDetail](https://cloud.tencent.com/document/api/664/142947)
+* [DescribeLocalImageAssetList](https://cloud.tencent.com/document/api/664/142946)
+* [DescribeLocalImageAssetOverview](https://cloud.tencent.com/document/api/664/142945)
+* [DescribeLocalImageAssociatedAssetCount](https://cloud.tencent.com/document/api/664/142944)
+* [DescribeLocalImageAssociatedClusterList](https://cloud.tencent.com/document/api/664/142943)
+* [DescribeLocalImageAssociatedContainerList](https://cloud.tencent.com/document/api/664/142942)
+* [DescribeLocalImageAssociatedHostList](https://cloud.tencent.com/document/api/664/142941)
+* [DescribeLocalImageAssociatedSuperNodeList](https://cloud.tencent.com/document/api/664/142940)
+* [DescribeLocalImageBuildRiskList](https://cloud.tencent.com/document/api/664/142939)
+* [DescribeLocalImageBuildRiskWhitelist](https://cloud.tencent.com/document/api/664/142938)
+* [DescribeLocalImageComponentList](https://cloud.tencent.com/document/api/664/142937)
+* [DescribeLocalImageLastSyncTime](https://cloud.tencent.com/document/api/664/142936)
+* [DescribeLocalImageLayerList](https://cloud.tencent.com/document/api/664/142935)
+* [DescribeLocalImageScanSubTaskList](https://cloud.tencent.com/document/api/664/142934)
+* [DescribeLocalImageScanTaskList](https://cloud.tencent.com/document/api/664/142933)
+* [DescribeLocalImageSensitiveFileDetail](https://cloud.tencent.com/document/api/664/142932)
+* [DescribeLocalImageSensitiveFileList](https://cloud.tencent.com/document/api/664/142931)
+* [DescribeLocalImageSensitiveFileWhitelist](https://cloud.tencent.com/document/api/664/142930)
+* [DescribeLocalImageTimedScanTaskConfig](https://cloud.tencent.com/document/api/664/142929)
+* [DescribeLocalImageTimedScanTaskPreview](https://cloud.tencent.com/document/api/664/142928)
+* [DescribeLocalImageVirusList](https://cloud.tencent.com/document/api/664/142927)
+* [DescribeLocalImageVirusWhitelist](https://cloud.tencent.com/document/api/664/142926)
+* [DescribeLocalImageVulList](https://cloud.tencent.com/document/api/664/142925)
+* [DescribeLocalImageVulSummaryList](https://cloud.tencent.com/document/api/664/142924)
+* [DescribeLocalImageVulWhitelist](https://cloud.tencent.com/document/api/664/142923)
+* [DescribeLogAnalysisSearch](https://cloud.tencent.com/document/api/664/142981)
+* [DescribePostPayStatus](https://cloud.tencent.com/document/api/664/142915)
+* [DescribeShareQuotaInfo](https://cloud.tencent.com/document/api/664/142985)
+* [DescribeSkillScanUsageStat](https://cloud.tencent.com/document/api/664/143009)
+* [DescribeUserImageScanInfoList](https://cloud.tencent.com/document/api/664/142914)
+* [DescribeUserNetScanInfoList](https://cloud.tencent.com/document/api/664/142913)
+* [ModifyImageBuildRiskWhitelist](https://cloud.tencent.com/document/api/664/142983)
+* [ModifyImageCICDAccessToken](https://cloud.tencent.com/document/api/664/142986)
+* [ModifyImageSensitiveFileWhitelist](https://cloud.tencent.com/document/api/664/142982)
+* [ModifyLocalImageBuildRiskWhitelist](https://cloud.tencent.com/document/api/664/142922)
+* [ModifyLocalImageSensitiveFileWhitelist](https://cloud.tencent.com/document/api/664/142921)
+* [ModifyLocalImageTimedScanTaskConfig](https://cloud.tencent.com/document/api/664/142920)
+* [ModifyLocalImageVirusWhitelist](https://cloud.tencent.com/document/api/664/142919)
+* [ModifyLocalImageVulWhitelist](https://cloud.tencent.com/document/api/664/142918)
+* [ModifyShareQuota](https://cloud.tencent.com/document/api/664/142984)
+* [StopLocalImageScanTask](https://cloud.tencent.com/document/api/664/142917)
+
+新增数据结构：
+
+* [ClusterDefendQuotaGroup](https://cloud.tencent.com/document/api/664/90825#ClusterDefendQuotaGroup)
+* [ClusterDefendQuotaPool](https://cloud.tencent.com/document/api/664/90825#ClusterDefendQuotaPool)
+* [ClusterDefendQuotaShareApp](https://cloud.tencent.com/document/api/664/90825#ClusterDefendQuotaShareApp)
+* [ImageAssociatedCluster](https://cloud.tencent.com/document/api/664/90825#ImageAssociatedCluster)
+* [ImageAssociatedSuperNode](https://cloud.tencent.com/document/api/664/90825#ImageAssociatedSuperNode)
+* [ImageBuildRisk](https://cloud.tencent.com/document/api/664/90825#ImageBuildRisk)
+* [ImageBuildRiskDetail](https://cloud.tencent.com/document/api/664/90825#ImageBuildRiskDetail)
+* [ImageBuildRiskWhitelist](https://cloud.tencent.com/document/api/664/90825#ImageBuildRiskWhitelist)
+* [ImageCICDAccessToken](https://cloud.tencent.com/document/api/664/90825#ImageCICDAccessToken)
+* [ImageSensitiveFile](https://cloud.tencent.com/document/api/664/90825#ImageSensitiveFile)
+* [ImageSensitiveFileCategoryItem](https://cloud.tencent.com/document/api/664/90825#ImageSensitiveFileCategoryItem)
+* [ImageSensitiveFileDetail](https://cloud.tencent.com/document/api/664/90825#ImageSensitiveFileDetail)
+* [ImageSensitiveFileMatchDetail](https://cloud.tencent.com/document/api/664/90825#ImageSensitiveFileMatchDetail)
+* [ImageSensitiveFileWhitelist](https://cloud.tencent.com/document/api/664/90825#ImageSensitiveFileWhitelist)
+* [LocalAssetComponent](https://cloud.tencent.com/document/api/664/90825#LocalAssetComponent)
+* [LocalImageAssetDetail](https://cloud.tencent.com/document/api/664/90825#LocalImageAssetDetail)
+* [LocalImageAssetInfo](https://cloud.tencent.com/document/api/664/90825#LocalImageAssetInfo)
+* [LocalImageAssociatedAssetCount](https://cloud.tencent.com/document/api/664/90825#LocalImageAssociatedAssetCount)
+* [LocalImageBuildRisk](https://cloud.tencent.com/document/api/664/90825#LocalImageBuildRisk)
+* [LocalImageLayer](https://cloud.tencent.com/document/api/664/90825#LocalImageLayer)
+* [LocalImageListItem](https://cloud.tencent.com/document/api/664/90825#LocalImageListItem)
+* [LocalImageScanSubTaskInfo](https://cloud.tencent.com/document/api/664/90825#LocalImageScanSubTaskInfo)
+* [LocalImageScanTaskInfo](https://cloud.tencent.com/document/api/664/90825#LocalImageScanTaskInfo)
+* [LocalImageSensitiveFile](https://cloud.tencent.com/document/api/664/90825#LocalImageSensitiveFile)
+* [LocalImageSensitiveFileDetail](https://cloud.tencent.com/document/api/664/90825#LocalImageSensitiveFileDetail)
+* [LocalImageTimedScanTaskInfo](https://cloud.tencent.com/document/api/664/90825#LocalImageTimedScanTaskInfo)
+* [LocalImageVirus](https://cloud.tencent.com/document/api/664/90825#LocalImageVirus)
+* [LocalImageVul](https://cloud.tencent.com/document/api/664/90825#LocalImageVul)
+* [LocalImageVulSummary](https://cloud.tencent.com/document/api/664/90825#LocalImageVulSummary)
+* [LocalTimedScanTaskPreviewInfo](https://cloud.tencent.com/document/api/664/90825#LocalTimedScanTaskPreviewInfo)
+* [ModifyShareQuotaModule](https://cloud.tencent.com/document/api/664/90825#ModifyShareQuotaModule)
+* [ModifyShareQuotaModuleResult](https://cloud.tencent.com/document/api/664/90825#ModifyShareQuotaModuleResult)
+* [PostPayResourceInfo](https://cloud.tencent.com/document/api/664/90825#PostPayResourceInfo)
+* [ShareQuotaAppInfo](https://cloud.tencent.com/document/api/664/90825#ShareQuotaAppInfo)
+* [ShareQuotaModuleInfo](https://cloud.tencent.com/document/api/664/90825#ShareQuotaModuleInfo)
+* [SkippedAppInfo](https://cloud.tencent.com/document/api/664/90825#SkippedAppInfo)
+* [UserImageScanInfo](https://cloud.tencent.com/document/api/664/90825#UserImageScanInfo)
+* [UserNetScanInfo](https://cloud.tencent.com/document/api/664/90825#UserNetScanInfo)
+
+### 第 133 次发布
+
+发布时间：2026-12-28 01:29:34
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeLogAnalysisCLSDelivery](https://cloud.tencent.com/document/api/664/142730)
+
+	* 新增出参：SourceAppIds, CLSConfig, DeliveryCategories, TotalCount
+
+
+新增数据结构：
+
+* [CLSConfigDetailV2](https://cloud.tencent.com/document/api/664/90825#CLSConfigDetailV2)
 
 ### 第 132 次发布
 
@@ -2746,6 +3006,30 @@
 
 ## 云服务器(cvm) 版本：2017-03-12
 
+### 第 177 次发布
+
+发布时间：2026-12-29 01:36:46
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [TerminateResourcePoolPacks](https://cloud.tencent.com/document/api/213/129949)
+
+	* 新增入参：PhysicalMachineIds
+
+	* <font color="#dd0000">**修改入参**：</font>DedicatedResourcePackIds
+
+
+修改数据结构：
+
+* [ResourcePoolPack](https://cloud.tencent.com/document/api/213/15753#ResourcePoolPack)
+
+	* 新增成员：PhysicalMachineId
+
+
 ### 第 176 次发布
 
 发布时间：2026-12-08 02:06:34
@@ -2767,6 +3051,30 @@
 
 
 ## 主机安全(cwp) 版本：2018-02-28
+
+### 第 175 次发布
+
+发布时间：2026-12-29 01:37:42
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeRaspAutoOpenConfig](https://cloud.tencent.com/document/api/296/143011)
+* [ModifyRaspAutoOpenConfig](https://cloud.tencent.com/document/api/296/143010)
+
+新增数据结构：
+
+* [RaspAutoOpenProtectionConfig](https://cloud.tencent.com/document/api/296/19867#RaspAutoOpenProtectionConfig)
+
+修改数据结构：
+
+* [BashEventsInfoNew](https://cloud.tencent.com/document/api/296/19867#BashEventsInfoNew)
+
+	* 新增成员：LargeCmd, LargeCmdDecoded
+
 
 ### 第 174 次发布
 
@@ -2922,6 +3230,75 @@
 
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
+
+### 第 36 次发布
+
+发布时间：2026-12-29 01:43:36
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateScheduledTask](https://cloud.tencent.com/document/api/1835/141510)
+
+	* 新增入参：TimeZone
+
+* [DeleteView](https://cloud.tencent.com/document/api/1835/140009)
+
+	* 新增入参：ConnectionId, CatalogSource
+
+* [GetView](https://cloud.tencent.com/document/api/1835/140006)
+
+	* 新增入参：ConnectionId, CatalogSource
+
+* [UpdateScheduledTask](https://cloud.tencent.com/document/api/1835/141503)
+
+	* 新增入参：TimeZone, Tags
+
+* [UpdateView](https://cloud.tencent.com/document/api/1835/139991)
+
+	* 新增入参：ConnectionId, CatalogSource
+
+
+修改数据结构：
+
+* [ScheduledTaskDetail](https://cloud.tencent.com/document/api/1835/138006#ScheduledTaskDetail)
+
+	* 新增成员：TimeZone
+
+* [WorkspaceUserInfo](https://cloud.tencent.com/document/api/1835/138006#WorkspaceUserInfo)
+
+	* 新增成员：PhoneNum, Email
+
+
+### 第 35 次发布
+
+发布时间：2026-12-28 01:43:47
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [UpdateAnalysisSpace](https://cloud.tencent.com/document/api/1835/141504)
+
+	* 新增入参：ModelPolicyPatch
+
+
+新增数据结构：
+
+* [AnalysisAgentModelChange](https://cloud.tencent.com/document/api/1835/138006#AnalysisAgentModelChange)
+* [AnalysisAgentModelPolicyPatch](https://cloud.tencent.com/document/api/1835/138006#AnalysisAgentModelPolicyPatch)
+
+修改数据结构：
+
+* [UpdateAnalysisSpaceRsp](https://cloud.tencent.com/document/api/1835/138006#UpdateAnalysisSpaceRsp)
+
+	* 新增成员：PolicyRevision
+
 
 ### 第 34 次发布
 
@@ -3461,6 +3838,42 @@
 
 ## 云数据库独享集群(dbdc) 版本：2020-10-29
 
+### 第 20 次发布
+
+发布时间：2026-12-28 01:46:19
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [AddDBCustomClusterContainerSubnets](https://cloud.tencent.com/document/api/1322/142891)
+* [DescribeDBCustomAddons](https://cloud.tencent.com/document/api/1322/142896)
+* [DescribeDBCustomClusterAddonConfig](https://cloud.tencent.com/document/api/1322/142895)
+* [DescribeDBCustomClusterAddons](https://cloud.tencent.com/document/api/1322/142894)
+* [ModifyDBCustomClusterAddon](https://cloud.tencent.com/document/api/1322/142893)
+
+修改接口：
+
+* [CreateDBCustomCluster](https://cloud.tencent.com/document/api/1322/132930)
+
+	* 新增入参：Addons
+
+
+新增数据结构：
+
+* [DBCustomAddon](https://cloud.tencent.com/document/api/1322/74754#DBCustomAddon)
+* [DBCustomAddonSpec](https://cloud.tencent.com/document/api/1322/74754#DBCustomAddonSpec)
+* [DBCustomClusterAddon](https://cloud.tencent.com/document/api/1322/74754#DBCustomClusterAddon)
+
+修改数据结构：
+
+* [DBCustomNode](https://cloud.tencent.com/document/api/1322/74754#DBCustomNode)
+
+	* 新增成员：ImageType
+
+
 ### 第 19 次发布
 
 发布时间：2026-12-14 01:45:19
@@ -3657,6 +4070,40 @@
 
 
 ## 数据传输服务(dts) 版本：2021-12-06
+
+### 第 66 次发布
+
+发布时间：2026-12-29 01:53:11
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ConfigureSubscribeJob](https://cloud.tencent.com/document/api/571/102952)
+
+	* 新增入参：ConsumerSecurityGroupIds
+
+* [DescribeSubscribeDetail](https://cloud.tencent.com/document/api/571/102944)
+
+	* 新增出参：ConsumerSecurityGroupIds
+
+
+修改数据结构：
+
+* [DetailCheckItem](https://cloud.tencent.com/document/api/571/82108#DetailCheckItem)
+
+	* 新增成员：CheckItemId, CheckItemType, Skippable
+
+* [IncCompareAbstractInfo](https://cloud.tencent.com/document/api/571/82108#IncCompareAbstractInfo)
+
+	* 新增成员：StartPositionTime, CurrentPositionTime, UnavailableRecord
+
+* [ProcessStepTip](https://cloud.tencent.com/document/api/571/82108#ProcessStepTip)
+
+	* 新增成员：CheckItemId, CheckItemName, CheckItemType, Status, Skippable
+
 
 ### 第 65 次发布
 
@@ -3855,6 +4302,52 @@
 
 
 ## 弹性 MapReduce(emr) 版本：2019-01-03
+
+### 第 169 次发布
+
+发布时间：2026-12-29 01:55:37
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [InstallSoftware](https://cloud.tencent.com/document/api/589/130892)
+
+	* 新增入参：LogCollectionServices, MetricsCollectionServices, PrometheusInstanceId, LogStoreID
+
+	* <font color="#dd0000">**修改入参**：</font>SoftInfo
+
+
+新增数据结构：
+
+* [ExistingPVCVolume](https://cloud.tencent.com/document/api/589/33981#ExistingPVCVolume)
+
+修改数据结构：
+
+* [DynamicInstanceForm](https://cloud.tencent.com/document/api/589/33981#DynamicInstanceForm)
+
+	* 新增成员：ExistingPVCVolumes
+
+* [DynamicInstanceGroup](https://cloud.tencent.com/document/api/589/33981#DynamicInstanceGroup)
+
+	* 新增成员：PodGpuCore, PodGpuMemory
+
+* [DynamicInstanceGroupSpec](https://cloud.tencent.com/document/api/589/33981#DynamicInstanceGroupSpec)
+
+	* 新增成员：GpuCore, GpuMemory, GpuShareScheme
+
+* [ImageInfoV2](https://cloud.tencent.com/document/api/589/33981#ImageInfoV2)
+
+* [ModifyDynamicInstanceForm](https://cloud.tencent.com/document/api/589/33981#ModifyDynamicInstanceForm)
+
+	* 新增成员：ExistingPVCVolumes
+
+* [PersistentVolume](https://cloud.tencent.com/document/api/589/33981#PersistentVolume)
+
+	* 新增成员：ExistingPVCVolumes
+
 
 ### 第 168 次发布
 
@@ -4893,6 +5386,33 @@
 
 ## 云直播CSS(live) 版本：2018-08-01
 
+### 第 204 次发布
+
+发布时间：2026-12-29 02:13:43
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateAvatarEditingLive](https://cloud.tencent.com/document/api/267/140725)
+
+	* 新增入参：Images
+
+	* <font color="#dd0000">**删除入参**：</font>ImageUrls
+
+	* <font color="#dd0000">**修改入参**：</font>Enhance
+
+* [SwitchAvatarEditingScene](https://cloud.tencent.com/document/api/267/140722)
+
+	* 新增入参：Images
+
+	* <font color="#dd0000">**删除入参**：</font>ImageUrls
+
+	* <font color="#dd0000">**修改入参**：</font>Enhance
+
+
 ### 第 203 次发布
 
 发布时间：2026-12-22 02:12:18
@@ -5062,6 +5582,33 @@
 
 
 ## Web 与 Agent 开发部署平台 Makers(makers) 版本：2026-11-13
+
+### 第 10 次发布
+
+发布时间：2026-12-29 02:16:04
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [ModifyDomainHttpConfig](https://cloud.tencent.com/document/api/1847/143012)
+
+修改数据结构：
+
+* [ForceRedirectConfig](https://cloud.tencent.com/document/api/1847/141002#ForceRedirectConfig)
+
+	* <font color="#dd0000">**修改成员**：</font>Switch, RedirectStatusCode
+
+* [HstsConfig](https://cloud.tencent.com/document/api/1847/141002#HstsConfig)
+
+	* <font color="#dd0000">**修改成员**：</font>Switch, MaxAge, IncludeSubDomains, Preload
+
+* [SwitchConfig](https://cloud.tencent.com/document/api/1847/141002#SwitchConfig)
+
+	* <font color="#dd0000">**修改成员**：</font>Switch
+
 
 ### 第 9 次发布
 
@@ -5411,6 +5958,55 @@
 
 ## 媒体处理(mps) 版本：2019-06-12
 
+### 第 268 次发布
+
+发布时间：2026-12-29 02:20:46
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [AiAnalysisTaskReelOutput](https://cloud.tencent.com/document/api/862/37615#AiAnalysisTaskReelOutput)
+
+	* 新增成员：VideoFileId, VideoFileIds, ScriptFileId
+
+* [MediaTranscodeItem](https://cloud.tencent.com/document/api/862/37615#MediaTranscodeItem)
+
+	* 新增成员：FileId
+
+* [SubtitleResult](https://cloud.tencent.com/document/api/862/37615#SubtitleResult)
+
+	* 新增成员：SubtitleEmbedFileId
+
+* [SubtitleTransResultItem](https://cloud.tencent.com/document/api/862/37615#SubtitleTransResultItem)
+
+	* 新增成员：SubtitleEmbedFileId
+
+* [VODOutputStorage](https://cloud.tencent.com/document/api/862/37615#VODOutputStorage)
+
+	* 新增成员：AccessRegion
+
+
+### 第 267 次发布
+
+发布时间：2026-12-28 02:20:36
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [QueryHunyuan3DTask](https://cloud.tencent.com/document/api/862/142899)
+* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/862/142898)
+
+新增数据结构：
+
+* [File3D](https://cloud.tencent.com/document/api/862/37615#File3D)
+* [ViewImage](https://cloud.tencent.com/document/api/862/37615#ViewImage)
+
 ### 第 266 次发布
 
 发布时间：2026-12-22 02:19:04
@@ -5470,7 +6066,7 @@
 
 修改接口：
 
-* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/#/#)
+* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/862/142898)
 
 	* 新增入参：FaceStrictMode, SeamLess, TexRes, TexFmt, BakeLighting, AoStrength, AddRma, Footnote
 
@@ -5508,7 +6104,7 @@
 
 	* 新增入参：TaskNotifyConfig
 
-* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/#/#)
+* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/862/142898)
 
 	* 新增入参：ModelVersion
 
@@ -5974,6 +6570,43 @@
 
 ## 云数据库 PostgreSQL(postgres) 版本：2017-03-12
 
+### 第 82 次发布
+
+发布时间：2026-12-29 02:27:12
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateInstances](https://cloud.tencent.com/document/api/409/56107)
+
+	* 新增入参：TemplateId, DryRun
+
+
+### 第 81 次发布
+
+发布时间：2026-12-28 02:27:04
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateParameterTemplate](https://cloud.tencent.com/document/api/409/84071)
+
+	* 新增入参：SourceTemplateId, SourceInstanceId, ParamList
+
+
+修改数据结构：
+
+* [ParamInfo](https://cloud.tencent.com/document/api/409/16778#ParamInfo)
+
+	* 新增成员：SupportFunc, IsFunc, FuncPattern, Func, FuncPatternArgs
+
+
 ### 第 80 次发布
 
 发布时间：2026-12-23 02:30:13
@@ -6007,6 +6640,25 @@
 
 
 ## 风险识别 RCE(rce) 版本：2026-01-30
+
+### 第 12 次发布
+
+发布时间：2026-12-29 02:28:59
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [AssessDeviceRiskPremiumRsp](https://cloud.tencent.com/document/api/1343/134560#AssessDeviceRiskPremiumRsp)
+
+	* 新增成员：ExtraInfo
+
+* [AssessDeviceRiskRsp](https://cloud.tencent.com/document/api/1343/134560#AssessDeviceRiskRsp)
+
+	* 新增成员：ExtraInfo
+
 
 ### 第 11 次发布
 
@@ -6298,6 +6950,53 @@
 
 
 ## 云数据库 SQL Server(sqlserver) 版本：2018-03-28
+
+### 第 83 次发布
+
+发布时间：2026-12-29 02:33:06
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeLoginEventHistory](https://cloud.tencent.com/document/api/238/143016)
+* [DescribeLoginEventStatistics](https://cloud.tencent.com/document/api/238/143015)
+* [ModifyDBInstancePasswordPolicy](https://cloud.tencent.com/document/api/238/143014)
+* [ModifyLoginStatus](https://cloud.tencent.com/document/api/238/143013)
+
+新增数据结构：
+
+* [LoginEventOverall](https://cloud.tencent.com/document/api/238/19976#LoginEventOverall)
+* [LoginEventPerLogin](https://cloud.tencent.com/document/api/238/19976#LoginEventPerLogin)
+* [LoginEventRecord](https://cloud.tencent.com/document/api/238/19976#LoginEventRecord)
+
+### 第 82 次发布
+
+发布时间：2026-12-28 02:32:57
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeDBInstancesAttribute](https://cloud.tencent.com/document/api/238/90299)
+
+	* 新增出参：PasswordPolicyStatus
+
+
+修改数据结构：
+
+* [DBInstance](https://cloud.tencent.com/document/api/238/19976#DBInstance)
+
+	* 新增成员：PasswordPolicyStatus
+
+* [SSLConfig](https://cloud.tencent.com/document/api/238/19976#SSLConfig)
+
+	* 新增成员：CertificateSource, CertificateName, SubjectAltName, CertBeginTime
+
 
 ### 第 81 次发布
 
@@ -7032,6 +7731,33 @@
 
 
 ## 边缘安全加速平台(teo) 版本：2022-09-01
+
+### 第 181 次发布
+
+发布时间：2026-12-29 02:44:46
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeInferenceServiceInstances](https://cloud.tencent.com/document/api/1552/143017)
+
+修改接口：
+
+* [CreateConfigGroupVersion](https://cloud.tencent.com/document/api/1552/101867)
+
+	* <font color="#dd0000">**修改入参**：</font>Content
+
+* [ImportZoneConfig](https://cloud.tencent.com/document/api/1552/113229)
+
+	* <font color="#dd0000">**修改入参**：</font>Content
+
+
+新增数据结构：
+
+* [InferenceServiceInstance](https://cloud.tencent.com/document/api/1552/80721#InferenceServiceInstance)
 
 ### 第 180 次发布
 
@@ -7836,6 +8562,18 @@
 
 ## 容器服务(tke) 版本：2018-05-25
 
+### 第 245 次发布
+
+发布时间：2026-12-29 02:49:45
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [SyncClusterSecurityGroupVpcCIDRs](https://cloud.tencent.com/document/api/457/143018)
+
 ### 第 244 次发布
 
 发布时间：2026-12-23 02:53:56
@@ -8196,6 +8934,29 @@
 
 
 ## 实时音视频(trtc) 版本：2019-07-22
+
+### 第 166 次发布
+
+发布时间：2026-12-29 02:54:03
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [AsyncTextToSpeech](https://cloud.tencent.com/document/api/647/130582)
+
+	* 新增入参：TextNormMode
+
+* [TextToSpeech](https://cloud.tencent.com/document/api/647/122475)
+
+	* 新增入参：TextNormMode
+
+* [TextToSpeechSSE](https://cloud.tencent.com/document/api/647/122474)
+
+	* 新增入参：TextNormMode
+
 
 ### 第 165 次发布
 
@@ -8572,6 +9333,36 @@
 
 ## 云点播(vod) 版本：2018-07-17
 
+### 第 306 次发布
+
+发布时间：2026-12-29 02:58:57
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateAigcAudioTask](https://cloud.tencent.com/document/api/266/131376)
+
+	* 新增入参：ImageInfos
+
+
+新增数据结构：
+
+* [AigcAudioReferenceImageInfo](https://cloud.tencent.com/document/api/266/31773#AigcAudioReferenceImageInfo)
+
+修改数据结构：
+
+* [AigcAudioReferenceAudioInfo](https://cloud.tencent.com/document/api/266/31773#AigcAudioReferenceAudioInfo)
+
+	* 新增成员：ReferenceType
+
+* [AigcAudioTaskInput](https://cloud.tencent.com/document/api/266/31773#AigcAudioTaskInput)
+
+	* 新增成员：ImageInfos
+
+
 ### 第 305 次发布
 
 发布时间：2026-12-22 02:56:33
@@ -8745,6 +9536,25 @@
 
 
 ## 私有网络(vpc) 版本：2017-03-12
+
+### 第 323 次发布
+
+发布时间：2026-12-29 03:01:42
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ModifyNetworkInterfaceAttribute](https://cloud.tencent.com/document/api/215/15815)
+
+	* 新增入参：ConnectionTrackingSpecification
+
+
+新增数据结构：
+
+* [ConnectionTrackingSpecification](https://cloud.tencent.com/document/api/215/15824#ConnectionTrackingSpecification)
 
 ### 第 322 次发布
 
@@ -9071,6 +9881,21 @@
 
 
 ## 数据开发治理平台 WeData(wedata) 版本：2021-08-20
+
+### 第 215 次发布
+
+发布时间：2026-12-28 03:07:37
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeDataSourceList](https://cloud.tencent.com/document/api/1267/80897)
+
+	* 新增入参：ProjectId
+
 
 ### 第 214 次发布
 

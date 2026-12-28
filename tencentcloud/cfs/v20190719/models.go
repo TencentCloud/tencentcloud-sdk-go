@@ -5491,21 +5491,27 @@ func (r *RunDataRetrievalTaskResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ScaleUpFileSystemRequestParams struct {
-	// 文件系统ID，通过查询文件系统列表获取；[DescribeCfsFileSystems](https://cloud.tencent.com/document/product/582/38170)
+	// <p>文件系统ID，通过查询文件系统列表获取；<a href="https://cloud.tencent.com/document/product/582/38170">DescribeCfsFileSystems</a></p>
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// 扩容的目标容量（单位GiB）
+	// <p>扩容的目标容量（单位GiB）</p>
 	TargetCapacity *uint64 `json:"TargetCapacity,omitnil,omitempty" name:"TargetCapacity"`
+
+	// <p>缓存空间扩容的目标容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。步长 40960 GiB（40TiB）。不传表示仅扩容容量空间、缓存空间保持不变</p><p>单位：GiB</p>
+	TargetCacheSize *uint64 `json:"TargetCacheSize,omitnil,omitempty" name:"TargetCacheSize"`
 }
 
 type ScaleUpFileSystemRequest struct {
 	*tchttp.BaseRequest
 	
-	// 文件系统ID，通过查询文件系统列表获取；[DescribeCfsFileSystems](https://cloud.tencent.com/document/product/582/38170)
+	// <p>文件系统ID，通过查询文件系统列表获取；<a href="https://cloud.tencent.com/document/product/582/38170">DescribeCfsFileSystems</a></p>
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// 扩容的目标容量（单位GiB）
+	// <p>扩容的目标容量（单位GiB）</p>
 	TargetCapacity *uint64 `json:"TargetCapacity,omitnil,omitempty" name:"TargetCapacity"`
+
+	// <p>缓存空间扩容的目标容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。步长 40960 GiB（40TiB）。不传表示仅扩容容量空间、缓存空间保持不变</p><p>单位：GiB</p>
+	TargetCacheSize *uint64 `json:"TargetCacheSize,omitnil,omitempty" name:"TargetCacheSize"`
 }
 
 func (r *ScaleUpFileSystemRequest) ToJsonString() string {
@@ -5522,6 +5528,7 @@ func (r *ScaleUpFileSystemRequest) FromJsonString(s string) error {
 	}
 	delete(f, "FileSystemId")
 	delete(f, "TargetCapacity")
+	delete(f, "TargetCacheSize")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ScaleUpFileSystemRequest has unknown keys!", "")
 	}
@@ -5530,11 +5537,14 @@ func (r *ScaleUpFileSystemRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ScaleUpFileSystemResponseParams struct {
-	// 文件系统Id
+	// <p>文件系统Id</p>
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// 扩容的目标容量（单位GiB）
+	// <p>扩容的目标容量（单位GiB）</p>
 	TargetCapacity *uint64 `json:"TargetCapacity,omitnil,omitempty" name:"TargetCapacity"`
+
+	// <p>缓存空间扩容的目标容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。步长 40960 GiB（40TiB）。不传表示仅扩容容量空间、缓存空间保持不变</p><p>单位：GIB</p>
+	TargetCacheSize *uint64 `json:"TargetCacheSize,omitnil,omitempty" name:"TargetCacheSize"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`

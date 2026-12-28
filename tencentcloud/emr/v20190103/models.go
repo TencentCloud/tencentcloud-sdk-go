@@ -8078,6 +8078,9 @@ type DynamicInstanceForm struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	COSVolumes []*COSVolume `json:"COSVolumes,omitnil,omitempty" name:"COSVolumes"`
 
+	// <p>已存在的存储卷</p>
+	ExistingPVCVolumes []*ExistingPVCVolume `json:"ExistingPVCVolumes,omitnil,omitempty" name:"ExistingPVCVolumes"`
+
 	// <p>挂载卷列表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	VolumeMounts []*VolumeMount `json:"VolumeMounts,omitnil,omitempty" name:"VolumeMounts"`
@@ -8210,6 +8213,12 @@ type DynamicInstanceGroup struct {
 
 	// <p>Ray启动前指令</p>
 	RayStartParams *string `json:"RayStartParams,omitnil,omitempty" name:"RayStartParams"`
+
+	// <p>gpu算力</p>
+	PodGpuCore *uint64 `json:"PodGpuCore,omitnil,omitempty" name:"PodGpuCore"`
+
+	// <p>显存</p>
+	PodGpuMemory *uint64 `json:"PodGpuMemory,omitnil,omitempty" name:"PodGpuMemory"`
 }
 
 type DynamicInstanceGroupSpec struct {
@@ -8266,6 +8275,15 @@ type DynamicInstanceGroupSpec struct {
 
 	// <p>RayStart启动参数</p>
 	RayStartParams *string `json:"RayStartParams,omitnil,omitempty" name:"RayStartParams"`
+
+	// <p>gpu算力</p>
+	GpuCore *int64 `json:"GpuCore,omitnil,omitempty" name:"GpuCore"`
+
+	// <p>显存</p>
+	GpuMemory *int64 `json:"GpuMemory,omitnil,omitempty" name:"GpuMemory"`
+
+	// <p>类型</p>
+	GpuShareScheme *string `json:"GpuShareScheme,omitnil,omitempty" name:"GpuShareScheme"`
 }
 
 type DynamicPodSpec struct {
@@ -8596,6 +8614,14 @@ type Execution struct {
 
 	// 任务参数，提供除提交指令以外的参数。
 	Args []*string `json:"Args,omitnil,omitempty" name:"Args"`
+}
+
+type ExistingPVCVolume struct {
+	// <p>k8s存储名</p>
+	VolumeName *string `json:"VolumeName,omitnil,omitempty" name:"VolumeName"`
+
+	// <p>pvc名</p>
+	PVCName *string `json:"PVCName,omitnil,omitempty" name:"PVCName"`
 }
 
 type ExportConfContext struct {
@@ -8979,6 +9005,8 @@ type ImageInfoV2 struct {
 	Tag *string `json:"Tag,omitnil,omitempty" name:"Tag"`
 
 	// <p>用户名</p>
+	//
+	// Deprecated: Username is deprecated.
 	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
 
 	// <p>密码</p>
@@ -9986,6 +10014,18 @@ type InstallSoftwareRequestParams struct {
 
 	// <p>自定义metadb信息</p>
 	MetaDBGroupInfo []*CustomMetaDBInfo `json:"MetaDBGroupInfo,omitnil,omitempty" name:"MetaDBGroupInfo"`
+
+	// <p>应开启日志采集的组件全集</p>
+	LogCollectionServices []*string `json:"LogCollectionServices,omitnil,omitempty" name:"LogCollectionServices"`
+
+	// <p>应开启指标采集的组件全集</p>
+	MetricsCollectionServices []*string `json:"MetricsCollectionServices,omitnil,omitempty" name:"MetricsCollectionServices"`
+
+	// <p>prometheus实例ID</p>
+	PrometheusInstanceId *string `json:"PrometheusInstanceId,omitnil,omitempty" name:"PrometheusInstanceId"`
+
+	// <p>日志存储store ID</p>
+	LogStoreID *string `json:"LogStoreID,omitnil,omitempty" name:"LogStoreID"`
 }
 
 type InstallSoftwareRequest struct {
@@ -10035,6 +10075,18 @@ type InstallSoftwareRequest struct {
 
 	// <p>自定义metadb信息</p>
 	MetaDBGroupInfo []*CustomMetaDBInfo `json:"MetaDBGroupInfo,omitnil,omitempty" name:"MetaDBGroupInfo"`
+
+	// <p>应开启日志采集的组件全集</p>
+	LogCollectionServices []*string `json:"LogCollectionServices,omitnil,omitempty" name:"LogCollectionServices"`
+
+	// <p>应开启指标采集的组件全集</p>
+	MetricsCollectionServices []*string `json:"MetricsCollectionServices,omitnil,omitempty" name:"MetricsCollectionServices"`
+
+	// <p>prometheus实例ID</p>
+	PrometheusInstanceId *string `json:"PrometheusInstanceId,omitnil,omitempty" name:"PrometheusInstanceId"`
+
+	// <p>日志存储store ID</p>
+	LogStoreID *string `json:"LogStoreID,omitnil,omitempty" name:"LogStoreID"`
 }
 
 func (r *InstallSoftwareRequest) ToJsonString() string {
@@ -10064,6 +10116,10 @@ func (r *InstallSoftwareRequest) FromJsonString(s string) error {
 	delete(f, "ContainerExtraConf")
 	delete(f, "CheckServiceDeployInfo")
 	delete(f, "MetaDBGroupInfo")
+	delete(f, "LogCollectionServices")
+	delete(f, "MetricsCollectionServices")
+	delete(f, "PrometheusInstanceId")
+	delete(f, "LogStoreID")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "InstallSoftwareRequest has unknown keys!", "")
 	}
@@ -10707,6 +10763,9 @@ type ModifyDynamicInstanceForm struct {
 
 	// <p>cos存储卷列表</p>
 	COSVolumes []*COSVolume `json:"COSVolumes,omitnil,omitempty" name:"COSVolumes"`
+
+	// <p>已存在的存储卷</p>
+	ExistingPVCVolumes []*ExistingPVCVolume `json:"ExistingPVCVolumes,omitnil,omitempty" name:"ExistingPVCVolumes"`
 
 	// <p>挂载卷列表</p>
 	VolumeMounts []*VolumeMount `json:"VolumeMounts,omitnil,omitempty" name:"VolumeMounts"`
@@ -13026,6 +13085,9 @@ type PersistentVolume struct {
 
 	// <p>cos 存储卷</p>
 	COSVolumes []*COSVolume `json:"COSVolumes,omitnil,omitempty" name:"COSVolumes"`
+
+	// <p>已存在的存储卷</p>
+	ExistingPVCVolumes []*ExistingPVCVolume `json:"ExistingPVCVolumes,omitnil,omitempty" name:"ExistingPVCVolumes"`
 
 	// <p>存储卷名称（yaml 提交的没有存储卷的类型）</p>
 	StorageVolumeName []*string `json:"StorageVolumeName,omitnil,omitempty" name:"StorageVolumeName"`

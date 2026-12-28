@@ -626,6 +626,9 @@ const (
 	// 不支持的操作。
 	INVALIDPARAMETERVALUE_NOTSUPPORTED = "InvalidParameterValue.NotSupported"
 
+	// 指定的物理机标识格式非法，格式为`pm-xxxxxxxx`
+	INVALIDPARAMETERVALUE_PHYSICALMACHINEIDMALFORMED = "InvalidParameterValue.PhysicalMachineIdMalformed"
+
 	// 该机型不支持预热
 	INVALIDPARAMETERVALUE_PREHEATNOTSUPPORTEDINSTANCETYPE = "InvalidParameterValue.PreheatNotSupportedInstanceType"
 
@@ -640,6 +643,9 @@ const (
 
 	// 请求需要区域镜像。
 	INVALIDPARAMETERVALUE_REQUIREDLOCATIONIMAGE = "InvalidParameterValue.RequiredLocationImage"
+
+	// 指定用户购买实例资源池的数量必须为偶数
+	INVALIDPARAMETERVALUE_RESOURCEPOOLPACKCOUNTNOTEVEN = "InvalidParameterValue.ResourcePoolPackCountNotEven"
 
 	// 指定的资源池ID格式错误。请确保在请求中提供完整的资源池ID，格式为`rpp-xxxxxxxx`
 	INVALIDPARAMETERVALUE_RESOURCEPOOLPACKIDMALFORMED = "InvalidParameterValue.ResourcePoolPackIdMalformed"
@@ -907,6 +913,9 @@ const (
 
 	// 无可用的缺省类型的CBS资源。
 	RESOURCENOTFOUND_NODEFAULTCBSWITHREASON = "ResourceNotFound.NoDefaultCbsWithReason"
+
+	// 指定的物理机标识下未找到当前账号的实例资源池
+	RESOURCENOTFOUND_PHYSICALMACHINEIDNOTFOUND = "ResourceNotFound.PhysicalMachineIdNotFound"
 
 	// 指定的资源池ID不存在
 	RESOURCENOTFOUND_RESOURCEPOOLPACKIDNOTFOUND = "ResourceNotFound.ResourcePoolPackIdNotFound"

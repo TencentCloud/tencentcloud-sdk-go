@@ -17263,6 +17263,64 @@ func (c *Client) SwitchClusterEndpointWithContext(ctx context.Context, request *
     return
 }
 
+func NewSyncClusterSecurityGroupVpcCIDRsRequest() (request *SyncClusterSecurityGroupVpcCIDRsRequest) {
+    request = &SyncClusterSecurityGroupVpcCIDRsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tke", APIVersion, "SyncClusterSecurityGroupVpcCIDRs")
+    
+    
+    return
+}
+
+func NewSyncClusterSecurityGroupVpcCIDRsResponse() (response *SyncClusterSecurityGroupVpcCIDRsResponse) {
+    response = &SyncClusterSecurityGroupVpcCIDRsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// SyncClusterSecurityGroupVpcCIDRs
+// 修改独占CLB绑定的自定义安全组
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) SyncClusterSecurityGroupVpcCIDRs(request *SyncClusterSecurityGroupVpcCIDRsRequest) (response *SyncClusterSecurityGroupVpcCIDRsResponse, err error) {
+    return c.SyncClusterSecurityGroupVpcCIDRsWithContext(context.Background(), request)
+}
+
+// SyncClusterSecurityGroupVpcCIDRs
+// 修改独占CLB绑定的自定义安全组
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) SyncClusterSecurityGroupVpcCIDRsWithContext(ctx context.Context, request *SyncClusterSecurityGroupVpcCIDRsRequest) (response *SyncClusterSecurityGroupVpcCIDRsResponse, err error) {
+    if request == nil {
+        request = NewSyncClusterSecurityGroupVpcCIDRsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tke", APIVersion, "SyncClusterSecurityGroupVpcCIDRs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("SyncClusterSecurityGroupVpcCIDRs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewSyncClusterSecurityGroupVpcCIDRsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewSyncPrometheusTempRequest() (request *SyncPrometheusTempRequest) {
     request = &SyncPrometheusTempRequest{
         BaseRequest: &tchttp.BaseRequest{},

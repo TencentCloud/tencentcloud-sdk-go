@@ -3047,6 +3047,9 @@ type DBInstance struct {
 	// <p>额外IO吞吐量</p><p>单位：MB/s</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ThroughputPerformance *int64 `json:"ThroughputPerformance,omitnil,omitempty" name:"ThroughputPerformance"`
+
+	// <p>是否开启强密码策略</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>
+	PasswordPolicyStatus *int64 `json:"PasswordPolicyStatus,omitnil,omitempty" name:"PasswordPolicyStatus"`
 }
 
 type DBPrivilege struct {
@@ -5554,14 +5557,14 @@ func (r *DescribeDBInstanceInterResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDBInstancesAttributeRequestParams struct {
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type DescribeDBInstancesAttributeRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
@@ -5586,60 +5589,63 @@ func (r *DescribeDBInstancesAttributeRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDBInstancesAttributeResponseParams struct {
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 定期备份状态 enable-开启，disable-关闭
+	// <p>定期备份状态 enable-开启，disable-关闭</p>
 	RegularBackupEnable *string `json:"RegularBackupEnable,omitnil,omitempty" name:"RegularBackupEnable"`
 
-	// 定期备份保留天数 [90 - 3650]天
+	// <p>定期备份保留天数 [90 - 3650]天</p>
 	RegularBackupSaveDays *uint64 `json:"RegularBackupSaveDays,omitnil,omitempty" name:"RegularBackupSaveDays"`
 
-	// 定期备份策略 years-每年，quarters-每季度，months-每月
+	// <p>定期备份策略 years-每年，quarters-每季度，months-每月</p>
 	RegularBackupStrategy *string `json:"RegularBackupStrategy,omitnil,omitempty" name:"RegularBackupStrategy"`
 
-	// 定期备份保留个数
+	// <p>定期备份保留个数</p>
 	RegularBackupCounts *uint64 `json:"RegularBackupCounts,omitnil,omitempty" name:"RegularBackupCounts"`
 
-	// 定期备份开始日期，格式-YYYY-MM-DD 默认当前日期
+	// <p>定期备份开始日期，格式-YYYY-MM-DD 默认当前日期</p>
 	RegularBackupStartTime *string `json:"RegularBackupStartTime,omitnil,omitempty" name:"RegularBackupStartTime"`
 
-	// 阻塞进程阈值，单位毫秒
+	// <p>阻塞进程阈值，单位毫秒</p>
 	BlockedThreshold *int64 `json:"BlockedThreshold,omitnil,omitempty" name:"BlockedThreshold"`
 
-	// 慢SQL、阻塞、死锁扩展事件文件保留时长
+	// <p>慢SQL、阻塞、死锁扩展事件文件保留时长</p>
 	EventSaveDays *int64 `json:"EventSaveDays,omitnil,omitempty" name:"EventSaveDays"`
 
-	// TDE透明数据加密配置
+	// <p>TDE透明数据加密配置</p>
 	TDEConfig *TDEConfigAttribute `json:"TDEConfig,omitnil,omitempty" name:"TDEConfig"`
 
-	// SSL加密
+	// <p>SSL加密</p>
 	SSLConfig *SSLConfig `json:"SSLConfig,omitnil,omitempty" name:"SSLConfig"`
 
-	// 双节点备机只读信息
+	// <p>双节点备机只读信息</p>
 	DrReadableInfo *DrReadableInfo `json:"DrReadableInfo,omitnil,omitempty" name:"DrReadableInfo"`
 
-	// 等待回收的IP列表
+	// <p>等待回收的IP列表</p>
 	OldVipList []*OldVip `json:"OldVipList,omitnil,omitempty" name:"OldVipList"`
 
-	// 操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中
+	// <p>操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中</p>
 	XEventStatus *string `json:"XEventStatus,omitnil,omitempty" name:"XEventStatus"`
 
-	// 多节点备机只读信息
+	// <p>多节点备机只读信息</p>
 	MultiDrReadableInfo []*DrReadableInfo `json:"MultiDrReadableInfo,omitnil,omitempty" name:"MultiDrReadableInfo"`
 
-	// 是否开启磁盘加密，1-开启，0-未开启
+	// <p>是否开启磁盘加密，1-开启，0-未开启</p>
 	IsDiskEncryptFlag *int64 `json:"IsDiskEncryptFlag,omitnil,omitempty" name:"IsDiskEncryptFlag"`
 
-	// 是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等
+	// <p>是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等</p>
 	IsSafetyLimited *uint64 `json:"IsSafetyLimited,omitnil,omitempty" name:"IsSafetyLimited"`
 
-	// 是否支持创建SA权限账号，0-不支持，1-支持
+	// <p>是否支持创建SA权限账号，0-不支持，1-支持</p>
 	IsSupportSA *uint64 `json:"IsSupportSA,omitnil,omitempty" name:"IsSupportSA"`
 
-	// 慢SQL阈值，单位毫秒
+	// <p>慢SQL阈值，单位毫秒</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	SlowLogThreshold *int64 `json:"SlowLogThreshold,omitnil,omitempty" name:"SlowLogThreshold"`
+
+	// <p>密码复杂度增强状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>
+	PasswordPolicyStatus *int64 `json:"PasswordPolicyStatus,omitnil,omitempty" name:"PasswordPolicyStatus"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -7534,6 +7540,240 @@ func (r *DescribeLogInstanceListResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeLogInstanceListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLoginEventHistoryRequestParams struct {
+	// 实例ID，形如 mssql-xxxxxxxx
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// 账号名精确匹配；空=全部账号
+	LoginName *string `json:"LoginName,omitnil,omitempty" name:"LoginName"`
+
+	// 事件代码过滤：LGIS-登录成功 / LGIF-登录失败 / LGO-登出；空=全部
+	ActionId *string `json:"ActionId,omitnil,omitempty" name:"ActionId"`
+
+	// 开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// 结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss），与 StartTime 跨度需 < 14 天
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// 页码，取值 [1, 100]，默认 1
+	PageIndex *uint64 `json:"PageIndex,omitnil,omitempty" name:"PageIndex"`
+
+	// 每页大小，取值 [1, 200]，默认 20
+	PageSize *uint64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// 排序列，当前仅支持 EventTimeLocal，默认 EventTimeLocal
+	SortColumn *string `json:"SortColumn,omitnil,omitempty" name:"SortColumn"`
+
+	// 排序方向（asc-升序，desc-降序），默认 desc
+	SortDirection *string `json:"SortDirection,omitnil,omitempty" name:"SortDirection"`
+}
+
+type DescribeLoginEventHistoryRequest struct {
+	*tchttp.BaseRequest
+	
+	// 实例ID，形如 mssql-xxxxxxxx
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// 账号名精确匹配；空=全部账号
+	LoginName *string `json:"LoginName,omitnil,omitempty" name:"LoginName"`
+
+	// 事件代码过滤：LGIS-登录成功 / LGIF-登录失败 / LGO-登出；空=全部
+	ActionId *string `json:"ActionId,omitnil,omitempty" name:"ActionId"`
+
+	// 开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// 结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss），与 StartTime 跨度需 < 14 天
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// 页码，取值 [1, 100]，默认 1
+	PageIndex *uint64 `json:"PageIndex,omitnil,omitempty" name:"PageIndex"`
+
+	// 每页大小，取值 [1, 200]，默认 20
+	PageSize *uint64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// 排序列，当前仅支持 EventTimeLocal，默认 EventTimeLocal
+	SortColumn *string `json:"SortColumn,omitnil,omitempty" name:"SortColumn"`
+
+	// 排序方向（asc-升序，desc-降序），默认 desc
+	SortDirection *string `json:"SortDirection,omitnil,omitempty" name:"SortDirection"`
+}
+
+func (r *DescribeLoginEventHistoryRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLoginEventHistoryRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "InstanceId")
+	delete(f, "LoginName")
+	delete(f, "ActionId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "PageIndex")
+	delete(f, "PageSize")
+	delete(f, "SortColumn")
+	delete(f, "SortDirection")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLoginEventHistoryRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLoginEventHistoryResponseParams struct {
+	// 实例ID
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// 查询窗口内符合条件的总记录数（用于前端分页）
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 当前页明细列表（≤ PageSize 行）
+	EventHistorySet []*LoginEventRecord `json:"EventHistorySet,omitnil,omitempty" name:"EventHistorySet"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLoginEventHistoryResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLoginEventHistoryResponseParams `json:"Response"`
+}
+
+func (r *DescribeLoginEventHistoryResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLoginEventHistoryResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLoginEventStatisticsRequestParams struct {
+	// 实例ID，形如 mssql-xxxxxxxx
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// 账号名精确匹配；空=全部账号
+	LoginName *string `json:"LoginName,omitnil,omitempty" name:"LoginName"`
+
+	// 开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=最近 7 天
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// 结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=当前时间
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// PerLoginEventSet 分页页码，取值 [1, 100]，默认 1
+	PageIndex *uint64 `json:"PageIndex,omitnil,omitempty" name:"PageIndex"`
+
+	// PerLoginEventSet 每页大小，取值 [1, 200]，默认 20
+	PageSize *uint64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// PerLoginEventSet 排序列，当前仅支持 LoginName，默认 LoginName
+	SortColumn *string `json:"SortColumn,omitnil,omitempty" name:"SortColumn"`
+
+	// PerLoginEventSet 排序方向（asc-升序，desc-降序），默认 asc
+	SortDirection *string `json:"SortDirection,omitnil,omitempty" name:"SortDirection"`
+}
+
+type DescribeLoginEventStatisticsRequest struct {
+	*tchttp.BaseRequest
+	
+	// 实例ID，形如 mssql-xxxxxxxx
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// 账号名精确匹配；空=全部账号
+	LoginName *string `json:"LoginName,omitnil,omitempty" name:"LoginName"`
+
+	// 开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=最近 7 天
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// 结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=当前时间
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// PerLoginEventSet 分页页码，取值 [1, 100]，默认 1
+	PageIndex *uint64 `json:"PageIndex,omitnil,omitempty" name:"PageIndex"`
+
+	// PerLoginEventSet 每页大小，取值 [1, 200]，默认 20
+	PageSize *uint64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// PerLoginEventSet 排序列，当前仅支持 LoginName，默认 LoginName
+	SortColumn *string `json:"SortColumn,omitnil,omitempty" name:"SortColumn"`
+
+	// PerLoginEventSet 排序方向（asc-升序，desc-降序），默认 asc
+	SortDirection *string `json:"SortDirection,omitnil,omitempty" name:"SortDirection"`
+}
+
+func (r *DescribeLoginEventStatisticsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLoginEventStatisticsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "InstanceId")
+	delete(f, "LoginName")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "PageIndex")
+	delete(f, "PageSize")
+	delete(f, "SortColumn")
+	delete(f, "SortDirection")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLoginEventStatisticsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLoginEventStatisticsResponseParams struct {
+	// 实例ID
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// PerLoginEventSet 符合条件的总行数（用于前端分页）
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// 整体概览结果集（通常 1 行，不受分页影响）
+	OverallEventSet []*LoginEventOverall `json:"OverallEventSet,omitnil,omitempty" name:"OverallEventSet"`
+
+	// 账号维度聚合结果集（当前页 ≤ PageSize 行）
+	PerLoginEventSet []*LoginEventPerLogin `json:"PerLoginEventSet,omitnil,omitempty" name:"PerLoginEventSet"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLoginEventStatisticsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLoginEventStatisticsResponseParams `json:"Response"`
+}
+
+func (r *DescribeLoginEventStatisticsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLoginEventStatisticsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -10684,6 +10924,102 @@ type LogResult struct {
 	EventName *string `json:"EventName,omitnil,omitempty" name:"EventName"`
 }
 
+type LoginEventOverall struct {
+	// <p>账号名，ALL 表示全部账号聚合</p>
+	LoginName *string `json:"LoginName,omitnil,omitempty" name:"LoginName"`
+
+	// <p>登录失败次数（LGIF）</p>
+	LoginFailedCount *int64 `json:"LoginFailedCount,omitnil,omitempty" name:"LoginFailedCount"`
+
+	// <p>登录成功次数（LGIS）</p>
+	LoginSuccessCount *int64 `json:"LoginSuccessCount,omitnil,omitempty" name:"LoginSuccessCount"`
+
+	// <p>登录总次数（LGIF + LGIS）</p>
+	LoginCount *int64 `json:"LoginCount,omitnil,omitempty" name:"LoginCount"`
+
+	// <p>登出次数（LGO）</p>
+	LogoutCount *int64 `json:"LogoutCount,omitnil,omitempty" name:"LogoutCount"`
+
+	// <p>登录失败率（固定 2 位小数，如 12.34）</p>
+	LoginFailedPercentage *float64 `json:"LoginFailedPercentage,omitnil,omitempty" name:"LoginFailedPercentage"`
+
+	// <p>登录成功率（固定 2 位小数，如 87.66）</p>
+	LoginSuccessPercentage *float64 `json:"LoginSuccessPercentage,omitnil,omitempty" name:"LoginSuccessPercentage"`
+
+	// <p>独立来源 IP 数</p>
+	DistinctIpCount *int64 `json:"DistinctIpCount,omitnil,omitempty" name:"DistinctIpCount"`
+
+	// <p>独立主机名数</p>
+	DistinctHostCount *int64 `json:"DistinctHostCount,omitnil,omitempty" name:"DistinctHostCount"`
+}
+
+type LoginEventPerLogin struct {
+	// <p>账号名</p>
+	LoginName *string `json:"LoginName,omitnil,omitempty" name:"LoginName"`
+
+	// <p>登录失败次数</p>
+	LoginFailedCount *int64 `json:"LoginFailedCount,omitnil,omitempty" name:"LoginFailedCount"`
+
+	// <p>登录成功次数</p>
+	LoginSuccessCount *int64 `json:"LoginSuccessCount,omitnil,omitempty" name:"LoginSuccessCount"`
+
+	// <p>登录总次数</p>
+	LoginCount *int64 `json:"LoginCount,omitnil,omitempty" name:"LoginCount"`
+
+	// <p>登出次数</p>
+	LogoutCount *int64 `json:"LogoutCount,omitnil,omitempty" name:"LogoutCount"`
+
+	// <p>独立来源 IP 数</p>
+	DistinctIpCount *int64 `json:"DistinctIpCount,omitnil,omitempty" name:"DistinctIpCount"`
+
+	// <p>独立主机名数</p>
+	DistinctHostCount *int64 `json:"DistinctHostCount,omitnil,omitempty" name:"DistinctHostCount"`
+
+	// <p>登录失败率（固定 2 位小数）</p>
+	LoginFailedPercentage *float64 `json:"LoginFailedPercentage,omitnil,omitempty" name:"LoginFailedPercentage"`
+
+	// <p>登录成功率（固定 2 位小数）</p>
+	LoginSuccessPercentage *float64 `json:"LoginSuccessPercentage,omitnil,omitempty" name:"LoginSuccessPercentage"`
+
+	// <p>最后一次登录成功时间（UTC，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>
+	LastLoginSuccessTimeUtc *string `json:"LastLoginSuccessTimeUtc,omitnil,omitempty" name:"LastLoginSuccessTimeUtc"`
+
+	// <p>最后一次登录成功时间（北京时间，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>
+	LastLoginSuccessTimeLocal *string `json:"LastLoginSuccessTimeLocal,omitnil,omitempty" name:"LastLoginSuccessTimeLocal"`
+}
+
+type LoginEventRecord struct {
+	// <p>账号名</p>
+	LoginName *string `json:"LoginName,omitnil,omitempty" name:"LoginName"`
+
+	// <p>事件代码：LGIS-登录成功 / LGIF-登录失败 / LGO-登出</p>
+	ActionId *string `json:"ActionId,omitnil,omitempty" name:"ActionId"`
+
+	// <p>事件代码的可读描述，如 LOGIN SUCCEEDED / LOGIN FAILED / LOGOUT</p>
+	ActionIdDesc *string `json:"ActionIdDesc,omitnil,omitempty" name:"ActionIdDesc"`
+
+	// <p>事件发生时间（UTC，格式 YYYY-MM-DD HH:mm:ss.fff）</p>
+	EventTimeUtc *string `json:"EventTimeUtc,omitnil,omitempty" name:"EventTimeUtc"`
+
+	// <p>事件发生时间（北京时间，格式 YYYY-MM-DD HH:mm:ss.fff）</p>
+	EventTimeLocal *string `json:"EventTimeLocal,omitnil,omitempty" name:"EventTimeLocal"`
+
+	// <p>SQL Server 会话 ID</p>
+	SessionId *int64 `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// <p>客户端主机名（SQL Server 2014 版本可能为空）</p>
+	HostName *string `json:"HostName,omitnil,omitempty" name:"HostName"`
+
+	// <p>客户端来源 IP</p>
+	ClientIp *string `json:"ClientIp,omitnil,omitempty" name:"ClientIp"`
+
+	// <p>客户端应用名（SQL Server 2014 版本可能为空）</p>
+	ApplicationName *string `json:"ApplicationName,omitnil,omitempty" name:"ApplicationName"`
+
+	// <p>是否成功：1-成功，0-失败</p>
+	Succeeded *int64 `json:"Succeeded,omitnil,omitempty" name:"Succeeded"`
+}
+
 type MigrateDB struct {
 	// 迁移数据库的名称
 	DBName *string `json:"DBName,omitnil,omitempty" name:"DBName"`
@@ -11749,6 +12085,60 @@ func (r *ModifyDBInstanceNoteResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyDBInstanceNoteResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyDBInstancePasswordPolicyRequestParams struct {
+
+}
+
+type ModifyDBInstancePasswordPolicyRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *ModifyDBInstancePasswordPolicyRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDBInstancePasswordPolicyRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyDBInstancePasswordPolicyRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyDBInstancePasswordPolicyResponseParams struct {
+	// <p>流程id</p>
+	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyDBInstancePasswordPolicyResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyDBInstancePasswordPolicyResponseParams `json:"Response"`
+}
+
+func (r *ModifyDBInstancePasswordPolicyResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDBInstancePasswordPolicyResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -12914,6 +13304,74 @@ func (r *ModifyLogResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyLogResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLoginStatusRequestParams struct {
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>账号名列表，批量操作</p>
+	AccountSet []*string `json:"AccountSet,omitnil,omitempty" name:"AccountSet"`
+
+	// <p>操作类型：disable / enable</p><p>枚举值：</p><ul><li>禁用： disable </li><li>启用： enable</li></ul>
+	LoginStatus *string `json:"LoginStatus,omitnil,omitempty" name:"LoginStatus"`
+}
+
+type ModifyLoginStatusRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>实例ID</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>账号名列表，批量操作</p>
+	AccountSet []*string `json:"AccountSet,omitnil,omitempty" name:"AccountSet"`
+
+	// <p>操作类型：disable / enable</p><p>枚举值：</p><ul><li>禁用： disable </li><li>启用： enable</li></ul>
+	LoginStatus *string `json:"LoginStatus,omitnil,omitempty" name:"LoginStatus"`
+}
+
+func (r *ModifyLoginStatusRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLoginStatusRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "InstanceId")
+	delete(f, "AccountSet")
+	delete(f, "LoginStatus")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLoginStatusRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLoginStatusResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyLoginStatusResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyLoginStatusResponseParams `json:"Response"`
+}
+
+func (r *ModifyLoginStatusResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLoginStatusResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -14726,29 +15184,38 @@ func (r *RunMigrationResponse) FromJsonString(s string) error {
 }
 
 type SSLConfig struct {
-	// SSL加密状态，
-	// enable-已开启
-	// disable-未开启
-	// enable_doing-开启中
-	// disable_doing-关闭中
-	// renew_doing-更新中
-	// wait_doing-等待维护时间内执行
+	// <p>SSL加密状态，<br>enable-已开启<br>disable-未开启<br>enable_doing-开启中<br>disable_doing-关闭中<br>renew_doing-更新中<br>wait_doing-等待维护时间内执行</p>
 	Encryption *string `json:"Encryption,omitnil,omitempty" name:"Encryption"`
 
-	// SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS
+	// <p>SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS</p>
 	SSLValidityPeriod *string `json:"SSLValidityPeriod,omitnil,omitempty" name:"SSLValidityPeriod"`
 
-	// SSL证书有效性，0-无效，1-有效
+	// <p>SSL证书有效性，0-无效，1-有效</p>
 	SSLValidity *uint64 `json:"SSLValidity,omitnil,omitempty" name:"SSLValidity"`
 
-	// 是否是KMS的CMK证书
+	// <p>是否是KMS的CMK证书</p>
 	IsKMS *int64 `json:"IsKMS,omitnil,omitempty" name:"IsKMS"`
 
-	// KMS中购买的用户主密钥ID（CMK）
+	// <p>KMS中购买的用户主密钥ID（CMK）</p>
 	CMKId *string `json:"CMKId,omitnil,omitempty" name:"CMKId"`
 
-	// CMK所属的地域，不同地域的CMK数据不互通
+	// <p>CMK所属的地域，不同地域的CMK数据不互通</p>
 	CMKRegion *string `json:"CMKRegion,omitnil,omitempty" name:"CMKRegion"`
+
+	// <p>SSL证书来源（云端/自定义）</p>
+	CertificateSource *string `json:"CertificateSource,omitnil,omitempty" name:"CertificateSource"`
+
+	// <p>自定义SSL证书ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CertificateName *string `json:"CertificateName,omitnil,omitempty" name:"CertificateName"`
+
+	// <p>自定义SSL证书中携带的SAN信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	SubjectAltName []*string `json:"SubjectAltName,omitnil,omitempty" name:"SubjectAltName"`
+
+	// <p>自定义SSL证书生效日期</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CertBeginTime *string `json:"CertBeginTime,omitnil,omitempty" name:"CertBeginTime"`
 }
 
 type SecurityGroup struct {

@@ -13251,6 +13251,68 @@ func (c *Client) ProcessMediaWithContext(ctx context.Context, request *ProcessMe
     return
 }
 
+func NewQueryHunyuan3DTaskRequest() (request *QueryHunyuan3DTaskRequest) {
+    request = &QueryHunyuan3DTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("mps", APIVersion, "QueryHunyuan3DTask")
+    
+    
+    return
+}
+
+func NewQueryHunyuan3DTaskResponse() (response *QueryHunyuan3DTaskResponse) {
+    response = &QueryHunyuan3DTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// QueryHunyuan3DTask
+// 查询混元 3D 任务结果。传入 SubmitHunyuan3DTask 返回的 TaskId 轮询任务状态：WAIT（排队或等待）、RUN（执行中）、DONE（成功，ResultFile3Ds 有值）、FAIL（失败，ErrorCode / ErrorMessage 有值）。任务执行失败走平铺 ErrorCode / ErrorMessage；接口调用本身的错误（如 TaskId 不存在）走 Response.Error 错误信封。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCENOTFOUND_TASKID = "ResourceNotFound.TaskId"
+func (c *Client) QueryHunyuan3DTask(request *QueryHunyuan3DTaskRequest) (response *QueryHunyuan3DTaskResponse, err error) {
+    return c.QueryHunyuan3DTaskWithContext(context.Background(), request)
+}
+
+// QueryHunyuan3DTask
+// 查询混元 3D 任务结果。传入 SubmitHunyuan3DTask 返回的 TaskId 轮询任务状态：WAIT（排队或等待）、RUN（执行中）、DONE（成功，ResultFile3Ds 有值）、FAIL（失败，ErrorCode / ErrorMessage 有值）。任务执行失败走平铺 ErrorCode / ErrorMessage；接口调用本身的错误（如 TaskId 不存在）走 Response.Error 错误信封。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCENOTFOUND_TASKID = "ResourceNotFound.TaskId"
+func (c *Client) QueryHunyuan3DTaskWithContext(ctx context.Context, request *QueryHunyuan3DTaskRequest) (response *QueryHunyuan3DTaskResponse, err error) {
+    if request == nil {
+        request = NewQueryHunyuan3DTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "mps", APIVersion, "QueryHunyuan3DTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("QueryHunyuan3DTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewQueryHunyuan3DTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewQueryProjectRequest() (request *QueryProjectRequest) {
     request = &QueryProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -13274,13 +13336,13 @@ func NewQueryProjectResponse() (response *QueryProjectResponse) {
 // 剧集项目查询
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_GENERATERESOURCE = "FailedOperation.GenerateResource"
-//  FAILEDOPERATION_INVALIDMPSUSER = "FailedOperation.InvalidMpsUser"
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
-//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
-//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCENOTFOUND_TASKID = "ResourceNotFound.TaskId"
 func (c *Client) QueryProject(request *QueryProjectRequest) (response *QueryProjectResponse, err error) {
     return c.QueryProjectWithContext(context.Background(), request)
 }
@@ -13289,13 +13351,13 @@ func (c *Client) QueryProject(request *QueryProjectRequest) (response *QueryProj
 // 剧集项目查询
 //
 // 可能返回的错误码:
-//  FAILEDOPERATION_GENERATERESOURCE = "FailedOperation.GenerateResource"
-//  FAILEDOPERATION_INVALIDMPSUSER = "FailedOperation.InvalidMpsUser"
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
-//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
-//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCENOTFOUND_TASKID = "ResourceNotFound.TaskId"
 func (c *Client) QueryProjectWithContext(ctx context.Context, request *QueryProjectRequest) (response *QueryProjectResponse, err error) {
     if request == nil {
         request = NewQueryProjectRequest()
@@ -13711,6 +13773,74 @@ func (c *Client) StopStreamPackageLinearAssemblyChannelWithContext(ctx context.C
     return
 }
 
+func NewSubmitHunyuan3DTaskRequest() (request *SubmitHunyuan3DTaskRequest) {
+    request = &SubmitHunyuan3DTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("mps", APIVersion, "SubmitHunyuan3DTask")
+    
+    
+    return
+}
+
+func NewSubmitHunyuan3DTaskResponse() (response *SubmitHunyuan3DTaskResponse) {
+    response = &SubmitHunyuan3DTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// SubmitHunyuan3DTask
+// 提交混元 3D 任务。支持 ModelVersion=3.1 / 3.6 / 3.6-flash，并按输入维度（Prompt / ImageUrl / MultiViewImages）与 GenerateType 路由到 8 类下游模型。任务异步执行，成功后返回 TaskId，请调用 QueryHunyuan3DTask 轮询结果。参数合法性主要由下游模型校验，网关仅校验 GenerateType 枚举与请求格式；不适用的参数可能被忽略或导致下游返回错误。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_MODELINFERENCE = "InternalError.ModelInference"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  INVALIDPARAMETER_INVALIDGENERATETYPE = "InvalidParameter.InvalidGenerateType"
+//  INVALIDPARAMETER_UNSUPPORTEDFEATURE = "InvalidParameter.UnsupportedFeature"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCEUNAVAILABLE_NOAVAILABLEACCOUNT = "ResourceUnavailable.NoAvailableAccount"
+func (c *Client) SubmitHunyuan3DTask(request *SubmitHunyuan3DTaskRequest) (response *SubmitHunyuan3DTaskResponse, err error) {
+    return c.SubmitHunyuan3DTaskWithContext(context.Background(), request)
+}
+
+// SubmitHunyuan3DTask
+// 提交混元 3D 任务。支持 ModelVersion=3.1 / 3.6 / 3.6-flash，并按输入维度（Prompt / ImageUrl / MultiViewImages）与 GenerateType 路由到 8 类下游模型。任务异步执行，成功后返回 TaskId，请调用 QueryHunyuan3DTask 轮询结果。参数合法性主要由下游模型校验，网关仅校验 GenerateType 枚举与请求格式；不适用的参数可能被忽略或导致下游返回错误。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_MODELINFERENCE = "InternalError.ModelInference"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  INVALIDPARAMETER_INVALIDGENERATETYPE = "InvalidParameter.InvalidGenerateType"
+//  INVALIDPARAMETER_UNSUPPORTEDFEATURE = "InvalidParameter.UnsupportedFeature"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCEUNAVAILABLE_NOAVAILABLEACCOUNT = "ResourceUnavailable.NoAvailableAccount"
+func (c *Client) SubmitHunyuan3DTaskWithContext(ctx context.Context, request *SubmitHunyuan3DTaskRequest) (response *SubmitHunyuan3DTaskResponse, err error) {
+    if request == nil {
+        request = NewSubmitHunyuan3DTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "mps", APIVersion, "SubmitHunyuan3DTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("SubmitHunyuan3DTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewSubmitHunyuan3DTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewSyncDubbingRequest() (request *SyncDubbingRequest) {
     request = &SyncDubbingRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -13734,11 +13864,16 @@ func NewSyncDubbingResponse() (response *SyncDubbingResponse) {
 // 同步接口，返回克隆音色ID或合成音频结果。克隆/设计音色数量上限默认100
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
 //  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
-//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
-//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
-//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
+//  INTERNALERROR_MODELINFERENCE = "InternalError.ModelInference"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  INVALIDPARAMETER_INVALIDGENERATETYPE = "InvalidParameter.InvalidGenerateType"
+//  INVALIDPARAMETER_UNSUPPORTEDFEATURE = "InvalidParameter.UnsupportedFeature"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCEUNAVAILABLE_NOAVAILABLEACCOUNT = "ResourceUnavailable.NoAvailableAccount"
 func (c *Client) SyncDubbing(request *SyncDubbingRequest) (response *SyncDubbingResponse, err error) {
     return c.SyncDubbingWithContext(context.Background(), request)
 }
@@ -13747,11 +13882,16 @@ func (c *Client) SyncDubbing(request *SyncDubbingRequest) (response *SyncDubbing
 // 同步接口，返回克隆音色ID或合成音频结果。克隆/设计音色数量上限默认100
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
 //  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
-//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
-//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
-//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
+//  INTERNALERROR_MODELINFERENCE = "InternalError.ModelInference"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  INVALIDPARAMETER_INVALIDGENERATETYPE = "InvalidParameter.InvalidGenerateType"
+//  INVALIDPARAMETER_UNSUPPORTEDFEATURE = "InvalidParameter.UnsupportedFeature"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCEUNAVAILABLE_NOAVAILABLEACCOUNT = "ResourceUnavailable.NoAvailableAccount"
 func (c *Client) SyncDubbingWithContext(ctx context.Context, request *SyncDubbingRequest) (response *SyncDubbingResponse, err error) {
     if request == nil {
         request = NewSyncDubbingRequest()
@@ -13792,11 +13932,16 @@ func NewTextToSpeechResponse() (response *TextToSpeechResponse) {
 // 同步语音合成，根据输入文本和指定音色生成语音
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
 //  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
-//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
-//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
-//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
+//  INTERNALERROR_MODELINFERENCE = "InternalError.ModelInference"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  INVALIDPARAMETER_INVALIDGENERATETYPE = "InvalidParameter.InvalidGenerateType"
+//  INVALIDPARAMETER_UNSUPPORTEDFEATURE = "InvalidParameter.UnsupportedFeature"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCEUNAVAILABLE_NOAVAILABLEACCOUNT = "ResourceUnavailable.NoAvailableAccount"
 func (c *Client) TextToSpeech(request *TextToSpeechRequest) (response *TextToSpeechResponse, err error) {
     return c.TextToSpeechWithContext(context.Background(), request)
 }
@@ -13805,11 +13950,16 @@ func (c *Client) TextToSpeech(request *TextToSpeechRequest) (response *TextToSpe
 // 同步语音合成，根据输入文本和指定音色生成语音
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
 //  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
-//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
-//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
-//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
+//  INTERNALERROR_MODELINFERENCE = "InternalError.ModelInference"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  INVALIDPARAMETER_INVALIDGENERATETYPE = "InvalidParameter.InvalidGenerateType"
+//  INVALIDPARAMETER_UNSUPPORTEDFEATURE = "InvalidParameter.UnsupportedFeature"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCEUNAVAILABLE_NOAVAILABLEACCOUNT = "ResourceUnavailable.NoAvailableAccount"
 func (c *Client) TextToSpeechWithContext(ctx context.Context, request *TextToSpeechRequest) (response *TextToSpeechResponse, err error) {
     if request == nil {
         request = NewTextToSpeechRequest()
@@ -13850,11 +14000,16 @@ func NewTextToSpeechAsyncResponse() (response *TextToSpeechAsyncResponse) {
 // 异步语音合成接口，支持长文本转语音
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
 //  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
-//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
-//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
-//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
+//  INTERNALERROR_MODELINFERENCE = "InternalError.ModelInference"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  INVALIDPARAMETER_INVALIDGENERATETYPE = "InvalidParameter.InvalidGenerateType"
+//  INVALIDPARAMETER_UNSUPPORTEDFEATURE = "InvalidParameter.UnsupportedFeature"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCEUNAVAILABLE_NOAVAILABLEACCOUNT = "ResourceUnavailable.NoAvailableAccount"
 func (c *Client) TextToSpeechAsync(request *TextToSpeechAsyncRequest) (response *TextToSpeechAsyncResponse, err error) {
     return c.TextToSpeechAsyncWithContext(context.Background(), request)
 }
@@ -13863,11 +14018,16 @@ func (c *Client) TextToSpeechAsync(request *TextToSpeechAsyncRequest) (response 
 // 异步语音合成接口，支持长文本转语音
 //
 // 可能返回的错误码:
+//  FAILEDOPERATION_APPIDOVERDUE = "FailedOperation.AppidOverdue"
+//  FAILEDOPERATION_VENDORTIMEOUT = "FailedOperation.VendorTimeout"
 //  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER_CACHEINFO = "InvalidParameter.CacheInfo"
-//  INVALIDPARAMETER_EXCEEDEDQUANTITYLIMIT = "InvalidParameter.ExceededQuantityLimit"
-//  INVALIDPARAMETER_NAME = "InvalidParameter.Name"
-//  INVALIDPARAMETER_PROTOCOL = "InvalidParameter.Protocol"
+//  INTERNALERROR_MODELINFERENCE = "InternalError.ModelInference"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_INVALIDCHANNEL = "InvalidParameter.InvalidChannel"
+//  INVALIDPARAMETER_INVALIDGENERATETYPE = "InvalidParameter.InvalidGenerateType"
+//  INVALIDPARAMETER_UNSUPPORTEDFEATURE = "InvalidParameter.UnsupportedFeature"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCEUNAVAILABLE_NOAVAILABLEACCOUNT = "ResourceUnavailable.NoAvailableAccount"
 func (c *Client) TextToSpeechAsyncWithContext(ctx context.Context, request *TextToSpeechAsyncRequest) (response *TextToSpeechAsyncResponse, err error) {
     if request == nil {
         request = NewTextToSpeechAsyncRequest()

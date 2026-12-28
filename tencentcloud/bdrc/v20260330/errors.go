@@ -29,6 +29,9 @@ const (
 	// 计费订单已创建，但在发货等待窗口内未确认备份创建。备份可能仍在异步创建中，请稍后查询备份列表确认；请勿立即重试，以免重复下单。
 	INTERNALERROR_BILLINGDELIVERYTIMEOUT = "InternalError.BillingDeliveryTimeout"
 
+	// CFS 云 API 调用返回错误，请稍后重试或联系技术支持。
+	INTERNALERROR_CFSCLOUDAPIERROR = "InternalError.CfsCloudApiError"
+
 	// 云API超时，请重试
 	INTERNALERROR_CLOUDAPITIMEOUT = "InternalError.CloudApiTimeout"
 
@@ -84,19 +87,10 @@ const (
 	INVALIDPARAMETER_INVALIDFILTER = "InvalidParameter.InvalidFilter"
 
 	// 参数错误
-	INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
-
-	// 参数错误
 	INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
-
-	// 至少需要提供一个要修改的字段
-	INVALIDPARAMETER_MISSINGFIELD = "InvalidParameter.MissingField"
 
 	// 参数缺失
 	INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
-
-	// 账号没有支付权限
-	INVALIDPARAMETER_NOTHAVEPAYMENTRIGHT = "InvalidParameter.NotHavePaymentRight"
 
 	// 参数错误
 	INVALIDPARAMETER_PARAMETERERROR = "InvalidParameter.ParameterError"
@@ -104,14 +98,14 @@ const (
 	// 备份路径存在嵌套关系，请确保路径之间无父子目录包含关系
 	INVALIDPARAMETER_PATHNESTED = "InvalidParameter.PathNested"
 
-	// 备份策略不支持备份库模式
-	INVALIDPARAMETER_POLICYNOTSUPPORTVAULT = "InvalidParameter.PolicyNotSupportVault"
-
 	// 指定的策略不是文件备份策略，请选择正确的策略类型
 	INVALIDPARAMETER_POLICYTYPEMISMATCH = "InvalidParameter.PolicyTypeMismatch"
 
 	// 策略已绑定其他备份库，无法使用不同的备份库
 	INVALIDPARAMETER_POLICYVAULTCONFLICT = "InvalidParameter.PolicyVaultConflict"
+
+	// 资源类型不匹配
+	INVALIDPARAMETER_RESOURCETYPEMISMATCH = "InvalidParameter.ResourceTypeMismatch"
 
 	// 盘与备份格式不匹配
 	INVALIDPARAMETER_SHOULDCONVERTBACKUPTOIMAGE = "InvalidParameter.ShouldConvertBackupToImage"
@@ -119,8 +113,8 @@ const (
 	// 参数取值错误。
 	INVALIDPARAMETERVALUE = "InvalidParameterValue"
 
-	// CVM实例不存在，请确认实例ID是否正确
-	INVALIDPARAMETERVALUE_CVMINSTANCENOTEXIST = "InvalidParameterValue.CvmInstanceNotExist"
+	// RunInstancesWithBackupGroup：盘型不支持随目标机型新建（预校验或 CVM 返回 DEV_CTL 族错误）
+	INVALIDPARAMETERVALUE_DISKTYPENOTSUPPORTED = "InvalidParameterValue.DiskTypeNotSupported"
 
 	// 冲突处理策略参数无效
 	INVALIDPARAMETERVALUE_INVALIDCONFLICTSTRATEGY = "InvalidParameterValue.InvalidConflictStrategy"
@@ -185,8 +179,8 @@ const (
 	// 资源不足。
 	RESOURCEINSUFFICIENT = "ResourceInsufficient"
 
-	// 资源不存在。
-	RESOURCENOTFOUND = "ResourceNotFound"
+	// CFS 文件系统数量已达上限，请释放未使用的文件系统或申请提升配额。
+	RESOURCEINSUFFICIENT_CFSFILESYSTEMQUOTA = "ResourceInsufficient.CfsFilesystemQuota"
 
 	// 指定实例未找到对应的Agent，请确认Agent是否已安装
 	RESOURCENOTFOUND_AGENTNOTINSTALLED = "ResourceNotFound.AgentNotInstalled"
@@ -284,6 +278,9 @@ const (
 	// MFA认证过期
 	UNAUTHORIZEDOPERATION_MFAEXPIRED = "UnauthorizedOperation.MFAExpired"
 
+	// 账号没有支付权限
+	UNAUTHORIZEDOPERATION_NOTHAVEPAYMENTRIGHT = "UnauthorizedOperation.NotHavePaymentRight"
+
 	// 服务角色 BDRC_QCSLinkedRoleInCFSBackup 未创建
 	UNAUTHORIZEDOPERATION_ROLENOTEXISTS = "UnauthorizedOperation.RoleNotExists"
 
@@ -343,6 +340,9 @@ const (
 
 	// 资源状态无法进行当前操作
 	UNSUPPORTEDOPERATION_STATEERROR = "UnsupportedOperation.StateError"
+
+	// 标签自动绑定生成的备份计划不支持手动删除，请先移除资源标签或关闭策略的自动关联，由同步任务自动解绑。
+	UNSUPPORTEDOPERATION_TAGBOUNDPLANDELETEFORBIDDEN = "UnsupportedOperation.TagBoundPlanDeleteForbidden"
 
 	// 目标端资源正在回滚中
 	UNSUPPORTEDOPERATION_TARGETRESOURCEROLLBACKING = "UnsupportedOperation.TargetResourceRollbacking"
