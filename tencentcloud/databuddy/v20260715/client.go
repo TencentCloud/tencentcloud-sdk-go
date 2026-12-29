@@ -4469,7 +4469,7 @@ func NewKillWorkflowRunResponse() (response *KillWorkflowRunResponse) {
 }
 
 // KillWorkflowRun
-// 终止工作流的运行
+// 终止工作流的运行。WorkflowRunIds、KillAllRuns、OnlyKillPendingRuns 三者至少指定一项；同时指定时，按 WorkflowRunIds、KillAllRuns、OnlyKillPendingRuns 的顺序只取第一个生效
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
@@ -4494,7 +4494,7 @@ func (c *Client) KillWorkflowRun(request *KillWorkflowRunRequest) (response *Kil
 }
 
 // KillWorkflowRun
-// 终止工作流的运行
+// 终止工作流的运行。WorkflowRunIds、KillAllRuns、OnlyKillPendingRuns 三者至少指定一项；同时指定时，按 WorkflowRunIds、KillAllRuns、OnlyKillPendingRuns 的顺序只取第一个生效
 //
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"

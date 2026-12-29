@@ -79,9 +79,10 @@ require (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cls v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cme v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cmq v0.0.0
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cmr v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cms v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cngw v0.0.0
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.241
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.242
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/config v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/controlcenter v0.0.0
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/csip v0.0.0
@@ -348,6 +349,7 @@ replace (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cls => ../tencentcloud/cls
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cme => ../tencentcloud/cme
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cmq => ../tencentcloud/cmq
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cmr => ../tencentcloud/cmr
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cms => ../tencentcloud/cms
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cngw => ../tencentcloud/cngw
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common => ../tencentcloud/common

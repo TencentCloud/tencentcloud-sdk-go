@@ -20,28 +20,6 @@ import (
     "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/json"
 )
 
-type AgeDetectTask struct {
-	// 数据唯一ID
-	DataId *string `json:"DataId,omitnil,omitempty" name:"DataId"`
-
-	// 数据文件的url，为 urlencode 编码,音频文件格式支持的类型：.wav、.m4a、.amr、.mp3、.aac、.wma、.ogg
-	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
-}
-
-type AgeDetectTaskResult struct {
-	// 数据唯一ID
-	DataId *string `json:"DataId,omitnil,omitempty" name:"DataId"`
-
-	// 数据文件的url
-	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
-
-	// 任务状态，0: 已创建，1:运行中，2:正常结束，3:异常结束，4:运行超时
-	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
-
-	// 任务结果：0: 成年，1:未成年，100:未知
-	Age *uint64 `json:"Age,omitnil,omitempty" name:"Age"`
-}
-
 type AgentConfig struct {
 	// 机器人的UserId，用于进房发起任务。【注意】这个UserId不能与当前房间内的主播观众UserId重复。如果一个房间发起多个任务时，机器人的UserId也不能相互重复，否则会中断前一个任务。需要保证机器人UserId在房间内唯一。
 	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
@@ -329,81 +307,6 @@ func (r *ControlAIConversationResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ControlAIConversationResponse) FromJsonString(s string) error {
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
-type CreateAgeDetectTaskRequestParams struct {
-	// 应用id
-	BizId *int64 `json:"BizId,omitnil,omitempty" name:"BizId"`
-
-	// 语音检测子任务列表，列表最多支持100个检测子任务。结构体中包含：
-	// <li>DataId：数据的唯一ID</li>
-	// <li>Url：数据文件的url，为 urlencode 编码，流式则为拉流地址</li>
-	Tasks []*AgeDetectTask `json:"Tasks,omitnil,omitempty" name:"Tasks"`
-
-	// 任务结束时gme后台会自动触发回调
-	Callback *string `json:"Callback,omitnil,omitempty" name:"Callback"`
-}
-
-type CreateAgeDetectTaskRequest struct {
-	*tchttp.BaseRequest
-	
-	// 应用id
-	BizId *int64 `json:"BizId,omitnil,omitempty" name:"BizId"`
-
-	// 语音检测子任务列表，列表最多支持100个检测子任务。结构体中包含：
-	// <li>DataId：数据的唯一ID</li>
-	// <li>Url：数据文件的url，为 urlencode 编码，流式则为拉流地址</li>
-	Tasks []*AgeDetectTask `json:"Tasks,omitnil,omitempty" name:"Tasks"`
-
-	// 任务结束时gme后台会自动触发回调
-	Callback *string `json:"Callback,omitnil,omitempty" name:"Callback"`
-}
-
-func (r *CreateAgeDetectTaskRequest) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *CreateAgeDetectTaskRequest) FromJsonString(s string) error {
-	f := make(map[string]interface{})
-	if err := json.Unmarshal([]byte(s), &f); err != nil {
-		return err
-	}
-	delete(f, "BizId")
-	delete(f, "Tasks")
-	delete(f, "Callback")
-	if len(f) > 0 {
-		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAgeDetectTaskRequest has unknown keys!", "")
-	}
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
-type CreateAgeDetectTaskResponseParams struct {
-	// 本次任务提交后唯一id，用于获取任务运行结果
-	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
-
-	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
-}
-
-type CreateAgeDetectTaskResponse struct {
-	*tchttp.BaseResponse
-	Response *CreateAgeDetectTaskResponseParams `json:"Response"`
-}
-
-func (r *CreateAgeDetectTaskResponse) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *CreateAgeDetectTaskResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -1214,77 +1117,6 @@ func (r *DescribeAIConversationResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeAIConversationResponse) FromJsonString(s string) error {
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
-type DescribeAgeDetectTaskRequestParams struct {
-	// 应用id
-	BizId *int64 `json:"BizId,omitnil,omitempty" name:"BizId"`
-
-	// [创建年龄语音识别任务](https://cloud.tencent.com/document/product/607/60620)时返回的taskid
-	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
-}
-
-type DescribeAgeDetectTaskRequest struct {
-	*tchttp.BaseRequest
-	
-	// 应用id
-	BizId *int64 `json:"BizId,omitnil,omitempty" name:"BizId"`
-
-	// [创建年龄语音识别任务](https://cloud.tencent.com/document/product/607/60620)时返回的taskid
-	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
-}
-
-func (r *DescribeAgeDetectTaskRequest) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *DescribeAgeDetectTaskRequest) FromJsonString(s string) error {
-	f := make(map[string]interface{})
-	if err := json.Unmarshal([]byte(s), &f); err != nil {
-		return err
-	}
-	delete(f, "BizId")
-	delete(f, "TaskId")
-	if len(f) > 0 {
-		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAgeDetectTaskRequest has unknown keys!", "")
-	}
-	return json.Unmarshal([]byte(s), &r)
-}
-
-// Predefined struct for user
-type DescribeAgeDetectTaskResponseParams struct {
-	// 任务ID
-	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
-
-	// 语音检测返回。Results 字段是 JSON 数组，每一个元素包含：
-	// DataId： 请求中对应的 DataId。
-	// Url ：该请求中对应的 Url。
-	// Status ：子任务状态，0:已创建，1:运行中，2:已完成，3:任务异常，4:任务超时。
-	// Age ：子任务完成后的结果，0:成年人，1:未成年人，100:未知结果。
-	Results []*AgeDetectTaskResult `json:"Results,omitnil,omitempty" name:"Results"`
-
-	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
-}
-
-type DescribeAgeDetectTaskResponse struct {
-	*tchttp.BaseResponse
-	Response *DescribeAgeDetectTaskResponseParams `json:"Response"`
-}
-
-func (r *DescribeAgeDetectTaskResponse) ToJsonString() string {
-    b, _ := json.Marshal(r)
-    return string(b)
-}
-
-// FromJsonString It is highly **NOT** recommended to use this function
-// because it has no param check, nor strict type check
-func (r *DescribeAgeDetectTaskResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

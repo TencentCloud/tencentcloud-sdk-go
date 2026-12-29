@@ -211,7 +211,7 @@ func NewDescribeSavingPlanOverviewResponse() (response *DescribeSavingPlanOvervi
 }
 
 // DescribeSavingPlanOverview
-// 查用当前用户明细节省计划总览查询时段内的使用情况
+// 查询当前用户在指定时段内的节省计划总览明细数据
 //
 // 可能返回的错误码:
 //  UNAUTHORIZEDOPERATION_CAMNOAUTH = "UnauthorizedOperation.CamNoAuth"
@@ -220,7 +220,7 @@ func (c *Client) DescribeSavingPlanOverview(request *DescribeSavingPlanOverviewR
 }
 
 // DescribeSavingPlanOverview
-// 查用当前用户明细节省计划总览查询时段内的使用情况
+// 查询当前用户在指定时段内的节省计划总览明细数据
 //
 // 可能返回的错误码:
 //  UNAUTHORIZEDOPERATION_CAMNOAUTH = "UnauthorizedOperation.CamNoAuth"
@@ -261,7 +261,7 @@ func NewDescribeSavingPlanUsageResponse() (response *DescribeSavingPlanUsageResp
 }
 
 // DescribeSavingPlanUsage
-// 查用当前用户明细节省计划查询时段内的使用情况
+// 查询当前用户在指定时段内的节省计划使用率明细数据
 //
 // 可能返回的错误码:
 //  UNAUTHORIZEDOPERATION_CAMNOAUTH = "UnauthorizedOperation.CamNoAuth"
@@ -270,7 +270,7 @@ func (c *Client) DescribeSavingPlanUsage(request *DescribeSavingPlanUsageRequest
 }
 
 // DescribeSavingPlanUsage
-// 查用当前用户明细节省计划查询时段内的使用情况
+// 查询当前用户在指定时段内的节省计划使用率明细数据
 //
 // 可能返回的错误码:
 //  UNAUTHORIZEDOPERATION_CAMNOAUTH = "UnauthorizedOperation.CamNoAuth"

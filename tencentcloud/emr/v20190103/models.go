@@ -431,6 +431,8 @@ type AirflowDagSourceInput struct {
 
 type AirflowGitCredentialInput struct {
 	// <p>用户名</p>
+	//
+	// Deprecated: Username is deprecated.
 	Username *string `json:"Username,omitnil,omitempty" name:"Username"`
 
 	// <p>用户凭证</p>
@@ -1589,6 +1591,9 @@ type CreateCloudInstanceRequestParams struct {
 	// <p>客户端token，唯一随机标识，时效5分钟，需要调用者指定 防止客户端重新创建资源，小于等于64个字符，例如 a9a90aa6fae36063280<br>示例值：a9a90aa6fae36063280</p>
 	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 
+	// <p>访问TCLake所使用的角色</p>
+	TCLakeApplicationRole *string `json:"TCLakeApplicationRole,omitnil,omitempty" name:"TCLakeApplicationRole"`
+
 	// <p>私有网络相关信息配置。通过该参数可以指定私有网络的ID，子网ID等信息。</p>
 	VPCSettings *VPCSettings `json:"VPCSettings,omitnil,omitempty" name:"VPCSettings"`
 
@@ -1648,6 +1653,15 @@ type CreateCloudInstanceRequestParams struct {
 
 	// <p>多安全组绑定</p>
 	SgIds []*string `json:"SgIds,omitnil,omitempty" name:"SgIds"`
+
+	// <p>Prometheus实例ID</p>
+	PrometheusInstanceId *string `json:"PrometheusInstanceId,omitnil,omitempty" name:"PrometheusInstanceId"`
+
+	// <p>开启指标采集的服务</p>
+	MetricsCollectionServices []*string `json:"MetricsCollectionServices,omitnil,omitempty" name:"MetricsCollectionServices"`
+
+	// <p>开启日志采集的服务</p>
+	LogCollectionServices []*string `json:"LogCollectionServices,omitnil,omitempty" name:"LogCollectionServices"`
 }
 
 type CreateCloudInstanceRequest struct {
@@ -1677,6 +1691,9 @@ type CreateCloudInstanceRequest struct {
 	// <p>客户端token，唯一随机标识，时效5分钟，需要调用者指定 防止客户端重新创建资源，小于等于64个字符，例如 a9a90aa6fae36063280<br>示例值：a9a90aa6fae36063280</p>
 	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
 
+	// <p>访问TCLake所使用的角色</p>
+	TCLakeApplicationRole *string `json:"TCLakeApplicationRole,omitnil,omitempty" name:"TCLakeApplicationRole"`
+
 	// <p>私有网络相关信息配置。通过该参数可以指定私有网络的ID，子网ID等信息。</p>
 	VPCSettings *VPCSettings `json:"VPCSettings,omitnil,omitempty" name:"VPCSettings"`
 
@@ -1736,6 +1753,15 @@ type CreateCloudInstanceRequest struct {
 
 	// <p>多安全组绑定</p>
 	SgIds []*string `json:"SgIds,omitnil,omitempty" name:"SgIds"`
+
+	// <p>Prometheus实例ID</p>
+	PrometheusInstanceId *string `json:"PrometheusInstanceId,omitnil,omitempty" name:"PrometheusInstanceId"`
+
+	// <p>开启指标采集的服务</p>
+	MetricsCollectionServices []*string `json:"MetricsCollectionServices,omitnil,omitempty" name:"MetricsCollectionServices"`
+
+	// <p>开启日志采集的服务</p>
+	LogCollectionServices []*string `json:"LogCollectionServices,omitnil,omitempty" name:"LogCollectionServices"`
 }
 
 func (r *CreateCloudInstanceRequest) ToJsonString() string {
@@ -1758,6 +1784,7 @@ func (r *CreateCloudInstanceRequest) FromJsonString(s string) error {
 	delete(f, "EksClusterId")
 	delete(f, "ProductId")
 	delete(f, "ClientToken")
+	delete(f, "TCLakeApplicationRole")
 	delete(f, "VPCSettings")
 	delete(f, "CloudResources")
 	delete(f, "SgId")
@@ -1778,6 +1805,9 @@ func (r *CreateCloudInstanceRequest) FromJsonString(s string) error {
 	delete(f, "AirflowDagSource")
 	delete(f, "AirflowGitCredential")
 	delete(f, "SgIds")
+	delete(f, "PrometheusInstanceId")
+	delete(f, "MetricsCollectionServices")
+	delete(f, "LogCollectionServices")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateCloudInstanceRequest has unknown keys!", "")
 	}

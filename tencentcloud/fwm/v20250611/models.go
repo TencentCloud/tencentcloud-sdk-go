@@ -21,29 +21,32 @@ import (
 )
 
 type Account struct {
-	// 租户appid
+	// <p>租户appid</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// 租户uin
+	// <p>租户uin</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// 剩余可用额度
+	// <p>剩余可用额度</p>
 	RemainQuota *int64 `json:"RemainQuota,omitnil,omitempty" name:"RemainQuota"`
 
-	// 租户名称
+	// <p>租户名称</p>
 	Nickname *string `json:"Nickname,omitnil,omitempty" name:"Nickname"`
 
-	// 下发规则数
+	// <p>下发规则数</p>
 	DispatchRuleNum *int64 `json:"DispatchRuleNum,omitnil,omitempty" name:"DispatchRuleNum"`
 
-	// 产品已有规则数
+	// <p>产品已有规则数</p>
 	OriginRuleNum *int64 `json:"OriginRuleNum,omitnil,omitempty" name:"OriginRuleNum"`
 
-	// 总额度
+	// <p>总额度</p>
 	TotalQuota *int64 `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
 
-	// 成员Id
+	// <p>成员Id</p>
 	MemberId *string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>成员信息</p>
+	Member *MemberInfo `json:"Member,omitnil,omitempty" name:"Member"`
 }
 
 type AccountGroup struct {
@@ -1749,6 +1752,9 @@ type DescribeEdgeAclRulesResponseParams struct {
 	// 不过滤的总数
 	AllTotalCount *int64 `json:"AllTotalCount,omitnil,omitempty" name:"AllTotalCount"`
 
+	// 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+	OccupiedBitmap *string `json:"OccupiedBitmap,omitnil,omitempty" name:"OccupiedBitmap"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -1854,6 +1860,9 @@ type DescribeNatAclRulesResponseParams struct {
 	// 不过滤的总数
 	AllTotalCount *int64 `json:"AllTotalCount,omitnil,omitempty" name:"AllTotalCount"`
 
+	// 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+	OccupiedBitmap *string `json:"OccupiedBitmap,omitnil,omitempty" name:"OccupiedBitmap"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -1941,6 +1950,9 @@ type DescribeOrganMembersResponseParams struct {
 
 	// <p>集团成员列表</p>
 	Members []*OrganMemberItem `json:"Members,omitnil,omitempty" name:"Members"`
+
+	// <p>共享者列表</p>
+	WafSharerCandidates []*MemberInfo `json:"WafSharerCandidates,omitnil,omitempty" name:"WafSharerCandidates"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -2604,6 +2616,9 @@ type DescribeSecurityGroupRulesResponseParams struct {
 	// 不过滤的规则总数
 	AllTotalCount *int64 `json:"AllTotalCount,omitnil,omitempty" name:"AllTotalCount"`
 
+	// 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+	OccupiedBitmap *string `json:"OccupiedBitmap,omitnil,omitempty" name:"OccupiedBitmap"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -2974,6 +2989,9 @@ type DescribeVpcAclRulesResponseParams struct {
 
 	// 不过滤的总数
 	AllTotalCount *int64 `json:"AllTotalCount,omitnil,omitempty" name:"AllTotalCount"`
+
+	// 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+	OccupiedBitmap *string `json:"OccupiedBitmap,omitnil,omitempty" name:"OccupiedBitmap"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -4452,6 +4470,24 @@ type OrganMemberItem struct {
 
 	// <p>企业安全组免费额度领取态：0-未领用，1-已领用（永久领取态）</p>
 	SgFreeClaimed *int64 `json:"SgFreeClaimed,omitnil,omitempty" name:"SgFreeClaimed"`
+
+	// <p>waf 购买状态</p><p>枚举值：</p><ul><li>1： 已购买</li><li>0： 未购买</li></ul>
+	WafPayStatus *int64 `json:"WafPayStatus,omitnil,omitempty" name:"WafPayStatus"`
+
+	// <p>waf 角色</p>
+	WafShareRole *string `json:"WafShareRole,omitnil,omitempty" name:"WafShareRole"`
+
+	// <p>共享者信息</p>
+	WafSharer *MemberInfo `json:"WafSharer,omitnil,omitempty" name:"WafSharer"`
+
+	// <p>作为共享者时使用者列表</p>
+	WafSharedUsers []*MemberInfo `json:"WafSharedUsers,omitnil,omitempty" name:"WafSharedUsers"`
+
+	// <p>该成员是否有进行中的 WAF 共享任务：0-无，1-有。为 1 时前端显示处理中并在变 0 后停止轮询</p><p>枚举值：</p><ul><li>0： 无</li><li>1： 有</li></ul>
+	WafShareTaskPending *int64 `json:"WafShareTaskPending,omitnil,omitempty" name:"WafShareTaskPending"`
+
+	// <p>设置waf共享使用者中的用户列表</p>
+	WafPendingUsers []*MemberInfo `json:"WafPendingUsers,omitnil,omitempty" name:"WafPendingUsers"`
 }
 
 type OrganSummary struct {
@@ -4551,17 +4587,20 @@ type PolicyRisk struct {
 }
 
 type ReceiveAccount struct {
-	// 租户 uin
+	// <p>租户 uin</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// 租户名称
+	// <p>租户名称</p>
 	Nickname *string `json:"Nickname,omitnil,omitempty" name:"Nickname"`
 
-	// 0=账号uin，1=账号组
+	// <p>0=账号uin，1=账号组</p>
 	ReceiverType *int64 `json:"ReceiverType,omitnil,omitempty" name:"ReceiverType"`
 
-	// 只有ReceiverType 是 1 时 才返回账号列表
+	// <p>只有ReceiverType 是 1 时 才返回账号列表</p>
 	Members []*MemberInfo `json:"Members,omitnil,omitempty" name:"Members"`
+
+	// <p>用户Id</p>
+	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 }
 
 type RiskCategoryItem struct {

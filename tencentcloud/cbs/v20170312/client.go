@@ -1375,6 +1375,60 @@ func (c *Client) DeleteDiskBackupsWithContext(ctx context.Context, request *Dele
     return
 }
 
+func NewDeleteDiskSecurityConfigurationsRequest() (request *DeleteDiskSecurityConfigurationsRequest) {
+    request = &DeleteDiskSecurityConfigurationsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cbs", APIVersion, "DeleteDiskSecurityConfigurations")
+    
+    
+    return
+}
+
+func NewDeleteDiskSecurityConfigurationsResponse() (response *DeleteDiskSecurityConfigurationsResponse) {
+    response = &DeleteDiskSecurityConfigurationsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteDiskSecurityConfigurations
+// 本接口(DeleteDiskSecurityConfigurations)用于删除用户云盘安全配置
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DeleteDiskSecurityConfigurations(request *DeleteDiskSecurityConfigurationsRequest) (response *DeleteDiskSecurityConfigurationsResponse, err error) {
+    return c.DeleteDiskSecurityConfigurationsWithContext(context.Background(), request)
+}
+
+// DeleteDiskSecurityConfigurations
+// 本接口(DeleteDiskSecurityConfigurations)用于删除用户云盘安全配置
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DeleteDiskSecurityConfigurationsWithContext(ctx context.Context, request *DeleteDiskSecurityConfigurationsRequest) (response *DeleteDiskSecurityConfigurationsResponse, err error) {
+    if request == nil {
+        request = NewDeleteDiskSecurityConfigurationsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cbs", APIVersion, "DeleteDiskSecurityConfigurations")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteDiskSecurityConfigurations require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteDiskSecurityConfigurationsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteSnapshotGroupRequest() (request *DeleteSnapshotGroupRequest) {
     request = &DeleteSnapshotGroupRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1809,6 +1863,60 @@ func (c *Client) DescribeDiskConfigQuotaWithContext(ctx context.Context, request
     request.SetContext(ctx)
     
     response = NewDescribeDiskConfigQuotaResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDiskSecurityConfigurationsRequest() (request *DescribeDiskSecurityConfigurationsRequest) {
+    request = &DescribeDiskSecurityConfigurationsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cbs", APIVersion, "DescribeDiskSecurityConfigurations")
+    
+    
+    return
+}
+
+func NewDescribeDiskSecurityConfigurationsResponse() (response *DescribeDiskSecurityConfigurationsResponse) {
+    response = &DescribeDiskSecurityConfigurationsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDiskSecurityConfigurations
+// 本接口(DescribeDiskSecurityConfigurations)用来查询用户云硬盘安全配置
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeDiskSecurityConfigurations(request *DescribeDiskSecurityConfigurationsRequest) (response *DescribeDiskSecurityConfigurationsResponse, err error) {
+    return c.DescribeDiskSecurityConfigurationsWithContext(context.Background(), request)
+}
+
+// DescribeDiskSecurityConfigurations
+// 本接口(DescribeDiskSecurityConfigurations)用来查询用户云硬盘安全配置
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DescribeDiskSecurityConfigurationsWithContext(ctx context.Context, request *DescribeDiskSecurityConfigurationsRequest) (response *DescribeDiskSecurityConfigurationsResponse, err error) {
+    if request == nil {
+        request = NewDescribeDiskSecurityConfigurationsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cbs", APIVersion, "DescribeDiskSecurityConfigurations")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDiskSecurityConfigurations require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDiskSecurityConfigurationsResponse()
     err = c.Send(request, response)
     return
 }
@@ -3441,6 +3549,60 @@ func (c *Client) ModifyDiskExtraPerformanceWithContext(ctx context.Context, requ
     request.SetContext(ctx)
     
     response = NewModifyDiskExtraPerformanceResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyDiskSecurityConfigurationsRequest() (request *ModifyDiskSecurityConfigurationsRequest) {
+    request = &ModifyDiskSecurityConfigurationsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("cbs", APIVersion, "ModifyDiskSecurityConfigurations")
+    
+    
+    return
+}
+
+func NewModifyDiskSecurityConfigurationsResponse() (response *ModifyDiskSecurityConfigurationsResponse) {
+    response = &ModifyDiskSecurityConfigurationsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyDiskSecurityConfigurations
+// 本接口(ModifyDiskSecurityConfigurations)用于修改云硬盘安全配置
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ModifyDiskSecurityConfigurations(request *ModifyDiskSecurityConfigurationsRequest) (response *ModifyDiskSecurityConfigurationsResponse, err error) {
+    return c.ModifyDiskSecurityConfigurationsWithContext(context.Background(), request)
+}
+
+// ModifyDiskSecurityConfigurations
+// 本接口(ModifyDiskSecurityConfigurations)用于修改云硬盘安全配置
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ModifyDiskSecurityConfigurationsWithContext(ctx context.Context, request *ModifyDiskSecurityConfigurationsRequest) (response *ModifyDiskSecurityConfigurationsResponse, err error) {
+    if request == nil {
+        request = NewModifyDiskSecurityConfigurationsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "cbs", APIVersion, "ModifyDiskSecurityConfigurations")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyDiskSecurityConfigurations require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyDiskSecurityConfigurationsResponse()
     err = c.Send(request, response)
     return
 }

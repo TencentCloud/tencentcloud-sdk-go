@@ -30,19 +30,19 @@ type ActionSummaryOverviewItem struct {
 	// 费用所占百分比，两位小数
 	RealTotalCostRatio *string `json:"RealTotalCostRatio,omitnil,omitempty" name:"RealTotalCostRatio"`
 
-	// 优惠后总价
+	// <p>优惠后总价，单位：元</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 
-	// 现金账户支出：通过现金账户支付的金额
+	// <p>现金账户支出：通过现金账户支付的金额，单位：元</p>
 	CashPayAmount *string `json:"CashPayAmount,omitnil,omitempty" name:"CashPayAmount"`
 
-	// 赠送账户支出：使用赠送金支付的金额
+	// <p>赠送账户支出：使用赠送金支付的金额，单位：元</p>
 	IncentivePayAmount *string `json:"IncentivePayAmount,omitnil,omitempty" name:"IncentivePayAmount"`
 
-	// 优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额
+	// <p>优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额，单位：元</p>
 	VoucherPayAmount *string `json:"VoucherPayAmount,omitnil,omitempty" name:"VoucherPayAmount"`
 
-	// 分成金账户支出：通过分成金账户支付的金额
+	// <p>分成金账户支出：通过分成金账户支付的金额，单位：元</p>
 	TransferPayAmount *string `json:"TransferPayAmount,omitnil,omitempty" name:"TransferPayAmount"`
 
 	// 账单月份，格式2019-08
@@ -71,7 +71,7 @@ type AdjustInfoDetail struct {
 	// 异常调整完成时间，格式：yyyy-MM-dd HH:mm:ss
 	AdjustCompletionTime *string `json:"AdjustCompletionTime,omitnil,omitempty" name:"AdjustCompletionTime"`
 
-	// 调整金额
+	// <p>调整金额</p><p>单位：元</p>
 	AdjustAmount *float64 `json:"AdjustAmount,omitnil,omitempty" name:"AdjustAmount"`
 }
 
@@ -82,7 +82,7 @@ type AllocationAverageData struct {
 	// 结束月份
 	EndMonth *string `json:"EndMonth,omitnil,omitempty" name:"EndMonth"`
 
-	// 合计费用(折后总额)平均值
+	// <p>优惠后总价，单位为元</p><p>合计费用(折后总额)平均值</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 }
 
@@ -93,7 +93,7 @@ type AllocationBillTrendDetail struct {
 	// 账单月份展示名称
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+	// <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 }
 
@@ -322,7 +322,7 @@ type AllocationDetail struct {
 }
 
 type AllocationMonthOverviewDetail struct {
-	// 归集费用(现金)：基于归集规则直接归集到分账单元的现金
+	// <p>归集现金支付金额，单位为元</p><p>归集费用(现金)：基于归集规则直接归集到分账单元的现金</p>
 	GatherCashPayAmount *string `json:"GatherCashPayAmount,omitnil,omitempty" name:"GatherCashPayAmount"`
 
 	// 归集费用(优惠券)：基于归集规则直接归集到分账单元的资源优惠券
@@ -355,16 +355,16 @@ type AllocationMonthOverviewDetail struct {
 	// 合计费用(赠送金)：分账单元总费用，归集费用(赠送金) + 分摊费用(赠送金)
 	TotalIncentivePayAmount *string `json:"TotalIncentivePayAmount,omitnil,omitempty" name:"TotalIncentivePayAmount"`
 
-	// 合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)
+	// <p>转账支付总额，单位为元</p><p>合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)</p>
 	TotalTransferPayAmount *string `json:"TotalTransferPayAmount,omitnil,omitempty" name:"TotalTransferPayAmount"`
 
-	// 归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价
+	// <p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>
 	GatherRealCost *string `json:"GatherRealCost,omitnil,omitempty" name:"GatherRealCost"`
 
-	// 分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
+	// <p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>
 	AllocateRealCost *string `json:"AllocateRealCost,omitnil,omitempty" name:"AllocateRealCost"`
 
-	// 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+	// <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 
 	// 占比(折后总额)：本分账单元合计费用(折后总额)/合计费用(折后总额)*100%
@@ -414,10 +414,10 @@ type AllocationOverviewDetail struct {
 	// 分摊费用(分成金)：基于分摊规则分摊到分账单元的资源分成金
 	AllocateTransferPayAmount *string `json:"AllocateTransferPayAmount,omitnil,omitempty" name:"AllocateTransferPayAmount"`
 
-	// 合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)
+	// <p>现金支付总额，单位为元</p><p>合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)</p>
 	TotalCashPayAmount *string `json:"TotalCashPayAmount,omitnil,omitempty" name:"TotalCashPayAmount"`
 
-	// 合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)
+	// <p>代金券支付总额，单位为元</p><p>合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)</p>
 	TotalVoucherPayAmount *string `json:"TotalVoucherPayAmount,omitnil,omitempty" name:"TotalVoucherPayAmount"`
 
 	// 合计费用(赠送金)：分账单元总费用，归集费用(赠送金) + 分摊费用(赠送金)
@@ -426,13 +426,13 @@ type AllocationOverviewDetail struct {
 	// 合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)
 	TotalTransferPayAmount *string `json:"TotalTransferPayAmount,omitnil,omitempty" name:"TotalTransferPayAmount"`
 
-	// 归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价
+	// <p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>
 	GatherRealCost *string `json:"GatherRealCost,omitnil,omitempty" name:"GatherRealCost"`
 
-	// 分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
+	// <p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>
 	AllocateRealCost *string `json:"AllocateRealCost,omitnil,omitempty" name:"AllocateRealCost"`
 
-	// 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+	// <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 
 	// 占比(折后总额)：本分账单元合计费用(折后总额)/合计费用(折后总额)*100%
@@ -473,23 +473,23 @@ type AllocationOverviewNode struct {
 }
 
 type AllocationOverviewTotal struct {
-	// 总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计
+	// <p>优惠后总价，单位为元</p><p>总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 
-	// 现金： 现金费用合计
+	// <p>现金支付金额，单位为元</p><p>现金： 现金费用合计</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CashPayAmount *string `json:"CashPayAmount,omitnil,omitempty" name:"CashPayAmount"`
 
-	// 赠送金：赠送金费用合计
+	// <p>激励支付金额，单位为元</p><p>赠送金：赠送金费用合计</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	IncentivePayAmount *string `json:"IncentivePayAmount,omitnil,omitempty" name:"IncentivePayAmount"`
 
-	// 优惠券：优惠券费用合计
+	// <p>代金券支付金额，单位为元</p><p>优惠券：优惠券费用合计</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	VoucherPayAmount *string `json:"VoucherPayAmount,omitnil,omitempty" name:"VoucherPayAmount"`
 
-	// 分成金：分成金费用合计
+	// <p>分成金支付金额，单位为元</p><p>分成金：分成金费用合计</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TransferPayAmount *string `json:"TransferPayAmount,omitnil,omitempty" name:"TransferPayAmount"`
 }
@@ -527,10 +527,7 @@ type AllocationRuleExpression struct {
 	// actionType - 交易类型
 	RuleKey *string `json:"RuleKey,omitnil,omitempty" name:"RuleKey"`
 
-	// 分账维度规则
-	// 枚举值：
-	// in - 是
-	// not in - 不是
+	// <p>操作符</p><p>分账维度规则<br>枚举值：<br>in - 是<br>not in - 不是</p>
 	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
 
 	// 分账维度值，例如当RuleKey为businessCode时，["p_cbs","p_sqlserver"]表示产品一层是"p_cbs","p_sqlserver"的费用
@@ -640,7 +637,7 @@ type AllocationSummaryByBusiness struct {
 	// 分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
 	AllocateRealCost *string `json:"AllocateRealCost,omitnil,omitempty" name:"AllocateRealCost"`
 
-	// 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+	// <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 
 	// 占比(折后总额)：本分账单元合计费用(折后总额)/合计费用(折后总额)*100%
@@ -661,13 +658,13 @@ type AllocationSummaryByBusiness struct {
 	// 产品名称：用户所采购的各类云产品
 	BusinessCodeName *string `json:"BusinessCodeName,omitnil,omitempty" name:"BusinessCodeName"`
 
-	// 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+	// <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
 	TotalCost *string `json:"TotalCost,omitnil,omitempty" name:"TotalCost"`
 
-	// 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+	// <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
 	RICost *string `json:"RICost,omitnil,omitempty" name:"RICost"`
 
-	// 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+	// <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
 	SPCost *string `json:"SPCost,omitnil,omitempty" name:"SPCost"`
 
 	// 现金账户支出(元)：通过现金账户支付的金额
@@ -682,7 +679,7 @@ type AllocationSummaryByBusiness struct {
 	// 分成账户支出(元)：通过分成金账户支付的金额
 	TransferPayAmount *string `json:"TransferPayAmount,omitnil,omitempty" name:"TransferPayAmount"`
 
-	// 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+	// <p>分摊后实际总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
 	AllocationRealTotalCost *string `json:"AllocationRealTotalCost,omitnil,omitempty" name:"AllocationRealTotalCost"`
 }
 
@@ -768,16 +765,16 @@ type AllocationSummaryByItem struct {
 	// -1 - 未分配
 	AllocationType *int64 `json:"AllocationType,omitnil,omitempty" name:"AllocationType"`
 
-	// 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+	// <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
 	TotalCost *string `json:"TotalCost,omitnil,omitempty" name:"TotalCost"`
 
 	// 预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长
 	RiTimeSpan *string `json:"RiTimeSpan,omitnil,omitempty" name:"RiTimeSpan"`
 
-	// 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+	// <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
 	RiCost *string `json:"RiCost,omitnil,omitempty" name:"RiCost"`
 
-	// 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+	// <p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 
 	// 现金账户支出(元)：通过现金账户支付的金额
@@ -822,7 +819,7 @@ type AllocationSummaryByItem struct {
 	// 结束使用时间：产品服务结束使用时间
 	FeeEndTime *string `json:"FeeEndTime,omitnil,omitempty" name:"FeeEndTime"`
 
-	// 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+	// <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
 	SPCost *string `json:"SPCost,omitnil,omitempty" name:"SPCost"`
 
 	// 国内国际编码
@@ -869,7 +866,7 @@ type AllocationSummaryByItem struct {
 	// 混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价
 	BlendedDiscount *string `json:"BlendedDiscount,omitnil,omitempty" name:"BlendedDiscount"`
 
-	// 价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+	// <p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
 	PriceInfo []*string `json:"PriceInfo,omitnil,omitempty" name:"PriceInfo"`
 
 	// 计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配
@@ -881,13 +878,13 @@ type AllocationSummaryByItem struct {
 	// 配置描述：资源配置规格信息
 	ComponentConfig *string `json:"ComponentConfig,omitnil,omitempty" name:"ComponentConfig"`
 
-	// SPDeduction
+	// <p>节省计划抵扣金额</p>
 	SPDeduction *string `json:"SPDeduction,omitnil,omitempty" name:"SPDeduction"`
 
 	// 节省计划抵扣率：节省计划可用余额额度范围内，节省计划对于此组件打的折扣率
 	SPDeductionRate *string `json:"SPDeductionRate,omitnil,omitempty" name:"SPDeductionRate"`
 
-	// AssociatedOrder
+	// <p>关联单据ID</p>
 	AssociatedOrder *string `json:"AssociatedOrder,omitnil,omitempty" name:"AssociatedOrder"`
 
 	// 当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。
@@ -985,16 +982,16 @@ type AllocationSummaryByResource struct {
 	// -1 -  未分配
 	AllocationType *int64 `json:"AllocationType,omitnil,omitempty" name:"AllocationType"`
 
-	// 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+	// <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
 	TotalCost *string `json:"TotalCost,omitnil,omitempty" name:"TotalCost"`
 
 	// 预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长
 	RiTimeSpan *string `json:"RiTimeSpan,omitnil,omitempty" name:"RiTimeSpan"`
 
-	// 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+	// <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
 	RiCost *string `json:"RiCost,omitnil,omitempty" name:"RiCost"`
 
-	// 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+	// <p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 
 	// 现金账户支出(元)：通过现金账户支付的金额
@@ -1027,7 +1024,7 @@ type AllocationSummaryByResource struct {
 	// 结束使用时间：产品服务结束使用时间
 	FeeEndTime *string `json:"FeeEndTime,omitnil,omitempty" name:"FeeEndTime"`
 
-	// 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+	// <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
 	SPCost *string `json:"SPCost,omitnil,omitempty" name:"SPCost"`
 
 	// 国内国际编码
@@ -1039,7 +1036,7 @@ type AllocationSummaryByResource struct {
 	// 配置描述：对应资源下各组件名称及用量（如组件为用量累加型计费则为合计用量）
 	ComponentConfig *string `json:"ComponentConfig,omitnil,omitempty" name:"ComponentConfig"`
 
-	// SPDeduction
+	// <p>节省计划抵扣金额</p>
 	SPDeduction *string `json:"SPDeduction,omitnil,omitempty" name:"SPDeduction"`
 
 	// 账单月
@@ -1061,7 +1058,7 @@ type AllocationTree struct {
 }
 
 type AllocationTreeNode struct {
-	// 分账单元唯一标识
+	// <p>分账单元唯一标识</p>
 	TreeNodeUniqKey *string `json:"TreeNodeUniqKey,omitnil,omitempty" name:"TreeNodeUniqKey"`
 
 	// 分账单元名称
@@ -1136,10 +1133,10 @@ type AnalyseConditions struct {
 	// <p>组件类型代码</p>
 	ComponentCode *string `json:"ComponentCode,omitnil,omitempty" name:"ComponentCode"`
 
-	// <p>可用区ID：资源所属可用区ID</p>
+	// <p>可用区ID:资源所属可用区 ID</p><p>可通过控制台「地域与可用区」页面获取</p>
 	ZoneIds *string `json:"ZoneIds,omitnil,omitempty" name:"ZoneIds"`
 
-	// <p>地域ID:资源所属地域ID</p>
+	// <p>地域 ID:资源所属地域 ID</p><p>可通过查询接口DescribeBillDetail的RegionId字段获取或控制台「地域与可用区」页面获取</p>
 	RegionIds *string `json:"RegionIds,omitnil,omitempty" name:"RegionIds"`
 
 	// <p>项目ID:资源所属项目ID</p>
@@ -1211,7 +1208,7 @@ type AnalyseProjectDetail struct {
 	// 项目id
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 默认项目
+	// <p>项目名称</p>
 	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
 }
 
@@ -1953,7 +1950,7 @@ type BudgetExtend struct {
 	// 预算名称
 	BudgetName *string `json:"BudgetName,omitnil,omitempty" name:"BudgetName"`
 
-	// 预算额度
+	// <p>预算额度，单位：元</p>
 	BudgetQuota *string `json:"BudgetQuota,omitnil,omitempty" name:"BudgetQuota"`
 
 	// DAY 天，MONTH 月度，QUARTER 季度 ，YEAR 年度
@@ -1965,10 +1962,10 @@ type BudgetExtend struct {
 	// COST 原价，REAL_COST 实际费用，CASH 现金，INCENTIVE 赠送金，VOUCHER 代金券，TRANSFER 分成金，TAX 税，AMOUNT_BEFORE_TAX 现金支付(税前)
 	FeeType *string `json:"FeeType,omitnil,omitempty" name:"FeeType"`
 
-	// 有效期起始时间 2025-01-01
+	// <p>有效期起始时间</p><p>周期为天时格式为 2025-01-01；周期为月时格式为 2025-01</p>
 	PeriodBegin *string `json:"PeriodBegin,omitnil,omitempty" name:"PeriodBegin"`
 
-	// 有效期结束时间  2025-12-01
+	// <p>有效期结束时间</p><p>周期为天时格式为 2025-12-01；周期为月时格式为 2025-12</p>
 	PeriodEnd *string `json:"PeriodEnd,omitnil,omitempty" name:"PeriodEnd"`
 
 	// COST，USAGE，RI，SP
@@ -2021,7 +2018,7 @@ type BudgetExtend struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	HasForecast *string `json:"HasForecast,omitnil,omitempty" name:"HasForecast"`
 
-	// 预测费用
+	// <p>预测费用，单位：元</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ForecastCost *string `json:"ForecastCost,omitnil,omitempty" name:"ForecastCost"`
 
@@ -2029,7 +2026,7 @@ type BudgetExtend struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	ForecastProgress *string `json:"ForecastProgress,omitnil,omitempty" name:"ForecastProgress"`
 
-	// 实际费用
+	// <p>实际费用，单位：元</p>
 	RealCost *string `json:"RealCost,omitnil,omitempty" name:"RealCost"`
 
 	// 自定义发送
@@ -2136,7 +2133,7 @@ type BudgetRemindRecordList struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Orders []*OrderDto `json:"Orders,omitnil,omitempty" name:"Orders"`
 
-	// xml 自定义 count 查询的 statementId 也可以不用指定在分页 statementId 后面加上 _mpCount 例如分页 selectPageById 指定 count 的查询 statementId 设置为 selectPageById_mpCount 即可默认找到该 SQL 执行
+	// <p>分页查询计数标识</p><p>用于预算提醒历史列表分页统计总记录数，由分页组件自动生成，业务侧无需传入</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	CountId *string `json:"CountId,omitnil,omitempty" name:"CountId"`
 
@@ -2196,11 +2193,7 @@ type BudgetRemindRecords struct {
 }
 
 type BudgetSendInfoDto struct {
-	// 通知周期,逗号隔开。
-	// 枚举值:
-	// 周一:1,
-	// 周二:2,
-	// 周天:7
+	// <p>通知周期，使用数字表示星期几（1-7），多个用逗号隔开</p><p>枚举值：</p><ul><li>1： 周一</li><li>2： 周二</li><li>3： 周三</li><li>4： 周四</li><li>5： 周五</li><li>6： 周六</li><li>7： 周日</li></ul>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	WeekDays []*uint64 `json:"WeekDays,omitnil,omitempty" name:"WeekDays"`
 
@@ -2236,7 +2229,7 @@ type BudgetSendInfoDto struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// id
+	// <p>预算提醒配置记录 ID（唯一标识）</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
@@ -2253,7 +2246,7 @@ type BudgetWarn struct {
 	// PERCENTAGE 预算金额的百分比，ABS 固定值
 	CalType *string `json:"CalType,omitnil,omitempty" name:"CalType"`
 
-	// 阈值（大于等于0）
+	// <p>阈值（大于等于0），CalType 为 PERCENTAGE 时为百分比，CalType 为 ABS 时单位为元</p>
 	ThresholdValue *string `json:"ThresholdValue,omitnil,omitempty" name:"ThresholdValue"`
 }
 
@@ -2497,7 +2490,7 @@ type ConsumptionRegionSummaryDataItem struct {
 	// <p>地域名称</p>
 	RegionName *string `json:"RegionName,omitnil,omitempty" name:"RegionName"`
 
-	// <p>折后总价</p>
+	// <p>折后总价，单位：元</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 
 	// <p>趋势</p>
@@ -2506,19 +2499,19 @@ type ConsumptionRegionSummaryDataItem struct {
 	// <p>产品消费详情</p>
 	Business []*ConsumptionBusinessSummaryDataItem `json:"Business,omitnil,omitempty" name:"Business"`
 
-	// <p>现金</p>
+	// <p>现金，单位：元</p>
 	CashPayAmount *string `json:"CashPayAmount,omitnil,omitempty" name:"CashPayAmount"`
 
-	// <p>代金券</p>
+	// <p>代金券，单位：元</p>
 	VoucherPayAmount *string `json:"VoucherPayAmount,omitnil,omitempty" name:"VoucherPayAmount"`
 
-	// <p>赠送金</p>
+	// <p>赠送金，单位：元</p>
 	IncentivePayAmount *string `json:"IncentivePayAmount,omitnil,omitempty" name:"IncentivePayAmount"`
 
-	// <p>分成金</p>
+	// <p>分成金，单位：元</p>
 	TransferPayAmount *string `json:"TransferPayAmount,omitnil,omitempty" name:"TransferPayAmount"`
 
-	// <p>待分摊金额</p><p>剩余待分摊的折后总金额</p>
+	// <p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>
 	LeftRealTotalCost *string `json:"LeftRealTotalCost,omitnil,omitempty" name:"LeftRealTotalCost"`
 }
 
@@ -2543,10 +2536,10 @@ type ConsumptionResourceSummaryDataItem struct {
 	// <p>资源名称</p>
 	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
 
-	// <p>折后总价</p>
+	// <p>折后总价，单位：元</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 
-	// <p>现金花费</p>
+	// <p>现金花费，单位：元</p>
 	CashPayAmount *string `json:"CashPayAmount,omitnil,omitempty" name:"CashPayAmount"`
 
 	// <p>项目ID</p>
@@ -2576,7 +2569,7 @@ type ConsumptionResourceSummaryDataItem struct {
 	// <p>消耗类型</p>
 	ConsumptionTypeName *string `json:"ConsumptionTypeName,omitnil,omitempty" name:"ConsumptionTypeName"`
 
-	// <p>折前价</p>
+	// <p>折前价，单位：元</p>
 	RealCost *string `json:"RealCost,omitnil,omitempty" name:"RealCost"`
 
 	// <p>费用起始时间</p>
@@ -2588,19 +2581,19 @@ type ConsumptionResourceSummaryDataItem struct {
 	// <p>天数</p>
 	DayDiff *string `json:"DayDiff,omitnil,omitempty" name:"DayDiff"`
 
-	// <p>每日消耗</p>
+	// <p>每日消耗，单位：元</p>
 	DailyTotalCost *string `json:"DailyTotalCost,omitnil,omitempty" name:"DailyTotalCost"`
 
 	// <p>订单号</p>
 	OrderId *string `json:"OrderId,omitnil,omitempty" name:"OrderId"`
 
-	// <p>代金券</p>
+	// <p>代金券，单位：元</p>
 	VoucherPayAmount *string `json:"VoucherPayAmount,omitnil,omitempty" name:"VoucherPayAmount"`
 
-	// <p>赠送金</p>
+	// <p>赠送金，单位：元</p>
 	IncentivePayAmount *string `json:"IncentivePayAmount,omitnil,omitempty" name:"IncentivePayAmount"`
 
-	// <p>分成金</p>
+	// <p>分成金，单位：元</p>
 	TransferPayAmount *string `json:"TransferPayAmount,omitnil,omitempty" name:"TransferPayAmount"`
 
 	// <p>支付者UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识</p>
@@ -2657,12 +2650,12 @@ type ConsumptionResourceSummaryDataItem struct {
 	// <p>标签信息</p>
 	Tags *string `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>待分摊金额</p><p>剩余待分摊的折后总金额</p>
+	// <p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>
 	LeftRealTotalCost *string `json:"LeftRealTotalCost,omitnil,omitempty" name:"LeftRealTotalCost"`
 }
 
 type ConsumptionSummaryTotal struct {
-	// 折后总价
+	// <p>折后总价，单位：元</p>
 	RealTotalCost *string `json:"RealTotalCost,omitnil,omitempty" name:"RealTotalCost"`
 }
 
@@ -2670,7 +2663,7 @@ type ConsumptionSummaryTrend struct {
 	// 趋势类型，upward上升/downward下降/none无
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 趋势值，Type为none是该字段值为null
+	// <p>环比变化率，单位：%（百分比），取绝对值并保留两位小数</p><p>趋势值，Type为none时该字段值为null</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
@@ -2716,22 +2709,22 @@ type CostComponentSet struct {
 	// <p>用量单位</p>
 	UsedAmountUnit *string `json:"UsedAmountUnit,omitnil,omitempty" name:"UsedAmountUnit"`
 
-	// <p>原价</p>
+	// <p>原价，单位：元</p>
 	Cost *string `json:"Cost,omitnil,omitempty" name:"Cost"`
 
 	// <p>折扣</p>
 	Discount *string `json:"Discount,omitnil,omitempty" name:"Discount"`
 
-	// <p>折后价</p>
+	// <p>折后价，单位：元</p>
 	RealCost *string `json:"RealCost,omitnil,omitempty" name:"RealCost"`
 
-	// <p>代金券支付金额</p>
+	// <p>代金券支付金额，单位：元</p>
 	VoucherPayAmount *string `json:"VoucherPayAmount,omitnil,omitempty" name:"VoucherPayAmount"`
 
-	// <p>现金支付金额</p>
+	// <p>现金支付金额，单位：元</p>
 	CashPayAmount *string `json:"CashPayAmount,omitnil,omitempty" name:"CashPayAmount"`
 
-	// <p>赠送金支付金额</p>
+	// <p>赠送金支付金额，单位：元</p>
 	IncentivePayAmount *string `json:"IncentivePayAmount,omitnil,omitempty" name:"IncentivePayAmount"`
 
 	// <p>组件类型code</p>
@@ -3116,7 +3109,7 @@ type CreateBudgetResponseParams struct {
 	// 创建预算返回信息
 	Data *BudgetInfoApiResponse `json:"Data,omitnil,omitempty" name:"Data"`
 
-	// create success
+	// <p>创建预算结果信息提示</p><p>创建成功时返回 create success；创建失败时返回对应错误信息</p>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
 	// 返回码
@@ -4960,10 +4953,10 @@ type DescribeAllocationSummaryByItemRequestParams struct {
 	// <p>子产品编码，用作筛选</p>
 	ProductCodes []*string `json:"ProductCodes,omitnil,omitempty" name:"ProductCodes"`
 
-	// <p>地域ID，用作筛选</p>
+	// <p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
 	RegionIds []*string `json:"RegionIds,omitnil,omitempty" name:"RegionIds"`
 
-	// <p>可用区ID，用作筛选</p>
+	// <p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
 	ZoneIds []*string `json:"ZoneIds,omitnil,omitempty" name:"ZoneIds"`
 
 	// <p>实例类型编码，用作筛选</p>
@@ -5033,10 +5026,10 @@ type DescribeAllocationSummaryByItemRequest struct {
 	// <p>子产品编码，用作筛选</p>
 	ProductCodes []*string `json:"ProductCodes,omitnil,omitempty" name:"ProductCodes"`
 
-	// <p>地域ID，用作筛选</p>
+	// <p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
 	RegionIds []*string `json:"RegionIds,omitnil,omitempty" name:"RegionIds"`
 
-	// <p>可用区ID，用作筛选</p>
+	// <p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
 	ZoneIds []*string `json:"ZoneIds,omitnil,omitempty" name:"ZoneIds"`
 
 	// <p>实例类型编码，用作筛选</p>
@@ -5177,10 +5170,10 @@ type DescribeAllocationSummaryByResourceRequestParams struct {
 	// <p>子产品编码，用作筛选</p>
 	ProductCodes []*string `json:"ProductCodes,omitnil,omitempty" name:"ProductCodes"`
 
-	// <p>地域ID，用作筛选</p>
+	// <p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
 	RegionIds []*string `json:"RegionIds,omitnil,omitempty" name:"RegionIds"`
 
-	// <p>可用区ID，用作筛选</p>
+	// <p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
 	ZoneIds []*string `json:"ZoneIds,omitnil,omitempty" name:"ZoneIds"`
 
 	// <p>实例类型编码，用作筛选</p>
@@ -5244,10 +5237,10 @@ type DescribeAllocationSummaryByResourceRequest struct {
 	// <p>子产品编码，用作筛选</p>
 	ProductCodes []*string `json:"ProductCodes,omitnil,omitempty" name:"ProductCodes"`
 
-	// <p>地域ID，用作筛选</p>
+	// <p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
 	RegionIds []*string `json:"RegionIds,omitnil,omitempty" name:"RegionIds"`
 
-	// <p>可用区ID，用作筛选</p>
+	// <p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
 	ZoneIds []*string `json:"ZoneIds,omitnil,omitempty" name:"ZoneIds"`
 
 	// <p>实例类型编码，用作筛选</p>
@@ -7395,7 +7388,7 @@ type DescribeCostDetailRequestParams struct {
 	// <p>付费模式 prePay/postPay</p>
 	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// <p>查询指定资源信息</p>
+	// <p>资源ID，用于查询指定资源信息</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41006">DescribeCostSummaryByResource</a></p><p>可通过 DescribeCostSummaryByResource 接口返回的 Data.ResourceId 获取，或在控制台资源页查看</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
 	// <p>产品名称代码</p>
@@ -7404,7 +7397,7 @@ type DescribeCostDetailRequestParams struct {
 	// <p>项目ID:资源所属项目ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>地域ID</p>
+	// <p>地域ID</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41007">DescribeCostSummaryByRegion</a></p><p>可通过 DescribeCostSummaryByRegion 接口返回的 Data.RegionId 获取，或在控制台地域列表查看</p>
 	RegionId *string `json:"RegionId,omitnil,omitempty" name:"RegionId"`
 }
 
@@ -7435,7 +7428,7 @@ type DescribeCostDetailRequest struct {
 	// <p>付费模式 prePay/postPay</p>
 	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// <p>查询指定资源信息</p>
+	// <p>资源ID，用于查询指定资源信息</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41006">DescribeCostSummaryByResource</a></p><p>可通过 DescribeCostSummaryByResource 接口返回的 Data.ResourceId 获取，或在控制台资源页查看</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
 	// <p>产品名称代码</p>
@@ -7444,7 +7437,7 @@ type DescribeCostDetailRequest struct {
 	// <p>项目ID:资源所属项目ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>地域ID</p>
+	// <p>地域ID</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41007">DescribeCostSummaryByRegion</a></p><p>可通过 DescribeCostSummaryByRegion 接口返回的 Data.RegionId 获取，或在控制台地域列表查看</p>
 	RegionId *string `json:"RegionId,omitnil,omitempty" name:"RegionId"`
 }
 
@@ -8085,10 +8078,10 @@ func (r *DescribeCostSummaryByResourceResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCostSummaryByTagRequestParams struct {
-	// 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+	// <p>周期开始时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+	// <p>周期结束时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// 分账标签键，用户自定义
@@ -8098,10 +8091,10 @@ type DescribeCostSummaryByTagRequestParams struct {
 type DescribeCostSummaryByTagRequest struct {
 	*tchttp.BaseRequest
 	
-	// 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+	// <p>周期开始时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
 	BeginTime *string `json:"BeginTime,omitnil,omitempty" name:"BeginTime"`
 
-	// 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+	// <p>周期结束时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// 分账标签键，用户自定义
@@ -8399,7 +8392,7 @@ type DescribeDosageDetail struct {
 	// 抵扣余量
 	RemainValue *float64 `json:"RemainValue,omitnil,omitempty" name:"RemainValue"`
 
-	// sdkAppId
+	// <p>应用/资源实例 ID</p>
 	SdkAppId *string `json:"SdkAppId,omitnil,omitempty" name:"SdkAppId"`
 
 	// 其他信息
@@ -9328,7 +9321,7 @@ type DescribeVoucherInfoRequestParams struct {
 	// <p>第多少页，默认是1</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>券状态：待使用：unUsed，已使用：xa0used，已发货：delivered，已作废：xa0cancel，已过期：overdue</p>
+	// <p>券状态：待使用：unUsed，已使用：used，已发货：delivered，已作废：cancel，已过期：overdue</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>代金券id</p>
@@ -9404,7 +9397,7 @@ type DescribeVoucherInfoRequest struct {
 	// <p>第多少页，默认是1</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>券状态：待使用：unUsed，已使用：xa0used，已发货：delivered，已作废：xa0cancel，已过期：overdue</p>
+	// <p>券状态：待使用：unUsed，已使用：used，已发货：delivered，已作废：cancel，已过期：overdue</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>代金券id</p>
@@ -9643,7 +9636,7 @@ type DetailSet struct {
 	// 域名
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// 使用数据明细
+	// <p>使用数据明细</p>
 	DetailPoints []*DetailPoint `json:"DetailPoints,omitnil,omitempty" name:"DetailPoints"`
 
 	// 实例ID
@@ -9702,7 +9695,7 @@ type DistributionBillDetail struct {
 	// 操作者UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的 ID 或者角色 ID ）
 	OperateUin *string `json:"OperateUin,omitnil,omitempty" name:"OperateUin"`
 
-	// 标签信息
+	// <p>标签信息</p>
 	Tags []*BillTagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
 
 	// 产品编码
@@ -9720,7 +9713,7 @@ type DistributionBillDetail struct {
 	// 项目ID
 	ProjectId *int64 `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// 价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+	// <p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
 	PriceInfo []*string `json:"PriceInfo,omitnil,omitempty" name:"PriceInfo"`
 
 	// 关联交易单据ID：和本笔交易关联单据 ID，如，冲销订单，记录原订单、重结订单，退费单记录对应的原购买订单号
@@ -10152,9 +10145,7 @@ type ModifyBudgetRequestParams struct {
 	// FIX 固定值，CYCLE 不同值
 	PlanType *string `json:"PlanType,omitnil,omitempty" name:"PlanType"`
 
-	// 预算值额度 
-	// 预算计划类型固定预算时设为定值；
-	// 预算计划类型为CYCLE(计划预算)时传[{"dateDesc":"2025-07","quota":"1000"},{"dateDesc":"2025-08","quota":"2000"}]；
+	// <p>预算值额度，单位：元</p><p>预算计划类型固定预算时设为定值；预算计划类型为CYCLE(计划预算)时传[{&quot;dateDesc&quot;:&quot;2025-07&quot;,&quot;quota&quot;:&quot;1000&quot;},{&quot;dateDesc&quot;:&quot;2025-08&quot;,&quot;quota&quot;:&quot;2000&quot;}]</p>
 	BudgetQuota *string `json:"BudgetQuota,omitnil,omitempty" name:"BudgetQuota"`
 
 	// BILL  系统账单，CONSUMPTION  消耗账单
@@ -10197,9 +10188,7 @@ type ModifyBudgetRequest struct {
 	// FIX 固定值，CYCLE 不同值
 	PlanType *string `json:"PlanType,omitnil,omitempty" name:"PlanType"`
 
-	// 预算值额度 
-	// 预算计划类型固定预算时设为定值；
-	// 预算计划类型为CYCLE(计划预算)时传[{"dateDesc":"2025-07","quota":"1000"},{"dateDesc":"2025-08","quota":"2000"}]；
+	// <p>预算值额度，单位：元</p><p>预算计划类型固定预算时设为定值；预算计划类型为CYCLE(计划预算)时传[{&quot;dateDesc&quot;:&quot;2025-07&quot;,&quot;quota&quot;:&quot;1000&quot;},{&quot;dateDesc&quot;:&quot;2025-08&quot;,&quot;quota&quot;:&quot;2000&quot;}]</p>
 	BudgetQuota *string `json:"BudgetQuota,omitnil,omitempty" name:"BudgetQuota"`
 
 	// BILL  系统账单，CONSUMPTION  消耗账单
@@ -10257,7 +10246,7 @@ type ModifyBudgetResponseParams struct {
 	// 更新预算返回信息
 	Data *BudgetInfoApiResponse `json:"Data,omitnil,omitempty" name:"Data"`
 
-	// update success
+	// <p>更新预算结果信息提示</p><p>成功时返回 update success</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
@@ -10997,26 +10986,26 @@ type TagSummaryOverviewItem struct {
 }
 
 type TagsForm struct {
-	// key
+	// <p>分账标签键</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 
-	// value
+	// <p>分账标签值列表</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	TagValue []*string `json:"TagValue,omitnil,omitempty" name:"TagValue"`
 }
 
 type UinTempAmountModel struct {
-	// 用户uin
+	// <p>用户uin</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// 临时额度
+	// <p>临时额度</p><p>单位：分</p>
 	TempAmount *float64 `json:"TempAmount,omitnil,omitempty" name:"TempAmount"`
 
-	// 开始时间
+	// <p>开始时间</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 结束时间
+	// <p>结束时间</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 }
 

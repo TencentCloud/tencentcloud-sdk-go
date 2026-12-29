@@ -1468,6 +1468,67 @@ func (r *DeleteDiskBackupsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DeleteDiskSecurityConfigurationsRequestParams struct {
+	// 是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+	BindAutoSnapshotPolicy *bool `json:"BindAutoSnapshotPolicy,omitnil,omitempty" name:"BindAutoSnapshotPolicy"`
+
+	// 是否删除BackupDeleteDisk项配置， 为true时，删除
+	BackupDeleteDisk *bool `json:"BackupDeleteDisk,omitnil,omitempty" name:"BackupDeleteDisk"`
+}
+
+type DeleteDiskSecurityConfigurationsRequest struct {
+	*tchttp.BaseRequest
+	
+	// 是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+	BindAutoSnapshotPolicy *bool `json:"BindAutoSnapshotPolicy,omitnil,omitempty" name:"BindAutoSnapshotPolicy"`
+
+	// 是否删除BackupDeleteDisk项配置， 为true时，删除
+	BackupDeleteDisk *bool `json:"BackupDeleteDisk,omitnil,omitempty" name:"BackupDeleteDisk"`
+}
+
+func (r *DeleteDiskSecurityConfigurationsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteDiskSecurityConfigurationsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "BindAutoSnapshotPolicy")
+	delete(f, "BackupDeleteDisk")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteDiskSecurityConfigurationsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteDiskSecurityConfigurationsResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteDiskSecurityConfigurationsResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteDiskSecurityConfigurationsResponseParams `json:"Response"`
+}
+
+func (r *DeleteDiskSecurityConfigurationsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteDiskSecurityConfigurationsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteSnapshotGroupRequestParams struct {
 	// 快照组ID。
 	SnapshotGroupId *string `json:"SnapshotGroupId,omitnil,omitempty" name:"SnapshotGroupId"`
@@ -2019,6 +2080,63 @@ func (r *DescribeDiskConfigQuotaResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeDiskConfigQuotaResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDiskSecurityConfigurationsRequestParams struct {
+
+}
+
+type DescribeDiskSecurityConfigurationsRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DescribeDiskSecurityConfigurationsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDiskSecurityConfigurationsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDiskSecurityConfigurationsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDiskSecurityConfigurationsResponseParams struct {
+	// 默认绑定定期快照策略的可用区集合
+	BindAutoSnapshotPolicy []*string `json:"BindAutoSnapshotPolicy,omitnil,omitempty" name:"BindAutoSnapshotPolicy"`
+
+	// 默认执行被动销毁时快照备份的可用区集合
+	BackupDeleteDisk []*string `json:"BackupDeleteDisk,omitnil,omitempty" name:"BackupDeleteDisk"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDiskSecurityConfigurationsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDiskSecurityConfigurationsResponseParams `json:"Response"`
+}
+
+func (r *DescribeDiskSecurityConfigurationsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDiskSecurityConfigurationsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -4125,6 +4243,67 @@ func (r *ModifyDiskExtraPerformanceResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyDiskExtraPerformanceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyDiskSecurityConfigurationsRequestParams struct {
+	// <p>默认绑定定期快照策略的可用区集合</p>
+	BindAutoSnapshotPolicy []*string `json:"BindAutoSnapshotPolicy,omitnil,omitempty" name:"BindAutoSnapshotPolicy"`
+
+	// <p>默认执行被动销毁时快照备份的可用区集合</p>
+	BackupDeleteDisk []*string `json:"BackupDeleteDisk,omitnil,omitempty" name:"BackupDeleteDisk"`
+}
+
+type ModifyDiskSecurityConfigurationsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>默认绑定定期快照策略的可用区集合</p>
+	BindAutoSnapshotPolicy []*string `json:"BindAutoSnapshotPolicy,omitnil,omitempty" name:"BindAutoSnapshotPolicy"`
+
+	// <p>默认执行被动销毁时快照备份的可用区集合</p>
+	BackupDeleteDisk []*string `json:"BackupDeleteDisk,omitnil,omitempty" name:"BackupDeleteDisk"`
+}
+
+func (r *ModifyDiskSecurityConfigurationsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDiskSecurityConfigurationsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "BindAutoSnapshotPolicy")
+	delete(f, "BackupDeleteDisk")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyDiskSecurityConfigurationsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyDiskSecurityConfigurationsResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyDiskSecurityConfigurationsResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyDiskSecurityConfigurationsResponseParams `json:"Response"`
+}
+
+func (r *ModifyDiskSecurityConfigurationsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDiskSecurityConfigurationsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

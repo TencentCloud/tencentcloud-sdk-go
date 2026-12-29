@@ -1795,6 +1795,86 @@ func (c *Client) CreateBatchQuickSignUrlWithContext(ctx context.Context, request
     return
 }
 
+func NewCreateBatchSignPinsUrlRequest() (request *CreateBatchSignPinsUrlRequest) {
+    request = &CreateBatchSignPinsUrlRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ess", APIVersion, "CreateBatchSignPinsUrl")
+    
+    
+    return
+}
+
+func NewCreateBatchSignPinsUrlResponse() (response *CreateBatchSignPinsUrlResponse) {
+    response = &CreateBatchSignPinsUrlResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateBatchSignPinsUrl
+// 通过此接口，可以创建小程序的批量设置员工授权pin码链接，企业员工可通过此链接跳转至小程序进行批量设置pin码。请确保生成链接时，该员工已经**加入**对应企业。
+//
+// 
+//
+// 注意事项：
+//
+// - 使用此接口生成链接，需要贵企业先开通 <font color="red">企业授权签署</font>功能。您可以在 <b>【腾讯电子签网页端控制台】->【更多】->【高级签署能力】</b>中找到该功能。
+//
+// - 一次最多可以对**50**个企业设置pin码。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_API = "InternalError.Api"
+//  INTERNALERROR_DB = "InternalError.Db"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  UNAUTHORIZEDOPERATION_NOPERMISSIONFEATURE = "UnauthorizedOperation.NoPermissionFeature"
+func (c *Client) CreateBatchSignPinsUrl(request *CreateBatchSignPinsUrlRequest) (response *CreateBatchSignPinsUrlResponse, err error) {
+    return c.CreateBatchSignPinsUrlWithContext(context.Background(), request)
+}
+
+// CreateBatchSignPinsUrl
+// 通过此接口，可以创建小程序的批量设置员工授权pin码链接，企业员工可通过此链接跳转至小程序进行批量设置pin码。请确保生成链接时，该员工已经**加入**对应企业。
+//
+// 
+//
+// 注意事项：
+//
+// - 使用此接口生成链接，需要贵企业先开通 <font color="red">企业授权签署</font>功能。您可以在 <b>【腾讯电子签网页端控制台】->【更多】->【高级签署能力】</b>中找到该功能。
+//
+// - 一次最多可以对**50**个企业设置pin码。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_API = "InternalError.Api"
+//  INTERNALERROR_DB = "InternalError.Db"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  UNAUTHORIZEDOPERATION_NOPERMISSIONFEATURE = "UnauthorizedOperation.NoPermissionFeature"
+func (c *Client) CreateBatchSignPinsUrlWithContext(ctx context.Context, request *CreateBatchSignPinsUrlRequest) (response *CreateBatchSignPinsUrlResponse, err error) {
+    if request == nil {
+        request = NewCreateBatchSignPinsUrlRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ess", APIVersion, "CreateBatchSignPinsUrl")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateBatchSignPinsUrl require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateBatchSignPinsUrlResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateBatchSignUrlRequest() (request *CreateBatchSignUrlRequest) {
     request = &CreateBatchSignUrlRequest{
         BaseRequest: &tchttp.BaseRequest{},

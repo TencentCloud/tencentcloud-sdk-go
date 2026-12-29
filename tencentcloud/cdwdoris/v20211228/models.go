@@ -4597,6 +4597,21 @@ type InstanceInfo struct {
 
 	// <p>缓存盘介质：任一计算组为单副本SSD即ELASTIC_REMOTE_SSD（不支持变配多可用区部署等），否则为默认计算组介质；非存算分离为空</p>
 	CacheDiskType *string `json:"CacheDiskType,omitnil,omitempty" name:"CacheDiskType"`
+
+	// <p>SSL指纹</p>
+	SslFingerprint *string `json:"SslFingerprint,omitnil,omitempty" name:"SslFingerprint"`
+
+	// <p>SSL过期时间</p>
+	SslExpireTime *string `json:"SslExpireTime,omitnil,omitempty" name:"SslExpireTime"`
+
+	// <p>SSL证书来源</p>
+	SslCertSource *string `json:"SslCertSource,omitnil,omitempty" name:"SslCertSource"`
+
+	// <p>内核升级信息</p>
+	KernelUpgradeInfo *KernelUpgradeInfo `json:"KernelUpgradeInfo,omitnil,omitempty" name:"KernelUpgradeInfo"`
+
+	// <p>集群是否开启内表 Ranger 鉴权</p>
+	RangerDorisEnabled *bool `json:"RangerDorisEnabled,omitnil,omitempty" name:"RangerDorisEnabled"`
 }
 
 type InstanceNode struct {
@@ -4682,6 +4697,26 @@ type InstanceOperation struct {
 
 	// 计算组id
 	ComputerGroupId *string `json:"ComputerGroupId,omitnil,omitempty" name:"ComputerGroupId"`
+}
+
+type KernelUpgradeInfo struct {
+	// <p>目标内核版本号</p>
+	TargetVersion *string `json:"TargetVersion,omitnil,omitempty" name:"TargetVersion"`
+
+	// <p>目标内核完整构建版本号</p>
+	TargetBuildVersion *string `json:"TargetBuildVersion,omitnil,omitempty" name:"TargetBuildVersion"`
+
+	// <p>内核版本升级内容说明</p>
+	UpgradeContent *string `json:"UpgradeContent,omitnil,omitempty" name:"UpgradeContent"`
+
+	// <p>升级风险提示</p>
+	RiskNotice *string `json:"RiskNotice,omitnil,omitempty" name:"RiskNotice"`
+
+	// <p>待执行的预约升级任务 ID</p>
+	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>预约升级时间，格式为 YYYY-MM-DD HH:mm:ss</p>
+	ExecuteTime *string `json:"ExecuteTime,omitnil,omitempty" name:"ExecuteTime"`
 }
 
 // Predefined struct for user
@@ -6208,27 +6243,33 @@ type ResourceSpec struct {
 
 // Predefined struct for user
 type RestartClusterForConfigsRequestParams struct {
-	// 集群ID，例如cdwch-xxxx
+	// <p>集群ID，例如cdwch-xxxx</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 配置文件名称
+	// <p>配置文件名称</p>
 	ConfigName *string `json:"ConfigName,omitnil,omitempty" name:"ConfigName"`
 
-	// grace_restart为优雅滚动重启 不填默认立刻重启
+	// <p>grace_restart为优雅滚动重启 不填默认立刻重启</p>
 	OperationType *string `json:"OperationType,omitnil,omitempty" name:"OperationType"`
+
+	// <p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+	GracefulWaitingTime *int64 `json:"GracefulWaitingTime,omitnil,omitempty" name:"GracefulWaitingTime"`
 }
 
 type RestartClusterForConfigsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群ID，例如cdwch-xxxx
+	// <p>集群ID，例如cdwch-xxxx</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 配置文件名称
+	// <p>配置文件名称</p>
 	ConfigName *string `json:"ConfigName,omitnil,omitempty" name:"ConfigName"`
 
-	// grace_restart为优雅滚动重启 不填默认立刻重启
+	// <p>grace_restart为优雅滚动重启 不填默认立刻重启</p>
 	OperationType *string `json:"OperationType,omitnil,omitempty" name:"OperationType"`
+
+	// <p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+	GracefulWaitingTime *int64 `json:"GracefulWaitingTime,omitnil,omitempty" name:"GracefulWaitingTime"`
 }
 
 func (r *RestartClusterForConfigsRequest) ToJsonString() string {
@@ -6246,6 +6287,7 @@ func (r *RestartClusterForConfigsRequest) FromJsonString(s string) error {
 	delete(f, "InstanceId")
 	delete(f, "ConfigName")
 	delete(f, "OperationType")
+	delete(f, "GracefulWaitingTime")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RestartClusterForConfigsRequest has unknown keys!", "")
 	}
@@ -6254,10 +6296,10 @@ func (r *RestartClusterForConfigsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RestartClusterForConfigsResponseParams struct {
-	// 流程相关信息
+	// <p>流程相关信息</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
-	// 错误信息
+	// <p>错误信息</p>
 	ErrorMsg *string `json:"ErrorMsg,omitnil,omitempty" name:"ErrorMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -6282,39 +6324,45 @@ func (r *RestartClusterForConfigsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RestartClusterForNodeRequestParams struct {
-	// 集群ID，例如cdwch-xxxx
+	// <p>集群ID，例如cdwch-xxxx</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 配置文件名称
+	// <p>配置文件名称</p>
 	ConfigName *string `json:"ConfigName,omitnil,omitempty" name:"ConfigName"`
 
-	// 每次重启的批次
+	// <p>每次重启的批次</p>
 	BatchSize *int64 `json:"BatchSize,omitnil,omitempty" name:"BatchSize"`
 
-	// 重启节点
+	// <p>重启节点</p>
 	NodeList []*string `json:"NodeList,omitnil,omitempty" name:"NodeList"`
 
-	// false表示非滚动重启，true表示滚动重启
+	// <p>false表示非滚动重启，true表示滚动重启</p>
 	RollingRestart *bool `json:"RollingRestart,omitnil,omitempty" name:"RollingRestart"`
+
+	// <p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+	GracefulWaitingTime *int64 `json:"GracefulWaitingTime,omitnil,omitempty" name:"GracefulWaitingTime"`
 }
 
 type RestartClusterForNodeRequest struct {
 	*tchttp.BaseRequest
 	
-	// 集群ID，例如cdwch-xxxx
+	// <p>集群ID，例如cdwch-xxxx</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 配置文件名称
+	// <p>配置文件名称</p>
 	ConfigName *string `json:"ConfigName,omitnil,omitempty" name:"ConfigName"`
 
-	// 每次重启的批次
+	// <p>每次重启的批次</p>
 	BatchSize *int64 `json:"BatchSize,omitnil,omitempty" name:"BatchSize"`
 
-	// 重启节点
+	// <p>重启节点</p>
 	NodeList []*string `json:"NodeList,omitnil,omitempty" name:"NodeList"`
 
-	// false表示非滚动重启，true表示滚动重启
+	// <p>false表示非滚动重启，true表示滚动重启</p>
 	RollingRestart *bool `json:"RollingRestart,omitnil,omitempty" name:"RollingRestart"`
+
+	// <p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+	GracefulWaitingTime *int64 `json:"GracefulWaitingTime,omitnil,omitempty" name:"GracefulWaitingTime"`
 }
 
 func (r *RestartClusterForNodeRequest) ToJsonString() string {
@@ -6334,6 +6382,7 @@ func (r *RestartClusterForNodeRequest) FromJsonString(s string) error {
 	delete(f, "BatchSize")
 	delete(f, "NodeList")
 	delete(f, "RollingRestart")
+	delete(f, "GracefulWaitingTime")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "RestartClusterForNodeRequest has unknown keys!", "")
 	}
@@ -6342,10 +6391,10 @@ func (r *RestartClusterForNodeRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RestartClusterForNodeResponseParams struct {
-	// 流程相关信息
+	// <p>流程相关信息</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
-	// 错误信息
+	// <p>错误信息</p>
 	ErrorMsg *string `json:"ErrorMsg,omitnil,omitempty" name:"ErrorMsg"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

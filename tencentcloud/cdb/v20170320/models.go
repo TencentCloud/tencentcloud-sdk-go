@@ -11984,12 +11984,21 @@ type LocalBinlogConfigDefault struct {
 
 // Predefined struct for user
 type LockAccountRequestParams struct {
+	// <p>实例ID，格式如：cdb-c1nl9rpv</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
+	// <p>待锁定的账号列表，支持批量操作</p>
+	Accounts []*Account `json:"Accounts,omitnil,omitempty" name:"Accounts"`
 }
 
 type LockAccountRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>实例ID，格式如：cdb-c1nl9rpv</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>待锁定的账号列表，支持批量操作</p>
+	Accounts []*Account `json:"Accounts,omitnil,omitempty" name:"Accounts"`
 }
 
 func (r *LockAccountRequest) ToJsonString() string {
@@ -12004,7 +12013,8 @@ func (r *LockAccountRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "InstanceId")
+	delete(f, "Accounts")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "LockAccountRequest has unknown keys!", "")
 	}
@@ -17730,12 +17740,21 @@ type TimeIntervalStrategy struct {
 
 // Predefined struct for user
 type UnlockAccountRequestParams struct {
+	// <p>实例ID，格式如：cdb-c1nl9rpv</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
+	// <p>待解锁的账号列表，支持批量操作</p>
+	Accounts []*Account `json:"Accounts,omitnil,omitempty" name:"Accounts"`
 }
 
 type UnlockAccountRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>实例ID，格式如：cdb-c1nl9rpv</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>待解锁的账号列表，支持批量操作</p>
+	Accounts []*Account `json:"Accounts,omitnil,omitempty" name:"Accounts"`
 }
 
 func (r *UnlockAccountRequest) ToJsonString() string {
@@ -17750,7 +17769,8 @@ func (r *UnlockAccountRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "InstanceId")
+	delete(f, "Accounts")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UnlockAccountRequest has unknown keys!", "")
 	}

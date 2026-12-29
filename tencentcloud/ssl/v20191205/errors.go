@@ -254,6 +254,9 @@ const (
 	// 权益包不存在。
 	FAILEDOPERATION_PACKAGENOTFOUND = "FailedOperation.PackageNotFound"
 
+	// 删除失败，付费证书需吊销后才能删除。
+	FAILEDOPERATION_PAIDCERTNEEDREVOKEFIRST = "FailedOperation.PaidCertNeedRevokeFirst"
+
 	// 续费证书未颁发，无法执行删除操作。
 	FAILEDOPERATION_RENEWNOTISSUED = "FailedOperation.RenewNotIssued"
 

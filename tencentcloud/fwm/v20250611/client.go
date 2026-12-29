@@ -1747,6 +1747,8 @@ func NewDescribeSecurityGroupRulesResponse() (response *DescribeSecurityGroupRul
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 func (c *Client) DescribeSecurityGroupRules(request *DescribeSecurityGroupRulesRequest) (response *DescribeSecurityGroupRulesResponse, err error) {
     return c.DescribeSecurityGroupRulesWithContext(context.Background(), request)
 }
@@ -1758,6 +1760,8 @@ func (c *Client) DescribeSecurityGroupRules(request *DescribeSecurityGroupRulesR
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_NOTFOUND = "ResourceNotFound.NotFound"
 func (c *Client) DescribeSecurityGroupRulesWithContext(ctx context.Context, request *DescribeSecurityGroupRulesRequest) (response *DescribeSecurityGroupRulesResponse, err error) {
     if request == nil {
         request = NewDescribeSecurityGroupRulesRequest()

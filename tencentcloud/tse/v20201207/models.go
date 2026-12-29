@@ -1516,75 +1516,100 @@ type CloudNativeAPIGatewayCanaryRuleCondition struct {
 }
 
 type CloudNativeAPIGatewayConfig struct {
-	// 控制台类型。
+	// <p>控制台类型。</p>
 	ConsoleType *string `json:"ConsoleType,omitnil,omitempty" name:"ConsoleType"`
 
-	// HTTP链接地址。
+	// <p>HTTP链接地址。</p>
 	HttpUrl *string `json:"HttpUrl,omitnil,omitempty" name:"HttpUrl"`
 
-	// HTTPS链接地址。
+	// <p>HTTPS链接地址。</p>
 	HttpsUrl *string `json:"HttpsUrl,omitnil,omitempty" name:"HttpsUrl"`
 
-	// 网络类型, Open|Internal。
+	// <p>网络类型, Open|Internal。</p>
 	NetType *string `json:"NetType,omitnil,omitempty" name:"NetType"`
 
-	// 管理员用户名。
+	// <p>管理员用户名。</p>
 	AdminUser *string `json:"AdminUser,omitnil,omitempty" name:"AdminUser"`
 
-	// 管理员密码。
+	// <p>管理员密码。</p>
 	AdminPassword *string `json:"AdminPassword,omitnil,omitempty" name:"AdminPassword"`
 
-	// 网络状态, Open|Closed|Updating
+	// <p>网络状态, Open|Closed|Updating</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 网络访问策略
+	// <p>网络访问策略</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AccessControl *NetworkAccessControl `json:"AccessControl,omitnil,omitempty" name:"AccessControl"`
 
-	// 内网子网 ID
+	// <p>内网子网 ID</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 内网VPC ID
+	// <p>内网VPC ID</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 负载均衡的描述
+	// <p>负载均衡的描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 负载均衡的规格类型
+	// <p>负载均衡的规格类型</p>
 	SlaType *string `json:"SlaType,omitnil,omitempty" name:"SlaType"`
 
-	// clb规格名称
+	// <p>clb规格名称</p>
 	SlaName *string `json:"SlaName,omitnil,omitempty" name:"SlaName"`
 
-	// clb vip
+	// <p>clb vip</p>
 	Vip *string `json:"Vip,omitnil,omitempty" name:"Vip"`
 
-	// 带宽
+	// <p>带宽</p>
 	InternetMaxBandwidthOut *uint64 `json:"InternetMaxBandwidthOut,omitnil,omitempty" name:"InternetMaxBandwidthOut"`
 
-	// 是否多可用区
+	// <p>是否多可用区</p>
 	MultiZoneFlag *bool `json:"MultiZoneFlag,omitnil,omitempty" name:"MultiZoneFlag"`
 
-	// 主可用区
+	// <p>主可用区</p>
 	MasterZoneId *string `json:"MasterZoneId,omitnil,omitempty" name:"MasterZoneId"`
 
-	// 备可用区
+	// <p>备可用区</p>
 	SlaveZoneId *string `json:"SlaveZoneId,omitnil,omitempty" name:"SlaveZoneId"`
 
-	// 主可用区名称
+	// <p>主可用区名称</p>
 	MasterZoneName *string `json:"MasterZoneName,omitnil,omitempty" name:"MasterZoneName"`
 
-	// 备可用区名称
+	// <p>备可用区名称</p>
 	SlaveZoneName *string `json:"SlaveZoneName,omitnil,omitempty" name:"SlaveZoneName"`
 
-	// 网络 id
+	// <p>网络 id</p>
 	NetworkId *string `json:"NetworkId,omitnil,omitempty" name:"NetworkId"`
 
-	// 是否为新 ipv6 CLB
+	// <p>是否为新 ipv6 CLB</p>
 	IPV6FullChain *bool `json:"IPV6FullChain,omitnil,omitempty" name:"IPV6FullChain"`
 
-	// 负载均衡个性化配置内容
+	// <p>负载均衡个性化配置内容</p>
 	CustomizedConfigContent *string `json:"CustomizedConfigContent,omitnil,omitempty" name:"CustomizedConfigContent"`
+
+	// <p>是否开启了HTTPS强制跳转</p>
+	ForceHTTPSRedirect *bool `json:"ForceHTTPSRedirect,omitnil,omitempty" name:"ForceHTTPSRedirect"`
+
+	// <p>HTTPS强制跳转任务的状态</p><p>枚举值：</p><ul><li>Finished： 任务完成</li><li>Updating： 任务更新中</li><li>Failed： 任务失败</li></ul>
+	ForceHTTPSRedirectTaskStatus *string `json:"ForceHTTPSRedirectTaskStatus,omitnil,omitempty" name:"ForceHTTPSRedirectTaskStatus"`
+
+	// <p>能否配置HTTPS强制跳转</p>
+	ForceHTTPSRedirectConfigurable *bool `json:"ForceHTTPSRedirectConfigurable,omitnil,omitempty" name:"ForceHTTPSRedirectConfigurable"`
+
+	// <p>云防火墙终端节点 ID，空表示未绑定。只在公网 IPv4 上回显 ACL，不查询 CLB。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CloudFirewallEndPointId *string `json:"CloudFirewallEndPointId,omitnil,omitempty" name:"CloudFirewallEndPointId"`
+
+	// <p>云防火墙终端节点服务 ID，空表示未绑定。只在公网 IPv4 上回显 ACL，不查询 CLB。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CloudFirewallEndPointServiceId *string `json:"CloudFirewallEndPointServiceId,omitnil,omitempty" name:"CloudFirewallEndPointServiceId"`
+
+	// <p>内网 CLB 类型：L4 / L7（ResolveAclLoadBalancerType 权威口径）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LoadBalancerType *string `json:"LoadBalancerType,omitnil,omitempty" name:"LoadBalancerType"`
+
+	// <p>是否可切换类型（云梯=false、状态非 Open=false）</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	LoadBalancerTypeEditable *bool `json:"LoadBalancerTypeEditable,omitnil,omitempty" name:"LoadBalancerTypeEditable"`
 }
 
 type CloudNativeAPIGatewayLLMModelAPI struct {
@@ -15213,6 +15238,21 @@ type GovernanceServiceInput struct {
 	ExtendedMetadata []*ExtendedMetadata `json:"ExtendedMetadata,omitnil,omitempty" name:"ExtendedMetadata"`
 }
 
+type HostCertStatus struct {
+	// <p>域名</p>
+	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>证书状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>证书 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CertId *string `json:"CertId,omitnil,omitempty" name:"CertId"`
+
+	// <p>证书来源：ssl=可跳 / native=不可跳</p>
+	CertSource *string `json:"CertSource,omitnil,omitempty" name:"CertSource"`
+}
+
 type InstancePort struct {
 	// 监听的 http 端口范围。
 	HttpPort *string `json:"HttpPort,omitnil,omitempty" name:"HttpPort"`
@@ -15378,31 +15418,31 @@ type KongRoutePreview struct {
 	// <p>服务名字</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>无</p>
+	// <p>HTTP 方法列表。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Methods []*string `json:"Methods,omitnil,omitempty" name:"Methods"`
 
-	// <p>无</p>
+	// <p>路径列表。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Paths []*string `json:"Paths,omitnil,omitempty" name:"Paths"`
 
-	// <p>无</p>
+	// <p>域名列表。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
 
-	// <p>无</p>
+	// <p>协议列表。</p>
 	Protocols []*string `json:"Protocols,omitnil,omitempty" name:"Protocols"`
 
-	// <p>无</p>
+	// <p>是否保留 Host 头。</p>
 	PreserveHost *bool `json:"PreserveHost,omitnil,omitempty" name:"PreserveHost"`
 
-	// <p>无</p>
+	// <p>HTTPS 重定向状态码。</p>
 	HttpsRedirectStatusCode *int64 `json:"HttpsRedirectStatusCode,omitnil,omitempty" name:"HttpsRedirectStatusCode"`
 
-	// <p>无</p>
+	// <p>是否去除匹配的路径前缀。</p>
 	StripPath *bool `json:"StripPath,omitnil,omitempty" name:"StripPath"`
 
-	// <p>无</p>
+	// <p>创建时间。</p>
 	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
 	// <p>是否开启了强制HTTPS</p>
@@ -15420,7 +15460,7 @@ type KongRoutePreview struct {
 	// <p>目的端口</p>
 	DestinationPorts []*uint64 `json:"DestinationPorts,omitnil,omitempty" name:"DestinationPorts"`
 
-	// <p>路由的Headers</p>
+	// <p>路由匹配的 Headers 键值列表</p>
 	Headers []*KVMapping `json:"Headers,omitnil,omitempty" name:"Headers"`
 
 	// <p>是否缓存请求body，默认true</p>
@@ -15447,6 +15487,13 @@ type KongRoutePreview struct {
 
 	// <p>路由超时配置的来源。</p>
 	TimeoutSource *string `json:"TimeoutSource,omitnil,omitempty" name:"TimeoutSource"`
+
+	// <p>路由各 Host 的证书状态列表</p>
+	HostCerts []*HostCertStatus `json:"HostCerts,omitnil,omitempty" name:"HostCerts"`
+
+	// <p>熔断标识：路由 route/inherited，服务 service；空串/缺失=无标识</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BreakerBadge *string `json:"BreakerBadge,omitnil,omitempty" name:"BreakerBadge"`
 }
 
 type KongServiceDetail struct {
@@ -15541,6 +15588,14 @@ type KongServicePreview struct {
 	// <p>请求路径</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>该服务是否有服务级熔断策略。service=有，前端显示 [熔断]；空字符串=无，不显示</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BreakerBadge *string `json:"BreakerBadge,omitnil,omitempty" name:"BreakerBadge"`
+
+	// <p>该服务是否被别的熔断策略当作降级目标。referenced=被至少一个策略引用，前端显示 [降级目标]；空字符串=没有被引用，不显示</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FallbackTargetBadge *string `json:"FallbackTargetBadge,omitnil,omitempty" name:"FallbackTargetBadge"`
 }
 
 type KongServiceRoute struct {
@@ -15594,7 +15649,7 @@ type KongTarget struct {
 	// <p>创建时间</p>
 	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
-	// <p>CVM实例ID</p>
+	// <p>Target 对应的 CVM 实例 ID。查询时由网关按 Target IP 在当前 VPC 反查得到；非 CVM 后端为空。</p>
 	CvmInstanceId *string `json:"CvmInstanceId,omitnil,omitempty" name:"CvmInstanceId"`
 
 	// <p>CVM实例名称</p>
@@ -15614,74 +15669,89 @@ type KongTarget struct {
 }
 
 type KongUpstreamInfo struct {
-	// IP或域名
+	// <p>IP或域名</p>
 	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
 
-	// 端口
+	// <p>端口</p>
 	Port *int64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 服务来源ID
+	// <p>服务来源 ID。可通过 DescribeNativeGatewayServiceSources（查询网关服务来源实例列表）获取，或在控制台查看。</p>
 	SourceID *string `json:"SourceID,omitnil,omitempty" name:"SourceID"`
 
-	// 命名空间
+	// <p>命名空间</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 服务（注册中心或Kubernetes中的服务）名字
+	// <p>服务（注册中心或Kubernetes中的服务）名字</p>
 	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
 
-	// 服务后端类型是IPList时提供
+	// <p>服务后端类型是IPList时提供</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Targets []*KongTarget `json:"Targets,omitnil,omitempty" name:"Targets"`
 
-	// 服务来源类型
+	// <p>服务来源类型</p>
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
-	// SCF函数类型
+	// <p>SCF函数类型</p>
 	ScfType *string `json:"ScfType,omitnil,omitempty" name:"ScfType"`
 
-	// SCF函数命名空间
+	// <p>SCF函数命名空间</p>
 	ScfNamespace *string `json:"ScfNamespace,omitnil,omitempty" name:"ScfNamespace"`
 
-	// SCF函数名
+	// <p>SCF函数名</p>
 	ScfLambdaName *string `json:"ScfLambdaName,omitnil,omitempty" name:"ScfLambdaName"`
 
-	// SCF函数版本
+	// <p>SCF函数版本</p>
 	ScfLambdaQualifier *string `json:"ScfLambdaQualifier,omitnil,omitempty" name:"ScfLambdaQualifier"`
 
-	// 冷启动时间，单位秒
+	// <p>冷启动时间，单位秒</p>
 	SlowStart *int64 `json:"SlowStart,omitnil,omitempty" name:"SlowStart"`
 
-	// 负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing
+	// <p>负载均衡算法，默认为 round-robin，还支持 least-connections、consistent-hashing</p>
 	Algorithm *string `json:"Algorithm,omitnil,omitempty" name:"Algorithm"`
 
-	// CVM弹性伸缩组ID
+	// <p>一致性哈希依据。取值 ip、header、cookie。仅 Algorithm 为 consistent-hashing 时有效</p>
+	HashOn *string `json:"HashOn,omitnil,omitempty" name:"HashOn"`
+
+	// <p>HashOn 为 header 时的请求 Header 名称，字符为数字、大小写字母、下划线和连字符</p>
+	HashOnHeader *string `json:"HashOnHeader,omitnil,omitempty" name:"HashOnHeader"`
+
+	// <p>HashOn 为 cookie 时的 Cookie 名称，字符为数字、大小写字母、下划线和连字符</p>
+	HashOnCookie *string `json:"HashOnCookie,omitnil,omitempty" name:"HashOnCookie"`
+
+	// <p>HashOn 为 cookie 时的 Cookie 路径。不传时为 /，必须以 / 开头</p>
+	HashOnCookiePath *string `json:"HashOnCookiePath,omitnil,omitempty" name:"HashOnCookiePath"`
+
+	// <p>一致性哈希的槽位数，范围 10 到 2147483647。仅 Algorithm 为 consistent-hashing 时有效</p>
+	Slots *int64 `json:"Slots,omitnil,omitempty" name:"Slots"`
+
+	// <p>CVM 弹性伸缩组 ID，仅 UpstreamType 为 IPList 时有效。可通过弹性伸缩控制台或 DescribeAutoScalingGroups 获取，且伸缩组 VPC 须与网关 VPC 一致。</p>
 	AutoScalingGroupID *string `json:"AutoScalingGroupID,omitnil,omitempty" name:"AutoScalingGroupID"`
 
-	// CVM弹性伸缩组端口
+	// <p>CVM弹性伸缩组端口</p>
 	AutoScalingCvmPort *uint64 `json:"AutoScalingCvmPort,omitnil,omitempty" name:"AutoScalingCvmPort"`
 
-	// CVM弹性伸缩组使用的CVM TAT命令状态
+	// <p>CVM弹性伸缩组使用的CVM TAT命令状态</p>
 	AutoScalingTatCmdStatus *string `json:"AutoScalingTatCmdStatus,omitnil,omitempty" name:"AutoScalingTatCmdStatus"`
 
-	// CVM弹性伸缩组生命周期挂钩状态
+	// <p>CVM弹性伸缩组生命周期挂钩状态</p>
 	AutoScalingHookStatus *string `json:"AutoScalingHookStatus,omitnil,omitempty" name:"AutoScalingHookStatus"`
 
-	// 服务来源的名字
+	// <p>服务来源的名字</p>
 	SourceName *string `json:"SourceName,omitnil,omitempty" name:"SourceName"`
 
-	// 精确的服务来源类型，新建服务来源时候传入的类型
+	// <p>精确的服务来源类型，新建服务来源时候传入的类型</p>
 	RealSourceType *string `json:"RealSourceType,omitnil,omitempty" name:"RealSourceType"`
 
-	// upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）
+	// <p>upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）</p>
 	HealthStatus *string `json:"HealthStatus,omitnil,omitempty" name:"HealthStatus"`
 
-	// 云函数是否开启CAM鉴权，不填时默认为开启(true)
+	// <p>云函数是否开启CAM鉴权，不填时默认为开启(true)</p>
 	ScfCamAuthEnable *bool `json:"ScfCamAuthEnable,omitnil,omitempty" name:"ScfCamAuthEnable"`
 
-	// 云函数是否开启Base64编码，默认为false
+	// <p>云函数是否开启Base64编码，默认为false</p>
 	ScfIsBase64Encoded *bool `json:"ScfIsBase64Encoded,omitnil,omitempty" name:"ScfIsBase64Encoded"`
 
-	// 云函数是否开启响应集成，默认为false
+	// <p>云函数是否开启响应集成，默认为false</p>
 	ScfIsIntegratedResponse *bool `json:"ScfIsIntegratedResponse,omitnil,omitempty" name:"ScfIsIntegratedResponse"`
 }
 

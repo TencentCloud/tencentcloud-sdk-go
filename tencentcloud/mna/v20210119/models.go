@@ -3057,26 +3057,26 @@ func (r *GetHardwareInfoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetHardwareListRequestParams struct {
-	// 页码
+	// <p>页码</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 
-	// 页面设备数量
+	// <p>页面设备数量</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// 关键字
+	// <p>关键字</p>
 	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 }
 
 type GetHardwareListRequest struct {
 	*tchttp.BaseRequest
 	
-	// 页码
+	// <p>页码</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 
-	// 页面设备数量
+	// <p>页面设备数量</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// 关键字
+	// <p>关键字</p>
 	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 }
 
@@ -3103,13 +3103,13 @@ func (r *GetHardwareListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetHardwareListResponseParams struct {
-	// 硬件信息列表
+	// <p>硬件信息列表</p>
 	HardwareInfos []*HardwareInfo `json:"HardwareInfos,omitnil,omitempty" name:"HardwareInfos"`
 
-	// 硬件总数
+	// <p>硬件总数</p>
 	Length *int64 `json:"Length,omitnil,omitempty" name:"Length"`
 
-	// 总页数
+	// <p>总页数</p>
 	TotalPage *int64 `json:"TotalPage,omitnil,omitempty" name:"TotalPage"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -4101,52 +4101,62 @@ type Hardware struct {
 }
 
 type HardwareInfo struct {
-	// 设备ID
+	// <p>设备ID</p>
 	DeviceId *string `json:"DeviceId,omitnil,omitempty" name:"DeviceId"`
 
-	// 设备名称
+	// <p>设备名称</p>
 	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
 
-	// 激活时间
+	// <p>激活时间</p>
 	ActiveTime *string `json:"ActiveTime,omitnil,omitempty" name:"ActiveTime"`
 
-	// 最后在线时间
+	// <p>最后在线时间</p>
 	LastOnlineTime *string `json:"LastOnlineTime,omitnil,omitempty" name:"LastOnlineTime"`
 
-	// 备注
+	// <p>备注</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 厂商备注
+	// <p>厂商备注</p>
 	VendorDescription *string `json:"VendorDescription,omitnil,omitempty" name:"VendorDescription"`
 
-	// license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权
-	// 注：后续将废弃此参数，新接入请使用LicensePayMode和Payer
+	// <p>license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权<br>注：后续将废弃此参数，新接入请使用LicensePayMode和Payer</p>
 	LicenseChargingMode *int64 `json:"LicenseChargingMode,omitnil,omitempty" name:"LicenseChargingMode"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 硬件序列号
+	// <p>硬件序列号</p>
 	SN *string `json:"SN,omitnil,omitempty" name:"SN"`
 
-	// license授权有效期 
-	// 0：月度授权 
-	// 1：永久授权
+	// <p>license授权有效期<br>0：月度授权<br>1：永久授权</p>
 	LicensePayMode *int64 `json:"LicensePayMode,omitnil,omitempty" name:"LicensePayMode"`
 
-	// 付费方 
-	// 0：客户付费 
-	// 1：厂商付费
+	// <p>付费方<br>0：客户付费<br>1：厂商付费</p>
 	Payer *int64 `json:"Payer,omitnil,omitempty" name:"Payer"`
 
-	// 设备分组ID
+	// <p>设备分组ID</p>
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
 
-	// 设备分组名称
+	// <p>设备分组名称</p>
 	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
 
-	// 设备无流量包处理方式，0: 按量付费，1: 截断加速	
+	// <p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>
 	FlowTrunc *int64 `json:"FlowTrunc,omitnil,omitempty" name:"FlowTrunc"`
+
+	// <p>厂商设备ID</p>
+	HardwareId *string `json:"HardwareId,omitnil,omitempty" name:"HardwareId"`
+
+	// <p>接入环境</p><p>枚举值：</p><ul><li>0： 公有云网关</li><li>1： 自有网关</li></ul>
+	AccessScope *uint64 `json:"AccessScope,omitnil,omitempty" name:"AccessScope"`
+
+	// <p>生效的可接入自有网关集群 ID 列表</p>
+	AllowedClusterIds []*string `json:"AllowedClusterIds,omitnil,omitempty" name:"AllowedClusterIds"`
+
+	// <p>可接入集群配置来源</p>
+	AccessClustersSource *string `json:"AccessClustersSource,omitnil,omitempty" name:"AccessClustersSource"`
+
+	// <p>可接入网关地域</p>
+	AllowedRegions []*string `json:"AllowedRegions,omitnil,omitempty" name:"AllowedRegions"`
 }
 
 type L3ConnInfo struct {

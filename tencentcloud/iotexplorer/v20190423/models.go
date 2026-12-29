@@ -5449,26 +5449,26 @@ func (r *DeleteCloudStorageVideoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteDeviceRequestParams struct {
-	// 产品ID。
+	// <p>产品ID。</p>
 	ProductId *string `json:"ProductId,omitnil,omitempty" name:"ProductId"`
 
-	// 设备名称。
+	// <p>设备名称。</p>
 	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
 
-	// 是否删除绑定设备
+	// <p>是否删除绑定设备</p>
 	ForceDelete *bool `json:"ForceDelete,omitnil,omitempty" name:"ForceDelete"`
 }
 
 type DeleteDeviceRequest struct {
 	*tchttp.BaseRequest
 	
-	// 产品ID。
+	// <p>产品ID。</p>
 	ProductId *string `json:"ProductId,omitnil,omitempty" name:"ProductId"`
 
-	// 设备名称。
+	// <p>设备名称。</p>
 	DeviceName *string `json:"DeviceName,omitnil,omitempty" name:"DeviceName"`
 
-	// 是否删除绑定设备
+	// <p>是否删除绑定设备</p>
 	ForceDelete *bool `json:"ForceDelete,omitnil,omitempty" name:"ForceDelete"`
 }
 
@@ -5495,10 +5495,10 @@ func (r *DeleteDeviceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteDeviceResponseParams struct {
-	// 删除的结果代码
+	// <p>删除的结果代码</p>
 	ResultCode *string `json:"ResultCode,omitnil,omitempty" name:"ResultCode"`
 
-	// 删除的结果信息
+	// <p>删除的结果信息</p>
 	ResultMessage *string `json:"ResultMessage,omitnil,omitempty" name:"ResultMessage"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -5584,14 +5584,14 @@ func (r *DeleteDeviceSDPResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteDevicesRequestParams struct {
-	// 多个设备标识
+	// <p>多个设备标识</p>
 	DevicesItems []*DevicesItem `json:"DevicesItems,omitnil,omitempty" name:"DevicesItems"`
 }
 
 type DeleteDevicesRequest struct {
 	*tchttp.BaseRequest
 	
-	// 多个设备标识
+	// <p>多个设备标识</p>
 	DevicesItems []*DevicesItem `json:"DevicesItems,omitnil,omitempty" name:"DevicesItems"`
 }
 
@@ -5616,10 +5616,10 @@ func (r *DeleteDevicesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteDevicesResponseParams struct {
-	// 删除的结果代码
+	// <p>删除的结果代码</p>
 	ResultCode *string `json:"ResultCode,omitnil,omitempty" name:"ResultCode"`
 
-	// 删除的结果信息
+	// <p>删除的结果信息</p>
 	ResultMessage *string `json:"ResultMessage,omitnil,omitempty" name:"ResultMessage"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

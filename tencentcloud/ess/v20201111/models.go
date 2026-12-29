@@ -21,12 +21,14 @@ import (
 )
 
 type Admin struct {
-	// 超管名
+	// <p>超管名</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 超管手机号，打码显示
-	// 示例值：138****1569
+	// <p>超管手机号，打码显示<br>示例值：138****1569</p>
 	Mobile *string `json:"Mobile,omitnil,omitempty" name:"Mobile"`
+
+	// <p>超管UserId</p>
+	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
 }
 
 type AdminChangeInvitationInfo struct {
@@ -2460,6 +2462,83 @@ func (r *CreateBatchQuickSignUrlResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateBatchQuickSignUrlResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateBatchSignPinsUrlRequestParams struct {
+	// <p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// <p>员工信息。</p>
+	UserInfo *StaffInfo `json:"UserInfo,omitnil,omitempty" name:"UserInfo"`
+
+	// <p>企业ID列表。</p><p>入参限制：企业ID数量范围: 1-50</p>
+	OrganizationIds []*string `json:"OrganizationIds,omitnil,omitempty" name:"OrganizationIds"`
+}
+
+type CreateBatchSignPinsUrlRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+	Operator *UserInfo `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// <p>员工信息。</p>
+	UserInfo *StaffInfo `json:"UserInfo,omitnil,omitempty" name:"UserInfo"`
+
+	// <p>企业ID列表。</p><p>入参限制：企业ID数量范围: 1-50</p>
+	OrganizationIds []*string `json:"OrganizationIds,omitnil,omitempty" name:"OrganizationIds"`
+}
+
+func (r *CreateBatchSignPinsUrlRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateBatchSignPinsUrlRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Operator")
+	delete(f, "UserInfo")
+	delete(f, "OrganizationIds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateBatchSignPinsUrlRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateBatchSignPinsUrlResponseParams struct {
+	// <p>跳转至腾讯电子签小程序批量设置pin码的<strong>长链接</strong>地址，格式类似于https://res.ess.tencent.cn/xxx。<br>打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。</p><p>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color="red">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>
+	OperateLongUrl *string `json:"OperateLongUrl,omitnil,omitempty" name:"OperateLongUrl"`
+
+	// <p>跳转至腾讯电子签小程序批量设置pin码的<strong>短链接</strong>地址，格式类似于 https://essurl.cn/xxx  打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。<br>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color="red">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>
+	OperateShortUrl *string `json:"OperateShortUrl,omitnil,omitempty" name:"OperateShortUrl"`
+
+	// <p>链接到期时间，在此时间前该设置密码链接都有效。</p><p>单位：秒级时间戳</p>
+	ExpireTime *int64 `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateBatchSignPinsUrlResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateBatchSignPinsUrlResponseParams `json:"Response"`
+}
+
+func (r *CreateBatchSignPinsUrlResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateBatchSignPinsUrlResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -18690,6 +18769,17 @@ type Staff struct {
 	// 企业微信用户账号ID。
 	// 注：`仅企微类型的企业创建员工接口支持该字段。`
 	WeworkOpenId *string `json:"WeworkOpenId,omitnil,omitempty" name:"WeworkOpenId"`
+}
+
+type StaffInfo struct {
+	// <p>指定员工姓名。</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>指定员工手机号。</p>
+	Mobile *string `json:"Mobile,omitnil,omitempty" name:"Mobile"`
+
+	// <p>指定员工证件号。证件号码，应符合以下规则中国大陆居民身份证号码应为18位字符串，由数字和大写字母X组成(如存在X，请大写)。</p>
+	IdCardNumber *string `json:"IdCardNumber,omitnil,omitempty" name:"IdCardNumber"`
 }
 
 type StaffRole struct {

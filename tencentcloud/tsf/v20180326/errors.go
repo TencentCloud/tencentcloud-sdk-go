@@ -914,7 +914,7 @@ const (
 	// 无法获取部署组。
 	INVALIDPARAMETERVALUE_GROUPNOTEXISTS = "InvalidParameterValue.GroupNotExists"
 
-	// 分组无效的分业参数。
+	// 分组无效的分页参数。
 	INVALIDPARAMETERVALUE_GROUPPAGELIMITINVALID = "InvalidParameterValue.GroupPageLimitInvalid"
 
 	// 无效的部署组状态过滤字段。

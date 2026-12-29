@@ -1513,98 +1513,105 @@ type HbaConfig struct {
 }
 
 type InstanceInfo struct {
-	// ID值
+	// <p>ID值</p>
+	//
+	// Deprecated: ID is deprecated.
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 内核版本类型
+	// <p>Id</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>内核版本类型</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 集群名字
+	// <p>集群名字</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// 集群状态
+	// <p>集群状态</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 集群状态详情
+	// <p>集群状态详情</p>
 	StatusDesc *string `json:"StatusDesc,omitnil,omitempty" name:"StatusDesc"`
 
-	// 集群状态信息
+	// <p>集群状态信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	InstanceStateInfo *InstanceStateInfo `json:"InstanceStateInfo,omitnil,omitempty" name:"InstanceStateInfo"`
 
-	// 集群id
+	// <p>集群id</p>
+	//
+	// Deprecated: InstanceID is deprecated.
 	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 地域
+	// <p>地域</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// 地区
+	// <p>地区</p>
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// 地域详情
+	// <p>地域详情</p>
 	RegionDesc *string `json:"RegionDesc,omitnil,omitempty" name:"RegionDesc"`
 
-	// 地区详情
+	// <p>地区详情</p>
 	ZoneDesc *string `json:"ZoneDesc,omitnil,omitempty" name:"ZoneDesc"`
 
-	// 标签
+	// <p>标签</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 内核版本
+	// <p>内核版本</p>
 	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
 
-	// 字符集
+	// <p>字符集</p>
 	Charset *string `json:"Charset,omitnil,omitempty" name:"Charset"`
 
-	// CN节点列表
+	// <p>CN节点列表</p>
 	CNNodes []*InstanceNodeGroup `json:"CNNodes,omitnil,omitempty" name:"CNNodes"`
 
-	// DN节点列表
+	// <p>DN节点列表</p>
 	DNNodes []*InstanceNodeGroup `json:"DNNodes,omitnil,omitempty" name:"DNNodes"`
 
-	// 地域id
+	// <p>地域id</p>
 	RegionId *int64 `json:"RegionId,omitnil,omitempty" name:"RegionId"`
 
-	// 地区id
+	// <p>地区id</p>
 	ZoneId *int64 `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// 私有网络
+	// <p>私有网络</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 子网
+	// <p>子网</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 过期时间
+	// <p>过期时间</p>
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
-	// 计费方式
+	// <p>计费方式</p>
 	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// 自动续费
+	// <p>自动续费</p>
 	RenewFlag *bool `json:"RenewFlag,omitnil,omitempty" name:"RenewFlag"`
 
-	// 集群id
+	// <p>集群id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 访问信息
+	// <p>访问信息</p>
 	AccessDetails []*AccessInfo `json:"AccessDetails,omitnil,omitempty" name:"AccessDetails"`
 
-	// 集群是否跨az，为0不跨az；为1跨az
+	// <p>集群是否跨az，为0不跨az；为1跨az</p>
 	IsAz *int64 `json:"IsAz,omitnil,omitempty" name:"IsAz"`
 
-	// 备可用区
+	// <p>备可用区</p>
 	SecondaryZone *string `json:"SecondaryZone,omitnil,omitempty" name:"SecondaryZone"`
 
-	// 备子网
+	// <p>备子网</p>
 	SecondarySubnet *string `json:"SecondarySubnet,omitnil,omitempty" name:"SecondarySubnet"`
 
-	// 访问信息
+	// <p>访问信息</p>
 	AccessInfo *string `json:"AccessInfo,omitnil,omitempty" name:"AccessInfo"`
 
-	// GTM节点信息
+	// <p>GTM节点信息</p>
 	GTMNodes []*InstanceNodeGroup `json:"GTMNodes,omitnil,omitempty" name:"GTMNodes"`
 }
 
@@ -1693,55 +1700,60 @@ type InstanceOperation struct {
 }
 
 type InstanceSimpleInfoNew struct {
-	// ID
+	// <p>ID</p>
+	//
+	// Deprecated: ID is deprecated.
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 集群Id
+	// <p>Id</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>集群Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 集群名字
+	// <p>集群名字</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// 内核版本
+	// <p>内核版本</p>
 	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
 
-	// 地域
+	// <p>地域</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// 地域Id
+	// <p>地域Id</p>
 	RegionId *int64 `json:"RegionId,omitnil,omitempty" name:"RegionId"`
 
-	// 地域详情
+	// <p>地域详情</p>
 	RegionDesc *string `json:"RegionDesc,omitnil,omitempty" name:"RegionDesc"`
 
-	// 地区
+	// <p>地区</p>
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// 地区id
+	// <p>地区id</p>
 	ZoneId *int64 `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// 地区详情
+	// <p>地区详情</p>
 	ZoneDesc *string `json:"ZoneDesc,omitnil,omitempty" name:"ZoneDesc"`
 
-	// 私有网络
+	// <p>私有网络</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// 子网
+	// <p>子网</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 开始时间
+	// <p>开始时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 过期时间
+	// <p>过期时间</p>
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
-	// 访问地址
+	// <p>访问地址</p>
 	AccessInfo *string `json:"AccessInfo,omitnil,omitempty" name:"AccessInfo"`
 
-	// 计费方式
+	// <p>计费方式</p>
 	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
 
-	// 自动续费
+	// <p>自动续费</p>
 	RenewFlag *bool `json:"RenewFlag,omitnil,omitempty" name:"RenewFlag"`
 }
 
@@ -2456,52 +2468,67 @@ type SearchTags struct {
 }
 
 type SimpleInstanceInfo struct {
-	// ID
+	// <p>ID</p>
+	//
+	// Deprecated: ID is deprecated.
 	ID *int64 `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 集群Id
+	// <p>Id</p>
+	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>集群Id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 集群名字
+	// <p>集群名字</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// 内核版本
+	// <p>内核版本</p>
 	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
 
-	// 地域
+	// <p>地域</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// 地区
+	// <p>地区</p>
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// 私有网络
+	// <p>私有网络</p>
+	//
+	// Deprecated: UserVPCID is deprecated.
 	UserVPCID *string `json:"UserVPCID,omitnil,omitempty" name:"UserVPCID"`
 
-	// 子网
+	// <p>私有网络</p>
+	UserVPCId *string `json:"UserVPCId,omitnil,omitempty" name:"UserVPCId"`
+
+	// <p>子网</p>
+	//
+	// Deprecated: UserSubnetID is deprecated.
 	UserSubnetID *string `json:"UserSubnetID,omitnil,omitempty" name:"UserSubnetID"`
 
-	// 开始时间
+	// <p>子网</p>
+	UserSubnetId *string `json:"UserSubnetId,omitnil,omitempty" name:"UserSubnetId"`
+
+	// <p>开始时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 到期时间
+	// <p>到期时间</p>
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
-	// 访问地址
+	// <p>访问地址</p>
 	AccessInfo *string `json:"AccessInfo,omitnil,omitempty" name:"AccessInfo"`
 
-	// 自动续费开关，0为不自动续费，1为自动续费
+	// <p>自动续费开关，0为不自动续费，1为自动续费</p>
 	RenewFlag *int64 `json:"RenewFlag,omitnil,omitempty" name:"RenewFlag"`
 
-	// 计费方式
+	// <p>计费方式</p>
 	ChargeProperties *ChargeProperties `json:"ChargeProperties,omitnil,omitempty" name:"ChargeProperties"`
 
-	// 资源集合
+	// <p>资源集合</p>
 	Resources []*ResourceInfo `json:"Resources,omitnil,omitempty" name:"Resources"`
 
-	// 标签列表
+	// <p>标签列表</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 集群状态
+	// <p>集群状态</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 }
 

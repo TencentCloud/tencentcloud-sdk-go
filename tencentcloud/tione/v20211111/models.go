@@ -1276,6 +1276,15 @@ type CosPathInfo struct {
 
 	// <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
 	MountParams *string `json:"MountParams,omitnil,omitempty" name:"MountParams"`
+
+	// <p>COS 高性能桶（Rapid Bucket）所在可用区</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>COS 高性能桶所在私有网络 ID</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>COS 高性能桶所在子网 ID</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 }
 
 // Predefined struct for user
@@ -19435,8 +19444,29 @@ type ModifyNotebookRequestParams struct {
 	// <p>自定义环境变量</p>
 	Envs []*EnvVar `json:"Envs,omitnil,omitempty" name:"Envs"`
 
+	// <p>暴露容器端口配置</p>
+	ExposePortConfig *ExposePortConfig `json:"ExposePortConfig,omitnil,omitempty" name:"ExposePortConfig"`
+
+	// <p>系统盘信息</p>
+	SystemDiskConfig *SystemDiskConfig `json:"SystemDiskConfig,omitnil,omitempty" name:"SystemDiskConfig"`
+
 	// <p>描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>Isaac Sim GUI 配置</p>
+	IsaacSimConfig *IsaacSimConfig `json:"IsaacSimConfig,omitnil,omitempty" name:"IsaacSimConfig"`
+
+	// <p>开发机 worker 配置</p>
+	WorkerConfig *WorkerConfig `json:"WorkerConfig,omitnil,omitempty" name:"WorkerConfig"`
+
+	// <p>资源供应属性</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+
+	// <p>队列ID</p>
+	Queues []*string `json:"Queues,omitnil,omitempty" name:"Queues"`
+
+	// <p>开发机调度策略</p>
+	SchedulePolicy *NotebookSchedulePolicy `json:"SchedulePolicy,omitnil,omitempty" name:"SchedulePolicy"`
 }
 
 type ModifyNotebookRequest struct {
@@ -19520,8 +19550,29 @@ type ModifyNotebookRequest struct {
 	// <p>自定义环境变量</p>
 	Envs []*EnvVar `json:"Envs,omitnil,omitempty" name:"Envs"`
 
+	// <p>暴露容器端口配置</p>
+	ExposePortConfig *ExposePortConfig `json:"ExposePortConfig,omitnil,omitempty" name:"ExposePortConfig"`
+
+	// <p>系统盘信息</p>
+	SystemDiskConfig *SystemDiskConfig `json:"SystemDiskConfig,omitnil,omitempty" name:"SystemDiskConfig"`
+
 	// <p>描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>Isaac Sim GUI 配置</p>
+	IsaacSimConfig *IsaacSimConfig `json:"IsaacSimConfig,omitnil,omitempty" name:"IsaacSimConfig"`
+
+	// <p>开发机 worker 配置</p>
+	WorkerConfig *WorkerConfig `json:"WorkerConfig,omitnil,omitempty" name:"WorkerConfig"`
+
+	// <p>资源供应属性</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+
+	// <p>队列ID</p>
+	Queues []*string `json:"Queues,omitnil,omitempty" name:"Queues"`
+
+	// <p>开发机调度策略</p>
+	SchedulePolicy *NotebookSchedulePolicy `json:"SchedulePolicy,omitnil,omitempty" name:"SchedulePolicy"`
 }
 
 func (r *ModifyNotebookRequest) ToJsonString() string {
@@ -19562,7 +19613,14 @@ func (r *ModifyNotebookRequest) FromJsonString(s string) error {
 	delete(f, "ImageType")
 	delete(f, "SSHConfig")
 	delete(f, "Envs")
+	delete(f, "ExposePortConfig")
+	delete(f, "SystemDiskConfig")
 	delete(f, "Description")
+	delete(f, "IsaacSimConfig")
+	delete(f, "WorkerConfig")
+	delete(f, "ResourceSupplyAttribute")
+	delete(f, "Queues")
+	delete(f, "SchedulePolicy")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyNotebookRequest has unknown keys!", "")
 	}
@@ -21197,6 +21255,10 @@ type NotebookDetail struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	VolumeSourceGooseFS *GooseFS `json:"VolumeSourceGooseFS,omitnil,omitempty" name:"VolumeSourceGooseFS"`
 
+	// <p>告警信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Warnings []*Warning `json:"Warnings,omitnil,omitempty" name:"Warnings"`
+
 	// <p>子用户ID</p>
 	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
 
@@ -21213,12 +21275,81 @@ type NotebookDetail struct {
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
+	// <p>自定义环境变量</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Envs []*EnvVar `json:"Envs,omitnil,omitempty" name:"Envs"`
+
+	// <p>自定义端口暴露</p>
+	ExposePortConfig *ExposePortConfig `json:"ExposePortConfig,omitnil,omitempty" name:"ExposePortConfig"`
+
+	// <p>系统盘信息</p>
+	SystemDiskConfig *SystemDiskConfig `json:"SystemDiskConfig,omitnil,omitempty" name:"SystemDiskConfig"`
+
+	// <p>项目ID</p>
+	TiProjectId *string `json:"TiProjectId,omitnil,omitempty" name:"TiProjectId"`
+
 	// <p>描述</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
+	// <p>Isaac Sim GUI 配置</p>
+	IsaacSimConfig *IsaacSimConfig `json:"IsaacSimConfig,omitnil,omitempty" name:"IsaacSimConfig"`
+
+	// <p>运行记录列表</p>
+	RunRecords []*NotebookRunRecord `json:"RunRecords,omitnil,omitempty" name:"RunRecords"`
+
 	// <p>最后操作者信息</p>
 	LatestOperatorInfo *OperatorInfo `json:"LatestOperatorInfo,omitnil,omitempty" name:"LatestOperatorInfo"`
+
+	// <p>Worker配置</p>
+	WorkerConfig *WorkerConfig `json:"WorkerConfig,omitnil,omitempty" name:"WorkerConfig"`
+
+	// <p>是否有 worker 实例</p>
+	HasWorkerInstance *bool `json:"HasWorkerInstance,omitnil,omitempty" name:"HasWorkerInstance"`
+
+	// <p>错误标题说明</p>
+	FailureTitle *string `json:"FailureTitle,omitnil,omitempty" name:"FailureTitle"`
+
+	// <p>发生错误的实例 ID</p>
+	FailureInstanceIds []*string `json:"FailureInstanceIds,omitnil,omitempty" name:"FailureInstanceIds"`
+
+	// <p>开发机调度策略</p>
+	SchedulePolicy *NotebookSchedulePolicy `json:"SchedulePolicy,omitnil,omitempty" name:"SchedulePolicy"`
+
+	// <p>开始排队时间</p>
+	StartScheduleTime *string `json:"StartScheduleTime,omitnil,omitempty" name:"StartScheduleTime"`
+
+	// <p>资源供应属性</p>
+	ResourceSupplyAttribute *ResourceSupplyAttribute `json:"ResourceSupplyAttribute,omitnil,omitempty" name:"ResourceSupplyAttribute"`
+}
+
+type NotebookRunRecord struct {
+	// <p>执行ID (Job 实例ID)</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>运行开始时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>结束时间</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>停止原因</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	StopReason *string `json:"StopReason,omitnil,omitempty" name:"StopReason"`
+
+	// <p>Job 状态</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+type NotebookSchedulePolicy struct {
+	// <p>优先级，取值 p0~p9，p0 最高。只在 EnableQueue=true 时生效；不传就用资源组的默认优先级</p>
+	PriorityClass *string `json:"PriorityClass,omitnil,omitempty" name:"PriorityClass"`
+
+	// <p>资源组资源不足时是否排队。true：进入排队中（Pending）等待调度；false：直接失败。只支持包年包月，默认 false</p>
+	EnableQueue *bool `json:"EnableQueue,omitnil,omitempty" name:"EnableQueue"`
 }
 
 type NotebookSetItem struct {
@@ -23066,6 +23197,16 @@ type SSHConfig struct {
 	// <p>POD访问信息</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	PodSSHInfo *PodSSHInfo `json:"PodSSHInfo,omitnil,omitempty" name:"PodSSHInfo"`
+
+	// <p>VPC内访问信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	VpcSSHInfoList []*VpcSSHInfo `json:"VpcSSHInfoList,omitnil,omitempty" name:"VpcSSHInfoList"`
+
+	// <p>SSH登陆时系统用户名称</p>
+	SSHUserName *string `json:"SSHUserName,omitnil,omitempty" name:"SSHUserName"`
+
+	// <p>共享网关SSH登陆IP</p>
+	IP *string `json:"IP,omitnil,omitempty" name:"IP"`
 
 	// <p>SSH凭证列表</p>
 	UserCredentialIdList []*string `json:"UserCredentialIdList,omitnil,omitempty" name:"UserCredentialIdList"`
@@ -25756,6 +25897,26 @@ type VolumeMount struct {
 	PublicDataSource *PublicDataSourceFS `json:"PublicDataSource,omitnil,omitempty" name:"PublicDataSource"`
 }
 
+type VpcSSHInfo struct {
+	// vpc id
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// 子网Id
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// 用户自定义映射域名
+	MappingDomain *string `json:"MappingDomain,omitnil,omitempty" name:"MappingDomain"`
+
+	// 终端节点VIP
+	PrivateLinkVip *string `json:"PrivateLinkVip,omitnil,omitempty" name:"PrivateLinkVip"`
+
+	// SSH端口
+	Port *int64 `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// ssh访问命令
+	LoginCommand *string `json:"LoginCommand,omitnil,omitempty" name:"LoginCommand"`
+}
+
 type WarmupConfig struct {
 	// 预热时长（秒）
 	WarmupDurationInSeconds *int64 `json:"WarmupDurationInSeconds,omitnil,omitempty" name:"WarmupDurationInSeconds"`
@@ -25776,6 +25937,16 @@ type WarmupDataset struct {
 
 	// 预热使用的评测项，Source 为 `EVALUATION_SET` 时填写
 	EvaluationSet *EvaluationSet `json:"EvaluationSet,omitnil,omitempty" name:"EvaluationSet"`
+}
+
+type Warning struct {
+	// <p>warning原因</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Reason *string `json:"Reason,omitnil,omitempty" name:"Reason"`
+
+	// <p>warning详细信息</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 }
 
 type WeightEntry struct {

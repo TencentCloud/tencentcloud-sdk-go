@@ -3873,6 +3873,182 @@ func (c *Client) CreateLiveWatermarkRuleWithContext(ctx context.Context, request
     return
 }
 
+func NewCreateManagedEditingLiveRequest() (request *CreateManagedEditingLiveRequest) {
+    request = &CreateManagedEditingLiveRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "CreateManagedEditingLive")
+    
+    
+    return
+}
+
+func NewCreateManagedEditingLiveResponse() (response *CreateManagedEditingLiveResponse) {
+    response = &CreateManagedEditingLiveResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateManagedEditingLive
+// 调用该接口，用于创建托管实时编辑。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_RULEALREADYEXIST = "FailedOperation.RuleAlreadyExist"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_ARGSNOTMATCH = "InternalError.ArgsNotMatch"
+//  INTERNALERROR_CONFINUSED = "InternalError.ConfInUsed"
+//  INTERNALERROR_CONFNOTFOUND = "InternalError.ConfNotFound"
+//  INTERNALERROR_INVALIDINPUT = "InternalError.InvalidInput"
+//  INTERNALERROR_NOTFOUND = "InternalError.NotFound"
+//  INTERNALERROR_RULEALREADYEXIST = "InternalError.RuleAlreadyExist"
+//  INTERNALERROR_RULEINUSING = "InternalError.RuleInUsing"
+//  INTERNALERROR_RULENOTFOUND = "InternalError.RuleNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONFNOTFOUND = "InvalidParameter.ConfNotFound"
+//  INVALIDPARAMETER_DOMAINFORMATERROR = "InvalidParameter.DomainFormatError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  UNSUPPORTEDOPERATION_NOTLVBCODEMODE = "UnsupportedOperation.NotLVBCodeMode"
+func (c *Client) CreateManagedEditingLive(request *CreateManagedEditingLiveRequest) (response *CreateManagedEditingLiveResponse, err error) {
+    return c.CreateManagedEditingLiveWithContext(context.Background(), request)
+}
+
+// CreateManagedEditingLive
+// 调用该接口，用于创建托管实时编辑。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_RULEALREADYEXIST = "FailedOperation.RuleAlreadyExist"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_ARGSNOTMATCH = "InternalError.ArgsNotMatch"
+//  INTERNALERROR_CONFINUSED = "InternalError.ConfInUsed"
+//  INTERNALERROR_CONFNOTFOUND = "InternalError.ConfNotFound"
+//  INTERNALERROR_INVALIDINPUT = "InternalError.InvalidInput"
+//  INTERNALERROR_NOTFOUND = "InternalError.NotFound"
+//  INTERNALERROR_RULEALREADYEXIST = "InternalError.RuleAlreadyExist"
+//  INTERNALERROR_RULEINUSING = "InternalError.RuleInUsing"
+//  INTERNALERROR_RULENOTFOUND = "InternalError.RuleNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONFNOTFOUND = "InvalidParameter.ConfNotFound"
+//  INVALIDPARAMETER_DOMAINFORMATERROR = "InvalidParameter.DomainFormatError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  UNSUPPORTEDOPERATION_NOTLVBCODEMODE = "UnsupportedOperation.NotLVBCodeMode"
+func (c *Client) CreateManagedEditingLiveWithContext(ctx context.Context, request *CreateManagedEditingLiveRequest) (response *CreateManagedEditingLiveResponse, err error) {
+    if request == nil {
+        request = NewCreateManagedEditingLiveRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "CreateManagedEditingLive")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateManagedEditingLive require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateManagedEditingLiveResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateManagedRealtimeSessionRequest() (request *CreateManagedRealtimeSessionRequest) {
+    request = &CreateManagedRealtimeSessionRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "CreateManagedRealtimeSession")
+    
+    
+    return
+}
+
+func NewCreateManagedRealtimeSessionResponse() (response *CreateManagedRealtimeSessionResponse) {
+    response = &CreateManagedRealtimeSessionResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateManagedRealtimeSession
+// 调用该接口，用于创建托管实时会话。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_RULEALREADYEXIST = "FailedOperation.RuleAlreadyExist"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_ARGSNOTMATCH = "InternalError.ArgsNotMatch"
+//  INTERNALERROR_CONFINUSED = "InternalError.ConfInUsed"
+//  INTERNALERROR_CONFNOTFOUND = "InternalError.ConfNotFound"
+//  INTERNALERROR_INVALIDINPUT = "InternalError.InvalidInput"
+//  INTERNALERROR_NOTFOUND = "InternalError.NotFound"
+//  INTERNALERROR_RULEALREADYEXIST = "InternalError.RuleAlreadyExist"
+//  INTERNALERROR_RULEINUSING = "InternalError.RuleInUsing"
+//  INTERNALERROR_RULENOTFOUND = "InternalError.RuleNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONFNOTFOUND = "InvalidParameter.ConfNotFound"
+//  INVALIDPARAMETER_DOMAINFORMATERROR = "InvalidParameter.DomainFormatError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  UNSUPPORTEDOPERATION_NOTLVBCODEMODE = "UnsupportedOperation.NotLVBCodeMode"
+func (c *Client) CreateManagedRealtimeSession(request *CreateManagedRealtimeSessionRequest) (response *CreateManagedRealtimeSessionResponse, err error) {
+    return c.CreateManagedRealtimeSessionWithContext(context.Background(), request)
+}
+
+// CreateManagedRealtimeSession
+// 调用该接口，用于创建托管实时会话。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_RULEALREADYEXIST = "FailedOperation.RuleAlreadyExist"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_ARGSNOTMATCH = "InternalError.ArgsNotMatch"
+//  INTERNALERROR_CONFINUSED = "InternalError.ConfInUsed"
+//  INTERNALERROR_CONFNOTFOUND = "InternalError.ConfNotFound"
+//  INTERNALERROR_INVALIDINPUT = "InternalError.InvalidInput"
+//  INTERNALERROR_NOTFOUND = "InternalError.NotFound"
+//  INTERNALERROR_RULEALREADYEXIST = "InternalError.RuleAlreadyExist"
+//  INTERNALERROR_RULEINUSING = "InternalError.RuleInUsing"
+//  INTERNALERROR_RULENOTFOUND = "InternalError.RuleNotFound"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_CONFNOTFOUND = "InvalidParameter.ConfNotFound"
+//  INVALIDPARAMETER_DOMAINFORMATERROR = "InvalidParameter.DomainFormatError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+//  UNSUPPORTEDOPERATION_NOTLVBCODEMODE = "UnsupportedOperation.NotLVBCodeMode"
+func (c *Client) CreateManagedRealtimeSessionWithContext(ctx context.Context, request *CreateManagedRealtimeSessionRequest) (response *CreateManagedRealtimeSessionResponse, err error) {
+    if request == nil {
+        request = NewCreateManagedRealtimeSessionRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "CreateManagedRealtimeSession")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateManagedRealtimeSession require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateManagedRealtimeSessionResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreatePullStreamConfigRequest() (request *CreatePullStreamConfigRequest) {
     request = &CreatePullStreamConfigRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -7803,6 +7979,58 @@ func (c *Client) DescribeAvatarEditingLiveWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewDescribeAvatarEditingLiveResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAvatarEditingSwitchResultRequest() (request *DescribeAvatarEditingSwitchResultRequest) {
+    request = &DescribeAvatarEditingSwitchResultRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DescribeAvatarEditingSwitchResult")
+    
+    
+    return
+}
+
+func NewDescribeAvatarEditingSwitchResultResponse() (response *DescribeAvatarEditingSwitchResultResponse) {
+    response = &DescribeAvatarEditingSwitchResultResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAvatarEditingSwitchResult
+// 调用该接口，查询切换实时编辑场景后结果。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeAvatarEditingSwitchResult(request *DescribeAvatarEditingSwitchResultRequest) (response *DescribeAvatarEditingSwitchResultResponse, err error) {
+    return c.DescribeAvatarEditingSwitchResultWithContext(context.Background(), request)
+}
+
+// DescribeAvatarEditingSwitchResult
+// 调用该接口，查询切换实时编辑场景后结果。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeAvatarEditingSwitchResultWithContext(ctx context.Context, request *DescribeAvatarEditingSwitchResultRequest) (response *DescribeAvatarEditingSwitchResultResponse, err error) {
+    if request == nil {
+        request = NewDescribeAvatarEditingSwitchResultRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DescribeAvatarEditingSwitchResult")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAvatarEditingSwitchResult require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAvatarEditingSwitchResultResponse()
     err = c.Send(request, response)
     return
 }
@@ -16179,6 +16407,82 @@ func (c *Client) EnableOptimalSwitchingWithContext(ctx context.Context, request 
     request.SetContext(ctx)
     
     response = NewEnableOptimalSwitchingResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewEnhanceAvatarEditingPromptRequest() (request *EnhanceAvatarEditingPromptRequest) {
+    request = &EnhanceAvatarEditingPromptRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "EnhanceAvatarEditingPrompt")
+    
+    
+    return
+}
+
+func NewEnhanceAvatarEditingPromptResponse() (response *EnhanceAvatarEditingPromptResponse) {
+    response = &EnhanceAvatarEditingPromptResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// EnhanceAvatarEditingPrompt
+// 调用该接口，用于增强实时编辑提示词。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_SDKNOPACKAGE = "FailedOperation.SdkNoPackage"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CONNECTDBERROR = "InternalError.ConnectDbError"
+//  INTERNALERROR_DBERROR = "InternalError.DBError"
+//  INVALIDPARAMETER_CLOUDDOMAINISSTOP = "InvalidParameter.CloudDomainIsStop"
+//  INVALIDPARAMETER_DOMAINFORMATERROR = "InvalidParameter.DomainFormatError"
+//  INVALIDPARAMETER_DOMAINHITBLACKLIST = "InvalidParameter.DomainHitBlackList"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_DOMAINNORECORD = "ResourceNotFound.DomainNoRecord"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_INVALIDUSER = "ResourceNotFound.InvalidUser"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+func (c *Client) EnhanceAvatarEditingPrompt(request *EnhanceAvatarEditingPromptRequest) (response *EnhanceAvatarEditingPromptResponse, err error) {
+    return c.EnhanceAvatarEditingPromptWithContext(context.Background(), request)
+}
+
+// EnhanceAvatarEditingPrompt
+// 调用该接口，用于增强实时编辑提示词。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_SDKNOPACKAGE = "FailedOperation.SdkNoPackage"
+//  INTERNALERROR = "InternalError"
+//  INTERNALERROR_CONNECTDBERROR = "InternalError.ConnectDbError"
+//  INTERNALERROR_DBERROR = "InternalError.DBError"
+//  INVALIDPARAMETER_CLOUDDOMAINISSTOP = "InvalidParameter.CloudDomainIsStop"
+//  INVALIDPARAMETER_DOMAINFORMATERROR = "InvalidParameter.DomainFormatError"
+//  INVALIDPARAMETER_DOMAINHITBLACKLIST = "InvalidParameter.DomainHitBlackList"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCENOTFOUND_DOMAINNORECORD = "ResourceNotFound.DomainNoRecord"
+//  RESOURCENOTFOUND_FORBIDSERVICE = "ResourceNotFound.ForbidService"
+//  RESOURCENOTFOUND_FREEZESERVICE = "ResourceNotFound.FreezeService"
+//  RESOURCENOTFOUND_INVALIDUSER = "ResourceNotFound.InvalidUser"
+//  RESOURCENOTFOUND_STOPSERVICE = "ResourceNotFound.StopService"
+//  RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
+func (c *Client) EnhanceAvatarEditingPromptWithContext(ctx context.Context, request *EnhanceAvatarEditingPromptRequest) (response *EnhanceAvatarEditingPromptResponse, err error) {
+    if request == nil {
+        request = NewEnhanceAvatarEditingPromptRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "EnhanceAvatarEditingPrompt")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("EnhanceAvatarEditingPrompt require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewEnhanceAvatarEditingPromptResponse()
     err = c.Send(request, response)
     return
 }

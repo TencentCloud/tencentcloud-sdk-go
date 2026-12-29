@@ -731,6 +731,9 @@ const (
 	// 云存套餐与云存 AI 套餐类型不匹配
 	UNSUPPORTEDOPERATION_CLOUDSTORAGEPACKAGETYPEMISMATCH = "UnsupportedOperation.CloudStoragePackageTypeMismatch"
 
+	// 设备激活时间已超过允许删除时间范围，不允许删除
+	UNSUPPORTEDOPERATION_DEVICEACTIVATEDTOOLONG = "UnsupportedOperation.DeviceActivatedTooLong"
+
 	// 创建的设备已经存在。
 	UNSUPPORTEDOPERATION_DEVICEDUPKEYEXIST = "UnsupportedOperation.DeviceDupKeyExist"
 

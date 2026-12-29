@@ -198,6 +198,10 @@ type AgentVersionItem struct {
 	// <p>版本发布说明；未填写时不下发该字段</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>版本发布人标识</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
 }
 
 // Predefined struct for user

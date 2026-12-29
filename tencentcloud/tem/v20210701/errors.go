@@ -227,7 +227,7 @@ const (
 	// 访问类型不支持。
 	INVALIDPARAMETERVALUE_INVALIDEKSSERVICETYPE = "InvalidParameterValue.InvalidEksServiceType"
 
-	// 环境变量名非法，要求有由字母、数字，"."，"_" 和 "-" 组成，不能由数字开头。
+	// 环境变量名非法，要求由字母、数字，"."，"_" 和 "-" 组成，不能由数字开头。
 	INVALIDPARAMETERVALUE_INVALIDENVNAME = "InvalidParameterValue.InvalidEnvName"
 
 	// 环境变量长度不能超过1000。
@@ -380,7 +380,7 @@ const (
 	// 账户余额不足。
 	OPERATIONDENIED_BALANCENOTENOUGH = "OperationDenied.BalanceNotEnough"
 
-	// 账号欠费状态下不支持该操作，请冲正后重试。
+	// 账号欠费状态下不支持该操作，请充值后重试。
 	OPERATIONDENIED_RESOURCEISOLATED = "OperationDenied.ResourceIsolated"
 
 	// 环境已锁定。

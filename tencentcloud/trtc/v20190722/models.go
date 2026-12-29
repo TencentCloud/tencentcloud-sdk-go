@@ -1758,8 +1758,11 @@ type CreateVoiceConversationRequestParams struct {
 	// <p>语音识别配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
 	STTConfig *VoiceConversationSTTConfig `json:"STTConfig,omitnil,omitempty" name:"STTConfig"`
 
-	// <p>大模型配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
+	// <p>大模型配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和ADPConfig互斥，只能填写一个。</p>
 	LLMConfig *VoiceConversationLLMConfig `json:"LLMConfig,omitnil,omitempty" name:"LLMConfig"`
+
+	// <p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+	ADPConfig *VoiceConversationADPConfig `json:"ADPConfig,omitnil,omitempty" name:"ADPConfig"`
 
 	// <p>语音合成配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
 	TTSConfig *VoiceConversationTTSConfig `json:"TTSConfig,omitnil,omitempty" name:"TTSConfig"`
@@ -1795,8 +1798,11 @@ type CreateVoiceConversationRequest struct {
 	// <p>语音识别配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
 	STTConfig *VoiceConversationSTTConfig `json:"STTConfig,omitnil,omitempty" name:"STTConfig"`
 
-	// <p>大模型配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
+	// <p>大模型配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和ADPConfig互斥，只能填写一个。</p>
 	LLMConfig *VoiceConversationLLMConfig `json:"LLMConfig,omitnil,omitempty" name:"LLMConfig"`
+
+	// <p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+	ADPConfig *VoiceConversationADPConfig `json:"ADPConfig,omitnil,omitempty" name:"ADPConfig"`
 
 	// <p>语音合成配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
 	TTSConfig *VoiceConversationTTSConfig `json:"TTSConfig,omitnil,omitempty" name:"TTSConfig"`
@@ -1828,6 +1834,7 @@ func (r *CreateVoiceConversationRequest) FromJsonString(s string) error {
 	delete(f, "S2SConfig")
 	delete(f, "STTConfig")
 	delete(f, "LLMConfig")
+	delete(f, "ADPConfig")
 	delete(f, "TTSConfig")
 	delete(f, "DialogConfig")
 	delete(f, "VisionConfig")
@@ -6875,8 +6882,11 @@ type ModifyVoiceConversationRequestParams struct {
 	// <p>需要保证同一个任务，每次更新请求中的SequenceNumber递增，防止请求乱序。</p>
 	SequenceNumber *uint64 `json:"SequenceNumber,omitnil,omitempty" name:"SequenceNumber"`
 
-	// <p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。</p>
+	// <p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。<br>该参数和ADPConfig互斥，只能填写一个。</p>
 	LLMConfig *VoiceConversationLLMConfig `json:"LLMConfig,omitnil,omitempty" name:"LLMConfig"`
+
+	// <p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式报错。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+	ADPConfig *VoiceConversationADPConfig `json:"ADPConfig,omitnil,omitempty" name:"ADPConfig"`
 
 	// <p>端到端语音大模型配置。仅 <strong><code>S2S</code> 模式</strong>生效；<code>Cascade</code> 报错。</p>
 	S2SConfig *VoiceConversationS2SConfig `json:"S2SConfig,omitnil,omitempty" name:"S2SConfig"`
@@ -6897,8 +6907,11 @@ type ModifyVoiceConversationRequest struct {
 	// <p>需要保证同一个任务，每次更新请求中的SequenceNumber递增，防止请求乱序。</p>
 	SequenceNumber *uint64 `json:"SequenceNumber,omitnil,omitempty" name:"SequenceNumber"`
 
-	// <p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。</p>
+	// <p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。<br>该参数和ADPConfig互斥，只能填写一个。</p>
 	LLMConfig *VoiceConversationLLMConfig `json:"LLMConfig,omitnil,omitempty" name:"LLMConfig"`
+
+	// <p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式报错。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+	ADPConfig *VoiceConversationADPConfig `json:"ADPConfig,omitnil,omitempty" name:"ADPConfig"`
 
 	// <p>端到端语音大模型配置。仅 <strong><code>S2S</code> 模式</strong>生效；<code>Cascade</code> 报错。</p>
 	S2SConfig *VoiceConversationS2SConfig `json:"S2SConfig,omitnil,omitempty" name:"S2SConfig"`
@@ -6923,6 +6936,7 @@ func (r *ModifyVoiceConversationRequest) FromJsonString(s string) error {
 	delete(f, "TaskId")
 	delete(f, "SequenceNumber")
 	delete(f, "LLMConfig")
+	delete(f, "ADPConfig")
 	delete(f, "S2SConfig")
 	delete(f, "DialogConfig")
 	if len(f) > 0 {
@@ -10609,6 +10623,47 @@ func (r *VoiceCloneResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *VoiceCloneResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type VoiceConversationADPConfig struct {
+	// <p>ADP 应用密钥 AppKey。</p>
+	AppKey *string `json:"AppKey,omitnil,omitempty" name:"AppKey"`
+
+	// <p>ADP 对话端请求地址。</p>
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
+
+	// <p>支持在对话的过程中传入指定模型， 同一个 ConversationId 下传入不同的模型名称可以保持上下文之间的关联。<br>空=跟随应用配置。</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>角色指令（提示词）, 为空时使用应用配置默认设定，填写时取当前值。</p>
+	SystemRole *string `json:"SystemRole,omitnil,omitempty" name:"SystemRole"`
+
+	// <p>用户 ID（外部输入，建议唯一，标识当前接入会话的用户，在应用中作为 API 参数 VisitorBizId 的值，可以在应用中被引用）。</p>
+	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
+
+	// <p>用户名（外部输入，在应用中作为 API 参数 VisitorUserAccount 的值，可以在应用中被引用）。</p>
+	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
+
+	// <p>会话 ID，用于标识一个会话（外部系统提供，建议不同的用户端会话传入不同的ConversationId，否则同一个应用下的不同用户的消息记录会串掉）。</p>
+	ConversationId *string `json:"ConversationId,omitnil,omitempty" name:"ConversationId"`
+
+	// <p>是否开启联网搜索。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：打开联网搜索<br>disable：关闭联网搜索</p>
+	SearchNetwork *string `json:"SearchNetwork,omitnil,omitempty" name:"SearchNetwork"`
+
+	// <p>是否开启工作流。<br>取值范围：<br>空字符串：跟随应用配置（页面无配置工作流开关的入口，默认是开启）<br>enable：开启工作流<br>disable：关闭工作流</p>
+	WorkflowStatus *string `json:"WorkflowStatus,omitnil,omitempty" name:"WorkflowStatus"`
+
+	// <p>是否开启流式传输。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：流式传输<br>disable：非流式传输</p>
+	Stream *string `json:"Stream,omitnil,omitempty" name:"Stream"`
+
+	// <p>流式回复频率控制：控制应用回包频率。该值表示应用每积攒多少字符向调用方回包一次，值越小回包越频繁（体验上越流畅，但流量开销也越大）。当不传值或者为 0 时以系统配置为准。<br>业务限制最大值1000，建议最大值100。<br>注意：<br>该设置项也不会加快大模型输出的时间，只是改变了向调用方回包的频率。因此如果设置很大，则会出现很长时间没有回包的现象。</p>
+	StreamingThrottle *uint64 `json:"StreamingThrottle,omitnil,omitempty" name:"StreamingThrottle"`
+
+	// <p>是否开启多意图。默认false。</p>
+	EnableMultiIntent *bool `json:"EnableMultiIntent,omitnil,omitempty" name:"EnableMultiIntent"`
+
+	// <p>自定义变量信息。<br>注意：<br>自定义变量对应的是应用配置中的 API 参数，如果应用配置中的参数名称是 API.xxx，在请求中的格式就是：&quot;xxx&quot;:&quot;value&quot;。</p>
+	CustomVariables []*KeyValueItem `json:"CustomVariables,omitnil,omitempty" name:"CustomVariables"`
 }
 
 type VoiceConversationConfig struct {

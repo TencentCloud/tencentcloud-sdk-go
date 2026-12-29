@@ -2865,14 +2865,17 @@ func (r *DescribeUserSAMLConfigRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeUserSAMLConfigResponseParams struct {
-	// SAML元数据文档
+	// <p>SAML元数据文档</p>
 	SAMLMetadata *string `json:"SAMLMetadata,omitnil,omitempty" name:"SAMLMetadata"`
 
-	// 状态：0:未设置，11:已开启，2:已禁用
+	// <p>状态：0:未设置，11:已开启，2:已禁用</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 辅助域名
+	// <p>辅助域名</p>
 	AuxiliaryDomain *string `json:"AuxiliaryDomain,omitnil,omitempty" name:"AuxiliaryDomain"`
+
+	// <p>SAML身份提供商的 X.509 证书概要信息</p>
+	Certificates []*IdPMetadataCertificate `json:"Certificates,omitnil,omitempty" name:"Certificates"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -3691,14 +3694,14 @@ func (r *GetRoleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetSAMLProviderRequestParams struct {
-	// SAML身份提供商名称
+	// <p>SAML身份提供商名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
 type GetSAMLProviderRequest struct {
 	*tchttp.BaseRequest
 	
-	// SAML身份提供商名称
+	// <p>SAML身份提供商名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
@@ -3723,20 +3726,23 @@ func (r *GetSAMLProviderRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetSAMLProviderResponseParams struct {
-	// SAML身份提供商名称
+	// <p>SAML身份提供商名称</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// SAML身份提供商描述
+	// <p>SAML身份提供商描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// SAML身份提供商创建时间
+	// <p>SAML身份提供商创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// SAML身份提供商上次修改时间
+	// <p>SAML身份提供商上次修改时间</p>
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// SAML身份提供商元数据文档
+	// <p>SAML身份提供商元数据文档</p>
 	SAMLMetadata *string `json:"SAMLMetadata,omitnil,omitempty" name:"SAMLMetadata"`
+
+	// <p>SAML身份提供商的 X.509 证书概要信息</p>
+	Certificates []*IdPMetadataCertificate `json:"Certificates,omitnil,omitempty" name:"Certificates"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -4128,42 +4134,56 @@ type GroupInfo struct {
 }
 
 type GroupMemberInfo struct {
-	// 子用户 Uid。
+	// <p>子用户 Uid。</p>
 	Uid *uint64 `json:"Uid,omitnil,omitempty" name:"Uid"`
 
-	// 子用户 Uin。
+	// <p>子用户 Uin。</p>
 	Uin *uint64 `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// 子用户名称。
+	// <p>子用户名称。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 手机号。
+	// <p>手机号。</p>
 	PhoneNum *string `json:"PhoneNum,omitnil,omitempty" name:"PhoneNum"`
 
-	// 手机区域代码。
+	// <p>手机区域代码。</p>
 	CountryCode *string `json:"CountryCode,omitnil,omitempty" name:"CountryCode"`
 
-	// 是否已验证手机。0-未验证  1-验证
+	// <p>是否已验证手机。0-未验证  1-验证</p>
 	PhoneFlag *uint64 `json:"PhoneFlag,omitnil,omitempty" name:"PhoneFlag"`
 
-	// 邮箱地址。
+	// <p>邮箱地址。</p>
 	Email *string `json:"Email,omitnil,omitempty" name:"Email"`
 
-	// 是否已验证邮箱。0-未验证  1-验证
+	// <p>是否已验证邮箱。0-未验证  1-验证</p>
 	EmailFlag *uint64 `json:"EmailFlag,omitnil,omitempty" name:"EmailFlag"`
 
-	// 用户类型。1-全局协作者 2-项目协作者 3-消息接收者
+	// <p>用户类型。1-全局协作者 2-项目协作者 3-消息接收者</p>
 	UserType *uint64 `json:"UserType,omitnil,omitempty" name:"UserType"`
 
-	// 创建时间。
+	// <p>创建时间。</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 是否为主消息接收人。0-否 1-是
+	// <p>是否为主消息接收人。0-否 1-是</p>
 	IsReceiverOwner *uint64 `json:"IsReceiverOwner,omitnil,omitempty" name:"IsReceiverOwner"`
 
-	// 昵称
+	// <p>昵称</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>用户组员添加时间。</p>
+	JoinTime *string `json:"JoinTime,omitnil,omitempty" name:"JoinTime"`
+}
+
+type IdPMetadataCertificate struct {
+	// <p>证书的 SHA-256 指纹。</p>
+	Fingerprint *string `json:"Fingerprint,omitnil,omitempty" name:"Fingerprint"`
+
+	// <p>证书生效时间，格式为 YYYY-MM-DD HH:mm:ss。</p>
+	NotBefore *string `json:"NotBefore,omitnil,omitempty" name:"NotBefore"`
+
+	// <p>证书过期时间，格式为 YYYY-MM-DD HH:mm:ss。</p>
+	NotAfter *string `json:"NotAfter,omitnil,omitempty" name:"NotAfter"`
 }
 
 type IpPolicy struct {

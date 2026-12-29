@@ -4393,21 +4393,29 @@ func (r *DeleteGrafanaIntegrationResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteGrafanaNotificationChannelRequestParams struct {
-	// <p>通道 ID 数组。例如：nchannel-abcd1234，通过 DescribeGrafanaChannels 获取</p>
-	ChannelIDs []*string `json:"ChannelIDs,omitnil,omitempty" name:"ChannelIDs"`
-
 	// <p>Grafana 实例 ID，例如：grafana-abcdefgh</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+	//
+	// Deprecated: ChannelIDs is deprecated.
+	ChannelIDs []*string `json:"ChannelIDs,omitnil,omitempty" name:"ChannelIDs"`
+
+	// <p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+	ChannelIds []*string `json:"ChannelIds,omitnil,omitempty" name:"ChannelIds"`
 }
 
 type DeleteGrafanaNotificationChannelRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>通道 ID 数组。例如：nchannel-abcd1234，通过 DescribeGrafanaChannels 获取</p>
-	ChannelIDs []*string `json:"ChannelIDs,omitnil,omitempty" name:"ChannelIDs"`
-
 	// <p>Grafana 实例 ID，例如：grafana-abcdefgh</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+	ChannelIDs []*string `json:"ChannelIDs,omitnil,omitempty" name:"ChannelIDs"`
+
+	// <p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+	ChannelIds []*string `json:"ChannelIds,omitnil,omitempty" name:"ChannelIds"`
 }
 
 func (r *DeleteGrafanaNotificationChannelRequest) ToJsonString() string {
@@ -4422,8 +4430,9 @@ func (r *DeleteGrafanaNotificationChannelRequest) FromJsonString(s string) error
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	delete(f, "ChannelIDs")
 	delete(f, "InstanceId")
+	delete(f, "ChannelIDs")
+	delete(f, "ChannelIds")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteGrafanaNotificationChannelRequest has unknown keys!", "")
 	}
@@ -8218,7 +8227,12 @@ type DescribeGrafanaNotificationChannelsRequestParams struct {
 	ChannelName *string `json:"ChannelName,omitnil,omitempty" name:"ChannelName"`
 
 	// <p>告警通道 ID，例如：nchannel-abcd1234</p>
+	//
+	// Deprecated: ChannelIDs is deprecated.
 	ChannelIDs []*string `json:"ChannelIDs,omitnil,omitempty" name:"ChannelIDs"`
+
+	// <p>告警通道 ID</p>
+	ChannelIds []*string `json:"ChannelIds,omitnil,omitempty" name:"ChannelIds"`
 
 	// <p>告警通道状态</p>
 	ChannelState *int64 `json:"ChannelState,omitnil,omitempty" name:"ChannelState"`
@@ -8242,6 +8256,9 @@ type DescribeGrafanaNotificationChannelsRequest struct {
 	// <p>告警通道 ID，例如：nchannel-abcd1234</p>
 	ChannelIDs []*string `json:"ChannelIDs,omitnil,omitempty" name:"ChannelIDs"`
 
+	// <p>告警通道 ID</p>
+	ChannelIds []*string `json:"ChannelIds,omitnil,omitempty" name:"ChannelIds"`
+
 	// <p>告警通道状态</p>
 	ChannelState *int64 `json:"ChannelState,omitnil,omitempty" name:"ChannelState"`
 }
@@ -8263,6 +8280,7 @@ func (r *DescribeGrafanaNotificationChannelsRequest) FromJsonString(s string) er
 	delete(f, "Limit")
 	delete(f, "ChannelName")
 	delete(f, "ChannelIDs")
+	delete(f, "ChannelIds")
 	delete(f, "ChannelState")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeGrafanaNotificationChannelsRequest has unknown keys!", "")
@@ -13597,6 +13615,14 @@ type IntegrationConfiguration struct {
 
 	// <p>dashboard 的 URL</p>
 	GrafanaDashboardURL *string `json:"GrafanaDashboardURL,omitnil,omitempty" name:"GrafanaDashboardURL"`
+
+	// <p>Target名</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MonitorName *string `json:"MonitorName,omitnil,omitempty" name:"MonitorName"`
+
+	// <p>监控类型。值包括 PodMonitor、ServiceMonitor、Probe、RawJob</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	MonitorType *string `json:"MonitorType,omitnil,omitempty" name:"MonitorType"`
 }
 
 type IntegrationMetric struct {

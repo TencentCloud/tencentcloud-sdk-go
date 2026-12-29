@@ -8285,7 +8285,7 @@ type KillWorkflowRunRequestParams struct {
 	// <p>是否终止该工作流下所有未进入终态的运行。非必填，默认 false</p>
 	KillAllRuns *bool `json:"KillAllRuns,omitnil,omitempty" name:"KillAllRuns"`
 
-	// <p>是否只终止处于等待中（Pending）状态的运行。非必填，默认 false</p>
+	// <p>是否只终止处于准备中（Pending）状态的运行，即已获得并发、任务尚未开始下发的运行；不包含排队等待并发中的运行。非必填，默认 false。仅在未指定 WorkflowRunIds 且 KillAllRuns未指定 或为 false 时生效</p>
 	OnlyKillPendingRuns *bool `json:"OnlyKillPendingRuns,omitnil,omitempty" name:"OnlyKillPendingRuns"`
 }
 
@@ -8304,7 +8304,7 @@ type KillWorkflowRunRequest struct {
 	// <p>是否终止该工作流下所有未进入终态的运行。非必填，默认 false</p>
 	KillAllRuns *bool `json:"KillAllRuns,omitnil,omitempty" name:"KillAllRuns"`
 
-	// <p>是否只终止处于等待中（Pending）状态的运行。非必填，默认 false</p>
+	// <p>是否只终止处于准备中（Pending）状态的运行，即已获得并发、任务尚未开始下发的运行；不包含排队等待并发中的运行。非必填，默认 false。仅在未指定 WorkflowRunIds 且 KillAllRuns未指定 或为 false 时生效</p>
 	OnlyKillPendingRuns *bool `json:"OnlyKillPendingRuns,omitnil,omitempty" name:"OnlyKillPendingRuns"`
 }
 
@@ -18217,14 +18217,11 @@ type Workflow struct {
 }
 
 type WorkflowAdvanceConfig struct {
-	// 排队模式，ON（默认）, OFF
+	// 排队模式，决定运行数达到最大并发数上限时的处理方式。ON：排队等待，最长等待 48 小时，超时后自动跳过；OFF：直接跳过本次运行。取值：ON、OFF。非必填，默认 OFF
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	QueuingMode *string `json:"QueuingMode,omitnil,omitempty" name:"QueuingMode"`
 
-	// 	
-	// 默认值为1
-	// 
-	// QueuingMode为ON时，MaxConcurrentNum 设置才生效；只能输入大于0的整数，输入非法值自动转换为1
+	// 同一工作流同时运行的实例数上限。默认值为 1，只能输入大于 0 的整数，输入非法值自动转换为 1。排队模式为 ON 或 OFF 时均生效
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	MaxConcurrentNum *int64 `json:"MaxConcurrentNum,omitnil,omitempty" name:"MaxConcurrentNum"`
 }

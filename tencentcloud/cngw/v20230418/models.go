@@ -13170,6 +13170,21 @@ type Filter struct {
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
+type HostCertStatus struct {
+	// <p>域名</p>
+	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>证书状态</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>证书 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CertId *string `json:"CertId,omitnil,omitempty" name:"CertId"`
+
+	// <p>证书来源：ssl=可跳 / native=不可跳</p>
+	CertSource *string `json:"CertSource,omitnil,omitempty" name:"CertSource"`
+}
+
 type InstancePort struct {
 	// 监听的 http 端口范围。
 	HttpPort *string `json:"HttpPort,omitnil,omitempty" name:"HttpPort"`
@@ -13347,7 +13362,7 @@ type KongRoutePreview struct {
 	// <p>目的端口</p>
 	DestinationPorts []*uint64 `json:"DestinationPorts,omitnil,omitempty" name:"DestinationPorts"`
 
-	// <p>headers</p>
+	// <p>路由匹配的 Headers 键值列表</p>
 	Headers []*KVMapping `json:"Headers,omitnil,omitempty" name:"Headers"`
 
 	// <p>是否缓存请求body，默认true</p>
@@ -13374,33 +13389,48 @@ type KongRoutePreview struct {
 
 	// <p>路由超时配置的来源。</p>
 	TimeoutSource *string `json:"TimeoutSource,omitnil,omitempty" name:"TimeoutSource"`
+
+	// <p>路由各 Host 的证书状态列表</p>
+	HostCerts []*HostCertStatus `json:"HostCerts,omitnil,omitempty" name:"HostCerts"`
+
+	// <p>熔断标识：路由 route/inherited，服务 service；空串/缺失=无标识</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BreakerBadge *string `json:"BreakerBadge,omitnil,omitempty" name:"BreakerBadge"`
 }
 
 type KongServicePreview struct {
-	// 服务ID
+	// <p>服务ID</p>
 	ID *string `json:"ID,omitnil,omitempty" name:"ID"`
 
-	// 创建时间
+	// <p>创建时间</p>
 	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
-	// 是否可编辑
+	// <p>是否可编辑</p>
 	Editable *bool `json:"Editable,omitnil,omitempty" name:"Editable"`
 
-	// 服务名字
+	// <p>服务名字</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// 请求路径
+	// <p>请求路径</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
 
-	// 标签
+	// <p>标签</p>
 	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// 后端配置
+	// <p>后端配置</p>
 	UpstreamInfo *KongUpstreamInfo `json:"UpstreamInfo,omitnil,omitempty" name:"UpstreamInfo"`
 
-	// 后端类型
+	// <p>后端类型</p>
 	UpstreamType *string `json:"UpstreamType,omitnil,omitempty" name:"UpstreamType"`
+
+	// <p>该服务是否有服务级熔断策略。service=有，前端显示 [熔断]；空字符串=无，不显示</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	BreakerBadge *string `json:"BreakerBadge,omitnil,omitempty" name:"BreakerBadge"`
+
+	// <p>该服务是否被别的熔断策略当作降级目标。referenced=被至少一个策略引用，前端显示 [降级目标]；空字符串=没有被引用，不显示</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	FallbackTargetBadge *string `json:"FallbackTargetBadge,omitnil,omitempty" name:"FallbackTargetBadge"`
 }
 
 type KongServiceRoute struct {
@@ -13438,7 +13468,7 @@ type KongTarget struct {
 	// <p>创建时间</p>
 	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
 
-	// <p>CVM实例ID</p>
+	// <p>Target 对应的 CVM 实例 ID。查询时由网关按 Target IP 在当前 VPC 反查得到；非 CVM 后端为空。</p>
 	CvmInstanceId *string `json:"CvmInstanceId,omitnil,omitempty" name:"CvmInstanceId"`
 
 	// <p>CVM实例名称</p>
@@ -13458,73 +13488,88 @@ type KongTarget struct {
 }
 
 type KongUpstreamInfo struct {
-	// 负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing
+	// <p>负载均衡算法，默认为 round-robin，还支持 least-connections、consistent-hashing</p>
 	Algorithm *string `json:"Algorithm,omitnil,omitempty" name:"Algorithm"`
 
-	// CVM弹性伸缩组端口
+	// <p>一致性哈希依据。取值 ip、header、cookie。仅 Algorithm 为 consistent-hashing 时有效</p>
+	HashOn *string `json:"HashOn,omitnil,omitempty" name:"HashOn"`
+
+	// <p>HashOn 为 header 时的请求 Header 名称，字符为数字、大小写字母、下划线和连字符</p>
+	HashOnHeader *string `json:"HashOnHeader,omitnil,omitempty" name:"HashOnHeader"`
+
+	// <p>HashOn 为 cookie 时的 Cookie 名称，字符为数字、大小写字母、下划线和连字符</p>
+	HashOnCookie *string `json:"HashOnCookie,omitnil,omitempty" name:"HashOnCookie"`
+
+	// <p>HashOn 为 cookie 时的 Cookie 路径。不传时为 /，必须以 / 开头</p>
+	HashOnCookiePath *string `json:"HashOnCookiePath,omitnil,omitempty" name:"HashOnCookiePath"`
+
+	// <p>一致性哈希的槽位数，范围 10 到 2147483647。仅 Algorithm 为 consistent-hashing 时有效</p>
+	Slots *int64 `json:"Slots,omitnil,omitempty" name:"Slots"`
+
+	// <p>CVM弹性伸缩组端口</p>
 	AutoScalingCvmPort *uint64 `json:"AutoScalingCvmPort,omitnil,omitempty" name:"AutoScalingCvmPort"`
 
-	// CVM弹性伸缩组ID
+	// <p>CVM 弹性伸缩组 ID，仅 UpstreamType 为 IPList 时有效。可通过弹性伸缩控制台或 DescribeAutoScalingGroups 获取，且伸缩组 VPC 须与网关 VPC 一致。</p>
 	AutoScalingGroupID *string `json:"AutoScalingGroupID,omitnil,omitempty" name:"AutoScalingGroupID"`
 
-	// CVM弹性伸缩组生命周期挂钩状态
+	// <p>CVM弹性伸缩组生命周期挂钩状态</p>
 	AutoScalingHookStatus *string `json:"AutoScalingHookStatus,omitnil,omitempty" name:"AutoScalingHookStatus"`
 
-	// CVM弹性伸缩组使用的CVM TAT命令状态
+	// <p>CVM弹性伸缩组使用的CVM TAT命令状态</p>
 	AutoScalingTatCmdStatus *string `json:"AutoScalingTatCmdStatus,omitnil,omitempty" name:"AutoScalingTatCmdStatus"`
 
-	// upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）
+	// <p>upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）</p>
 	HealthStatus *string `json:"HealthStatus,omitnil,omitempty" name:"HealthStatus"`
 
-	// IP或域名
+	// <p>IP或域名</p>
 	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
 
-	// 命名空间
+	// <p>命名空间</p>
 	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
 
-	// 端口
+	// <p>端口</p>
 	Port *int64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 精确的服务来源类型，新建服务来源时候传入的类型
+	// <p>精确的服务来源类型，新建服务来源时候传入的类型</p>
 	RealSourceType *string `json:"RealSourceType,omitnil,omitempty" name:"RealSourceType"`
 
-	// 云函数是否开启CAM鉴权，不填时默认为开启(true)
+	// <p>云函数是否开启CAM鉴权，不填时默认为开启(true)</p>
 	ScfCamAuthEnable *bool `json:"ScfCamAuthEnable,omitnil,omitempty" name:"ScfCamAuthEnable"`
 
-	// 云函数是否开启Base64编码，默认为false
+	// <p>云函数是否开启Base64编码，默认为false</p>
 	ScfIsBase64Encoded *bool `json:"ScfIsBase64Encoded,omitnil,omitempty" name:"ScfIsBase64Encoded"`
 
-	// 云函数是否开启响应集成，默认为false
+	// <p>云函数是否开启响应集成，默认为false</p>
 	ScfIsIntegratedResponse *bool `json:"ScfIsIntegratedResponse,omitnil,omitempty" name:"ScfIsIntegratedResponse"`
 
-	// SCF函数名
+	// <p>SCF函数名</p>
 	ScfLambdaName *string `json:"ScfLambdaName,omitnil,omitempty" name:"ScfLambdaName"`
 
-	// SCF函数版本
+	// <p>SCF函数版本</p>
 	ScfLambdaQualifier *string `json:"ScfLambdaQualifier,omitnil,omitempty" name:"ScfLambdaQualifier"`
 
-	// SCF函数命名空间
+	// <p>SCF函数命名空间</p>
 	ScfNamespace *string `json:"ScfNamespace,omitnil,omitempty" name:"ScfNamespace"`
 
-	// SCF函数类型
+	// <p>SCF函数类型</p>
 	ScfType *string `json:"ScfType,omitnil,omitempty" name:"ScfType"`
 
-	// 服务（注册中心或Kubernetes中的服务）名字
+	// <p>服务（注册中心或Kubernetes中的服务）名字</p>
 	ServiceName *string `json:"ServiceName,omitnil,omitempty" name:"ServiceName"`
 
-	// 冷启动时间，单位秒
+	// <p>冷启动时间，单位秒</p>
 	SlowStart *int64 `json:"SlowStart,omitnil,omitempty" name:"SlowStart"`
 
-	// 服务来源ID
+	// <p>服务来源 ID。可通过 DescribeNativeGatewayServiceSources（查询网关服务来源实例列表）获取，或在控制台查看。</p>
 	SourceID *string `json:"SourceID,omitnil,omitempty" name:"SourceID"`
 
-	// 服务来源的名字
+	// <p>服务来源的名字</p>
 	SourceName *string `json:"SourceName,omitnil,omitempty" name:"SourceName"`
 
-	// 服务来源类型
+	// <p>服务来源类型</p>
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
-	// 服务后端类型是IPList时提供
+	// <p>服务后端类型是IPList时提供</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Targets []*KongTarget `json:"Targets,omitnil,omitempty" name:"Targets"`
 }

@@ -3639,6 +3639,9 @@ type CreateApiKeyRequestParams struct {
 
 	// <p>lab 公钥</p>
 	PublicKey *string `json:"PublicKey,omitnil,omitempty" name:"PublicKey"`
+
+	// <p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
 }
 
 type CreateApiKeyRequest struct {
@@ -3655,6 +3658,9 @@ type CreateApiKeyRequest struct {
 
 	// <p>lab 公钥</p>
 	PublicKey *string `json:"PublicKey,omitnil,omitempty" name:"PublicKey"`
+
+	// <p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
 }
 
 func (r *CreateApiKeyRequest) ToJsonString() string {
@@ -3673,6 +3679,7 @@ func (r *CreateApiKeyRequest) FromJsonString(s string) error {
 	delete(f, "ServiceId")
 	delete(f, "WorkloadId")
 	delete(f, "PublicKey")
+	delete(f, "Scope")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateApiKeyRequest has unknown keys!", "")
 	}
@@ -3731,6 +3738,9 @@ type CreateApiKeyResponseParams struct {
 
 	// <p>访问地址</p>
 	DashboardUrl *string `json:"DashboardUrl,omitnil,omitempty" name:"DashboardUrl"`
+
+	// <p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>
+	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`

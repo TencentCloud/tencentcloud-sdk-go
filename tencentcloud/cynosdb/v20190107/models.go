@@ -1144,43 +1144,43 @@ type AuditLogFile struct {
 }
 
 type AuditLogFilter struct {
-	// 客户端地址。
+	// <p>客户端地址。</p>
 	Host []*string `json:"Host,omitnil,omitempty" name:"Host"`
 
-	// 用户名。
+	// <p>用户名。</p>
 	User []*string `json:"User,omitnil,omitempty" name:"User"`
 
-	// 数据库名称。
+	// <p>数据库名称。</p>
 	DBName []*string `json:"DBName,omitnil,omitempty" name:"DBName"`
 
-	// 表名称。
+	// <p>表名称。</p>
 	TableName []*string `json:"TableName,omitnil,omitempty" name:"TableName"`
 
-	// 审计策略名称。
+	// <p>审计策略名称。</p>
 	PolicyName []*string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
-	// SQL 语句。支持模糊匹配。
+	// <p>SQL 语句。支持模糊匹配。</p>
 	Sql *string `json:"Sql,omitnil,omitempty" name:"Sql"`
 
-	// SQL 类型。目前支持："SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER", "SET", "REPLACE", "EXECUTE"。
+	// <p>SQL 类型。目前支持：&quot;SELECT&quot;, &quot;INSERT&quot;, &quot;UPDATE&quot;, &quot;DELETE&quot;, &quot;CREATE&quot;, &quot;DROP&quot;, &quot;ALTER&quot;, &quot;SET&quot;, &quot;REPLACE&quot;, &quot;EXECUTE&quot;。</p>
 	SqlType *string `json:"SqlType,omitnil,omitempty" name:"SqlType"`
 
-	// 执行时间。单位为：ms。表示筛选执行时间大于该值的审计日志。
+	// <p>执行时间。单位为：ms。表示筛选执行时间大于该值的审计日志。</p>
 	ExecTime *int64 `json:"ExecTime,omitnil,omitempty" name:"ExecTime"`
 
-	// 影响行数。表示筛选影响行数大于该值的审计日志。
+	// <p>影响行数。表示筛选影响行数大于该值的审计日志。</p>
 	AffectRows *int64 `json:"AffectRows,omitnil,omitempty" name:"AffectRows"`
 
-	// SQL 类型。支持多个类型同时查询。目前支持："SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER", "SET", "REPLACE", "EXECUTE"。
+	// <p>SQL 类型。支持多个类型同时查询。目前支持：&quot;SELECT&quot;, &quot;INSERT&quot;, &quot;UPDATE&quot;, &quot;DELETE&quot;, &quot;CREATE&quot;, &quot;DROP&quot;, &quot;ALTER&quot;, &quot;SET&quot;, &quot;REPLACE&quot;, &quot;EXECUTE&quot;。</p>
 	SqlTypes []*string `json:"SqlTypes,omitnil,omitempty" name:"SqlTypes"`
 
-	// SQL 语句。支持传递多个sql语句。
+	// <p>SQL 语句。支持传递多个sql语句。</p>
 	Sqls []*string `json:"Sqls,omitnil,omitempty" name:"Sqls"`
 
-	// 返回行数。
+	// <p>返回行数。</p>
 	SentRows *uint64 `json:"SentRows,omitnil,omitempty" name:"SentRows"`
 
-	// 线程ID。
+	// <p>线程ID。</p>
 	ThreadId []*string `json:"ThreadId,omitnil,omitempty" name:"ThreadId"`
 }
 
@@ -7544,72 +7544,64 @@ func (r *DescribeAuditLogFilesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAuditLogsRequestParams struct {
-	// 实例 ID。
+	// <p>实例 ID。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 开始时间，格式为："2017-07-12 10:29:20"。
+	// <p>开始时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 结束时间，格式为："2017-07-12 10:29:20"。
+	// <p>结束时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 排序方式。支持值包括："ASC" - 升序，"DESC" - 降序。
+	// <p>排序方式。支持值包括：&quot;ASC&quot; - 升序，&quot;DESC&quot; - 降序。</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段。支持值包括：
-	// "timestamp" - 时间戳；
-	// "affectRows" - 影响行数；
-	// "execTime" - 执行时间。
+	// <p>排序字段。支持值包括：<br>&quot;timestamp&quot; - 时间戳；<br>&quot;affectRows&quot; - 影响行数；<br>&quot;execTime&quot; - 执行时间。</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// 已废弃。
+	// <p>已废弃。</p>
 	//
 	// Deprecated: Filter is deprecated.
 	Filter *AuditLogFilter `json:"Filter,omitnil,omitempty" name:"Filter"`
 
-	// 分页参数，单次返回的数据条数。默认值为100，最大值为100。
+	// <p>分页参数，单次返回的数据条数。默认值为100，最大值为100。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 分页偏移量。
-	// 说明：Limit 和 Offset 的取值之和需小于等于65536。
+	// <p>分页偏移量。<br>说明：Limit 和 Offset 的取值之和需小于等于65536。</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 过滤条件。多个值之前是且的关系。
+	// <p>过滤条件。多个值之间是且的关系。</p>
 	LogFilter []*InstanceAuditLogFilter `json:"LogFilter,omitnil,omitempty" name:"LogFilter"`
 }
 
 type DescribeAuditLogsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 实例 ID。
+	// <p>实例 ID。</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 开始时间，格式为："2017-07-12 10:29:20"。
+	// <p>开始时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// 结束时间，格式为："2017-07-12 10:29:20"。
+	// <p>结束时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// 排序方式。支持值包括："ASC" - 升序，"DESC" - 降序。
+	// <p>排序方式。支持值包括：&quot;ASC&quot; - 升序，&quot;DESC&quot; - 降序。</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// 排序字段。支持值包括：
-	// "timestamp" - 时间戳；
-	// "affectRows" - 影响行数；
-	// "execTime" - 执行时间。
+	// <p>排序字段。支持值包括：<br>&quot;timestamp&quot; - 时间戳；<br>&quot;affectRows&quot; - 影响行数；<br>&quot;execTime&quot; - 执行时间。</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// 已废弃。
+	// <p>已废弃。</p>
 	Filter *AuditLogFilter `json:"Filter,omitnil,omitempty" name:"Filter"`
 
-	// 分页参数，单次返回的数据条数。默认值为100，最大值为100。
+	// <p>分页参数，单次返回的数据条数。默认值为100，最大值为100。</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// 分页偏移量。
-	// 说明：Limit 和 Offset 的取值之和需小于等于65536。
+	// <p>分页偏移量。<br>说明：Limit 和 Offset 的取值之和需小于等于65536。</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// 过滤条件。多个值之前是且的关系。
+	// <p>过滤条件。多个值之间是且的关系。</p>
 	LogFilter []*InstanceAuditLogFilter `json:"LogFilter,omitnil,omitempty" name:"LogFilter"`
 }
 
@@ -7642,10 +7634,10 @@ func (r *DescribeAuditLogsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAuditLogsResponseParams struct {
-	// 符合条件的审计日志条数。
+	// <p>符合条件的审计日志条数。</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 审计日志详情。
+	// <p>审计日志详情。</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	Items []*AuditLog `json:"Items,omitnil,omitempty" name:"Items"`
 
@@ -16033,28 +16025,13 @@ type InstanceAbility struct {
 }
 
 type InstanceAuditLogFilter struct {
-	// 过滤项。目前支持以下搜索条件：
-	// 
-	// 包含、不包含、包含（分词维度）、不包含（分词维度）: sql - SQL详情；alarmLevel - 告警等级；ruleTemplateId - 规则模板Id
-	// 
-	// 等于、不等于、包含、不包含： host - 客户端地址； user - 用户名； dbName - 数据库名称；
-	// 
-	// 等于、不等于： sqlType - SQL类型； errCode - 错误码； threadId - 线程ID；
-	// 
-	// 范围搜索（时间类型统一为微秒）： execTime - 执行时间； lockWaitTime - 执行时间； ioWaitTime - IO等待时间； trxLivingTime - 事务持续时间； cpuTime - cpu时间； checkRows - 扫描行数； affectRows - 影响行数； sentRows - 返回行数。
+	// <p>过滤项。目前支持以下搜索条件：</p><p>包含、不包含、包含（分词维度）、不包含（分词维度）: sql - SQL详情；alarmLevel - 告警等级；ruleTemplateId - 规则模板Id</p><p>等于、不等于、包含、不包含： host - 客户端地址； user - 用户名； dbName - 数据库名称；</p><p>等于、不等于： sqlType - SQL类型； errCode - 错误码； threadId - 线程ID；</p><p>范围搜索（时间类型统一为微秒）： execTime - 执行时间； lockWaitTime - 执行时间； ioWaitTime - IO等待时间； trxLivingTime - 事务持续时间； cpuTime - cpu时间； checkRows - 扫描行数； affectRows - 影响行数； sentRows - 返回行数。</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 过滤条件。支持以下条件：
-	// WINC-包含（分词维度），
-	// WEXC-不包含（分词维度）,
-	// INC - 包含,
-	// EXC - 不包含,
-	// EQS - 等于,
-	// NEQ - 不等于,
-	// RA - 范围。
+	// <p>过滤条件。支持以下条件：<br>WINC-包含（分词维度），<br>WEXC-不包含（分词维度）,<br>INC - 包含,<br>EXC - 不包含,<br>EQS - 等于,<br>NEQ - 不等于,<br>RA - 范围。</p>
 	Compare *string `json:"Compare,omitnil,omitempty" name:"Compare"`
 
-	// 过滤的值。反向查询时，多个值之前是且的关系，正向查询多个值是或的关系。
+	// <p>过滤的值。反向查询时，多个值之间是且的关系；正向查询时，多个值之间是或的关系。</p>
 	Value []*string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
@@ -17153,13 +17130,13 @@ type LibraInstanceSet struct {
 }
 
 type LogFilter struct {
-	// 过滤项。
+	// <p>过滤项。</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 过滤条件。支持以下条件： WINC-包含（分词维度）， WEXC-不包含（分词维度）, INC - 包含, EXC - 不包含, EQS - 等于, NEQ - 不等于, RA - 范围。
+	// <p>过滤条件。支持以下条件： WINC-包含（分词维度）， WEXC-不包含（分词维度）, INC - 包含, EXC - 不包含, EQS - 等于, NEQ - 不等于, RA - 范围。</p>
 	Compare *string `json:"Compare,omitnil,omitempty" name:"Compare"`
 
-	// 过滤的值。反向查询时，多个值之前是且的关系，正向查询多个值是或的关系
+	// <p>过滤的值。反向查询时，多个值之间是且的关系；正向查询时，多个值之间是或的关系。</p>
 	Value []*string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
