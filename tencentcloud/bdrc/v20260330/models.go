@@ -561,6 +561,14 @@ type BackupResourceInfo struct {
 	ResourceIds []*string `json:"ResourceIds,omitnil,omitempty" name:"ResourceIds"`
 }
 
+type BackupSourceDeniedAction struct {
+	// <p>数据源ID</p>
+	BackupSourceId *string `json:"BackupSourceId,omitnil,omitempty" name:"BackupSourceId"`
+
+	// <p>操作掩码列表</p>
+	DeniedActions []*DeniedAction `json:"DeniedActions,omitnil,omitempty" name:"DeniedActions"`
+}
+
 type BackupVault struct {
 	// 备份库ID
 	VaultId *string `json:"VaultId,omitnil,omitempty" name:"VaultId"`
@@ -1654,6 +1662,98 @@ func (r *CreateFileBackupResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateFileBackupSourceRequestParams struct {
+	// <p>资源类型（值域=BrcProductType）：云上仅 CFS_AGENT；云下 LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT。本接口不支持 CVM_AGENT/COS_AGENT。</p><p>枚举值：</p><ul><li>CFS_AGENT： 文件系统备份</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机备份</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>云上资源 ID：ResourceType=CFS_AGENT 时必填，为 CFS 文件系统 ID（cfs-xxx）；云下资源（LOCAL_*_AGENT）无需传入</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>备份源名称，最长128个字符</p>
+	BackupSourceName *string `json:"BackupSourceName,omitnil,omitempty" name:"BackupSourceName"`
+
+	// <p>备份代理与资源网络打通所用 VPC ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署 VPC</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>备份代理与资源网络打通所用子网 ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署子网</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>云下 NAS 连接配置，ResourceType=LOCAL_CFS_AGENT 时必填；云上 CFS_AGENT 可选，不传则后端自动解析挂载，传入则以自定义挂载命令覆盖挂载段</p>
+	FileStorageConfig *FileStorageConfig `json:"FileStorageConfig,omitnil,omitempty" name:"FileStorageConfig"`
+}
+
+type CreateFileBackupSourceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>资源类型（值域=BrcProductType）：云上仅 CFS_AGENT；云下 LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT。本接口不支持 CVM_AGENT/COS_AGENT。</p><p>枚举值：</p><ul><li>CFS_AGENT： 文件系统备份</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机备份</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>云上资源 ID：ResourceType=CFS_AGENT 时必填，为 CFS 文件系统 ID（cfs-xxx）；云下资源（LOCAL_*_AGENT）无需传入</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>备份源名称，最长128个字符</p>
+	BackupSourceName *string `json:"BackupSourceName,omitnil,omitempty" name:"BackupSourceName"`
+
+	// <p>备份代理与资源网络打通所用 VPC ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署 VPC</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>备份代理与资源网络打通所用子网 ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署子网</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>云下 NAS 连接配置，ResourceType=LOCAL_CFS_AGENT 时必填；云上 CFS_AGENT 可选，不传则后端自动解析挂载，传入则以自定义挂载命令覆盖挂载段</p>
+	FileStorageConfig *FileStorageConfig `json:"FileStorageConfig,omitnil,omitempty" name:"FileStorageConfig"`
+}
+
+func (r *CreateFileBackupSourceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateFileBackupSourceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ResourceType")
+	delete(f, "ResourceId")
+	delete(f, "BackupSourceName")
+	delete(f, "VpcId")
+	delete(f, "SubnetId")
+	delete(f, "FileStorageConfig")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateFileBackupSourceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateFileBackupSourceResponseParams struct {
+	// <p>备份源 ID（bs-xxx）</p>
+	BackupSourceId *string `json:"BackupSourceId,omitnil,omitempty" name:"BackupSourceId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateFileBackupSourceResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateFileBackupSourceResponseParams `json:"Response"`
+}
+
+func (r *CreateFileBackupSourceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateFileBackupSourceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type CreateFileRestoreTaskRequestParams struct {
 	// <p>待恢复的备份ID</p>
 	BackupId *string `json:"BackupId,omitnil,omitempty" name:"BackupId"`
@@ -2636,6 +2736,60 @@ func (r *DeleteFileBackupPlansResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DeleteFileBackupPlansResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteFileBackupSourcesRequestParams struct {
+	// <p>备份源 ID 列表（bs-xxx/cfs-xxx/ins-xxx），单次最多 100 个</p>
+	BackupSourceIds []*string `json:"BackupSourceIds,omitnil,omitempty" name:"BackupSourceIds"`
+}
+
+type DeleteFileBackupSourcesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>备份源 ID 列表（bs-xxx/cfs-xxx/ins-xxx），单次最多 100 个</p>
+	BackupSourceIds []*string `json:"BackupSourceIds,omitnil,omitempty" name:"BackupSourceIds"`
+}
+
+func (r *DeleteFileBackupSourcesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteFileBackupSourcesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "BackupSourceIds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteFileBackupSourcesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteFileBackupSourcesResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteFileBackupSourcesResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteFileBackupSourcesResponseParams `json:"Response"`
+}
+
+func (r *DeleteFileBackupSourcesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteFileBackupSourcesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -4665,6 +4819,151 @@ func (r *DescribeFileBackupPlansResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeFileBackupSourcesDeniedActionsRequestParams struct {
+	// <p>数据源ID</p>
+	BackupSourceIds []*string `json:"BackupSourceIds,omitnil,omitempty" name:"BackupSourceIds"`
+}
+
+type DescribeFileBackupSourcesDeniedActionsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>数据源ID</p>
+	BackupSourceIds []*string `json:"BackupSourceIds,omitnil,omitempty" name:"BackupSourceIds"`
+}
+
+func (r *DescribeFileBackupSourcesDeniedActionsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeFileBackupSourcesDeniedActionsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "BackupSourceIds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeFileBackupSourcesDeniedActionsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeFileBackupSourcesDeniedActionsResponseParams struct {
+	// <p>数据源操作掩码</p>
+	BackupSourceDeniedActionSet []*BackupSourceDeniedAction `json:"BackupSourceDeniedActionSet,omitnil,omitempty" name:"BackupSourceDeniedActionSet"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeFileBackupSourcesDeniedActionsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeFileBackupSourcesDeniedActionsResponseParams `json:"Response"`
+}
+
+func (r *DescribeFileBackupSourcesDeniedActionsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeFileBackupSourcesDeniedActionsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeFileBackupSourcesRequestParams struct {
+	// <p>过滤条件容器。支持 Name：backup-source-id（bs-xxx 视图ID 单查详情模式，非 bs- 前缀 PARAM_ERROR，凭证字段一律为空）/ cloud-resource-id（腾讯云资源 ID 精确过滤，如cfs-xxx，命中注册行 cloudResourceId 列）/ resource-type（CFS_AGENT / LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT，非法值 PARAM_ERROR）/backup-type（备份类型大类综合过滤，CVM/CFS/COS，映 resource-type 组合：CFS→CFS_AGENT+LOCAL_CFS_AGENT与 resource-type 同传取交集，非法值 PARAM_ERROR）/backup-source-name（资源名称模糊匹配，与出 BackupSourceName 对齐；多关键词 OR，每个关键词 LIK 模糊匹配）；非法 Name 一律 PARAM_ERROR。</p><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
+	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>偏移量，默认0</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>返回数量，默认20，最大100</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>排序方式</p><p>枚举值：</p><ul><li>ASC： 升序排序</li><li>DESC： 降序排序</li></ul><p>默认值：DESC</p>
+	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
+
+	// <p>排序字段</p><p>枚举值：</p><ul><li>CREATE_TIME： 创建时间</li></ul><p>默认值：CREATE_TIME</p>
+	OrderField *string `json:"OrderField,omitnil,omitempty" name:"OrderField"`
+}
+
+type DescribeFileBackupSourcesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>过滤条件容器。支持 Name：backup-source-id（bs-xxx 视图ID 单查详情模式，非 bs- 前缀 PARAM_ERROR，凭证字段一律为空）/ cloud-resource-id（腾讯云资源 ID 精确过滤，如cfs-xxx，命中注册行 cloudResourceId 列）/ resource-type（CFS_AGENT / LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT，非法值 PARAM_ERROR）/backup-type（备份类型大类综合过滤，CVM/CFS/COS，映 resource-type 组合：CFS→CFS_AGENT+LOCAL_CFS_AGENT与 resource-type 同传取交集，非法值 PARAM_ERROR）/backup-source-name（资源名称模糊匹配，与出 BackupSourceName 对齐；多关键词 OR，每个关键词 LIK 模糊匹配）；非法 Name 一律 PARAM_ERROR。</p><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
+	Filters []*FilterModel `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>偏移量，默认0</p>
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>返回数量，默认20，最大100</p>
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>排序方式</p><p>枚举值：</p><ul><li>ASC： 升序排序</li><li>DESC： 降序排序</li></ul><p>默认值：DESC</p>
+	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
+
+	// <p>排序字段</p><p>枚举值：</p><ul><li>CREATE_TIME： 创建时间</li></ul><p>默认值：CREATE_TIME</p>
+	OrderField *string `json:"OrderField,omitnil,omitempty" name:"OrderField"`
+}
+
+func (r *DescribeFileBackupSourcesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeFileBackupSourcesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "Order")
+	delete(f, "OrderField")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeFileBackupSourcesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeFileBackupSourcesResponseParams struct {
+	// <p>符合条件的总数量。</p>
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>数据源详情</p>
+	BackupSourceSet []*FileBackupSource `json:"BackupSourceSet,omitnil,omitempty" name:"BackupSourceSet"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeFileBackupSourcesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeFileBackupSourcesResponseParams `json:"Response"`
+}
+
+func (r *DescribeFileBackupSourcesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeFileBackupSourcesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeFileBackupsDeniedActionsRequestParams struct {
 	// 要查询的文件备份ID列表
 	BackupIds []*string `json:"BackupIds,omitnil,omitempty" name:"BackupIds"`
@@ -5675,6 +5974,38 @@ type FileBackupOverview struct {
 	BackupResourceCount *int64 `json:"BackupResourceCount,omitnil,omitempty" name:"BackupResourceCount"`
 }
 
+type FileBackupSource struct {
+	// <p>数据源ID</p>
+	BackupSourceId *string `json:"BackupSourceId,omitnil,omitempty" name:"BackupSourceId"`
+
+	// <p>数据源名称</p>
+	BackupSourceName *string `json:"BackupSourceName,omitnil,omitempty" name:"BackupSourceName"`
+
+	// <p>数据源类型</p><p>枚举值：</p><ul><li>CFS_AGENT： 腾讯云文件存储</li><li>LOCAL_CVM_AGENT： 本地服务器文件（云下虚拟机/物理机）</li><li>LOCAL_CFS_AGENT： 非腾讯云文件存储（云下本地 NAS）</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储</li></ul>
+	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
+
+	// <p>备份客户端状态。仅本地服务器文件（LOCAL_CVM_AGENT）场景有值，其余资源类型为空串。</p><p>枚举值：</p><ul><li>online： 已安装在线</li><li>offline： 已安装离线</li><li>uninstalled： 未安装</li><li>installing： 安装中</li><li>unknown： 未知（agent_status 缺失时兜底）</li></ul>
+	AgentStatus *string `json:"AgentStatus,omitnil,omitempty" name:"AgentStatus"`
+
+	// <p>备份点数量</p>
+	BackupCount *int64 `json:"BackupCount,omitnil,omitempty" name:"BackupCount"`
+
+	// <p>最近备份时间</p>
+	LatestBackupTime *string `json:"LatestBackupTime,omitnil,omitempty" name:"LatestBackupTime"`
+
+	// <p>数据源注册信息</p>
+	MediaConfig *MediaConfig `json:"MediaConfig,omitnil,omitempty" name:"MediaConfig"`
+
+	// <p>数据源对应的腾讯云资源ID</p>
+	CloudResourceId *string `json:"CloudResourceId,omitnil,omitempty" name:"CloudResourceId"`
+
+	// <p>创建时间</p>
+	CreatedTime *string `json:"CreatedTime,omitnil,omitempty" name:"CreatedTime"`
+
+	// <p>数据源对应的产品类型。CFS 资源返回文件系统存储类型；非 CFS 资源无存储类型，返回资源类型标识（resourceType）。</p><p>枚举值：</p><ul><li>SD： CFS标准型</li><li>HP： CFS性能型</li><li>TB： CFS Turbo标准型</li><li>TP： CFS Turbo性能型</li><li>THP： CFS Turbo吞吐型</li><li>CFS_AGENT： 腾讯云文件存储（非 CFS 存储类型时返回）</li><li>LOCAL_CVM_AGENT： 本地服务器（非 CFS 时返回）</li><li>LOCAL_CFS_AGENT： 非腾讯云文件存储（非 CFS 时返回）</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储（非 CFS 时返回）</li></ul>
+	ProductType *string `json:"ProductType,omitnil,omitempty" name:"ProductType"`
+}
+
 type FileInfo struct {
 	// 完整路径：浏览路径 + "/" + 名称（浏览根目录时为 "/名称"）
 	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
@@ -5690,6 +6021,11 @@ type FileInfo struct {
 
 	// 文件类型。取值包含"dir"、"file"、"symlink"
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+type FileStorageConfig struct {
+	// <p>挂载云下 NAS 的自定义命令（敏感信息，加密存储；LOCAL_CFS_AGENT 的资源定位键）</p>
+	MountCommand *string `json:"MountCommand,omitnil,omitempty" name:"MountCommand"`
 }
 
 type FilterModel struct {
@@ -5829,6 +6165,35 @@ type LoginSettings struct {
 
 	// 保持镜像的原始设置。该参数与 Password 或 KeyIds.N 不能同时指定。只有使用自定义镜像、共享镜像或外部导入镜像创建实例时才能指定该参数为 TRUE。取值范围：TRUE（表示保持镜像的登录设置）/FALSE（表示不保持镜像的登录设置）。默认取值：FALSE。
 	KeepImageLogin *string `json:"KeepImageLogin,omitnil,omitempty" name:"KeepImageLogin"`
+}
+
+type MediaConfig struct {
+	// <p>所属 VPC ID。云上 CFS 介质为注册期解析的挂载点网络归属，云下介质为注册时落库值。</p>
+	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
+
+	// <p>所属子网 ID。云上 CFS 介质为注册期解析的挂载点网络归属，云下介质为注册时落库值。</p>
+	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
+
+	// <p>挂载命令。仅云下 NAS（LOCAL_CFS_AGENT）类型回显完整挂载命令，其余类型为空串。</p><p>默认值：&quot;&quot;</p>
+	MountCommand *string `json:"MountCommand,omitnil,omitempty" name:"MountCommand"`
+
+	// <p>可用区。</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>该子网已被占用的 IP 列表（由 VpcId、SubnetId 反查得到的跨租户 ENI 占用 IP）。</p>
+	OccupiedSubnetIps []*string `json:"OccupiedSubnetIps,omitnil,omitempty" name:"OccupiedSubnetIps"`
+
+	// <p>CFS 文件系统场景；AgentSandbox 标识 AgentCFS，其余值或空串表示普通 TurboFS。</p><p>参数格式：AgentSandbox</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	Scenario *string `json:"Scenario,omitnil,omitempty" name:"Scenario"`
+
+	// <p>挂载点网络形态；CCN 标识挂载点位于 CFS 大账号网络，VPC 或空串表示租户网络。</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	NetworkInterface *string `json:"NetworkInterface,omitnil,omitempty" name:"NetworkInterface"`
+
+	// <p>CCN 挂载点关联的云联网 ID</p>
+	// 注意：此字段可能返回 null，表示取不到有效值。
+	CcnId *string `json:"CcnId,omitnil,omitempty" name:"CcnId"`
 }
 
 // Predefined struct for user
@@ -6530,6 +6895,74 @@ func (r *ModifyFileBackupPlanResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyFileBackupPlanResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyFileBackupSourceRequestParams struct {
+	// <p>备份源 ID（bs-xxx/cfs-xxx/ins-xxx）</p>
+	BackupSourceId *string `json:"BackupSourceId,omitnil,omitempty" name:"BackupSourceId"`
+
+	// <p>备份源新名称，最长128个字符；与 FileStorageConfig 至少传入其一</p>
+	BackupSourceName *string `json:"BackupSourceName,omitnil,omitempty" name:"BackupSourceName"`
+
+	// <p>新的云下 NAS 连接配置（结构体，覆盖式更新）；对 LOCAL_CFS_AGENT 与云上 CFS_AGENT 均生效</p>
+	FileStorageConfig *FileStorageConfig `json:"FileStorageConfig,omitnil,omitempty" name:"FileStorageConfig"`
+}
+
+type ModifyFileBackupSourceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>备份源 ID（bs-xxx/cfs-xxx/ins-xxx）</p>
+	BackupSourceId *string `json:"BackupSourceId,omitnil,omitempty" name:"BackupSourceId"`
+
+	// <p>备份源新名称，最长128个字符；与 FileStorageConfig 至少传入其一</p>
+	BackupSourceName *string `json:"BackupSourceName,omitnil,omitempty" name:"BackupSourceName"`
+
+	// <p>新的云下 NAS 连接配置（结构体，覆盖式更新）；对 LOCAL_CFS_AGENT 与云上 CFS_AGENT 均生效</p>
+	FileStorageConfig *FileStorageConfig `json:"FileStorageConfig,omitnil,omitempty" name:"FileStorageConfig"`
+}
+
+func (r *ModifyFileBackupSourceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyFileBackupSourceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "BackupSourceId")
+	delete(f, "BackupSourceName")
+	delete(f, "FileStorageConfig")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyFileBackupSourceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyFileBackupSourceResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyFileBackupSourceResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyFileBackupSourceResponseParams `json:"Response"`
+}
+
+func (r *ModifyFileBackupSourceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyFileBackupSourceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

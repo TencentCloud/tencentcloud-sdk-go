@@ -87847,6 +87847,9 @@ type PublicAssetInfo struct {
 
 	// <p>资产类型图标</p>
 	AssetTypeIconURL *string `json:"AssetTypeIconURL,omitnil,omitempty" name:"AssetTypeIconURL"`
+
+	// <p>DNS验证状态</p><p>枚举值：</p><ul><li>0： 不适用</li><li>1： 验证成功</li><li>2： 验证失败</li></ul>
+	DNSCheckStatus *uint64 `json:"DNSCheckStatus,omitnil,omitempty" name:"DNSCheckStatus"`
 }
 
 type PublicIpDomainListKey struct {
@@ -93383,6 +93386,15 @@ type UserItem struct {
 
 	// <p>是否试用订单</p>
 	IsTrialOrder *uint64 `json:"IsTrialOrder,omitnil,omitempty" name:"IsTrialOrder"`
+
+	// <p>是否到期30天内</p>
+	IsExpireWithinOneMonth *uint64 `json:"IsExpireWithinOneMonth,omitnil,omitempty" name:"IsExpireWithinOneMonth"`
+
+	// <p>多账号场景下管理者是否购买</p>
+	ManagerHasOrder *bool `json:"ManagerHasOrder,omitnil,omitempty" name:"ManagerHasOrder"`
+
+	// <p>自购订单是否过期</p>
+	IsSelfBoughtExpired *bool `json:"IsSelfBoughtExpired,omitnil,omitempty" name:"IsSelfBoughtExpired"`
 }
 
 type UserNetScanInfo struct {

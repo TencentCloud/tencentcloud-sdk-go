@@ -476,6 +476,8 @@ func NewCreateCloudInstanceResponse() (response *CreateCloudInstanceResponse) {
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_DUPLICATEORDERNOTALLOWED = "FailedOperation.DuplicateOrderNotAllowed"
+//  FAILEDOPERATION_QGPUSHARINGENABLEDONCURRENTCLUSTER = "FailedOperation.QGPUSharingEnabledOnCurrentCluster"
+//  FAILEDOPERATION_QGPUSHARINGENABLEDONOTHERCLUSTER = "FailedOperation.QGPUSharingEnabledOnOtherCluster"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_ACCOUNTCGWERROR = "InternalError.AccountCgwError"
 //  INTERNALERROR_CAMCGWERROR = "InternalError.CamCgwError"
@@ -562,6 +564,8 @@ func (c *Client) CreateCloudInstance(request *CreateCloudInstanceRequest) (respo
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_DUPLICATEORDERNOTALLOWED = "FailedOperation.DuplicateOrderNotAllowed"
+//  FAILEDOPERATION_QGPUSHARINGENABLEDONCURRENTCLUSTER = "FailedOperation.QGPUSharingEnabledOnCurrentCluster"
+//  FAILEDOPERATION_QGPUSHARINGENABLEDONOTHERCLUSTER = "FailedOperation.QGPUSharingEnabledOnOtherCluster"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_ACCOUNTCGWERROR = "InternalError.AccountCgwError"
 //  INTERNALERROR_CAMCGWERROR = "InternalError.CamCgwError"
@@ -5384,6 +5388,8 @@ func NewInstallSoftwareResponse() (response *InstallSoftwareResponse) {
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_INSUFFICIENTACCOUNTBALANCE = "FailedOperation.InsufficientAccountBalance"
+//  FAILEDOPERATION_QGPUSHARINGENABLEDONCURRENTCLUSTER = "FailedOperation.QGPUSharingEnabledOnCurrentCluster"
+//  FAILEDOPERATION_QGPUSHARINGENABLEDONOTHERCLUSTER = "FailedOperation.QGPUSharingEnabledOnOtherCluster"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_ACCOUNTCGWERROR = "InternalError.AccountCgwError"
 //  INTERNALERROR_CAMCGWERROR = "InternalError.CamCgwError"
@@ -5466,6 +5472,8 @@ func (c *Client) InstallSoftware(request *InstallSoftwareRequest) (response *Ins
 // 可能返回的错误码:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_INSUFFICIENTACCOUNTBALANCE = "FailedOperation.InsufficientAccountBalance"
+//  FAILEDOPERATION_QGPUSHARINGENABLEDONCURRENTCLUSTER = "FailedOperation.QGPUSharingEnabledOnCurrentCluster"
+//  FAILEDOPERATION_QGPUSHARINGENABLEDONOTHERCLUSTER = "FailedOperation.QGPUSharingEnabledOnOtherCluster"
 //  INTERNALERROR = "InternalError"
 //  INTERNALERROR_ACCOUNTCGWERROR = "InternalError.AccountCgwError"
 //  INTERNALERROR_CAMCGWERROR = "InternalError.CamCgwError"

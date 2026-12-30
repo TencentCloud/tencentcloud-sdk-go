@@ -6630,6 +6630,67 @@ func (r *ModifySyncCompareTaskResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifySyncEndpointInfosRequestParams struct {
+	// 任务id
+	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
+
+	// 修改后的源库分片信息。只有SetId、Ip、Port支持修改，其余字段保持不变
+	EndpointInfo *SyncDBEndpointInfos `json:"EndpointInfo,omitnil,omitempty" name:"EndpointInfo"`
+}
+
+type ModifySyncEndpointInfosRequest struct {
+	*tchttp.BaseRequest
+	
+	// 任务id
+	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
+
+	// 修改后的源库分片信息。只有SetId、Ip、Port支持修改，其余字段保持不变
+	EndpointInfo *SyncDBEndpointInfos `json:"EndpointInfo,omitnil,omitempty" name:"EndpointInfo"`
+}
+
+func (r *ModifySyncEndpointInfosRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySyncEndpointInfosRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "JobId")
+	delete(f, "EndpointInfo")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifySyncEndpointInfosRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySyncEndpointInfosResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifySyncEndpointInfosResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifySyncEndpointInfosResponseParams `json:"Response"`
+}
+
+func (r *ModifySyncEndpointInfosResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySyncEndpointInfosResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifySyncJobConfigRequestParams struct {
 	// 同步任务ID，可通过[DescribeSyncJobs](https://cloud.tencent.com/document/product/571/82103)接口获取。
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`

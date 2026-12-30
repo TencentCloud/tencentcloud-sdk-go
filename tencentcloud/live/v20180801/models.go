@@ -5011,9 +5011,6 @@ type CreateLiveSmartEraseTemplateRequestParams struct {
 	// <p>天御音频文本审核策略BizType  ShortAudio 。</p><p>取值为DescribeAuditTemplates返回的SceneInfos下BizInfos里面的对应的StrategyType为&quot;Text&quot;的BizType值</p>
 	AudioTextBizType *string `json:"AudioTextBizType,omitnil,omitempty" name:"AudioTextBizType"`
 
-	// <p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-	DisplayMode *int64 `json:"DisplayMode,omitnil,omitempty" name:"DisplayMode"`
-
 	// <p>字幕延迟展示时间,单位毫秒。默认10000。</p>
 	DisplayDelayTime *int64 `json:"DisplayDelayTime,omitnil,omitempty" name:"DisplayDelayTime"`
 
@@ -5048,9 +5045,6 @@ type CreateLiveSmartEraseTemplateRequest struct {
 	// <p>天御音频文本审核策略BizType  ShortAudio 。</p><p>取值为DescribeAuditTemplates返回的SceneInfos下BizInfos里面的对应的StrategyType为&quot;Text&quot;的BizType值</p>
 	AudioTextBizType *string `json:"AudioTextBizType,omitnil,omitempty" name:"AudioTextBizType"`
 
-	// <p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-	DisplayMode *int64 `json:"DisplayMode,omitnil,omitempty" name:"DisplayMode"`
-
 	// <p>字幕延迟展示时间,单位毫秒。默认10000。</p>
 	DisplayDelayTime *int64 `json:"DisplayDelayTime,omitnil,omitempty" name:"DisplayDelayTime"`
 
@@ -5080,7 +5074,6 @@ func (r *CreateLiveSmartEraseTemplateRequest) FromJsonString(s string) error {
 	delete(f, "ImageBizType")
 	delete(f, "AudioBizType")
 	delete(f, "AudioTextBizType")
-	delete(f, "DisplayMode")
 	delete(f, "DisplayDelayTime")
 	delete(f, "PrivacyProtection")
 	delete(f, "AudioErasureMode")
@@ -22607,9 +22600,6 @@ type ModifyLiveSmartEraseTemplateRequestParams struct {
 	// <p>天御音频文本审核策略BizType ShortAudio</p><p>取值为DescribeAuditTemplates返回的SceneInfos下BizInfos里面的对应的StrategyType为&quot;Text&quot;的BizType值</p>
 	AudioTextBizType *string `json:"AudioTextBizType,omitnil,omitempty" name:"AudioTextBizType"`
 
-	// <p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-	DisplayMode *int64 `json:"DisplayMode,omitnil,omitempty" name:"DisplayMode"`
-
 	// <p>字幕延迟展示时间,单位毫秒。默认10000。</p>
 	DisplayDelayTime *int64 `json:"DisplayDelayTime,omitnil,omitempty" name:"DisplayDelayTime"`
 
@@ -22647,9 +22637,6 @@ type ModifyLiveSmartEraseTemplateRequest struct {
 	// <p>天御音频文本审核策略BizType ShortAudio</p><p>取值为DescribeAuditTemplates返回的SceneInfos下BizInfos里面的对应的StrategyType为&quot;Text&quot;的BizType值</p>
 	AudioTextBizType *string `json:"AudioTextBizType,omitnil,omitempty" name:"AudioTextBizType"`
 
-	// <p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-	DisplayMode *int64 `json:"DisplayMode,omitnil,omitempty" name:"DisplayMode"`
-
 	// <p>字幕延迟展示时间,单位毫秒。默认10000。</p>
 	DisplayDelayTime *int64 `json:"DisplayDelayTime,omitnil,omitempty" name:"DisplayDelayTime"`
 
@@ -22680,7 +22667,6 @@ func (r *ModifyLiveSmartEraseTemplateRequest) FromJsonString(s string) error {
 	delete(f, "ImageBizType")
 	delete(f, "AudioBizType")
 	delete(f, "AudioTextBizType")
-	delete(f, "DisplayMode")
 	delete(f, "DisplayDelayTime")
 	delete(f, "PrivacyProtection")
 	delete(f, "AudioErasureMode")

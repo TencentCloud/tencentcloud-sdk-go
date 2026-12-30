@@ -68,6 +68,12 @@ const (
 	// 操作失败，不支持pod。
 	FAILEDOPERATION_NOTSUPPORTPOD = "FailedOperation.NotSupportPod"
 
+	// 同TKE集群下的其他集群已开启qGPU共享能力，请先去对应集群关闭GPU共享能力。
+	FAILEDOPERATION_QGPUSHARINGENABLEDONCURRENTCLUSTER = "FailedOperation.QGPUSharingEnabledOnCurrentCluster"
+
+	// 同TKE集群下的其他集群已开启qGPU共享能力，请先去对应集群关闭GPU共享能力。
+	FAILEDOPERATION_QGPUSHARINGENABLEDONOTHERCLUSTER = "FailedOperation.QGPUSharingEnabledOnOtherCluster"
+
 	// 操作失败。
 	FAILEDOPERATION_REFUNDCVMFAILED = "FailedOperation.RefundCvmFailed"
 

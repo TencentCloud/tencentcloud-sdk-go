@@ -157,6 +157,58 @@ func (c *Client) CreateAccountGroupWithContext(ctx context.Context, request *Cre
     return
 }
 
+func NewCreateAclTemplateRequest() (request *CreateAclTemplateRequest) {
+    request = &CreateAclTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("fwm", APIVersion, "CreateAclTemplate")
+    
+    
+    return
+}
+
+func NewCreateAclTemplateResponse() (response *CreateAclTemplateResponse) {
+    response = &CreateAclTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateAclTemplate
+// 创建一条共享地址模板。集团场景下由管理员创建，成功后模板持有于 admin_appid；创建时会同步在所有已开通 CFW 能力的成员账号(CfwCapable=1)上创建 CFW 副本用于规则引用；任一成员副本创建失败将回滚整个创建流程。类型受 Scope 约束：企业安全组(Scope=2)不支持域名模板(TmplType=5)。返回新模板 ID(fwmipt-/fwmdnt-/fwmpt- 前缀)。
+//
+// 可能返回的错误码:
+//  RESOURCEINUSE = "ResourceInUse"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CreateAclTemplate(request *CreateAclTemplateRequest) (response *CreateAclTemplateResponse, err error) {
+    return c.CreateAclTemplateWithContext(context.Background(), request)
+}
+
+// CreateAclTemplate
+// 创建一条共享地址模板。集团场景下由管理员创建，成功后模板持有于 admin_appid；创建时会同步在所有已开通 CFW 能力的成员账号(CfwCapable=1)上创建 CFW 副本用于规则引用；任一成员副本创建失败将回滚整个创建流程。类型受 Scope 约束：企业安全组(Scope=2)不支持域名模板(TmplType=5)。返回新模板 ID(fwmipt-/fwmdnt-/fwmpt- 前缀)。
+//
+// 可能返回的错误码:
+//  RESOURCEINUSE = "ResourceInUse"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CreateAclTemplateWithContext(ctx context.Context, request *CreateAclTemplateRequest) (response *CreateAclTemplateResponse, err error) {
+    if request == nil {
+        request = NewCreateAclTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "fwm", APIVersion, "CreateAclTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateAclTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateAclTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateAnalyzePolicyTaskRequest() (request *CreateAnalyzePolicyTaskRequest) {
     request = &CreateAnalyzePolicyTaskRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -801,6 +853,58 @@ func (c *Client) DeleteAccountGroupWithContext(ctx context.Context, request *Del
     return
 }
 
+func NewDeleteAclTemplateRequest() (request *DeleteAclTemplateRequest) {
+    request = &DeleteAclTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("fwm", APIVersion, "DeleteAclTemplate")
+    
+    
+    return
+}
+
+func NewDeleteAclTemplateResponse() (response *DeleteAclTemplateResponse) {
+    response = &DeleteAclTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteAclTemplate
+// 删除一条共享地址模板。删除前会校验规则引用：若还有 ACL 规则或安全组规则引用该模板则拒绝删除，需先解除引用。删除成功后会同步清理所有成员账号侧的副本(边界防火墙场景直接删 CFW 副本；企业安全组场景标记关联策略 rule_status=3 待用户下发时同步)。
+//
+// 可能返回的错误码:
+//  RESOURCEINUSE = "ResourceInUse"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DeleteAclTemplate(request *DeleteAclTemplateRequest) (response *DeleteAclTemplateResponse, err error) {
+    return c.DeleteAclTemplateWithContext(context.Background(), request)
+}
+
+// DeleteAclTemplate
+// 删除一条共享地址模板。删除前会校验规则引用：若还有 ACL 规则或安全组规则引用该模板则拒绝删除，需先解除引用。删除成功后会同步清理所有成员账号侧的副本(边界防火墙场景直接删 CFW 副本；企业安全组场景标记关联策略 rule_status=3 待用户下发时同步)。
+//
+// 可能返回的错误码:
+//  RESOURCEINUSE = "ResourceInUse"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DeleteAclTemplateWithContext(ctx context.Context, request *DeleteAclTemplateRequest) (response *DeleteAclTemplateResponse, err error) {
+    if request == nil {
+        request = NewDeleteAclTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "fwm", APIVersion, "DeleteAclTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteAclTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteAclTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteEdgeAclRuleRequest() (request *DeleteEdgeAclRuleRequest) {
     request = &DeleteEdgeAclRuleRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1185,6 +1289,106 @@ func (c *Client) DescribeAccountGroupsWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewDescribeAccountGroupsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAclPriorityConfigRequest() (request *DescribeAclPriorityConfigRequest) {
+    request = &DescribeAclPriorityConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("fwm", APIVersion, "DescribeAclPriorityConfig")
+    
+    
+    return
+}
+
+func NewDescribeAclPriorityConfigResponse() (response *DescribeAclPriorityConfigResponse) {
+    response = &DescribeAclPriorityConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAclPriorityConfig
+// 查询当前账号的规则优先级生成方式。该配置为全账号级，同时作用于互联网边界、NAT 边界、VPC 边界与企业安全组四类规则组。从未配置过的账号返回默认值 auto，此时不落库；只有调用修改接口才会真正写入配置。
+//
+// 可能返回的错误码:
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeAclPriorityConfig(request *DescribeAclPriorityConfigRequest) (response *DescribeAclPriorityConfigResponse, err error) {
+    return c.DescribeAclPriorityConfigWithContext(context.Background(), request)
+}
+
+// DescribeAclPriorityConfig
+// 查询当前账号的规则优先级生成方式。该配置为全账号级，同时作用于互联网边界、NAT 边界、VPC 边界与企业安全组四类规则组。从未配置过的账号返回默认值 auto，此时不落库；只有调用修改接口才会真正写入配置。
+//
+// 可能返回的错误码:
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeAclPriorityConfigWithContext(ctx context.Context, request *DescribeAclPriorityConfigRequest) (response *DescribeAclPriorityConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeAclPriorityConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "fwm", APIVersion, "DescribeAclPriorityConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAclPriorityConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAclPriorityConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAclTemplatesRequest() (request *DescribeAclTemplatesRequest) {
+    request = &DescribeAclTemplatesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("fwm", APIVersion, "DescribeAclTemplates")
+    
+    
+    return
+}
+
+func NewDescribeAclTemplatesResponse() (response *DescribeAclTemplatesResponse) {
+    response = &DescribeAclTemplatesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAclTemplates
+// 分页查询共享地址模板列表，支持按可使用范围 Scope、模板类型 TmplType、名称/ID 关键字过滤。返回列表元素包含条目数与引用统计。
+//
+// 可能返回的错误码:
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeAclTemplates(request *DescribeAclTemplatesRequest) (response *DescribeAclTemplatesResponse, err error) {
+    return c.DescribeAclTemplatesWithContext(context.Background(), request)
+}
+
+// DescribeAclTemplates
+// 分页查询共享地址模板列表，支持按可使用范围 Scope、模板类型 TmplType、名称/ID 关键字过滤。返回列表元素包含条目数与引用统计。
+//
+// 可能返回的错误码:
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeAclTemplatesWithContext(ctx context.Context, request *DescribeAclTemplatesRequest) (response *DescribeAclTemplatesResponse, err error) {
+    if request == nil {
+        request = NewDescribeAclTemplatesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "fwm", APIVersion, "DescribeAclTemplates")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAclTemplates require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAclTemplatesResponse()
     err = c.Send(request, response)
     return
 }
@@ -2237,6 +2441,110 @@ func (c *Client) ModifyAccountGroupWithContext(ctx context.Context, request *Mod
     return
 }
 
+func NewModifyAclPriorityConfigRequest() (request *ModifyAclPriorityConfigRequest) {
+    request = &ModifyAclPriorityConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("fwm", APIVersion, "ModifyAclPriorityConfig")
+    
+    
+    return
+}
+
+func NewModifyAclPriorityConfigResponse() (response *ModifyAclPriorityConfigResponse) {
+    response = &ModifyAclPriorityConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyAclPriorityConfig
+// 修改当前账号的规则优先级生成方式。该配置为全账号级，同时作用于互联网边界、NAT 边界、VPC 边界与企业安全组四类规则组。切换为 auto 时，若存量序号不连续，系统会异步把全部规则组的序号重排为 1..N（顺序不变、数字改变），重排期间禁止修改规则；切换为 manual 不改写任何存量数据。仅集团管理员与委派管理员可调用。
+//
+// 可能返回的错误码:
+//  OPERATIONDENIED = "OperationDenied"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyAclPriorityConfig(request *ModifyAclPriorityConfigRequest) (response *ModifyAclPriorityConfigResponse, err error) {
+    return c.ModifyAclPriorityConfigWithContext(context.Background(), request)
+}
+
+// ModifyAclPriorityConfig
+// 修改当前账号的规则优先级生成方式。该配置为全账号级，同时作用于互联网边界、NAT 边界、VPC 边界与企业安全组四类规则组。切换为 auto 时，若存量序号不连续，系统会异步把全部规则组的序号重排为 1..N（顺序不变、数字改变），重排期间禁止修改规则；切换为 manual 不改写任何存量数据。仅集团管理员与委派管理员可调用。
+//
+// 可能返回的错误码:
+//  OPERATIONDENIED = "OperationDenied"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyAclPriorityConfigWithContext(ctx context.Context, request *ModifyAclPriorityConfigRequest) (response *ModifyAclPriorityConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyAclPriorityConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "fwm", APIVersion, "ModifyAclPriorityConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyAclPriorityConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyAclPriorityConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyAclTemplateRequest() (request *ModifyAclTemplateRequest) {
+    request = &ModifyAclTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("fwm", APIVersion, "ModifyAclTemplate")
+    
+    
+    return
+}
+
+func NewModifyAclTemplateResponse() (response *ModifyAclTemplateResponse) {
+    response = &ModifyAclTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyAclTemplate
+// 修改一条共享地址模板的名称、描述、内容等。内容变更会同步刷新所有已下发的成员账号副本(边界防火墙场景通过 CFW 内部接口 ModifyAddressTemplate；企业安全组场景标记关联策略 rule_status=3 待用户下发时同步)。修改不允许变更 TmplType 和 Scope。
+//
+// 可能返回的错误码:
+//  OPERATIONDENIED = "OperationDenied"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyAclTemplate(request *ModifyAclTemplateRequest) (response *ModifyAclTemplateResponse, err error) {
+    return c.ModifyAclTemplateWithContext(context.Background(), request)
+}
+
+// ModifyAclTemplate
+// 修改一条共享地址模板的名称、描述、内容等。内容变更会同步刷新所有已下发的成员账号副本(边界防火墙场景通过 CFW 内部接口 ModifyAddressTemplate；企业安全组场景标记关联策略 rule_status=3 待用户下发时同步)。修改不允许变更 TmplType 和 Scope。
+//
+// 可能返回的错误码:
+//  OPERATIONDENIED = "OperationDenied"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyAclTemplateWithContext(ctx context.Context, request *ModifyAclTemplateRequest) (response *ModifyAclTemplateResponse, err error) {
+    if request == nil {
+        request = NewModifyAclTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "fwm", APIVersion, "ModifyAclTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyAclTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyAclTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyCfwManagedRequest() (request *ModifyCfwManagedRequest) {
     request = &ModifyCfwManagedRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2703,6 +3011,60 @@ func (c *Client) ModifySecurityGroupRuleWithContext(ctx context.Context, request
     request.SetContext(ctx)
     
     response = NewModifySecurityGroupRuleResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifySecurityGroupRuleSequenceRequest() (request *ModifySecurityGroupRuleSequenceRequest) {
+    request = &ModifySecurityGroupRuleSequenceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("fwm", APIVersion, "ModifySecurityGroupRuleSequence")
+    
+    
+    return
+}
+
+func NewModifySecurityGroupRuleSequenceResponse() (response *ModifySecurityGroupRuleSequenceResponse) {
+    response = &ModifySecurityGroupRuleSequenceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifySecurityGroupRuleSequence
+// 快速排序修改优先级
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifySecurityGroupRuleSequence(request *ModifySecurityGroupRuleSequenceRequest) (response *ModifySecurityGroupRuleSequenceResponse, err error) {
+    return c.ModifySecurityGroupRuleSequenceWithContext(context.Background(), request)
+}
+
+// ModifySecurityGroupRuleSequence
+// 快速排序修改优先级
+//
+// 可能返回的错误码:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifySecurityGroupRuleSequenceWithContext(ctx context.Context, request *ModifySecurityGroupRuleSequenceRequest) (response *ModifySecurityGroupRuleSequenceResponse, err error) {
+    if request == nil {
+        request = NewModifySecurityGroupRuleSequenceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "fwm", APIVersion, "ModifySecurityGroupRuleSequence")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifySecurityGroupRuleSequence require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifySecurityGroupRuleSequenceResponse()
     err = c.Send(request, response)
     return
 }

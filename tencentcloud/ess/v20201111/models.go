@@ -4857,7 +4857,7 @@ type CreateFlowGroupByFilesRequestParams struct {
 	// <p>合同（流程）组名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。</p>
 	FlowGroupName *string `json:"FlowGroupName,omitnil,omitempty" name:"FlowGroupName"`
 
-	// <p>合同（流程）组的子合同信息，支持2-50个子合同</p>
+	// <p>合同（流程）组的子合同信息，支持<font color="red">2-20</font>个子合同</p>
 	FlowGroupInfos []*FlowGroupInfo `json:"FlowGroupInfos,omitnil,omitempty" name:"FlowGroupInfos"`
 
 	// <p>代理企业和员工的信息。<br>在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。</p>
@@ -4879,7 +4879,7 @@ type CreateFlowGroupByFilesRequest struct {
 	// <p>合同（流程）组名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。</p>
 	FlowGroupName *string `json:"FlowGroupName,omitnil,omitempty" name:"FlowGroupName"`
 
-	// <p>合同（流程）组的子合同信息，支持2-50个子合同</p>
+	// <p>合同（流程）组的子合同信息，支持<font color="red">2-20</font>个子合同</p>
 	FlowGroupInfos []*FlowGroupInfo `json:"FlowGroupInfos,omitnil,omitempty" name:"FlowGroupInfos"`
 
 	// <p>代理企业和员工的信息。<br>在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。</p>
@@ -4958,7 +4958,7 @@ type CreateFlowGroupByTemplatesRequestParams struct {
 	// <p>合同（流程）组名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。</p>
 	FlowGroupName *string `json:"FlowGroupName,omitnil,omitempty" name:"FlowGroupName"`
 
-	// <p>合同（流程）组的子合同信息，支持2-50个子合同</p>
+	// <p>合同（流程）组的子合同信息，支持<font color="red">2-20</font>个子合同</p>
 	FlowGroupInfos []*FlowGroupInfo `json:"FlowGroupInfos,omitnil,omitempty" name:"FlowGroupInfos"`
 
 	// <p>代理企业和员工的信息。<br>在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。</p>
@@ -4980,7 +4980,7 @@ type CreateFlowGroupByTemplatesRequest struct {
 	// <p>合同（流程）组名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。</p>
 	FlowGroupName *string `json:"FlowGroupName,omitnil,omitempty" name:"FlowGroupName"`
 
-	// <p>合同（流程）组的子合同信息，支持2-50个子合同</p>
+	// <p>合同（流程）组的子合同信息，支持<font color="red">2-20</font>个子合同</p>
 	FlowGroupInfos []*FlowGroupInfo `json:"FlowGroupInfos,omitnil,omitempty" name:"FlowGroupInfos"`
 
 	// <p>代理企业和员工的信息。<br>在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。</p>
@@ -15968,7 +15968,7 @@ type FlowGroupOptions struct {
 	// <p><br>在调用<a href="https://qian.tencent.com/developers/companyApis/embedPages/CreatePrepareFlowGroup">获取发起合同组嵌入链接</a>创建合同时,可通过此参数限制在界面上拖拽签署控件后，可选那几种印章类型或签名类型。</p><p>注：仅在<strong>嵌入式文件</strong>发起场景下生效。</p>
 	SignComponentLimits []*EmbedSignComponentLimit `json:"SignComponentLimits,omitnil,omitempty" name:"SignComponentLimits"`
 
-	// <p>隐藏操作步骤: 具体的控件类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效
+	// <p>隐藏操作步骤: 具体的枚举类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效
 	HideOperationSteps []*uint64 `json:"HideOperationSteps,omitnil,omitempty" name:"HideOperationSteps"`
 }
 

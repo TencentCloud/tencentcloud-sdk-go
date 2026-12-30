@@ -16104,58 +16104,44 @@ type ServiceProviderModelItem struct {
 
 // Predefined struct for user
 type SetCustomizedConfigForLoadBalancerRequestParams struct {
-	// 操作类型。
-	// - ADD：创建
-	// - DELETE：删除
-	// - UPDATE：修改
-	// - BIND：绑定
-	// - UNBIND：解绑
+	// <p>操作类型</p><p>枚举值：</p><ul><li>ADD： 创建</li><li>DELETE： 删除</li><li>UPDATE： 修改</li><li>BIND： 绑定</li><li>UNBIND： 解绑</li><li>REPLACE： 替换</li></ul>
 	OperationType *string `json:"OperationType,omitnil,omitempty" name:"OperationType"`
 
-	// 个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd
+	// <p>个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd</p>
 	UconfigId *string `json:"UconfigId,omitnil,omitempty" name:"UconfigId"`
 
-	// 个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。
-	// 具体限制查看 [七层个性化配置](https://cloud.tencent.com/document/product/214/15171)
+	// <p>个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。<br>具体限制查看 <a href="https://cloud.tencent.com/document/product/214/15171">七层个性化配置</a></p>
 	ConfigContent *string `json:"ConfigContent,omitnil,omitempty" name:"ConfigContent"`
 
-	// 个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。
+	// <p>个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。</p>
 	ConfigName *string `json:"ConfigName,omitnil,omitempty" name:"ConfigName"`
 
-	// 负载均衡实例ID。绑定解绑时，必传此字段。
-	// 可以通过 [DescribeLoadBalancers](https://cloud.tencent.com/document/product/1108/48459) 接口查询。
+	// <p>负载均衡实例ID。绑定解绑时，必传此字段。<br>可以通过 <a href="https://cloud.tencent.com/document/product/1108/48459">DescribeLoadBalancers</a> 接口查询。</p>
 	LoadBalancerIds []*string `json:"LoadBalancerIds,omitnil,omitempty" name:"LoadBalancerIds"`
 
-	// 标签
+	// <p>标签</p>
 	Tags []*TagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type SetCustomizedConfigForLoadBalancerRequest struct {
 	*tchttp.BaseRequest
 	
-	// 操作类型。
-	// - ADD：创建
-	// - DELETE：删除
-	// - UPDATE：修改
-	// - BIND：绑定
-	// - UNBIND：解绑
+	// <p>操作类型</p><p>枚举值：</p><ul><li>ADD： 创建</li><li>DELETE： 删除</li><li>UPDATE： 修改</li><li>BIND： 绑定</li><li>UNBIND： 解绑</li><li>REPLACE： 替换</li></ul>
 	OperationType *string `json:"OperationType,omitnil,omitempty" name:"OperationType"`
 
-	// 个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd
+	// <p>个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd</p>
 	UconfigId *string `json:"UconfigId,omitnil,omitempty" name:"UconfigId"`
 
-	// 个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。
-	// 具体限制查看 [七层个性化配置](https://cloud.tencent.com/document/product/214/15171)
+	// <p>个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。<br>具体限制查看 <a href="https://cloud.tencent.com/document/product/214/15171">七层个性化配置</a></p>
 	ConfigContent *string `json:"ConfigContent,omitnil,omitempty" name:"ConfigContent"`
 
-	// 个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。
+	// <p>个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。</p>
 	ConfigName *string `json:"ConfigName,omitnil,omitempty" name:"ConfigName"`
 
-	// 负载均衡实例ID。绑定解绑时，必传此字段。
-	// 可以通过 [DescribeLoadBalancers](https://cloud.tencent.com/document/product/1108/48459) 接口查询。
+	// <p>负载均衡实例ID。绑定解绑时，必传此字段。<br>可以通过 <a href="https://cloud.tencent.com/document/product/1108/48459">DescribeLoadBalancers</a> 接口查询。</p>
 	LoadBalancerIds []*string `json:"LoadBalancerIds,omitnil,omitempty" name:"LoadBalancerIds"`
 
-	// 标签
+	// <p>标签</p>
 	Tags []*TagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
@@ -16185,7 +16171,7 @@ func (r *SetCustomizedConfigForLoadBalancerRequest) FromJsonString(s string) err
 
 // Predefined struct for user
 type SetCustomizedConfigForLoadBalancerResponseParams struct {
-	// 个性化配置ID，如：pz-1234abcd
+	// <p>个性化配置ID，如：pz-1234abcd</p>
 	ConfigId *string `json:"ConfigId,omitnil,omitempty" name:"ConfigId"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

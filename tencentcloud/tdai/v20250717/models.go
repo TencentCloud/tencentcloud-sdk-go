@@ -184,6 +184,9 @@ type Attachments struct {
 
 	// <p>图片类型</p>
 	MimeType *string `json:"MimeType,omitnil,omitempty" name:"MimeType"`
+
+	// <p>原始文件名</p>
+	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
 }
 
 type ChatBrief struct {

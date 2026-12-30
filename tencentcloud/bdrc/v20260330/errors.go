@@ -17,6 +17,9 @@ package v20260330
 const (
 	// 此产品的特有错误码
 
+	// CFS挂载点IP连接失败
+	FAILEDOPERATION_CFSMOUNTTARGETUNRESOLVED = "FailedOperation.CfsMountTargetUnresolved"
+
 	// 计费发货失败，备份组资源ID为空，请稍后重试
 	FAILEDOPERATION_TRADERESOURCEDELIVERYFAILED = "FailedOperation.TradeResourceDeliveryFailed"
 
@@ -73,6 +76,9 @@ const (
 
 	// 参数错误。
 	INVALIDPARAMETER = "InvalidParameter"
+
+	// 当前地域的 AgentCFS 网络归属身份未解析，请检查配置
+	INVALIDPARAMETER_CFSNETWORKOWNERUNRESOLVED = "InvalidParameter.CfsNetworkOwnerUnresolved"
 
 	// 大小不匹配
 	INVALIDPARAMETER_DISKSIZENOTMATCH = "InvalidParameter.DiskSizeNotMatch"
@@ -143,6 +149,9 @@ const (
 	// 不合法的参数值，超过限制
 	INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
 
+	// 挂载信息不匹配
+	INVALIDPARAMETERVALUE_MOUNTCOMMANDTARGETMISMATCH = "InvalidParameterValue.MountCommandTargetMismatch"
+
 	// 恢复路径列表中存在超过系统长度限制的路径
 	INVALIDPARAMETERVALUE_PATHTOOLONG = "InvalidParameterValue.PathTooLong"
 
@@ -158,8 +167,14 @@ const (
 	// 缺少参数错误。
 	MISSINGPARAMETER = "MissingParameter"
 
+	// ResourceType=LOCAL_CFS_AGENT 未传 FileStorageConfig / MountCommand
+	MISSINGPARAMETER_FILESTORAGECONFIG = "MissingParameter.FileStorageConfig"
+
 	// 必填参数缺失
 	MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
+
+	// ResourceType=LOCAL_COS_AGENT 未传 ObjectStorageConfig
+	MISSINGPARAMETER_OBJECTSTORAGECONFIG = "MissingParameter.ObjectStorageConfig"
 
 	// 备份桶正在删除中，请稍等。
 	OPERATIONDENIED_BACKUPVAULTDELETING = "OperationDenied.BackupVaultDeleting"
@@ -169,6 +184,9 @@ const (
 
 	// 当前备份库存在备份策略绑定
 	OPERATIONDENIED_BACKUPVAULTHASPOLICY = "OperationDenied.BackupVaultHasPolicy"
+
+	// 同资源已注册备份源（重复注册）
+	RESOURCEINUSE_BACKUPSOURCEDUPLICATE = "ResourceInUse.BackupSourceDuplicate"
 
 	// 资源回滚中
 	RESOURCEINUSE_DISKROLLBACKING = "ResourceInUse.DiskRollbacking"
@@ -242,11 +260,17 @@ const (
 	// 源端云服务器不存在
 	RESOURCENOTFOUND_SOURCECVMNOTFOUND = "ResourceNotFound.SourceCVMNotFound"
 
+	// 注册备份源网络锚点 SubnetId 在当前账号下不存在，或不属于指定 VpcId
+	RESOURCENOTFOUND_SUBNETNOTFOUND = "ResourceNotFound.SubnetNotFound"
+
 	// 备份库不存在
 	RESOURCENOTFOUND_VAULTNOTEXIST = "ResourceNotFound.VaultNotExist"
 
 	// VPC映射不存在
 	RESOURCENOTFOUND_VPCMAPPINGNOTEXIST = "ResourceNotFound.VpcMappingNotExist"
+
+	// 注册备份源网络锚点 VpcId 在当前账号下不存在
+	RESOURCENOTFOUND_VPCNOTFOUND = "ResourceNotFound.VpcNotFound"
 
 	// 资源正在创建备份
 	RESOURCEUNAVAILABLE_BACKUPCREATING = "ResourceUnavailable.BackupCreating"
@@ -295,6 +319,9 @@ const (
 
 	// 同资源同策略已存在备份计划且备份目录不同，请通过修改计划实现目录调整。
 	UNSUPPORTEDOPERATION_BACKUPPLANPATHSCONFLICT = "UnsupportedOperation.BackupPlanPathsConflict"
+
+	// 备份源当前状态不支持此操作：存在未删除的备份点或在途恢复任务，请先删除全部备份点并等待在途任务完成后再移除备份源。
+	UNSUPPORTEDOPERATION_BACKUPSOURCESTATEERROR = "UnsupportedOperation.BackupSourceStateError"
 
 	// 备份桶状态异常，请稍后重试。
 	UNSUPPORTEDOPERATION_BACKUPVAULTSTATEERROR = "UnsupportedOperation.BackupVaultStateError"

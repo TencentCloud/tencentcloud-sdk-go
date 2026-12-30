@@ -2243,6 +2243,76 @@ func (c *Client) DeleteBaselineWithContext(ctx context.Context, request *DeleteB
     return
 }
 
+func NewDeleteBillingResourceGroupRequest() (request *DeleteBillingResourceGroupRequest) {
+    request = &DeleteBillingResourceGroupRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DeleteBillingResourceGroup")
+    
+    
+    return
+}
+
+func NewDeleteBillingResourceGroupResponse() (response *DeleteBillingResourceGroupResponse) {
+    response = &DeleteBillingResourceGroupResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteBillingResourceGroup
+// 删除资源组，支持场景：资源组下节点不存在部署中，运行中，释放中状态
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  FAILEDOPERATION_RESOURCEINUSING = "FailedOperation.ResourceInUsing"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DeleteBillingResourceGroup(request *DeleteBillingResourceGroupRequest) (response *DeleteBillingResourceGroupResponse, err error) {
+    return c.DeleteBillingResourceGroupWithContext(context.Background(), request)
+}
+
+// DeleteBillingResourceGroup
+// 删除资源组，支持场景：资源组下节点不存在部署中，运行中，释放中状态
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  FAILEDOPERATION_RESOURCEINUSING = "FailedOperation.ResourceInUsing"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DeleteBillingResourceGroupWithContext(ctx context.Context, request *DeleteBillingResourceGroupRequest) (response *DeleteBillingResourceGroupResponse, err error) {
+    if request == nil {
+        request = NewDeleteBillingResourceGroupRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DeleteBillingResourceGroup")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteBillingResourceGroup require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteBillingResourceGroupResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteDataSourceRequest() (request *DeleteDataSourceRequest) {
     request = &DeleteDataSourceRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2266,7 +2336,17 @@ func NewDeleteDataSourceResponse() (response *DeleteDataSourceResponse) {
 // 删除数据源
 //
 // 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  FAILEDOPERATION_RESOURCEINUSING = "FailedOperation.ResourceInUsing"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteDataSource(request *DeleteDataSourceRequest) (response *DeleteDataSourceResponse, err error) {
     return c.DeleteDataSourceWithContext(context.Background(), request)
 }
@@ -2275,7 +2355,17 @@ func (c *Client) DeleteDataSource(request *DeleteDataSourceRequest) (response *D
 // 删除数据源
 //
 // 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_EXECDATABASEFAIL = "FailedOperation.ExecDatabaseFail"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  FAILEDOPERATION_RECORDNOTFOUND = "FailedOperation.RecordNotFound"
+//  FAILEDOPERATION_RESOURCEINUSING = "FailedOperation.ResourceInUsing"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteDataSourceWithContext(ctx context.Context, request *DeleteDataSourceRequest) (response *DeleteDataSourceResponse, err error) {
     if request == nil {
         request = NewDeleteDataSourceRequest()
@@ -11245,6 +11335,70 @@ func (c *Client) DescribeWorkspacesWithContext(ctx context.Context, request *Des
     request.SetContext(ctx)
     
     response = NewDescribeWorkspacesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDestroyBillingResourceRequest() (request *DestroyBillingResourceRequest) {
+    request = &DestroyBillingResourceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tione", APIVersion, "DestroyBillingResource")
+    
+    
+    return
+}
+
+func NewDestroyBillingResourceResponse() (response *DestroyBillingResourceResponse) {
+    response = &DestroyBillingResourceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DestroyBillingResource
+// 释放资源组节点; 适用场景：运行中和异常状态的节点
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_BILLINGQUERYFAILED = "FailedOperation.BillingQueryFailed"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DestroyBillingResource(request *DestroyBillingResourceRequest) (response *DestroyBillingResourceResponse, err error) {
+    return c.DestroyBillingResourceWithContext(context.Background(), request)
+}
+
+// DestroyBillingResource
+// 释放资源组节点; 适用场景：运行中和异常状态的节点
+//
+// 可能返回的错误码:
+//  AUTHFAILURE_CAMEXCEPTION = "AuthFailure.CamException"
+//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_BILLINGQUERYFAILED = "FailedOperation.BillingQueryFailed"
+//  FAILEDOPERATION_QUERYDATABASEFAIL = "FailedOperation.QueryDatabaseFail"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_VALIDATEERROR = "InvalidParameter.ValidateError"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) DestroyBillingResourceWithContext(ctx context.Context, request *DestroyBillingResourceRequest) (response *DestroyBillingResourceResponse, err error) {
+    if request == nil {
+        request = NewDestroyBillingResourceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tione", APIVersion, "DestroyBillingResource")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DestroyBillingResource require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDestroyBillingResourceResponse()
     err = c.Send(request, response)
     return
 }

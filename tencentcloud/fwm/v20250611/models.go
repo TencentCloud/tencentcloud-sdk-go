@@ -168,6 +168,89 @@ type AccountStatsGroup struct {
 	RectifyRate *string `json:"RectifyRate,omitnil,omitempty" name:"RectifyRate"`
 }
 
+type AclRuleGroupRef struct {
+	// <p>规则组Id</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>规则组名称</p>
+	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
+
+	// <p>所属产品</p>
+	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
+}
+
+type AclRuleRef struct {
+	// <p>规则Id</p>
+	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
+
+	// <p>规则组Id</p>
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+
+	// <p>规则组名称</p>
+	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
+
+	// <p>所属产品</p>
+	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
+
+	// <p>规则描述</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+}
+
+type AclTemplateInfo struct {
+	// <p>模板Id</p>
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// <p>模板类型</p><p>枚举值：</p><ul><li>1： IP模板</li><li>5： 域名模板</li><li>6： 端口模板</li></ul>
+	TemplateType *int64 `json:"TemplateType,omitnil,omitempty" name:"TemplateType"`
+
+	// <p>可使用范围: 1-边界防火墙, 2-企业安全组</p>
+	Scope *int64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>模板名称</p>
+	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
+
+	// <p>模板内容</p>
+	TemplateContent *string `json:"TemplateContent,omitnil,omitempty" name:"TemplateContent"`
+
+	// <p>模板副本列表</p>
+	Replicas []*AclTemplateReplica `json:"Replicas,omitnil,omitempty" name:"Replicas"`
+
+	// <p>协议类型(端口模板专用): TCP/UDP/ANY</p>
+	ProtocolType *string `json:"ProtocolType,omitnil,omitempty" name:"ProtocolType"`
+
+	// <p>IP版本(IP模板专用): 0-IPv4, 1-IPv6</p>
+	IpVersion *int64 `json:"IpVersion,omitnil,omitempty" name:"IpVersion"`
+
+	// <p>模板描述</p>
+	TemplateDesc *string `json:"TemplateDesc,omitnil,omitempty" name:"TemplateDesc"`
+
+	// <p>模板条目数量</p>
+	ItemCount *int64 `json:"ItemCount,omitnil,omitempty" name:"ItemCount"`
+
+	// <p>关联规则</p>
+	RelatedRules []*AclRuleRef `json:"RelatedRules,omitnil,omitempty" name:"RelatedRules"`
+
+	// <p>关联规则组</p>
+	RelatedRuleGroups []*AclRuleGroupRef `json:"RelatedRuleGroups,omitnil,omitempty" name:"RelatedRuleGroups"`
+
+	// <p>创建时间</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>更新时间</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
+type AclTemplateReplica struct {
+	// <p>成员信息</p>
+	Member *MemberInfo `json:"Member,omitnil,omitempty" name:"Member"`
+
+	// <p>模板副本CFW侧uuid</p>
+	CfwUuid *string `json:"CfwUuid,omitnil,omitempty" name:"CfwUuid"`
+
+	// <p>模板副本CFW侧tmplId</p>
+	CfwTmplId *string `json:"CfwTmplId,omitnil,omitempty" name:"CfwTmplId"`
+}
+
 type AddressTemplateSpecification struct {
 	// IP地址ID，例如：ipm-2uw6ujo6。
 	AddressId *string `json:"AddressId,omitnil,omitempty" name:"AddressId"`
@@ -417,6 +500,105 @@ func (r *CreateAccountGroupResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *CreateAccountGroupResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAclTemplateRequestParams struct {
+	// <p>可使用范围: 1-边界防火墙(互联网/VPC/NAT), 2-企业安全组。不传默认1</p>
+	Scope *int64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>模板类型 1-IP, 5-域名, 6-端口</p><p>枚举值：</p><ul><li>1： IP</li><li>5： 域名</li><li>6： 端口</li></ul>
+	TemplateType *int64 `json:"TemplateType,omitnil,omitempty" name:"TemplateType"`
+
+	// <p>模板名称</p>
+	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
+
+	// <p>模板描述</p>
+	TemplateDesc *string `json:"TemplateDesc,omitnil,omitempty" name:"TemplateDesc"`
+
+	// <p>模板内容</p>
+	TemplateContent *string `json:"TemplateContent,omitnil,omitempty" name:"TemplateContent"`
+
+	// <p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+	ProtocolType *string `json:"ProtocolType,omitnil,omitempty" name:"ProtocolType"`
+
+	// <p>IP版本(IP模板专用): 0-IPv4, 1-IPv6。非IP模板留0</p>
+	IpVersion *int64 `json:"IpVersion,omitnil,omitempty" name:"IpVersion"`
+}
+
+type CreateAclTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>可使用范围: 1-边界防火墙(互联网/VPC/NAT), 2-企业安全组。不传默认1</p>
+	Scope *int64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>模板类型 1-IP, 5-域名, 6-端口</p><p>枚举值：</p><ul><li>1： IP</li><li>5： 域名</li><li>6： 端口</li></ul>
+	TemplateType *int64 `json:"TemplateType,omitnil,omitempty" name:"TemplateType"`
+
+	// <p>模板名称</p>
+	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
+
+	// <p>模板描述</p>
+	TemplateDesc *string `json:"TemplateDesc,omitnil,omitempty" name:"TemplateDesc"`
+
+	// <p>模板内容</p>
+	TemplateContent *string `json:"TemplateContent,omitnil,omitempty" name:"TemplateContent"`
+
+	// <p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+	ProtocolType *string `json:"ProtocolType,omitnil,omitempty" name:"ProtocolType"`
+
+	// <p>IP版本(IP模板专用): 0-IPv4, 1-IPv6。非IP模板留0</p>
+	IpVersion *int64 `json:"IpVersion,omitnil,omitempty" name:"IpVersion"`
+}
+
+func (r *CreateAclTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAclTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Scope")
+	delete(f, "TemplateType")
+	delete(f, "TemplateName")
+	delete(f, "TemplateDesc")
+	delete(f, "TemplateContent")
+	delete(f, "ProtocolType")
+	delete(f, "IpVersion")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateAclTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateAclTemplateResponseParams struct {
+	// <p>模板Id</p>
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateAclTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateAclTemplateResponseParams `json:"Response"`
+}
+
+func (r *CreateAclTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateAclTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -1228,6 +1410,60 @@ func (r *DeleteAccountGroupResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DeleteAclTemplateRequestParams struct {
+	// <p>模板Id</p>
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+type DeleteAclTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>模板Id</p>
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+func (r *DeleteAclTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteAclTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteAclTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteAclTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteAclTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteAclTemplateResponseParams `json:"Response"`
+}
+
+func (r *DeleteAclTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteAclTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteEdgeAclRuleRequestParams struct {
 	// 规则组ID
 	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
@@ -1664,6 +1900,163 @@ func (r *DescribeAccountGroupsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeAccountGroupsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAclPriorityConfigRequestParams struct {
+
+}
+
+type DescribeAclPriorityConfigRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DescribeAclPriorityConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAclPriorityConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAclPriorityConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAclPriorityConfigResponseParams struct {
+	// 优先级生成方式。auto=系统自动分配，序号始终保持 1..N 连续，插入冲突时自动让位、删除时自动收敛；manual=手动指定，序号由用户自行填写，仅要求同一规则组内唯一，可不连续
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// 是否为系统默认值。true 表示该账号从未配置过，当前返回的是默认的 auto
+	IsDefault *bool `json:"IsDefault,omitnil,omitempty" name:"IsDefault"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAclPriorityConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAclPriorityConfigResponseParams `json:"Response"`
+}
+
+func (r *DescribeAclPriorityConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAclPriorityConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAclTemplatesRequestParams struct {
+	// <p>Filters 统一筛选条件，支持以下 Name：      </p><ul><li>&quot;Scope&quot;        Values=[&quot;1&quot;]          可使用范围: 1-边界防火墙, 2-企业安全组（不传=全部）       </li><li>&quot;TemplateType&quot; Values=[&quot;1&quot;]          模板类型: 1-IP, 5-域名, 6-端口（不传=全部）     </li><li>&quot;TemplateId&quot;   Values=[&quot;fwmipt-xxx&quot;] 模板ID（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateName&quot; Values=[&quot;xxx&quot;]        模板名称（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateDesc&quot; Values=[&quot;xxx&quot;]        模板描述（同上）     </li><li>&quot;Common&quot;       Values=[&quot;关键词&quot;]     名称/ID/描述 全局模糊   OperatorType: 1=等于, 7=in, 9=模糊匹配。</li><li>不传或空数组时返回该 admin 名下全部模板。</li></ul>
+	Filters []*CommonFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>分页偏移，默认0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>分页大小，默认20，最大100</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>排序顺序 ASC DESC</p>
+	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
+
+	// <p>排序字段 CreateTime/UpadteTime/ReplicaCount</p>
+	By *string `json:"By,omitnil,omitempty" name:"By"`
+}
+
+type DescribeAclTemplatesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Filters 统一筛选条件，支持以下 Name：      </p><ul><li>&quot;Scope&quot;        Values=[&quot;1&quot;]          可使用范围: 1-边界防火墙, 2-企业安全组（不传=全部）       </li><li>&quot;TemplateType&quot; Values=[&quot;1&quot;]          模板类型: 1-IP, 5-域名, 6-端口（不传=全部）     </li><li>&quot;TemplateId&quot;   Values=[&quot;fwmipt-xxx&quot;] 模板ID（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateName&quot; Values=[&quot;xxx&quot;]        模板名称（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateDesc&quot; Values=[&quot;xxx&quot;]        模板描述（同上）     </li><li>&quot;Common&quot;       Values=[&quot;关键词&quot;]     名称/ID/描述 全局模糊   OperatorType: 1=等于, 7=in, 9=模糊匹配。</li><li>不传或空数组时返回该 admin 名下全部模板。</li></ul>
+	Filters []*CommonFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>分页偏移，默认0</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>分页大小，默认20，最大100</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>排序顺序 ASC DESC</p>
+	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
+
+	// <p>排序字段 CreateTime/UpadteTime/ReplicaCount</p>
+	By *string `json:"By,omitnil,omitempty" name:"By"`
+}
+
+func (r *DescribeAclTemplatesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAclTemplatesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Filters")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "Order")
+	delete(f, "By")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAclTemplatesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAclTemplatesResponseParams struct {
+	// <p>总记录数</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>共享地址模板列表</p>
+	AclTemplates []*AclTemplateInfo `json:"AclTemplates,omitnil,omitempty" name:"AclTemplates"`
+
+	// <p>模板名称列表</p>
+	NameList []*string `json:"NameList,omitnil,omitempty" name:"NameList"`
+
+	// <p>ip模板个数</p>
+	IpTemplateCount *int64 `json:"IpTemplateCount,omitnil,omitempty" name:"IpTemplateCount"`
+
+	// <p>域名模板个数</p>
+	DomainTemplateCount *int64 `json:"DomainTemplateCount,omitnil,omitempty" name:"DomainTemplateCount"`
+
+	// <p>端口模板个数</p>
+	PortTemplateCount *int64 `json:"PortTemplateCount,omitnil,omitempty" name:"PortTemplateCount"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAclTemplatesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAclTemplatesResponseParams `json:"Response"`
+}
+
+func (r *DescribeAclTemplatesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAclTemplatesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -3370,6 +3763,148 @@ func (r *ModifyAccountGroupResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifyAclPriorityConfigRequestParams struct {
+	// 优先级生成方式，必填。auto=系统自动分配；manual=手动指定。从 manual 切换为 auto 时，系统会异步将该账号下全部规则组的存量序号重排为 1..N
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+}
+
+type ModifyAclPriorityConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// 优先级生成方式，必填。auto=系统自动分配；manual=手动指定。从 manual 切换为 auto 时，系统会异步将该账号下全部规则组的存量序号重排为 1..N
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+}
+
+func (r *ModifyAclPriorityConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAclPriorityConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Mode")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAclPriorityConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAclPriorityConfigResponseParams struct {
+	// 修改后实际生效的优先级生成方式
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// 重刷相关错误信息。为空串表示无错误；非空时可能为「任务已创建但入队失败，将自动重试」或具体错误原因。仅用于排查与提示，不影响配置本身是否生效
+	RenumberError *string `json:"RenumberError,omitnil,omitempty" name:"RenumberError"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyAclPriorityConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyAclPriorityConfigResponseParams `json:"Response"`
+}
+
+func (r *ModifyAclPriorityConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAclPriorityConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAclTemplateRequestParams struct {
+	// <p>模板Id</p>
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// <p>模板名称</p>
+	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
+
+	// <p>模板描述</p>
+	TemplateDesc *string `json:"TemplateDesc,omitnil,omitempty" name:"TemplateDesc"`
+
+	// <p>模板内容</p>
+	TemplateContent *string `json:"TemplateContent,omitnil,omitempty" name:"TemplateContent"`
+
+	// <p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+	ProtocolType *string `json:"ProtocolType,omitnil,omitempty" name:"ProtocolType"`
+}
+
+type ModifyAclTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>模板Id</p>
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// <p>模板名称</p>
+	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
+
+	// <p>模板描述</p>
+	TemplateDesc *string `json:"TemplateDesc,omitnil,omitempty" name:"TemplateDesc"`
+
+	// <p>模板内容</p>
+	TemplateContent *string `json:"TemplateContent,omitnil,omitempty" name:"TemplateContent"`
+
+	// <p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+	ProtocolType *string `json:"ProtocolType,omitnil,omitempty" name:"ProtocolType"`
+}
+
+func (r *ModifyAclTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAclTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TemplateId")
+	delete(f, "TemplateName")
+	delete(f, "TemplateDesc")
+	delete(f, "TemplateContent")
+	delete(f, "ProtocolType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyAclTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyAclTemplateResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyAclTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyAclTemplateResponseParams `json:"Response"`
+}
+
+func (r *ModifyAclTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyAclTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyCfwManagedRequestParams struct {
 	// 目标成员 Id
 	MemberId *string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
@@ -3936,6 +4471,67 @@ func (r *ModifySecurityGroupRuleResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifySecurityGroupRuleResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySecurityGroupRuleSequenceRequestParams struct {
+	// 优先级列表
+	Sequences []*SequenceIndex `json:"Sequences,omitnil,omitempty" name:"Sequences"`
+
+	// 规则组Id
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+}
+
+type ModifySecurityGroupRuleSequenceRequest struct {
+	*tchttp.BaseRequest
+	
+	// 优先级列表
+	Sequences []*SequenceIndex `json:"Sequences,omitnil,omitempty" name:"Sequences"`
+
+	// 规则组Id
+	GroupId *string `json:"GroupId,omitnil,omitempty" name:"GroupId"`
+}
+
+func (r *ModifySecurityGroupRuleSequenceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySecurityGroupRuleSequenceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Sequences")
+	delete(f, "GroupId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifySecurityGroupRuleSequenceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySecurityGroupRuleSequenceResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifySecurityGroupRuleSequenceResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifySecurityGroupRuleSequenceResponseParams `json:"Response"`
+}
+
+func (r *ModifySecurityGroupRuleSequenceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySecurityGroupRuleSequenceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

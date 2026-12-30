@@ -32,8 +32,13 @@ type AIOptimizerStatus struct {
 }
 
 type AIOptimizerTaskData struct {
-	// <p>模板ID</p>
+	// <p>模板id</p>
+	//
+	// Deprecated: TemplateID is deprecated.
 	TemplateID *string `json:"TemplateID,omitnil,omitempty" name:"TemplateID"`
+
+	// <p>模板id</p>
+	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
 }
 
 type Ability struct {
@@ -1028,13 +1033,13 @@ func (r *AssociateSecurityGroupsResponse) FromJsonString(s string) error {
 }
 
 type AuditInstanceFilters struct {
-	// 过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。
+	// <p>过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// true表示精确查找，false表示模糊匹配。
+	// <p>true表示精确查找，false表示模糊匹配。</p>
 	ExactMatch *bool `json:"ExactMatch,omitnil,omitempty" name:"ExactMatch"`
 
-	// 筛选值
+	// <p>筛选值</p>
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
@@ -1190,34 +1195,34 @@ type AuditRuleFilters struct {
 }
 
 type AuditRuleTemplateInfo struct {
-	// 规则模板ID。
+	// <p>规则模板ID。</p>
 	RuleTemplateId *string `json:"RuleTemplateId,omitnil,omitempty" name:"RuleTemplateId"`
 
-	// 规则模板名称。
+	// <p>规则模板名称。</p>
 	RuleTemplateName *string `json:"RuleTemplateName,omitnil,omitempty" name:"RuleTemplateName"`
 
-	// 规则模板的过滤条件
+	// <p>规则模板的过滤条件</p>
 	RuleFilters []*RuleFilters `json:"RuleFilters,omitnil,omitempty" name:"RuleFilters"`
 
-	// 规则模板描述。
+	// <p>规则模板描述。</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 规则模板创建时间。
+	// <p>规则模板创建时间。</p>
 	CreateAt *string `json:"CreateAt,omitnil,omitempty" name:"CreateAt"`
 
-	// 规则模板修改时间。
+	// <p>规则模板修改时间。</p>
 	UpdateAt *string `json:"UpdateAt,omitnil,omitempty" name:"UpdateAt"`
 
-	// 告警等级。1-低风险，2-中风险，3-高风险。
+	// <p>告警等级。1-低风险，2-中风险，3-高风险。</p>
 	AlarmLevel *uint64 `json:"AlarmLevel,omitnil,omitempty" name:"AlarmLevel"`
 
-	// 告警策略。0-不告警，1-告警。
+	// <p>告警策略。0-不告警，1-告警。</p>
 	AlarmPolicy *uint64 `json:"AlarmPolicy,omitnil,omitempty" name:"AlarmPolicy"`
 
-	// 模板状态。0-无任务 ，1-修改中。
+	// <p>模板状态。0-无任务 ，1-修改中。</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// 规则模板应用在哪些在实例。
+	// <p>规则模板应用在哪些实例。</p>
 	AffectedInstances []*string `json:"AffectedInstances,omitnil,omitempty" name:"AffectedInstances"`
 }
 
@@ -1272,7 +1277,7 @@ type BackupConfigInfo struct {
 	// <p>表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000</p>
 	ReserveDuration *uint64 `json:"ReserveDuration,omitnil,omitempty" name:"ReserveDuration"`
 
-	// <p>跨地域备份开启<br>yes-开启<br>no-关闭</p>
+	// <p>跨地域备份开启情况。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul>
 	CrossRegionsEnable *string `json:"CrossRegionsEnable,omitnil,omitempty" name:"CrossRegionsEnable"`
 
 	// <p>跨地域备份地域</p>
@@ -1354,19 +1359,19 @@ type BackupLimitClusterRestriction struct {
 }
 
 type BackupLimitRestriction struct {
-	// 限制类型
+	// <p>限制类型</p>
 	LimitType *string `json:"LimitType,omitnil,omitempty" name:"LimitType"`
 
-	// 该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In
+	// <p>该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In</p>
 	VpcComparisonSymbol *string `json:"VpcComparisonSymbol,omitnil,omitempty" name:"VpcComparisonSymbol"`
 
-	// In: 指定的ip可以下载； NotIn: 指定的ip不可以下载
+	// <p>In: 指定的ip可以下载； NotIn: 指定的ip不可以下载</p>
 	IpComparisonSymbol *string `json:"IpComparisonSymbol,omitnil,omitempty" name:"IpComparisonSymbol"`
 
-	// 限制下载的vpc设置
+	// <p>限制下载的vpc设置</p>
 	LimitVpcs []*BackupLimitVpcItem `json:"LimitVpcs,omitnil,omitempty" name:"LimitVpcs"`
 
-	// 限制下载的ip设置
+	// <p>限制下载的ip设置</p>
 	LimitIps []*string `json:"LimitIps,omitnil,omitempty" name:"LimitIps"`
 }
 
@@ -2873,24 +2878,24 @@ type ClusterServerlessScalePlan struct {
 }
 
 type ClusterSlaveData struct {
-	// 旧主可用区
+	// <p>旧主可用区</p>
 	OldMasterZone *string `json:"OldMasterZone,omitnil,omitempty" name:"OldMasterZone"`
 
-	// 旧从可用区
+	// <p>旧从可用区</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	OldSlaveZone []*string `json:"OldSlaveZone,omitnil,omitempty" name:"OldSlaveZone"`
 
-	// 新主可用区
+	// <p>新主可用区</p>
 	NewMasterZone *string `json:"NewMasterZone,omitnil,omitempty" name:"NewMasterZone"`
 
-	// 新从可用区
+	// <p>新从可用区</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	NewSlaveZone []*string `json:"NewSlaveZone,omitnil,omitempty" name:"NewSlaveZone"`
 
-	// 新从可用区属性
+	// <p>新从可用区属性</p>
 	NewSlaveZoneAttr []*SlaveZoneAttrItem `json:"NewSlaveZoneAttr,omitnil,omitempty" name:"NewSlaveZoneAttr"`
 
-	// 旧可用区属性
+	// <p>旧可用区属性</p>
 	OldSlaveZoneAttr []*SlaveZoneAttrItem `json:"OldSlaveZoneAttr,omitnil,omitempty" name:"OldSlaveZoneAttr"`
 }
 
@@ -5921,6 +5926,9 @@ type CynosdbInstance struct {
 
 	// <p>实例Serverless弹性信息</p>
 	ServerlessQuotaInfo *InstanceServerlessQuotaInfo `json:"ServerlessQuotaInfo,omitnil,omitempty" name:"ServerlessQuotaInfo"`
+
+	// <p>横弹组ID</p>
+	ServerlessGroupId *string `json:"ServerlessGroupId,omitnil,omitempty" name:"ServerlessGroupId"`
 }
 
 type CynosdbInstanceDetail struct {
@@ -6043,6 +6051,9 @@ type CynosdbInstanceDetail struct {
 
 	// <p>实例Serverless弹性信息</p>
 	ServerlessQuotaInfo *InstanceServerlessQuotaInfo `json:"ServerlessQuotaInfo,omitnil,omitempty" name:"ServerlessQuotaInfo"`
+
+	// <p>横弹组ID</p>
+	ServerlessGroupId *string `json:"ServerlessGroupId,omitnil,omitempty" name:"ServerlessGroupId"`
 }
 
 type CynosdbInstanceGroup struct {
@@ -16226,55 +16237,55 @@ type InstanceServerlessQuotaInfo struct {
 }
 
 type InstanceSet struct {
-	// 数据库模式
+	// <p>数据库模式</p>
 	DbMode *string `json:"DbMode,omitnil,omitempty" name:"DbMode"`
 
-	// cpu核数
+	// <p>cpu核数</p>
 	InstanceCpu *int64 `json:"InstanceCpu,omitnil,omitempty" name:"InstanceCpu"`
 
-	// 实例类型
+	// <p>实例类型</p>
 	InstanceDeviceType *string `json:"InstanceDeviceType,omitnil,omitempty" name:"InstanceDeviceType"`
 
-	// 实例ID
+	// <p>实例ID</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 内存
+	// <p>内存</p>
 	InstanceMemory *int64 `json:"InstanceMemory,omitnil,omitempty" name:"InstanceMemory"`
 
-	// 实例名称
+	// <p>实例名称</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// 实例角色
+	// <p>实例角色</p>
 	InstanceRole *string `json:"InstanceRole,omitnil,omitempty" name:"InstanceRole"`
 
-	// 实例状态
+	// <p>实例状态</p>
 	InstanceStatus *string `json:"InstanceStatus,omitnil,omitempty" name:"InstanceStatus"`
 
-	// 状态描述
+	// <p>状态描述</p>
 	InstanceStatusDesc *string `json:"InstanceStatusDesc,omitnil,omitempty" name:"InstanceStatusDesc"`
 
-	// 硬盘
+	// <p>硬盘</p>
 	InstanceStorage *int64 `json:"InstanceStorage,omitnil,omitempty" name:"InstanceStorage"`
 
-	// 硬盘类型
+	// <p>硬盘类型</p>
 	InstanceStorageType *string `json:"InstanceStorageType,omitnil,omitempty" name:"InstanceStorageType"`
 
-	// 引擎类型
+	// <p>引擎类型</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 持续的时间
+	// <p>持续的时间</p>
 	MaintainDuration *int64 `json:"MaintainDuration,omitnil,omitempty" name:"MaintainDuration"`
 
-	// 执行开始时间(距离0点的秒数)
+	// <p>执行开始时间(距离0点的秒数)</p>
 	MaintainStartTime *int64 `json:"MaintainStartTime,omitnil,omitempty" name:"MaintainStartTime"`
 
-	// 可以执行的时间，枚举值：["Mon","Tue","Wed","Thu","Fri", "Sat", "Sun"]
+	// <p>可以执行的时间，枚举值：[&quot;Mon&quot;,&quot;Tue&quot;,&quot;Wed&quot;,&quot;Thu&quot;,&quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;]</p>
 	MaintainWeekDays []*string `json:"MaintainWeekDays,omitnil,omitempty" name:"MaintainWeekDays"`
 
-	// 节点列表
+	// <p>节点列表</p>
 	NodeList []*string `json:"NodeList,omitnil,omitempty" name:"NodeList"`
 
-	// 实例任务
+	// <p>实例任务</p>
 	InstanceTasks []*ObjectTask `json:"InstanceTasks,omitnil,omitempty" name:"InstanceTasks"`
 }
 
@@ -16331,19 +16342,19 @@ type IntegrateCreateClusterConfig struct {
 }
 
 type IntegrateInstanceInfo struct {
-	// 实例cpu
+	// <p>实例cpu</p>
 	Cpu *int64 `json:"Cpu,omitnil,omitempty" name:"Cpu"`
 
-	// 实例内存
+	// <p>实例内存</p>
 	Memory *int64 `json:"Memory,omitnil,omitempty" name:"Memory"`
 
-	// 实例类型 rw/ro
+	// <p>实例类型 rw/ro</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 实例个数,范围[1,15]
+	// <p>实例个数,范围[1,15]</p>
 	InstanceCount *int64 `json:"InstanceCount,omitnil,omitempty" name:"InstanceCount"`
 
-	// 实例机器类型 common-公通用型,exclusive-独享型
+	// <p>实例机器类型。</p><p>枚举值：</p><ul><li>common： 通用型</li><li>exclusive： 独享型</li></ul>
 	DeviceType *string `json:"DeviceType,omitnil,omitempty" name:"DeviceType"`
 }
 
@@ -16943,84 +16954,84 @@ type LibraDBClusterSet struct {
 }
 
 type LibraDBClusterSrcInfo struct {
-	// 源端类型
+	// <p>源端类型</p>
 	SrcInstanceType *string `json:"SrcInstanceType,omitnil,omitempty" name:"SrcInstanceType"`
 
-	// 网络类型
+	// <p>网络类型</p>
 	AccessType *string `json:"AccessType,omitnil,omitempty" name:"AccessType"`
 
-	// 源端实例ID
+	// <p>源端实例ID</p>
 	SrcInstanceId *string `json:"SrcInstanceId,omitnil,omitempty" name:"SrcInstanceId"`
 
-	// 源端集群ID
+	// <p>源端集群ID</p>
 	SrcClusterId *string `json:"SrcClusterId,omitnil,omitempty" name:"SrcClusterId"`
 
-	// 地址
+	// <p>地址</p>
 	IP *string `json:"IP,omitnil,omitempty" name:"IP"`
 
-	// 端口
+	// <p>端口</p>
 	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 用户名
+	// <p>用户名</p>
 	User *string `json:"User,omitnil,omitempty" name:"User"`
 
-	// 密码
+	// <p>密码</p>
 	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
 
-	// 源端sql_mode
+	// <p>源端sql_mode</p>
 	SqlMode *string `json:"SqlMode,omitnil,omitempty" name:"SqlMode"`
 
-	// 源端应用id
+	// <p>源端应用id</p>
 	SrcAppId *int64 `json:"SrcAppId,omitnil,omitempty" name:"SrcAppId"`
 
-	// 源端账号
+	// <p>源端账号</p>
 	SrcUin *string `json:"SrcUin,omitnil,omitempty" name:"SrcUin"`
 
-	// 源端子账号
+	// <p>源端子账号</p>
 	SrcSubAccountUin *string `json:"SrcSubAccountUin,omitnil,omitempty" name:"SrcSubAccountUin"`
 
-	// 账号
+	// <p>账号</p>
 	AccountMode *string `json:"AccountMode,omitnil,omitempty" name:"AccountMode"`
 
-	// 源端实例地域
+	// <p>源端实例地域</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// 对源端实例的操作
+	// <p>对源端实例的操作</p>
 	Operation *string `json:"Operation,omitnil,omitempty" name:"Operation"`
 }
 
 type LibraDBInstanceInitInfo struct {
-	// cpu
+	// <p>cpu</p>
 	Cpu *int64 `json:"Cpu,omitnil,omitempty" name:"Cpu"`
 
-	// 内存
+	// <p>内存</p>
 	Memory *int64 `json:"Memory,omitnil,omitempty" name:"Memory"`
 
-	// 硬盘
+	// <p>硬盘</p>
 	StorageSize *int64 `json:"StorageSize,omitnil,omitempty" name:"StorageSize"`
 
-	// 存储类型
+	// <p>存储类型</p>
 	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
 
-	// 实例类型
+	// <p>实例类型</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// 实例版本
+	// <p>实例版本</p>
 	LibraDBVersion *string `json:"LibraDBVersion,omitnil,omitempty" name:"LibraDBVersion"`
 
-	// 实例数量
+	// <p>实例数量</p>
 	InstanceCount *int64 `json:"InstanceCount,omitnil,omitempty" name:"InstanceCount"`
 
-	// vpc id
+	// <p>vpc id</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// subnet id
+	// <p>subnet id</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 端口
+	// <p>端口</p>
 	Port *int64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// 购买实例副本数
+	// <p>购买实例副本数</p>
 	ReplicasNum *int64 `json:"ReplicasNum,omitnil,omitempty" name:"ReplicasNum"`
 }
 
@@ -17059,73 +17070,73 @@ type LibraDBVersion struct {
 }
 
 type LibraInstanceSet struct {
-	// 数据库模式
+	// <p>数据库模式</p>
 	DbMode *string `json:"DbMode,omitnil,omitempty" name:"DbMode"`
 
-	// cpu核数
+	// <p>cpu核数</p>
 	InstanceCpu *int64 `json:"InstanceCpu,omitnil,omitempty" name:"InstanceCpu"`
 
-	// 实例类型
+	// <p>实例类型</p>
 	InstanceDeviceType *string `json:"InstanceDeviceType,omitnil,omitempty" name:"InstanceDeviceType"`
 
-	// 组id
+	// <p>组id</p>
 	InstanceGroupId *string `json:"InstanceGroupId,omitnil,omitempty" name:"InstanceGroupId"`
 
-	// 实例id
+	// <p>实例id</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// 内存
+	// <p>内存</p>
 	InstanceMemory *int64 `json:"InstanceMemory,omitnil,omitempty" name:"InstanceMemory"`
 
-	// 实例名称
+	// <p>实例名称</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// 付费模式
+	// <p>付费模式</p>
 	InstancePayMode *int64 `json:"InstancePayMode,omitnil,omitempty" name:"InstancePayMode"`
 
-	// 付费结束时间
+	// <p>付费结束时间</p>
 	InstancePeriodEndTime *string `json:"InstancePeriodEndTime,omitnil,omitempty" name:"InstancePeriodEndTime"`
 
-	// 实例角色
+	// <p>实例角色</p>
 	InstanceRole *string `json:"InstanceRole,omitnil,omitempty" name:"InstanceRole"`
 
-	// 实例状态
+	// <p>实例状态</p>
 	InstanceStatus *string `json:"InstanceStatus,omitnil,omitempty" name:"InstanceStatus"`
 
-	// 实例状态描述
+	// <p>实例状态描述</p>
 	InstanceStatusDesc *string `json:"InstanceStatusDesc,omitnil,omitempty" name:"InstanceStatusDesc"`
 
-	// 网络类型
+	// <p>网络类型</p>
 	NetType *string `json:"NetType,omitnil,omitempty" name:"NetType"`
 
-	// 子网id
+	// <p>子网id</p>
 	UniqSubnetId *string `json:"UniqSubnetId,omitnil,omitempty" name:"UniqSubnetId"`
 
-	// vpcid
+	// <p>vpcid</p>
 	UniqVpcId *string `json:"UniqVpcId,omitnil,omitempty" name:"UniqVpcId"`
 
-	// 虚拟ip
+	// <p>虚拟ip</p>
 	Vip *string `json:"Vip,omitnil,omitempty" name:"Vip"`
 
-	// 虚拟端口
+	// <p>虚拟端口</p>
 	Vport *int64 `json:"Vport,omitnil,omitempty" name:"Vport"`
 
-	// 外网区域
+	// <p>外网区域</p>
 	WanDomain *string `json:"WanDomain,omitnil,omitempty" name:"WanDomain"`
 
-	// 外网ip
+	// <p>外网ip</p>
 	WanIP *string `json:"WanIP,omitnil,omitempty" name:"WanIP"`
 
-	// 外网port
+	// <p>外网port</p>
 	WanPort *int64 `json:"WanPort,omitnil,omitempty" name:"WanPort"`
 
-	// 外网状态
+	// <p>外网状态</p>
 	WanStatus *string `json:"WanStatus,omitnil,omitempty" name:"WanStatus"`
 
-	// 硬盘
+	// <p>硬盘</p>
 	InstanceStorage *int64 `json:"InstanceStorage,omitnil,omitempty" name:"InstanceStorage"`
 
-	// 硬盘类型
+	// <p>硬盘类型</p>
 	InstanceStorageType *string `json:"InstanceStorageType,omitnil,omitempty" name:"InstanceStorageType"`
 }
 
@@ -22297,52 +22308,52 @@ type ParamDetail struct {
 }
 
 type ParamInfo struct {
-	// 当前值
+	// <p>当前值</p>
 	CurrentValue *string `json:"CurrentValue,omitnil,omitempty" name:"CurrentValue"`
 
-	// 默认值
+	// <p>默认值</p>
 	Default *string `json:"Default,omitnil,omitempty" name:"Default"`
 
-	// 参数为enum/string/bool时，可选值列表
+	// <p>参数为enum/string/bool时，可选值列表</p>
 	EnumValue []*string `json:"EnumValue,omitnil,omitempty" name:"EnumValue"`
 
-	// 参数类型为float/integer时的最大值
+	// <p>参数类型为float/integer时的最大值</p>
 	Max *string `json:"Max,omitnil,omitempty" name:"Max"`
 
-	// 参数类型为float/integer时的最小值
+	// <p>参数类型为float/integer时的最小值</p>
 	Min *string `json:"Min,omitnil,omitempty" name:"Min"`
 
-	// 参数名称
+	// <p>参数名称</p>
 	ParamName *string `json:"ParamName,omitnil,omitempty" name:"ParamName"`
 
-	// 是否需要重启生效
+	// <p>修改参数后，是否需要重启数据库以使参数生效。</p><p>枚举值：</p><ul><li>0： 不需要重启</li><li>1： 需要重启</li></ul>
 	NeedReboot *int64 `json:"NeedReboot,omitnil,omitempty" name:"NeedReboot"`
 
-	// 参数类型：integer/float/string/enum/bool
+	// <p>参数类型：integer/float/string/enum/bool</p>
 	ParamType *string `json:"ParamType,omitnil,omitempty" name:"ParamType"`
 
-	// 匹配类型，multiVal, regex在参数类型是string时使用
+	// <p>匹配类型，multiVal, regex在参数类型是string时使用</p>
 	MatchType *string `json:"MatchType,omitnil,omitempty" name:"MatchType"`
 
-	// 匹配目标值，当multiVal时，各个key用;分割
+	// <p>匹配目标值，当multiVal时，各个key用;分割</p>
 	MatchValue *string `json:"MatchValue,omitnil,omitempty" name:"MatchValue"`
 
-	// 参数描述
+	// <p>参数描述</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// 是否为全局参数
+	// <p>是否为全局参数</p>
 	IsGlobal *int64 `json:"IsGlobal,omitnil,omitempty" name:"IsGlobal"`
 
-	// 参数是否可修改
+	// <p>参数是否可修改</p>
 	ModifiableInfo *ModifiableInfo `json:"ModifiableInfo,omitnil,omitempty" name:"ModifiableInfo"`
 
-	// 是否为函数
+	// <p>是否为函数</p>
 	IsFunc *bool `json:"IsFunc,omitnil,omitempty" name:"IsFunc"`
 
-	// 函数
+	// <p>函数</p>
 	Func *string `json:"Func,omitnil,omitempty" name:"Func"`
 
-	// 支持公式的参数的默认公式样式
+	// <p>支持公式的参数的默认公式样式</p>
 	FuncPattern *string `json:"FuncPattern,omitnil,omitempty" name:"FuncPattern"`
 }
 
@@ -22501,28 +22512,28 @@ func (r *PauseServerlessResponse) FromJsonString(s string) error {
 }
 
 type PolicyRule struct {
-	// 策略，ACCEPT或者DROP
+	// <p>策略，ACCEPT或者DROP</p>
 	Action *string `json:"Action,omitnil,omitempty" name:"Action"`
 
-	// 来源Ip或Ip段，例如192.168.0.0/16
+	// <p>来源Ip或Ip段，例如192.168.0.0/16</p>
 	CidrIp *string `json:"CidrIp,omitnil,omitempty" name:"CidrIp"`
 
-	// 端口
+	// <p>端口</p>
 	PortRange *string `json:"PortRange,omitnil,omitempty" name:"PortRange"`
 
-	// 网络协议，支持udp、tcp等
+	// <p>网络协议，支持udp、tcp等</p>
 	IpProtocol *string `json:"IpProtocol,omitnil,omitempty" name:"IpProtocol"`
 
-	// 协议端口ID或者协议端口组ID。
+	// <p>协议端口ID或者协议端口组ID。</p>
 	ServiceModule *string `json:"ServiceModule,omitnil,omitempty" name:"ServiceModule"`
 
-	// IP地址ID或者ID地址组ID。
+	// <p>IP地址ID或者IP地址组ID。</p>
 	AddressModule *string `json:"AddressModule,omitnil,omitempty" name:"AddressModule"`
 
-	// id
+	// <p>id</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// 描述
+	// <p>描述</p>
 	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
 }
 
@@ -22654,10 +22665,10 @@ type ProxyEndPointItem struct {
 	// <p>是否开启连接池</p><p>枚举值：</p><ul><li>yes： 打开</li><li>no： 不打开</li></ul>
 	OpenConnectionPool *string `json:"OpenConnectionPool,omitnil,omitempty" name:"OpenConnectionPool"`
 
-	// <p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事物级连接池</li></ul>
+	// <p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事务级连接池</li></ul>
 	ConnectionPoolType *string `json:"ConnectionPoolType,omitnil,omitempty" name:"ConnectionPoolType"`
 
-	// <p>连接池阀值</p>
+	// <p>连接池阈值</p>
 	ConnectionPoolTimeOut *int64 `json:"ConnectionPoolTimeOut,omitnil,omitempty" name:"ConnectionPoolTimeOut"`
 }
 
@@ -22688,6 +22699,9 @@ type ProxyGroup struct {
 
 	// <p>读写节点开通数据库代理</p>
 	OpenRw *string `json:"OpenRw,omitnil,omitempty" name:"OpenRw"`
+
+	// <p>横弹组ID</p>
+	ServerlessGroupId *string `json:"ServerlessGroupId,omitnil,omitempty" name:"ServerlessGroupId"`
 
 	// <p>创建时间</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
@@ -22737,7 +22751,7 @@ type ProxyGroupRwInfo struct {
 	// <p>实例权重数组</p>
 	InstanceWeights []*ProxyInstanceWeight `json:"InstanceWeights,omitnil,omitempty" name:"InstanceWeights"`
 
-	// <p>是否开通读写节点，yse-是，no-否</p>
+	// <p>是否开通读写节点</p><p>枚举值：</p><ul><li>yes： 是</li><li>no： 否</li></ul>
 	OpenRw *string `json:"OpenRw,omitnil,omitempty" name:"OpenRw"`
 
 	// <p>读写属性，可选值：READWRITE,READONLY</p>
@@ -24454,13 +24468,13 @@ func (r *RollbackToNewClusterResponse) FromJsonString(s string) error {
 }
 
 type RuleFilters struct {
-	// 审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。
+	// <p>审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。
+	// <p>审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。</p>
 	Compare *string `json:"Compare,omitnil,omitempty" name:"Compare"`
 
-	// 审计规则过滤条件的匹配值。
+	// <p>审计规则过滤条件的匹配值。</p>
 	Value []*string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
@@ -25102,28 +25116,28 @@ type SlowQueriesItem struct {
 }
 
 type SnapshotBackupConfig struct {
-	// 系统自动时间
+	// <p>系统自动时间</p>
 	BackupCustomAutoTime *bool `json:"BackupCustomAutoTime,omitnil,omitempty" name:"BackupCustomAutoTime"`
 
-	// 表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200
+	// <p>表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>
 	BackupTimeBeg *uint64 `json:"BackupTimeBeg,omitnil,omitempty" name:"BackupTimeBeg"`
 
-	// 表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200
+	// <p>表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>
 	BackupTimeEnd *uint64 `json:"BackupTimeEnd,omitnil,omitempty" name:"BackupTimeEnd"`
 
-	// 该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份
+	// <p>该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份</p>
 	BackupWeekDays []*string `json:"BackupWeekDays,omitnil,omitempty" name:"BackupWeekDays"`
 
-	// 间隔时间
+	// <p>间隔时间</p>
 	BackupIntervalTime *int64 `json:"BackupIntervalTime,omitnil,omitempty" name:"BackupIntervalTime"`
 
-	// 表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000
+	// <p>表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000</p>
 	ReserveDuration *uint64 `json:"ReserveDuration,omitnil,omitempty" name:"ReserveDuration"`
 
-	// 自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份
+	// <p>自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份</p>
 	BackupTriggerStrategy *string `json:"BackupTriggerStrategy,omitnil,omitempty" name:"BackupTriggerStrategy"`
 
-	// 保险箱信息
+	// <p>保险箱信息</p>
 	AutoCopyVaults []*CreateBackupVaultItem `json:"AutoCopyVaults,omitnil,omitempty" name:"AutoCopyVaults"`
 }
 
@@ -25684,31 +25698,31 @@ type TemplateParamInfo struct {
 }
 
 type TradePrice struct {
-	// 预付费模式下资源总价，不包含优惠，单位:分
+	// <p>预付费模式下资源总价，不包含优惠，单位:分</p>
 	TotalPrice *int64 `json:"TotalPrice,omitnil,omitempty" name:"TotalPrice"`
 
-	// 总的折扣，100表示100%不打折
+	// <p>总的折扣，100表示100%不打折</p>
 	Discount *float64 `json:"Discount,omitnil,omitempty" name:"Discount"`
 
-	// 预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount
+	// <p>预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount</p>
 	TotalPriceDiscount *int64 `json:"TotalPriceDiscount,omitnil,omitempty" name:"TotalPriceDiscount"`
 
-	// 后付费模式下的单位资源价格，不包含优惠，单位:分
+	// <p>后付费模式下的单位资源价格，不包含优惠，单位:分</p>
 	UnitPrice *int64 `json:"UnitPrice,omitnil,omitempty" name:"UnitPrice"`
 
-	// 优惠后后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPricet × Discount
+	// <p>优惠后，后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPrice × Discount</p>
 	UnitPriceDiscount *int64 `json:"UnitPriceDiscount,omitnil,omitempty" name:"UnitPriceDiscount"`
 
-	// 计费价格单位
+	// <p>计费价格单位</p>
 	ChargeUnit *string `json:"ChargeUnit,omitnil,omitempty" name:"ChargeUnit"`
 
-	// 高精度下不包含优惠价格
+	// <p>高精度下不包含优惠价格</p>
 	UnitPriceHighPrecision *string `json:"UnitPriceHighPrecision,omitnil,omitempty" name:"UnitPriceHighPrecision"`
 
-	// 高精度下优惠后价格
+	// <p>高精度下优惠后价格</p>
 	UnitPriceDiscountHighPrecision *string `json:"UnitPriceDiscountHighPrecision,omitnil,omitempty" name:"UnitPriceDiscountHighPrecision"`
 
-	// 货币单位
+	// <p>货币单位</p>
 	AmountUnit *string `json:"AmountUnit,omitnil,omitempty" name:"AmountUnit"`
 }
 

@@ -761,6 +761,72 @@ func (c *Client) CreateFileBackupPlanWithContext(ctx context.Context, request *C
     return
 }
 
+func NewCreateFileBackupSourceRequest() (request *CreateFileBackupSourceRequest) {
+    request = &CreateFileBackupSourceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("bdrc", APIVersion, "CreateFileBackupSource")
+    
+    
+    return
+}
+
+func NewCreateFileBackupSourceResponse() (response *CreateFileBackupSourceResponse) {
+    response = &CreateFileBackupSourceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateFileBackupSource
+// 本接口用于创建备份数据源实例
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_CFSMOUNTTARGETUNRESOLVED = "FailedOperation.CfsMountTargetUnresolved"
+//  INVALIDPARAMETER_CFSNETWORKOWNERUNRESOLVED = "InvalidParameter.CfsNetworkOwnerUnresolved"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  INVALIDPARAMETERVALUE_MOUNTCOMMANDTARGETMISMATCH = "InvalidParameterValue.MountCommandTargetMismatch"
+//  MISSINGPARAMETER_FILESTORAGECONFIG = "MissingParameter.FileStorageConfig"
+//  MISSINGPARAMETER_OBJECTSTORAGECONFIG = "MissingParameter.ObjectStorageConfig"
+//  RESOURCEINUSE_BACKUPSOURCEDUPLICATE = "ResourceInUse.BackupSourceDuplicate"
+//  RESOURCENOTFOUND_SUBNETNOTFOUND = "ResourceNotFound.SubnetNotFound"
+//  RESOURCENOTFOUND_VPCNOTFOUND = "ResourceNotFound.VpcNotFound"
+func (c *Client) CreateFileBackupSource(request *CreateFileBackupSourceRequest) (response *CreateFileBackupSourceResponse, err error) {
+    return c.CreateFileBackupSourceWithContext(context.Background(), request)
+}
+
+// CreateFileBackupSource
+// 本接口用于创建备份数据源实例
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION_CFSMOUNTTARGETUNRESOLVED = "FailedOperation.CfsMountTargetUnresolved"
+//  INVALIDPARAMETER_CFSNETWORKOWNERUNRESOLVED = "InvalidParameter.CfsNetworkOwnerUnresolved"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  INVALIDPARAMETERVALUE_MOUNTCOMMANDTARGETMISMATCH = "InvalidParameterValue.MountCommandTargetMismatch"
+//  MISSINGPARAMETER_FILESTORAGECONFIG = "MissingParameter.FileStorageConfig"
+//  MISSINGPARAMETER_OBJECTSTORAGECONFIG = "MissingParameter.ObjectStorageConfig"
+//  RESOURCEINUSE_BACKUPSOURCEDUPLICATE = "ResourceInUse.BackupSourceDuplicate"
+//  RESOURCENOTFOUND_SUBNETNOTFOUND = "ResourceNotFound.SubnetNotFound"
+//  RESOURCENOTFOUND_VPCNOTFOUND = "ResourceNotFound.VpcNotFound"
+func (c *Client) CreateFileBackupSourceWithContext(ctx context.Context, request *CreateFileBackupSourceRequest) (response *CreateFileBackupSourceResponse, err error) {
+    if request == nil {
+        request = NewCreateFileBackupSourceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "bdrc", APIVersion, "CreateFileBackupSource")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateFileBackupSource require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateFileBackupSourceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateFileRestoreTaskRequest() (request *CreateFileRestoreTaskRequest) {
     request = &CreateFileRestoreTaskRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1613,6 +1679,60 @@ func (c *Client) DeleteFileBackupPlansWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewDeleteFileBackupPlansResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteFileBackupSourcesRequest() (request *DeleteFileBackupSourcesRequest) {
+    request = &DeleteFileBackupSourcesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("bdrc", APIVersion, "DeleteFileBackupSources")
+    
+    
+    return
+}
+
+func NewDeleteFileBackupSourcesResponse() (response *DeleteFileBackupSourcesResponse) {
+    response = &DeleteFileBackupSourcesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteFileBackupSources
+// 删除已注册的数据源
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  RESOURCENOTFOUND_BACKUPSOURCENOTEXIST = "ResourceNotFound.BackupSourceNotExist"
+//  UNSUPPORTEDOPERATION_BACKUPSOURCESTATEERROR = "UnsupportedOperation.BackupSourceStateError"
+func (c *Client) DeleteFileBackupSources(request *DeleteFileBackupSourcesRequest) (response *DeleteFileBackupSourcesResponse, err error) {
+    return c.DeleteFileBackupSourcesWithContext(context.Background(), request)
+}
+
+// DeleteFileBackupSources
+// 删除已注册的数据源
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  RESOURCENOTFOUND_BACKUPSOURCENOTEXIST = "ResourceNotFound.BackupSourceNotExist"
+//  UNSUPPORTEDOPERATION_BACKUPSOURCESTATEERROR = "UnsupportedOperation.BackupSourceStateError"
+func (c *Client) DeleteFileBackupSourcesWithContext(ctx context.Context, request *DeleteFileBackupSourcesRequest) (response *DeleteFileBackupSourcesResponse, err error) {
+    if request == nil {
+        request = NewDeleteFileBackupSourcesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "bdrc", APIVersion, "DeleteFileBackupSources")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteFileBackupSources require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteFileBackupSourcesResponse()
     err = c.Send(request, response)
     return
 }
@@ -3093,6 +3213,118 @@ func (c *Client) DescribeFileBackupPlansWithContext(ctx context.Context, request
     return
 }
 
+func NewDescribeFileBackupSourcesRequest() (request *DescribeFileBackupSourcesRequest) {
+    request = &DescribeFileBackupSourcesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("bdrc", APIVersion, "DescribeFileBackupSources")
+    
+    
+    return
+}
+
+func NewDescribeFileBackupSourcesResponse() (response *DescribeFileBackupSourcesResponse) {
+    response = &DescribeFileBackupSourcesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeFileBackupSources
+// 查询数据源列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeFileBackupSources(request *DescribeFileBackupSourcesRequest) (response *DescribeFileBackupSourcesResponse, err error) {
+    return c.DescribeFileBackupSourcesWithContext(context.Background(), request)
+}
+
+// DescribeFileBackupSources
+// 查询数据源列表
+//
+// 可能返回的错误码:
+//  INTERNALERROR_COMPONENTERROR = "InternalError.ComponentError"
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  INVALIDPARAMETER_INVALIDVALUE = "InvalidParameter.InvalidValue"
+//  INVALIDPARAMETERVALUE_LIMITEXCEEDED = "InvalidParameterValue.LimitExceeded"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeFileBackupSourcesWithContext(ctx context.Context, request *DescribeFileBackupSourcesRequest) (response *DescribeFileBackupSourcesResponse, err error) {
+    if request == nil {
+        request = NewDescribeFileBackupSourcesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "bdrc", APIVersion, "DescribeFileBackupSources")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeFileBackupSources require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeFileBackupSourcesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeFileBackupSourcesDeniedActionsRequest() (request *DescribeFileBackupSourcesDeniedActionsRequest) {
+    request = &DescribeFileBackupSourcesDeniedActionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("bdrc", APIVersion, "DescribeFileBackupSourcesDeniedActions")
+    
+    
+    return
+}
+
+func NewDescribeFileBackupSourcesDeniedActionsResponse() (response *DescribeFileBackupSourcesDeniedActionsResponse) {
+    response = &DescribeFileBackupSourcesDeniedActionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeFileBackupSourcesDeniedActions
+// 本接口用来查询数据源操作掩码
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
+func (c *Client) DescribeFileBackupSourcesDeniedActions(request *DescribeFileBackupSourcesDeniedActionsRequest) (response *DescribeFileBackupSourcesDeniedActionsResponse, err error) {
+    return c.DescribeFileBackupSourcesDeniedActionsWithContext(context.Background(), request)
+}
+
+// DescribeFileBackupSourcesDeniedActions
+// 本接口用来查询数据源操作掩码
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+//  MISSINGPARAMETER_MISSINGREQUIRED = "MissingParameter.MissingRequired"
+func (c *Client) DescribeFileBackupSourcesDeniedActionsWithContext(ctx context.Context, request *DescribeFileBackupSourcesDeniedActionsRequest) (response *DescribeFileBackupSourcesDeniedActionsResponse, err error) {
+    if request == nil {
+        request = NewDescribeFileBackupSourcesDeniedActionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "bdrc", APIVersion, "DescribeFileBackupSourcesDeniedActions")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeFileBackupSourcesDeniedActions require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeFileBackupSourcesDeniedActionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeFileBackupsRequest() (request *DescribeFileBackupsRequest) {
     request = &DescribeFileBackupsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -4173,6 +4405,56 @@ func (c *Client) ModifyFileBackupPlanWithContext(ctx context.Context, request *M
     request.SetContext(ctx)
     
     response = NewModifyFileBackupPlanResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyFileBackupSourceRequest() (request *ModifyFileBackupSourceRequest) {
+    request = &ModifyFileBackupSourceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("bdrc", APIVersion, "ModifyFileBackupSource")
+    
+    
+    return
+}
+
+func NewModifyFileBackupSourceResponse() (response *ModifyFileBackupSourceResponse) {
+    response = &ModifyFileBackupSourceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyFileBackupSource
+// 本接口用于修改已注册的数据源配置
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+func (c *Client) ModifyFileBackupSource(request *ModifyFileBackupSourceRequest) (response *ModifyFileBackupSourceResponse, err error) {
+    return c.ModifyFileBackupSourceWithContext(context.Background(), request)
+}
+
+// ModifyFileBackupSource
+// 本接口用于修改已注册的数据源配置
+//
+// 可能返回的错误码:
+//  INVALIDPARAMETER_INVALID = "InvalidParameter.Invalid"
+func (c *Client) ModifyFileBackupSourceWithContext(ctx context.Context, request *ModifyFileBackupSourceRequest) (response *ModifyFileBackupSourceResponse, err error) {
+    if request == nil {
+        request = NewModifyFileBackupSourceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "bdrc", APIVersion, "ModifyFileBackupSource")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyFileBackupSource require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyFileBackupSourceResponse()
     err = c.Send(request, response)
     return
 }

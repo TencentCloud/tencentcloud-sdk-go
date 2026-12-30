@@ -4087,6 +4087,114 @@ func (r *DescribeKVRecordResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribePlatformMiddlewareEnvsRequestParams struct {
+	// 站点 ID，须显式指定，至少包含一个非空白字符。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+type DescribePlatformMiddlewareEnvsRequest struct {
+	*tchttp.BaseRequest
+	
+	// 站点 ID，须显式指定，至少包含一个非空白字符。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+func (r *DescribePlatformMiddlewareEnvsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePlatformMiddlewareEnvsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePlatformMiddlewareEnvsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePlatformMiddlewareEnvsResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePlatformMiddlewareEnvsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePlatformMiddlewareEnvsResponseParams `json:"Response"`
+}
+
+func (r *DescribePlatformMiddlewareEnvsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePlatformMiddlewareEnvsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePlatformMiddlewareKvBindsRequestParams struct {
+	// 站点 ID，须显式指定，至少包含一个非空白字符。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+type DescribePlatformMiddlewareKvBindsRequest struct {
+	*tchttp.BaseRequest
+	
+	// 站点 ID，须显式指定，至少包含一个非空白字符。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+}
+
+func (r *DescribePlatformMiddlewareKvBindsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePlatformMiddlewareKvBindsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribePlatformMiddlewareKvBindsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribePlatformMiddlewareKvBindsResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribePlatformMiddlewareKvBindsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribePlatformMiddlewareKvBindsResponseParams `json:"Response"`
+}
+
+func (r *DescribePlatformMiddlewareKvBindsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribePlatformMiddlewareKvBindsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribePlatformMiddlewareRequestParams struct {
 	// <p>工作空间ID。</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -5747,6 +5855,131 @@ func (r *ModifyEventSubscriptionsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifyPlatformMiddlewareEnvsRequestParams struct {
+	// 站点 ID，须显式指定，至少包含一个非空白字符。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// 完整目标环境变量列表，最多 64 项；传空数组清空全部变量。
+	Envs []*PlatformMiddlewareEnvItem `json:"Envs,omitnil,omitempty" name:"Envs"`
+}
+
+type ModifyPlatformMiddlewareEnvsRequest struct {
+	*tchttp.BaseRequest
+	
+	// 站点 ID，须显式指定，至少包含一个非空白字符。
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// 完整目标环境变量列表，最多 64 项；传空数组清空全部变量。
+	Envs []*PlatformMiddlewareEnvItem `json:"Envs,omitnil,omitempty" name:"Envs"`
+}
+
+func (r *ModifyPlatformMiddlewareEnvsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPlatformMiddlewareEnvsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "Envs")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyPlatformMiddlewareEnvsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPlatformMiddlewareEnvsResponseParams struct {
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyPlatformMiddlewareEnvsResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyPlatformMiddlewareEnvsResponseParams `json:"Response"`
+}
+
+func (r *ModifyPlatformMiddlewareEnvsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPlatformMiddlewareEnvsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPlatformMiddlewareKvBindsRequestParams struct {
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>完整目标绑定列表；传空数组清空全部绑定。</p>
+	Binds []*PlatformMiddlewareKvBindItem `json:"Binds,omitnil,omitempty" name:"Binds"`
+}
+
+type ModifyPlatformMiddlewareKvBindsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>站点 ID，须显式指定，至少包含一个非空白字符。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>完整目标绑定列表；传空数组清空全部绑定。</p>
+	Binds []*PlatformMiddlewareKvBindItem `json:"Binds,omitnil,omitempty" name:"Binds"`
+}
+
+func (r *ModifyPlatformMiddlewareKvBindsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPlatformMiddlewareKvBindsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "Binds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyPlatformMiddlewareKvBindsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyPlatformMiddlewareKvBindsResponseParams struct {
+	// <p>完整绑定列表。</p>
+	Binds []*PlatformMiddlewareKvBind `json:"Binds,omitnil,omitempty" name:"Binds"`
+
+	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyPlatformMiddlewareKvBindsResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyPlatformMiddlewareKvBindsResponseParams `json:"Response"`
+}
+
+func (r *ModifyPlatformMiddlewareKvBindsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyPlatformMiddlewareKvBindsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyPlatformMiddlewareRequestParams struct {
 	// <p>工作空间ID。</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -6122,6 +6355,51 @@ type OwnershipVerification struct {
 	// <p>NS 校验</p>
 	// 注意：此字段可能返回 null，表示取不到有效值。
 	NsVerification *NsVerification `json:"NsVerification,omitnil,omitempty" name:"NsVerification"`
+}
+
+type PlatformMiddlewareEnvItem struct {
+	// <p>变量名，1–63 位字母、数字、下划线，且不能以数字开头。</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>变量值。明文必填且非空；加密变量新建时必填，更新时可省略或留空以沿用原密文。单个值最多 5 KB（UTF-8 字节）。</p>
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// <p>是否加密存储。创建后不可修改，需删除后按新类型重建。</p>
+	IsSecret *bool `json:"IsSecret,omitnil,omitempty" name:"IsSecret"`
+
+	// <p>加密变量改名时填原来的变量名，用于沿用原密文。</p>
+	SourceKey *string `json:"SourceKey,omitnil,omitempty" name:"SourceKey"`
+}
+
+type PlatformMiddlewareKvBind struct {
+	// <p>绑定记录 ID。</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>所属站点 ID。</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>命名空间 ID，与其它 KV 接口里的 OeKvNsId 相同。</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>脚本里使用的全局变量名。</p>
+	VarName *string `json:"VarName,omitnil,omitempty" name:"VarName"`
+
+	// <p>命名空间名称。</p>
+	Namespace *string `json:"Namespace,omitnil,omitempty" name:"Namespace"`
+
+	// <p>创建时间。</p>
+	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
+
+	// <p>最近修改时间。</p>
+	ModifiedOn *string `json:"ModifiedOn,omitnil,omitempty" name:"ModifiedOn"`
+}
+
+type PlatformMiddlewareKvBindItem struct {
+	// <p>本站点 KV 命名空间 ID，用于指定请求中间件 KV 绑定关联的命名空间。</p>
+	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
+
+	// <p>脚本里使用的全局变量名，不能为 MAKERS_KV_CACHE。</p>
+	VarName *string `json:"VarName,omitnil,omitempty" name:"VarName"`
 }
 
 type Project struct {

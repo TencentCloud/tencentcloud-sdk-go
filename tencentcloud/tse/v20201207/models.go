@@ -10864,6 +10864,9 @@ type DescribeCloudNativeAPIGatewayRoutesRequestParams struct {
 
 	// <p>按标签 K:V 过滤路由（AND 语义，前端下拉直传场景），最多 10 个。与 TagIds 同时传时取交集</p>
 	TagFilters []*TagKVFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+
+	// <p>按路由名称或路由 ID 模糊查询。</p>
+	RouteNameOrID *string `json:"RouteNameOrID,omitnil,omitempty" name:"RouteNameOrID"`
 }
 
 type DescribeCloudNativeAPIGatewayRoutesRequest struct {
@@ -10907,6 +10910,9 @@ type DescribeCloudNativeAPIGatewayRoutesRequest struct {
 
 	// <p>按标签 K:V 过滤路由（AND 语义，前端下拉直传场景），最多 10 个。与 TagIds 同时传时取交集</p>
 	TagFilters []*TagKVFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
+
+	// <p>按路由名称或路由 ID 模糊查询。</p>
+	RouteNameOrID *string `json:"RouteNameOrID,omitnil,omitempty" name:"RouteNameOrID"`
 }
 
 func (r *DescribeCloudNativeAPIGatewayRoutesRequest) ToJsonString() string {
@@ -10934,6 +10940,7 @@ func (r *DescribeCloudNativeAPIGatewayRoutesRequest) FromJsonString(s string) er
 	delete(f, "OrderType")
 	delete(f, "TagIds")
 	delete(f, "TagFilters")
+	delete(f, "RouteNameOrID")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudNativeAPIGatewayRoutesRequest has unknown keys!", "")
 	}
@@ -10942,7 +10949,7 @@ func (r *DescribeCloudNativeAPIGatewayRoutesRequest) FromJsonString(s string) er
 
 // Predefined struct for user
 type DescribeCloudNativeAPIGatewayRoutesResponseParams struct {
-	// <p>无</p>
+	// <p>云原生网关路由列表。</p>
 	Result *KongServiceRouteList `json:"Result,omitnil,omitempty" name:"Result"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -15613,7 +15620,7 @@ type KongServiceRoute struct {
 }
 
 type KongServiceRouteList struct {
-	// 无
+	// 路由列表。
 	RouteList []*KongRoutePreview `json:"RouteList,omitnil,omitempty" name:"RouteList"`
 
 	// 总数

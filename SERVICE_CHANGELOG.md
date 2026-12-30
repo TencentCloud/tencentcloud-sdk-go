@@ -1,4 +1,4 @@
-# Release v1.3.242
+# Release v1.3.243
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -862,6 +862,29 @@
 
 
 ## 灾备中心(bdrc) 版本：2026-03-30
+
+### 第 11 次发布
+
+发布时间：2026-12-31 01:09:49
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateFileBackupSource](https://cloud.tencent.com/document/api/1824/143135)
+* [DeleteFileBackupSources](https://cloud.tencent.com/document/api/1824/143134)
+* [DescribeFileBackupSources](https://cloud.tencent.com/document/api/1824/143133)
+* [DescribeFileBackupSourcesDeniedActions](https://cloud.tencent.com/document/api/1824/143132)
+* [ModifyFileBackupSource](https://cloud.tencent.com/document/api/1824/143131)
+
+新增数据结构：
+
+* [BackupSourceDeniedAction](https://cloud.tencent.com/document/api/1824/136824#BackupSourceDeniedAction)
+* [FileBackupSource](https://cloud.tencent.com/document/api/1824/136824#FileBackupSource)
+* [FileStorageConfig](https://cloud.tencent.com/document/api/1824/136824#FileStorageConfig)
+* [MediaConfig](https://cloud.tencent.com/document/api/1824/136824#MediaConfig)
 
 ### 第 10 次发布
 
@@ -2555,6 +2578,25 @@
 
 ## 云安全中心(csip) 版本：2022-11-21
 
+### 第 136 次发布
+
+发布时间：2026-12-31 01:28:24
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [PublicAssetInfo](https://cloud.tencent.com/document/api/664/90825#PublicAssetInfo)
+
+	* 新增成员：DNSCheckStatus
+
+* [UserItem](https://cloud.tencent.com/document/api/664/90825#UserItem)
+
+	* 新增成员：IsExpireWithinOneMonth, ManagerHasOrder, IsSelfBoughtExpired
+
+
 ### 第 135 次发布
 
 发布时间：2026-12-30 01:28:41
@@ -3327,6 +3369,33 @@
 
 
 ## TDSQL-C MySQL 版(cynosdb) 版本：2019-01-07
+
+### 第 209 次发布
+
+发布时间：2026-12-31 01:40:45
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [AIOptimizerTaskData](https://cloud.tencent.com/document/api/1003/48097#AIOptimizerTaskData)
+
+	* 新增成员：TemplateId
+
+* [CynosdbInstance](https://cloud.tencent.com/document/api/1003/48097#CynosdbInstance)
+
+	* 新增成员：ServerlessGroupId
+
+* [CynosdbInstanceDetail](https://cloud.tencent.com/document/api/1003/48097#CynosdbInstanceDetail)
+
+	* 新增成员：ServerlessGroupId
+
+* [ProxyGroup](https://cloud.tencent.com/document/api/1003/48097#ProxyGroup)
+
+	* 新增成员：ServerlessGroupId
+
 
 ### 第 208 次发布
 
@@ -4302,6 +4371,18 @@
 
 ## 数据传输服务(dts) 版本：2021-12-06
 
+### 第 67 次发布
+
+发布时间：2026-12-31 01:52:25
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [ModifySyncEndpointInfos](https://cloud.tencent.com/document/api/571/143136)
+
 ### 第 66 次发布
 
 发布时间：2026-12-29 01:53:11
@@ -5188,6 +5269,31 @@
 
 ## 防火墙管理(fwm) 版本：2025-06-11
 
+### 第 9 次发布
+
+发布时间：2026-12-31 01:59:58
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateAclTemplate](https://cloud.tencent.com/document/api/1812/143140)
+* [DeleteAclTemplate](https://cloud.tencent.com/document/api/1812/143139)
+* [DescribeAclPriorityConfig](https://cloud.tencent.com/document/api/1812/143143)
+* [DescribeAclTemplates](https://cloud.tencent.com/document/api/1812/143138)
+* [ModifyAclPriorityConfig](https://cloud.tencent.com/document/api/1812/143142)
+* [ModifyAclTemplate](https://cloud.tencent.com/document/api/1812/143137)
+* [ModifySecurityGroupRuleSequence](https://cloud.tencent.com/document/api/1812/143141)
+
+新增数据结构：
+
+* [AclRuleGroupRef](https://cloud.tencent.com/document/api/1812/133595#AclRuleGroupRef)
+* [AclRuleRef](https://cloud.tencent.com/document/api/1812/133595#AclRuleRef)
+* [AclTemplateInfo](https://cloud.tencent.com/document/api/1812/133595#AclTemplateInfo)
+* [AclTemplateReplica](https://cloud.tencent.com/document/api/1812/133595#AclTemplateReplica)
+
 ### 第 8 次发布
 
 发布时间：2026-12-30 02:02:00
@@ -5748,6 +5854,25 @@
 
 ## 云直播CSS(live) 版本：2018-08-01
 
+### 第 206 次发布
+
+发布时间：2026-12-31 02:13:35
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateLiveSmartEraseTemplate](https://cloud.tencent.com/document/api/267/138608)
+
+	* <font color="#dd0000">**删除入参**：</font>DisplayMode
+
+* [ModifyLiveSmartEraseTemplate](https://cloud.tencent.com/document/api/267/138941)
+
+	* <font color="#dd0000">**删除入参**：</font>DisplayMode
+
+
 ### 第 205 次发布
 
 发布时间：2026-12-30 02:16:06
@@ -5963,6 +6088,27 @@
 
 
 ## Web 与 Agent 开发部署平台 Makers(makers) 版本：2026-11-13
+
+### 第 11 次发布
+
+发布时间：2026-12-31 02:15:56
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribePlatformMiddlewareEnvs](https://cloud.tencent.com/document/api/1847/143147)
+* [DescribePlatformMiddlewareKvBinds](https://cloud.tencent.com/document/api/1847/143146)
+* [ModifyPlatformMiddlewareEnvs](https://cloud.tencent.com/document/api/1847/143145)
+* [ModifyPlatformMiddlewareKvBinds](https://cloud.tencent.com/document/api/1847/143144)
+
+新增数据结构：
+
+* [PlatformMiddlewareEnvItem](https://cloud.tencent.com/document/api/1847/141002#PlatformMiddlewareEnvItem)
+* [PlatformMiddlewareKvBind](https://cloud.tencent.com/document/api/1847/141002#PlatformMiddlewareKvBind)
+* [PlatformMiddlewareKvBindItem](https://cloud.tencent.com/document/api/1847/141002#PlatformMiddlewareKvBindItem)
 
 ### 第 10 次发布
 
@@ -6927,7 +7073,7 @@
 
 
 
-## 腾讯健康组学平台(omics) 版本：2022-11-28
+## 腾讯健康生科智算平台(omics) 版本：2022-11-28
 
 ### 第 33 次发布
 
@@ -8005,6 +8151,25 @@
 
 
 
+## 腾讯云数据库 AI 服务(tdai) 版本：2025-07-17
+
+### 第 23 次发布
+
+发布时间：2026-12-31 02:40:57
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [Attachments](https://cloud.tencent.com/document/api/1813/123239#Attachments)
+
+	* 新增成员：FileName
+
+
+
+
 ## 消息队列 TDMQ(tdmq) 版本：2020-02-17
 
 ### 第 182 次发布
@@ -8419,6 +8584,23 @@
 
 
 ## TI-ONE 训练平台(tione) 版本：2021-11-11
+
+### 第 160 次发布
+
+发布时间：2026-12-31 02:46:54
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DeleteBillingResourceGroup](https://cloud.tencent.com/document/api/851/143149)
+* [DestroyBillingResource](https://cloud.tencent.com/document/api/851/143148)
+
+新增数据结构：
+
+* [FailResource](https://cloud.tencent.com/document/api/851/75051#FailResource)
 
 ### 第 159 次发布
 
@@ -9595,6 +9777,21 @@
 
 ## TSF-Polaris&ZK&网关(tse) 版本：2020-12-07
 
+### 第 125 次发布
+
+发布时间：2026-12-31 02:54:25
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeCloudNativeAPIGatewayRoutes](https://cloud.tencent.com/document/api/1364/94842)
+
+	* 新增入参：RouteNameOrID
+
+
 ### 第 124 次发布
 
 发布时间：2026-12-30 02:58:09
@@ -9820,6 +10017,25 @@
 * [ContainerGroupDetail](https://cloud.tencent.com/document/api/649/36099#ContainerGroupDetail)
 
 * [ImageRepository](https://cloud.tencent.com/document/api/649/36099#ImageRepository)
+
+
+
+
+## 语音合成(tts) 版本：2019-08-23
+
+### 第 17 次发布
+
+发布时间：2026-12-31 02:57:33
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateTtsTask](https://cloud.tencent.com/document/api/1073/57373)
+
+	* 新增入参：EnableLatex
 
 
 

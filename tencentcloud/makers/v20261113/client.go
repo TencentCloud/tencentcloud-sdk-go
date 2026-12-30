@@ -2477,6 +2477,134 @@ func (c *Client) DescribePlatformMiddlewareWithContext(ctx context.Context, requ
     return
 }
 
+func NewDescribePlatformMiddlewareEnvsRequest() (request *DescribePlatformMiddlewareEnvsRequest) {
+    request = &DescribePlatformMiddlewareEnvsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribePlatformMiddlewareEnvs")
+    
+    
+    return
+}
+
+func NewDescribePlatformMiddlewareEnvsResponse() (response *DescribePlatformMiddlewareEnvsResponse) {
+    response = &DescribePlatformMiddlewareEnvsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePlatformMiddlewareEnvs
+// 查询指定工作空间（站点）下平台请求中间件的环境变量列表，按创建时间倒序。加密变量的 Value 固定返回空字符串；环境变量注入到 fetch(request, env, ctx) 的 env 上，最多 64 个。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePlatformMiddlewareEnvs(request *DescribePlatformMiddlewareEnvsRequest) (response *DescribePlatformMiddlewareEnvsResponse, err error) {
+    return c.DescribePlatformMiddlewareEnvsWithContext(context.Background(), request)
+}
+
+// DescribePlatformMiddlewareEnvs
+// 查询指定工作空间（站点）下平台请求中间件的环境变量列表，按创建时间倒序。加密变量的 Value 固定返回空字符串；环境变量注入到 fetch(request, env, ctx) 的 env 上，最多 64 个。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePlatformMiddlewareEnvsWithContext(ctx context.Context, request *DescribePlatformMiddlewareEnvsRequest) (response *DescribePlatformMiddlewareEnvsResponse, err error) {
+    if request == nil {
+        request = NewDescribePlatformMiddlewareEnvsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribePlatformMiddlewareEnvs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePlatformMiddlewareEnvs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePlatformMiddlewareEnvsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePlatformMiddlewareKvBindsRequest() (request *DescribePlatformMiddlewareKvBindsRequest) {
+    request = &DescribePlatformMiddlewareKvBindsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribePlatformMiddlewareKvBinds")
+    
+    
+    return
+}
+
+func NewDescribePlatformMiddlewareKvBindsResponse() (response *DescribePlatformMiddlewareKvBindsResponse) {
+    response = &DescribePlatformMiddlewareKvBindsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePlatformMiddlewareKvBinds
+// 查询指定工作空间（站点）下平台请求中间件的 KV 命名空间绑定列表。绑定变量名会以 js_binding 注入运行时成为全局变量，供中间件脚本调用 KV 方法；NamespaceId 即其它 KV 接口里的 OeKvNsId。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePlatformMiddlewareKvBinds(request *DescribePlatformMiddlewareKvBindsRequest) (response *DescribePlatformMiddlewareKvBindsResponse, err error) {
+    return c.DescribePlatformMiddlewareKvBindsWithContext(context.Background(), request)
+}
+
+// DescribePlatformMiddlewareKvBinds
+// 查询指定工作空间（站点）下平台请求中间件的 KV 命名空间绑定列表。绑定变量名会以 js_binding 注入运行时成为全局变量，供中间件脚本调用 KV 方法；NamespaceId 即其它 KV 接口里的 OeKvNsId。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePlatformMiddlewareKvBindsWithContext(ctx context.Context, request *DescribePlatformMiddlewareKvBindsRequest) (response *DescribePlatformMiddlewareKvBindsResponse, err error) {
+    if request == nil {
+        request = NewDescribePlatformMiddlewareKvBindsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribePlatformMiddlewareKvBinds")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePlatformMiddlewareKvBinds require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePlatformMiddlewareKvBindsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribePlatformMiddlewareTokenRequest() (request *DescribePlatformMiddlewareTokenRequest) {
     request = &DescribePlatformMiddlewareTokenRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -3369,6 +3497,134 @@ func (c *Client) ModifyPlatformMiddlewareWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewModifyPlatformMiddlewareResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyPlatformMiddlewareEnvsRequest() (request *ModifyPlatformMiddlewareEnvsRequest) {
+    request = &ModifyPlatformMiddlewareEnvsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyPlatformMiddlewareEnvs")
+    
+    
+    return
+}
+
+func NewModifyPlatformMiddlewareEnvsResponse() (response *ModifyPlatformMiddlewareEnvsResponse) {
+    response = &ModifyPlatformMiddlewareEnvsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyPlatformMiddlewareEnvs
+// 按完整目标列表全量覆盖本站点平台请求中间件的环境变量，最多 64 项；漏传的变量会被删除。保存成功后若中间件已发布，会从 COS 重读原文并重新编译下发 js_mod，不刷新泛域名。成功时返回与查询接口相同的 Envs 结构。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyPlatformMiddlewareEnvs(request *ModifyPlatformMiddlewareEnvsRequest) (response *ModifyPlatformMiddlewareEnvsResponse, err error) {
+    return c.ModifyPlatformMiddlewareEnvsWithContext(context.Background(), request)
+}
+
+// ModifyPlatformMiddlewareEnvs
+// 按完整目标列表全量覆盖本站点平台请求中间件的环境变量，最多 64 项；漏传的变量会被删除。保存成功后若中间件已发布，会从 COS 重读原文并重新编译下发 js_mod，不刷新泛域名。成功时返回与查询接口相同的 Envs 结构。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyPlatformMiddlewareEnvsWithContext(ctx context.Context, request *ModifyPlatformMiddlewareEnvsRequest) (response *ModifyPlatformMiddlewareEnvsResponse, err error) {
+    if request == nil {
+        request = NewModifyPlatformMiddlewareEnvsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyPlatformMiddlewareEnvs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyPlatformMiddlewareEnvs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyPlatformMiddlewareEnvsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyPlatformMiddlewareKvBindsRequest() (request *ModifyPlatformMiddlewareKvBindsRequest) {
+    request = &ModifyPlatformMiddlewareKvBindsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyPlatformMiddlewareKvBinds")
+    
+    
+    return
+}
+
+func NewModifyPlatformMiddlewareKvBindsResponse() (response *ModifyPlatformMiddlewareKvBindsResponse) {
+    response = &ModifyPlatformMiddlewareKvBindsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyPlatformMiddlewareKvBinds
+// 按完整目标列表全量覆盖本站点平台请求中间件的 KV 绑定，并刷新本站点全部平台泛域名；传空数组清空全部绑定。一个命名空间在同一站点只能绑定一次，变量名也不能重复。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyPlatformMiddlewareKvBinds(request *ModifyPlatformMiddlewareKvBindsRequest) (response *ModifyPlatformMiddlewareKvBindsResponse, err error) {
+    return c.ModifyPlatformMiddlewareKvBindsWithContext(context.Background(), request)
+}
+
+// ModifyPlatformMiddlewareKvBinds
+// 按完整目标列表全量覆盖本站点平台请求中间件的 KV 绑定，并刷新本站点全部平台泛域名；传空数组清空全部绑定。一个命名空间在同一站点只能绑定一次，变量名也不能重复。
+//
+// 可能返回的错误码:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyPlatformMiddlewareKvBindsWithContext(ctx context.Context, request *ModifyPlatformMiddlewareKvBindsRequest) (response *ModifyPlatformMiddlewareKvBindsResponse, err error) {
+    if request == nil {
+        request = NewModifyPlatformMiddlewareKvBindsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyPlatformMiddlewareKvBinds")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyPlatformMiddlewareKvBinds require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyPlatformMiddlewareKvBindsResponse()
     err = c.Send(request, response)
     return
 }

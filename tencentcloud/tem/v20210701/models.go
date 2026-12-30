@@ -188,10 +188,10 @@ type CreateApplicationRequestParams struct {
 	// 是否使用默认镜像服务 1-是，0-否
 	UseDefaultImageService *int64 `json:"UseDefaultImageService,omitnil,omitempty" name:"UseDefaultImageService"`
 
-	// 如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版
+	// 如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版，2-公共仓库，3-CUSTOM_REGISTRY
 	RepoType *int64 `json:"RepoType,omitnil,omitempty" name:"RepoType"`
 
-	// 企业版镜像服务的实例id
+	// 企业版镜像服务实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
 	// 绑定镜像服务器地址
@@ -209,6 +209,10 @@ type CreateApplicationRequestParams struct {
 	// 编程语言 
 	// - JAVA
 	// - OTHER
+	// - GO
+	// - PYTHON
+	// - NODE
+	// - C/C++
 	CodingLanguage *string `json:"CodingLanguage,omitnil,omitempty" name:"CodingLanguage"`
 
 	// 部署方式 
@@ -239,10 +243,10 @@ type CreateApplicationRequest struct {
 	// 是否使用默认镜像服务 1-是，0-否
 	UseDefaultImageService *int64 `json:"UseDefaultImageService,omitnil,omitempty" name:"UseDefaultImageService"`
 
-	// 如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版
+	// 如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版，2-公共仓库，3-CUSTOM_REGISTRY
 	RepoType *int64 `json:"RepoType,omitnil,omitempty" name:"RepoType"`
 
-	// 企业版镜像服务的实例id
+	// 企业版镜像服务实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
 	// 绑定镜像服务器地址
@@ -260,6 +264,10 @@ type CreateApplicationRequest struct {
 	// 编程语言 
 	// - JAVA
 	// - OTHER
+	// - GO
+	// - PYTHON
+	// - NODE
+	// - C/C++
 	CodingLanguage *string `json:"CodingLanguage,omitnil,omitempty" name:"CodingLanguage"`
 
 	// 部署方式 
@@ -590,7 +598,7 @@ type CreateEnvironmentRequestParams struct {
 	// 子网列表
 	SubnetIds []*string `json:"SubnetIds,omitnil,omitempty" name:"SubnetIds"`
 
-	// K8s version
+	// Kubernetes 版本号，如 1.16.9
 	K8sVersion *string `json:"K8sVersion,omitnil,omitempty" name:"K8sVersion"`
 
 	// 来源渠道
@@ -614,10 +622,10 @@ type CreateEnvironmentRequestParams struct {
 	// 是否创建 Prometheus 实例。默认值：false
 	SetupPrometheus *bool `json:"SetupPrometheus,omitnil,omitempty" name:"SetupPrometheus"`
 
-	// prometheus 实例 id
+	// Prometheus 实例 ID，可在 Prometheus 控制台实例列表中查看，或通过 Prometheus 实例列表接口获取
 	PrometheusId *string `json:"PrometheusId,omitnil,omitempty" name:"PrometheusId"`
 
-	// apm id
+	// APM 实例 ID，可在 APM 控制台实例列表中查看，或通过 APM 实例列表接口获取
 	ApmId *string `json:"ApmId,omitnil,omitempty" name:"ApmId"`
 }
 
@@ -636,7 +644,7 @@ type CreateEnvironmentRequest struct {
 	// 子网列表
 	SubnetIds []*string `json:"SubnetIds,omitnil,omitempty" name:"SubnetIds"`
 
-	// K8s version
+	// Kubernetes 版本号，如 1.16.9
 	K8sVersion *string `json:"K8sVersion,omitnil,omitempty" name:"K8sVersion"`
 
 	// 来源渠道
@@ -660,10 +668,10 @@ type CreateEnvironmentRequest struct {
 	// 是否创建 Prometheus 实例。默认值：false
 	SetupPrometheus *bool `json:"SetupPrometheus,omitnil,omitempty" name:"SetupPrometheus"`
 
-	// prometheus 实例 id
+	// Prometheus 实例 ID，可在 Prometheus 控制台实例列表中查看，或通过 Prometheus 实例列表接口获取
 	PrometheusId *string `json:"PrometheusId,omitnil,omitempty" name:"PrometheusId"`
 
-	// apm id
+	// APM 实例 ID，可在 APM 控制台实例列表中查看，或通过 APM 实例列表接口获取
 	ApmId *string `json:"ApmId,omitnil,omitempty" name:"ApmId"`
 }
 
@@ -738,10 +746,10 @@ type CreateLogConfigRequestParams struct {
 	// 应用 ID
 	ApplicationId *string `json:"ApplicationId,omitnil,omitempty" name:"ApplicationId"`
 
-	// 日志集 ID
+	// 日志集 ID，可在日志服务 CLS 控制台日志集页面查看，或通过查询日志集接口获取
 	LogsetId *string `json:"LogsetId,omitnil,omitempty" name:"LogsetId"`
 
-	// 日志主题 ID
+	// 日志主题 ID，可在日志服务 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
 	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
 
 	// 日志提取模式，minimalist_log 为单行全文；multiline_log 为多行全文；json_log 为 json格式；fullregex_log 为单行正则；multiline_fullregex_log 为多行正则
@@ -756,7 +764,7 @@ type CreateLogConfigRequestParams struct {
 	// 收集文件名模式，当 InputType=container_file 时生效
 	FilePattern *string `json:"FilePattern,omitnil,omitempty" name:"FilePattern"`
 
-	// 导出规则
+	// 日志提取规则
 	ExtractRule *LogConfigExtractRule `json:"ExtractRule,omitnil,omitempty" name:"ExtractRule"`
 }
 
@@ -775,10 +783,10 @@ type CreateLogConfigRequest struct {
 	// 应用 ID
 	ApplicationId *string `json:"ApplicationId,omitnil,omitempty" name:"ApplicationId"`
 
-	// 日志集 ID
+	// 日志集 ID，可在日志服务 CLS 控制台日志集页面查看，或通过查询日志集接口获取
 	LogsetId *string `json:"LogsetId,omitnil,omitempty" name:"LogsetId"`
 
-	// 日志主题 ID
+	// 日志主题 ID，可在日志服务 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
 	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
 
 	// 日志提取模式，minimalist_log 为单行全文；multiline_log 为多行全文；json_log 为 json格式；fullregex_log 为单行正则；multiline_fullregex_log 为多行正则
@@ -793,7 +801,7 @@ type CreateLogConfigRequest struct {
 	// 收集文件名模式，当 InputType=container_file 时生效
 	FilePattern *string `json:"FilePattern,omitnil,omitempty" name:"FilePattern"`
 
-	// 导出规则
+	// 日志提取规则
 	ExtractRule *LogConfigExtractRule `json:"ExtractRule,omitnil,omitempty" name:"ExtractRule"`
 }
 
@@ -856,10 +864,10 @@ type CreateResourceRequestParams struct {
 	// 环境 Id
 	EnvironmentId *string `json:"EnvironmentId,omitnil,omitempty" name:"EnvironmentId"`
 
-	// 资源类型，目前支持文件系统：CFS；注册中心：TSE_SRE
+	// 资源类型，目前支持文件系统：CFS；注册中心：nacos
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// 资源 Id
+	// 资源 ID，可通过对应云产品的资源列表接口查询，或在对应的云产品控制台查看
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
 	// 来源渠道
@@ -878,10 +886,10 @@ type CreateResourceRequest struct {
 	// 环境 Id
 	EnvironmentId *string `json:"EnvironmentId,omitnil,omitempty" name:"EnvironmentId"`
 
-	// 资源类型，目前支持文件系统：CFS；注册中心：TSE_SRE
+	// 资源类型，目前支持文件系统：CFS；注册中心：nacos
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// 资源 Id
+	// 资源 ID，可通过对应云产品的资源列表接口查询，或在对应的云产品控制台查看
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
 	// 来源渠道
@@ -966,7 +974,7 @@ type CronHorizontalAutoscaler struct {
 }
 
 type CronHorizontalAutoscalerSchedule struct {
-	// 触发事件，小时分钟，用:分割
+	// 触发时间，小时分钟，用:分割
 	// 例如
 	// 00:00（零点零分触发）
 	StartAt *string `json:"StartAt,omitnil,omitempty" name:"StartAt"`
@@ -1352,7 +1360,7 @@ type DeployApplicationRequestParams struct {
 	// - OPEN:11：使用 open jdk 11。
 	JdkVersion *string `json:"JdkVersion,omitnil,omitempty" name:"JdkVersion"`
 
-	// 安全组ID s
+	// 安全组 ID 列表，可在私有网络控制台安全组页面查看，或通过查询安全组列表接口获取
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
 	// 日志输出配置
@@ -1435,7 +1443,7 @@ type DeployApplicationRequestParams struct {
 	// 0：关闭metrics采集；
 	EnableMetrics *int64 `json:"EnableMetrics,omitnil,omitempty" name:"EnableMetrics"`
 
-	// 镜像部署时，选择的tcr实例id
+	// 镜像部署时选择的 TCR 实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取
 	TcrInstanceId *string `json:"TcrInstanceId,omitnil,omitempty" name:"TcrInstanceId"`
 
 	// 镜像部署时，选择的镜像服务器地址
@@ -1517,7 +1525,7 @@ type DeployApplicationRequest struct {
 	// - OPEN:11：使用 open jdk 11。
 	JdkVersion *string `json:"JdkVersion,omitnil,omitempty" name:"JdkVersion"`
 
-	// 安全组ID s
+	// 安全组 ID 列表，可在私有网络控制台安全组页面查看，或通过查询安全组列表接口获取
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
 	// 日志输出配置
@@ -1600,7 +1608,7 @@ type DeployApplicationRequest struct {
 	// 0：关闭metrics采集；
 	EnableMetrics *int64 `json:"EnableMetrics,omitnil,omitempty" name:"EnableMetrics"`
 
-	// 镜像部署时，选择的tcr实例id
+	// 镜像部署时选择的 TCR 实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取
 	TcrInstanceId *string `json:"TcrInstanceId,omitnil,omitempty" name:"TcrInstanceId"`
 
 	// 镜像部署时，选择的镜像服务器地址
@@ -1735,7 +1743,7 @@ type DeployServiceBatchDetail struct {
 }
 
 type DeployServicePodDetail struct {
-	// pod Id
+	// Pod ID
 	PodId *string `json:"PodId,omitnil,omitempty" name:"PodId"`
 
 	// pod状态
@@ -1767,7 +1775,7 @@ type DeployStrategyConf struct {
 	// 分批策略：0-全自动，1-全手动，2-beta分批，beta批一定是手动的，3-首次发布
 	DeployStrategyType *int64 `json:"DeployStrategyType,omitnil,omitempty" name:"DeployStrategyType"`
 
-	// 每批暂停间隔
+	// 每批暂停间隔，单位：秒
 	BatchInterval *int64 `json:"BatchInterval,omitnil,omitempty" name:"BatchInterval"`
 
 	// 最小可用实例数
@@ -2026,7 +2034,7 @@ func (r *DescribeApplicationPodsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeApplicationServiceListRequestParams struct {
-	// namespace id
+	// 环境 ID
 	EnvironmentId *string `json:"EnvironmentId,omitnil,omitempty" name:"EnvironmentId"`
 
 	// 服务ID
@@ -2039,7 +2047,7 @@ type DescribeApplicationServiceListRequestParams struct {
 type DescribeApplicationServiceListRequest struct {
 	*tchttp.BaseRequest
 	
-	// namespace id
+	// 环境 ID
 	EnvironmentId *string `json:"EnvironmentId,omitnil,omitempty" name:"EnvironmentId"`
 
 	// 服务ID
@@ -3416,7 +3424,7 @@ func (r *DisableApplicationAutoscalerResponse) FromJsonString(s string) error {
 }
 
 type EksService struct {
-	// service name
+	// 服务名称
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// 可用端口
@@ -3443,10 +3451,10 @@ type EksService struct {
 	// - CLUSTER（集群内访问）
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// 子网ID，只在类型为vpc访问时才有值
+	// 子网 ID，只在类型为 vpc 访问时才有值，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// 负载均衡ID，只在外网访问和vpc内访问才有值，默认自动创建
+	// 负载均衡实例 ID，只在外网访问和 vpc 内访问时才有值（默认自动创建），可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
 	LoadBalanceId *string `json:"LoadBalanceId,omitnil,omitempty" name:"LoadBalanceId"`
 
 	// 端口映射
@@ -3568,7 +3576,7 @@ type EsInfo struct {
 	// 弹性策略,1:cpu，2:内存
 	EsStrategy *int64 `json:"EsStrategy,omitnil,omitempty" name:"EsStrategy"`
 
-	// 弹性扩缩容条件值
+	// 弹性扩缩容条件值，单位：%
 	Threshold *uint64 `json:"Threshold,omitnil,omitempty" name:"Threshold"`
 
 	// 版本Id
@@ -3666,7 +3674,7 @@ type HealthCheckConfig struct {
 	// 仅当健康检查类型为 Exec 时有效，表示执行的脚本内容
 	Exec *string `json:"Exec,omitnil,omitempty" name:"Exec"`
 
-	// 仅当健康检查类型为 HttpGet\TcpSocket 时有效，表示请求路径
+	// 仅当健康检查类型为 HttpGet\TcpSocket 时有效，表示请求端口
 	Port *int64 `json:"Port,omitnil,omitempty" name:"Port"`
 
 	// 检查延迟开始时间，单位为秒，默认为 0
@@ -3717,16 +3725,16 @@ type IngressInfo struct {
 	// 环境ID
 	EnvironmentId *string `json:"EnvironmentId,omitnil,omitempty" name:"EnvironmentId"`
 
-	// ip version
+	// IP 地址版本，如 IPV4、IPV6
 	AddressIPVersion *string `json:"AddressIPVersion,omitnil,omitempty" name:"AddressIPVersion"`
 
-	// ingress name
+	// Ingress 名称
 	IngressName *string `json:"IngressName,omitnil,omitempty" name:"IngressName"`
 
 	// rules 配置
 	Rules []*IngressRule `json:"Rules,omitnil,omitempty" name:"Rules"`
 
-	// clb ID
+	// 负载均衡实例 ID，可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
 	ClbId *string `json:"ClbId,omitnil,omitempty" name:"ClbId"`
 
 	// 环境namespace
@@ -3758,7 +3766,7 @@ type IngressInfo struct {
 }
 
 type IngressRule struct {
-	// ingress rule value
+	// HTTP 转发规则取值配置
 	Http *IngressRuleValue `json:"Http,omitnil,omitempty" name:"Http"`
 
 	// host 地址
@@ -3796,7 +3804,7 @@ type IngressTls struct {
 	// secret name，如使用证书，则填空字符串
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// SSL Certificate Id
+	// SSL 证书 ID，可在 SSL 证书控制台证书管理页面查看，或通过 SSL 证书列表接口获取
 	CertificateId *string `json:"CertificateId,omitnil,omitempty" name:"CertificateId"`
 }
 
@@ -3807,10 +3815,10 @@ type LogConfig struct {
 	// 收集类型，container_stdout 为标准输出；container_file 为文件；
 	InputType *string `json:"InputType,omitnil,omitempty" name:"InputType"`
 
-	// 日志集 ID
+	// 日志集 ID，可在日志服务 CLS 控制台日志集页面查看，或通过查询日志集接口获取
 	LogsetId *string `json:"LogsetId,omitnil,omitempty" name:"LogsetId"`
 
-	// 日志主题 ID
+	// 日志主题 ID，可在日志服务 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
 	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
 
 	// 日志提取模式，minimalist_log 为单行全文；multiline_log 为多行全文；  fullregex_log 为单行正则； multiline_fullregex_log 为多行正则； json_log 为 json；
@@ -3869,7 +3877,7 @@ type LogConfigExtractRule struct {
 	// 解析失败日志的键名称
 	UnMatchedKey *string `json:"UnMatchedKey,omitnil,omitempty" name:"UnMatchedKey"`
 
-	// tracking
+	// 回溯解析行数
 	Backtracking *string `json:"Backtracking,omitnil,omitempty" name:"Backtracking"`
 
 	// 分隔符
@@ -3891,10 +3899,10 @@ type LogOutputConf struct {
 	// cls日志集
 	ClsLogsetName *string `json:"ClsLogsetName,omitnil,omitempty" name:"ClsLogsetName"`
 
-	// cls日志主题
+	// 日志服务 CLS 日志主题 ID，可在 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
 	ClsLogTopicId *string `json:"ClsLogTopicId,omitnil,omitempty" name:"ClsLogTopicId"`
 
-	// cls日志集id
+	// 日志服务 CLS 日志集 ID，可在 CLS 控制台日志集页面查看，或通过查询日志集接口获取
 	ClsLogsetId *string `json:"ClsLogsetId,omitnil,omitempty" name:"ClsLogsetId"`
 
 	// cls日志名称
@@ -4735,7 +4743,7 @@ type NamespaceStatusInfo struct {
 	// 命名空间名称
 	EnvironmentName *string `json:"EnvironmentName,omitnil,omitempty" name:"EnvironmentName"`
 
-	// TCB envId | EKS clusterId
+	// 集群 ID（TCB 环境 ID 或 EKS 集群 ID），可在容器服务控制台集群列表中查看，或通过查询集群列表接口获取
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
 	// 环境状态
@@ -4757,7 +4765,7 @@ type NodeInfo struct {
 	// node可用区
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// node子网ID
+	// 节点子网 ID，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
 	// 可用IP数
@@ -4771,7 +4779,7 @@ type Pair struct {
 	// 键
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
-	// 值
+	// 值。请勿在此填入真实口令、Token 等凭据明文。
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 
 	// 类型，default 为自定义，reserved 为系统变量，referenced 为引用配置项
@@ -5309,16 +5317,16 @@ type ServicePortMapping struct {
 	// 集群内访问vip
 	ClusterIp *string `json:"ClusterIp,omitnil,omitempty" name:"ClusterIp"`
 
-	// 集群外方位vip
+	// 集群外访问vip
 	ExternalIp *string `json:"ExternalIp,omitnil,omitempty" name:"ExternalIp"`
 
-	// 子网id
+	// 子网 ID，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// vpc id
+	// 私有网络 VPC ID，可在私有网络控制台 VPC 页面查看，或通过查询私有网络列表接口获取
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// LoadBalance Id
+	// 负载均衡实例 ID，可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
 	LoadBalanceId *string `json:"LoadBalanceId,omitnil,omitempty" name:"LoadBalanceId"`
 
 	// yaml 内容
@@ -5372,7 +5380,7 @@ type ServiceVersionBrief struct {
 	// 部署方式
 	DeployMode *string `json:"DeployMode,omitnil,omitempty" name:"DeployMode"`
 
-	// 建构任务ID
+	// 构建任务ID
 	BuildTaskId *string `json:"BuildTaskId,omitnil,omitempty" name:"BuildTaskId"`
 
 	// 环境ID
@@ -5641,7 +5649,7 @@ type TemNamespaceInfo struct {
 	// 是否开启tsw
 	EnableTswTraceService *bool `json:"EnableTswTraceService,omitnil,omitempty" name:"EnableTswTraceService"`
 
-	// 环境锁，1为上锁，0则为上锁
+	// 环境锁，1为上锁，0则为未上锁
 	Locked *int64 `json:"Locked,omitnil,omitempty" name:"Locked"`
 
 	// 用户AppId
@@ -5753,10 +5761,10 @@ type TemServiceVersionInfo struct {
 	// 初始实例
 	InitPodNum *int64 `json:"InitPodNum,omitnil,omitempty" name:"InitPodNum"`
 
-	// cpu规格
+	// cpu规格，单位：核
 	CpuSpec *float64 `json:"CpuSpec,omitnil,omitempty" name:"CpuSpec"`
 
-	// 内存规格
+	// 内存规格，单位：GiB
 	MemorySpec *float64 `json:"MemorySpec,omitnil,omitempty" name:"MemorySpec"`
 
 	// 镜像路径
@@ -6015,7 +6023,7 @@ type UseDefaultRepoParameters struct {
 	// 企业版收费类型  0 按量收费   1 包年包月
 	EnterpriseInstanceChargeType *int64 `json:"EnterpriseInstanceChargeType,omitnil,omitempty" name:"EnterpriseInstanceChargeType"`
 
-	// 企业版规格：basic-基础班 ，standard-标准版，premium-高级版
+	// 企业版规格：basic-基础版，standard-标准版，premium-高级版
 	EnterpriseInstanceType *string `json:"EnterpriseInstanceType,omitnil,omitempty" name:"EnterpriseInstanceType"`
 }
 
