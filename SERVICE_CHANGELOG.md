@@ -1,4 +1,4 @@
-# Release v1.3.243
+# Release v1.3.244
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -1135,6 +1135,38 @@
 
 
 ## 云硬盘(cbs) 版本：2017-03-12
+
+### 第 84 次发布
+
+发布时间：2027-01-01 01:14:05
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DeleteDiskSecurityConfigurations](https://cloud.tencent.com/document/api/362/143070)
+
+	* 新增入参：ConfigurationTypes
+
+* [DescribeDiskSecurityConfigurations](https://cloud.tencent.com/document/api/362/143069)
+
+	* 新增入参：ConfigurationTypes
+
+	* 新增出参：DefaultEncryption
+
+* [ModifyDiskSecurityConfigurations](https://cloud.tencent.com/document/api/362/143068)
+
+	* 新增入参：DefaultEncryption
+
+	* 新增出参：DefaultEncryption
+
+
+新增数据结构：
+
+* [DefaultEncryption](https://cloud.tencent.com/document/api/362/15669#DefaultEncryption)
+* [DefaultEncryptionInput](https://cloud.tencent.com/document/api/362/15669#DefaultEncryptionInput)
 
 ### 第 83 次发布
 
@@ -9332,6 +9364,21 @@
 
 
 ## TokenHub(tokenhub) 版本：2026-03-22
+
+### 第 36 次发布
+
+发布时间：2027-01-01 02:53:20
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeTokenPlanPersonalPackage](https://cloud.tencent.com/document/api/1823/140967)
+
+	* 新增出参：CacheWrite5mToken, CacheWrite1hToken
+
 
 ### 第 35 次发布
 

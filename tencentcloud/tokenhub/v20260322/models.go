@@ -2357,13 +2357,13 @@ type DescribeTokenPlanPersonalPackageResponseParams struct {
 	// <p>计费资源ID</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// <p>总额度。</p>
+	// <p>总额度，计量单位：积分（Credits）。</p>
 	TotalCredits *string `json:"TotalCredits,omitnil,omitempty" name:"TotalCredits"`
 
-	// <p>已使用额度。</p>
+	// <p>已使用额度，计量单位：积分（Credits）。</p>
 	TotalUsed *string `json:"TotalUsed,omitnil,omitempty" name:"TotalUsed"`
 
-	// <p>单周期额度。</p>
+	// <p>单周期额度，计量单位：积分（Credits）。</p>
 	CycleCredits *string `json:"CycleCredits,omitnil,omitempty" name:"CycleCredits"`
 
 	// <p>总周期数。</p>
@@ -2395,6 +2395,12 @@ type DescribeTokenPlanPersonalPackageResponseParams struct {
 
 	// <p>缓存命中token数</p><p>单位：token</p>
 	CacheToken *int64 `json:"CacheToken,omitnil,omitempty" name:"CacheToken"`
+
+	// <p>写缓存（5 分钟 TTL）Token 用量</p>
+	CacheWrite5mToken *int64 `json:"CacheWrite5mToken,omitnil,omitempty" name:"CacheWrite5mToken"`
+
+	// <p>写缓存（1 小时 TTL）Token 用量</p>
+	CacheWrite1hToken *int64 `json:"CacheWrite1hToken,omitnil,omitempty" name:"CacheWrite1hToken"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -2465,7 +2471,7 @@ type DescribeTokenPlanResponseParams struct {
 	// <p>状态。取值：enable（启用）、disable（停用）。</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
+	// <p>关停原因。取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
 	StopReason *string `json:"StopReason,omitnil,omitempty" name:"StopReason"`
 
 	// <p>可创建APIKey 上限。</p>
@@ -2814,7 +2820,7 @@ type Model struct {
 	// <p>模型概要。</p>
 	Summary *string `json:"Summary,omitnil,omitempty" name:"Summary"`
 
-	// <p>模型类型。取值：Text（文本）、Vision（视觉）、Multimodal（多模态）、Speech（语音）、Embedding（向量）。</p><p>枚举值：</p><ul><li>Text： 语言模型</li><li>Vision： 视觉模型</li><li>Multimodal： 多模态模型</li></ul>
+	// <p>模型类型。取值：Text（文本）、Vision（视觉）、Multimodal（多模态）、Speech（语音）、Embedding（向量）、Tool（多媒体工具）。</p><p>枚举值：</p><ul><li>Text： 语言模型</li><li>Vision： 视觉模型</li><li>Multimodal： 多模态模型</li><li>Speech： 语音模型</li><li>Embedding： 向量模型</li><li>Tool： 多媒体工具</li></ul>
 	ModelType *string `json:"ModelType,omitnil,omitempty" name:"ModelType"`
 
 	// <p>模型品牌。</p>
@@ -2829,7 +2835,7 @@ type Model struct {
 	// <p>markdown 原生内容的模型提供方详情</p>
 	ProviderIntroduction *string `json:"ProviderIntroduction,omitnil,omitempty" name:"ProviderIntroduction"`
 
-	// <p>模型状态。取值：online（上线）、offline（下线）。</p><p>枚举值：</p><ul><li>online ： 上线</li><li>pre-offline： 预下线</li><li>discontinued： 停止新购</li><li>maintenance： 维护中</li></ul>
+	// <p>模型状态。取值：online（上线）、pre-offline（预下线）、discontinued（停止新购）、maintenance（维护中）、offline（已下线）</p><p>枚举值：</p><ul><li>online ： 上线</li><li>pre-offline： 预下线</li><li>discontinued： 停止新购</li><li>maintenance： 维护中</li><li>offline： 下线</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>标签列表。</p>

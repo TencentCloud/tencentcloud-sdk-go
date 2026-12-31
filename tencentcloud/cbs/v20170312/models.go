@@ -1359,6 +1359,19 @@ type DedicatedClusterDiskStatistic struct {
 	AvailableDiskSize *uint64 `json:"AvailableDiskSize,omitnil,omitempty" name:"AvailableDiskSize"`
 }
 
+type DefaultEncryption struct {
+	// 该地域保存的一段式密钥 ID，不代表密钥当前可用；关闭或云产品默认密钥时为空。
+	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
+
+	// 已保存默认加密为 ENABLED，未保存为 DISABLED。
+	State *string `json:"State,omitnil,omitempty" name:"State"`
+}
+
+type DefaultEncryptionInput struct {
+	// <p>为空表示云产品默认密钥，非空为当前地域的自定义密钥 ID；</p>
+	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
+}
+
 // Predefined struct for user
 type DeleteAutoSnapshotPoliciesRequestParams struct {
 	// 要删除的定期快照策略ID列表，通过[ DescribeAutoSnapshotPolicies](https://cloud.tencent.com/document/api/362/33556)接口查询。
@@ -1469,21 +1482,27 @@ func (r *DeleteDiskBackupsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteDiskSecurityConfigurationsRequestParams struct {
-	// 是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+	// <p>是否删除BindAutoSnapshotPolicy项配置， 为true时，删除</p>
 	BindAutoSnapshotPolicy *bool `json:"BindAutoSnapshotPolicy,omitnil,omitempty" name:"BindAutoSnapshotPolicy"`
 
-	// 是否删除BackupDeleteDisk项配置， 为true时，删除
+	// <p>是否删除BackupDeleteDisk项配置， 为true时，删除</p>
 	BackupDeleteDisk *bool `json:"BackupDeleteDisk,omitnil,omitempty" name:"BackupDeleteDisk"`
+
+	// <p>需要额外关闭的配置类型列表。</p><p>枚举值：</p><ul><li>DEFAULT_ENCRYPTION： 关闭当前地域的默认加密配置</li></ul><p>不传或传空数组表示不关闭默认加密。包含 DEFAULT_ENCRYPTION 时不能同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk，否则返回 InvalidParameter。</p>
+	ConfigurationTypes []*string `json:"ConfigurationTypes,omitnil,omitempty" name:"ConfigurationTypes"`
 }
 
 type DeleteDiskSecurityConfigurationsRequest struct {
 	*tchttp.BaseRequest
 	
-	// 是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+	// <p>是否删除BindAutoSnapshotPolicy项配置， 为true时，删除</p>
 	BindAutoSnapshotPolicy *bool `json:"BindAutoSnapshotPolicy,omitnil,omitempty" name:"BindAutoSnapshotPolicy"`
 
-	// 是否删除BackupDeleteDisk项配置， 为true时，删除
+	// <p>是否删除BackupDeleteDisk项配置， 为true时，删除</p>
 	BackupDeleteDisk *bool `json:"BackupDeleteDisk,omitnil,omitempty" name:"BackupDeleteDisk"`
+
+	// <p>需要额外关闭的配置类型列表。</p><p>枚举值：</p><ul><li>DEFAULT_ENCRYPTION： 关闭当前地域的默认加密配置</li></ul><p>不传或传空数组表示不关闭默认加密。包含 DEFAULT_ENCRYPTION 时不能同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk，否则返回 InvalidParameter。</p>
+	ConfigurationTypes []*string `json:"ConfigurationTypes,omitnil,omitempty" name:"ConfigurationTypes"`
 }
 
 func (r *DeleteDiskSecurityConfigurationsRequest) ToJsonString() string {
@@ -1500,6 +1519,7 @@ func (r *DeleteDiskSecurityConfigurationsRequest) FromJsonString(s string) error
 	}
 	delete(f, "BindAutoSnapshotPolicy")
 	delete(f, "BackupDeleteDisk")
+	delete(f, "ConfigurationTypes")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteDiskSecurityConfigurationsRequest has unknown keys!", "")
 	}
@@ -2085,12 +2105,15 @@ func (r *DescribeDiskConfigQuotaResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDiskSecurityConfigurationsRequestParams struct {
-
+	// <p>额外返回的配置类型列表；当前唯一合法值为 DEFAULT_ENCRYPTION。只选择额外返回的配置，不过滤两个旧列表。</p>
+	ConfigurationTypes []*string `json:"ConfigurationTypes,omitnil,omitempty" name:"ConfigurationTypes"`
 }
 
 type DescribeDiskSecurityConfigurationsRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>额外返回的配置类型列表；当前唯一合法值为 DEFAULT_ENCRYPTION。只选择额外返回的配置，不过滤两个旧列表。</p>
+	ConfigurationTypes []*string `json:"ConfigurationTypes,omitnil,omitempty" name:"ConfigurationTypes"`
 }
 
 func (r *DescribeDiskSecurityConfigurationsRequest) ToJsonString() string {
@@ -2105,7 +2128,7 @@ func (r *DescribeDiskSecurityConfigurationsRequest) FromJsonString(s string) err
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "ConfigurationTypes")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDiskSecurityConfigurationsRequest has unknown keys!", "")
 	}
@@ -2114,11 +2137,14 @@ func (r *DescribeDiskSecurityConfigurationsRequest) FromJsonString(s string) err
 
 // Predefined struct for user
 type DescribeDiskSecurityConfigurationsResponseParams struct {
-	// 默认绑定定期快照策略的可用区集合
+	// <p>默认绑定定期快照策略的可用区集合</p>
 	BindAutoSnapshotPolicy []*string `json:"BindAutoSnapshotPolicy,omitnil,omitempty" name:"BindAutoSnapshotPolicy"`
 
-	// 默认执行被动销毁时快照备份的可用区集合
+	// <p>默认执行被动销毁时快照备份的可用区集合</p>
 	BackupDeleteDisk []*string `json:"BackupDeleteDisk,omitnil,omitempty" name:"BackupDeleteDisk"`
+
+	// <p>当前请求地域的默认加密配置。ConfigurationTypes 包含 DEFAULT_ENCRYPTION、主账号命中白名单且成功读取地域配置时返回。未请求该配置、主账号未命中白名单或读取地域配置失败时，响应省略此字段，两个原有配置列表照常返回。只有明确返回 State=DISABLED 才表示本地域已关闭默认加密。已关闭时的返回示例：{&quot;State&quot;:&quot;DISABLED&quot;,&quot;KmsKeyId&quot;:&quot;&quot;}。</p>
+	DefaultEncryption *DefaultEncryption `json:"DefaultEncryption,omitnil,omitempty" name:"DefaultEncryption"`
 
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -4253,6 +4279,9 @@ type ModifyDiskSecurityConfigurationsRequestParams struct {
 
 	// <p>默认执行被动销毁时快照备份的可用区集合</p>
 	BackupDeleteDisk []*string `json:"BackupDeleteDisk,omitnil,omitempty" name:"BackupDeleteDisk"`
+
+	// <p>开启或更换当前地域的默认加密配置。省略 DefaultEncryption 时保留现有默认加密配置。传入空对象 {} 或将 KmsKeyId 设为空字符串时，使用云产品默认密钥。修改默认加密须单独请求：同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk（即使为空数组）会返回 InvalidParameter，两类配置均不写入。当前地域未开放此功能或主账号未命中白名单时，返回 ResourceUnavailable.NotSupported。</p>
+	DefaultEncryption *DefaultEncryptionInput `json:"DefaultEncryption,omitnil,omitempty" name:"DefaultEncryption"`
 }
 
 type ModifyDiskSecurityConfigurationsRequest struct {
@@ -4263,6 +4292,9 @@ type ModifyDiskSecurityConfigurationsRequest struct {
 
 	// <p>默认执行被动销毁时快照备份的可用区集合</p>
 	BackupDeleteDisk []*string `json:"BackupDeleteDisk,omitnil,omitempty" name:"BackupDeleteDisk"`
+
+	// <p>开启或更换当前地域的默认加密配置。省略 DefaultEncryption 时保留现有默认加密配置。传入空对象 {} 或将 KmsKeyId 设为空字符串时，使用云产品默认密钥。修改默认加密须单独请求：同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk（即使为空数组）会返回 InvalidParameter，两类配置均不写入。当前地域未开放此功能或主账号未命中白名单时，返回 ResourceUnavailable.NotSupported。</p>
+	DefaultEncryption *DefaultEncryptionInput `json:"DefaultEncryption,omitnil,omitempty" name:"DefaultEncryption"`
 }
 
 func (r *ModifyDiskSecurityConfigurationsRequest) ToJsonString() string {
@@ -4279,6 +4311,7 @@ func (r *ModifyDiskSecurityConfigurationsRequest) FromJsonString(s string) error
 	}
 	delete(f, "BindAutoSnapshotPolicy")
 	delete(f, "BackupDeleteDisk")
+	delete(f, "DefaultEncryption")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyDiskSecurityConfigurationsRequest has unknown keys!", "")
 	}
@@ -4287,6 +4320,9 @@ func (r *ModifyDiskSecurityConfigurationsRequest) FromJsonString(s string) error
 
 // Predefined struct for user
 type ModifyDiskSecurityConfigurationsResponseParams struct {
+	// <p>仅修改默认加密时返回当前地域保存的配置。</p>
+	DefaultEncryption *DefaultEncryption `json:"DefaultEncryption,omitnil,omitempty" name:"DefaultEncryption"`
+
 	// 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
