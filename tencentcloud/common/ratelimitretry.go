@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"time"
 
 	"github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/errors"
 	tchttp "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/http"
@@ -50,7 +49,9 @@ func (c *Client) sendWithRateLimitRetry(req *http.Request, retryable bool) (resp
 				c.logger.Printf(tplRateLimitRetry, idx, maxRetries, duration.Seconds(), err.Error())
 			}
 
-			time.Sleep(duration)
+			if !waitForRetry(req, duration) {
+				return resp, err
+			}
 			continue
 		}
 
