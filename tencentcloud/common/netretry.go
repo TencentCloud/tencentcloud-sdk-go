@@ -43,7 +43,9 @@ func (c *Client) sendWithNetworkFailureRetry(req *http.Request, retryable bool) 
 					c.logger.Printf(tplNetworkFailureRetry, idx, maxRetries, duration.Seconds(), err.Error())
 				}
 
-				time.Sleep(duration)
+				if !waitForRetry(req, duration) {
+					break
+				}
 				continue
 			}
 		}
@@ -63,6 +65,21 @@ func maxInt(a, b int) int {
 		return a
 	}
 	return b
+}
+
+func waitForRetry(req *http.Request, duration time.Duration) bool {
+	if req.Context().Err() != nil {
+		return false
+	}
+
+	timer := time.NewTimer(duration)
+	defer timer.Stop()
+	select {
+	case <-timer.C:
+		return true
+	case <-req.Context().Done():
+		return false
+	}
 }
 
 func safeDurationFunc(durationFunc profile.DurationFunc) profile.DurationFunc {

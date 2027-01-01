@@ -2,10 +2,14 @@ package common
 
 import (
 	"bytes"
+	"context"
+	"errors"
 	"io/ioutil"
 	"net/http"
 	"testing"
+	"time"
 
+	sdkErrors "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/errors"
 	tchttp "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/http"
 	"github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/profile"
 	"github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/regions"
@@ -168,6 +172,66 @@ func TestBothFailuresOccurredButSucceedAfterRetry(t *testing.T) {
 		expected: mockRT{RateLimitTries: 1, NetworkTries: 1},
 		success:  true,
 	})
+}
+
+func TestRateLimitRetryBackoffHonorsContext(t *testing.T) {
+	prof := profile.NewClientProfile()
+	prof.RateLimitExceededMaxRetries = 1
+	prof.RateLimitExceededRetryDuration = profile.ConstantDurationFunc(600 * time.Millisecond)
+	transport := &mockRT{RateLimitFailures: 2}
+	client := NewCommonClient(NewCredential("", ""), regions.Guangzhou, prof)
+	client.WithHttpTransport(transport)
+
+	req := newTestRequest()
+	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
+	defer cancel()
+	req.SetContext(ctx)
+
+	start := time.Now()
+	err := client.Send(req, tchttp.NewCommonResponse())
+	elapsed := time.Since(start)
+	if err == nil {
+		t.Fatal("expected rate-limit error")
+	}
+	if elapsed >= 300*time.Millisecond {
+		t.Errorf("retry backoff ignored context deadline: elapsed=%v", elapsed)
+	}
+	if transport.RateLimitTries != 1 {
+		t.Errorf("unexpected attempts after cancellation: got %d, want 1", transport.RateLimitTries)
+	}
+	if sdkErr, ok := err.(*sdkErrors.TencentCloudSDKError); !ok || sdkErr.Code != codeLimitExceeded {
+		t.Errorf("original rate-limit error was not preserved: %v", err)
+	}
+}
+
+func TestNetworkRetryBackoffHonorsContext(t *testing.T) {
+	prof := profile.NewClientProfile()
+	prof.NetworkFailureMaxRetries = 1
+	prof.NetworkFailureRetryDuration = profile.ConstantDurationFunc(600 * time.Millisecond)
+	transport := &mockRT{NetworkFailures: 2}
+	client := NewCommonClient(NewCredential("", ""), regions.Guangzhou, prof)
+	client.WithHttpTransport(transport)
+
+	req := newTestRequest()
+	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
+	defer cancel()
+	req.SetContext(ctx)
+
+	start := time.Now()
+	err := client.Send(req, tchttp.NewCommonResponse())
+	elapsed := time.Since(start)
+	if err == nil {
+		t.Fatal("expected network error")
+	}
+	if elapsed >= 300*time.Millisecond {
+		t.Errorf("retry backoff ignored context deadline: elapsed=%v", elapsed)
+	}
+	if transport.NetworkTries != 1 {
+		t.Errorf("unexpected attempts after cancellation: got %d, want 1", transport.NetworkTries)
+	}
+	if !errors.Is(err, retryErr{}) {
+		t.Errorf("original network error was not preserved: %v", err)
+	}
 }
 
 func test(t *testing.T, tc testCase) {
