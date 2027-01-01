@@ -82,7 +82,7 @@ func DefaultTkeOIDCRoleArnProvider() (*OIDCRoleArnProvider, error) {
 
 		sessionName := defaultSessionName + strconv.FormatInt(time.Now().UnixNano()/1000, 10)
 
-		provider.region = region
+		provider.region = reg
 		provider.providerId = providerId
 		provider.webIdentityToken = string(tokenBytes)
 		provider.roleArn = roleArn
